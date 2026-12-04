@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import { db, isStubMode } from "@sports/db";
+import { isNeonSleepWindow } from "@/lib/cron/neon-sleep-window";
 
 export type NbaPosition = "PG" | "SG" | "SF" | "PF" | "C";
 
@@ -159,6 +161,39 @@ function findFirstFile(roots: readonly string[], relSegments: readonly string[])
   return null;
 }
 
+interface RawStage0Doc {
+  slate_date?: string;
+  scratched_players?: Array<string | { player_name?: string; name?: string }>;
+  doubtful_players?: Array<string | { player_name?: string; name?: string }>;
+  book_pulled_star_names?: Array<string | { player_name?: string; name?: string }>;
+}
+
+function extractExcludedFromStage0Doc(
+  doc: RawStage0Doc | null | undefined,
+  excluded: Set<string>,
+): string | null {
+  if (!doc) return null;
+  let slateDate: string | null = null;
+  if (typeof doc.slate_date === "string" && doc.slate_date.trim()) {
+    slateDate = asciiClean(doc.slate_date);
+  }
+  for (const bucket of [
+    doc.scratched_players,
+    doc.doubtful_players,
+    doc.book_pulled_star_names,
+  ]) {
+    for (const item of bucket ?? []) {
+      const raw =
+        typeof item === "string"
+          ? item
+          : item?.player_name || item?.name || "";
+      const norm = normalizeNbaPlayerName(raw);
+      if (norm) excluded.add(norm);
+    }
+  }
+  return slateDate;
+}
+
 export function loadStage0NbaExcludedSet(repoRoots?: readonly string[]): {
   excluded: Set<string>;
   slateDate: string | null;
@@ -195,29 +230,8 @@ export function loadStage0NbaExcludedSet(repoRoots?: readonly string[]): {
     seen.add(p);
     try {
       if (!fs.existsSync(p)) continue;
-      const doc = JSON.parse(fs.readFileSync(p, "utf-8")) as {
-        slate_date?: string;
-        scratched_players?: Array<string | { player_name?: string; name?: string }>;
-        doubtful_players?: Array<string | { player_name?: string; name?: string }>;
-        book_pulled_star_names?: Array<string | { player_name?: string; name?: string }>;
-      };
-      if (typeof doc.slate_date === "string" && doc.slate_date.trim()) {
-        slateDate = asciiClean(doc.slate_date);
-      }
-      for (const bucket of [
-        doc.scratched_players,
-        doc.doubtful_players,
-        doc.book_pulled_star_names,
-      ]) {
-        for (const item of bucket ?? []) {
-          const raw =
-            typeof item === "string"
-              ? item
-              : item?.player_name || item?.name || "";
-          const norm = normalizeNbaPlayerName(raw);
-          if (norm) excluded.add(norm);
-        }
-      }
+      const doc = JSON.parse(fs.readFileSync(p, "utf-8")) as RawStage0Doc;
+      slateDate = extractExcludedFromStage0Doc(doc, excluded) ?? slateDate;
       break;
     } catch {
       // Ignore unreadable stage0 file
@@ -319,6 +333,28 @@ interface RawWorkflowDossier {
   };
 }
 
+function addDossierExclusions(
+  dossiers: readonly RawWorkflowDossier[],
+  excluded: Set<string>,
+): void {
+  for (const parsed of dossiers) {
+    const gate = parsed.stage0_roster_gate;
+    if (!gate) continue;
+    for (const bucket of [
+      gate.scratched_players,
+      gate.doubtful_players,
+      gate.book_pulled_star_names,
+      gate.away_excluded_players,
+      gate.home_excluded_players,
+    ]) {
+      for (const nm of bucket ?? []) {
+        const norm = normalizeNbaPlayerName(String(nm));
+        if (norm) excluded.add(norm);
+      }
+    }
+  }
+}
+
 export function loadRealNbaDfsSlate(options?: {
   repoRoots?: readonly string[];
 }): NbaDfsSlatePayload {
@@ -363,25 +399,131 @@ export function loadRealNbaDfsSlate(options?: {
     try {
       const parsed = JSON.parse(fs.readFileSync(fp, "utf-8")) as RawWorkflowDossier;
       dossiers.push(parsed);
-      const gate = parsed.stage0_roster_gate;
-      if (gate) {
-        for (const bucket of [
-          gate.scratched_players,
-          gate.doubtful_players,
-          gate.book_pulled_star_names,
-          gate.away_excluded_players,
-          gate.home_excluded_players,
-        ]) {
-          for (const nm of bucket ?? []) {
-            const norm = normalizeNbaPlayerName(String(nm));
-            if (norm) excluded.add(norm);
-          }
-        }
-      }
     } catch {
       // Ignore unreadable dossier
     }
   }
+
+  return assembleNbaDfsSlate({ excluded, stage0Date, dkReceipt, dossiers });
+}
+
+export interface NeonNbaSlatePacketData {
+  readonly slateDate: string;
+  readonly sealedAt: Date;
+  readonly dkReceipt: RawDkReceipt | null;
+  readonly dossiers: readonly RawWorkflowDossier[];
+  readonly stage0: RawStage0Doc | null;
+}
+
+export async function loadNbaSlateFromNeonIfAwake(
+  now: Date = new Date(),
+): Promise<NeonNbaSlatePacketData | null> {
+  if (isNeonSleepWindow(now) || isStubMode()) {
+    return null;
+  }
+
+  try {
+    const dbClient = db as unknown as {
+      nbaSealedSlatePacket?: {
+        findFirst?: (args: {
+          where: { windowSlot: string };
+          orderBy: { sealedAt: "desc" };
+        }) => Promise<{
+          slateDate: string;
+          sealedAt: Date;
+          payloadJson?: unknown;
+          dfsJson?: unknown;
+        } | null>;
+      };
+    };
+    const findFirst = dbClient.nbaSealedSlatePacket?.findFirst;
+    const packet =
+      typeof findFirst === "function"
+        ? await findFirst({
+            where: { windowSlot: "daily_slate" },
+            orderBy: { sealedAt: "desc" },
+          })
+        : null;
+    if (!packet) return null;
+
+    const rawPayload = packet.payloadJson as
+      | { dossiers?: unknown; stage0?: unknown }
+      | null
+      | undefined;
+    const rawDfs = packet.dfsJson as
+      | { dk_dfs?: unknown }
+      | null
+      | undefined;
+
+    const dossiers = Array.isArray(rawPayload?.dossiers)
+      ? (rawPayload.dossiers as RawWorkflowDossier[])
+      : [];
+    const stage0 =
+      rawPayload?.stage0 &&
+      typeof rawPayload.stage0 === "object" &&
+      !Array.isArray(rawPayload.stage0)
+        ? (rawPayload.stage0 as RawStage0Doc)
+        : null;
+    const dkReceipt =
+      rawDfs?.dk_dfs &&
+      typeof rawDfs.dk_dfs === "object" &&
+      !Array.isArray(rawDfs.dk_dfs)
+        ? (rawDfs.dk_dfs as RawDkReceipt)
+        : null;
+
+    if (dossiers.length === 0 && dkReceipt === null) {
+      return null;
+    }
+
+    return {
+      slateDate: asciiClean(packet.slateDate),
+      sealedAt: packet.sealedAt,
+      dkReceipt,
+      dossiers,
+      stage0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function loadNbaDfsSlateAsync(options?: {
+  repoRoots?: readonly string[];
+  now?: Date;
+}): Promise<NbaDfsSlatePayload> {
+  const neonPacket = await loadNbaSlateFromNeonIfAwake(options?.now ?? new Date());
+  if (neonPacket) {
+    const excluded = new Set<string>();
+    const stage0Date =
+      extractExcludedFromStage0Doc(neonPacket.stage0, excluded) ??
+      (neonPacket.slateDate || null);
+    if (!neonPacket.stage0) {
+      const localStage0 = loadStage0NbaExcludedSet(options?.repoRoots);
+      for (const name of localStage0.excluded) {
+        excluded.add(name);
+      }
+    }
+    const payload = assembleNbaDfsSlate({
+      excluded,
+      stage0Date,
+      dkReceipt: neonPacket.dkReceipt,
+      dossiers: neonPacket.dossiers,
+    });
+    if (payload.status === "LIVE") {
+      return payload;
+    }
+  }
+  return loadRealNbaDfsSlate(options);
+}
+
+function assembleNbaDfsSlate(params: {
+  excluded: Set<string>;
+  stage0Date: string | null;
+  dkReceipt: RawDkReceipt | null;
+  dossiers: readonly RawWorkflowDossier[];
+}): NbaDfsSlatePayload {
+  const { excluded, stage0Date, dkReceipt, dossiers } = params;
+  addDossierExclusions(dossiers, excluded);
 
   const games: NbaDfsGameSummary[] = [];
   const matchupByGameId = new Map<string, string>();

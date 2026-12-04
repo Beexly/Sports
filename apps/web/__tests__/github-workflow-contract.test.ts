@@ -269,6 +269,8 @@ describe("workflow schedule literals", () => {
 
   it("only allowlisted NBA/security workflows have an ACTIVE (uncommented) `- cron:` line", () => {
     const allowedActiveCronWorkflows = new Set([
+      "ev-live-snapshot-publisher.yml",
+      "nba-daily-slate-refresh.yml",
       "nba-pinnacle-487-paper-loop.yml",
       "self-site-security-audit.yml",
     ]);
