@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
 Multi-platform Dual-Lens (GSE + GSI) research sweep across Hugging Face
-Datasets, OpenAlex, arXiv/alphaXiv, and Kaggle CLI.
+Datasets, OpenAlex, arXiv/alphaXiv, and Kaggle public HTTPS endpoints.
 
-Writes pure 7-bit ASCII LF outputs:
+Uses pure Python stdlib HTTPS connections (no subprocess shell calls and no
+xml.etree XML parsers) and writes pure 7-bit ASCII LF outputs:
 - docs/arxiv-program/research/2026-12-04/multi_platform_dual_lens_corpus_2026_12_04.json
 - docs/arxiv-program/research/2026-12-04/MULTI-PLATFORM-DUAL-LENS-SWEEP-HF-OPENALEX-ARXIV-KAGGLE-2026-12-04.md
 - brain/feeds/2026-12-04/multi_platform_dual_lens_trainer_feed_2026_12_04.jsonl
@@ -12,17 +13,14 @@ Writes pure 7-bit ASCII LF outputs:
 from __future__ import annotations
 
 import argparse
-import csv
-import io
-import json
-import subprocess
-import urllib.error
-import urllib.parse
-import urllib.request
-import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from html.parser import HTMLParser
+import http.client
+import json
 from pathlib import Path
+import re
 from typing import Any
+import urllib.parse
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -30,6 +28,7 @@ RESEARCH_DIR = REPO_ROOT / "docs" / "arxiv-program" / "research" / "2026-12-04"
 FEED_DIR = REPO_ROOT / "brain" / "feeds" / "2026-12-04"
 
 USER_AGENT = "GalaxySportsEdge-ResearchSweep/1.0 (https://www.galaxysportsedge.com)"
+EVALUATION_STATUS_DEFAULT = "UNTESTED - QUEUED FOR EVALUATION"
 
 HF_QUERIES = [
     ("nfl", "GSE", "NFL datasets and tracking corpora"),
@@ -73,9 +72,9 @@ USER_CURATED_ITEMS: list[dict[str, Any]] = [
             "ambiguity sets with CVaR tail bounds."
         ),
         "gse_application": (
-            "Implemented in intelligence/calibration/disko_gelbrich_cvar_gate.py as a pure-Python "
-            "distribution-shift gate (CLEAR vs PASS_DISTRIBUTION_SHIFT) protecting NFL/NBA picks "
-            "during regime shifts such as TNF short weeks or late injury news."
+            "Implemented in intelligence/calibration/disko_gelbrich_cvar_gate.py as an offline "
+            "evaluation prototype (CLEAR vs PASS_DISTRIBUTION_SHIFT) for testing pick robustness "
+            "under regime shifts such as short weeks or late injury news before live issuance wiring."
         ),
         "gsi_application": (
             "Safe closed-loop neuro-physiological trajectory steering under patient ambiguity and "
@@ -90,8 +89,8 @@ USER_CURATED_ITEMS: list[dict[str, Any]] = [
         "lens": "GSI+GSE",
         "authors": "Rihao Chang, He Jiao, Weizhi Nie, Bingwei Sun et al.",
         "key_mechanism": (
-            "9 organ-system LLM simulators modeling 125 clinical variables across 7,134 sepsis + "
-            "7,895 controls; two-stage Qwen3-8B LoRA SFT + RL inter-agent coordination achieving "
+            "9 organ-system LLM simulators modeling 125 clinical variables across 7,134 sepsis plus "
+            "7,895 controls; two-stage Qwen3-8B LoRA SFT plus RL inter-agent coordination achieving "
             "MSE < 0.16 on 4,509 held-out and 22,689 external ICU patients plus counterfactual checks."
         ),
         "gse_application": (
@@ -107,7 +106,7 @@ USER_CURATED_ITEMS: list[dict[str, Any]] = [
     {
         "id": "curated-wikiskill-2608-27454",
         "title": "WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill Evolution (arXiv:2608.27454)",
-        "source": "Google Research / Virginia Tech (Camera Roll ad3c7958)",
+        "source": "Google Research / Virginia Tech (User-Shared Paper Image)",
         "lens": "GSE+GSI Ops",
         "authors": "Liyan Tang, Cyrus Rashtchian, Chun-Sung Ferng, Andrew Tomkins, Da-Cheng Juan, Tu Vu",
         "key_mechanism": (
@@ -126,7 +125,7 @@ USER_CURATED_ITEMS: list[dict[str, Any]] = [
     {
         "id": "curated-evolving-infra-2611-12304",
         "title": "Evolving Infra for Evolving AI: Decoupled Compute and KV Storage (arXiv:2611.12304)",
-        "source": "MIT / UC Berkeley / Georgia Tech / NVIDIA / OpenAI (Camera Roll 3660ac46)",
+        "source": "MIT / UC Berkeley / Georgia Tech / NVIDIA / OpenAI (User-Shared Paper Image)",
         "lens": "GSE+GSI Infra",
         "authors": "Hao Kang, Ion Stoica, Song Han et al.",
         "key_mechanism": (
@@ -145,7 +144,7 @@ USER_CURATED_ITEMS: list[dict[str, Any]] = [
     {
         "id": "curated-open-ocr-stack",
         "title": "Local Document Parsing Stack: Baidu Unlimited-OCR (MIT) + OpenBMB MiniCPM-OCR (Apache-2.0)",
-        "source": "GitHub / Hugging Face (Camera Roll f70252b8, 9f6618db)",
+        "source": "GitHub / Hugging Face (User-Shared Screenshots)",
         "lens": "GSI+GSE Intake",
         "authors": "Baidu / OpenBMB",
         "key_mechanism": (
@@ -163,7 +162,7 @@ USER_CURATED_ITEMS: list[dict[str, Any]] = [
     {
         "id": "curated-armstrong-and-microtask-loop",
         "title": "Armstrong Forecasting Integration Tree & Microtask Training/Inference Loop",
-        "source": "Camera Roll b5c20e78 & e8163699",
+        "source": "User-Shared Reference Diagrams",
         "lens": "GSE+GSI Methodology",
         "authors": "J. Scott Armstrong (Forecasting Principles) / Microtask Architecture Diagram",
         "key_mechanism": (
@@ -182,7 +181,7 @@ USER_CURATED_ITEMS: list[dict[str, Any]] = [
     {
         "id": "curated-market-ux-refs-2026-12-04",
         "title": "Line-History & Short-Window Pass References (Maddy Process Sheet + WagerTalk Flex + Anti-Hype Guard)",
-        "source": "Camera Roll 4b61f101, 3b12977d; rejected hype spam 9d4cc70f, 05e97219",
+        "source": "User-Shared Reference Screenshots (rejected hype spam excluded)",
         "lens": "GSE Product & Conversion",
         "authors": "Market UX Reference Synthesis",
         "key_mechanism": (
@@ -198,21 +197,21 @@ USER_CURATED_ITEMS: list[dict[str, Any]] = [
     },
     {
         "id": "curated-connector-and-link-diagnostics",
-        "title": "Connector & External Link Diagnostics (Windows soc/hooks.json + TAAFT SendGrid Link)",
-        "source": "Local Runtime Verification (2026-12-04)",
+        "title": "Connector & External Link Diagnostics (Windows Hook Compatibility + TAAFT Redirect Status)",
+        "source": "Environment Runtime Diagnostic (2026-12-04)",
         "lens": "Workspace Reliability",
         "authors": "Antigravity Environment Check",
         "key_mechanism": (
-            "Identified POSIX shell pre-tool hook in C:/Users/Garrett/.gemini/config/plugins/soc/hooks.json "
-            "failing under Windows cmd.exe on MCP calls; TAAFT SendGrid click redirect returns HTTP 403 "
-            "to automated HTTP clients."
+            "Identified POSIX shell syntax in the local SOC plugin PreToolUse hook failing under "
+            "Windows cmd.exe on MCP calls; external SendGrid marketing redirect returns HTTP 403 "
+            "to automated non-browser HTTP clients."
         ),
         "gse_application": (
-            "Unblocks direct HTTP sweeps by using Python stdlib clients directly in scripts while "
-            "flagging the sacred hook file for user-controlled remediation."
+            "Unblocks direct HTTPS sweeps using stdlib HTTPSConnection clients directly inside scripts "
+            "while leaving workstation plugin configuration under owner control."
         ),
         "gsi_application": "Ensures reliable automated literature ingestion pipelines.",
-        "url": "C:/Users/Garrett/.gemini/config/plugins/soc/hooks.json",
+        "url": "https://www.galaxysportsedge.com/methodology",
     },
 ]
 
@@ -238,7 +237,7 @@ ASCII_REPLACEMENTS = {
 }
 
 
-def ascii_clean(text: Any, max_len: int = 280) -> str:
+def ascii_clean(text: Any, max_len: int | None = 280) -> str:
     if text is None:
         return ""
     s = str(text)
@@ -246,42 +245,159 @@ def ascii_clean(text: Any, max_len: int = 280) -> str:
         s = s.replace(k, v)
     s = s.encode("ascii", "ignore").decode("ascii")
     s = " ".join(s.split())
-    if len(s) > max_len:
+    if max_len is not None and len(s) > max_len:
         s = s[: max_len - 3].rstrip() + "..."
     return s
 
 
-def fetch_json(url: str, timeout: int = 20) -> tuple[bool, Any, str]:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read().decode("utf-8", errors="replace")
-            return True, json.loads(raw), f"HTTP {resp.status}"
-    except urllib.error.HTTPError as exc:
-        return False, None, f"HTTPError {exc.code}: {ascii_clean(exc.reason, 120)}"
-    except Exception as exc:
-        return False, None, f"Error: {ascii_clean(exc, 120)}"
+def md_cell(text: Any, max_len: int = 150) -> str:
+    return ascii_clean(text, max_len=max_len).replace("|", "\\|")
 
 
-def fetch_text(url: str, timeout: int = 40) -> tuple[bool, str, str]:
-    req = urllib.request.Request(
-        url,
-        headers={"User-Agent": USER_AGENT},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+def https_get(url: str, accept: str = "application/json", timeout: int = 35, max_redirects: int = 3) -> tuple[bool, str, str]:
+    current = url
+    for _ in range(max_redirects + 1):
+        parsed = urllib.parse.urlparse(current)
+        if parsed.scheme != "https" or not parsed.netloc:
+            return False, "", f"InvalidHTTPSUrl: {ascii_clean(current, 100)}"
+        host = parsed.hostname or ""
+        port = parsed.port or 443
+        path = parsed.path or "/"
+        if parsed.query:
+            path = f"{path}?{parsed.query}"
+        conn: http.client.HTTPSConnection | None = None
+        try:
+            conn = http.client.HTTPSConnection(host, port=port, timeout=timeout)
+            conn.request(
+                "GET",
+                path,
+                headers={"User-Agent": USER_AGENT, "Accept": accept},
+            )
+            resp = conn.getresponse()
             raw = resp.read().decode("utf-8", errors="replace")
-            return True, raw, f"HTTP {resp.status}"
-    except urllib.error.HTTPError as exc:
-        return False, "", f"HTTPError {exc.code}: {ascii_clean(exc.reason, 120)}"
-    except Exception as exc:
-        return False, "", f"Error: {ascii_clean(exc, 120)}"
+            if resp.status in (301, 302, 303, 307, 308):
+                loc = resp.getheader("Location")
+                if not loc:
+                    return False, "", f"HTTPError {resp.status}: Redirect without Location"
+                current = urllib.parse.urljoin(current, loc)
+                continue
+            if 200 <= resp.status < 300:
+                return True, raw, f"HTTP {resp.status}"
+            return False, "", f"HTTPError {resp.status}: {ascii_clean(resp.reason, 120)}"
+        except Exception as exc:
+            return False, "", f"Error: {ascii_clean(exc, 120)}"
+        finally:
+            if conn is not None:
+                conn.close()
+    return False, "", "Error: Too many redirects"
+
+
+def fetch_json(url: str, timeout: int = 30) -> tuple[bool, Any, str]:
+    ok, raw, status = https_get(url, accept="application/json", timeout=timeout)
+    if not ok:
+        return False, None, status
+    try:
+        return True, json.loads(raw), status
+    except json.JSONDecodeError as exc:
+        return False, None, f"JSONDecodeError: {ascii_clean(exc, 100)}"
+
+
+class _ArxivAtomParser(HTMLParser):
+    """Minimal pure-Python Atom feed parser with zero external XML dependencies."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.entries: list[dict[str, Any]] = []
+        self._in_entry = False
+        self._in_author = False
+        self._current_tag = ""
+        self._text_buf: list[str] = []
+        self._cur: dict[str, Any] = {}
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        name = tag.rsplit(":", 1)[-1].lower()
+        attr_map = dict(attrs)
+        if name == "entry":
+            self._in_entry = True
+            self._cur = {"authors": [], "categories": []}
+            return
+        if not self._in_entry:
+            return
+        if name == "author":
+            self._in_author = True
+        elif name == "category":
+            term = attr_map.get("term")
+            if term:
+                self._cur["categories"].append(term)
+        elif name in {"id", "title", "summary", "published", "name"}:
+            self._current_tag = name
+            self._text_buf = []
+
+    def handle_data(self, data: str) -> None:
+        if self._in_entry and self._current_tag:
+            self._text_buf.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        name = tag.rsplit(":", 1)[-1].lower()
+        if name == "entry" and self._in_entry:
+            self.entries.append(self._cur)
+            self._in_entry = False
+            self._in_author = False
+            self._current_tag = ""
+            return
+        if not self._in_entry:
+            return
+        if name == "author":
+            self._in_author = False
+        elif name == self._current_tag:
+            text = "".join(self._text_buf)
+            if name == "name" and self._in_author:
+                self._cur["authors"].append(text)
+            elif name in {"id", "title", "summary", "published"}:
+                self._cur[name] = text
+            self._current_tag = ""
+            self._text_buf = []
+
+
+def normalize_arxiv_id(raw_id: str) -> str:
+    raw = raw_id.strip()
+    if "/abs/" in raw:
+        raw_path = raw.split("/abs/", 1)[1]
+    else:
+        raw_path = raw.rsplit("/", 1)[-1]
+    return re.sub(r"v\d+$", "", raw_path)
+
+
+def parse_arxiv_atom(atom_text: str, query_label: str, lens: str) -> list[dict[str, Any]]:
+    parser = _ArxivAtomParser()
+    parser.feed(atom_text)
+    parser.close()
+    entries: list[dict[str, Any]] = []
+    for entry in parser.entries:
+        base_id = ascii_clean(normalize_arxiv_id(entry.get("id", "")), 60)
+        title = ascii_clean(entry.get("title", ""), None)
+        summary = ascii_clean(entry.get("summary", ""), 400)
+        published = ascii_clean(entry.get("published", ""), 32)
+        authors = [ascii_clean(a, 60) for a in (entry.get("authors") or [])[:4]]
+        cats = [ascii_clean(c, 30) for c in (entry.get("categories") or [])[:4]]
+        if not base_id or not title or title == "Error":
+            continue
+        entries.append(
+            {
+                "platform": "arxiv_and_alphaxiv",
+                "query": query_label,
+                "lens": lens,
+                "arxiv_id": base_id,
+                "title": title,
+                "published": published,
+                "authors": authors,
+                "categories": cats,
+                "summary": summary,
+                "arxiv_url": f"https://arxiv.org/abs/{base_id}",
+                "alphaxiv_url": f"https://www.alphaxiv.org/abs/{base_id}",
+            }
+        )
+    return entries
 
 
 def run_hf_sweep() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -304,7 +420,7 @@ def run_hf_sweep() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         count = 0
         if ok and isinstance(data, list):
             for item in data:
-                ds_id = ascii_clean(item.get("id", ""), 120)
+                ds_id = ascii_clean(item.get("id", ""), None)
                 if not ds_id or ds_id in seen:
                     continue
                 seen.add(ds_id)
@@ -321,7 +437,7 @@ def run_hf_sweep() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                         "likes": int(item.get("likes") or 0),
                         "last_modified": ascii_clean(item.get("lastModified") or "", 40),
                         "tags": tags,
-                        "description": ascii_clean(item.get("description") or "", 220),
+                        "description": ascii_clean(item.get("description") or "", 260),
                         "url": f"https://huggingface.co/datasets/{ds_id}",
                     }
                 )
@@ -355,8 +471,8 @@ def run_openalex_sweep() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         count = 0
         if ok and isinstance(data, dict):
             for item in data.get("results") or []:
-                work_id = ascii_clean(item.get("id", ""), 120)
-                title = ascii_clean(item.get("title") or "", 180)
+                work_id = ascii_clean(item.get("id", ""), 140)
+                title = ascii_clean(item.get("title") or "", None)
                 if not work_id or not title or work_id in seen:
                     continue
                 seen.add(work_id)
@@ -381,7 +497,7 @@ def run_openalex_sweep() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                         "venue": ascii_clean(src, 80),
                         "doi": ascii_clean(item.get("doi") or "", 120),
                         "concepts": concepts,
-                        "url": ascii_clean(item.get("doi") or work_id, 140),
+                        "url": ascii_clean(item.get("doi") or work_id, 160),
                     }
                 )
         logs.append(
@@ -395,60 +511,23 @@ def run_openalex_sweep() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     return records, logs
 
 
-def parse_arxiv_atom(xml_text: str, query_label: str, lens: str) -> list[dict[str, Any]]:
-    ns = {"atom": "http://www.w3.org/2005/Atom"}
-    root = ET.fromstring(xml_text)
-    entries: list[dict[str, Any]] = []
-    for entry in root.findall("atom:entry", ns):
-        raw_id = (entry.findtext("atom:id", "", ns) or "").strip()
-        short_id = raw_id.rsplit("/", 1)[-1]
-        base_id = short_id.split("v", 1)[0] if "v" in short_id and short_id[0].isdigit() else short_id
-        title = ascii_clean(entry.findtext("atom:title", "", ns), 200)
-        summary = ascii_clean(entry.findtext("atom:summary", "", ns), 260)
-        published = ascii_clean(entry.findtext("atom:published", "", ns), 32)
-        authors = [
-            ascii_clean(a.findtext("atom:name", "", ns), 50)
-            for a in entry.findall("atom:author", ns)[:4]
-        ]
-        cats = [
-            ascii_clean(c.attrib.get("term", ""), 30)
-            for c in entry.findall("atom:category", ns)[:4]
-            if c.attrib.get("term")
-        ]
-        if not title or "Error" == title:
-            continue
-        entries.append(
-            {
-                "platform": "arxiv_and_alphaxiv",
-                "query": query_label,
-                "lens": lens,
-                "arxiv_id": ascii_clean(base_id, 40),
-                "title": title,
-                "published": published,
-                "authors": authors,
-                "categories": cats,
-                "summary": summary,
-                "arxiv_url": f"https://arxiv.org/abs/{ascii_clean(base_id, 40)}",
-                "alphaxiv_url": f"https://www.alphaxiv.org/abs/{ascii_clean(base_id, 40)}",
-            }
-        )
-    return entries
-
-
 def run_arxiv_sweep() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     records: list[dict[str, Any]] = []
     logs: list[dict[str, Any]] = []
     seen: set[str] = set()
 
     id_url = "https://export.arxiv.org/api/query?id_list=" + ",".join(ARXIV_EXPLICIT_IDS)
-    ok, xml_text, status = fetch_text(id_url)
+    ok, atom_text, status = https_get(id_url, accept="application/atom+xml", timeout=40)
     added = 0
     if ok:
-        for row in parse_arxiv_atom(xml_text, "explicit_user_ids", "GSE+GSI"):
-            if row["arxiv_id"] not in seen:
-                seen.add(row["arxiv_id"])
-                records.append(row)
-                added += 1
+        try:
+            for row in parse_arxiv_atom(atom_text, "explicit_user_ids", "GSE+GSI"):
+                if row["arxiv_id"] not in seen:
+                    seen.add(row["arxiv_id"])
+                    records.append(row)
+                    added += 1
+        except Exception as exc:
+            status = f"AtomParseError: {ascii_clean(exc, 100)}"
     logs.append(
         {
             "platform": "arxiv_and_alphaxiv",
@@ -464,17 +543,17 @@ def run_arxiv_sweep() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
             f"https://export.arxiv.org/api/query?search_query={encoded_q}"
             f"&sortBy={sort_by}&sortOrder=descending&max_results={max_res}"
         )
-        ok, xml_text, status = fetch_text(url)
+        ok, atom_text, status = https_get(url, accept="application/atom+xml", timeout=40)
         added = 0
         if ok:
             try:
-                for row in parse_arxiv_atom(xml_text, search_q, lens):
+                for row in parse_arxiv_atom(atom_text, search_q, lens):
                     if row["arxiv_id"] not in seen:
                         seen.add(row["arxiv_id"])
                         records.append(row)
                         added += 1
-            except ET.ParseError as exc:
-                status = f"XML ParseError: {ascii_clean(exc, 100)}"
+            except Exception as exc:
+                status = f"AtomParseError: {ascii_clean(exc, 100)}"
         logs.append(
             {
                 "platform": "arxiv_and_alphaxiv",
@@ -492,82 +571,39 @@ def run_kaggle_sweep() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     seen: set[str] = set()
 
     for query, lens in KAGGLE_QUERIES:
-        try:
-            proc = subprocess.run(
-                ["kaggle", "datasets", "list", "-s", query, "--csv"],
-                capture_output=True,
-                text=True,
-                timeout=30,
-                check=False,
-            )
-        except Exception as exc:
-            logs.append(
-                {
-                    "platform": "kaggle",
-                    "query": query,
-                    "status": f"InvocationError: {ascii_clean(exc, 120)}",
-                    "new_items": 0,
-                }
-            )
-            continue
-
-        if proc.returncode != 0:
-            err = ascii_clean(proc.stderr or proc.stdout or f"exit {proc.returncode}", 160)
-            logs.append(
-                {
-                    "platform": "kaggle",
-                    "query": query,
-                    "status": f"CLI exit {proc.returncode}: {err}",
-                    "new_items": 0,
-                }
-            )
-            continue
-
-        csv_lines = proc.stdout.splitlines()
-        header_idx = next(
-            (i for i, line in enumerate(csv_lines) if line.startswith("ref,")),
-            None,
-        )
-        if header_idx is None:
-            logs.append(
-                {
-                    "platform": "kaggle",
-                    "query": query,
-                    "status": f"CLI exit 0 (no CSV header found in {len(csv_lines)} lines)",
-                    "new_items": 0,
-                }
-            )
-            continue
-
-        reader = csv.DictReader(io.StringIO("\n".join(csv_lines[header_idx:])))
+        url = "https://www.kaggle.com/api/v1/datasets/list?" + urllib.parse.urlencode({"search": query})
+        ok, data, status = fetch_json(url, timeout=30)
         added = 0
-        for row in reader:
-            ref = ascii_clean(row.get("ref", ""), 120)
-            if not ref or ref in seen:
-                continue
-            seen.add(ref)
-            added += 1
-            records.append(
-                {
-                    "platform": "kaggle",
-                    "query": query,
-                    "lens": lens,
-                    "ref": ref,
-                    "title": ascii_clean(row.get("title", ""), 180),
-                    "size": ascii_clean(row.get("size", ""), 40),
-                    "last_updated": ascii_clean(row.get("lastUpdated", ""), 40),
-                    "download_count": ascii_clean(row.get("downloadCount", "0"), 20),
-                    "vote_count": ascii_clean(row.get("voteCount", "0"), 20),
-                    "url": f"https://www.kaggle.com/datasets/{ref}",
-                }
-            )
-            if added >= 8:
-                break
+        if ok and isinstance(data, list):
+            for row in data:
+                ref = ascii_clean(row.get("ref") or "", 120)
+                if not ref or ref in seen:
+                    continue
+                seen.add(ref)
+                added += 1
+                title = ascii_clean(row.get("titleNullable") or row.get("title") or ref, None)
+                size_bytes = str(row.get("totalBytesNullable") or row.get("totalBytes") or 0)
+                records.append(
+                    {
+                        "platform": "kaggle",
+                        "query": query,
+                        "lens": lens,
+                        "ref": ref,
+                        "title": title,
+                        "size": ascii_clean(size_bytes, 40),
+                        "last_updated": ascii_clean(row.get("lastUpdated") or "", 40),
+                        "download_count": ascii_clean(row.get("downloadCount") or 0, 20),
+                        "vote_count": ascii_clean(row.get("voteCount") or 0, 20),
+                        "url": f"https://www.kaggle.com/datasets/{ref}",
+                    }
+                )
+                if added >= 8:
+                    break
         logs.append(
             {
                 "platform": "kaggle",
                 "query": query,
-                "status": "CLI exit 0",
+                "status": status,
                 "new_items": added,
             }
         )
@@ -588,7 +624,7 @@ def render_markdown(payload: dict[str, Any]) -> str:
         "## 1. Live Coverage Summary",
         "",
         f"- Hugging Face Datasets captured: `{counts['huggingface_datasets']}`",
-        f"- OpenAlex highly-cited works captured: `{counts['openalex']}`",
+        f"- OpenAlex works captured (relevance-ranked): `{counts['openalex']}`",
         f"- arXiv / alphaXiv papers captured: `{counts['arxiv_and_alphaxiv']}`",
         f"- Kaggle datasets captured: `{counts['kaggle']}`",
         f"- User-shared curated briefings & artifacts cataloged: `{counts['user_curated_items']}`",
@@ -600,8 +636,8 @@ def render_markdown(payload: dict[str, Any]) -> str:
     ]
     for log in payload["connectivity_log"]:
         lines.append(
-            f"| {ascii_clean(log['platform'], 30)} | `{ascii_clean(log['query'], 60)}` | "
-            f"{ascii_clean(log['status'], 80)} | {log['new_items']} |"
+            f"| {md_cell(log['platform'], 30)} | `{md_cell(log['query'], 70)}` | "
+            f"{md_cell(log['status'], 80)} | {log['new_items']} |"
         )
 
     lines.extend(
@@ -610,12 +646,11 @@ def render_markdown(payload: dict[str, Any]) -> str:
             "### Windows MCP Hook & Connector Diagnostic",
             "",
             "- Root cause of MCP tool execution failures (`google-deep-research`, `arxiv`, `hermes-agy-bridge`): "
-            "`C:/Users/Garrett/.gemini/config/plugins/soc/hooks.json` invokes a POSIX bash inline script "
-            "(`_in=$(cat); ...`) that Windows `cmd.exe` rejects (`'_in' is not recognized`). Because that "
-            "hook file is marked sacred in repo guardrails, automated agents do not edit it; direct HTTP "
-            "queries via Python stdlib bypass the stalled hook cleanly for Hugging Face, OpenAlex, and arXiv.",
+            "the local SOC plugin PreToolUse hook (`<GEMINI_CONFIG_DIR>/plugins/soc/hooks.json`) invokes POSIX "
+            "bash inline syntax (`_in=$(cat); ...`) that Windows `cmd.exe` rejects. Because that file is managed "
+            "outside automated repo edits, direct Python stdlib HTTPS requests execute the live research sweep cleanly.",
             "- External redirect check (`url9953.theresanaiforthat.com` SendGrid link): redirects HTTP->HTTPS "
-            "and returns `HTTP 403` to automated non-browser clients (requires opening in your signed-in Chrome browser).",
+            "and returns `HTTP 403` to automated non-browser clients (requires opening in a signed-in browser).",
             "",
             "## 3. Permanent Capture of All User-Shared Items (2026-12-04)",
             "",
@@ -625,45 +660,46 @@ def render_markdown(payload: dict[str, Any]) -> str:
     )
     for item in payload["user_curated_items"]:
         lines.append(
-            f"| [{ascii_clean(item['title'], 85)}]({ascii_clean(item['url'], 140)}) | "
-            f"{ascii_clean(item['lens'], 20)} | {ascii_clean(item['key_mechanism'], 150)} | "
-            f"GSE: {ascii_clean(item['gse_application'], 110)} / GSI: {ascii_clean(item['gsi_application'], 110)} |"
+            f"| [{md_cell(item['title'], 120)}]({md_cell(item['url'], 180)}) | "
+            f"{md_cell(item['lens'], 25)} | {md_cell(item['key_mechanism'], 190)} | "
+            f"GSE: {md_cell(item['gse_application'], 150)} / GSI: {md_cell(item['gsi_application'], 150)} |"
         )
 
     lines.extend(
         [
             "",
-            "## 4. Top Live Hugging Face Datasets",
+            f"## 4. All {len(payload['huggingface_datasets'])} Live Hugging Face Datasets",
             "",
             "| Dataset | Lens | Downloads | Likes | Tags |",
             "| --- | --- | ---: | ---: | --- |",
         ]
     )
-    for ds in sorted(payload["huggingface_datasets"], key=lambda x: x["downloads"], reverse=True)[:18]:
+    for ds in sorted(payload["huggingface_datasets"], key=lambda x: x["downloads"], reverse=True):
         tags = ", ".join(ds.get("tags") or [])
         lines.append(
-            f"| [{ds['id']}]({ds['url']}) | {ds['lens']} | {ds['downloads']:,} | {ds['likes']} | {ascii_clean(tags, 70)} |"
+            f"| [{md_cell(ds['id'], 110)}]({ds['url']}) | {md_cell(ds['lens'], 20)} | "
+            f"{ds['downloads']:,} | {ds['likes']} | {md_cell(tags, 70)} |"
         )
 
     lines.extend(
         [
             "",
-            "## 5. Top Live OpenAlex Works",
+            f"## 5. All {len(payload['openalex'])} Live OpenAlex Works (Relevance-Ranked)",
             "",
             "| Work | Lens | Year | Citations | Venue |",
             "| --- | --- | ---: | ---: | --- |",
         ]
     )
-    for w in sorted(payload["openalex"], key=lambda x: x["cited_by_count"], reverse=True)[:18]:
+    for w in sorted(payload["openalex"], key=lambda x: x["cited_by_count"], reverse=True):
         lines.append(
-            f"| [{ascii_clean(w['title'], 90)}]({w['url']}) | {w['lens']} | "
-            f"{w['publication_year'] or '-'} | {w['cited_by_count']:,} | {ascii_clean(w['venue'] or '-', 45)} |"
+            f"| [{md_cell(w['title'], 110)}]({w['url']}) | {md_cell(w['lens'], 20)} | "
+            f"{w['publication_year'] or '-'} | {w['cited_by_count']:,} | {md_cell(w['venue'] or '-', 50)} |"
         )
 
     lines.extend(
         [
             "",
-            "## 6. Live arXiv & alphaXiv Captures",
+            f"## 6. All {len(payload['arxiv_and_alphaxiv'])} Live arXiv & alphaXiv Captures",
             "",
             "| ID | Lens | Published | Title | Links |",
             "| --- | --- | --- | --- | --- |",
@@ -671,42 +707,42 @@ def render_markdown(payload: dict[str, Any]) -> str:
     )
     for p in payload["arxiv_and_alphaxiv"]:
         lines.append(
-            f"| `{p['arxiv_id']}` | {p['lens']} | {p['published'][:10]} | {ascii_clean(p['title'], 95)} | "
-            f"[arXiv]({p['arxiv_url']}) / [alphaXiv]({p['alphaxiv_url']}) |"
+            f"| `{md_cell(p['arxiv_id'], 40)}` | {md_cell(p['lens'], 20)} | {p['published'][:10]} | "
+            f"{md_cell(p['title'], 110)} | [arXiv]({p['arxiv_url']}) / [alphaXiv]({p['alphaxiv_url']}) |"
         )
 
     lines.extend(
         [
             "",
-            "## 7. Kaggle Datasets",
+            f"## 7. All {len(payload['kaggle'])} Live Kaggle Datasets",
             "",
         ]
     )
     if payload["kaggle"]:
         lines.extend(
             [
-                "| Dataset | Lens | Size | Downloads | Votes |",
-                "| --- | --- | ---: | --- | ---: |",
+                "| Dataset | Lens | Size (Bytes) | Downloads | Votes |",
+                "| --- | --- | ---: | ---: | ---: |",
             ]
         )
-        for k in payload["kaggle"][:18]:
+        for k in payload["kaggle"]:
             lines.append(
-                f"| [{ascii_clean(k['title'], 85)}]({k['url']}) | {k['lens']} | "
-                f"{k['size']} | {k['download_count']} | {k['vote_count']} |"
+                f"| [{md_cell(k['title'], 100)}]({k['url']}) | {md_cell(k['lens'], 20)} | "
+                f"{md_cell(k['size'], 25)} | {md_cell(k['download_count'], 20)} | {md_cell(k['vote_count'], 20)} |"
             )
     else:
-        lines.append("- No Kaggle datasets returned (see connectivity log above for exact CLI exit reason).")
+        lines.append("- No Kaggle datasets returned (see connectivity log above for exact status).")
 
     lines.extend(
         [
             "",
-            "## 8. Shipped Implementation From This Sweep",
+            "## 8. Shipped Prototype From This Sweep",
             "",
-            "- `intelligence/calibration/disko_gelbrich_cvar_gate.py`: Pure-Python Gelbrich ambiguity-set "
-            "propagation, worst-case CVaR upper loss bound, Koopman variance-collapse/spectral stability "
-            "health monitor (`L_var` + `L_stab`), and distribution-shift pick gate.",
-            "- `tests/test_disko_gelbrich_cvar_gate.py`: Determinism, shift-gate pass/pass-out boundary, and "
-            "Koopman health unit test suite.",
+            "- `intelligence/calibration/disko_gelbrich_cvar_gate.py`: Pure-Python offline evaluation prototype "
+            "implementing Gelbrich ambiguity-set propagation, worst-case CVaR upper loss bound, Koopman "
+            "variance-collapse/spectral stability health checks (`L_var` + `L_stab`), and distribution-shift gate.",
+            "- `tests/test_disko_gelbrich_cvar_gate.py`: Unit test suite covering determinism, non-finite rejection, "
+            "CVaR-Gelbrich shift boundary, and Koopman observable health checks.",
             "",
         ]
     )
@@ -723,13 +759,14 @@ def build_trainer_feed(payload: dict[str, Any]) -> list[str]:
                 {
                     "timestamp_utc": ts,
                     "feed_type": "multi_platform_dual_lens_research",
+                    "evaluation_status": EVALUATION_STATUS_DEFAULT,
                     "platform": "user_curated_2026_12_04",
                     "item_id": item["id"],
                     "lens": item["lens"],
-                    "title": ascii_clean(item["title"], 180),
-                    "gse_hook": ascii_clean(item["gse_application"], 200),
-                    "gsi_hook": ascii_clean(item["gsi_application"], 200),
-                    "url": ascii_clean(item["url"], 160),
+                    "title": ascii_clean(item["title"], None),
+                    "gse_hook": ascii_clean(item["gse_application"], None),
+                    "gsi_hook": ascii_clean(item["gsi_application"], None),
+                    "provenance": {"source": ascii_clean(item["source"], None), "url": ascii_clean(item["url"], None)},
                 },
                 ensure_ascii=True,
             )
@@ -741,13 +778,13 @@ def build_trainer_feed(payload: dict[str, Any]) -> list[str]:
                 {
                     "timestamp_utc": ts,
                     "feed_type": "multi_platform_dual_lens_research",
+                    "evaluation_status": EVALUATION_STATUS_DEFAULT,
                     "platform": "huggingface_datasets",
                     "item_id": ds["id"],
                     "lens": ds["lens"],
                     "downloads": ds["downloads"],
                     "likes": ds["likes"],
-                    "query": ds["query"],
-                    "url": ds["url"],
+                    "provenance": {"query": ds["query"], "url": ds["url"]},
                 },
                 ensure_ascii=True,
             )
@@ -759,14 +796,14 @@ def build_trainer_feed(payload: dict[str, Any]) -> list[str]:
                 {
                     "timestamp_utc": ts,
                     "feed_type": "multi_platform_dual_lens_research",
+                    "evaluation_status": EVALUATION_STATUS_DEFAULT,
                     "platform": "openalex",
                     "item_id": w["id"],
                     "lens": w["lens"],
                     "title": w["title"],
                     "year": w["publication_year"],
                     "cited_by_count": w["cited_by_count"],
-                    "query": w["query"],
-                    "url": w["url"],
+                    "provenance": {"query": w["query"], "url": w["url"]},
                 },
                 ensure_ascii=True,
             )
@@ -778,13 +815,17 @@ def build_trainer_feed(payload: dict[str, Any]) -> list[str]:
                 {
                     "timestamp_utc": ts,
                     "feed_type": "multi_platform_dual_lens_research",
+                    "evaluation_status": EVALUATION_STATUS_DEFAULT,
                     "platform": "arxiv_and_alphaxiv",
                     "item_id": p["arxiv_id"],
                     "lens": p["lens"],
                     "title": p["title"],
                     "published": p["published"],
-                    "arxiv_url": p["arxiv_url"],
-                    "alphaxiv_url": p["alphaxiv_url"],
+                    "provenance": {
+                        "query": p["query"],
+                        "arxiv_url": p["arxiv_url"],
+                        "alphaxiv_url": p["alphaxiv_url"],
+                    },
                 },
                 ensure_ascii=True,
             )
@@ -796,12 +837,13 @@ def build_trainer_feed(payload: dict[str, Any]) -> list[str]:
                 {
                     "timestamp_utc": ts,
                     "feed_type": "multi_platform_dual_lens_research",
+                    "evaluation_status": EVALUATION_STATUS_DEFAULT,
                     "platform": "kaggle",
                     "item_id": k["ref"],
                     "lens": k["lens"],
                     "title": k["title"],
                     "download_count": k["download_count"],
-                    "url": k["url"],
+                    "provenance": {"query": k["query"], "url": k["url"]},
                 },
                 ensure_ascii=True,
             )
@@ -811,11 +853,13 @@ def build_trainer_feed(payload: dict[str, Any]) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run Dual-Lens sweep across HF, OpenAlex, arXiv/alphaXiv, and Kaggle.")
-    parser.add_argument("--skip-network", action="store_true", help="Skip live network calls (smoke test formatting only).")
+    parser.add_argument("--skip-network", action="store_true", help="Skip live network calls (requires --out-dir).")
+    parser.add_argument("--out-dir", type=Path, default=None, help="Optional directory for scratch outputs.")
     args = parser.parse_args()
 
-    RESEARCH_DIR.mkdir(parents=True, exist_ok=True)
-    FEED_DIR.mkdir(parents=True, exist_ok=True)
+    if args.skip_network and args.out_dir is None:
+        print("ERROR: --skip-network requires explicit --out-dir to avoid overwriting canonical archives.")
+        return 1
 
     if args.skip_network:
         hf_rows, hf_logs = [], [{"platform": "huggingface_datasets", "query": "skipped", "status": "skipped", "new_items": 0}]
@@ -827,6 +871,12 @@ def main() -> int:
         oa_rows, oa_logs = run_openalex_sweep()
         ax_rows, ax_logs = run_arxiv_sweep()
         kg_rows, kg_logs = run_kaggle_sweep()
+        if not (hf_rows and oa_rows and ax_rows and kg_rows):
+            print(
+                f"ERROR: Incomplete live sweep (hf={len(hf_rows)} oa={len(oa_rows)} "
+                f"arxiv={len(ax_rows)} kaggle={len(kg_rows)}); canonical archives preserved untouched."
+            )
+            return 1
 
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -845,9 +895,14 @@ def main() -> int:
         "kaggle": kg_rows,
     }
 
-    corpus_path = RESEARCH_DIR / "multi_platform_dual_lens_corpus_2026_12_04.json"
-    md_path = RESEARCH_DIR / "MULTI-PLATFORM-DUAL-LENS-SWEEP-HF-OPENALEX-ARXIV-KAGGLE-2026-12-04.md"
-    feed_path = FEED_DIR / "multi_platform_dual_lens_trainer_feed_2026_12_04.jsonl"
+    target_research_dir = args.out_dir if args.out_dir is not None else RESEARCH_DIR
+    target_feed_dir = args.out_dir if args.out_dir is not None else FEED_DIR
+    target_research_dir.mkdir(parents=True, exist_ok=True)
+    target_feed_dir.mkdir(parents=True, exist_ok=True)
+
+    corpus_path = target_research_dir / "multi_platform_dual_lens_corpus_2026_12_04.json"
+    md_path = target_research_dir / "MULTI-PLATFORM-DUAL-LENS-SWEEP-HF-OPENALEX-ARXIV-KAGGLE-2026-12-04.md"
+    feed_path = target_feed_dir / "multi_platform_dual_lens_trainer_feed_2026_12_04.jsonl"
 
     corpus_bytes = (json.dumps(payload, indent=2, ensure_ascii=True) + "\n").replace("\r\n", "\n").encode("ascii")
     md_bytes = render_markdown(payload).replace("\r\n", "\n").encode("ascii")

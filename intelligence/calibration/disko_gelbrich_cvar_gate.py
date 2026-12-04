@@ -17,19 +17,25 @@ NumberOrVector = float | Sequence[float]
 
 def _to_vector(val: NumberOrVector, name: str) -> list[float]:
     if isinstance(val, (int, float)) and not isinstance(val, bool):
-        return [float(val)]
+        f = float(val)
+        if not math.isfinite(f):
+            raise ValueError(f"{name} must be finite (got {val})")
+        return [f]
     if isinstance(val, (str, bytes)):
         raise ValueError(f"{name} must be numeric or a sequence of floats")
     vec = [float(x) for x in val]
     if not vec:
         raise ValueError(f"{name} must not be empty")
+    for idx, x in enumerate(vec):
+        if not math.isfinite(x):
+            raise ValueError(f"{name}[{idx}] must be finite (got {x})")
     return vec
 
 
 def _validate_non_negative(value: float, name: str) -> float:
     v = float(value)
-    if math.isnan(v) or v < 0.0:
-        raise ValueError(f"{name} must be >= 0 (got {value})")
+    if not math.isfinite(v) or v < 0.0:
+        raise ValueError(f"{name} must be finite and >= 0 (got {value})")
     return v
 
 
@@ -89,19 +95,21 @@ def worst_case_cvar_upper_loss(
     delta: float,
 ) -> float:
     """
-    Distributionally robust CVaR_delta upper bound under Gelbrich ambiguity radius rho:
-    mean_loss + sqrt((1 - delta) / delta) * sqrt(std_loss^2 + rho_radius).
+    Distributionally robust CVaR_delta upper bound under squared Gelbrich radius rho:
+    mean_loss + sqrt((1 - delta) / delta) * std_loss + sqrt(rho_radius / delta).
     """
     ml = float(mean_loss)
+    if not math.isfinite(ml):
+        raise ValueError(f"mean_loss must be finite (got {mean_loss})")
     sl = _validate_non_negative(std_loss, "std_loss")
     rr = _validate_non_negative(rho_radius, "rho_radius")
     d = float(delta)
-    if math.isnan(d) or d <= 0.0 or d >= 1.0:
+    if not math.isfinite(d) or d <= 0.0 or d >= 1.0:
         raise ValueError(f"delta must lie strictly in (0, 1) (got {delta})")
 
     tail_coeff = math.sqrt((1.0 - d) / d)
-    dispersed_std = math.sqrt(sl * sl + rr)
-    return ml + tail_coeff * dispersed_std
+    shift_penalty = math.sqrt(rr / d)
+    return ml + tail_coeff * sl + shift_penalty
 
 
 def check_koopman_observable_health(
@@ -118,8 +126,8 @@ def check_koopman_observable_health(
     vars_list = _to_vector(observable_variances, "observable_variances")
     sr = _validate_non_negative(spectral_radius, "spectral_radius")
     km = float(kappa_min)
-    if math.isnan(km) or km <= 0.0:
-        raise ValueError(f"kappa_min must be > 0 (got {kappa_min})")
+    if not math.isfinite(km) or km <= 0.0:
+        raise ValueError(f"kappa_min must be finite and > 0 (got {kappa_min})")
     se = _validate_non_negative(stability_eps, "stability_eps")
     if se >= 1.0:
         raise ValueError(f"stability_eps must be < 1 (got {stability_eps})")
@@ -166,9 +174,9 @@ def evaluate_disko_shift_gate(
     """
     p = float(nominal_win_prob)
     be = float(market_breakeven)
-    if math.isnan(p) or p <= 0.0 or p >= 1.0:
+    if not math.isfinite(p) or p <= 0.0 or p >= 1.0:
         raise ValueError(f"nominal_win_prob must lie strictly in (0, 1) (got {nominal_win_prob})")
-    if math.isnan(be) or be <= 0.0 or be >= 1.0:
+    if not math.isfinite(be) or be <= 0.0 or be >= 1.0:
         raise ValueError(f"market_breakeven must lie strictly in (0, 1) (got {market_breakeven})")
 
     sd = _validate_non_negative(prob_std, "prob_std")

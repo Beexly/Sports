@@ -26,6 +26,10 @@ def test_gelbrich_validation_errors() -> None:
         gelbrich_distance_sq([0.0, 1.0], [0.1], [0.0, 1.0], [0.1, 0.1])
     with pytest.raises(ValueError, match=">= 0"):
         gelbrich_distance_sq(0.0, -0.01, 0.0, 0.1)
+    with pytest.raises(ValueError, match="finite"):
+        convolve_ambiguity_radius(float("inf"), 0.01)
+    with pytest.raises(ValueError, match="finite"):
+        worst_case_cvar_upper_loss(float("nan"), 0.03, 0.0, 0.10)
 
 
 def test_convolve_and_linear_transform_radius() -> None:
@@ -39,7 +43,7 @@ def test_worst_case_cvar_upper_loss() -> None:
     assert bound == pytest.approx(0.40 + math.sqrt(9.0) * 0.03)
 
     shifted = worst_case_cvar_upper_loss(mean_loss=0.40, std_loss=0.03, rho_radius=0.0016, delta=0.10)
-    assert shifted == pytest.approx(0.40 + 3.0 * math.sqrt(0.0009 + 0.0016))
+    assert shifted == pytest.approx(0.40 + 3.0 * 0.03 + math.sqrt(0.0016 / 0.10))
 
     with pytest.raises(ValueError, match="strictly in \\(0, 1\\)"):
         worst_case_cvar_upper_loss(0.4, 0.03, 0.0, 1.0)
@@ -87,4 +91,7 @@ def test_evaluate_disko_shift_gate_clear_vs_tnf_shock() -> None:
     )
     assert tnf_shock["status"] == "PASS_DISTRIBUTION_SHIFT"
     assert tnf_shock["rho_total"] == pytest.approx((math.sqrt(0.0002) + math.sqrt(0.0004)) ** 2)
+    assert tnf_shock["worst_case_prob_lower"] == pytest.approx(
+        1.0 - (0.40 + 3.0 * 0.015 + math.sqrt(tnf_shock["rho_total"] / 0.10))
+    )
     assert tnf_shock["worst_case_prob_lower"] < tnf_shock["required_prob"]
