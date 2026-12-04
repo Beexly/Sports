@@ -8,7 +8,7 @@ import { OwnershipBoard } from "@/components/nfl/ownership-board";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "NFL DFS Projected Ownership & Leverage | Galaxy Sports Edge",
+  title: { absolute: "NFL DFS Projected Ownership & Leverage | Galaxy Sports Edge" },
   description:
     "2026 NFL Week 13 projected ownership across Classic and Showdown DraftKings slates with value-per-dollar and leverage scores.",
   alternates: { canonical: "/fantasy/ownership" },

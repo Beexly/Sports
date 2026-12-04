@@ -231,9 +231,9 @@ export function SnapCountsBoard({
                     <td
                       className={`px-3 py-2.5 text-right font-mono font-semibold ${
                         w.netSnapDiff > 2
-                          ? "text-emerald-300"
+                          ? "text-verify"
                           : w.netSnapDiff < -2
-                            ? "text-rose-300"
+                            ? "text-alert"
                             : "text-[#C4BFB6]"
                       }`}
                     >

@@ -8,7 +8,7 @@ import { NetDvpBoard } from "@/components/nfl/net-dvp-board";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "NFL Net DvP: Opponent-Adjusted Defense vs Position Depth | Galaxy Sports Edge",
+  title: { absolute: "NFL Net DvP: Opponent-Adjusted Defense vs Position Depth | Galaxy Sports Edge" },
   description:
     "2026 NFL opponent-adjusted Net DvP and Raw DvP rankings across QB, RB1, RB2, WR1, WR2, WR3, and TE1 depth roles.",
   alternates: { canonical: "/fantasy/dvp" },

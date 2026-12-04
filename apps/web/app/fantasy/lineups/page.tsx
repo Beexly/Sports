@@ -8,7 +8,7 @@ import { StartingLineupsBoard } from "@/components/nfl/starting-lineups-board";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "NFL Starting Lineups, Vegas Lines & Implied Totals | Galaxy Sports Edge",
+  title: { absolute: "NFL Starting Lineups, Vegas Lines & Implied Totals | Galaxy Sports Edge" },
   description:
     "2026 NFL Week 13 offensive starting lineups with confirmed and expected depth badges, Spread, Total, Moneyline, and implied team totals.",
   alternates: { canonical: "/fantasy/lineups" },

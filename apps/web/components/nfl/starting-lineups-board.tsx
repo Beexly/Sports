@@ -14,11 +14,11 @@ const SNAPSHOT = rawSnapshot as StartingLineupsSnapshot;
 function statusBadgeClass(status: StarterStatusBadge): string {
   switch (status) {
     case "CONFIRMED":
-      return "border-emerald-500/40 bg-emerald-500/15 text-emerald-300";
+      return "border-verify/40 bg-verify/15 text-verify";
     case "QUESTIONABLE":
-      return "border-amber-500/40 bg-amber-500/15 text-amber-300";
+      return "border-caution/40 bg-caution/15 text-caution";
     case "OUT":
-      return "border-rose-500/40 bg-rose-500/15 text-rose-300";
+      return "border-alert/40 bg-alert/15 text-alert";
     default:
       return "border-[#23262E] bg-[#191C23] text-[#C4BFB6]";
   }
@@ -83,7 +83,7 @@ function TeamStartersColumn({
               <div className="min-w-0">
                 <div className="truncate font-semibold text-[#EDE8E0]">{st.name}</div>
                 {st.injuryNote && (
-                  <div className="truncate font-mono text-[10px] text-amber-300">
+                  <div className="truncate font-mono text-[10px] text-caution">
                     {st.injuryNote}
                   </div>
                 )}

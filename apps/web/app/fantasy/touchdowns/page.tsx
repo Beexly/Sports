@@ -9,7 +9,7 @@ import { NflAnalyticsTabs } from "@/components/nfl/nfl-analytics-tabs";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "NFL TD Report: Red-Zone & Anytime Touchdown Board | Galaxy Sports Edge",
+  title: { absolute: "NFL TD Report: Red-Zone & Anytime Touchdown Board | Galaxy Sports Edge" },
   description:
     "2026 NFL Week 13 touchdown report — real play-by-play red-zone carries, targets, inside-5 snaps, Vegas implied totals, and Net Defense vs Position ranks.",
   alternates: { canonical: "/fantasy/touchdowns" },

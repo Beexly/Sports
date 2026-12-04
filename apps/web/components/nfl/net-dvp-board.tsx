@@ -9,8 +9,8 @@ const SNAPSHOT = rawSnapshot as NetDvpSnapshot;
 type DvpMode = "net" | "raw";
 
 function rankHeatClass(rank: number): string {
-  if (rank >= 24) return "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
-  if (rank <= 9) return "bg-rose-500/15 text-rose-300 border-rose-500/35";
+  if (rank >= 24) return "bg-verify/15 text-verify border-verify/35";
+  if (rank <= 9) return "bg-alert/15 text-alert border-alert/35";
   return "bg-[#191C23] text-[#EDE8E0] border-[#23262E]";
 }
 
@@ -231,7 +231,7 @@ export function NetDvpBoard({ snapshot = SNAPSHOT }: { snapshot?: NetDvpSnapshot
                   </td>
                   <td
                     className={`px-3 py-2.5 text-right font-mono font-semibold ${
-                      row.netFpDiffPerGame >= 0 ? "text-emerald-300" : "text-rose-300"
+                      row.netFpDiffPerGame >= 0 ? "text-verify" : "text-alert"
                     }`}
                   >
                     {row.netFpDiffPerGame >= 0 ? "+" : ""}

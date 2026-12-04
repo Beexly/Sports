@@ -45,7 +45,7 @@ function SeasonSvgRing({ rate }: { rate: number }) {
 function HitRateBar({ hits, games, rate, label }: { hits: number; games: number; rate: number; label: string }) {
   const clamped = Math.max(0, Math.min(100, rate));
   const barClass =
-    clamped >= 70 ? "bg-emerald-400" : clamped >= 50 ? "bg-[#FF4D2E]" : "bg-rose-400";
+    clamped >= 70 ? "bg-verify" : clamped >= 50 ? "bg-[#FF4D2E]" : "bg-alert";
 
   return (
     <div className="min-w-[92px]">
@@ -305,7 +305,7 @@ export function PropsHitRateBoard({
                 </td>
                 <td
                   className={`px-3 py-3 text-right font-mono font-semibold ${
-                    row.evPct >= 0 ? "text-emerald-300" : "text-rose-300"
+                    row.evPct >= 0 ? "text-verify" : "text-alert"
                   }`}
                 >
                   {row.evPct >= 0 ? "+" : ""}

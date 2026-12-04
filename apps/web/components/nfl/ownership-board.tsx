@@ -226,7 +226,7 @@ export function OwnershipBoard({ snapshot = SNAPSHOT }: { snapshot?: OwnershipSn
                         <div className="h-2 w-24 overflow-hidden rounded-full bg-[#08090C]">
                           <div
                             className={`h-full rounded-full ${
-                              row.projOwnPct >= 20 ? "bg-[#FF4D2E]" : "bg-emerald-400"
+                              row.projOwnPct >= 20 ? "bg-[#FF4D2E]" : "bg-verify"
                             }`}
                             style={{ width: `${barPct}%` }}
                           />
@@ -241,7 +241,7 @@ export function OwnershipBoard({ snapshot = SNAPSHOT }: { snapshot?: OwnershipSn
                     </td>
                     <td
                       className={`px-3 py-2.5 text-right font-mono font-semibold ${
-                        row.leverageScore >= 2.0 ? "text-emerald-300" : "text-[#C4BFB6]"
+                        row.leverageScore >= 2.0 ? "text-verify" : "text-[#C4BFB6]"
                       }`}
                     >
                       {row.leverageScore.toFixed(2)}

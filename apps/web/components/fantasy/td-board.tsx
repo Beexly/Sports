@@ -24,9 +24,9 @@ function posBadgeClass(pos: TdPlayerRow["pos"]): string {
     case "RB":
       return "bg-[#FF4D2E]/15 text-[#FF4D2E] border-[#FF4D2E]/40";
     case "WR":
-      return "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
+      return "bg-verify/15 text-verify border-verify/35";
     case "TE":
-      return "bg-sky-500/15 text-sky-300 border-sky-500/35";
+      return "bg-caution/15 text-caution border-caution/35";
     default:
       return "bg-[#191C23] text-[#EDE8E0] border-[#31353F]";
   }
@@ -35,8 +35,8 @@ function posBadgeClass(pos: TdPlayerRow["pos"]): string {
 function heatCell(val: number, highGood: number, lowGood: number, invert = false): string {
   const ratio = Math.max(0, Math.min(1, (val - lowGood) / Math.max(0.01, highGood - lowGood)));
   const score = invert ? 1 - ratio : ratio;
-  if (score >= 0.68) return "bg-emerald-500/15 text-emerald-300";
-  if (score <= 0.30) return "bg-rose-500/15 text-rose-300";
+  if (score >= 0.68) return "bg-verify/15 text-verify";
+  if (score <= 0.30) return "bg-alert/15 text-alert";
   return "bg-[#191C23]/60 text-[#EDE8E0]";
 }
 
@@ -403,16 +403,16 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
                 <th colSpan={4} className="border-r border-[#23262E] px-3 py-2 text-[#FF4D2E]">
                   TD Odds &amp; Edge
                 </th>
-                <th colSpan={5} className="border-r border-[#23262E] px-3 py-2 text-emerald-300">
+                <th colSpan={5} className="border-r border-[#23262E] px-3 py-2 text-verify">
                   Red-Zone &amp; Goal-Line Usage
                 </th>
                 <th colSpan={4} className="border-r border-[#23262E] px-3 py-2 text-[#C4BFB6]">
                   Splits &amp; Environment
                 </th>
-                <th colSpan={4} className="border-r border-[#23262E] px-3 py-2 text-sky-300">
+                <th colSpan={4} className="border-r border-[#23262E] px-3 py-2 text-ion-white">
                   Rolling TDs/Game
                 </th>
-                <th colSpan={3} className="px-3 py-2 text-amber-300">
+                <th colSpan={3} className="px-3 py-2 text-caution">
                   Net Def vs Pos
                 </th>
               </tr>
@@ -478,7 +478,7 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
                     <td className="px-3 py-2.5">
                       <div className="font-semibold text-[#EDE8E0]">{row.name}</div>
                       {row.injuryStatus && (
-                        <span className="font-mono text-[10px] text-amber-300">
+                        <span className="font-mono text-[10px] text-caution">
                           {row.injuryStatus}
                         </span>
                       )}
@@ -529,8 +529,8 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
                         edge === null
                           ? "text-[#8F8A82]"
                           : edge >= 0
-                            ? "text-emerald-300"
-                            : "text-rose-300"
+                            ? "text-verify"
+                            : "text-alert"
                       }`}
                     >
                       {edge === null ? UNPRICED_DASH : `${edge >= 0 ? "+" : ""}${edge.toFixed(1)}%`}

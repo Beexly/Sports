@@ -8,7 +8,7 @@ import { SnapCountsBoard } from "@/components/nfl/snap-counts-board";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "NFL Snap Counts & Per-Snap Efficiency | Galaxy Sports Edge",
+  title: { absolute: "NFL Snap Counts & Per-Snap Efficiency | Galaxy Sports Edge" },
   description:
     "2026 NFL offensive snap counts across Season, Last 4, and Last Week windows with net snap share diff, fantasy points per snap, and usage per snap.",
   alternates: { canonical: "/fantasy/snaps" },
