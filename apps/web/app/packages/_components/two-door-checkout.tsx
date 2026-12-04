@@ -406,7 +406,7 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
               </span>
               <span className="mt-1 block text-xs leading-5 opacity-80">
                 {plan.id === "founding-monthly"
-                  ? "Live Price Gaps + Galaxy Picks + DK DFS"
+                  ? "Live Price Gaps + Galaxy Picks + Galaxy DFS"
                   : plan.id === "standard-monthly"
                     ? "Full Price Gaps + Correlated Slips + MME"
                     : "One-time through Playoffs - Full Season Access"}

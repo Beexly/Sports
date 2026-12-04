@@ -397,11 +397,11 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     postKickoff: {
       title: "Week 12 Sunday All-Access Bundle (Sunday Card + DFS + Every Pack)",
       description:
-        "Unlock every active Week 12 Sunday pack in one click, covering the Sunday Main Slate (Sun Nov 29 - Mon Nov 30) and MNF CAR @ TB: Props, Plus-Money Parlays, Defense/IDP, Anytime TDs, Kicking/1Q/1H, and full RedZone DFS. Black Friday DEN @ PIT has kicked off and is no longer covered. Verified record lives at /record.",
+        "Unlock every active Week 12 Sunday pack in one click, covering the Sunday Main Slate (Sun Nov 29 - Mon Nov 30) and MNF CAR @ TB: Props, Plus-Money Parlays, Defense/IDP, Anytime TDs, Kicking/1Q/1H, and full Galaxy DFS. Black Friday DEN @ PIT has kicked off and is no longer covered. Verified record lives at /record.",
       highlights: [
         "Active Week 12 Slate: Sunday Nov 29 Main (10 Games) + MNF CAR @ TB",
         "Every Pack Included: Main Lines, Skill/QB Props, 2-Leg Parlays, IDP, Anytime TD & 1Q/1H",
-        "Full RedZone DFS Included: Sunday Optimal Lineups + Core Pool",
+        "Full Galaxy DFS Included: Sunday Optimal Lineups + Core Pool",
       ],
     },
     includesProps: true,

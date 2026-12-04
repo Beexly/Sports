@@ -526,7 +526,7 @@ export async function getStage5GateStatus(
       source: "none",
       checkoutEnabled: false,
       reason:
-        "No official single-slate play cleared all five Galaxy checks yet. Sitting out protects your bankroll while Live Price Gaps and Pro tools stay open.",
+        "No official single-slate play cleared our five-stage Galaxy check yet. Sitting out protects your bankroll while Live Price Gaps and Pro tools stay open.",
       evaluatedAt,
     };
   } catch {
