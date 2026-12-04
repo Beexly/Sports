@@ -61,7 +61,7 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
           </span>
           <nav
             className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto whitespace-nowrap py-1.5 text-[11px] uppercase tracking-[0.1em] sm:gap-7"
-            aria-label="Desks"
+            aria-label="This week’s packs"
           >
             {FIVE_REVENUE_PILLARS.map((pillar) => (
               <a
