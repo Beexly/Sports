@@ -443,7 +443,8 @@ def test_scanner_wires_v59_flex_dp_and_crc_sheaf_h1_for_nba() -> None:
             "updated_at": fresh_iso,
         }
     }
-    board = build_ev_opportunities(
+    # Without >= 3 external venues, scanner must NOT fabricate a 2-node tree
+    board_2node = build_ev_opportunities(
         pp_rows,
         [],
         pinnacle_lookup=pinnacle_lookup,
@@ -453,6 +454,28 @@ def test_scanner_wires_v59_flex_dp_and_crc_sheaf_h1_for_nba() -> None:
         min_ev_5flex_pct=3.0,
         nba_excluded_players=set(),
     )
+    assert len(board_2node["edges"]) == 1
+    assert board_2node["edges"][0]["sheaf_consistency_class"] == "INSUFFICIENT_VENUES_LT_3"
+    assert board_2node["edges"][0]["sheaf_h1_dim"] == 0
+
+    # With >= 3 real venues (Pinnacle + DraftKings_42648 + ActionNetwork + Kalshi), real Sheaf H^1 runs
+    board = build_ev_opportunities(
+        pp_rows,
+        [],
+        pinnacle_lookup=pinnacle_lookup,
+        now=now,
+        require_fresh_minutes=15,
+        sharp_only=True,
+        min_ev_5flex_pct=3.0,
+        nba_excluded_players=set(),
+        nba_venue_probs={
+            "NYK": {
+                "DraftKings_42648": 0.562,
+                "ActionNetwork": 0.555,
+                "Kalshi": 0.558,
+            }
+        },
+    )
     assert len(board["edges"]) == 1
     edge = board["edges"][0]
     assert edge["flex_dp_mode"] == "PUSH_VOID_DOWNGRADE"
@@ -460,6 +483,8 @@ def test_scanner_wires_v59_flex_dp_and_crc_sheaf_h1_for_nba() -> None:
     assert "exact_5flex_slip_roi_pct" in edge
     assert "exact_6flex_slip_roi_pct" in edge
     assert edge["push_or_reboot_downgrade_prob"] > 0.05
+    assert edge["sheaf_venues_count"] >= 3
+    assert edge["sheaf_h1_dim"] >= 1
     assert edge["sheaf_consistency_class"] in {
         "consistent",
         "statistical",

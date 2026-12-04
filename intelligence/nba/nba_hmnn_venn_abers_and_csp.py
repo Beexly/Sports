@@ -251,7 +251,7 @@ def offset_logit_fuse(
     weight: float = 0.20,
     *,
     b0: float = 0.0,
-    max_weight: float = 0.45,
+    max_weight: float = 0.28,
     df_eff_kappa: float = 1.0,
     lineup_confirmed: bool = True,
     injury_divergence_threshold: float = 0.65,
@@ -262,6 +262,7 @@ def offset_logit_fuse(
     Ends the 22.4% divergence quarantine blowup by fusing shrunk causal
     residuals onto the Shin-devigged market logit rather than unanchored replacement:
       logit(p_fused) = b0 + logit(p_market_shin) + w_eff * (logit(p_model_cal) - logit(p_market_shin))
+    Enforces max_weight <= 0.28 (market_weight >= 0.72).
     """
     pm = float(p_market_shin)
     pd = float(p_model_cal)
@@ -270,7 +271,7 @@ def offset_logit_fuse(
     if not (math.isfinite(pd) and 0.0 <= pd <= 1.0):
         raise ValueError(f"p_model_cal must lie in [0.0, 1.0], got {p_model_cal!r}.")
 
-    cap = min(0.45, max(0.0, float(max_weight)))
+    cap = min(0.28, max(0.0, float(max_weight)))
     kappa = max(0.0, min(1.0, float(df_eff_kappa)))
     w_req = max(0.0, min(cap, float(weight) * kappa))
 
@@ -301,6 +302,7 @@ def offset_logit_fuse(
         "delta_logit": round(delta_logit, 8),
         "w_requested": round(w_req, 8),
         "w_eff": round(w_eff, 8),
+        "market_weight": round(1.0 - w_eff, 8),
         "df_eff_kappa": round(kappa, 8),
         "b0": round(float(b0), 8),
         "max_weight_cap": round(cap, 8),

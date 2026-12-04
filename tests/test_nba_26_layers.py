@@ -539,3 +539,30 @@ def test_paired_hfa_formula_neutral_court_and_slate_date_bitemporal() -> None:
     sk_early = fit_causal_arena_scorekeeper_bias("2026-11-15", slate_date="2026-11-15")
     assert sk_early["max_game_date"] < "2026-11-15"
 
+
+def test_l04_dynamic_paired_hfa_and_l25_oob_sink_fix() -> None:
+    pkt_early = build_nba_26_layer_context_packet(
+        away_team="DEN",
+        home_team="PHI",
+        tipoff_utc="2025-02-02T00:00:00Z",
+        as_of="2025-02-01T20:00:00Z",
+    )
+    pkt_late = build_nba_26_layer_context_packet(
+        away_team="DEN",
+        home_team="PHI",
+        tipoff_utc="2026-12-03T00:00:00Z",
+        as_of="2026-12-02T20:00:00Z",
+    )
+    l04_early = pkt_early["layers"]["L04_nba_paired_hfa_and_series_rematch"]["signals"]
+    l04_late = pkt_late["layers"]["L04_nba_paired_hfa_and_series_rematch"]["signals"]
+    assert l04_early["paired_hfa_recomputed_dynamically"] is True
+    assert l04_late["paired_hfa_recomputed_dynamically"] is True
+    assert l04_early["paired_hfa_causal_slate_cutoff"] == "2025-02-01"
+    assert l04_late["paired_hfa_causal_slate_cutoff"] == "2026-12-02"
+    assert l04_early["pair_sample_n"] < l04_late["pair_sample_n"]
+
+    l12_late = pkt_late["layers"]["L12_nba_rim_protection_and_glass_geometry"]["signals"]
+    l25_late = pkt_late["layers"]["L25_nba_80_rules_interactions_and_treecomp"]["signals"]
+    if l12_late["oob_rebound_sink_rate"] > 0.0:
+        assert l25_late["includes_team_oob_reb_sink"] is False
+

@@ -109,8 +109,8 @@ def test_modern_nba_physics_calibration_pace_ortg_total(sample_sim: dict) -> Non
     assert abs(MODERN_NBA_PACE - 99.5) < 1e-6
     assert abs(MODERN_NBA_ORTG - 114.8) < 1e-6
 
-    # 1. Sample packet (with Embiid OUT) lands in modern NBA total band [222.0, 236.0]
-    assert 222.0 <= sample_sim["expected_total"] <= 236.0
+    # 1. Sample packet (with Embiid OUT, unshifted 112.0 ORtg) lands in modern NBA total band [218.0, 236.0]
+    assert 218.0 <= sample_sim["expected_total"] <= 236.0
     tw = sample_sim["team_world_arrays"]
     mean_poss_h = float(np.mean(tw["home_poss"]))
     mean_poss_a = float(np.mean(tw["away_poss"]))
@@ -289,4 +289,66 @@ def test_board_builder_consumes_true_vectors_directly(sample_sim: dict) -> None:
         seed=20261204,
     )
     assert board["filipe_conservation_audit"]["passed"] is True
-    assert board["player_props"]["prop_families_count"] == 20
+    assert board["player_props"]["prop_families_count"] == 21
+
+
+def test_no_era_shift_two_sided_l25_and_unbiased_first_basket() -> None:
+    from intelligence.nba.props.nba_conserved_360_board_builder import NBA_PROP_FAMILIES
+
+    assert "1H_PTS" in NBA_PROP_FAMILIES
+    sim_src = SIM_PATH.read_text(encoding="ascii")
+    assert "era_shift" not in sim_src, "era_shift hack must be deleted from simulator"
+
+    def _base_pkt(h_adj: float = 0.0, a_adj: float = 0.0) -> dict:
+        return {
+            "game_id": "WAVE5_PHYSICS_TEST",
+            "home_team": "BOS",
+            "away_team": "OKC",
+            "as_of": "2026-12-04T12:00:00Z",
+            "kickoff_utc": "2026-12-05T00:00:00Z",
+            "layers": {
+                "L01_nba_schedule_and_tipoff": {"signals": {"home_is_b2b": False, "away_is_b2b": False, "home_tip_win_prob": 0.50}},
+                "L02_nba_pace_and_four_factors_prior": {"signals": {"expected_game_pace": 99.5, "league_avg_pace": 99.5}},
+                "L03_nba_net_rating_and_lrapm": {
+                    "signals": {
+                        "home_ortg_adj": 114.8,
+                        "home_drtg_adj": 114.8,
+                        "away_ortg_adj": 114.8,
+                        "away_drtg_adj": 114.8,
+                    }
+                },
+                "L25_nba_80_rules_interactions_and_treecomp": {
+                    "signals": {
+                        "home_rules_80_net_firewall_adjustment": h_adj,
+                        "away_rules_80_net_firewall_adjustment": a_adj,
+                    }
+                },
+            },
+        }
+
+    rosters = _synthetic_healthy_rosters()
+    sim_neutral = simulate_nba_game_10k_worlds(
+        _base_pkt(0.0, 0.0),
+        stage0_truth={},
+        rosters=rosters,
+        n_worlds=2000,
+        seed=20261204,
+        enforce_allowlist=False,
+    )
+    sim_away_boost = simulate_nba_game_10k_worlds(
+        _base_pkt(0.0, 2.0),
+        stage0_truth={},
+        rosters=rosters,
+        n_worlds=2000,
+        seed=20261204,
+        enforce_allowlist=False,
+    )
+    assert sim_away_boost["expected_away_pts"] > sim_neutral["expected_away_pts"] + 0.5
+    assert abs(sim_away_boost["expected_home_pts"] - sim_neutral["expected_home_pts"]) < 0.3
+
+    # FIRST_BASKET symmetry on identical rosters and 50/50 tipoff
+    fb_home = sum(float(np.sum(p["FIRST_BASKET"])) for p in sim_neutral["player_world_arrays"]["home"].values())
+    fb_away = sum(float(np.sum(p["FIRST_BASKET"])) for p in sim_neutral["player_world_arrays"]["away"].values())
+    fb_tot = fb_home + fb_away
+    assert fb_tot > 0.0
+    assert abs((fb_home / fb_tot) - 0.50) < 0.06, f"FIRST_BASKET home bias detected: {fb_home}/{fb_tot}"

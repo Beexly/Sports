@@ -126,7 +126,9 @@ def build_master_module_accountability_ledger(
         repo_root / "intelligence" / "gse_unified_sovereign_engine.py",
         repo_root / "scripts" / "ops" / "nba_connected_game_workflow.py",
         repo_root / "scripts" / "ops" / "run_nba_pretipoff_consistency_gate.py",
-        *[repo_root / rel for rel in NBA_WAVE0_3_MODULES],
+        repo_root / "scripts" / "ops" / "gse_ev_pickem_scanner.py",
+        repo_root / "intelligence" / "nba" / "dfs" / "nba_dk_classic_and_showdown_optimizer.py",
+        repo_root / "scripts" / "ops" / "capture_nba_pinnacle_closing_and_settle.py",
     ]
     mcp_entrypoints = [repo_root / "intelligence" / "mcp" / "gse_intelligence_mcp_server.py"]
 
