@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  GA4_DEFAULT_MEASUREMENT_ID,
+  resolveGa4MeasurementId,
   shouldEnableCopilotKitTelemetry,
   shouldRenderCloudflareAnalytics,
+  shouldRenderGa4Analytics,
   shouldRenderMicrosoftClarity,
   shouldRenderPostHogAnalytics,
 } from "@/lib/analytics/provider-gating";
@@ -100,6 +103,23 @@ describe("analytics provider gating (OP-004)", () => {
     it("enables telemetry only when neither opt-out flag is set", () => {
       expect(shouldEnableCopilotKitTelemetry(undefined, undefined)).toBe(true);
       expect(shouldEnableCopilotKitTelemetry("false", "false")).toBe(true);
+    });
+  });
+
+  describe("shouldRenderGa4Analytics (G-X3K91S6GFJ alongside PostHog)", () => {
+    it("defaults to GA4 measurement ID G-X3K91S6GFJ when env is unset", () => {
+      expect(GA4_DEFAULT_MEASUREMENT_ID).toBe("G-X3K91S6GFJ");
+      expect(resolveGa4MeasurementId(undefined)).toBe("G-X3K91S6GFJ");
+      expect(resolveGa4MeasurementId("  ")).toBe("G-X3K91S6GFJ");
+      expect(resolveGa4MeasurementId(" G-CUSTOM123 ")).toBe("G-CUSTOM123");
+    });
+
+    it("renders when measurement ID is present unless analytics is explicitly opted out", () => {
+      expect(shouldRenderGa4Analytics(undefined, "G-X3K91S6GFJ")).toBe(true);
+      expect(shouldRenderGa4Analytics("true", "G-X3K91S6GFJ")).toBe(true);
+      expect(shouldRenderGa4Analytics("false", "G-X3K91S6GFJ")).toBe(false);
+      expect(shouldRenderGa4Analytics("false", "G-X3K91S6GFJ")).toBe(false);
+      expect(shouldRenderGa4Analytics(undefined, "")).toBe(false);
     });
   });
 });

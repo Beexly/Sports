@@ -1,0 +1,5 @@
+{"id":"learned-win-01","category":"environment","rule":"Always run node node_modules/typescript/bin/tsc --noEmit in addition to tsx --test because tsx strips types and masks TS18048/TS2532 under noUncheckedIndexedAccess."}
+{"id":"learned-win-02","category":"security","rule":"Enforce WAL zero-length tail rejection (length == 0 -> fail closed with damaged=True) because crc32(b'') evaluates to 0 and zeroed preallocated tails otherwise emit phantom empty records."}
+{"id":"learned-win-03","category":"clean_room","rule":"Articulated safety bounds (validate_joint_envelope) must explicitly reject non-finite NaN/Inf floats before range comparisons, which otherwise evaluate False fail-open."}
+{"id":"learned-win-04","category":"money_path","rule":"Hybrid SQL/Parquet write guards must check min_season < active_season rather than max_season < active_season to block multi-season writes touching historical archives."}
+{"id":"learned-win-05","category":"tooling","rule":"Always pass --files to hybrid_code_review_gate.mjs, run gsi-research pytest inside its repo root CWD, and keep CPU-timed benchmarks isolated from parallel Vitest runs."}

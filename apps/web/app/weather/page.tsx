@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/ui/footer";
 import { Nav } from "@/components/ui/nav";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import { loadNflGameWeather, type VenueWeather } from "@/lib/weather/game-weather";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +41,18 @@ export default async function WeatherPage(): Promise<JSX.Element> {
               Real conditions, not a pick.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
+              <TrackedCheckoutLink
+                href="/packages?utm_source=site-weather&utm_medium=internal&utm_campaign=sticky-upsell"
+                surface="weather_sticky_hero"
+                packageSlug="sunday-full-slate-pack"
+                packageName="Sunday Credit-Back Slate"
+                plan="credit-back"
+                price={39}
+                ctaLabel="weather_sticky_packages_cta"
+                className="inline-flex min-h-11 items-center justify-center bg-plasma px-5 py-3 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-plasma-ink transition-opacity hover:opacity-90"
+              >
+                Explore Member Packs -&gt;
+              </TrackedCheckoutLink>
               <Link href="/board" className="btn-primary min-h-11 px-5 py-3">See today&apos;s board</Link>
               <Link href="/api/weather/game" className="inline-flex min-h-11 items-center justify-center rounded-ds-sm border border-mineral px-5 py-3 text-sm font-semibold text-ion hover:border-orbital-cyan hover:text-ion-white">View as JSON</Link>
               <Link href="/data" className="inline-flex min-h-11 items-center justify-center rounded-ds-sm border border-mineral px-5 py-3 text-sm font-semibold text-ion hover:border-orbital-cyan hover:text-ion-white">How we source data</Link>

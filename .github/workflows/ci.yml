@@ -97,6 +97,8 @@ jobs:
         run: npm run lint
 
       - name: Type check
+        env:
+          NODE_OPTIONS: "--max-old-space-size=6144"
         run: npm run typecheck
 
       - name: Setup Python for workspace bridge tests
@@ -150,6 +152,9 @@ jobs:
       # pins drifted. This step is what makes it real.
       - name: Run the MIND falsification suite (node:test, not collected by vitest)
         run: node --import tsx --test packages/prediction-engine/src/reasoning/__tests__/mind-reasoning.mutation-v2.spec.ts
+
+      - name: Run the NFL node:test suites (not collected by vitest)
+        run: node --import tsx --test packages/prediction-engine/src/nfl/*.node.test.ts
 
       # THE GAP CLOSURE LEDGER. Every status in reconciliation/gap_closures.json is
       # RE-DERIVED from a mechanical probe on every run -- a grep, a file check, an

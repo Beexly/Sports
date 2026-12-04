@@ -22,6 +22,7 @@ import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 import {
   capturePostHogEvent,
   capturePostHogFunnelEvent,
+  capturePostHogMoneyEvent,
 } from "@/lib/telemetry/posthog-client";
 
 type CheckoutState = "idle" | "loading" | "error";
@@ -30,7 +31,10 @@ function useWhopCheckout() {
   const [state, setState] = useState<CheckoutState>("idle");
   const [message, setMessage] = useState<string | null>(null);
 
-  async function startCheckout(payload: Record<string, unknown>) {
+  async function startCheckout(
+    payload: Record<string, unknown>,
+    telemetryMeta: { packageName?: string; price?: number; week?: number } = {},
+  ) {
     setState("loading");
     setMessage(null);
     const pkgSlug = typeof payload.packageSlug === "string" ? payload.packageSlug : "unknown";
@@ -39,6 +43,15 @@ function useWhopCheckout() {
       surface: "packages_card",
       package_slug: pkgSlug,
       plan: planId,
+      credit_back: payload.creditBack === true,
+    });
+    capturePostHogMoneyEvent("checkout_started", {
+      surface: "packages_card",
+      package_name: telemetryMeta.packageName ?? pkgSlug,
+      package_slug: pkgSlug,
+      plan: planId,
+      ...(typeof telemetryMeta.price === "number" ? { price: telemetryMeta.price } : {}),
+      ...(typeof telemetryMeta.week === "number" ? { week: telemetryMeta.week } : {}),
       credit_back: payload.creditBack === true,
     });
     capturePostHogEvent("checkout_cta_clicked", {
@@ -287,7 +300,10 @@ export function SingleSlateCard({
             type="button"
             disabled={!checkoutOpen || state === "loading"}
             onClick={() =>
-              startCheckout({ packageSlug: offer.slug, creditBack: tier === "credit-back" })
+              startCheckout(
+                { packageSlug: offer.slug, creditBack: tier === "credit-back" },
+                { packageName: offer.title, price: priceCents / 100 },
+              )
             }
             className={`mt-4 w-full px-5 py-3.5 font-numerals text-sm uppercase tracking-[0.18em] transition-colors ${
               checkoutOpen
@@ -365,7 +381,10 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
                   plan: plan.id,
                   price_cents: plan.priceCents,
                 });
-                startCheckout({ packageSlug: "season-membership", plan: plan.id });
+                startCheckout(
+                  { packageSlug: "season-membership", plan: plan.id },
+                  { packageName: plan.id, price: plan.priceCents / 100 },
+                );
               }}
               className={`border px-4 py-4 text-left transition-colors ${
                 enabled

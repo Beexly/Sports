@@ -7,6 +7,7 @@ import { logEntitlementFailClosed } from "@/lib/entitlement-observability";
 import { resolveAuthRedirect } from "@/lib/auth/callback-url-guard";
 import { SITE_URL } from "@/lib/seo/site-url";
 import { requireProductionEnvUnlessSkipped } from "@/lib/config/require-env";
+import { capturePostHogServerEvent } from "@/lib/telemetry/posthog-server";
 
 export type UserRole = "USER" | "ADMIN";
 
@@ -200,6 +201,19 @@ const config: NextAuthConfig = {
           : ((token.role as UserRole | undefined) ?? "USER");
       }
       return session;
+    },
+  },
+  events: {
+    async createUser({ user }) {
+      void capturePostHogServerEvent("member_signup", user.id ?? "", {
+        provider: "google",
+      });
+    },
+    async signIn({ user, account, isNewUser }) {
+      void capturePostHogServerEvent("member_login", user.id ?? "", {
+        provider: account?.provider ?? "google",
+        is_new_user: Boolean(isNewUser),
+      });
     },
   },
   pages: { signIn: "/auth/signin", error: "/auth/error" },

@@ -17,6 +17,7 @@ import {
   recordPurchaseLedgerEntry,
   revokePurchaseLedgerAccess,
 } from "@/lib/packages/purchase-ledger";
+import { capturePostHogServerEvent } from "@/lib/telemetry/posthog-server";
 
 export async function POST(req: Request): Promise<NextResponse> {
   const rawBody = await req.text();
@@ -65,6 +66,8 @@ export async function POST(req: Request): Promise<NextResponse> {
     extractedUserId ||
     (email ? email.trim().toLowerCase() : null) ||
     String(data.id ?? envelope.id);
+  // Keep PostHog distinct_id strictly PII-free (never use buyer email).
+  const posthogDistinctId = extractedUserId || String(data.id ?? envelope.id);
   const rawSlug =
     (typeof metadata.gse_pack_slug === "string" ? metadata.gse_pack_slug : null) ??
     (planId ? WHOP_PLAN_ID_TO_PACK_SLUG[planId] ?? null : null) ??
@@ -119,13 +122,14 @@ export async function POST(req: Request): Promise<NextResponse> {
     const defaultAmountCents =
       packageSlug === "season-membership" ? 14900 : mappedTier === "ELITE" ? 7900 : 3900;
     const amountCents = Number(data.amount ?? data.final_amount ?? defaultAmountCents) || defaultAmountCents;
+    const currency = String(data.currency || "usd");
     await recordPurchaseLedgerEntry({
       sessionId: String(data.id || envelope.id),
       packageSlug,
       customerEmail: email ? email.trim().toLowerCase() : null,
       userId,
       amountCents,
-      currency: String(data.currency || "usd"),
+      currency,
       metadata: {
         provider: "whop_v2",
         whopEventId: envelope.id,
@@ -134,6 +138,21 @@ export async function POST(req: Request): Promise<NextResponse> {
         discordSyncAction: "ADD_ROLE",
       },
     });
+    await capturePostHogServerEvent(
+      "checkout_completed",
+      posthogDistinctId,
+      {
+        provider: "whop_v2",
+        packageSlug,
+        package_slug: packageSlug,
+        tier: mappedTier,
+        amount_cents: amountCents,
+        amount_usd: Number((amountCents / 100).toFixed(2)),
+        currency,
+        event_type: envelope.type,
+        event_id: envelope.id,
+      },
+    );
     if (email) {
       await db.user
         .findFirst({ where: { email: email.trim().toLowerCase() }, select: { id: true } })
@@ -174,6 +193,12 @@ export async function POST(req: Request): Promise<NextResponse> {
     nextStatus = "CANCELED";
     REVOKED_USERS.add(userId);
     await revokePurchaseLedgerAccess({ email, userId, sessionId: typeof data.id === "string" ? data.id : null });
+    await capturePostHogServerEvent("membership_revoked", posthogDistinctId, {
+      provider: "whop_v2",
+      status: nextStatus,
+      event_type: envelope.type,
+      event_id: envelope.id,
+    });
     DISCORD_ROLE_SYNC_QUEUE.push({
       userId,
       action: "REMOVE_ROLE",
@@ -197,6 +222,12 @@ export async function POST(req: Request): Promise<NextResponse> {
     nextStatus = "REVOKED";
     REVOKED_USERS.add(userId);
     await revokePurchaseLedgerAccess({ email, userId, sessionId: typeof data.id === "string" ? data.id : null });
+    await capturePostHogServerEvent("membership_revoked", posthogDistinctId, {
+      provider: "whop_v2",
+      status: nextStatus,
+      event_type: envelope.type,
+      event_id: envelope.id,
+    });
     DISCORD_ROLE_SYNC_QUEUE.push({
       userId,
       action: "REMOVE_ROLE",

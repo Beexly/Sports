@@ -1,0 +1,59 @@
+name: NBA Daily Slate Refresh
+
+on:
+  schedule:
+    # Awake hours only (08:30-12:30 UTC sleep window excluded)
+    - cron: "0 14,18,22,2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nba-daily-slate-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-nba-daily-slate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Neon Sleep Window Guard (08:30-12:30 UTC)
+        id: sleep_guard
+        shell: bash
+        run: |
+          UTC_HM="$(date -u +%H%M)"
+          UTC_INT="$((10#$UTC_HM))"
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Skipping job inside Neon sleep window (UTC=${UTC_HM}, window=0830-1230)."
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+              exit 1
+            fi
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repository
+        if: steps.sleep_guard.outputs.skip != 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        if: steps.sleep_guard.outputs.skip != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        if: steps.sleep_guard.outputs.skip != 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas pyarrow scipy scikit-learn lightgbm xgboost catboost jsonschema pymupdf beautifulsoup4 requests duckdb pulp "psycopg[binary]"
+
+      - name: Refresh and Publish NBA Daily Slate to Neon
+        if: steps.sleep_guard.outputs.skip != 'true'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/ops/publish_nba_slate_to_neon.py --refresh-local

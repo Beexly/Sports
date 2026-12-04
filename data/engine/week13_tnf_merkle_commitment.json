@@ -1,0 +1,53 @@
+{
+  "schema": "gse_merkle_slate_commitment_v1",
+  "slateKey": "w13_tnf_kc_la_sniper",
+  "frozenAtUtc": "2026-12-03T23:37:13Z",
+  "committed_count": 5,
+  "merkle_root": "01dd4ff80facdd3d3cfc3d7adb0b4836def1393dd1bc0ed1c56caefb75eb0b47",
+  "leaves": [
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_main_1",
+      "canonicalPayload": "2026_13_KC_LA|SPREAD|Spread KC -1.5|-1.5|106|STRONG_PLAY|2026-12-04T01:15:00Z",
+      "contentHash": "6f6c5c8cdba1b34cf7a74e1f6aae2871f7c692e799dda9ca73a7acbb78b5cff4",
+      "frozenAt": "2026-12-03T23:37:13Z",
+      "kickoffAt": "2026-12-04T01:15:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_main_5",
+      "canonicalPayload": "2026_13_KC_LA|MONEYLINE|Moneyline KC|None|-108|A+|2026-12-04T01:15:00Z",
+      "contentHash": "8f2d90a850fa077c6c4f9baddf3e23b8646c64e455034b4da63efea5e9dbadf4",
+      "frozenAt": "2026-12-03T23:37:13Z",
+      "kickoffAt": "2026-12-04T01:15:00Z",
+      "grade": "A+"
+    },
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_prop_3",
+      "canonicalPayload": "2026_13_KC_LA|Patrick Mahomes Rushing Yards O/U|Patrick Mahomes Rushing Yards O/U Under 10.5|10.5|-109|STRONG_PLAY|2026-12-04T01:15:00Z",
+      "contentHash": "8f2db7e31041ef2dbddae239507a40748a6b939531e3385ef3a4b85554762637",
+      "frozenAt": "2026-12-03T23:37:13Z",
+      "kickoffAt": "2026-12-04T01:15:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_prop_4",
+      "canonicalPayload": "2026_13_KC_LA|Tutu Atwell Receiving Yards O/U|Tutu Atwell Receiving Yards O/U Over 7.5|7.5|-112|STRONG_PLAY|2026-12-04T01:15:00Z",
+      "contentHash": "54bbf15945203d904102a4308c23635e4dc137b27e1eb7ecb810a8a4a8119565",
+      "frozenAt": "2026-12-03T23:37:13Z",
+      "kickoffAt": "2026-12-04T01:15:00Z",
+      "grade": "STRONG_PLAY"
+    },
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_prop_5",
+      "canonicalPayload": "2026_13_KC_LA|Emmett Johnson Receiving Yards O/U|Emmett Johnson Receiving Yards O/U Over 15.5|15.5|-112|STRONG_PLAY|2026-12-04T01:15:00Z",
+      "contentHash": "d3dd9a4a5085e745b48c409e7b00109bbd7896761bb1e7dff86bad0030d8e5f2",
+      "frozenAt": "2026-12-03T23:37:13Z",
+      "kickoffAt": "2026-12-04T01:15:00Z",
+      "grade": "STRONG_PLAY"
+    }
+  ],
+  "targets": {
+    "neon_configured": false,
+    "r2_configured": false
+  }
+}

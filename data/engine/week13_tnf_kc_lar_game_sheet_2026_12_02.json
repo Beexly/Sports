@@ -1,0 +1,39 @@
+{
+  "schema": "gse_week13_tnf_game_sheet_v1",
+  "generated_at_cst": "2026-12-01 23:59:00 CST",
+  "game_id": "2026_13_KC_LA",
+  "matchup": "KC @ LAR",
+  "away_team": "KC",
+  "home_team": "LA",
+  "kickoff_date": "2026-12-03",
+  "kickoff_time_et": "20:15",
+  "venue": {
+    "stadium": "SoFi Stadium",
+    "roof": "dome",
+    "is_dome": true,
+    "weather_physics_delta": {
+      "passEpaDelta": 0,
+      "expectedTotalPointsDelta": 0,
+      "fgMakeProbDeltaOver45Yd": 0,
+      "rushProeShift": 0,
+      "weatherUncertaintyBandMph": 0,
+      "bookmakerFeaturesCount": 0
+    }
+  },
+  "market_status": {
+    "status": "UNPRICED_PENDING_LIVE_PREGAME_ODDS",
+    "decision": "PASS",
+    "publishAllowed": false,
+    "reason": "No live pre-kickoff bookmaker consensus odds, official TNF Wednesday injury report, or 5-stage connected dossier executed yet for Week 13 TNF; failing closed per Class B conjunction gate."
+  },
+  "public_preview_copy": {
+    "headline": "Thursday Night Spotlight: Kansas City at Los Angeles under the SoFi roof",
+    "tactical_summary": "Playing indoors at SoFi Stadium removes wind and precipitation volatility from both kicking and deep passing efficiency, shifting focus cleanly onto trench pass-rush survival rates, red-zone execution, and short-week play-calling script adaptation.",
+    "paywall_status": "PREVIEW_ONLY_NO_UNREDACTED_PICKS"
+  },
+  "verified_sources": [
+    "nflreadpy.load_schedules([2026]) week 13",
+    "packages/prediction-engine/src/nfl/omega-v56-shadow4-fusion.ts#computeOpenMeteoEnvironmentalPhysics",
+    "Downloads/gse_2026_nfl_postgame_delta_2026_12_01_post_mnf_week12.xlsx"
+  ]
+}

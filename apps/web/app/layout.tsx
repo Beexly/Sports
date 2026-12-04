@@ -21,7 +21,9 @@ import { PostHogClientInit } from "@/components/observability/PostHogClientInit"
 import { AdSenseLoader } from "@/components/observability/AdSenseLoader";
 import { SpeculationRules } from "@/components/navigation/speculation-rules";
 import {
+  resolveGa4MeasurementId,
   shouldRenderCloudflareAnalytics,
+  shouldRenderGa4Analytics,
   shouldRenderMicrosoftClarity,
 } from "@/lib/analytics/provider-gating";
 
@@ -88,7 +90,7 @@ export const viewport: Viewport = {
 
 // SITE_URL is the single canonical base (lib/seo/site-url.ts): NEXT_PUBLIC_APP_URL
 // when set, else the www host. metadataBase + per-page canonicals resolve off it.
-const ORG_HANDLE = "@GalaxySportsAI";
+const ORG_HANDLE = "@GalaxySportsHQ";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -200,6 +202,10 @@ export default function RootLayout({
   // headlines + the wordmark alias (--f-cond -> --f-display, --f-word). Every
   // other family token derives from --f-body in styles/design-tokens.css.
   const fontVariables = `${bodyFont.variable} ${displayFont.variable}`;
+  const ga4MeasurementId = resolveGa4MeasurementId(
+    process.env["NEXT_PUBLIC_GA4_MEASUREMENT_ID"] ??
+      process.env["NEXT_PUBLIC_GA_MEASUREMENT_ID"],
+  );
 
   return (
     <html lang="en" className={`scroll-smooth ${fontVariables}`}>
@@ -281,6 +287,25 @@ export default function RootLayout({
                 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
               })(window,document,"clarity","script","${process.env["NEXT_PUBLIC_CLARITY_PROJECT_ID"]}");`}
           </Script>
+        )}
+
+        {shouldRenderGa4Analytics(
+          process.env["NEXT_PUBLIC_ANALYTICS_ENABLED"],
+          ga4MeasurementId,
+        ) && (
+          <>
+            <Script
+              id="ga4-gtag-src"
+              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4MeasurementId)}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-gtag-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${ga4MeasurementId}');`}
+            </Script>
+          </>
         )}
 
         {/* PostHog (WP-5): posthog-js with person_profiles="identified_only",

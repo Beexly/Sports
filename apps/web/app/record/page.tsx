@@ -13,6 +13,7 @@ import { loadVerifiedWeek12SovereignSlate } from "@/lib/slate/sovereign-week12-l
 import { buildConversionSocialMetadata } from "@/lib/conversion/page-social-metadata";
 import { loadThreeLedgerEpochs } from "@/lib/proof/three-ledger-epochs";
 import { ThreeLedgerEpochPanel } from "@/components/proof/three-ledger-epoch-panel";
+import { ExternalVerifiersPanel } from "@/components/proof/external-verifiers-panel";
 import { WEEK12_MNF_FINAL_SCORELINE } from "@/lib/nfl-postgame/public-feed";
 
 export const dynamic = "force-dynamic";
@@ -211,6 +212,9 @@ export default function RecordPage(): JSX.Element {
             />
           </div>
         </section>
+
+        {/* External third-party monitors & leaderboards (renders null until URLs are configured) */}
+        <ExternalVerifiersPanel />
 
         {/* Methodology */}
         <section className="mt-12 surface-card p-6 sm:p-8">

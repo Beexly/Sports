@@ -18,11 +18,14 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { createRouteFunnelTracker } from "@/lib/analytics/posthog-config";
+import { captureAndPersistAttribution } from "@/lib/analytics/utm-attribution";
 import {
+  capturePostHogEvent,
   capturePostHogFunnelEvent,
   initPostHogClient,
   identifyPostHogUser,
   postHogClientInitialized,
+  registerPostHogSuperPropertiesOnce,
   resetPostHogIdentity,
 } from "@/lib/telemetry/posthog-client";
 
@@ -49,9 +52,16 @@ export function PostHogClientInit(): null {
 
   useEffect(() => {
     const live = initPostHogClient();
+    const syncAttribution = () => {
+      const attr = captureAndPersistAttribution();
+      if (attr && (live || postHogClientInitialized())) {
+        registerPostHogSuperPropertiesOnce(attr);
+      }
+    };
     const syncCurrentLocation = () => {
       if (typeof window === "undefined") return;
       if (!live && !postHogClientInitialized()) return;
+      syncAttribution();
       trackerRef.current.onRouteChange(
         window.location.pathname || "/",
         window.location.search || "",
@@ -68,6 +78,10 @@ export function PostHogClientInit(): null {
     if (typeof window === "undefined") return;
     const live = postHogClientInitialized() || initPostHogClient();
     if (!live) return;
+    const attr = captureAndPersistAttribution();
+    if (attr) {
+      registerPostHogSuperPropertiesOnce(attr);
+    }
     trackerRef.current.onRouteChange(
       pathname || window.location.pathname || "/",
       window.location.search || "",
@@ -113,6 +127,12 @@ export function PostHogClientInit(): null {
         identifyPostHogUser(user.id, {
           role: user.role ?? undefined,
         });
+        if (!previousUserId) {
+          capturePostHogEvent("member_login", {
+            role: user.role ?? "USER",
+            source: "session_sync",
+          });
+        }
         sessionStorage.setItem(identityStorageKey, user.id);
       } catch {
         // The session endpoint is best-effort for analytics and must not affect auth.

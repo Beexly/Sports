@@ -22,10 +22,10 @@ const gate = verifiedLedger.official.gate;
 /** Artifact generation date, YYYY-MM-DD. */
 export const PUBLIC_RECORD_AS_OF = verifiedLedger.generatedAt.slice(0, 10);
 
-/** "79-46-0" -- counts only. */
+/** "38-13-1" -- counts only. */
 export const PUBLIC_RECORD_COUNTS = formatWlp(verifiedLedger.official.wlp);
 
-/** "+81.47u" -- signed units at flat 1u staking. */
+/** "+22.85u" -- signed units at flat 1u staking. */
 export const PUBLIC_RECORD_UNITS = formatUnits(verifiedLedger.official.units.total);
 
 /** "53/200" -- CLV-backed settled plays against the calibration gate. */
@@ -33,8 +33,8 @@ export const PUBLIC_CALIBRATION_PROGRESS = `${gate.clvBackedSettled}/${gate.targ
 
 /**
  * One line, no percentage, gate state included.
- * Example: "79-46-0 +81.47u verified - win rate locked until 200 CLV-backed
- * settled plays (53/200) - as of 2026-11-13".
+ * Example: "38-13-1 +22.85u verified - win rate locked until 200 CLV-backed
+ * settled plays (53/200) - as of 2026-12-03".
  */
 export const PUBLIC_RECORD_LINE = `${PUBLIC_RECORD_COUNTS} ${PUBLIC_RECORD_UNITS} verified - win rate locked until ${gate.target} CLV-backed settled plays (${PUBLIC_CALIBRATION_PROGRESS}) - as of ${PUBLIC_RECORD_AS_OF}`;
 
@@ -55,10 +55,10 @@ const flat1uMinus110Total =
     (verifiedLedger.official.wlp.wins * (100 / 110) - verifiedLedger.official.wlp.losses) * 100
   ) / 100;
 
-/** Normalized flat 1u -110 equivalent units (+25.82u on 79-46-0) alongside stake-weighted units. */
+/** Normalized flat 1u -110 equivalent units (+21.55u on 38-13-1) alongside stake-weighted units. */
 export const PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS = formatUnits(flat1uMinus110Total);
 
-/** Ratio of stake-weighted official units to 1u flat -110 equivalent units ("3.16"). */
+/** Ratio of stake-weighted official units to 1u flat -110 equivalent units ("1.06"). */
 export const PUBLIC_RECORD_SIZING_MULTIPLIER = (
   verifiedLedger.official.units.total / Math.max(0.01, flat1uMinus110Total)
 ).toFixed(2);

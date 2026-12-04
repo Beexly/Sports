@@ -26,22 +26,28 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Enforce Neon sleep-window guard (08:30-12:30 UTC)
+        id: sleep_guard
+        shell: bash
         run: |
           UTC_HM="$(date -u +%H%M)"
           UTC_INT=$((10#$UTC_HM))
           if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
             echo "Blocked: current UTC time ($UTC_HM) falls inside Neon sleep window (08:30-12:30 UTC)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
             if [ "${{ github.event_name }}" = "schedule" ]; then
               exit 0
             fi
             exit 1
           fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
 
       - name: Checkout repository
+        if: steps.sleep_guard.outputs.skip != 'true'
         uses: actions/checkout@v4
 
       - name: Validate target URL (fail-closed domain pin)
         id: validate_target
+        if: steps.sleep_guard.outputs.skip != 'true'
         env:
           INPUT_URL: ${{ github.event.inputs.target_url }}
         run: |
@@ -54,17 +60,20 @@ jobs:
           echo "target_url=$TARGET_URL" >> "$GITHUB_OUTPUT"
 
       - name: Set up Go for pinned ProjectDiscovery Katana and Nuclei
+        if: steps.sleep_guard.outputs.skip != 'true'
         uses: actions/setup-go@v5
         with:
           go-version: "1.23"
 
       - name: Install pinned Katana and Nuclei (MIT)
+        if: steps.sleep_guard.outputs.skip != 'true'
         run: |
           go install -v github.com/projectdiscovery/katana/cmd/katana@v1.1.2
           go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@v3.8.0
           echo "$HOME/go/bin" >> "$GITHUB_PATH"
 
       - name: Crawl target with Katana (rate-limited, non-destructive)
+        if: steps.sleep_guard.outputs.skip != 'true'
         env:
           TARGET_URL: ${{ steps.validate_target.outputs.target_url }}
         run: |
@@ -77,11 +86,12 @@ jobs:
           head -n 50 katana_urls.txt
 
       - name: Run pinned Nuclei non-destructive scan (MIT, v3.8.0)
+        if: steps.sleep_guard.outputs.skip != 'true'
         run: |
           nuclei -l katana_urls.txt -t http/misconfiguration,http/exposures,ssl,dns,http/technologies -etags dos,fuzz,intrusive,bruteforce -rl 15 -c 5 -nc -silent -se nuclei_report.sarif -jsonl -o nuclei_report.jsonl
 
       - name: Upload SARIF and JSON audit artifacts
-        if: always()
+        if: steps.sleep_guard.outputs.skip != 'true' && always()
         uses: actions/upload-artifact@v4
         with:
           name: self-site-security-audit-report

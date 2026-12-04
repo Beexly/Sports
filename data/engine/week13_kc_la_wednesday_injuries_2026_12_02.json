@@ -1,0 +1,1246 @@
+{
+  "schema": "gse_wednesday_health_snapshot_v1",
+  "event_id": "401873096",
+  "matchup": "KC @ LA",
+  "fetched_at_utc": "2026-12-03T04:30:48Z",
+  "espn_summary_injuries": {
+    "KC": [
+      {
+        "name": "Joshua Ezeudu",
+        "pos": "G",
+        "status": "Questionable",
+        "injury": "Foot",
+        "detail": "Not Specified",
+        "fantasy_status": "QUESTIONABLE",
+        "date": "2026-12-03T02:54Z"
+      },
+      {
+        "name": "Peter Woods",
+        "pos": "DT",
+        "status": "Questionable",
+        "injury": "Ankle",
+        "detail": "Not Specified",
+        "fantasy_status": "QUESTIONABLE",
+        "date": "2026-12-03T02:52Z"
+      },
+      {
+        "name": "Jaylon Moore",
+        "pos": "OT",
+        "status": "Out",
+        "injury": "Ankle",
+        "detail": "Not Specified",
+        "fantasy_status": "OUT",
+        "date": "2026-12-03T02:45Z"
+      },
+      {
+        "name": "Trey Smith",
+        "pos": "G",
+        "status": "Out",
+        "injury": "Ankle",
+        "detail": "Sprain",
+        "fantasy_status": "OUT",
+        "date": "2026-12-03T02:40Z"
+      },
+      {
+        "name": "Omarr Norman-Lott",
+        "pos": "DT",
+        "status": "Out",
+        "injury": "Knee",
+        "detail": "Not Specified",
+        "fantasy_status": "OUT",
+        "date": "2026-12-03T02:40Z"
+      }
+    ],
+    "LA": [
+      {
+        "name": "Coleman Shelton",
+        "pos": "C",
+        "status": "Out",
+        "injury": "Hamstring",
+        "detail": "Not Specified",
+        "fantasy_status": "OUT",
+        "date": "2026-12-03T02:50Z"
+      },
+      {
+        "name": "Bill Murray",
+        "pos": "G",
+        "status": "Injured Reserve",
+        "injury": "Achilles",
+        "detail": "Not Specified",
+        "fantasy_status": "IR",
+        "date": "2026-11-29T01:39Z"
+      },
+      {
+        "name": "Davis Allen",
+        "pos": "TE",
+        "status": "Injured Reserve",
+        "injury": "Ankle",
+        "detail": "Sprain",
+        "fantasy_status": "IR",
+        "date": "2026-11-28T20:47Z"
+      },
+      {
+        "name": "Davante Adams",
+        "pos": "WR",
+        "status": "Injured Reserve",
+        "injury": "Hamstring",
+        "detail": "Surgery",
+        "fantasy_status": "IR",
+        "date": "2026-11-28T16:40Z"
+      },
+      {
+        "name": "Terrance Ferguson",
+        "pos": "TE",
+        "status": "Injured Reserve",
+        "injury": "Ankle",
+        "detail": "Surgery",
+        "fantasy_status": "IR",
+        "date": "2026-11-23T19:35Z"
+      }
+    ]
+  },
+  "practice_report_overlay": {
+    "away": [
+      {
+        "name": "Jalen Royals",
+        "pos": "WR",
+        "status": "DNP",
+        "injury": "Ankle"
+      },
+      {
+        "name": "Trey Smith",
+        "pos": "G",
+        "status": "DNP",
+        "injury": "Ankle"
+      },
+      {
+        "name": "Jaylon Moore",
+        "pos": "T",
+        "status": "Limited",
+        "injury": "Ankle"
+      },
+      {
+        "name": "Joshua Ezeudu",
+        "pos": "G",
+        "status": "Limited",
+        "injury": "Foot"
+      }
+    ],
+    "home": [
+      {
+        "name": "Coleman Shelton",
+        "pos": "C",
+        "status": "DNP",
+        "injury": "Hamstring"
+      },
+      {
+        "name": "Tyler Higbee",
+        "pos": "TE",
+        "status": "Limited",
+        "injury": "Chest"
+      },
+      {
+        "name": "Kyren Williams",
+        "pos": "RB",
+        "status": "Limited",
+        "injury": "Toe"
+      },
+      {
+        "name": "Myles Garrett",
+        "pos": "LB",
+        "status": "Limited",
+        "injury": "Knee"
+      }
+    ]
+  },
+  "paid_payroll_on_field": {
+    "away_pct": 88.0,
+    "home_pct": 81.0
+  },
+  "game_info": {
+    "venue": {
+      "id": "7065",
+      "guid": "08c7d61d-9771-3b5b-ba66-80a2297ba4a8",
+      "fullName": "SoFi Stadium",
+      "address": {
+        "city": "Inglewood",
+        "state": "CA",
+        "zipCode": "90301",
+        "country": "USA"
+      },
+      "grass": false,
+      "images": [
+        {
+          "href": "https://a.espncdn.com/i/venues/nfl/day/7065.jpg",
+          "width": 2000,
+          "height": 1125,
+          "alt": "",
+          "rel": [
+            "full",
+            "day"
+          ]
+        },
+        {
+          "href": "https://a.espncdn.com/i/venues/nfl/day/interior/7065.jpg",
+          "width": 2000,
+          "height": 1125,
+          "alt": "",
+          "rel": [
+            "full",
+            "day",
+            "interior"
+          ]
+        }
+      ]
+    },
+    "weather": {
+      "temperature": 66,
+      "highTemperature": 66,
+      "lowTemperature": 66,
+      "conditionId": "36",
+      "gust": 7,
+      "precipitation": 47,
+      "link": {
+        "language": "en-US",
+        "rel": [
+          "90301"
+        ],
+        "href": "http://www.accuweather.com/en/us/sofi-stadium-ca/90301/hourly-weather-forecast/209205_poi?day=2&hbhhour=17&lang=en-us",
+        "text": "Weather",
+        "shortText": "Weather",
+        "isExternal": true,
+        "isPremium": false
+      }
+    }
+  },
+  "last_five_games": [
+    {
+      "displayOrder": 2,
+      "team": {
+        "id": "14",
+        "uid": "s:20~l:28~t:14",
+        "displayName": "Los Angeles Rams",
+        "abbreviation": "LAR",
+        "links": [
+          {
+            "href": "https://www.espn.com/nfl/team/_/name/lar/los-angeles-rams",
+            "text": "Clubhouse"
+          },
+          {
+            "href": "https://www.espn.com/nfl/team/schedule/_/name/lar",
+            "text": "Schedule"
+          }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "default"
+            ],
+            "lastUpdated": "2026-04-24T14:36Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lar.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "dark"
+            ],
+            "lastUpdated": "2026-04-24T14:27Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lar.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "scoreboard"
+            ],
+            "lastUpdated": "2026-04-24T14:36Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lar.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "scoreboard",
+              "dark"
+            ],
+            "lastUpdated": "2026-04-24T14:27Z"
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": "401873021",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/game/_/gameId/401873021/rams-raiders",
+              "text": "Gamecast"
+            }
+          ],
+          "week": 7,
+          "atVs": "@",
+          "gameDate": "2026-10-25T20:25Z",
+          "score": "35-21",
+          "homeTeamId": "13",
+          "awayTeamId": "14",
+          "homeTeamScore": "21",
+          "awayTeamScore": "35",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "opponent": {
+            "id": "13",
+            "uid": "s:20~l:28~t:13",
+            "displayName": "Las Vegas Raiders",
+            "abbreviation": "LV",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/team/_/name/lv/las-vegas-raiders",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/nfl/team/schedule/_/name/lv",
+                "text": "Schedule"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-09-22T22:51Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lv.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:59Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ],
+                "lastUpdated": "2024-06-25T18:51Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lv.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:59Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+          "leagueName": "National Football League",
+          "leagueAbbreviation": "NFL"
+        },
+        {
+          "id": "401873032",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/game/_/gameId/401873032/chargers-rams",
+              "text": "Gamecast"
+            }
+          ],
+          "week": 8,
+          "atVs": "vs",
+          "gameDate": "2026-11-01T21:05Z",
+          "score": "24-9",
+          "homeTeamId": "14",
+          "awayTeamId": "24",
+          "homeTeamScore": "24",
+          "awayTeamScore": "9",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "opponent": {
+            "id": "24",
+            "uid": "s:20~l:28~t:24",
+            "displayName": "Los Angeles Chargers",
+            "abbreviation": "LAC",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/team/_/name/lac/los-angeles-chargers",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/nfl/team/schedule/_/name/lac",
+                "text": "Schedule"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-06-25T18:52Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/lac.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:52Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ],
+                "lastUpdated": "2024-06-25T18:51Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/lac.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:52Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png",
+          "leagueName": "National Football League",
+          "leagueAbbreviation": "NFL"
+        },
+        {
+          "id": "401873043",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/game/_/gameId/401873043/rams-commanders",
+              "text": "Gamecast"
+            }
+          ],
+          "week": 9,
+          "atVs": "@",
+          "gameDate": "2026-11-08T18:00Z",
+          "score": "20-13",
+          "homeTeamId": "28",
+          "awayTeamId": "14",
+          "homeTeamScore": "13",
+          "awayTeamScore": "20",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "opponent": {
+            "id": "28",
+            "uid": "s:20~l:28~t:28",
+            "displayName": "Washington Commanders",
+            "abbreviation": "WSH",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/team/_/name/wsh/washington-commanders",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/nfl/team/schedule/_/name/wsh",
+                "text": "Schedule"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-06-25T18:58Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/wsh.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2022-11-17T18:02Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ],
+                "lastUpdated": "2024-06-25T18:58Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/wsh.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:58Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+          "leagueName": "National Football League",
+          "leagueAbbreviation": "NFL"
+        },
+        {
+          "id": "401873061",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/game/_/gameId/401873061/rams-cardinals",
+              "text": "Gamecast"
+            }
+          ],
+          "week": 10,
+          "atVs": "@",
+          "gameDate": "2026-11-15T21:05Z",
+          "score": "34-6",
+          "homeTeamId": "22",
+          "awayTeamId": "14",
+          "homeTeamScore": "6",
+          "awayTeamScore": "34",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "opponent": {
+            "id": "22",
+            "uid": "s:20~l:28~t:22",
+            "displayName": "Arizona Cardinals",
+            "abbreviation": "ARI",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/team/_/name/ari/arizona-cardinals",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/nfl/team/schedule/_/name/ari",
+                "text": "Schedule"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-06-25T18:43Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/ari.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:43Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ],
+                "lastUpdated": "2024-06-25T18:44Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/ari.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:43Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+          "leagueName": "National Football League",
+          "leagueAbbreviation": "NFL"
+        },
+        {
+          "id": "401873079",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/game/_/gameId/401873079/packers-rams",
+              "text": "Gamecast"
+            }
+          ],
+          "week": 12,
+          "atVs": "vs",
+          "gameDate": "2026-11-26T01:00Z",
+          "score": "26-13",
+          "homeTeamId": "14",
+          "awayTeamId": "9",
+          "homeTeamScore": "26",
+          "awayTeamScore": "13",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "opponent": {
+            "id": "9",
+            "uid": "s:20~l:28~t:9",
+            "displayName": "Green Bay Packers",
+            "abbreviation": "GB",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/team/_/name/gb/green-bay-packers",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/nfl/team/schedule/_/name/gb",
+                "text": "Schedule"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-10-28T18:22Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/gb.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:49Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ],
+                "lastUpdated": "2024-06-25T18:49Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/gb.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:49Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
+          "leagueName": "National Football League",
+          "leagueAbbreviation": "NFL"
+        }
+      ]
+    },
+    {
+      "displayOrder": 1,
+      "team": {
+        "id": "12",
+        "uid": "s:20~l:28~t:12",
+        "displayName": "Kansas City Chiefs",
+        "abbreviation": "KC",
+        "links": [
+          {
+            "href": "https://www.espn.com/nfl/team/_/name/kc/kansas-city-chiefs",
+            "text": "Clubhouse"
+          },
+          {
+            "href": "https://www.espn.com/nfl/team/schedule/_/name/kc",
+            "text": "Schedule"
+          }
+        ],
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+        "logos": [
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "default"
+            ],
+            "lastUpdated": "2024-06-25T18:51Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/kc.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "dark"
+            ],
+            "lastUpdated": "2024-06-25T18:51Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/kc.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "scoreboard"
+            ],
+            "lastUpdated": "2024-06-25T18:51Z"
+          },
+          {
+            "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/kc.png",
+            "width": 500,
+            "height": 500,
+            "alt": "",
+            "rel": [
+              "full",
+              "scoreboard",
+              "dark"
+            ],
+            "lastUpdated": "2024-06-25T18:51Z"
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": "401873033",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/game/_/gameId/401873033/chiefs-broncos",
+              "text": "Gamecast"
+            }
+          ],
+          "week": 8,
+          "atVs": "@",
+          "gameDate": "2026-11-01T21:25Z",
+          "score": "28-24",
+          "homeTeamId": "7",
+          "awayTeamId": "12",
+          "homeTeamScore": "28",
+          "awayTeamScore": "24",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "L",
+          "opponent": {
+            "id": "7",
+            "uid": "s:20~l:28~t:7",
+            "displayName": "Denver Broncos",
+            "abbreviation": "DEN",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/team/_/name/den/denver-broncos",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/nfl/team/schedule/_/name/den",
+                "text": "Schedule"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-06-25T18:48Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/den.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:59Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ],
+                "lastUpdated": "2024-06-25T18:48Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/den.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:59Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+          "leagueName": "National Football League",
+          "leagueAbbreviation": "NFL"
+        },
+        {
+          "id": "401873045",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/game/_/gameId/401873045/jets-chiefs",
+              "text": "Gamecast"
+            }
+          ],
+          "week": 9,
+          "atVs": "vs",
+          "gameDate": "2026-11-08T18:00Z",
+          "score": "35-12",
+          "homeTeamId": "12",
+          "awayTeamId": "20",
+          "homeTeamScore": "35",
+          "awayTeamScore": "12",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "leagueName": "National Football League",
+          "leagueAbbreviation": "NFL",
+          "opponent": {
+            "id": "20",
+            "uid": "s:20~l:28~t:20",
+            "displayName": "New York Jets",
+            "abbreviation": "NYJ",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/team/_/name/nyj/new-york-jets",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/nfl/team/schedule/_/name/nyj",
+                "text": "Schedule"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-06-25T18:55Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/nyj.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:59Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyj.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ],
+                "lastUpdated": "2024-07-02T15:08Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/nyj.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ],
+                "lastUpdated": "2024-07-02T15:09Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+        },
+        {
+          "id": "401873058",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/game/_/gameId/401873058/chiefs-falcons",
+              "text": "Gamecast"
+            }
+          ],
+          "week": 10,
+          "atVs": "@",
+          "gameDate": "2026-11-15T18:00Z",
+          "score": "35-13",
+          "homeTeamId": "1",
+          "awayTeamId": "12",
+          "homeTeamScore": "13",
+          "awayTeamScore": "35",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "leagueName": "National Football League",
+          "leagueAbbreviation": "NFL",
+          "opponent": {
+            "id": "1",
+            "uid": "s:20~l:28~t:1",
+            "displayName": "Atlanta Falcons",
+            "abbreviation": "ATL",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/team/_/name/atl/atlanta-falcons",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/nfl/team/schedule/_/name/atl",
+                "text": "Schedule"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-06-25T18:44Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/atl.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:44Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/atl.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ],
+                "lastUpdated": "2024-06-25T18:44Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/atl.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:44Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png"
+        },
+        {
+          "id": "401873067",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/game/_/gameId/401873067/cardinals-chiefs",
+              "text": "Gamecast"
+            }
+          ],
+          "week": 11,
+          "atVs": "vs",
+          "gameDate": "2026-11-22T18:00Z",
+          "score": "34-7",
+          "homeTeamId": "12",
+          "awayTeamId": "22",
+          "homeTeamScore": "34",
+          "awayTeamScore": "7",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "W",
+          "opponent": {
+            "id": "22",
+            "uid": "s:20~l:28~t:22",
+            "displayName": "Arizona Cardinals",
+            "abbreviation": "ARI",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/team/_/name/ari/arizona-cardinals",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/nfl/team/schedule/_/name/ari",
+                "text": "Schedule"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-06-25T18:43Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/ari.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:43Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ],
+                "lastUpdated": "2024-06-25T18:44Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/ari.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:43Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png",
+          "leagueName": "National Football League",
+          "leagueAbbreviation": "NFL"
+        },
+        {
+          "id": "401873082",
+          "links": [
+            {
+              "href": "https://www.espn.com/nfl/game/_/gameId/401873082/chiefs-bills",
+              "text": "Gamecast"
+            }
+          ],
+          "week": 12,
+          "atVs": "@",
+          "gameDate": "2026-11-27T01:20Z",
+          "score": "13-10",
+          "homeTeamId": "2",
+          "awayTeamId": "12",
+          "homeTeamScore": "13",
+          "awayTeamScore": "10",
+          "homeAggregateScore": "0",
+          "awayAggregateScore": "0",
+          "homeShootoutScore": "0",
+          "awayShootoutScore": "0",
+          "gameResult": "L",
+          "opponent": {
+            "id": "2",
+            "uid": "s:20~l:28~t:2",
+            "displayName": "Buffalo Bills",
+            "abbreviation": "BUF",
+            "links": [
+              {
+                "href": "https://www.espn.com/nfl/team/_/name/buf/buffalo-bills",
+                "text": "Clubhouse"
+              },
+              {
+                "href": "https://www.espn.com/nfl/team/schedule/_/name/buf",
+                "text": "Schedule"
+              }
+            ],
+            "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+            "logos": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-06-25T18:45Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/buf.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:45Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard"
+                ],
+                "lastUpdated": "2024-06-25T18:45Z"
+              },
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/scoreboard/buf.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "scoreboard",
+                  "dark"
+                ],
+                "lastUpdated": "2024-06-25T18:45Z"
+              }
+            ]
+          },
+          "opponentLogo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+          "leagueName": "National Football League",
+          "leagueAbbreviation": "NFL"
+        }
+      ]
+    }
+  ]
+}

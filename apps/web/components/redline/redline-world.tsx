@@ -25,6 +25,7 @@ import {
 import { PaywallRevealCard } from "@/components/packages/paywall-reveal-card";
 import { STAGE0_VERIFIED_DFS_CORE_POOL } from "@/lib/engine/engine-live-bridge";
 import { capturePostHogEvent } from "@/lib/telemetry/posthog-client";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import "./redline-world.css";
 
 type Panel = "packs" | "compare" | "board" | "detail" | "purchase" | "dfs" | "slate" | null;
@@ -439,7 +440,7 @@ export function RedlineWorld({
                   })
                 }
               >
-                Credit-Back Sunday · $39 (SHARP20)
+                Credit-Back Sunday · $39
               </a>
               <Link
                 href="/packages"
@@ -497,7 +498,7 @@ export function RedlineWorld({
               <div>
                 <p className="plate-kicker">REDZONE STOREFRONT · PUBLIC LEDGER {LEDGER_LINE} · {ACTIVE_SLATE_META.slateLabel.toUpperCase()}</p>
                 <h1>Pick your gate.</h1>
-                <p className="plate-deck">Week 12 Sunday Main Slate (Sun Nov 29) &amp; MNF CAR @ TB - unlock in one click via Whop or pick a full-slate bundle below.</p>
+                <p className="plate-deck">{ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) - unlock in one click via Whop or pick a full-slate bundle below.</p>
               </div>
               <div className="overhead-quick-links">
                 <button type="button" className="plate-ghost" onClick={() => setPanel("dfs")}>Preview DFS Lineups &amp; Pool</button>
@@ -525,16 +526,14 @@ export function RedlineWorld({
                 marginBottom: 14,
               }}
             >
-              <a
+              <TrackedCheckoutLink
                 href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
-                onClick={() =>
-                  capturePostHogEvent("checkout_cta_clicked", {
-                    surface: "redline_plate_c",
-                    package_slug: "sunday-full-slate-pack",
-                    plan: "credit-back",
-                    cta_label: "credit_back_sunday_39_sharp20",
-                  })
-                }
+                surface="redline_plate_c"
+                packageSlug="sunday-full-slate-pack"
+                packageName="Sunday Credit-Back Slate"
+                plan="credit-back"
+                price={39}
+                ctaLabel="credit_back_sunday_39"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -549,8 +548,8 @@ export function RedlineWorld({
                   textDecoration: "none",
                 }}
               >
-                Unlock Sunday Credit-Back · $39 (SHARP20 -&gt; $31.20) -&gt;
-              </a>
+                Unlock Sunday Credit-Back · $39 -&gt;
+              </TrackedCheckoutLink>
               <a
                 href="/packages#sunday-full-slate-pack"
                 onClick={() =>
@@ -576,16 +575,14 @@ export function RedlineWorld({
               >
                 Active Slate Packs &amp; Gate -&gt;
               </a>
-              <a
+              <TrackedCheckoutLink
                 href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
-                onClick={() =>
-                  capturePostHogEvent("checkout_cta_clicked", {
-                    surface: "redline_plate_c",
-                    package_slug: "season-membership",
-                    plan: "founding-monthly",
-                    cta_label: "pro_founding_39_mo",
-                  })
-                }
+                surface="redline_plate_c"
+                packageSlug="season-membership"
+                packageName="GSE Pro Founding"
+                plan="founding-monthly"
+                price={39}
+                ctaLabel="pro_founding_39_mo"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -602,7 +599,7 @@ export function RedlineWorld({
                 }}
               >
                 GSE Pro Founding · $39/mo (NFL + Live /ev) -&gt;
-              </a>
+              </TrackedCheckoutLink>
             </div>
             <div className="gate-row">
               {activePacks.map((pack) => (

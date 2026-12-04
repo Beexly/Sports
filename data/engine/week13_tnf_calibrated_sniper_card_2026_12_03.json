@@ -1,0 +1,270 @@
+{
+  "schema": "gse_week13_tnf_calibrated_card_v1",
+  "generated_at_utc": "2026-12-03T23:37:13Z",
+  "slate_key": "w13_tnf_kc_la_sniper",
+  "walkforward_verified_positive": true,
+  "sniper_card": [
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_main_1",
+      "gameId": "2026_13_KC_LA",
+      "matchup": "KC@LA",
+      "market": "SPREAD",
+      "selection": "Spread KC -1.5",
+      "line": -1.5,
+      "american_odds": 106,
+      "opp_american_odds": -127,
+      "market_fair_prob": 0.463,
+      "price_source": "DraftKings_2Sided",
+      "grade": "STRONG_PLAY",
+      "tier": "STANDARD_TIER_B",
+      "confidence": "54/100",
+      "p_coach_sim": 0.5429,
+      "p_mean": 0.5429,
+      "edge": 0.0799,
+      "units": "0.75u",
+      "environment": "indoor_dome",
+      "kickoff_utc": "2026-12-04T01:15:00Z"
+    },
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_main_5",
+      "gameId": "2026_13_KC_LA",
+      "matchup": "KC@LA",
+      "market": "MONEYLINE",
+      "selection": "Moneyline KC",
+      "line": null,
+      "american_odds": -108,
+      "opp_american_odds": -110,
+      "market_fair_prob": 0.4977,
+      "price_source": "DraftKings_2Sided",
+      "grade": "A+",
+      "tier": "STANDARD_TIER_B",
+      "confidence": "60/100",
+      "p_coach_sim": 0.5985,
+      "p_mean": 0.5985,
+      "edge": 0.1008,
+      "units": "1.0u",
+      "environment": "indoor_dome",
+      "kickoff_utc": "2026-12-04T01:15:00Z"
+    },
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_prop_3",
+      "gameId": "2026_13_KC_LA",
+      "matchup": "KC@LA",
+      "market": "Patrick Mahomes Rushing Yards O/U",
+      "selection": "Patrick Mahomes Rushing Yards O/U Under 10.5",
+      "line": 10.5,
+      "american_odds": -109,
+      "opp_american_odds": -115,
+      "market_fair_prob": 0.4933,
+      "price_source": "DraftKings_2Sided",
+      "grade": "STRONG_PLAY",
+      "tier": "STANDARD_TIER_B",
+      "confidence": "67/100",
+      "p_coach_sim": 0.6716,
+      "p_mean": 0.6716,
+      "edge": 0.1782,
+      "units": "1.50u",
+      "environment": "indoor_dome",
+      "kickoff_utc": "2026-12-04T01:15:00Z"
+    },
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_prop_4",
+      "gameId": "2026_13_KC_LA",
+      "matchup": "KC@LA",
+      "market": "Tutu Atwell Receiving Yards O/U",
+      "selection": "Tutu Atwell Receiving Yards O/U Over 7.5",
+      "line": 7.5,
+      "american_odds": -112,
+      "opp_american_odds": -112,
+      "market_fair_prob": 0.5,
+      "price_source": "DraftKings_2Sided",
+      "grade": "STRONG_PLAY",
+      "tier": "STANDARD_TIER_B",
+      "confidence": "68/100",
+      "p_coach_sim": 0.68,
+      "p_mean": 0.68,
+      "edge": 0.18,
+      "units": "0.75u",
+      "environment": "indoor_dome",
+      "kickoff_utc": "2026-12-04T01:15:00Z"
+    },
+    {
+      "pickId": "w13_tnf_2026_13_kc_la_prop_5",
+      "gameId": "2026_13_KC_LA",
+      "matchup": "KC@LA",
+      "market": "Emmett Johnson Receiving Yards O/U",
+      "selection": "Emmett Johnson Receiving Yards O/U Over 15.5",
+      "line": 15.5,
+      "american_odds": -112,
+      "opp_american_odds": -112,
+      "market_fair_prob": 0.5,
+      "price_source": "DraftKings_2Sided",
+      "grade": "STRONG_PLAY",
+      "tier": "STANDARD_TIER_B",
+      "confidence": "66/100",
+      "p_coach_sim": 0.6619,
+      "p_mean": 0.6619,
+      "edge": 0.1619,
+      "units": "0.75u",
+      "environment": "indoor_dome",
+      "kickoff_utc": "2026-12-04T01:15:00Z"
+    }
+  ],
+  "started_historical_sniper_items": [],
+  "sgp_constructions": [
+    {
+      "id": "w13_sgp_1",
+      "title": "Chiefs Control + Kelce Chain-Mover Script",
+      "matchup": "KC@LA",
+      "marketOdds": "+291",
+      "fairOdds": "+291",
+      "confidence": "58/100",
+      "rationale": "Blended joint probability (1.52x correlation lift)",
+      "legs": [
+        {
+          "matchup": "KC@LA",
+          "selection": "Mahomes OVER 246.5 Pass Yds (0.504)",
+          "market": "SGP Leg",
+          "confidence": "58/100"
+        },
+        {
+          "matchup": "KC@LA",
+          "selection": "Kelce OVER 48.5 Rec Yds (0.605)",
+          "market": "SGP Leg",
+          "confidence": "58/100"
+        },
+        {
+          "matchup": "KC@LA",
+          "selection": "Chiefs ML (0.560)",
+          "market": "SGP Leg",
+          "confidence": "58/100"
+        }
+      ]
+    },
+    {
+      "id": "w13_sgp_2",
+      "title": "Rams Underdog Script + Corum Ground Control + Under",
+      "matchup": "KC@LA",
+      "marketOdds": "+707",
+      "fairOdds": "+707",
+      "confidence": "58/100",
+      "rationale": "Blended joint probability (1.43x correlation lift)",
+      "legs": [
+        {
+          "matchup": "KC@LA",
+          "selection": "Blake Corum OVER 70.5 Rush Yds (0.339)",
+          "market": "SGP Leg",
+          "confidence": "58/100"
+        },
+        {
+          "matchup": "KC@LA",
+          "selection": "Under 43.5 Total Pts (0.539)",
+          "market": "SGP Leg",
+          "confidence": "58/100"
+        },
+        {
+          "matchup": "KC@LA",
+          "selection": "Rams +1.5 (0.457)",
+          "market": "SGP Leg",
+          "confidence": "58/100"
+        }
+      ]
+    },
+    {
+      "id": "w13_sgp_3",
+      "title": "Trench Warfare Under Script (Myles Garrett Pressure + Low 1H)",
+      "matchup": "KC@LA",
+      "marketOdds": "+405",
+      "fairOdds": "+405",
+      "confidence": "58/100",
+      "rationale": "Blended joint probability (1.45x correlation lift)",
+      "legs": [
+        {
+          "matchup": "KC@LA",
+          "selection": "Myles Garrett OVER 0.75 Sacks (0.486)",
+          "market": "SGP Leg",
+          "confidence": "58/100"
+        },
+        {
+          "matchup": "KC@LA",
+          "selection": "1H Under 20.5 (0.506)",
+          "market": "SGP Leg",
+          "confidence": "58/100"
+        },
+        {
+          "matchup": "KC@LA",
+          "selection": "Full Game Under 43.5 (0.539)",
+          "market": "SGP Leg",
+          "confidence": "58/100"
+        }
+      ]
+    }
+  ],
+  "cross_game_parlays": [],
+  "props_360_summary": {
+    "totalProjections": 5,
+    "gamesCovered": 1,
+    "highlights": [
+      {
+        "matchup": "KC@LA",
+        "player": "Patrick Mahomes",
+        "team": "KC",
+        "position": "QB",
+        "market": "Passing Yards",
+        "rangeLow": 212.0,
+        "medianProjection": 247.0,
+        "rangeHigh": 283.0,
+        "matchupRead": "Clean indoor pocket inside SoFi Stadium",
+        "confidence": "62/100"
+      },
+      {
+        "matchup": "KC@LA",
+        "player": "Matthew Stafford",
+        "team": "LA",
+        "position": "QB",
+        "market": "Passing Yards",
+        "rangeLow": 184.0,
+        "medianProjection": 219.0,
+        "rangeHigh": 254.0,
+        "matchupRead": "Quick-rhythm distribution without top two wideouts",
+        "confidence": "62/100"
+      },
+      {
+        "matchup": "KC@LA",
+        "player": "Blake Corum",
+        "team": "LA",
+        "position": "RB",
+        "market": "Rushing Yards",
+        "rangeLow": 50.2,
+        "medianProjection": 62.6,
+        "rangeHigh": 76.9,
+        "matchupRead": "Lead backfield workload anchored inside red zone",
+        "confidence": "62/100"
+      },
+      {
+        "matchup": "KC@LA",
+        "player": "Justin Tucker",
+        "team": "KC",
+        "position": "PK",
+        "market": "Kicking Points",
+        "rangeLow": 5.0,
+        "medianProjection": 9.0,
+        "rangeHigh": 13.0,
+        "matchupRead": "Clean indoor dome kicking conditions",
+        "confidence": "62/100"
+      },
+      {
+        "matchup": "KC@LA",
+        "player": "Brandon McManus",
+        "team": "LA",
+        "position": "PK",
+        "market": "Kicking Points",
+        "rangeLow": 5.0,
+        "medianProjection": 9.0,
+        "rangeHigh": 12.0,
+        "matchupRead": "Multi-FG floor off sustained indoor drives",
+        "confidence": "62/100"
+      }
+    ]
+  }
+}

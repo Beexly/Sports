@@ -21,8 +21,10 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timedelta, timezone
+import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import sys
@@ -35,7 +37,9 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from intelligence.nba.calibration.nba_closing_line_distillation_and_fusion import (  # noqa: E402
+    CausalNbaLakeIndex,
     _compute_walsh_joshi_two_branch,
+    score_pinnacle_487_quote_causal_prob,
 )
 from intelligence.nba.nba_live_feeds import (  # noqa: E402
     devig_two_way_american,
@@ -57,6 +61,8 @@ MIN_LIVE_PINNACLE_487_PAPER_N = 150
 CLOSING_WINDOW_MIN_MINUTES = 1.0
 CLOSING_WINDOW_MAX_MINUTES = 15.0
 SETTLEMENT_UTC_TIME = "07:25"
+NEON_SLEEP_START_UTC_HM = 830
+NEON_SLEEP_END_UTC_HM = 1230
 
 
 def _parse_iso_utc(raw: Any) -> Optional[datetime]:
@@ -181,14 +187,20 @@ def extract_two_sided_pinnacle_487_closing_quotes(
     min_minutes: float = CLOSING_WINDOW_MIN_MINUTES,
     max_minutes: float = CLOSING_WINDOW_MAX_MINUTES,
     tipoff_by_matchup: Optional[Mapping[Any, str]] = None,
+    lake_index: Optional[CausalNbaLakeIndex] = None,
+    model_health: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Extract strictly two-sided Pinnacle 487 closing quotes in the T-15m..T-1m
-    pre-tipoff window, prioritizing REB & PTS player props alongside ML/spread/total.
+    pre-tipoff window, prioritizing REB & PTS player props alongside ML/spread/total,
+    and attach a strictly causal non-null p_model to every captured quote.
     """
     ref_now = now_utc or datetime.now(timezone.utc)
     if ref_now.tzinfo is None:
         ref_now = ref_now.replace(tzinfo=timezone.utc)
+
+    idx = lake_index if lake_index is not None else CausalNbaLakeIndex()
+    health_doc = model_health if model_health is not None else _load_model_health_metrics()
 
     captured_props: List[Dict[str, Any]] = []
     captured_games: List[Dict[str, Any]] = []
@@ -225,35 +237,40 @@ def extract_two_sided_pinnacle_487_closing_quotes(
         cat = to_ascii(row.get("category", ""))
         desc = to_ascii(row.get("description", ""))
         stat_family, priority_rank = classify_prop_priority(cat, desc)
-        captured_props.append(
-            {
-                "market_group": "player_prop",
-                "stat_family": stat_family,
-                "priority_rank": priority_rank,
-                "is_reb_or_pts_priority": stat_family in ("REB", "PTS"),
-                "matchup_id": row.get("matchup_id"),
-                "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
-                "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
-                "category": cat,
-                "description": desc,
-                "market_type": to_ascii(row.get("market_type", "")),
-                "tipoff_utc": tipoff_utc,
-                "cutoff_at": cutoff_at,
-                "minutes_to_tip": mins_to_tip,
-                "minutes_to_cutoff": mins_to_cutoff,
-                "side_a": to_ascii(row.get("side_a", "over")),
-                "side_b": to_ascii(row.get("side_b", "under")),
-                "points_a": row.get("points_a"),
-                "points_b": row.get("points_b"),
-                "price_a": row.get("price_a"),
-                "price_b": row.get("price_b"),
-                "fair_prob_a": devig["fair_prob_a"],
-                "fair_prob_b": devig["fair_prob_b"],
-                "overround": devig["overround"],
-                "pinnacle_487_priced": True,
-                "closing_window_t15_t1": bool(in_win),
-            }
+        prop_rec: Dict[str, Any] = {
+            "market_group": "player_prop",
+            "stat_family": stat_family,
+            "priority_rank": priority_rank,
+            "is_reb_or_pts_priority": stat_family in ("REB", "PTS"),
+            "matchup_id": row.get("matchup_id"),
+            "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
+            "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
+            "category": cat,
+            "description": desc,
+            "market_type": to_ascii(row.get("market_type", "")),
+            "tipoff_utc": tipoff_utc,
+            "cutoff_at": cutoff_at,
+            "minutes_to_tip": mins_to_tip,
+            "minutes_to_cutoff": mins_to_cutoff,
+            "side_a": to_ascii(row.get("side_a", "over")),
+            "side_b": to_ascii(row.get("side_b", "under")),
+            "points_a": row.get("points_a"),
+            "points_b": row.get("points_b"),
+            "price_a": row.get("price_a"),
+            "price_b": row.get("price_b"),
+            "fair_prob_a": devig["fair_prob_a"],
+            "fair_prob_b": devig["fair_prob_b"],
+            "overround": devig["overround"],
+            "pinnacle_487_priced": True,
+            "closing_window_t15_t1": bool(in_win),
+        }
+        scored = score_pinnacle_487_quote_causal_prob(
+            prop_rec, lake_index=idx, model_health=health_doc
         )
+        prop_rec["p_model"] = scored["p_model"]
+        prop_rec["delta_logit"] = scored["delta_logit"]
+        prop_rec["causal_feature_version"] = scored["causal_feature_version"]
+        captured_props.append(prop_rec)
 
     for row in pinnacle_payload.get("markets") or []:
         if not isinstance(row, Mapping):
@@ -287,34 +304,39 @@ def extract_two_sided_pinnacle_487_closing_quotes(
         if enforce_window and not in_win:
             skipped_outside_window += 1
             continue
-        captured_games.append(
-            {
-                "market_group": "game_line",
-                "stat_family": m_type.upper(),
-                "priority_rank": 2,
-                "is_reb_or_pts_priority": False,
-                "matchup_id": row.get("matchup_id"),
-                "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
-                "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
-                "market_type": m_type,
-                "period": row.get("period"),
-                "tipoff_utc": tipoff_utc,
-                "cutoff_at": cutoff_at,
-                "minutes_to_tip": mins_to_tip,
-                "minutes_to_cutoff": mins_to_cutoff,
-                "side_a": to_ascii(row.get("side_a", "")),
-                "side_b": to_ascii(row.get("side_b", "")),
-                "points_a": row.get("points_a"),
-                "points_b": row.get("points_b"),
-                "price_a": row.get("price_a"),
-                "price_b": row.get("price_b"),
-                "fair_prob_a": devig["fair_prob_a"],
-                "fair_prob_b": devig["fair_prob_b"],
-                "overround": devig["overround"],
-                "pinnacle_487_priced": True,
-                "closing_window_t15_t1": bool(in_win),
-            }
+        game_rec: Dict[str, Any] = {
+            "market_group": "game_line",
+            "stat_family": m_type.upper(),
+            "priority_rank": 2,
+            "is_reb_or_pts_priority": False,
+            "matchup_id": row.get("matchup_id"),
+            "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
+            "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
+            "market_type": m_type,
+            "period": row.get("period"),
+            "tipoff_utc": tipoff_utc,
+            "cutoff_at": cutoff_at,
+            "minutes_to_tip": mins_to_tip,
+            "minutes_to_cutoff": mins_to_cutoff,
+            "side_a": to_ascii(row.get("side_a", "")),
+            "side_b": to_ascii(row.get("side_b", "")),
+            "points_a": row.get("points_a"),
+            "points_b": row.get("points_b"),
+            "price_a": row.get("price_a"),
+            "price_b": row.get("price_b"),
+            "fair_prob_a": devig["fair_prob_a"],
+            "fair_prob_b": devig["fair_prob_b"],
+            "overround": devig["overround"],
+            "pinnacle_487_priced": True,
+            "closing_window_t15_t1": bool(in_win),
+        }
+        scored = score_pinnacle_487_quote_causal_prob(
+            game_rec, lake_index=idx, model_health=health_doc
         )
+        game_rec["p_model"] = scored["p_model"]
+        game_rec["delta_logit"] = scored["delta_logit"]
+        game_rec["causal_feature_version"] = scored["causal_feature_version"]
+        captured_games.append(game_rec)
 
     captured_props.sort(
         key=lambda r: (
@@ -401,6 +423,304 @@ def _build_dry_run_pinnacle_payload(now_utc: datetime) -> Dict[str, Any]:
     }
 
 
+def is_in_neon_sleep_window(now_utc: Optional[datetime] = None) -> bool:
+    """Enforce Neon sleep-window guard (08:30-12:30 UTC -> skip DB calls)."""
+    ref = now_utc or datetime.now(timezone.utc)
+    if ref.tzinfo is None:
+        ref = ref.replace(tzinfo=timezone.utc)
+    else:
+        ref = ref.astimezone(timezone.utc)
+    hm = ref.hour * 100 + ref.minute
+    return NEON_SLEEP_START_UTC_HM <= hm < NEON_SLEEP_END_UTC_HM
+
+
+def _connect_neon(database_url: Optional[str] = None) -> Tuple[Any, Optional[str]]:
+    db_url = (database_url if database_url is not None else os.environ.get("DATABASE_URL", "")).strip()
+    if not db_url:
+        return None, "DATABASE_URL_UNSET"
+    try:
+        import psycopg  # type: ignore[import-not-found]
+
+        return psycopg.connect(db_url, connect_timeout=10), None
+    except ImportError as imp_exc:
+        _ = imp_exc
+    try:
+        import psycopg2  # type: ignore[import-not-found]
+
+        return psycopg2.connect(db_url, connect_timeout=10), None
+    except ImportError:
+        return None, "PSYCOPG_UNAVAILABLE"
+    except Exception as exc:
+        return None, f"NEON_CONNECT_ERROR:{type(exc).__name__}"
+
+
+def _derive_slate_date(row: Mapping[str, Any], fallback_utc: datetime) -> str:
+    tip_dt = _parse_iso_utc(row.get("tipoff_utc") or row.get("cutoff_at")) or fallback_utc
+    return (tip_dt - timedelta(hours=5)).strftime("%Y-%m-%d")
+
+
+def _snapshot_dedupe_key(row: Mapping[str, Any]) -> Tuple[str, str, str, str, str, str, str, str]:
+    pts = row.get("points_a")
+    pts_str = f"{float(pts):.3f}" if pts is not None else ""
+    return (
+        str(row.get("market_group", "")),
+        str(row.get("stat_family", "")).upper(),
+        str(row.get("matchup_id") or ""),
+        str(row.get("away_team", "")),
+        str(row.get("home_team", "")),
+        str(row.get("description", "")),
+        str(row.get("side_a", "")).lower(),
+        pts_str,
+    )
+
+
+def _row_to_neon_snapshot_tuple(row: Mapping[str, Any], captured_at: datetime) -> Tuple[Any, ...]:
+    slate_date = _derive_slate_date(row, captured_at)
+    away = to_ascii(row.get("away_team", "")).strip()
+    home = to_ascii(row.get("home_team", "")).strip()
+    matchup = f"{away}@{home}" if (away and home) else str(row.get("matchup_id") or "NBA")
+    matchup = matchup[:24]
+    game_id = str(row.get("matchup_id") or matchup)[:64]
+    prop_family = to_ascii(row.get("stat_family") or row.get("market_type") or "OTHER").upper()[:24]
+    is_game_line = str(row.get("market_group", "")) == "game_line"
+    player_name = matchup if is_game_line else (to_ascii(row.get("description") or matchup) or matchup)
+    canonical_name = (
+        matchup.lower()
+        if is_game_line
+        else (_extract_player_name_from_desc(player_name) or player_name.lower())
+    )
+    period = str(row.get("period") if row.get("period") is not None else "FULL")[:16]
+    side = to_ascii(row.get("side_a") or "")[:16]
+    line = float(row["points_a"]) if row.get("points_a") is not None else 0.0
+    pa = row.get("price_a")
+    pb = row.get("price_b")
+    amer_a = int(round(float(pa))) if pa is not None and math.isfinite(float(pa)) else None
+    amer_b = int(round(float(pb))) if pb is not None and math.isfinite(float(pb)) else None
+    fair_p = float(row["fair_prob_a"]) if row.get("fair_prob_a") is not None else None
+    p_model = float(row["p_model"]) if row.get("p_model") is not None else None
+    raw_key = f"{slate_date}|{game_id}|{prop_family}|{canonical_name}|{side}|{line:.3f}"
+    snap_id = "p487_" + hashlib.sha256(raw_key.encode("ascii", errors="ignore")).hexdigest()[:24]
+    return (
+        snap_id,
+        slate_date,
+        game_id,
+        matchup,
+        player_name,
+        canonical_name,
+        prop_family,
+        period,
+        side,
+        line,
+        "pinnacle_487",
+        amer_a,
+        amer_b,
+        bool(row.get("pinnacle_487_priced", True)),
+        fair_p,
+        fair_p,
+        p_model,
+        "TIER_B",
+        "PAPER_CAPTURE",
+        captured_at,
+    )
+
+
+def persist_captured_snapshots_to_neon(
+    captured_payload: Mapping[str, Any],
+    now_utc: Optional[datetime] = None,
+    database_url: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Persist two-sided Pinnacle 487 quotes into Neon NbaPlayerPropSnapshot
+    ("nba_player_prop_snapshots"). Enforces 08:30-12:30 UTC sleep window and
+    degrades to a graceful no-op if DATABASE_URL or psycopg is unavailable.
+    """
+    ref_now = now_utc or datetime.now(timezone.utc)
+    if bool(captured_payload.get("dry_run", False)):
+        return {"persisted": 0, "skipped_reason": "DRY_RUN"}
+    if is_in_neon_sleep_window(ref_now):
+        return {"persisted": 0, "skipped_reason": "NEON_SLEEP_WINDOW"}
+
+    quotes: List[Mapping[str, Any]] = []
+    quotes.extend(captured_payload.get("player_props") or [])
+    quotes.extend(captured_payload.get("game_lines") or [])
+    if not quotes:
+        return {"persisted": 0, "skipped_reason": "NO_QUOTES"}
+
+    conn, reason = _connect_neon(database_url=database_url)
+    if conn is None:
+        return {"persisted": 0, "skipped_reason": reason}
+
+    sql = """
+        INSERT INTO "nba_player_prop_snapshots" (
+            "id", "slateDate", "gameId", "matchup", "playerName", "canonicalName",
+            "propFamily", "period", "side", "line", "bookmaker",
+            "americanOdds", "oppAmericanOdds", "twoSidedVerified",
+            "pMarketFair", "marketBreakeven", "pModel",
+            "qualificationTier", "decision", "capturedAt"
+        ) VALUES (
+            %s, %s, %s, %s, %s, %s,
+            %s, %s, %s, %s, %s,
+            %s, %s, %s,
+            %s, %s, %s,
+            %s, %s, %s
+        )
+        ON CONFLICT ("id") DO UPDATE SET
+            "americanOdds" = EXCLUDED."americanOdds",
+            "oppAmericanOdds" = EXCLUDED."oppAmericanOdds",
+            "twoSidedVerified" = EXCLUDED."twoSidedVerified",
+            "pMarketFair" = EXCLUDED."pMarketFair",
+            "marketBreakeven" = EXCLUDED."marketBreakeven",
+            "pModel" = COALESCE(EXCLUDED."pModel", "nba_player_prop_snapshots"."pModel"),
+            "capturedAt" = EXCLUDED."capturedAt"
+    """
+    persisted = 0
+    try:
+        with conn.cursor() as cur:
+            for q in quotes:
+                if not isinstance(q, Mapping):
+                    continue
+                cur.execute(sql, _row_to_neon_snapshot_tuple(q, ref_now))
+                persisted += 1
+        conn.commit()
+        return {"persisted": persisted, "skipped_reason": None}
+    except Exception as exc:
+        try:
+            conn.rollback()
+        except Exception as rb_exc:
+            sys.stderr.write(f"Neon rollback warning: {type(rb_exc).__name__}\n")
+        return {"persisted": 0, "skipped_reason": f"NEON_WRITE_ERROR:{type(exc).__name__}"}
+    finally:
+        try:
+            conn.close()
+        except Exception as close_exc:
+            sys.stderr.write(f"Neon close warning: {type(close_exc).__name__}\n")
+
+
+def load_captured_snapshots_from_neon(
+    slate_date: str,
+    now_utc: Optional[datetime] = None,
+    database_url: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Load Pinnacle 487 snapshots for slate_date from Neon NbaPlayerPropSnapshot.
+    Respects 08:30-12:30 UTC sleep window and returns empty lists when offline.
+    """
+    ref_now = now_utc or datetime.now(timezone.utc)
+    if is_in_neon_sleep_window(ref_now):
+        return {"player_props": [], "game_lines": [], "skipped_reason": "NEON_SLEEP_WINDOW"}
+
+    conn, reason = _connect_neon(database_url=database_url)
+    if conn is None:
+        return {"player_props": [], "game_lines": [], "skipped_reason": reason}
+
+    sql = """
+        SELECT "gameId", "matchup", "playerName", "propFamily", "period",
+               "side", "line", "americanOdds", "oppAmericanOdds",
+               "twoSidedVerified", "pMarketFair", "pModel"
+        FROM "nba_player_prop_snapshots"
+        WHERE "slateDate" = %s AND "bookmaker" = 'pinnacle_487'
+    """
+    props: List[Dict[str, Any]] = []
+    games: List[Dict[str, Any]] = []
+    try:
+        with conn.cursor() as cur:
+            cur.execute(sql, (slate_date,))
+            rows = cur.fetchall()
+        for r in rows:
+            game_id, matchup, player_name, prop_fam, period, side, line, amer_a, amer_b, verified, fair_p, p_mod = r
+            away_tm, home_tm = ("", "")
+            if isinstance(matchup, str) and "@" in matchup:
+                a_p, h_p = matchup.split("@", 1)
+                away_tm = normalize_nba_team(a_p)
+                home_tm = normalize_nba_team(h_p)
+            fam = str(prop_fam or "").upper()
+            base_rec: Dict[str, Any] = {
+                "matchup_id": game_id,
+                "away_team": away_tm,
+                "home_team": home_tm,
+                "stat_family": fam,
+                "period": period,
+                "side_a": str(side or ""),
+                "points_a": line,
+                "price_a": amer_a,
+                "price_b": amer_b,
+                "fair_prob_a": fair_p,
+                "pinnacle_487_priced": bool(verified),
+            }
+            if p_mod is not None:
+                base_rec["p_model"] = float(p_mod)
+            if fam in ("MONEYLINE", "SPREAD", "TOTAL"):
+                base_rec["market_group"] = "game_line"
+                base_rec["market_type"] = fam.lower()
+                games.append(base_rec)
+            else:
+                base_rec["market_group"] = "player_prop"
+                base_rec["description"] = str(player_name or "")
+                base_rec["is_reb_or_pts_priority"] = fam in ("REB", "PTS")
+                props.append(base_rec)
+        return {"player_props": props, "game_lines": games, "skipped_reason": None}
+    except Exception as exc:
+        return {"player_props": [], "game_lines": [], "skipped_reason": f"NEON_READ_ERROR:{type(exc).__name__}"}
+    finally:
+        try:
+            conn.close()
+        except Exception as close_exc:
+            sys.stderr.write(f"Neon read close warning: {type(close_exc).__name__}\n")
+
+
+def merge_captured_snapshots(
+    slate_date: str,
+    captures_dir: Optional[Path] = None,
+    now_utc: Optional[datetime] = None,
+    database_url: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Merge local/downloaded-artifact closing-capture JSONs with Neon snapshots
+    for slate_date, deduplicating quotes across multiple capture runs.
+    """
+    ref_now = now_utc or datetime.now(timezone.utc)
+    seen_props: Dict[Tuple[str, ...], Dict[str, Any]] = {}
+    seen_games: Dict[Tuple[str, ...], Dict[str, Any]] = {}
+
+    if captures_dir is not None and captures_dir.exists():
+        for path in sorted(captures_dir.rglob("nba_pinnacle_487_closing*.json")):
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(payload, Mapping) or bool(payload.get("dry_run", False)):
+                continue
+            fallback_dt = _parse_iso_utc(payload.get("captured_at_utc")) or ref_now
+            for row in payload.get("player_props") or []:
+                if not isinstance(row, Mapping):
+                    continue
+                if _derive_slate_date(row, fallback_dt) != slate_date:
+                    continue
+                seen_props[_snapshot_dedupe_key(row)] = dict(row)
+            for row in payload.get("game_lines") or []:
+                if not isinstance(row, Mapping):
+                    continue
+                if _derive_slate_date(row, fallback_dt) != slate_date:
+                    continue
+                seen_games[_snapshot_dedupe_key(row)] = dict(row)
+
+    neon_data = load_captured_snapshots_from_neon(
+        slate_date, now_utc=ref_now, database_url=database_url
+    )
+    for row in neon_data.get("player_props") or []:
+        seen_props.setdefault(_snapshot_dedupe_key(row), dict(row))
+    for row in neon_data.get("game_lines") or []:
+        seen_games.setdefault(_snapshot_dedupe_key(row), dict(row))
+
+    return {
+        "schema": "gse_nba_pinnacle_487_closing_capture_merged_v1",
+        "slate_date": slate_date,
+        "player_props": list(seen_props.values()),
+        "game_lines": list(seen_games.values()),
+        "neon_skipped_reason": neon_data.get("skipped_reason"),
+    }
+
+
 def capture_pinnacle_487_closing_lines(
     now_utc: Optional[datetime] = None,
     pinnacle_payload: Optional[Mapping[str, Any]] = None,
@@ -429,6 +749,7 @@ def capture_pinnacle_487_closing_lines(
         out = output_path or (DATA_ENGINE_NBA_DIR / "nba_pinnacle_487_closing_latest.json")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(result, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        result["neon_persistence"] = persist_captured_snapshots_to_neon(result, now_utc=ref_now)
     return result
 
 
@@ -702,6 +1023,7 @@ def settle_nba_closing_paper_ledger(
     captured_payload: Optional[Mapping[str, Any]] = None,
     espn_scoreboard: Optional[Mapping[str, Any]] = None,
     espn_boxscores: Optional[Mapping[Any, Mapping[str, Any]]] = None,
+    captures_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """
     Free-first 07:25 UTC NBA closing-line settlement summary.
@@ -726,21 +1048,47 @@ def settle_nba_closing_paper_ledger(
                 "\n".join(json.dumps(r, ensure_ascii=True) for r in settled_records) + "\n",
                 encoding="utf-8",
             )
-    elif not dry_run and feeds_dir.exists():
-        if aggregate_all:
-            feed_files = sorted(feeds_dir.glob("*/nba_pinnacle_487_closing_settled.jsonl"))
-        else:
-            target = feeds_dir / s_date / "nba_pinnacle_487_closing_settled.jsonl"
-            feed_files = [target] if target.exists() else []
-        for feed_file in feed_files:
-            with feed_file.open("r", encoding="utf-8") as fh:
-                for line in fh:
-                    s = line.strip()
-                    if not s:
-                        continue
-                    rec = json.loads(s)
-                    if bool(rec.get("pinnacle_487_priced", False)):
-                        settled_records.append(rec)
+    elif not dry_run:
+        if feeds_dir.exists():
+            if aggregate_all:
+                feed_files = sorted(feeds_dir.glob("*/nba_pinnacle_487_closing_settled.jsonl"))
+            else:
+                target = feeds_dir / s_date / "nba_pinnacle_487_closing_settled.jsonl"
+                feed_files = [target] if target.exists() else []
+            for feed_file in feed_files:
+                with feed_file.open("r", encoding="utf-8") as fh:
+                    for line in fh:
+                        s = line.strip()
+                        if not s:
+                            continue
+                        rec = json.loads(s)
+                        if bool(rec.get("pinnacle_487_priced", False)):
+                            settled_records.append(rec)
+
+        if not aggregate_all and captures_dir is not None:
+            merged = merge_captured_snapshots(
+                s_date, captures_dir=captures_dir, now_utc=ref_now
+            )
+            if merged["player_props"] or merged["game_lines"]:
+                newly_settled = _grade_captured_quotes_against_espn(
+                    merged,
+                    settlement_date=s_date,
+                    espn_scoreboard=espn_scoreboard,
+                    espn_boxscores=espn_boxscores,
+                )
+                if newly_settled:
+                    dedup: Dict[Tuple[str, ...], Dict[str, Any]] = {
+                        _snapshot_dedupe_key(r): r for r in settled_records
+                    }
+                    for r in newly_settled:
+                        dedup[_snapshot_dedupe_key(r)] = r
+                    settled_records = list(dedup.values())
+                    out_file = feeds_dir / s_date / "nba_pinnacle_487_closing_settled.jsonl"
+                    out_file.parent.mkdir(parents=True, exist_ok=True)
+                    out_file.write_text(
+                        "\n".join(json.dumps(r, ensure_ascii=True) for r in settled_records) + "\n",
+                        encoding="utf-8",
+                    )
 
     return {
         "schema": "gse_nba_pinnacle_487_settlement_summary_v1",
@@ -883,16 +1231,27 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         res = settle_nba_closing_paper_ledger(
             settlement_date=args.date,
             dry_run=bool(args.dry_run),
+            captures_dir=DATA_ENGINE_NBA_DIR,
         )
         print(json.dumps({k: v for k, v in res.items() if k != "settled_records"}, indent=2))
         return 0
 
     health = _load_model_health_metrics()
     promo = health.get("promotion_gate") or {}
+    if not args.dry_run:
+        try:
+            settle_nba_closing_paper_ledger(
+                settlement_date=args.date,
+                dry_run=False,
+                captures_dir=DATA_ENGINE_NBA_DIR,
+            )
+        except Exception as settle_exc:
+            sys.stderr.write(f"Pre-gate settle warning: {type(settle_exc).__name__}\n")
     settled = settle_nba_closing_paper_ledger(
         settlement_date=args.date,
         dry_run=bool(args.dry_run),
         aggregate_all=True,
+        captures_dir=DATA_ENGINE_NBA_DIR,
     )
     records = settled["settled_records"]
     wj_passed = False

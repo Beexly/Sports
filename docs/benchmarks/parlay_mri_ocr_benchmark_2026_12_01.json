@@ -1,0 +1,45 @@
+{
+  "benchmark": "parlay_mri_ocr_2026_12_01",
+  "tinker_model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "tinker_status": "skipped_no_tinker_key",
+  "valen_crop": {
+    "mode": "local_fallback",
+    "bbox": [
+      0.03,
+      0.22,
+      0.97,
+      0.92
+    ],
+    "width": 680,
+    "height": 260
+  },
+  "crop_box_px": [
+    20,
+    57,
+    660,
+    239
+  ],
+  "valen_latency_ms": 0.01,
+  "local_ocr": {
+    "engine": "paddleocr",
+    "lines": [
+      "CAR Panthers ML +145",
+      "Baker MayfieId OVER 238.5 Pass Yds-115",
+      "Bucky Irving OVER68.5 Rush Yds-110",
+      "Chuba Hubbard Anytime TD +120"
+    ],
+    "latency_ms": 27838.12
+  },
+  "expected_legs": [
+    "CAR Panthers ML +145",
+    "Baker Mayfield OVER 238.5 Pass Yds -115",
+    "Bucky Irving OVER 68.5 Rush Yds -110",
+    "Chuba Hubbard Anytime TD +120"
+  ],
+  "expected_token_count": 23,
+  "matched_token_count": 22,
+  "token_recall": 0.9565,
+  "leg_first_word_recall": 1.0,
+  "image_bytes": 10737,
+  "cropped_image_bytes": 8512
+}

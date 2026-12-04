@@ -1,0 +1,39 @@
+{
+  "timestamp_cst": "2026-12-01",
+  "total_tracker_items": 31,
+  "total_playbook_items": 14,
+  "verified_updates": [
+    {
+      "item": "Panniantong/Agent-Reach",
+      "status": "INSTALLED_AND_VERIFIED",
+      "detail": "v1.6.0 installed via uv tool install; agent-reach doctor ok=true"
+    },
+    {
+      "item": "Restore Python Monorepo Test Runners",
+      "status": "VERIFIED",
+      "detail": "galaxy-math-core pyproject.toml has pythonpath=[\"python\"] (15/15 pytest, ruff clean); gse-ml-service has explicit=true on pytorch-cpu"
+    },
+    {
+      "item": "Alibaba Cloud Guard",
+      "status": "VERIFIED_DISABLED",
+      "detail": "ALIBABA_DISABLED=true enforced; multi-brain-router.test.mjs passing"
+    },
+    {
+      "item": "PostHog MCP Analytics",
+      "status": "VERIFIED_SHIPPED",
+      "detail": "agent-bus tests/test_bus_posthog_mcp_analytics.mjs 3/3 pass"
+    },
+    {
+      "item": "Google Jules Sunset Audit",
+      "status": "AUDITED",
+      "detail": "0 local jules workflows; 1 active dynamic/copilot-swe-agent + ghost CodeQL workflow ID 331347232 checked"
+    },
+    {
+      "item": "gse-cloud-stack.docker-compose.yml",
+      "status": "STAGED_VALIDATED",
+      "detail": "Uptime Kuma :3001, Stirling-PDF :8080, Gitea :3000, Chatwoot :3002, ChangeDetection :5000 staged; local Docker Desktop daemon stopped -> logged to Owner Taps"
+    }
+  ],
+  "tracker_not_started_count": 19,
+  "playbook_not_started_count": 14
+}

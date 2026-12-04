@@ -32,7 +32,7 @@ export async function GET() {
 
   const rawHedonicFraming = computeThalerHedonicBundleFraming(
     [
-      { label: `${slateLabel} MNF CAR @ TB Showdown ($19)`, standaloneValueUsd: 19 },
+      { label: `${slateLabel} ${slate.tnfMatchup} Primetime Showdown ($19)`, standaloneValueUsd: 19 },
       { label: `${slateLabel} Sunday Full-Slate Pack ($29)`, standaloneValueUsd: 29 },
       { label: "GSE Pro Founding Membership ($39/mo)", standaloneValueUsd: 39 },
       { label: "Rest-of-Season All-Access Upgrade Credit ($149 Pass)", standaloneValueUsd: 49 },
@@ -64,7 +64,7 @@ export async function GET() {
     ...rawEmailDispatch,
     subjectLine: `Member, ${slateLabel} active board: why our ${PUBLIC_RECORD_LINE} ledger stays selective on ${slate.matchupsSummary}`,
     previewText: `Stage-0 roster exclusions verified across ${slate.matchupsSummary} at /packages and /record.`,
-    bodyMarkdown: `Hey Member,\n\nActive slate window: **${slateLabel}** (${slate.matchupsSummary}).\n\nOfficial settled record: **${PUBLIC_RECORD_LINE}** (recomputed at /record).\n\nCurrent live storefront offers:\n- **$29 Sunday Full-Slate Pack** (3-8 selective Sniper plays max, $39 credit-back option)\n- **$19 MNF Showdown CAR @ TB** (single-game dossier + prop & SGP card)\n- **$39/mo GSE Pro Founding Membership** (+EV Scanner, Sniper 5 & DK DFS)\n\nInspect passed markets and sealed member cards at /packages before kickoff.`,
+    bodyMarkdown: `Hey Member,\n\nActive slate window: **${slateLabel}** (${slate.matchupsSummary}).\n\nOfficial settled record: **${PUBLIC_RECORD_LINE}** (recomputed at /record).\n\nCurrent live storefront offers:\n- **$29 Sunday Full-Slate Pack** (3-8 selective Sniper plays max, $39 credit-back option)\n- **$19 ${slate.tnfMatchup} Primetime Showdown** (single-game dossier + prop & SGP card)\n- **$39/mo GSE Pro Founding Membership** (+EV Scanner, Sniper 5 & DK DFS)\n\nInspect passed markets and sealed member cards at /packages before kickoff.`,
   };
 
   return NextResponse.json({

@@ -1,0 +1,1581 @@
+{
+  "benchmark": "omega_v56_wire_weight_calibrate_2026_12_02",
+  "zero_bookmaker_anchoring_verified": true,
+  "dataset": "C:\\Users\\Garrett\\Sports-worktrees\\antigravity-full-rollout-2026-12-01\\data\\engine\\phase123_v55_oos_games.parquet",
+  "eval_window": "2018-2026",
+  "n_eval": 2381,
+  "n_unseen_2022_plus": 1298,
+  "pool_columns": [
+    "p_v49_shadow_rest",
+    "p_v51_shadow_universe",
+    "p_v52_shadow_dynamic_bt",
+    "p_v55_shadow_bdb_cadence_qb_ordinal",
+    "p_v48_spec"
+  ],
+  "walk_forward_simplex_weights_by_season": {
+    "2018": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "2019": [
+      0.206,
+      0.213,
+      0.2073,
+      0.1796,
+      0.1941
+    ],
+    "2020": [
+      0.1706,
+      0.2368,
+      0.2257,
+      0.1777,
+      0.1892
+    ],
+    "2021": [
+      0.162,
+      0.2549,
+      0.2373,
+      0.1659,
+      0.1799
+    ],
+    "2022": [
+      0.1439,
+      0.2754,
+      0.2646,
+      0.1568,
+      0.1593
+    ],
+    "2023": [
+      0.1674,
+      0.2467,
+      0.2243,
+      0.1868,
+      0.1747
+    ],
+    "2024": [
+      0.1801,
+      0.2391,
+      0.2249,
+      0.1888,
+      0.1671
+    ],
+    "2025": [
+      0.164,
+      0.2486,
+      0.2366,
+      0.1756,
+      0.1753
+    ],
+    "2026": [
+      0.1597,
+      0.2625,
+      0.2367,
+      0.1752,
+      0.1658
+    ]
+  },
+  "baselines": {
+    "p_v21": {
+      "brier_eval": 0.21812,
+      "ece_eval": 0.031884,
+      "brier_2022_plus": 0.217664,
+      "ece_2022_plus": 0.048948
+    },
+    "p_v48_spec": {
+      "brier_eval": 0.217214,
+      "ece_eval": 0.031098,
+      "brier_2022_plus": 0.216873,
+      "ece_2022_plus": 0.038838
+    },
+    "p_v55": {
+      "brier_eval": 0.217224,
+      "ece_eval": 0.029065,
+      "brier_2022_plus": 0.216887,
+      "ece_2022_plus": 0.039401
+    },
+    "p_v49_shadow_rest": {
+      "brier_eval": 0.217159,
+      "ece_eval": 0.033226,
+      "brier_2022_plus": 0.216688,
+      "ece_2022_plus": 0.042483
+    },
+    "p_v51_shadow_universe": {
+      "brier_eval": 0.21682,
+      "ece_eval": 0.033532,
+      "brier_2022_plus": 0.21673,
+      "ece_2022_plus": 0.04222
+    },
+    "p_v52_shadow_dynamic_bt": {
+      "brier_eval": 0.216921,
+      "ece_eval": 0.036144,
+      "brier_2022_plus": 0.216871,
+      "ece_2022_plus": 0.048259
+    },
+    "p_v55_shadow_bdb_cadence_qb_ordinal": {
+      "brier_eval": 0.217102,
+      "ece_eval": 0.032885,
+      "brier_2022_plus": 0.216651,
+      "ece_2022_plus": 0.048104
+    }
+  },
+  "candidates": {
+    "shadow4_logit_equal": {
+      "model": "shadow4_logit_equal",
+      "brier_eval": 0.216947,
+      "log_loss_eval": 0.623212,
+      "ece_eval": 0.036403,
+      "brier_2022_plus": 0.216659,
+      "ece_2022_plus": 0.043845,
+      "reapo_vs_v21": {
+        "n_paired": 2381,
+        "mean_brier_delta": -0.001173510996662072,
+        "brier_base": 0.21812024139724945,
+        "brier_cand": 0.21694673040058735,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0022194461324471977,
+              -0.00017260958988609063
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.0021963901423782692,
+              -9.3929540463403e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.002223100663071058,
+              -7.39563570006782e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.0022401705178979004,
+              -7.430073108880088e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.002245211089133381,
+              -0.00013952739738486137
+            ],
+            "crosses_zero": false,
+            "improves": true
+          }
+        ],
+        "verdict": "PASS",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_vs_v55": {
+        "n_paired": 2381,
+        "mean_brier_delta": -0.0002774237935216375,
+        "brier_base": 0.21722415419410898,
+        "brier_cand": 0.21694673040058735,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0005354530258853601,
+              -1.9312708486315684e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.0005303354491763611,
+              -4.82187202229858e-06
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0005339380997806426,
+              -3.209581403390968e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.0005442233046860373,
+              -2.819863663104593e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.0005393022604868838,
+              -2.1204062792211716e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          }
+        ],
+        "verdict": "PASS",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_vs_v51_shadow": {
+        "n_paired": 2381,
+        "mean_brier_delta": 0.00012651947142742844,
+        "brier_base": 0.2168202109291599,
+        "brier_cand": 0.21694673040058735,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.00014719970684932057,
+              0.00038825801256441234
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.00015677175312918897,
+              0.0003969076659509078
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.00012858178971085358,
+              0.000393862363320835
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.0001385624104333021,
+              0.00040796934292360216
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.00014707900875109232,
+              0.00040570582292471624
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_2022_plus_vs_v55": {
+        "n_paired": 1298,
+        "mean_brier_delta": -0.0002272772732141857,
+        "brier_base": 0.216886755201983,
+        "brier_cand": 0.2166594779287688,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0006347201587861154,
+              0.00016766125967054404
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.0006211572264933563,
+              0.00017556166587668517
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0006298891619579062,
+              0.0001722646284327566
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.0006242005085628977,
+              0.00017226136233499997
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.0006399782046850303,
+              0.00018442343455240919
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      }
+    },
+    "shadow4_hedge_online": {
+      "model": "shadow4_hedge_online",
+      "brier_eval": 0.216951,
+      "log_loss_eval": 0.623223,
+      "ece_eval": 0.036071,
+      "brier_2022_plus": 0.216674,
+      "ece_2022_plus": 0.043841,
+      "reapo_vs_v21": {
+        "n_paired": 2381,
+        "mean_brier_delta": -0.0011687673770538747,
+        "brier_base": 0.21812024139724945,
+        "brier_cand": 0.21695147402019557,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0022210409114531474,
+              -0.0001660572904217514
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.002189995196164471,
+              -8.835854901378246e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0022155006431854225,
+              -6.614532994725925e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.0022357049031936672,
+              -6.667020336561383e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.0022377234001734092,
+              -0.00013725407399280305
+            ],
+            "crosses_zero": false,
+            "improves": true
+          }
+        ],
+        "verdict": "PASS",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_vs_v55": {
+        "n_paired": 2381,
+        "mean_brier_delta": -0.00027268017391344004,
+        "brier_base": 0.21722415419410898,
+        "brier_cand": 0.21695147402019557,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0005361915857583987,
+              -7.139256282708164e-06
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.000534073919252233,
+              5.488664160201419e-06
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0005355146375589918,
+              -1.96013064397625e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.000542550805167853,
+              -1.953277188379674e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.0005401343745867988,
+              -9.721063606721915e-06
+            ],
+            "crosses_zero": false,
+            "improves": true
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_vs_v51_shadow": {
+        "n_paired": 2381,
+        "mean_brier_delta": 0.00013126309103562577,
+        "brier_base": 0.2168202109291599,
+        "brier_cand": 0.21695147402019557,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.00013646885243629096,
+              0.0003865329141295963
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.00014501295851369637,
+              0.00039583218838417733
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.00011721047931289075,
+              0.0003915136753905995
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.00012756942737132313,
+              0.0004065369160283685
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.00013317205389946796,
+              0.0004029534031616166
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_2022_plus_vs_v55": {
+        "n_paired": 1298,
+        "mean_brier_delta": -0.0002131325980484784,
+        "brier_base": 0.216886755201983,
+        "brier_cand": 0.21667362260393452,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.000630513836639092,
+              0.00019298086400763395
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.0006181293026188581,
+              0.00020332772511680127
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0006274739444417329,
+              0.00019636932642381043
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.000620645876735448,
+              0.00019286978399888732
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.000638073134258061,
+              0.00020855171183249
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      }
+    },
+    "shadow4_simplex_logit_wf": {
+      "model": "shadow4_simplex_logit_wf",
+      "brier_eval": 0.216987,
+      "log_loss_eval": 0.623309,
+      "ece_eval": 0.034345,
+      "brier_2022_plus": 0.216718,
+      "ece_2022_plus": 0.039152,
+      "reapo_vs_v21": {
+        "n_paired": 2381,
+        "mean_brier_delta": -0.0011332688122988026,
+        "brier_base": 0.21812024139724945,
+        "brier_cand": 0.2169869725849506,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0021856816594189774,
+              -0.00012830230468589317
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.002164278042479585,
+              -4.2733403094426225e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.002193699484311542,
+              -2.347279140626547e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.0022125409973088503,
+              -2.111338692024648e-05
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.0022147765129604123,
+              -0.00010151072746283992
+            ],
+            "crosses_zero": false,
+            "improves": true
+          }
+        ],
+        "verdict": "PASS",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_vs_v55": {
+        "n_paired": 2381,
+        "mean_brier_delta": -0.00023718160915836773,
+        "brier_base": 0.21722415419410898,
+        "brier_cand": 0.2169869725849506,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0004818256212273573,
+              1.2896568625535257e-05
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.0004746236598885618,
+              2.0103171458137246e-05
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0004844290142127676,
+              -5.3062898550492555e-06
+            ],
+            "crosses_zero": false,
+            "improves": true
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.00048403476345468087,
+              4.6587488377862673e-07
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.00048932996364138,
+              8.841294623446303e-06
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_vs_v51_shadow": {
+        "n_paired": 2381,
+        "mean_brier_delta": 0.00016676165579069808,
+        "brier_base": 0.2168202109291599,
+        "brier_cand": 0.2169869725849506,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.00011278433490535209,
+              0.00043496050564116823
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.00012015203525620574,
+              0.000436342263838905
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -9.066791517294687e-05,
+              0.0004436168458232291
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -9.276768893135007e-05,
+              0.00045159504222843305
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.0001112102434509323,
+              0.0004514242425837647
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_2022_plus_vs_v55": {
+        "n_paired": 1298,
+        "mean_brier_delta": -0.00016868691904057192,
+        "brier_base": 0.216886755201983,
+        "brier_cand": 0.21671806828294243,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.000551659449906523,
+              0.0002141073861777981
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.0005520916323528155,
+              0.00022637974475444016
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0005482643860477524,
+              0.0002174940691029697
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.0005503135225408298,
+              0.00021327855209177544
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.0005769511254472327,
+              0.0002325002077006415
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      }
+    },
+    "shadow4_simplex_venn_abers": {
+      "model": "shadow4_simplex_venn_abers",
+      "brier_eval": 0.218125,
+      "log_loss_eval": 0.626304,
+      "ece_eval": 0.02457,
+      "brier_2022_plus": 0.217463,
+      "ece_2022_plus": 0.034688,
+      "reapo_vs_v21": {
+        "n_paired": 2381,
+        "mean_brier_delta": 4.608770533862706e-06,
+        "brier_base": 0.21812024139724945,
+        "brier_cand": 0.2181248501677833,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0016349415442470292,
+              0.0015665566144832436
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.0015873037911273028,
+              0.0016338873033530388
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0016255053923735848,
+              0.001702638225161393
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.0016381721030986455,
+              0.0016281697420434443
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.001650088943933497,
+              0.001679990856205164
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_vs_v55": {
+        "n_paired": 2381,
+        "mean_brier_delta": 0.0009006959736742973,
+        "brier_base": 0.21722415419410898,
+        "brier_cand": 0.2181248501677833,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0003470858164523812,
+              0.0021737396355274224
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.00039067795319545407,
+              0.0021831521329993245
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.00028468999255040674,
+              0.0021953942657732244
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.00033745222148616396,
+              0.0021461985885055388
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.0003952386556038502,
+              0.0021327265213059977
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_vs_v51_shadow": {
+        "n_paired": 2381,
+        "mean_brier_delta": 0.0013046392386233633,
+        "brier_base": 0.2168202109291599,
+        "brier_cand": 0.2181248501677833,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              3.1822129243627696e-05,
+              0.0025675606677873163
+            ],
+            "crosses_zero": false,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              4.830318031541637e-05,
+              0.0025528237609141486
+            ],
+            "crosses_zero": false,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              7.017510674775184e-05,
+              0.002646571974923735
+            ],
+            "crosses_zero": false,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              6.317210577383794e-05,
+              0.0025286917584809417
+            ],
+            "crosses_zero": false,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              4.768719664519465e-05,
+              0.002532939816374155
+            ],
+            "crosses_zero": false,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_2022_plus_vs_v55": {
+        "n_paired": 1298,
+        "mean_brier_delta": 0.0005763413382003573,
+        "brier_base": 0.216886755201983,
+        "brier_cand": 0.2174630965401834,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0009437474560368845,
+              0.0022687974665917747
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.0010180539799195174,
+              0.0022004586883225047
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0010709734171134588,
+              0.0022409641366332245
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.0009980858350752471,
+              0.0021721413495206857
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.0010273775049214739,
+              0.0021255495194084624
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      }
+    },
+    "shadow4_simplex_hier_slice": {
+      "model": "shadow4_simplex_hier_slice",
+      "brier_eval": 0.21722,
+      "log_loss_eval": 0.624138,
+      "ece_eval": 0.028818,
+      "brier_2022_plus": 0.216753,
+      "ece_2022_plus": 0.046063,
+      "reapo_vs_v21": {
+        "n_paired": 2381,
+        "mean_brier_delta": -0.0009004360455285591,
+        "brier_base": 0.21812024139724945,
+        "brier_cand": 0.21721980535172086,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.002034567452026482,
+              0.0002368436046712544
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.00207561764204107,
+              0.00030931350283530104
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0020578267345016544,
+              0.0003431846007694253
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.002121034057628591,
+              0.00028504146603538057
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.0021127124907889105,
+              0.0002652491926325939
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_vs_v55": {
+        "n_paired": 2381,
+        "mean_brier_delta": -4.3488423881243485e-06,
+        "brier_base": 0.21722415419410898,
+        "brier_cand": 0.21721980535172086,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0005871914677251324,
+              0.0005627736340750941
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.0005555806150091485,
+              0.0005524745233494677
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0005562041291524534,
+              0.0005654479005989978
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.0005483530566010238,
+              0.0005483266902200129
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.000590960960624204,
+              0.0005668444154868687
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_vs_v51_shadow": {
+        "n_paired": 2381,
+        "mean_brier_delta": 0.0003995944225609415,
+        "brier_base": 0.2168202109291599,
+        "brier_cand": 0.21721980535172086,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.00015912596016048197,
+              0.0009281149704432438
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.0001742155041617584,
+              0.0009592743808714897
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.00014304359254065292,
+              0.0009678746743325079
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.00017772459126749485,
+              0.0009587812683786793
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.00020079971345366053,
+              0.0009551410324272094
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      },
+      "reapo_2022_plus_vs_v55": {
+        "n_paired": 1298,
+        "mean_brier_delta": -0.0001333620615495922,
+        "brier_base": 0.216886755201983,
+        "brier_cand": 0.21675339314043343,
+        "runs": [
+          {
+            "run": 1,
+            "seed": 20261201,
+            "ci95": [
+              -0.0008344540931940333,
+              0.0005304961802119836
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 2,
+            "seed": 20261202,
+            "ci95": [
+              -0.0007874821421266311,
+              0.0005325324934869125
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 3,
+            "seed": 20261203,
+            "ci95": [
+              -0.0007834025877629606,
+              0.0004996793245362706
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 4,
+            "seed": 20261204,
+            "ci95": [
+              -0.0007894622040325612,
+              0.0005240447512625501
+            ],
+            "crosses_zero": true,
+            "improves": false
+          },
+          {
+            "run": 5,
+            "seed": 20261205,
+            "ci95": [
+              -0.0008023456629044904,
+              0.0005137379992915964
+            ],
+            "crosses_zero": true,
+            "improves": false
+          }
+        ],
+        "verdict": "FAIL_REVERT",
+        "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+      }
+    }
+  },
+  "tabicl_v2_19_physical_features": {
+    "features": [
+      "is_dome",
+      "season",
+      "week",
+      "dime_6db_rate_diff",
+      "net_sack_ledger_diff",
+      "past_sticks_3d_yac_synergy_diff",
+      "q4_deconfounded_qb_epa_diff",
+      "schedule_rest_days_diff",
+      "bimodal_shortweek_fatigue_diff",
+      "asymmetric_circadian_adv",
+      "milehigh_vo2_home_adv",
+      "universe_aero_drag_index",
+      "kent_turf_traction_mult",
+      "universe_physio_recovery_composite",
+      "dynamic_bt_logit_diff",
+      "dynamic_bt_fast_momentum",
+      "qb_continuity_diff",
+      "ordinal_unit_matchup",
+      "dome_silent_count_wedge"
+    ],
+    "n_train": 1200,
+    "n_test_2022_plus": 1298,
+    "brier_tabicl_19_only": 0.220231,
+    "ece_tabicl_19_only": 0.03709,
+    "reapo_tabicl_19_vs_v55": {
+      "n_paired": 1298,
+      "mean_brier_delta": 0.0033442934948757085,
+      "brier_base": 0.216886755201983,
+      "brier_cand": 0.22023104869685872,
+      "runs": [
+        {
+          "run": 1,
+          "seed": 20261201,
+          "ci95": [
+            0.00010965829408803306,
+            0.006522756671582377
+          ],
+          "crosses_zero": false,
+          "improves": false
+        },
+        {
+          "run": 2,
+          "seed": 20261202,
+          "ci95": [
+            0.00022016540860960755,
+            0.006366072125618052
+          ],
+          "crosses_zero": false,
+          "improves": false
+        },
+        {
+          "run": 3,
+          "seed": 20261203,
+          "ci95": [
+            0.00036785898733203594,
+            0.0065118766691893365
+          ],
+          "crosses_zero": false,
+          "improves": false
+        },
+        {
+          "run": 4,
+          "seed": 20261204,
+          "ci95": [
+            9.378981068647028e-05,
+            0.006469834390357483
+          ],
+          "crosses_zero": false,
+          "improves": false
+        },
+        {
+          "run": 5,
+          "seed": 20261205,
+          "ci95": [
+            3.971180714967127e-05,
+            0.006668357593783337
+          ],
+          "crosses_zero": false,
+          "improves": false
+        }
+      ],
+      "verdict": "FAIL_REVERT",
+      "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+    },
+    "brier_blend_90_10": 0.21675,
+    "ece_blend_90_10": 0.040234,
+    "reapo_blend_90_10_vs_v55": {
+      "n_paired": 1298,
+      "mean_brier_delta": -0.0001370408235292768,
+      "brier_base": 0.216886755201983,
+      "brier_cand": 0.21674971437845372,
+      "runs": [
+        {
+          "run": 1,
+          "seed": 20261201,
+          "ci95": [
+            -0.0006531724466112327,
+            0.00036591328330631964
+          ],
+          "crosses_zero": true,
+          "improves": false
+        },
+        {
+          "run": 2,
+          "seed": 20261202,
+          "ci95": [
+            -0.0006265279102621971,
+            0.00035465190917342376
+          ],
+          "crosses_zero": true,
+          "improves": false
+        },
+        {
+          "run": 3,
+          "seed": 20261203,
+          "ci95": [
+            -0.00060283903063052,
+            0.00035752837371243873
+          ],
+          "crosses_zero": true,
+          "improves": false
+        },
+        {
+          "run": 4,
+          "seed": 20261204,
+          "ci95": [
+            -0.0006430099572514299,
+            0.00035446242377681507
+          ],
+          "crosses_zero": true,
+          "improves": false
+        },
+        {
+          "run": 5,
+          "seed": 20261205,
+          "ci95": [
+            -0.0006433499237856737,
+            0.00035967495490160303
+          ],
+          "crosses_zero": true,
+          "improves": false
+        }
+      ],
+      "verdict": "FAIL_REVERT",
+      "rule": "every run's 95% CI of (cand - base) Brier must be < 0"
+    }
+  },
+  "nexcp_margin_conformal_2022_plus": {
+    "rho": 0.995,
+    "ess_cal": 397.06,
+    "q80_radius_pts": 17.956867,
+    "empirical_coverage_80": 0.8313,
+    "q90_radius_pts": 23.690544,
+    "empirical_coverage_90": 0.9276
+  },
+  "savi_calibration_drift_monitor": {
+    "clean_walk_forward_stream": {
+      "n": 1298,
+      "alpha": 0.05,
+      "threshold": 20.0,
+      "wealth_final": 0.073396,
+      "wealth_max": 1.046699,
+      "alarm_triggered": false,
+      "alarm_index": null,
+      "brier": 0.216718,
+      "mean_signed_bias": -0.000529,
+      "cept_supermartingale_wealth": 4.606024
+    },
+    "synthetic_drift_plus_009": {
+      "n": 1298,
+      "alpha": 0.05,
+      "threshold": 20.0,
+      "wealth_final": 5933084700.674526,
+      "wealth_max": 23137854999.364502,
+      "alarm_triggered": true,
+      "alarm_index": 349,
+      "brier": 0.224912,
+      "mean_signed_bias": -0.090465,
+      "cept_supermartingale_wealth": 587.711589
+    }
+  },
+  "sgp_student_t_vs_gaussian": {
+    "n_legs": 3,
+    "nu": 5.0,
+    "n_sims": 20000,
+    "p_independent": 0.175392,
+    "p_gaussian_copula": 0.3043,
+    "p_student_t_copula": 0.30405,
+    "tail_dependence_at_max_rho": 0.235013,
+    "gaussian_tail_dependence": 0.0
+  },
+  "venn_abers_baker_mchale_kelly_sample": {
+    "venn_abers": {
+      "p0": 0.590909,
+      "p1": 0.609091,
+      "p_brier_minimax": 0.598182,
+      "p_log_minimax": 0.598214,
+      "epistemic_width": 0.018182,
+      "prob_se": 0.009091
+    },
+    "kelly_sizing": {
+      "prob": 0.598182,
+      "decimal_odds": 1.91,
+      "market_implied": 0.52356,
+      "edge": 0.074622,
+      "prob_se": 0.025,
+      "raw_kelly": 0.05,
+      "shrunken_kelly": 0.044954,
+      "shrinkage_ratio": 0.899086,
+      "max_stake_usd": 449.5431567071906,
+      "pass_recommended": false
+    }
+  }
+}

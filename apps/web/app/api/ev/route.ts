@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { db, isStubMode } from "@sports/db";
+import { isNeonSleepWindow } from "@/lib/cron/neon-sleep-window";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 
 export const dynamic = "force-dynamic";
@@ -40,9 +42,19 @@ export interface CorrelatedSlipRow {
   readonly legs: readonly string[];
 }
 
+export interface EvBoardDiagnostics {
+  readonly pinnacleProps: number;
+  readonly prizepicksProps: number;
+  readonly underdogProps: number;
+  readonly pinnacleStatus: string;
+  readonly prizepicksStatus: string;
+  readonly underdogStatus: string;
+  readonly elapsedMs: number;
+}
+
 export interface EvBoardPayload {
   readonly generated_at: string;
-  readonly source?: "live" | "live_cached" | "disk_fallback";
+  readonly source?: "live" | "live_cached" | "disk_fallback" | "neon_live";
   readonly counts: {
     readonly total_edges: number;
     readonly sharp_vs_soft?: number;
@@ -52,17 +64,25 @@ export interface EvBoardPayload {
   };
   readonly edges: readonly EvOpportunityRow[];
   readonly correlated_slips: readonly CorrelatedSlipRow[];
+  readonly diagnostics?: EvBoardDiagnostics;
 }
 
 const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000;
 const LAST_GOOD_LIVE_TTL_MS = 15 * 60 * 1000;
 const MAX_SNAPSHOT_AGE_MINUTES = 15;
+const NEON_SNAPSHOT_MAX_AGE_MINUTES = 45;
+const NEON_EV_PACKET_ID = "ev_board_v1_latest";
 const MIN_EV_5FLEX_PCT = 3.0;
 const BREAKEVEN_5_FLEX = 0.5434;
 const BREAKEVEN_6_FLEX = 0.5421;
 
 let cachedBoard: { expiresAt: number; payload: EvBoardPayload } | null = null;
 let lastGoodLiveBoard: { capturedAt: number; payload: EvBoardPayload } | null = null;
+
+export function __resetEvBoardCacheForTests(): void {
+  cachedBoard = null;
+  lastGoodLiveBoard = null;
+}
 
 function asciiClean(raw: string): string {
   return raw
@@ -86,6 +106,8 @@ const HARD_SCRATCHED_PLAYERS = new Set(["tee higgins"]);
 function loadStage0NflScratchedSet(): Set<string> {
   const out = new Set<string>(HARD_SCRATCHED_PLAYERS);
   const candidates = [
+    path.resolve(process.cwd(), "data", "nflverse", "stage0_truth_s2026_w13.json"),
+    path.resolve(process.cwd(), "..", "..", "data", "nflverse", "stage0_truth_s2026_w13.json"),
     path.resolve(process.cwd(), "data", "nflverse", "stage0_truth_s2026_w12.json"),
     path.resolve(process.cwd(), "..", "..", "data", "nflverse", "stage0_truth_s2026_w12.json"),
   ];
@@ -635,30 +657,55 @@ const PINNACLE_ARCADIA_LEAGUES: ReadonlyArray<{ readonly sport: string; readonly
   { sport: "NHL", leagueId: 1456 },
 ];
 
+function classifyUpstreamError(err: unknown): string {
+  if (err && typeof err === "object" && "name" in err && (err as { name?: unknown }).name === "AbortError") {
+    return "timeout";
+  }
+  if (err && typeof err === "object" && "name" in err && (err as { name?: unknown }).name === "TimeoutError") {
+    return "timeout";
+  }
+  return "err";
+}
+
 async function fetchSharpPinnacleArcadiaProps(
   nowMs: number,
   nflScratched: Set<string>,
   nbaScratched: Set<string> = new Set(),
+  diagOut?: { statusParts: string[] },
 ): Promise<Map<string, SharpPinnaclePropEntry>> {
   const map = new Map<string, SharpPinnaclePropEntry>();
 
   await Promise.allSettled(
     PINNACLE_ARCADIA_LEAGUES.map(async ({ sport, leagueId }) => {
-      const [muRes, mkRes] = await Promise.all([
-        fetch(`https://guest.api.arcadia.pinnacle.com/0.1/leagues/${leagueId}/matchups`, {
-          headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-          signal: AbortSignal.timeout(4500),
-        }),
-        fetch(`https://guest.api.arcadia.pinnacle.com/0.1/leagues/${leagueId}/markets/straight`, {
-          headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-          signal: AbortSignal.timeout(4500),
-        }),
-      ]);
-      if (!muRes.ok || !mkRes.ok) return;
+      let muRes: Response;
+      let mkRes: Response;
+      try {
+        [muRes, mkRes] = await Promise.all([
+          fetch(`https://guest.api.arcadia.pinnacle.com/0.1/leagues/${leagueId}/matchups`, {
+            headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+            signal: AbortSignal.timeout(4500),
+          }),
+          fetch(`https://guest.api.arcadia.pinnacle.com/0.1/leagues/${leagueId}/markets/straight`, {
+            headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+            signal: AbortSignal.timeout(4500),
+          }),
+        ]);
+      } catch (err) {
+        diagOut?.statusParts.push(`${sport}:${classifyUpstreamError(err)}`);
+        return;
+      }
+      if (!muRes.ok || !mkRes.ok) {
+        diagOut?.statusParts.push(`${sport}:${muRes.status}/${mkRes.status}`);
+        return;
+      }
 
       const headerDate = mkRes.headers.get("date") || muRes.headers.get("date");
       const ageMinutes = computeVerifiedAgeMinutes(headerDate, nowMs);
-      if (ageMinutes === null) return;
+      if (ageMinutes === null) {
+        diagOut?.statusParts.push(`${sport}:stale`);
+        return;
+      }
+      diagOut?.statusParts.push(`${sport}:200`);
 
       const matchups = (await muRes.json()) as Array<{
         id?: number;
@@ -797,6 +844,7 @@ async function fetchSinglePrizePicksMap(
   nowMs: number,
   nflScratched: Set<string>,
   nbaScratched: Set<string> = new Set(),
+  diagOut?: { status: string },
 ): Promise<Map<string, SoftBookLineEntry>> {
   const out = new Map<string, SoftBookLineEntry>();
   try {
@@ -805,9 +853,16 @@ async function fetchSinglePrizePicksMap(
       headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
       signal: AbortSignal.timeout(4500),
     });
-    if (!res.ok) return out;
+    if (!res.ok) {
+      if (diagOut) diagOut.status = String(res.status);
+      return out;
+    }
     const headerAge = computeVerifiedAgeMinutes(res.headers.get("date"), nowMs);
-    if (headerAge === null) return out;
+    if (headerAge === null) {
+      if (diagOut) diagOut.status = "stale";
+      return out;
+    }
+    if (diagOut) diagOut.status = "200";
 
     const ppJson = (await res.json()) as {
       data?: Array<{
@@ -890,7 +945,8 @@ async function fetchSinglePrizePicksMap(
         });
       }
     }
-  } catch {
+  } catch (err) {
+    if (diagOut) diagOut.status = classifyUpstreamError(err);
     // Gracefully continue with Underdog + Pinnacle Arcadia when PrizePicks is rate-limited
   }
   return out;
@@ -900,22 +956,36 @@ async function fetchUnderdogMaps(
   nowMs: number,
   nflScratched: Set<string>,
   nbaScratched: Set<string> = new Set(),
+  diagOut?: { statusParts: string[] },
 ): Promise<Map<string, SoftBookLineEntry>> {
   const out = new Map<string, SoftBookLineEntry>();
   const sports = ["NFL", "NBA", "NHL"];
 
   await Promise.allSettled(
     sports.map(async (sport) => {
-      const res = await fetch(
-        `https://api.underdogfantasy.com/v2/over_under_lines?product=fantasy&sport_id=${sport}`,
-        {
-          headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
-          signal: AbortSignal.timeout(4500),
-        },
-      );
-      if (!res.ok) return;
+      let res: Response;
+      try {
+        res = await fetch(
+          `https://api.underdogfantasy.com/v2/over_under_lines?product=fantasy&sport_id=${sport}`,
+          {
+            headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+            signal: AbortSignal.timeout(4500),
+          },
+        );
+      } catch (err) {
+        diagOut?.statusParts.push(`${sport}:${classifyUpstreamError(err)}`);
+        return;
+      }
+      if (!res.ok) {
+        diagOut?.statusParts.push(`${sport}:${res.status}`);
+        return;
+      }
       const headerAge = computeVerifiedAgeMinutes(res.headers.get("date"), nowMs);
-      if (headerAge === null) return;
+      if (headerAge === null) {
+        diagOut?.statusParts.push(`${sport}:stale`);
+        return;
+      }
+      diagOut?.statusParts.push(`${sport}:200`);
 
       const udJson = (await res.json()) as {
         games?: Array<{
@@ -1122,14 +1192,18 @@ function evaluateSharpVsSoftEdge(
 export async function fetchLiveCrossBookBoard(
   nbaScratchedArg?: Set<string>,
 ): Promise<EvBoardPayload> {
-  const nowMs = Date.now();
+  const startedMs = Date.now();
+  const nowMs = startedMs;
   const nflScratched = loadStage0NflScratchedSet();
   const nbaScratched = nbaScratchedArg ?? loadStage0NbaScratchedSet();
+  const pinDiag = { statusParts: [] as string[] };
+  const ppDiag = { status: "unknown" };
+  const udDiag = { statusParts: [] as string[] };
 
   const [sharpPinnacleMap, ppMap, udMap] = await Promise.all([
-    fetchSharpPinnacleArcadiaProps(nowMs, nflScratched, nbaScratched),
-    fetchSinglePrizePicksMap(nowMs, nflScratched, nbaScratched),
-    fetchUnderdogMaps(nowMs, nflScratched, nbaScratched),
+    fetchSharpPinnacleArcadiaProps(nowMs, nflScratched, nbaScratched, pinDiag),
+    fetchSinglePrizePicksMap(nowMs, nflScratched, nbaScratched, ppDiag),
+    fetchUnderdogMaps(nowMs, nflScratched, nbaScratched, udDiag),
   ]);
 
   const edgesBySlot = new Map<string, EvOpportunityRow>();
@@ -1169,6 +1243,15 @@ export async function fetchLiveCrossBookBoard(
     },
     edges,
     correlated_slips: correlatedSlips,
+    diagnostics: {
+      pinnacleProps: sharpPinnacleMap.size,
+      prizepicksProps: ppMap.size,
+      underdogProps: udMap.size,
+      pinnacleStatus: pinDiag.statusParts.sort().join(",") || "none",
+      prizepicksStatus: ppDiag.status,
+      underdogStatus: udDiag.statusParts.sort().join(",") || "none",
+      elapsedMs: Math.max(0, Date.now() - startedMs),
+    },
   };
 }
 
@@ -1188,6 +1271,79 @@ function enrichBoardWithCorrelatedSlips(
     },
     correlated_slips: correlatedSlips,
   };
+}
+
+export async function readNeonEvBoardSnapshot(
+  now: number = Date.now(),
+  nbaScratched: Set<string> = new Set(),
+): Promise<EvBoardPayload | null> {
+  if (isNeonSleepWindow(new Date(now)) || isStubMode()) {
+    return null;
+  }
+  try {
+    const packet = await db.nbaSealedSlatePacket.findUnique({
+      where: { id: NEON_EV_PACKET_ID },
+    });
+    if (!packet || !packet.payloadJson) {
+      return null;
+    }
+    const rawPayload =
+      typeof packet.payloadJson === "string"
+        ? (JSON.parse(packet.payloadJson) as EvBoardPayload)
+        : (packet.payloadJson as unknown as EvBoardPayload);
+    if (!rawPayload || !Array.isArray(rawPayload.edges)) {
+      return null;
+    }
+
+    const sealedMs =
+      packet.sealedAt instanceof Date
+        ? packet.sealedAt.getTime()
+        : Date.parse(String(packet.sealedAt ?? ""));
+    const generatedMs = rawPayload.generated_at ? Date.parse(rawPayload.generated_at) : Number.NaN;
+    const refMs = Number.isFinite(generatedMs) ? generatedMs : sealedMs;
+    if (!Number.isFinite(refMs)) {
+      return null;
+    }
+    const ageMin = (now - refMs) / 60_000;
+    if (ageMin < -5 || ageMin >= NEON_SNAPSHOT_MAX_AGE_MINUTES) {
+      return null;
+    }
+
+    const nflScratched = loadStage0NflScratchedSet();
+    const cleanEdges = rawPayload.edges.filter((e) => {
+      const normPlayer = normalizeName(e.player_name);
+      if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) return false;
+      if (e.sport.toUpperCase() === "NFL" && nflScratched.has(normPlayer)) return false;
+      if (e.sport.toUpperCase() === "NBA" && nbaScratched.has(normPlayer)) return false;
+      return true;
+    });
+    if (cleanEdges.length === 0) {
+      return null;
+    }
+
+    const correlatedSlips = buildCorrelatedSlips(cleanEdges, 8, nbaScratched);
+    const bySport: Record<string, number> = { NFL: 0, NBA: 0, NHL: 0, CFB: 0 };
+    for (const edge of cleanEdges) {
+      bySport[edge.sport] = (bySport[edge.sport] ?? 0) + 1;
+    }
+
+    return {
+      ...rawPayload,
+      source: "neon_live",
+      counts: {
+        ...rawPayload.counts,
+        total_edges: cleanEdges.length,
+        sharp_vs_soft: cleanEdges.filter((e) => e.edge_type === "SHARP_VS_SOFT").length,
+        cross_book_gaps: cleanEdges.filter((e) => e.edge_type === "CROSS_BOOK_LINE_GAP").length,
+        correlated_slips: correlatedSlips.length,
+        by_sport: bySport,
+      },
+      edges: cleanEdges,
+      correlated_slips: correlatedSlips,
+    };
+  } catch {
+    return null;
+  }
 }
 
 export async function loadEvBoard(nbaScratchedArg?: Set<string>): Promise<EvBoardPayload> {
@@ -1219,40 +1375,79 @@ export async function loadEvBoard(nbaScratchedArg?: Set<string>): Promise<EvBoar
       correlated_slips: cleanCachedSlips,
     };
   }
+
+  const neonSnapshot = await readNeonEvBoardSnapshot(now, nbaScratched);
+  if (neonSnapshot && neonSnapshot.edges.length > 0) {
+    cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: neonSnapshot };
+    return neonSnapshot;
+  }
+
   const disk = readDiskEvBoard(now, nflScratched, nbaScratched);
   const recentGoodLive =
     lastGoodLiveBoard && now - lastGoodLiveBoard.capturedAt < LAST_GOOD_LIVE_TTL_MS
       ? ({ ...lastGoodLiveBoard.payload, source: "live_cached" as const })
       : null;
-  if (disk && disk.edges.length > 0 && !recentGoodLive) {
-    const enriched = {
-      ...enrichBoardWithCorrelatedSlips(disk, nbaScratched),
-      source: "disk_fallback" as const,
-    };
-    cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: enriched };
-    return enriched;
-  }
-  const fallbackPayload =
-    recentGoodLive ??
-    (disk && disk.edges.length > 0
+  const diskFallback =
+    disk && disk.edges.length > 0
       ? { ...enrichBoardWithCorrelatedSlips(disk, nbaScratched), source: "disk_fallback" as const }
-      : null);
-  const livePromise = fetchLiveCrossBookBoard(nbaScratched);
+      : null;
+  const fallbackPayload = recentGoodLive ?? diskFallback;
+
+  const livePromise = fetchLiveCrossBookBoard(nbaScratched).catch(() => null);
   const payload = await Promise.race([
     livePromise.then((live) => {
-      if (live.edges.length > 0) {
+      if (live && live.edges.length > 0) {
         const tagged = { ...live, source: "live" as const };
         lastGoodLiveBoard = { capturedAt: Date.now(), payload: tagged };
         return tagged;
       }
-      return fallbackPayload ?? { ...live, source: "live" as const };
+      return (
+        fallbackPayload ??
+        live ?? {
+          generated_at: new Date().toISOString(),
+          source: "live" as const,
+          counts: {
+            total_edges: 0,
+            sharp_vs_soft: 0,
+            cross_book_gaps: 0,
+            correlated_slips: 0,
+            by_sport: { NFL: 0, NBA: 0, NHL: 0, CFB: 0 },
+          },
+          edges: [],
+          correlated_slips: [],
+        }
+      );
     }),
     new Promise<EvBoardPayload | null>((resolve) =>
       setTimeout(() => resolve(fallbackPayload), 5500),
     ),
-  ]).then((fast) => fast ?? livePromise);
+  ]).then(async (fast) => {
+    if (fast) return fast;
+    const live = await livePromise;
+    if (live && live.edges.length > 0) {
+      const tagged = { ...live, source: "live" as const };
+      lastGoodLiveBoard = { capturedAt: Date.now(), payload: tagged };
+      return tagged;
+    }
+    return (
+      fallbackPayload ??
+      live ?? {
+        generated_at: new Date().toISOString(),
+        source: "live" as const,
+        counts: {
+          total_edges: 0,
+          sharp_vs_soft: 0,
+          cross_book_gaps: 0,
+          correlated_slips: 0,
+          by_sport: { NFL: 0, NBA: 0, NHL: 0, CFB: 0 },
+        },
+        edges: [],
+        correlated_slips: [],
+      }
+    );
+  });
   void livePromise.then((live) => {
-    if (live.edges.length > 0) {
+    if (live && live.edges.length > 0) {
       const tagged = { ...live, source: "live" as const };
       lastGoodLiveBoard = { capturedAt: Date.now(), payload: tagged };
       cachedBoard = { expiresAt: Date.now() + MEMORY_CACHE_TTL_MS, payload: tagged };
@@ -1262,7 +1457,24 @@ export async function loadEvBoard(nbaScratchedArg?: Set<string>): Promise<EvBoar
   return payload;
 }
 
-export async function GET(): Promise<NextResponse> {
+const VALID_EV_SPORTS = new Set(["NFL", "NBA", "NHL", "CFB"]);
+
+export async function GET(request?: Request): Promise<NextResponse> {
+  let requestedSport = "ALL";
+  if (request?.url) {
+    try {
+      const rawSport = new URL(request.url).searchParams.get("sport");
+      if (rawSport) {
+        const upper = rawSport.trim().toUpperCase();
+        if (VALID_EV_SPORTS.has(upper)) {
+          requestedSport = upper;
+        }
+      }
+    } catch {
+      // Ignore malformed URL and default to ALL
+    }
+  }
+
   const nbaScratched = loadStage0NbaScratchedSet();
   const [board, viewer] = await Promise.all([loadEvBoard(nbaScratched), getViewerEntitlements()]);
   const isPro = Boolean(viewer.canSeePremiumPicks || viewer.canUseFantasyFull);
@@ -1274,21 +1486,32 @@ export async function GET(): Promise<NextResponse> {
   for (const edge of cleanEdges) {
     bySport[edge.sport] = (bySport[edge.sport] ?? 0) + 1;
   }
-  const counts =
-    cleanEdges.length !== board.edges.length
-      ? {
-          ...board.counts,
-          total_edges: cleanEdges.length,
-          sharp_vs_soft: cleanEdges.length,
-          correlated_slips: cleanSlips.length,
-          by_sport: bySport,
-        }
-      : {
-          ...board.counts,
-          correlated_slips: cleanSlips.length,
-        };
-  const edges = isPro ? cleanEdges : cleanEdges.slice(0, 3);
-  const correlatedSlips = isPro ? cleanSlips : [];
+
+  const scopedEdges =
+    requestedSport === "ALL"
+      ? cleanEdges
+      : cleanEdges.filter((e) => e.sport.toUpperCase() === requestedSport);
+  const scopedSlips =
+    requestedSport === "ALL"
+      ? cleanSlips
+      : cleanSlips.filter((s) => s.sport.toUpperCase() === requestedSport);
+
+  const counts = {
+    ...board.counts,
+    total_edges: scopedEdges.length,
+    sharp_vs_soft: scopedEdges.length,
+    correlated_slips: scopedSlips.length,
+    by_sport: bySport,
+  };
+  const edges = isPro ? scopedEdges : scopedEdges.slice(0, 3);
+  const correlatedSlips = isPro ? scopedSlips : [];
+  const diag = board.diagnostics;
+  const upstreamCountsHeader = diag
+    ? `pin=${diag.pinnacleProps};pp=${diag.prizepicksProps};ud=${diag.underdogProps}`
+    : `source=${board.source ?? "cached_or_disk"}`;
+  const upstreamStatusHeader = diag
+    ? `pin=${diag.pinnacleStatus};pp=${diag.prizepicksStatus};ud=${diag.underdogStatus};ms=${diag.elapsedMs}`
+    : `source=${board.source ?? "cached_or_disk"}`;
 
   return NextResponse.json(
     {
@@ -1298,12 +1521,14 @@ export async function GET(): Promise<NextResponse> {
       counts,
       edges,
       correlatedSlips,
-      hiddenCount: Math.max(0, cleanEdges.length - edges.length),
+      hiddenCount: Math.max(0, scopedEdges.length - edges.length),
     },
     {
       status: 200,
       headers: {
         "Cache-Control": "no-store, max-age=0",
+        "X-EV-Upstream-Counts": upstreamCountsHeader,
+        "X-EV-Upstream-Status": upstreamStatusHeader,
       },
     },
   );

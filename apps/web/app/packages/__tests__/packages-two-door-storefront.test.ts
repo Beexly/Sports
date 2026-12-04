@@ -8,7 +8,7 @@
  * No DOM rendering: page behavior is verified through source contracts and
  * direct route-handler calls.
  */
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 
 // Worker env is a snapshot: set test env HERE (hoisted before imports), not
@@ -42,7 +42,9 @@ vi.mock("stripe", () => {
 
 import { POST, GET } from "@/app/api/packages/checkout/route";
 import { containsBannedRecordCopy, containsBannedWords } from "@/lib/packages/copy-fence";
-import { FOUNDING_SEAT_COPY } from "@/lib/packages/two-door-offers";
+import { FOUNDING_SEAT_COPY, getSingleSlateOffer } from "@/lib/packages/two-door-offers";
+import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
+import { getStage5GateStatus, loadSealedSniperArtifactRows } from "@/lib/packages/stage5-gate";
 
 const pageSrc = readFileSync(new URL("../page.tsx", import.meta.url), "utf8");
 const clientSrc = readFileSync(
@@ -122,6 +124,15 @@ describe("storefront source — public-copy fence", () => {
 });
 
 describe("checkout route — live PASS-only state (0 official plays)", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-08T05:00:00Z"));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("GET status reports the gate closed with zero official plays", async () => {
     const res = await GET(
       new Request("http://localhost/api/packages/checkout?action=status"),
@@ -170,6 +181,22 @@ describe("checkout route — live PASS-only state (0 official plays)", () => {
     expect(data.sessionId).toBeUndefined();
     expect(data.mock).toBeUndefined();
     expect(data.checkoutEnabled).toBe(false);
+  });
+});
+
+describe("checkout route — live Week 13 TNF open state", () => {
+  it("Stage-5 sealed member card opens primetime-showdown-pack pre-kickoff on Dec 3", async () => {
+    const preKickoff = new Date("2026-12-03T22:00:00Z");
+    const offer = getSingleSlateOffer("primetime-showdown-pack");
+    expect(offer?.forSale).toBe(true);
+    expect(isPackWindowOpen("PRIMETIME", preKickoff)).toBe(true);
+
+    const status = await getStage5GateStatus(
+      async () => loadSealedSniperArtifactRows(),
+      preKickoff,
+    );
+    expect(status.checkoutEnabled).toBe(true);
+    expect(status.officialPlayCount).toBeGreaterThanOrEqual(1);
   });
 });
 

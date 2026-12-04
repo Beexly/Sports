@@ -167,6 +167,13 @@ while ($true) {
 
     $run = $run + 1
     Write-Log ("--- RUN " + $run + " START ---")
+    # box.toml runtime block (scripts/ops/box_policy.py scrub_env, mirrored here): the agent child must never
+    # inherit prod DB / AWS / Stripe / Whop credentials or Bedrock routing. Process scope only.
+    foreach ($n in @(Get-ChildItem Env: | Where-Object { $_.Name -match '^(AWS_|NEON_|STRIPE_|WHOP_)|BEDROCK|^DATABASE_URL$|^POSTGRES_URL' } | ForEach-Object { $_.Name })) {
+        Remove-Item -Path ("Env:" + $n) -ErrorAction SilentlyContinue
+    }
+    $env:CLAUDE_CODE_USE_BEDROCK = "0"
+    $env:GSE_BOX_ACTIVE = "1"
     $started = Get-Date
 
     try {

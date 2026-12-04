@@ -1,0 +1,79 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: gse-uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - uptime_kuma_data:/app/data
+
+  stirling-pdf:
+    image: ghcr.io/stirling-tools/stirling-pdf:latest
+    container_name: gse-stirling-pdf
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - DOCKER_ENABLE_SECURITY=false
+
+  gitea:
+    image: gitea/gitea:1.22-rootless
+    container_name: gse-gitea
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:2222:2222"
+    volumes:
+      - gitea_data:/var/lib/gitea
+
+  chatwoot-db:
+    image: postgres:16-alpine
+    container_name: gse-chatwoot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: chatwoot_gse_isolated
+      POSTGRES_USER: chatwoot_gse
+      POSTGRES_PASSWORD: ${CHATWOOT_DB_PASSWORD:-change_me_before_boot}
+    volumes:
+      - chatwoot_pg:/var/lib/postgresql/data
+
+  chatwoot-redis:
+    image: redis:7-alpine
+    container_name: gse-chatwoot-redis
+    restart: unless-stopped
+
+  chatwoot-web:
+    image: chatwoot/chatwoot:latest
+    container_name: gse-chatwoot-web
+    restart: unless-stopped
+    depends_on:
+      - chatwoot-db
+      - chatwoot-redis
+    ports:
+      - "127.0.0.1:3002:3000"
+    environment:
+      RAILS_ENV: production
+      SECRET_KEY_BASE: ${CHATWOOT_SECRET_KEY_BASE:-change_me_before_boot}
+      POSTGRES_HOST: chatwoot-db
+      POSTGRES_DATABASE: chatwoot_gse_isolated
+      POSTGRES_USERNAME: chatwoot_gse
+      POSTGRES_PASSWORD: ${CHATWOOT_DB_PASSWORD:-change_me_before_boot}
+      REDIS_URL: redis://chatwoot-redis:6379
+    command: ["bundle", "exec", "rails", "s", "-p", "3000", "-b", "0.0.0.0"]
+
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io:latest
+    container_name: gse-changedetection
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - changedetection_data:/datastore
+
+volumes:
+  uptime_kuma_data:
+  stirling_pdf_data:
+  gitea_data:
+  chatwoot_pg:
+  changedetection_data:

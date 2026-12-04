@@ -6,8 +6,10 @@ import {
   isAutomatedCrawlerOrHeadlessClient,
   resolvePostHogHost,
   resolvePostHogToken,
+  sanitizePostHogFunnelProps,
   shouldInitPostHogClient,
 } from "@/lib/analytics/posthog-config";
+import { readStoredAttribution } from "@/lib/analytics/utm-attribution";
 import { postHogClientInitialized } from "@/lib/telemetry/posthog-client";
 
 export interface TrackedCheckoutLinkProps
@@ -15,7 +17,10 @@ export interface TrackedCheckoutLinkProps
   readonly eventName?: string;
   readonly surface: string;
   readonly packageSlug?: string;
+  readonly packageName?: string;
   readonly plan?: string;
+  readonly price?: number;
+  readonly week?: number;
   readonly ctaLabel: string;
 }
 
@@ -34,17 +39,22 @@ function sendCheckoutBeacon(
   }
 
   const token = resolvePostHogToken({
-    NEXT_PUBLIC_POSTHOG_KEY: process.env["NEXT_PUBLIC_POSTHOG_KEY"],
-    NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: process.env["NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN"],
+    NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
+    NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
   });
-  if (!shouldInitPostHogClient(process.env["NEXT_PUBLIC_ANALYTICS_ENABLED"], token)) {
+  if (!shouldInitPostHogClient(process.env.NEXT_PUBLIC_ANALYTICS_ENABLED, token)) {
     return;
   }
 
   const host = resolvePostHogHost(
-    process.env["NEXT_PUBLIC_POSTHOG_HOST"]?.trim() || "/ingest",
+    process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || "/ingest",
   );
   const endpoint = `${host}/capture/`;
+  const attribution = readStoredAttribution();
+  const safeMergedProps = sanitizePostHogFunnelProps({
+    ...(attribution ?? {}),
+    ...properties,
+  });
 
   let distinctId = "anonymous";
   try {
@@ -69,7 +79,7 @@ function sendCheckoutBeacon(
     event: eventName,
     distinct_id: distinctId,
     properties: {
-      ...properties,
+      ...safeMergedProps,
       $current_url: window.location.href,
     },
   });
@@ -110,7 +120,10 @@ export function TrackedCheckoutLink({
   eventName = "checkout_cta_clicked",
   surface,
   packageSlug,
+  packageName,
   plan,
+  price,
+  week,
   ctaLabel,
   onClick,
   children,
@@ -120,13 +133,24 @@ export function TrackedCheckoutLink({
     <a
       {...rest}
       onClick={(e) => {
-        sendCheckoutBeacon(eventName, {
+        const props = {
           surface,
           package_slug: packageSlug ?? null,
+          package_name: packageName ?? packageSlug ?? null,
           plan: plan ?? null,
+          ...(typeof price === "number" ? { price } : {}),
+          ...(typeof week === "number" ? { week } : {}),
           cta_label: ctaLabel,
           destination: rest.href ?? null,
-        });
+        };
+        sendCheckoutBeacon(eventName, props);
+        if (
+          eventName === "checkout_cta_clicked" &&
+          typeof rest.href === "string" &&
+          (rest.href.includes("/api/packages/checkout") || rest.href.includes("whop.com/checkout"))
+        ) {
+          sendCheckoutBeacon("checkout_started", props);
+        }
         onClick?.(e);
       }}
     >

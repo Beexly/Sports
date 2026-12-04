@@ -4,6 +4,7 @@ import { getStripe, StripeConfigError, stripe } from "@/lib/stripe";
 import { db, DurableWriteStoreUnavailableError, requireDurableWriteStore } from "@sports/db";
 import { tierFromPriceRef } from "@/lib/billing/price-ids";
 import { track } from "@/lib/analytics/events";
+import { capturePostHogServerEvent } from "@/lib/telemetry/posthog-server";
 import { recordPurchaseLedgerEntry } from "@/lib/packages/purchase-ledger";
 import { sendPostCheckoutUnlockReceipt } from "@/lib/packages/post-checkout-receipt";
 
@@ -193,6 +194,23 @@ async function handleStripeEvent(event: Stripe.Event): Promise<void> {
       // Conversion signal — a checkout session completed and entitlement was
       // synced (or attempted). Inert no-op until a provider is wired.
       track("checkout_complete", { tier: completedTier ?? "UNKNOWN" });
+      const stripeAmountCents = session.amount_total ?? 0;
+      const stripePackageSlug =
+        session.metadata?.packageSlug || session.metadata?.package || completedTier || "unknown";
+      await capturePostHogServerEvent(
+        "checkout_completed",
+        String(session.metadata?.userId || session.customer || session.id),
+        {
+          provider: "stripe",
+          tier: completedTier ?? "UNKNOWN",
+          packageSlug: stripePackageSlug,
+          package_slug: stripePackageSlug,
+          amount_cents: stripeAmountCents,
+          amount_usd: Number((stripeAmountCents / 100).toFixed(2)),
+          currency: session.currency || "usd",
+          event_id: session.id,
+        },
+      );
       // Reconcile the durable CheckoutAttempt (Phase 1P). Best-effort by
       // design: an unknown attempt id (pre-rollout session, replay, manual
       // Dashboard checkout) is a warn, never a webhook failure — the

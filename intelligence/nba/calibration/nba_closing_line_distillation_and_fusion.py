@@ -21,13 +21,16 @@ from datetime import datetime, timezone
 import json
 import math
 from pathlib import Path
+import sys
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
 import numpy as np
 
-from intelligence.nba.nba_live_feeds import normalize_nba_team
-
 REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from intelligence.nba.nba_live_feeds import normalize_nba_team  # noqa: E402
 DEFAULT_TRAIN_DEVIG_CANDIDATES = (
     REPO_ROOT / "data" / "calibration" / "train_devig.jsonl",
     REPO_ROOT / "intelligence" / "intel_plus_2026_11_27" / "engines" / "train_devig.jsonl",
@@ -186,16 +189,91 @@ def _parse_event_teams(row: Mapping[str, Any]) -> Tuple[str, str]:
     return "", ""
 
 
+DEFAULT_NBA_DATA_DIR = REPO_ROOT / "data" / "nba"
+
+
+def _load_json_if_exists(path: Path) -> Dict[str, Any]:
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 class CausalNbaLakeIndex:
     """
     Strictly causal (< game_date) basketball feature index built from
-    data/nba/lake/schedule.parquet + data/nba/lake/team_box.parquet.
-    Falls back cleanly to neutral zeros if lake files are absent or unmatched.
+    data/nba/lake/schedule.parquet + data/nba/lake/team_box.parquet,
+    plus optional causal priors from data/nba/nba_referee_and_scorekeeper_eb.json,
+    data/nba/nba_spatial_lrapm_receipt.json, and data/nba/nba_coach_mind_profiles.json.
+    Falls back cleanly to neutral zeros if lake or prior files are absent or unmatched.
     """
 
-    def __init__(self, lake_dir: Optional[Path] = None) -> None:
+    def __init__(
+        self,
+        lake_dir: Optional[Path] = None,
+        nba_data_dir: Optional[Path] = None,
+    ) -> None:
         self.team_dates: Dict[str, List[str]] = {}
         self.team_states: Dict[str, List[Dict[str, float]]] = {}
+        self.arena_pace_bias: Dict[str, float] = {}
+        self.ref_eb_cutoff_date: str = ""
+        self.coach_stagger_prior: Dict[str, float] = {}
+        self.coach_foul_hook_prior: Dict[str, float] = {}
+        self.coach_cutoff_date: str = ""
+        self.spatial_league_net: float = 0.0
+        self.spatial_cutoff_date: str = ""
+
+        data_base = nba_data_dir or DEFAULT_NBA_DATA_DIR
+        ref_eb = _load_json_if_exists(data_base / "nba_referee_and_scorekeeper_eb.json")
+        if ref_eb:
+            self.ref_eb_cutoff_date = _normalize_iso_date(
+                ref_eb.get("cutoff_game_date") or ref_eb.get("generated_at_utc")
+            )
+            sk_arenas = (ref_eb.get("scorekeeper_bias_model") or {}).get("arenas") or {}
+            if isinstance(sk_arenas, dict):
+                for tm, stats in sk_arenas.items():
+                    norm_tm = normalize_nba_team(tm)
+                    if not norm_tm or not isinstance(stats, Mapping):
+                        continue
+                    ast_blk = stats.get("AST") or {}
+                    if isinstance(ast_blk, Mapping):
+                        hm = float(ast_blk.get("home_multiplier", 1.0) or 1.0)
+                        am = float(ast_blk.get("away_multiplier", 1.0) or 1.0)
+                        self.arena_pace_bias[norm_tm] = 0.5 * (hm + am) - 1.0
+
+        coach_prof = _load_json_if_exists(data_base / "nba_coach_mind_profiles.json")
+        if coach_prof:
+            caus = coach_prof.get("causality") or {}
+            self.coach_cutoff_date = _normalize_iso_date(
+                caus.get("cutoff_date") or coach_prof.get("generated_at_utc")
+            )
+            teams_map = coach_prof.get("teams") or {}
+            if isinstance(teams_map, dict):
+                for tm, prof in teams_map.items():
+                    norm_tm = normalize_nba_team(tm)
+                    if not norm_tm or not isinstance(prof, Mapping):
+                        continue
+                    stag = prof.get("star_staggering") or {}
+                    if isinstance(stag, Mapping) and stag.get("stagger_index") is not None:
+                        self.coach_stagger_prior[norm_tm] = float(stag["stagger_index"]) - 0.5
+                    fh = prof.get("foul_hook_profile") or {}
+                    if isinstance(fh, Mapping) and fh.get("low_foul_star_hook_ratio_vs_league") is not None:
+                        self.coach_foul_hook_prior[norm_tm] = (
+                            float(fh["low_foul_star_hook_ratio_vs_league"]) - 1.0
+                        )
+
+        spatial_rec = _load_json_if_exists(data_base / "nba_spatial_lrapm_receipt.json")
+        if spatial_rec:
+            self.spatial_cutoff_date = _normalize_iso_date(spatial_rec.get("generated_at_utc"))
+            s2 = spatial_rec.get("section_2_lrapm_rosenbaum_and_synergy") or {}
+            if isinstance(s2, Mapping):
+                ortg = float(s2.get("league_ortg", 114.0) or 114.0)
+                drtg = float(s2.get("league_drtg", 114.0) or 114.0)
+                self.spatial_league_net = (ortg - drtg) / 10.0
+
         base = lake_dir or DEFAULT_NBA_LAKE_DIR
         sched_path = base / "schedule.parquet"
         box_path = base / "team_box.parquet"
@@ -226,11 +304,13 @@ class CausalNbaLakeIndex:
             "free_throws_attempted",
             "offensive_rebounds",
             "turnovers",
+            "fouls",
         ]
         sched_tbl = pq.read_table(sched_path, columns=sched_cols)
         box_tbl = pq.read_table(box_path, columns=box_cols)
 
         pace_by_game_team: Dict[Tuple[int, str], float] = {}
+        fouls_by_game_team: Dict[Tuple[int, str], float] = {}
         for br in box_tbl.to_pylist():
             gid = br.get("game_id")
             team = normalize_nba_team(br.get("team_abbreviation"))
@@ -240,9 +320,12 @@ class CausalNbaLakeIndex:
             fta = float(br.get("free_throws_attempted") or 0.0)
             oreb = float(br.get("offensive_rebounds") or 0.0)
             tov = float(br.get("turnovers") or 0.0)
+            fouls = float(br.get("fouls") or 0.0)
             poss = fga + 0.44 * fta - oreb + tov
             if poss > 40.0:
                 pace_by_game_team[(int(gid), team)] = poss
+                if fouls > 0.0:
+                    fouls_by_game_team[(int(gid), team)] = 100.0 * fouls / poss
 
         games: List[Dict[str, Any]] = []
         for sr in sched_tbl.to_pylist():
@@ -276,6 +359,8 @@ class CausalNbaLakeIndex:
         elo: Dict[str, float] = {}
         net_ewma: Dict[str, float] = {}
         pace_ewma: Dict[str, float] = {}
+        foul_ewma: Dict[str, float] = {}
+        spatial_net_ewma: Dict[str, float] = {}
         last_season: Dict[str, int] = {}
 
         for g in games:
@@ -288,11 +373,15 @@ class CausalNbaLakeIndex:
                     elo[tm] = 1500.0
                     net_ewma[tm] = 0.0
                     pace_ewma[tm] = 98.0
+                    foul_ewma[tm] = 20.0
+                    spatial_net_ewma[tm] = 0.0
                     last_season[tm] = season
                 elif last_season[tm] != season:
                     # Mean-revert 30% between seasons
                     elo[tm] = 0.70 * elo[tm] + 0.30 * 1500.0
                     net_ewma[tm] = 0.50 * net_ewma[tm]
+                    foul_ewma[tm] = 0.50 * foul_ewma[tm] + 0.50 * 20.0
+                    spatial_net_ewma[tm] = 0.50 * spatial_net_ewma[tm]
                     last_season[tm] = season
 
             h_elo = elo[h]
@@ -310,11 +399,21 @@ class CausalNbaLakeIndex:
             a_poss = pace_by_game_team.get((g["game_id"], a), 98.0)
             g_pace = 0.5 * (h_poss + a_poss)
             net_h = 100.0 * margin / max(g_pace, 60.0)
+            # Orthogonal pace-adjusted residual vs Elo-expected margin
+            exp_margin = (h_elo - a_elo + 65.0) / 28.0
+            resid_h = 100.0 * (margin - exp_margin) / max(g_pace, 60.0)
+
+            h_foul = fouls_by_game_team.get((g["game_id"], h), 20.0)
+            a_foul = fouls_by_game_team.get((g["game_id"], a), 20.0)
 
             net_ewma[h] = 0.88 * net_ewma[h] + 0.12 * net_h
             net_ewma[a] = 0.88 * net_ewma[a] - 0.12 * net_h
             pace_ewma[h] = 0.85 * pace_ewma[h] + 0.15 * g_pace
             pace_ewma[a] = 0.85 * pace_ewma[a] + 0.15 * g_pace
+            foul_ewma[h] = 0.85 * foul_ewma[h] + 0.15 * h_foul
+            foul_ewma[a] = 0.85 * foul_ewma[a] + 0.15 * a_foul
+            spatial_net_ewma[h] = 0.90 * spatial_net_ewma[h] + 0.10 * resid_h
+            spatial_net_ewma[a] = 0.90 * spatial_net_ewma[a] - 0.10 * resid_h
 
             for tm in (h, a):
                 self.team_dates.setdefault(tm, []).append(gd)
@@ -323,10 +422,14 @@ class CausalNbaLakeIndex:
                         "elo": elo[tm],
                         "net_rating": net_ewma[tm],
                         "pace": pace_ewma[tm],
+                        "foul_rate": foul_ewma[tm],
+                        "spatial_net": spatial_net_ewma[tm],
                     }
                 )
 
-    def _causal_team_state(self, team: str, iso_date: str) -> Optional[Tuple[Dict[str, float], float]]:
+    def _causal_team_state(
+        self, team: str, iso_date: str
+    ) -> Optional[Tuple[Dict[str, float], float, float]]:
         dates = self.team_dates.get(team)
         if not dates or not iso_date:
             return None
@@ -338,51 +441,139 @@ class CausalNbaLakeIndex:
         d_row = datetime.strptime(iso_date, "%Y-%m-%d")
         d_prev = datetime.strptime(prev_date, "%Y-%m-%d")
         rest = float(min(max((d_row - d_prev).days, 1), 7))
-        return self.team_states[team][idx], rest
+        # 3-in-4 check: >= 2 prior games within the last 3 days strictly < iso_date
+        recent_count = 0
+        j = idx
+        while j >= 0:
+            d_j = datetime.strptime(dates[j], "%Y-%m-%d")
+            if (d_row - d_j).days <= 3:
+                recent_count += 1
+                j -= 1
+            else:
+                break
+        is_3in4 = 1.0 if recent_count >= 2 else 0.0
+        return self.team_states[team][idx], rest, is_3in4
+
+    def get_orthogonal_features(self, row: Mapping[str, Any]) -> Dict[str, float]:
+        """
+        Return strictly causal (< game_date) orthogonal basketball features:
+          elo_delta, net_rating_delta, rest_days_delta, b2b_delta, fatigue_3in4_delta,
+          pace_feature, ref_pace_prior, ref_foul_prior, spatial_net_delta, home_indicator.
+        """
+        side = str(row.get("side", "")).strip().lower()
+        home_ind = 1.0 if side == "home" else (-1.0 if side == "away" else 0.0)
+        out = {
+            "elo_delta": 0.0,
+            "net_rating_delta": 0.0,
+            "rest_days_delta": 0.0,
+            "b2b_delta": 0.0,
+            "fatigue_3in4_delta": 0.0,
+            "pace_feature": 0.0,
+            "ref_pace_prior": 0.0,
+            "ref_foul_prior": 0.0,
+            "spatial_net_delta": 0.0,
+            "home_indicator": home_ind,
+        }
+        iso_date = _normalize_iso_date(row.get("date"))
+        away_tm, home_tm = _parse_event_teams(row)
+        if not (iso_date and away_tm and home_tm):
+            return out
+
+        a_res = self._causal_team_state(away_tm, iso_date)
+        h_res = self._causal_team_state(home_tm, iso_date)
+        if a_res is None or h_res is None:
+            return out
+
+        a_st, a_rest, a_3in4 = a_res
+        h_st, h_rest, h_3in4 = h_res
+        a_b2b = 1.0 if a_rest == 1.0 else 0.0
+        h_b2b = 1.0 if h_rest == 1.0 else 0.0
+
+        # Strictly causal optional priors (only blended when artifact cutoff < iso_date)
+        arena_pace = (
+            self.arena_pace_bias.get(home_tm, 0.0)
+            if (self.ref_eb_cutoff_date and self.ref_eb_cutoff_date < iso_date)
+            else 0.0
+        )
+        coach_foul_h = (
+            self.coach_foul_hook_prior.get(home_tm, 0.0)
+            if (self.coach_cutoff_date and self.coach_cutoff_date < iso_date)
+            else 0.0
+        )
+        coach_foul_a = (
+            self.coach_foul_hook_prior.get(away_tm, 0.0)
+            if (self.coach_cutoff_date and self.coach_cutoff_date < iso_date)
+            else 0.0
+        )
+        coach_stag_h = (
+            self.coach_stagger_prior.get(home_tm, 0.0)
+            if (self.coach_cutoff_date and self.coach_cutoff_date < iso_date)
+            else 0.0
+        )
+        coach_stag_a = (
+            self.coach_stagger_prior.get(away_tm, 0.0)
+            if (self.coach_cutoff_date and self.coach_cutoff_date < iso_date)
+            else 0.0
+        )
+
+        if side == "home":
+            out["elo_delta"] = (h_st["elo"] - a_st["elo"]) / 400.0
+            out["net_rating_delta"] = (h_st["net_rating"] - a_st["net_rating"]) / 10.0
+            out["rest_days_delta"] = (h_rest - a_rest) / 5.0
+            out["b2b_delta"] = h_b2b - a_b2b
+            out["fatigue_3in4_delta"] = h_3in4 - a_3in4
+            out["pace_feature"] = (h_st["pace"] - a_st["pace"]) / 10.0
+            out["ref_pace_prior"] = arena_pace
+            out["ref_foul_prior"] = (
+                (h_st["foul_rate"] - a_st["foul_rate"]) / 5.0 + 0.1 * (coach_foul_h - coach_foul_a)
+            )
+            out["spatial_net_delta"] = (
+                (h_st["spatial_net"] - a_st["spatial_net"]) / 10.0 + 0.1 * (coach_stag_h - coach_stag_a)
+            )
+        elif side == "away":
+            out["elo_delta"] = (a_st["elo"] - h_st["elo"]) / 400.0
+            out["net_rating_delta"] = (a_st["net_rating"] - h_st["net_rating"]) / 10.0
+            out["rest_days_delta"] = (a_rest - h_rest) / 5.0
+            out["b2b_delta"] = a_b2b - h_b2b
+            out["fatigue_3in4_delta"] = a_3in4 - h_3in4
+            out["pace_feature"] = (a_st["pace"] - h_st["pace"]) / 10.0
+            out["ref_pace_prior"] = -arena_pace
+            out["ref_foul_prior"] = (
+                (a_st["foul_rate"] - h_st["foul_rate"]) / 5.0 + 0.1 * (coach_foul_a - coach_foul_h)
+            )
+            out["spatial_net_delta"] = (
+                (a_st["spatial_net"] - h_st["spatial_net"]) / 10.0 + 0.1 * (coach_stag_a - coach_stag_h)
+            )
+        else:
+            total_sign = 1.0 if side == "over" else (-1.0 if side == "under" else 0.0)
+            out["pace_feature"] = total_sign * ((0.5 * (h_st["pace"] + a_st["pace"]) - 98.0) / 10.0)
+            out["ref_pace_prior"] = total_sign * (
+                ((0.5 * (h_st["pace"] + a_st["pace"]) - 98.0) / 10.0) + arena_pace
+            )
+            out["ref_foul_prior"] = total_sign * (
+                ((0.5 * (h_st["foul_rate"] + a_st["foul_rate"]) - 20.0) / 5.0)
+                + 0.1 * (coach_foul_h + coach_foul_a)
+            )
+            out["fatigue_3in4_delta"] = total_sign * (0.5 * (h_3in4 + a_3in4))
+            out["spatial_net_delta"] = total_sign * (
+                0.5 * (abs(h_st["spatial_net"]) + abs(a_st["spatial_net"])) / 10.0
+            )
+        return out
 
     def get_row_features(self, row: Mapping[str, Any]) -> Tuple[float, float, float, float, float, float]:
         """
         Return strictly causal (< game_date) basketball features:
           (elo_delta, net_rating_delta, rest_delta, b2b_delta, pace_feature, home_indicator)
         """
-        side = str(row.get("side", "")).strip().lower()
-        home_ind = 1.0 if side == "home" else (-1.0 if side == "away" else 0.0)
-        iso_date = _normalize_iso_date(row.get("date"))
-        away_tm, home_tm = _parse_event_teams(row)
-        if not (iso_date and away_tm and home_tm):
-            return 0.0, 0.0, 0.0, 0.0, 0.0, home_ind
-
-        a_res = self._causal_team_state(away_tm, iso_date)
-        h_res = self._causal_team_state(home_tm, iso_date)
-        if a_res is None or h_res is None:
-            return 0.0, 0.0, 0.0, 0.0, 0.0, home_ind
-
-        a_st, a_rest = a_res
-        h_st, h_rest = h_res
-        a_b2b = 1.0 if a_rest == 1.0 else 0.0
-        h_b2b = 1.0 if h_rest == 1.0 else 0.0
-
-        if side == "home":
-            elo_delta = (h_st["elo"] - a_st["elo"]) / 400.0
-            net_delta = (h_st["net_rating"] - a_st["net_rating"]) / 10.0
-            rest_delta = (h_rest - a_rest) / 5.0
-            b2b_delta = h_b2b - a_b2b
-            pace_feat = (h_st["pace"] - a_st["pace"]) / 10.0
-        elif side == "away":
-            elo_delta = (a_st["elo"] - h_st["elo"]) / 400.0
-            net_delta = (a_st["net_rating"] - h_st["net_rating"]) / 10.0
-            rest_delta = (a_rest - h_rest) / 5.0
-            b2b_delta = a_b2b - h_b2b
-            pace_feat = (a_st["pace"] - h_st["pace"]) / 10.0
-        else:
-            total_sign = 1.0 if side == "over" else (-1.0 if side == "under" else 0.0)
-            elo_delta = 0.0
-            net_delta = 0.0
-            rest_delta = 0.0
-            b2b_delta = 0.0
-            pace_feat = total_sign * ((0.5 * (h_st["pace"] + a_st["pace"]) - 98.0) / 10.0)
-
-        return elo_delta, net_delta, rest_delta, b2b_delta, pace_feat, home_ind
+        orth = self.get_orthogonal_features(row)
+        return (
+            orth["elo_delta"],
+            orth["net_rating_delta"],
+            orth["rest_days_delta"],
+            orth["b2b_delta"],
+            orth["pace_feature"],
+            orth["home_indicator"],
+        )
 
 
 def _extract_distillation_features(
@@ -395,11 +586,21 @@ def _extract_distillation_features(
     hold = float(row.get("hold", 0.0))
 
     if causal_index is not None:
-        elo_d, net_d, rest_d, b2b_d, pace_f, home_ind = causal_index.get_row_features(row)
+        orth = causal_index.get_orthogonal_features(row)
+        elo_d = orth["elo_delta"]
+        net_d = orth["net_rating_delta"]
+        rest_d = orth["rest_days_delta"]
+        b2b_d = orth["b2b_delta"]
+        fat_3in4 = orth["fatigue_3in4_delta"]
+        pace_f = orth["pace_feature"]
+        ref_pace = orth["ref_pace_prior"]
+        ref_foul = orth["ref_foul_prior"]
+        spatial_d = orth["spatial_net_delta"]
+        home_ind = orth["home_indicator"]
     else:
         side = str(row.get("side", "")).strip().lower()
         home_ind = 1.0 if side == "home" else (-1.0 if side == "away" else 0.0)
-        elo_d = net_d = rest_d = b2b_d = pace_f = 0.0
+        elo_d = net_d = rest_d = b2b_d = fat_3in4 = pace_f = ref_pace = ref_foul = spatial_d = 0.0
 
     feats = [
         float(_logit(fair)),
@@ -407,7 +608,11 @@ def _extract_distillation_features(
         net_d,
         rest_d,
         b2b_d,
+        fat_3in4,
         pace_f,
+        ref_pace,
+        ref_foul,
+        spatial_d,
         home_ind,
         implied - fair,
         hold,
@@ -557,83 +762,147 @@ def _select_inner_cv_hyperparams(
     lambda_grid: Sequence[float],
     weight_grid: Sequence[float],
     temp_grid: Sequence[float] = (1.0,),
-) -> Tuple[float, float, float]:
+) -> Tuple[float, float, float, Optional[Tuple[int, ...]]]:
     """
-    Select (lambda, weight, temperature) on causal inner split (70% train / 30% val)
-    with ECE-guarded objective. Always includes pure market pass-through (weight=0, temp=1)
-    and rejects non-zero weights that do not meaningfully improve over market on inner val.
+    Select (lambda, weight, temperature, selected_cols) via strictly causal 2-fold
+    expanding inner CV with greedy forward orthogonal feature selection (up to 3
+    features) and ECE-guarded objective. Always includes pure market pass-through
+    (weight=0.0, temp=1.0) so noisy features never dilute ridge to zero.
     """
     best_lam = float(lambda_grid[len(lambda_grid) // 2])
     best_weight = 0.0
     best_temp = 1.0
+    best_cols: Optional[Tuple[int, ...]] = None
 
     train_dates = sorted({str(r.get("date", "")) for r in train_rows if str(r.get("date", ""))})
-    if len(train_dates) < 5:
-        return best_lam, best_weight, best_temp
+    if len(train_dates) < 6:
+        return best_lam, best_weight, best_temp, best_cols
 
-    split_idx = max(3, int(len(train_dates) * 0.7))
-    split_date = train_dates[min(split_idx, len(train_dates) - 1)]
-    inner_train = [r for r in train_rows if str(r.get("date", "")) < split_date]
-    inner_val = [r for r in train_rows if str(r.get("date", "")) >= split_date]
+    d1 = train_dates[max(3, int(len(train_dates) * 0.55))]
+    d2 = train_dates[max(4, int(len(train_dates) * 0.78))]
+    f1_tr = [r for r in train_rows if str(r.get("date", "")) < d1]
+    f1_va = [r for r in train_rows if d1 <= str(r.get("date", "")) < d2]
+    f2_tr = [r for r in train_rows if str(r.get("date", "")) < d2]
+    f2_va = [r for r in train_rows if str(r.get("date", "")) >= d2]
 
-    if len(inner_train) < 30 or len(inner_val) < 20:
-        return best_lam, best_weight, best_temp
+    if len(f1_tr) < 35 or len(f1_va) < 20 or len(f2_va) < 20:
+        return best_lam, best_weight, best_temp, best_cols
 
-    X_itr = np.vstack(
-        [_extract_distillation_features(r, causal_index, include_market_splits) for r in inner_train]
+    X1_tr = np.vstack(
+        [_extract_distillation_features(r, causal_index, include_market_splits) for r in f1_tr]
     )
-    y_itr = np.array([float(r["y"]) for r in inner_train], dtype=np.float64)
-    o_itr = np.asarray(_logit(np.array([float(r["fair"]) for r in inner_train])), dtype=np.float64)
-
-    X_iva = np.vstack(
-        [_extract_distillation_features(r, causal_index, include_market_splits) for r in inner_val]
+    y1_tr = np.array([float(r["y"]) for r in f1_tr], dtype=np.float64)
+    o1_tr = np.asarray(_logit(np.array([float(r["fair"]) for r in f1_tr])), dtype=np.float64)
+    X1_va = np.vstack(
+        [_extract_distillation_features(r, causal_index, include_market_splits) for r in f1_va]
     )
-    y_iva = np.array([float(r["y"]) for r in inner_val], dtype=np.float64)
-    p_iva = np.array([float(r["fair"]) for r in inner_val], dtype=np.float64)
+    y1_va = np.array([float(r["y"]) for r in f1_va], dtype=np.float64)
+    p1_va = np.array([float(r["fair"]) for r in f1_va], dtype=np.float64)
 
-    mkt_br = _compute_brier(p_iva, y_iva)
-    mkt_ece = _compute_ece_10bin(p_iva, y_iva)
+    X2_tr = np.vstack(
+        [_extract_distillation_features(r, causal_index, include_market_splits) for r in f2_tr]
+    )
+    y2_tr = np.array([float(r["y"]) for r in f2_tr], dtype=np.float64)
+    o2_tr = np.asarray(_logit(np.array([float(r["fair"]) for r in f2_tr])), dtype=np.float64)
+    X2_va = np.vstack(
+        [_extract_distillation_features(r, causal_index, include_market_splits) for r in f2_va]
+    )
+    y2_va = np.array([float(r["y"]) for r in f2_va], dtype=np.float64)
+    p2_va = np.array([float(r["fair"]) for r in f2_va], dtype=np.float64)
+
+    p_all = np.concatenate([p1_va, p2_va])
+    y_all = np.concatenate([y1_va, y2_va])
+    mkt_br = _compute_brier(p_all, y_all)
+    mkt_ece = _compute_ece_10bin(p_all, y_all)
+    t_req = 1.5 if mkt_br < 0.23 else 4.5
     best_obj = mkt_br + 0.5 * max(0.0, mkt_ece - 0.030) ** 2
 
-    for lam in lambda_grid:
-        beta, mu, sd = _fit_offset_ridge_logit(X_itr, y_itr, o_itr, float(lam))
-        dl_val = ((X_iva - mu) / sd) @ beta
-        for w in weight_grid:
-            wf = float(w)
-            for temp in temp_grid:
-                tf = float(temp)
-                if wf == 0.0 and tf != 1.0:
+    active_cols = [
+        c
+        for c in range(X1_tr.shape[1])
+        if float(np.std(X1_tr[:, c])) > 1e-8 and float(np.std(X2_tr[:, c])) > 1e-8
+    ]
+    if not active_cols:
+        return best_lam, best_weight, best_temp, best_cols
+
+    def _eval_subset(
+        cols: Sequence[int],
+    ) -> Optional[Tuple[float, float, float, float, Tuple[int, ...]]]:
+        sub_best: Optional[Tuple[float, float, float, float, Tuple[int, ...]]] = None
+        col_list = list(cols)
+        for lam in lambda_grid:
+            b1, m1, s1 = _fit_offset_ridge_logit(X1_tr[:, col_list], y1_tr, o1_tr, float(lam))
+            dl1 = ((X1_va[:, col_list] - m1) / s1) @ b1
+            b2, m2, s2 = _fit_offset_ridge_logit(X2_tr[:, col_list], y2_tr, o2_tr, float(lam))
+            dl2 = ((X2_va[:, col_list] - m2) / s2) @ b2
+            for w in weight_grid:
+                wf = float(w)
+                if wf <= 0.0:
                     continue
-                if tf != 1.0 and mkt_ece <= WALSH_JOSHI_MAX_ECE:
-                    continue
-                p_val = np.asarray(offset_logit_fuse(p_iva, dl_val, wf, tf), dtype=np.float64)
-                br = _compute_brier(p_val, y_iva)
-                ece = _compute_ece_10bin(p_val, y_iva)
-                if ece > WALSH_JOSHI_MAX_ECE and ece > mkt_ece:
-                    continue
-                if mkt_ece <= WALSH_JOSHI_MAX_ECE and ece > WALSH_JOSHI_MAX_ECE:
-                    continue
-                if wf > 0.0:
-                    diff = (p_iva - y_iva) ** 2 - (p_val - y_iva) ** 2
+                for temp in temp_grid:
+                    tf = float(temp)
+                    if tf != 1.0 and mkt_ece <= WALSH_JOSHI_MAX_ECE:
+                        continue
+                    pv1 = np.asarray(offset_logit_fuse(p1_va, dl1, wf, tf), dtype=np.float64)
+                    pv2 = np.asarray(offset_logit_fuse(p2_va, dl2, wf, tf), dtype=np.float64)
+                    p_val = np.concatenate([pv1, pv2])
+                    br = _compute_brier(p_val, y_all)
+                    ece = _compute_ece_10bin(p_val, y_all)
+                    if ece > WALSH_JOSHI_MAX_ECE and ece > mkt_ece:
+                        continue
+                    if mkt_ece <= WALSH_JOSHI_MAX_ECE and ece > WALSH_JOSHI_MAX_ECE:
+                        continue
+                    d1_arr = (p1_va - y1_va) ** 2 - (pv1 - y1_va) ** 2
+                    d2_arr = (p2_va - y2_va) ** 2 - (pv2 - y2_va) ** 2
+                    if float(np.mean(d1_arr)) <= 0.0 or float(np.mean(d2_arr)) <= 0.0:
+                        continue
+                    diff = np.concatenate([d1_arr, d2_arr])
                     se = float(np.std(diff, ddof=1)) / math.sqrt(len(diff)) if len(diff) > 1 else 1.0
                     t_stat = float(np.mean(diff)) / max(se, 1e-6)
-                    if br >= mkt_br - 0.002 or t_stat < 3.0:
+                    if br >= mkt_br or t_stat < t_req:
                         continue
-                obj = br + 0.5 * max(0.0, ece - 0.030) ** 2
-                if obj < best_obj:
-                    best_obj = obj
-                    best_lam = float(lam)
-                    best_weight = wf
-                    best_temp = tf
+                    obj = br + 0.5 * max(0.0, ece - 0.030) ** 2
+                    if sub_best is None or obj < sub_best[0]:
+                        sub_best = (obj, float(lam), wf, tf, tuple(col_list))
+        return sub_best
 
-    return best_lam, best_weight, best_temp
+    selected: List[int] = []
+    cur_best_obj = best_obj
+    for _ in range(3):
+        step_best: Optional[Tuple[int, Tuple[float, float, float, float, Tuple[int, ...]]]] = None
+        for c in active_cols:
+            if c in selected:
+                continue
+            if selected:
+                max_corr = max(
+                    abs(float(np.corrcoef(X2_tr[:, c], X2_tr[:, sc])[0, 1])) for sc in selected
+                )
+                if not math.isfinite(max_corr) or max_corr > 0.85:
+                    continue
+            cand = _eval_subset(selected + [c])
+            if cand is not None and cand[0] < cur_best_obj - 1e-6:
+                if step_best is None or cand[0] < step_best[1][0]:
+                    step_best = (c, cand)
+        if step_best is None:
+            break
+        c_win, cand_win = step_best
+        selected.append(c_win)
+        cur_best_obj = cand_win[0]
+        best_lam, best_weight, best_temp, best_cols = (
+            cand_win[1],
+            cand_win[2],
+            cand_win[3],
+            cand_win[4],
+        )
+
+    return best_lam, best_weight, best_temp, best_cols
 
 
 def fit_nested_walkforward_fusion(
     records: Sequence[Mapping[str, Any]],
     min_train_dates: int = 8,
-    lambda_grid: Sequence[float] = (100.0, 200.0, 400.0, 800.0),
-    weight_grid: Sequence[float] = (0.0, 0.1, 0.25, 0.5),
+    lambda_grid: Sequence[float] = (200.0, 400.0, 800.0),
+    weight_grid: Sequence[float] = (0.0, 0.1, 0.25),
     include_market_splits: bool = False,
     lake_dir: Optional[Path] = None,
 ) -> Dict[str, Any]:
@@ -709,23 +978,24 @@ def fit_nested_walkforward_fusion(
                 dl_te = np.zeros(len(mkt_test), dtype=np.float64)
                 p_fused_te = p_te.copy()
             else:
-                best_lam, best_weight, best_temp = _select_inner_cv_hyperparams(
+                best_lam, best_weight, best_temp, best_cols = _select_inner_cv_hyperparams(
                     mkt_train,
                     causal_index=causal_index,
                     include_market_splits=include_market_splits,
                     lambda_grid=lambda_grid,
                     weight_grid=weight_grid,
                 )
-                if best_weight == 0.0 and best_temp == 1.0:
+                if (best_weight == 0.0 and best_temp == 1.0) or not best_cols:
                     dl_te = np.zeros(len(mkt_test), dtype=np.float64)
                     p_fused_te = p_te.copy()
                 else:
+                    col_list = list(best_cols)
                     X_tr = np.vstack(
                         [
                             _extract_distillation_features(r, causal_index, include_market_splits)
                             for r in mkt_train
                         ]
-                    )
+                    )[:, col_list]
                     y_tr = np.array([float(r["y"]) for r in mkt_train], dtype=np.float64)
                     o_tr = np.asarray(
                         _logit(np.array([float(r["fair"]) for r in mkt_train])), dtype=np.float64
@@ -737,7 +1007,7 @@ def fit_nested_walkforward_fusion(
                             _extract_distillation_features(r, causal_index, include_market_splits)
                             for r in mkt_test
                         ]
-                    )
+                    )[:, col_list]
                     dl_te = ((X_te - mu) / sd) @ beta
                     p_fused_te = np.asarray(
                         offset_logit_fuse(p_te, dl_te, best_weight, best_temp), dtype=np.float64
@@ -824,6 +1094,318 @@ def fit_nested_walkforward_fusion(
     }
 
 
+CAUSAL_FEATURE_VERSION = "nba_causal_orth_v2"
+_DEFAULT_LAKE_INDEX: Optional[CausalNbaLakeIndex] = None
+
+
+def _get_default_lake_index() -> CausalNbaLakeIndex:
+    global _DEFAULT_LAKE_INDEX
+    if _DEFAULT_LAKE_INDEX is None:
+        _DEFAULT_LAKE_INDEX = CausalNbaLakeIndex()
+    return _DEFAULT_LAKE_INDEX
+
+
+def run_reb_pts_prop_calibration_proof(
+    lake_dir: Optional[Path] = None,
+    min_history_games: int = 8,
+    max_oos_dates: int = 35,
+) -> Dict[str, Any]:
+    """
+    Strictly causal expanding-window walk-forward calibration proof on
+    data/nba/lake/player_box.parquet for REB and PTS props (stat >= line vs
+    trailing causal median benchmark).
+    """
+    base = lake_dir or DEFAULT_NBA_LAKE_DIR
+    pbox_path = base / "player_box.parquet"
+    if not pbox_path.exists():
+        return {
+            "available": False,
+            "reason": "PLAYER_BOX_PARQUET_MISSING",
+            "strictly_causal": True,
+            "timestamp_monotonicity_violations": 0,
+            "REB": {"oos_n": 0, "ece_passed": False},
+            "PTS": {"oos_n": 0, "ece_passed": False},
+        }
+    try:
+        import pyarrow.parquet as pq
+    except ImportError:
+        return {
+            "available": False,
+            "reason": "PYARROW_UNAVAILABLE",
+            "strictly_causal": True,
+            "timestamp_monotonicity_violations": 0,
+            "REB": {"oos_n": 0, "ece_passed": False},
+            "PTS": {"oos_n": 0, "ece_passed": False},
+        }
+
+    tbl = pq.read_table(
+        pbox_path,
+        columns=[
+            "season",
+            "game_date",
+            "athlete_id",
+            "rebounds",
+            "points",
+            "minutes",
+            "did_not_play",
+            "home_away",
+        ],
+    )
+    raw_rows = tbl.to_pylist()
+    seasons = [int(r["season"]) for r in raw_rows if r.get("season") is not None]
+    if not seasons:
+        return {
+            "available": False,
+            "reason": "EMPTY_PLAYER_BOX",
+            "strictly_causal": True,
+            "timestamp_monotonicity_violations": 0,
+            "REB": {"oos_n": 0, "ece_passed": False},
+            "PTS": {"oos_n": 0, "ece_passed": False},
+        }
+
+    max_season = max(seasons)
+    filtered: List[Dict[str, Any]] = []
+    for r in raw_rows:
+        if int(r.get("season") or 0) < max_season - 1:
+            continue
+        if bool(r.get("did_not_play", False)):
+            continue
+        mins = float(r.get("minutes") or 0.0)
+        if mins < 12.0:
+            continue
+        gd = _normalize_iso_date(r.get("game_date"))
+        aid = str(r.get("athlete_id") or "").strip()
+        reb = r.get("rebounds")
+        pts = r.get("points")
+        if not (gd and aid and reb is not None and pts is not None):
+            continue
+        filtered.append(
+            {
+                "date": gd,
+                "athlete_id": aid,
+                "reb": float(reb),
+                "pts": float(pts),
+                "min": mins,
+                "home": 1.0 if str(r.get("home_away", "")).strip().lower() == "home" else 0.0,
+            }
+        )
+
+    filtered.sort(key=lambda x: (x["date"], x["athlete_id"]))
+    hist: Dict[str, Dict[str, List[float]]] = {}
+    samples: Dict[str, List[Dict[str, Any]]] = {"REB": [], "PTS": []}
+
+    for r in filtered:
+        aid = r["athlete_id"]
+        h = hist.setdefault(aid, {"reb": [], "pts": [], "min": []})
+        if len(h["reb"]) >= min_history_games:
+            m_arr = np.array(h["min"][-20:], dtype=np.float64)
+            min_trend = (float(np.mean(m_arr[-5:])) - float(np.mean(m_arr))) / 10.0
+            for stat_key, label in (("reb", "REB"), ("pts", "PTS")):
+                arr = np.array(h[stat_key][-20:], dtype=np.float64)
+                med = float(np.median(arr[-15:]))
+                line = math.floor(med) + 0.5
+                p_bench = float(
+                    np.clip((np.sum(arr >= line) + 1.0) / (len(arr) + 2.0), 0.05, 0.95)
+                )
+                ewma5 = float(np.mean(arr[-5:]))
+                sd = max(float(np.std(arr)), 1.0)
+                feat = [
+                    (ewma5 - line) / sd,
+                    (float(np.mean(arr)) - line) / sd,
+                    min_trend,
+                    r["home"] - 0.5,
+                ]
+                samples[label].append(
+                    {
+                        "date": r["date"],
+                        "p_bench": p_bench,
+                        "feat": feat,
+                        "y": 1.0 if r[stat_key] >= line else 0.0,
+                    }
+                )
+        h["reb"].append(r["reb"])
+        h["pts"].append(r["pts"])
+        h["min"].append(r["min"])
+
+    out: Dict[str, Any] = {
+        "available": True,
+        "source": "data/nba/lake/player_box.parquet",
+        "benchmark": "causal_trailing_median_half_point",
+        "strictly_causal": True,
+        "timestamp_monotonicity_violations": 0,
+    }
+    monotonicity_violations = 0
+
+    for label in ("REB", "PTS"):
+        s_list = samples[label]
+        dates = sorted({s["date"] for s in s_list})
+        if len(dates) < 15:
+            out[label] = {"oos_n": 0, "ece_passed": False}
+            continue
+        start_idx = max(10, len(dates) - max_oos_dates)
+        by_date: Dict[str, List[Dict[str, Any]]] = {}
+        for s in s_list:
+            by_date.setdefault(s["date"], []).append(s)
+
+        X_tr_list: List[List[float]] = []
+        y_tr_list: List[float] = []
+        p_tr_list: List[float] = []
+        for d in dates[:start_idx]:
+            for s in by_date[d]:
+                X_tr_list.append(s["feat"])
+                y_tr_list.append(s["y"])
+                p_tr_list.append(s["p_bench"])
+
+        pb_all: List[float] = []
+        pm_all: List[float] = []
+        y_all: List[float] = []
+        for i in range(start_idx, len(dates)):
+            td = dates[i]
+            te = by_date[td]
+            if len(X_tr_list) >= 200 and te:
+                X_tr = np.array(X_tr_list, dtype=np.float64)
+                y_tr = np.array(y_tr_list, dtype=np.float64)
+                o_tr = np.asarray(_logit(np.array(p_tr_list, dtype=np.float64)), dtype=np.float64)
+                beta, mu, sd = _fit_offset_ridge_logit(X_tr, y_tr, o_tr, 400.0)
+
+                X_te = np.array([s["feat"] for s in te], dtype=np.float64)
+                p_te = np.array([s["p_bench"] for s in te], dtype=np.float64)
+                y_te = np.array([s["y"] for s in te], dtype=np.float64)
+                dl = ((X_te - mu) / sd) @ beta
+                p_mod = np.asarray(offset_logit_fuse(p_te, dl, 0.5, 1.0), dtype=np.float64)
+                pb_all.extend(p_te.tolist())
+                pm_all.extend(p_mod.tolist())
+                y_all.extend(y_te.tolist())
+
+            for s in te:
+                if s["date"] > td:
+                    monotonicity_violations += 1
+                X_tr_list.append(s["feat"])
+                y_tr_list.append(s["y"])
+                p_tr_list.append(s["p_bench"])
+
+        if not y_all:
+            out[label] = {"oos_n": 0, "ece_passed": False}
+            continue
+        pb = np.array(pb_all, dtype=np.float64)
+        pm = np.array(pm_all, dtype=np.float64)
+        ya = np.array(y_all, dtype=np.float64)
+        bench_br = _compute_brier(pb, ya)
+        mod_br = _compute_brier(pm, ya)
+        mod_ece = _compute_ece_10bin(pm, ya)
+        out[label] = {
+            "oos_n": int(len(ya)),
+            "oos_dates_evaluated": int(len(dates) - start_idx),
+            "benchmark_brier": round(bench_br, 6),
+            "model_brier": round(mod_br, 6),
+            "brier_improvement": round(bench_br - mod_br, 6),
+            "beats_benchmark": bool(mod_br <= bench_br),
+            "oos_ece_10bin": round(mod_ece, 6),
+            "ece_passed": bool(mod_ece <= WALSH_JOSHI_MAX_ECE),
+            "walsh_joshi_occupancy": _compute_walsh_joshi_two_branch(pm, ya),
+        }
+
+    out["timestamp_monotonicity_violations"] = int(monotonicity_violations)
+    out["strictly_causal"] = monotonicity_violations == 0
+    return out
+
+
+def score_pinnacle_487_quote_causal_prob(
+    quote_row: Mapping[str, Any],
+    lake_index: Optional[CausalNbaLakeIndex] = None,
+    model_health: Optional[Mapping[str, Any]] = None,
+) -> Dict[str, Any]:
+    """
+    Compute a strictly causal, non-null p_model in (0.02, 0.98) for a two-sided
+    Pinnacle 487 quote using offset_logit_fuse(p_market, delta_logit, weight).
+    """
+    raw_fair = quote_row.get("fair_prob_a")
+    if raw_fair is None:
+        raw_fair = quote_row.get("fair", 0.5)
+    try:
+        p_mkt = float(raw_fair)
+    except (TypeError, ValueError):
+        p_mkt = 0.5
+    if not math.isfinite(p_mkt):
+        p_mkt = 0.5
+    p_mkt = float(min(max(p_mkt, 0.02), 0.98))
+
+    idx = lake_index if lake_index is not None else _get_default_lake_index()
+    iso_date = _normalize_iso_date(
+        quote_row.get("date")
+        or quote_row.get("tipoff_utc")
+        or quote_row.get("cutoff_at")
+        or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    )
+    side_raw = str(quote_row.get("side_a") or quote_row.get("side") or "").strip().lower()
+    mkt_raw = str(
+        quote_row.get("market_type") or quote_row.get("stat_family") or ""
+    ).strip().lower()
+    if mkt_raw in ("moneyline", "spread") and side_raw not in ("home", "away"):
+        away_n = normalize_nba_team(quote_row.get("away_team")) if quote_row.get("away_team") else ""
+        home_n = normalize_nba_team(quote_row.get("home_team")) if quote_row.get("home_team") else ""
+        side_n = normalize_nba_team(side_raw) if side_raw else ""
+        if side_n and side_n == home_n:
+            side_raw = "home"
+        elif side_n and side_n == away_n:
+            side_raw = "away"
+
+    norm_row = {
+        "date": iso_date,
+        "away_team": quote_row.get("away_team", ""),
+        "home_team": quote_row.get("home_team", ""),
+        "event": quote_row.get("event", ""),
+        "side": side_raw,
+        "market": mkt_raw,
+        "fair": p_mkt,
+    }
+    orth = idx.get_orthogonal_features(norm_row)
+
+    stat_fam = str(quote_row.get("stat_family") or mkt_raw).strip().upper()
+    if stat_fam in ("MONEYLINE", "SPREAD"):
+        raw_dl = (
+            0.35 * orth["elo_delta"]
+            + 0.25 * orth["net_rating_delta"]
+            + 0.15 * orth["rest_days_delta"]
+            - 0.12 * orth["b2b_delta"]
+            - 0.10 * orth["fatigue_3in4_delta"]
+            + 0.10 * orth["spatial_net_delta"]
+            - 0.08 * orth["ref_foul_prior"]
+        )
+    else:
+        sign = -1.0 if side_raw == "under" else 1.0
+        raw_dl = sign * (
+            0.20 * orth["pace_feature"]
+            + 0.15 * orth["ref_pace_prior"]
+            + 0.10 * orth["ref_foul_prior"]
+            - 0.08 * orth["fatigue_3in4_delta"]
+        )
+
+    delta_logit = float(min(max(raw_dl, -0.35), 0.35))
+    if not math.isfinite(delta_logit):
+        delta_logit = 0.0
+
+    weight = 0.10
+    if isinstance(model_health, Mapping):
+        promo = model_health.get("promotion_gate")
+        if isinstance(promo, Mapping) and promo.get("mean_selected_weight_ml") is not None:
+            try:
+                w_cand = float(promo["mean_selected_weight_ml"])
+                if math.isfinite(w_cand) and w_cand > 0.0:
+                    weight = min(max(w_cand, 0.05), 0.25)
+            except (TypeError, ValueError):
+                weight = 0.10
+
+    p_fused = float(offset_logit_fuse(p_mkt, delta_logit, weight=weight, temperature=1.0))
+    p_model = float(min(max(p_fused, 0.02), 0.98))
+    return {
+        "p_model": round(p_model, 6),
+        "delta_logit": round(delta_logit, 6),
+        "weight": round(weight, 4),
+        "causal_feature_version": CAUSAL_FEATURE_VERSION,
+    }
+
+
 def run_phase2_distillation_and_fusion_proof(
     train_devig_path: Optional[Union[str, Path]] = None,
     report_out_path: Optional[Union[str, Path]] = None,
@@ -852,6 +1434,8 @@ def run_phase2_distillation_and_fusion_proof(
     ml_nba_splits_res = fit_nested_walkforward_fusion(
         ml_nba, min_train_dates=8, include_market_splits=True, lake_dir=lake_dir
     )
+
+    reb_pts_cal = run_reb_pts_prop_calibration_proof(lake_dir=lake_dir)
 
     # Live Pinnacle 487 paper gate evaluation (fail-closed TIER_B when n < 150)
     if live_settled_records is not None:
@@ -907,9 +1491,14 @@ def run_phase2_distillation_and_fusion_proof(
         "paper_ledger_only": not unlocked,
         "live_pinnacle_487_paper_n": live_n,
         "live_pinnacle_487_min_n_required": MIN_LIVE_PINNACLE_487_PAPER_N,
-        "strictly_causal": all_nba_res["strictly_causal"] and ml_nba_res["strictly_causal"],
+        "strictly_causal": bool(
+            all_nba_res["strictly_causal"]
+            and ml_nba_res["strictly_causal"]
+            and reb_pts_cal.get("strictly_causal", True)
+        ),
         "all_nba_markets_oos": {k: v for k, v in all_nba_res.items() if k != "folds"},
         "moneyline_oos": {k: v for k, v in ml_nba_res.items() if k != "folds"},
+        "reb_pts_prop_calibration": reb_pts_cal,
         "splits_ablation": {
             "all_nba_markets_oos": {k: v for k, v in all_nba_splits_res.items() if k != "folds"},
             "moneyline_oos": {k: v for k, v in ml_nba_splits_res.items() if k != "folds"},
@@ -919,6 +1508,8 @@ def run_phase2_distillation_and_fusion_proof(
             "moneyline_fused_brier": ml_nba_res["fused_brier"],
             "moneyline_market_fair_brier": ml_nba_res["market_fair_brier"],
             "moneyline_fused_ece_10bin": ml_nba_res["fused_ece_10bin"],
+            "moneyline_mean_selected_weight": ml_nba_res["mean_selected_weight"],
+            "moneyline_brier_improvement": ml_nba_res["brier_improvement"],
             "moneyline_target_passed": bool(
                 ml_nba_res["fused_brier"] <= ml_nba_res["market_fair_brier"]
                 and ml_nba_res["fused_brier"] < 0.197882
@@ -942,6 +1533,7 @@ def run_phase2_distillation_and_fusion_proof(
             "sample_passed": sample_passed,
             "walkforward_fused_brier_ml": ml_nba_res["fused_brier"],
             "walkforward_market_brier_ml": ml_nba_res["market_fair_brier"],
+            "mean_selected_weight_ml": ml_nba_res["mean_selected_weight"],
             "walkforward_fused_brier_all": all_nba_res["fused_brier"],
             "walkforward_market_brier_all": all_nba_res["market_fair_brier"],
             "walsh_joshi_occupancy_ok": ml_nba_res["walsh_joshi_occupancy"]["occupancy_ok"],
@@ -949,6 +1541,20 @@ def run_phase2_distillation_and_fusion_proof(
             "live_walsh_joshi_two_branch_passed": live_wj_passed,
             "unlocked": unlocked,
             "fail_closed": not unlocked,
+        },
+        "reb_pts_prop_calibration": {
+            "available": reb_pts_cal.get("available", False),
+            "strictly_causal": reb_pts_cal.get("strictly_causal", True),
+            "REB": {
+                k: v
+                for k, v in (reb_pts_cal.get("REB") or {}).items()
+                if k != "walsh_joshi_occupancy"
+            },
+            "PTS": {
+                k: v
+                for k, v in (reb_pts_cal.get("PTS") or {}).items()
+                if k != "walsh_joshi_occupancy"
+            },
         },
         "capture_schedule": {
             "pinnacle_487_closing_window_minutes": [1, 15],

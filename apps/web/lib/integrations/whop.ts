@@ -158,11 +158,31 @@ export async function verifyWhopMembership(
       return { valid: false, tier: "none" };
     }
 
-    // 2b. Verify against active PAID company memberships on biz_jzvuDvevsatKWi
+    // 2b. Direct v1 payment lookup when given a pay_... receipt/payment id
+    if (clean.startsWith("pay_")) {
+      const paymentValidStatuses = new Set(["paid", "succeeded", "completed"]);
+      const res = await fetch(
+        `https://api.whop.com/api/v1/payments/${encodeURIComponent(clean)}`,
+        { headers: whopHeaders, cache: "no-store" },
+      );
+      if (res.ok) {
+        const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+        const payment = (data?.payment as Record<string, unknown> | undefined) ?? data;
+        const status = String(payment?.status || payment?.substatus || "").toLowerCase();
+        if (paymentValidStatuses.has(status) && !isFreeMembershipRecord(payment)) {
+          const prod = payment?.product as Record<string, unknown> | undefined;
+          const tier = prod?.title || payment?.plan_id || payment?.product_id || "standard";
+          return { valid: true, tier: String(tier) };
+        }
+      }
+      return { valid: false, tier: "none" };
+    }
+
+    // 2c. Verify against active PAID company memberships on biz_jzvuDvevsatKWi
     //     only by exact membership id, user_id, or member_id.
     //     Never accept arbitrary redirects, plan/product/pack slugs, or free proof-room plans.
     const listRes = await fetch(
-      "https://api.whop.com/api/v1/memberships?account_id=biz_jzvuDvevsatKWi",
+      "https://api.whop.com/api/v1/memberships?company_id=biz_jzvuDvevsatKWi",
       { headers: whopHeaders, cache: "no-store" },
     );
     if (!listRes.ok) {

@@ -26,6 +26,7 @@ import {
   formatRatioAsPercent,
 } from "@/lib/format/stat";
 import { BRAND_NAME } from "@/lib/brand";
+import { ExternalVerifiersPanel } from "@/components/proof/external-verifiers-panel";
 import { loadProofOfRecord } from "@/lib/proof/load-proof-of-record";
 import type { ProofPickRow } from "@/lib/proof/load-proof-of-record";
 
@@ -346,6 +347,9 @@ export default async function ProofOfRecordPage() {
               ))}
             </ul>
           </section>
+
+          {/* Third-party monitors & leaderboards (Honest-0 until claimed URLs are configured) */}
+          <ExternalVerifiersPanel />
 
           {/* ── Funnel close: the record IS the product demo. Gated on rows
                  actually present — selling against an empty (or DB-failed)
