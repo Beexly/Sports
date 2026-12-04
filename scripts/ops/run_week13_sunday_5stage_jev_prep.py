@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """Week 13 Sunday + SNF (HOU @ PIT) + MNF (DAL @ SEA) 5-Stage JEV + 10k Sinkhorn Prep.
 
-Doctrine-pure execution across all 13 upcoming Week 13 NFL games (plus TNF KC 17 @ LAR 10 final):
-  1. Stage 1 (Books-Free): nflreadpy/local 2026 schedule + live ESPN scoreboard & team rosters/injuries
-     + zero-cost Open-Meteo stadium weather + team EPA / NGS profiles.
+Doctrine-pure execution across all 13 upcoming Week 13 NFL games (plus TNF KC 17 @ LAR 10):
+  1. Stage 1 (Books-Free): nflreadpy/local 2026 schedule + Stage-0 confirmed QB1 + live ESPN
+     scoreboard & team rosters/injuries + Open-Meteo stadium weather + team EPA / NGS profiles.
   2. Stage 2 (Books-Free): Master Situational Overlay (6 families), 80-rule firewall,
      and bounded Cognitive Router (clamped [-0.35, +0.35]).
   3A. Stage 3A (Books-Free): Full-game snap-by-snap JEV simulation (Q1 15:00 -> Q4 0:00 via
       `jevkit.client.ask`, provider='openrouter', model='~typesafe/jev-latest') extracting real
       `noul` + `target_carrier` for flagship games (SNF HOU @ PIT, MNF DAL @ SEA, BUF @ NE).
   3B. Stage 3B (Books-Free): 10,000-world vectorized Sinkhorn-Knopp Optimal Transport PBP engine
-      (`simulate_matchup_pbp(..., return_vectors=True, n_sims=10000)`) across ALL 13 games.
-  4. Stage 4: Barber weighted conformal 90% credible intervals + `market_calibration_heads_2026.json`
+      (`simulate_matchup_pbp(..., return_vectors=True, n_sims=10000)`) across ALL 13 games,
+      paired with Stage-0 injury-vacated Sinkhorn role reallocation.
+  4. Stage 4: Barber weighted conformal 90% credible intervals + `market_calibration_heads_2026`
      (`indoor_dome` vs `outdoor` calibration heads).
   5. Stage 5 (Books-Last): WS2 Solo-vs-Combined Tackle Firewall + Short-Week Under-Bias &
-     Target-vs-ADOT Decoy Guardrail + strict fail-closed Class B Conjunction Gate (honest PASS
-     until live two-sided sharp odds clear credible-interval edge gates).
+     Target-vs-ADOT Decoy Guardrail + real `sniper_stage5_conjunction_gate` evaluation.
 
 Emits pure 7-bit ASCII LF artifacts:
   - data/engine/week13_sunday_snf_mnf_5stage_jev_2026_12_04.json
@@ -25,15 +25,16 @@ Emits pure 7-bit ASCII LF artifacts:
 """
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
 import json
-import math
-from pathlib import Path
 import sys
 import time
-from typing import Any
 import urllib.request
+import warnings
+from collections.abc import Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -44,7 +45,14 @@ OPS_DIR = REPO_ROOT / "scripts" / "ops"
 ML_SERVICE_DIR = Path.home() / "gse-ml-service"
 HERMES_JEV = Path.home() / "hermes-jev-skills"
 
-for _p in (str(ML_SERVICE_DIR), str(HERMES_JEV), str(OPS_DIR), str(REPO_ROOT), str(INTEL_DIR), str(SRC_DIR)):
+for _p in (
+    str(ML_SERVICE_DIR),
+    str(HERMES_JEV),
+    str(OPS_DIR),
+    str(REPO_ROOT),
+    str(INTEL_DIR),
+    str(SRC_DIR),
+):
     if _p in sys.path:
         sys.path.remove(_p)
     sys.path.insert(0, _p)
@@ -57,18 +65,29 @@ from gse_coach_mind_simulator import (  # noqa: E402
     sinkhorn_reallocate_weights,
 )
 from gse_env_loader import load_gse_env  # noqa: E402
-from intelligence.audit.gse_calibration_ledger_and_narratives import seal_prediction_payload  # noqa: E402
+from intelligence.audit.gse_calibration_ledger_and_narratives import (  # noqa: E402
+    seal_prediction_payload,
+)
 from intelligence.coaching.x_situational_layer2_compiler import (  # noqa: E402
     compile_x_situational_layer2_overlay,
     evaluate_q1_to_q51_feature_registry,
 )
-from intelligence.data_sources.live_360_market_board import fetch_live_ngs_matchup_profiles  # noqa: E402
+from intelligence.data_sources.live_360_market_board import (  # noqa: E402
+    fetch_live_ngs_matchup_profiles,
+)
+from intelligence.gates.sniper_stage5_conjunction_gate import (  # noqa: E402
+    build_sniper_and_research_cards,
+    check_postmortem_structural_guards,
+    wilson_lower_bound,
+)
 from intelligence.kernels.solo_tackle_and_short_week_firewalls import (  # noqa: E402
     evaluate_solo_vs_combined_tackle_firewall,
     evaluate_target_vs_adot_decoy_guardrail,
     evaluate_tnf_short_week_under_bias_guardrail,
 )
-from jevkit.client import ask as jev_ask, choice as jev_choice, noul as jev_noul  # noqa: E402
+from jevkit.client import ask as jev_ask  # noqa: E402
+from jevkit.client import choice as jev_choice  # noqa: E402
+from jevkit.client import noul as jev_noul  # noqa: E402
 from run_week13_tnf_kc_la_5stage_jev import (  # noqa: E402
     _apply_stage4_calibration_head,
     _install_resilient_nflreadpy_schedules_fallback,
@@ -83,7 +102,16 @@ WEEK = 13
 TNF_MATCHUP = "KC @ LA"
 JEV_FLAGSHIP_MATCHUPS = frozenset({"HOU @ PIT", "DAL @ SEA", "BUF @ NE"})
 
-OUT_ENGINE_JSON = REPO_ROOT / "data" / "engine" / "week13_sunday_snf_mnf_5stage_jev_2026_12_04.json"
+DEFAULT_RUNTIME_STAGE0_PATH = (
+    REPO_ROOT / "data" / "engine" / "week13_unified_stage0_truth.json"
+)
+DEFAULT_REPO_STAGE0_PATH = (
+    REPO_ROOT / "data" / "nflverse" / "stage0_truth_s2026_w13.json"
+)
+
+OUT_ENGINE_JSON = (
+    REPO_ROOT / "data" / "engine" / "week13_sunday_snf_mnf_5stage_jev_2026_12_04.json"
+)
 OUT_DOSSIER_MD = (
     REPO_ROOT
     / "docs"
@@ -92,8 +120,12 @@ OUT_DOSSIER_MD = (
     / "2026-12-04"
     / "week13-sunday-snf-mnf-5stage-jev-prep-2026-12-04.md"
 )
-OUT_PUBLIC_INJURIES = REPO_ROOT / "apps" / "web" / "lib" / "slate" / "week13-public-injuries-snapshot.json"
-OUT_WRITEUPS_TS = REPO_ROOT / "apps" / "web" / "lib" / "writeups" / "week13-sunday-writeups.ts"
+OUT_PUBLIC_INJURIES = (
+    REPO_ROOT / "apps" / "web" / "lib" / "slate" / "week13-public-injuries-snapshot.json"
+)
+OUT_WRITEUPS_TS = (
+    REPO_ROOT / "apps" / "web" / "lib" / "writeups" / "week13-sunday-writeups.ts"
+)
 
 ESPN_TEAM_SLUGS: dict[str, str] = {
     "ARI": "ari", "ATL": "atl", "BAL": "bal", "BUF": "buf",
@@ -121,18 +153,19 @@ TEAM_FULL_NAMES: dict[str, str] = {
     "WSH": "Washington Commanders",
 }
 
-# Verified 2026 starter baselines synced with Stage-0 truth and live ESPN depth
-DEFAULT_STARTER_QBS: dict[str, str] = {
-    "ARI": "Kyler Murray", "ATL": "Michael Penix Jr.", "BUF": "Josh Allen",
-    "CAR": "Bryce Young", "CHI": "Caleb Williams", "CIN": "Joe Burrow",
-    "CLE": "Shedeur Sanders", "DAL": "Dak Prescott", "DEN": "Bo Nix",
-    "DET": "Jared Goff", "GB": "Jordan Love", "HOU": "C.J. Stroud",
-    "JAX": "Trevor Lawrence", "KC": "Patrick Mahomes", "LA": "Matthew Stafford",
-    "LAC": "Justin Herbert", "MIA": "Tua Tagovailoa", "MIN": "Sam Darnold",
-    "NE": "Drake Maye", "NO": "Tyler Shough", "NYG": "Jaxson Dart",
-    "PHI": "Jalen Hurts", "PIT": "Aaron Rodgers", "SEA": "Geno Smith",
-    "SF": "Brock Purdy", "TB": "Baker Mayfield", "TEN": "Cam Ward",
-    "WAS": "Jayden Daniels",
+TEAM_ALIASES: dict[str, tuple[str, ...]] = {
+    "LA": ("LA", "LAR"),
+    "WAS": ("WAS", "WSH"),
+    "JAX": ("JAX", "JAC"),
+}
+
+SKILL_ROLE_ORDER: tuple[str, ...] = ("WR1", "WR2", "WR3", "TE1", "RB1")
+DEFAULT_ROLE_BASE_SHARES: dict[str, float] = {
+    "WR1": 0.28,
+    "WR2": 0.20,
+    "WR3": 0.14,
+    "TE1": 0.22,
+    "RB1": 0.16,
 }
 
 BANNED_COPY_SUBSTRINGS = (
@@ -158,8 +191,16 @@ BANNED_COPY_SUBSTRINGS = (
 
 def _ascii(text: Any) -> str:
     s = str(text or "")
-    s = s.replace("\u2014", "-").replace("\u2013", "-").replace("\u2018", "'").replace("\u2019", "'")
-    s = s.replace("\u201c", '"').replace("\u201d", '"').replace("\u00b7", "|").replace("\u00b0", "")
+    s = (
+        s.replace("\u2014", "-")
+        .replace("\u2013", "-")
+        .replace("\u2018", "'")
+        .replace("\u2019", "'")
+        .replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .replace("\u00b7", "|")
+        .replace("\u00b0", "")
+    )
     return s.encode("ascii", "ignore").decode("ascii").strip()
 
 
@@ -168,11 +209,84 @@ def _norm_team(abbr: str) -> str:
     return {"LAR": "LA", "WSH": "WAS", "JAC": "JAX"}.get(u, u)
 
 
+def load_stage0_truth_w13(
+    runtime_path: Path | str | None = None,
+    repo_path: Path | str | None = None,
+) -> dict[str, Any]:
+    """Load Week 13 Stage-0 truth preferring runtime truth over repo fallback."""
+    rt = Path(runtime_path) if runtime_path is not None else DEFAULT_RUNTIME_STAGE0_PATH
+    rp = Path(repo_path) if repo_path is not None else DEFAULT_REPO_STAGE0_PATH
+    chosen = rt if rt.is_file() else (rp if rp.is_file() else None)
+    if chosen is None:
+        raise RuntimeError(
+            f"Missing Week 13 Stage-0 truth JSON: checked runtime={rt} and repo={rp}"
+        )
+
+    raw = json.loads(chosen.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise RuntimeError(f"Malformed Stage-0 truth in {chosen}: expected JSON object")
+
+    raw_qb1 = raw.get("confirmed_qb1")
+    if not isinstance(raw_qb1, dict) or not raw_qb1:
+        raise RuntimeError(f"Stage-0 truth missing confirmed_qb1 mapping in {chosen}")
+
+    norm_qb1: dict[str, str] = {}
+    for team_key, qb_name in raw_qb1.items():
+        clean_qb = _ascii(qb_name)
+        if not clean_qb:
+            continue
+        canon = _norm_team(str(team_key))
+        norm_qb1[canon] = clean_qb
+        for alias in TEAM_ALIASES.get(canon, (canon,)):
+            norm_qb1.setdefault(alias, clean_qb)
+
+    if not norm_qb1:
+        raise RuntimeError(f"Stage-0 truth has no valid confirmed_qb1 entries in {chosen}")
+
+    normalized = dict(raw)
+    normalized["confirmed_qb1"] = norm_qb1
+    normalized["_loaded_from"] = str(chosen)
+    return normalized
+
+
+def resolve_stage0_qb1(
+    team_abbr: str,
+    stage0_truth: Mapping[str, Any],
+    emergency_fallback_qb: str | None = None,
+) -> str:
+    """Resolve confirmed_qb1 for a team from Stage-0 truth, failing loudly if absent."""
+    if not isinstance(stage0_truth, Mapping):
+        raise RuntimeError("Stage-0 truth must be a mapping when resolving confirmed_qb1")
+    qb1_map = stage0_truth.get("confirmed_qb1")
+    if not isinstance(qb1_map, Mapping):
+        raise RuntimeError("Stage-0 truth missing confirmed_qb1 mapping")
+
+    canon = _norm_team(team_abbr)
+    for key in TEAM_ALIASES.get(canon, (canon,)):
+        candidate = _ascii(qb1_map.get(key) or "")
+        if candidate:
+            return candidate
+
+    if emergency_fallback_qb:
+        clean_fb = _ascii(emergency_fallback_qb)
+        warnings.warn(
+            f"EMERGENCY_QB_FALLBACK explicitly opted in for {canon}: {clean_fb}",
+            RuntimeWarning,
+            stacklevel=2,
+        )
+        return clean_fb
+
+    raise RuntimeError(f"Missing confirmed_qb1 in Stage-0 truth for team {canon}")
+
+
 def _fetch_json(url: str, timeout: float = 15.0, retries: int = 3) -> dict[str, Any]:
     last_err: Exception | None = None
     for i in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "GSE-Week13-Sunday-Engine/1.0"})
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": "GSE-Week13-Sunday-Engine/1.0"},
+            )
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except Exception as err:
@@ -183,7 +297,10 @@ def _fetch_json(url: str, timeout: float = 15.0, retries: int = 3) -> dict[str, 
 
 
 def _fetch_espn_scoreboard_w13() -> dict[str, Any]:
-    url = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=13&seasontype=2&dates=2026"
+    url = (
+        "https://site.api.espn.com/apis/site/v2/sports/football/nfl/"
+        "scoreboard?week=13&seasontype=2&dates=2026"
+    )
     try:
         sb = _fetch_json(url, timeout=15.0)
     except Exception:
@@ -210,22 +327,33 @@ def _fetch_espn_scoreboard_w13() -> dict[str, Any]:
         if mu == TNF_MATCHUP and str(st_obj.get("name") or "") == "STATUS_FINAL":
             tnf_result = {
                 "matchup": TNF_MATCHUP,
-                "scoreLine": f"KC {away_c.get('score', 17)} @ LAR {home_c.get('score', 10)}",
-                "awayScore": int(away_c.get("score") or 17),
-                "homeScore": int(home_c.get("score") or 10),
+                "scoreLine": (
+                    f"KC {away_c.get('score', 17)} @ LAR {home_c.get('score', 10)}"
+                ),
+                "awayScore": int(away_c.get('score') or 17),
+                "homeScore": int(home_c.get('score') or 10),
                 "status": "FINAL",
             }
         events_by_matchup[mu] = {
             "event_id": str(ev.get("id") or ""),
             "date_utc": _ascii(comp.get("date") or ev.get("date") or ""),
-            "status": _ascii(st_obj.get("description") or st_obj.get("name") or "Scheduled"),
+            "status": _ascii(
+                st_obj.get("description") or st_obj.get("name") or "Scheduled"
+            ),
             "completed": bool(st_obj.get("completed")),
         }
     return {"events_by_matchup": events_by_matchup, "tnf_result": tnf_result}
 
 
-def _fetch_team_injuries_and_qb(team_abbr: str) -> dict[str, Any]:
+def _fetch_team_injuries_and_qb(
+    team_abbr: str,
+    stage0_truth: Mapping[str, Any] | None = None,
+    fetch_live_espn: bool = True,
+) -> dict[str, Any]:
     tm = _norm_team(team_abbr)
+    truth = stage0_truth if stage0_truth is not None else load_stage0_truth_w13()
+    confirmed_qb = resolve_stage0_qb1(tm, truth)
+
     slug = ESPN_TEAM_SLUGS.get(tm, tm.lower())
     url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/{slug}/roster"
     listed_lines: list[str] = []
@@ -233,32 +361,39 @@ def _fetch_team_injuries_and_qb(team_abbr: str) -> dict[str, Any]:
     qbs_active: list[str] = []
     out_names_lower: set[str] = set()
 
-    try:
-        data = _fetch_json(url, timeout=15.0)
-        for grp in data.get("athletes") or []:
-            for ath in grp.get("items") or []:
-                name = _ascii(ath.get("fullName") or ath.get("displayName") or "")
-                pos = _ascii((ath.get("position") or {}).get("abbreviation") or "").upper()
-                st_name = _ascii((ath.get("status") or {}).get("name") or "Active")
-                injs = ath.get("injuries") or []
-                inj_status = _ascii((injs[0] or {}).get("status") or "") if injs else ""
-                eff_status = inj_status or ("" if st_name == "Active" else st_name)
-                if eff_status and eff_status.lower() not in ("active", ""):
-                    if pos:
-                        listed_lines.append(f"{name} ({pos}): {eff_status}")
-                    else:
-                        listed_lines.append(f"{name}: {eff_status}")
-                    structured.append({"name": name, "pos": pos, "status": eff_status})
-                    low_s = eff_status.lower()
-                    if any(tok in low_s for tok in ("out", "injured reserve", "ir", "doubtful", "susp")):
-                        out_names_lower.add(name.lower())
-                elif pos == "QB" and st_name == "Active":
-                    qbs_active.append(name)
-    except Exception:
-        pass
+    if fetch_live_espn:
+        try:
+            data = _fetch_json(url, timeout=15.0)
+            for grp in data.get("athletes") or []:
+                for ath in grp.get("items") or []:
+                    name = _ascii(ath.get("fullName") or ath.get("displayName") or "")
+                    pos = _ascii((ath.get("position") or {}).get("abbreviation") or "").upper()
+                    st_name = _ascii((ath.get("status") or {}).get("name") or "Active")
+                    injs = ath.get("injuries") or []
+                    inj_status = _ascii((injs[0] or {}).get("status") or "") if injs else ""
+                    eff_status = inj_status or ("" if st_name == "Active" else st_name)
+                    if eff_status and eff_status.lower() not in ("active", ""):
+                        if pos:
+                            listed_lines.append(f"{name} ({pos}): {eff_status}")
+                        else:
+                            listed_lines.append(f"{name}: {eff_status}")
+                        structured.append({"name": name, "pos": pos, "status": eff_status})
+                        low_s = eff_status.lower()
+                        if any(
+                            tok in low_s
+                            for tok in ("out", "injured reserve", "ir", "doubtful", "susp")
+                        ):
+                            out_names_lower.add(name.lower())
+                    elif pos == "QB" and st_name == "Active":
+                        qbs_active.append(name)
+        except Exception:
+            pass
 
-    default_qb = DEFAULT_STARTER_QBS.get(tm, "")
-    qb1 = default_qb if (default_qb and default_qb.lower() not in out_names_lower) else (qbs_active[0] if qbs_active else default_qb)
+    qb1 = (
+        confirmed_qb
+        if confirmed_qb.lower() not in out_names_lower
+        else (qbs_active[0] if qbs_active else confirmed_qb)
+    )
     return {
         "team": tm,
         "qb1": _ascii(qb1),
@@ -268,7 +403,337 @@ def _fetch_team_injuries_and_qb(team_abbr: str) -> dict[str, Any]:
     }
 
 
-def _fetch_open_meteo_weather(home_team: str, gameday: str, gametime: str, pkt_wx: dict[str, Any]) -> dict[str, Any]:
+def build_skill_role_cost_matrix(pass_lean: float = 0.0) -> tuple[tuple[float, ...], ...]:
+    """Build 5x5 symmetric Sinkhorn role-substitution cost matrix for WR1/WR2/WR3/TE1/RB1."""
+    lean = max(-0.15, min(0.15, float(pass_lean)))
+    te_wr1 = round(max(0.10, min(1.25, 0.65 - 0.30 * lean)), 4)
+    te_wr2 = round(max(0.10, min(1.25, 0.45 - 0.20 * lean)), 4)
+    rb_wr1 = round(max(0.10, min(1.25, 0.85 + 0.30 * lean)), 4)
+    rb_wr2 = round(max(0.10, min(1.25, 0.70 + 0.20 * lean)), 4)
+    return (
+        (0.0, 0.35, 0.55, te_wr1, rb_wr1),
+        (0.35, 0.0, 0.25, te_wr2, rb_wr2),
+        (0.55, 0.25, 0.0, 0.50, 0.65),
+        (te_wr1, te_wr2, 0.50, 0.0, 0.55),
+        (rb_wr1, rb_wr2, 0.65, 0.55, 0.0),
+    )
+
+
+def validate_stage0_injury_schema(stage0_truth: Mapping[str, Any]) -> None:
+    """Fail closed with ValueError if required Stage-0 injury fields are missing/malformed."""
+    if not isinstance(stage0_truth, Mapping):
+        raise ValueError("Stage-0 truth must be a mapping for Sinkhorn injury reallocation")
+    for field in ("excluded_players", "questionable_players", "espn_live_injuries"):
+        if field not in stage0_truth or not isinstance(stage0_truth[field], list):
+            raise ValueError(f"Missing or malformed Stage-0 injury field: {field}")
+        for idx, item in enumerate(stage0_truth[field]):
+            if not isinstance(item, Mapping):
+                raise ValueError(f"Malformed Stage-0 {field}[{idx}]: expected object")
+            tm = _ascii(item.get("team") or "")
+            nm = _ascii(item.get("name") or item.get("full_name") or "")
+            if not tm or not nm or "position" not in item:
+                raise ValueError(
+                    f"Malformed Stage-0 {field}[{idx}]: requires team, name, and position"
+                )
+    if "effective_role_snap_share" not in stage0_truth or not isinstance(
+        stage0_truth["effective_role_snap_share"], Mapping
+    ):
+        raise ValueError("Missing or malformed Stage-0 injury field: effective_role_snap_share")
+
+
+def _is_inactive_status(status: str) -> bool:
+    low = _ascii(status).lower()
+    return any(
+        tok in low
+        for tok in ("out", "ir", "injured reserve", "doubtful", "susp", "book_pulled")
+    )
+
+
+def _reallocate_team_usage_from_stage0(
+    team_abbr: str,
+    stage0_truth: Mapping[str, Any],
+    pass_lean: float = 0.0,
+    eps: float = 0.10,
+) -> dict[str, Any]:
+    """Compute Stage-0 injury-driven Sinkhorn role reallocation for one team."""
+    tm = _norm_team(team_abbr)
+    excluded_seen: dict[str, dict[str, str]] = {}
+    for row in stage0_truth["excluded_players"]:
+        if _norm_team(str(row.get("team") or "")) != tm:
+            continue
+        nm = _ascii(row.get("name") or row.get("full_name") or "")
+        pos = _ascii(row.get("position") or "").upper()
+        if nm:
+            excluded_seen[nm.lower()] = {"name": nm, "pos": pos}
+
+    for row in stage0_truth["espn_live_injuries"]:
+        if _norm_team(str(row.get("team") or "")) != tm:
+            continue
+        nm = _ascii(row.get("full_name") or row.get("name") or "")
+        pos = _ascii(row.get("position") or "").upper()
+        st = str(row.get("report_status") or row.get("status") or "")
+        if nm and _is_inactive_status(st):
+            excluded_seen.setdefault(nm.lower(), {"name": nm, "pos": pos})
+
+    questionable_seen: dict[str, dict[str, str]] = {}
+    for row in stage0_truth["questionable_players"]:
+        if _norm_team(str(row.get("team") or "")) != tm:
+            continue
+        nm = _ascii(row.get("name") or row.get("full_name") or "")
+        pos = _ascii(row.get("position") or "").upper()
+        if nm and nm.lower() not in excluded_seen:
+            questionable_seen[nm.lower()] = {"name": nm, "pos": pos}
+
+    for row in stage0_truth["espn_live_injuries"]:
+        if _norm_team(str(row.get("team") or "")) != tm:
+            continue
+        nm = _ascii(row.get("full_name") or row.get("name") or "")
+        pos = _ascii(row.get("position") or "").upper()
+        st = _ascii(row.get("report_status") or row.get("status") or "").lower()
+        if nm and "questionable" in st and nm.lower() not in excluded_seen:
+            questionable_seen.setdefault(nm.lower(), {"name": nm, "pos": pos})
+
+    excluded_skill = [v for v in excluded_seen.values() if v["pos"] in ("WR", "TE", "RB")]
+    questionable_skill = [v for v in questionable_seen.values() if v["pos"] in ("WR", "TE", "RB")]
+
+    scratched_roles: list[str] = []
+    wr_slots = ("WR1", "WR2", "WR3")
+    wr_idx = 0
+    for item in excluded_skill:
+        if item["pos"] == "WR" and wr_idx < len(wr_slots):
+            scratched_roles.append(wr_slots[wr_idx])
+            wr_idx += 1
+        elif item["pos"] == "TE" and "TE1" not in scratched_roles:
+            scratched_roles.append("TE1")
+        elif item["pos"] == "RB" and "RB1" not in scratched_roles:
+            scratched_roles.append("RB1")
+
+    role_shares = dict(DEFAULT_ROLE_BASE_SHARES)
+    snap_map = stage0_truth["effective_role_snap_share"]
+    team_override = snap_map.get(tm)
+    if isinstance(team_override, Mapping):
+        for role in SKILL_ROLE_ORDER:
+            if role in team_override and isinstance(team_override[role], (int, float)):
+                role_shares[role] = max(0.04, min(0.55, float(team_override[role])))
+    elif snap_map:
+        promo_vals = [
+            float(v)
+            for v in snap_map.values()
+            if isinstance(v, (int, float)) and not isinstance(v, bool)
+        ]
+        if promo_vals:
+            avg_promo = sum(promo_vals) / len(promo_vals)
+            role_shares["WR2"] = max(0.08, min(0.45, role_shares["WR2"] + 0.04 * avg_promo))
+
+    for q_item in questionable_skill:
+        q_pos = q_item["pos"]
+        q_role = "WR2" if q_pos == "WR" else ("TE1" if q_pos == "TE" else "RB1")
+        role_shares[q_role] = max(0.04, role_shares[q_role] * 0.90)
+
+    raw_vec = [role_shares[r] for r in SKILL_ROLE_ORDER]
+    tot = sum(raw_vec)
+    base_shares = [v / tot for v in raw_vec]
+
+    cost_matrix = build_skill_role_cost_matrix(pass_lean=pass_lean)
+    reallocated_arr, mass_moved = sinkhorn_reallocate_weights(
+        cost_matrix,
+        base_shares,
+        scratched_roles,
+        eps=eps,
+    )
+    inactive_indices = [
+        idx for idx, role in enumerate(SKILL_ROLE_ORDER) if role in scratched_roles
+    ]
+    active_indices = [
+        idx for idx in range(len(SKILL_ROLE_ORDER)) if idx not in inactive_indices
+    ]
+
+    return {
+        "team": tm,
+        "baseline_shares": [round(float(x), 4) for x in base_shares],
+        "reallocated_shares": [round(float(x), 4) for x in reallocated_arr],
+        "scratched_roles": scratched_roles,
+        "inactive_role_indices": inactive_indices,
+        "active_role_indices": active_indices,
+        "excluded_skill_players": [v["name"] for v in excluded_skill],
+        "questionable_skill_players": [v["name"] for v in questionable_skill],
+        "mass_moved": round(float(mass_moved), 4),
+    }
+
+
+def compute_stage0_injury_sinkhorn_reallocation(
+    away: str,
+    home: str,
+    stage0_truth: Mapping[str, Any],
+    pkt: Mapping[str, Any] | None = None,
+    eps: float = 0.10,
+) -> dict[str, Any]:
+    """Run Stage-0 injury-vacated Sinkhorn role reallocation for both matchup teams."""
+    validate_stage0_injury_schema(stage0_truth)
+    aw_grade = float((pkt or {}).get("away_off_grade") or 75.0)
+    hm_grade = float((pkt or {}).get("home_off_grade") or 75.0)
+    aw_lean = max(-0.15, min(0.15, (aw_grade - 75.0) * 0.005))
+    hm_lean = max(-0.15, min(0.15, (hm_grade - 75.0) * 0.005))
+
+    away_res = _reallocate_team_usage_from_stage0(
+        away, stage0_truth, pass_lean=aw_lean, eps=eps
+    )
+    home_res = _reallocate_team_usage_from_stage0(
+        home, stage0_truth, pass_lean=hm_lean, eps=eps
+    )
+    combined = round(float(away_res["mass_moved"] + home_res["mass_moved"]), 4)
+    return {
+        "roles_order": list(SKILL_ROLE_ORDER),
+        "away": away_res,
+        "home": home_res,
+        "combined_mass_moved": combined,
+    }
+
+
+def evaluate_stage5_game_candidates(
+    game_id: str,
+    away: str,
+    home: str,
+    cal_aw: Mapping[str, Any],
+    cal_hm: Mapping[str, Any],
+    aw_stats: Mapping[str, Any],
+    hm_stats: Mapping[str, Any],
+    mg_stats: Mapping[str, Any],
+    tot_stats: Mapping[str, Any],
+    market_lines: Mapping[str, Any] | None = None,
+    hit_vectors: Mapping[str, np.ndarray] | None = None,
+    extra_candidates: Sequence[Mapping[str, Any]] | None = None,
+    n_eff: int = 400,
+) -> dict[str, Any]:
+    """Evaluate game candidates through the real Stage-5 conjunction gate."""
+    mkt = market_lines or {}
+    aw_cal_p = float(cal_aw.get("calibrated_prob", 0.5))
+    hm_cal_p = float(cal_hm.get("calibrated_prob", 0.5))
+    aw_mean = float(aw_stats.get("mean", 0.0))
+    hm_mean = float(hm_stats.get("mean", 0.0))
+    tot_mean = float(tot_stats.get("mean", 0.0))
+    mg_mean = float(mg_stats.get("mean", aw_mean - hm_mean))
+
+    aw_mkt_p = mkt.get("away_ml_fair_prob")
+    hm_mkt_p = mkt.get("home_ml_fair_prob")
+
+    candidates: list[dict[str, Any]] = [
+        {
+            "id": f"{game_id}|FG|ML|{away}",
+            "matchup": f"{away} @ {home}",
+            "period": "FG",
+            "market_family": "moneyline",
+            "market": "moneyline",
+            "selection": f"{away} ML",
+            "calibrated_prob": round(aw_cal_p, 4),
+            "market_fair_prob": float(aw_mkt_p) if aw_mkt_p is not None else None,
+            "wilson_lower_90": round(wilson_lower_bound(aw_cal_p, n_eff=n_eff), 4),
+            "sim_mean": round(aw_mean, 3),
+            "projected_team_margin": round(mg_mean, 3),
+            "projected_total_mean": round(tot_mean, 3),
+            "publishAllowed": aw_mkt_p is not None,
+        },
+        {
+            "id": f"{game_id}|FG|ML|{home}",
+            "matchup": f"{away} @ {home}",
+            "period": "FG",
+            "market_family": "moneyline",
+            "market": "moneyline",
+            "selection": f"{home} ML",
+            "calibrated_prob": round(hm_cal_p, 4),
+            "market_fair_prob": float(hm_mkt_p) if hm_mkt_p is not None else None,
+            "wilson_lower_90": round(wilson_lower_bound(hm_cal_p, n_eff=n_eff), 4),
+            "sim_mean": round(hm_mean, 3),
+            "projected_team_margin": round(-mg_mean, 3),
+            "projected_total_mean": round(tot_mean, 3),
+            "publishAllowed": hm_mkt_p is not None,
+        },
+    ]
+
+    for extra in extra_candidates or ():
+        item = dict(extra)
+        c_p = float(item.get("calibrated_prob", item.get("model_prob", 0.5)))
+        item.setdefault("matchup", f"{away} @ {home}")
+        item.setdefault("period", "FG")
+        item.setdefault("wilson_lower_90", round(wilson_lower_bound(c_p, n_eff=n_eff), 4))
+        has_mkt = item.get("market_fair_prob", item.get("fair_prob")) is not None
+        item.setdefault("publishAllowed", has_mkt)
+        candidates.append(item)
+
+    for cand in candidates:
+        if cand.get("market_fair_prob", cand.get("fair_prob")) is None:
+            cand["decision"] = "PASS_UNPRICED_BOOKS_FREE"
+            cand["gate_reason"] = (
+                "UNPRICED_BOOKS_FREE: Stage 1-4 ran books-free without two-sided odds."
+            )
+            continue
+        guard = check_postmortem_structural_guards(cand)
+        cand["structural_guard"] = guard
+        if not guard["publishAllowed"]:
+            cand["publishAllowed"] = False
+            cand["decision"] = guard["decision"]
+            cand["gate_reason"] = guard["gate_reason"]
+
+    gate_res = build_sniper_and_research_cards(
+        candidates,
+        [],
+        hit_vectors or {},
+    )
+    approved = list(gate_res["sniper_card"]) + list(gate_res["standard_card"])
+    for cand in approved:
+        tier = str(cand.get("tier") or "STANDARD_TIER_B")
+        cand["decision"] = f"QUALIFY_{tier}"
+        cand["gate_reason"] = (
+            f"Cleared Stage-5 conjunction gate ({tier}, "
+            f"edge={float(cand.get('edge_vs_market', 0.0)):+.4f}, "
+            f"w_lb={float(cand.get('wilson_lower_90', 0.0)):.4f})."
+        )
+
+    rejected = list(gate_res["research_lean_log"])
+    all_evaluated = approved + rejected
+
+    if approved:
+        best = approved[0]
+        decision = str(best["decision"])
+        publish_allowed = True
+        gate_reason = str(best["gate_reason"])
+        cal_prob = float(best["calibrated_prob"])
+        w_lb_top = float(best["wilson_lower_90"])
+    else:
+        best = max(
+            rejected,
+            key=lambda c: (
+                float(c.get("edge_vs_market", 0.0)),
+                float(c.get("calibrated_prob", 0.5)),
+            ),
+        )
+        decision = str(best.get("decision") or "PASS_BELOW_THRESHOLD")
+        publish_allowed = False
+        gate_reason = str(
+            best.get("gate_reason")
+            or f"{decision}: failed Stage-5 conjunction gate."
+        )
+        cal_prob = float(best["calibrated_prob"])
+        w_lb_top = float(best["wilson_lower_90"])
+
+    return {
+        "decision": decision,
+        "publishAllowed": publish_allowed,
+        "reason": gate_reason,
+        "gate_reason": gate_reason,
+        "calibrated_prob": cal_prob,
+        "wilson_lower_90": w_lb_top,
+        "evaluated_candidates": all_evaluated,
+        "gate_summary": gate_res["summary"],
+    }
+
+
+def _fetch_open_meteo_weather(
+    home_team: str,
+    gameday: str,
+    gametime: str,
+    pkt_wx: dict[str, Any],
+) -> dict[str, Any]:
     try:
         from app.weather.open_meteo_stadium_ensemble import fetch_open_meteo_stadium_ensemble
 
@@ -318,7 +783,10 @@ def _run_full_game_jev(
     rng = np.random.default_rng(seed)
     questions_early = {
         "off_play_call": jev_choice(
-            "Offensive play call distribution on downs 1-3 given Stage 2 priors, down/distance, clock, and score.",
+            (
+                "Offensive play call distribution on downs 1-3 given "
+                "Stage 2 priors, down/distance, clock, and score."
+            ),
             {
                 "inside_zone_run": "Inside zone / duo run",
                 "outside_zone_run": "Outside zone / perimeter run",
@@ -329,7 +797,10 @@ def _run_full_game_jev(
             },
         ),
         "def_shell_call": jev_choice(
-            "Defensive coverage and pressure shell given trench injuries and receiver availability.",
+            (
+                "Defensive coverage and pressure shell given trench "
+                "injuries and receiver availability."
+            ),
             {
                 "two_high_quarters": "Two-high split safety quarters/Cover-2",
                 "single_high_cover3": "Single-high Cover-3 / lurk",
@@ -348,7 +819,10 @@ def _run_full_game_jev(
             },
         ),
         "snap_outcome": jev_choice(
-            "Snap outcome probability distribution grounded strictly in football situation and matchup tiers.",
+            (
+                "Snap outcome probability distribution grounded strictly in "
+                "football situation and matchup tiers."
+            ),
             {
                 "turnover": "Interception or lost fumble",
                 "sack_or_tfl": "Sack or tackle for loss (-8 to -1 yds)",
@@ -359,7 +833,9 @@ def _run_full_game_jev(
                 "breakaway_25plus": "Breakaway 25+ yd gain",
             },
         ),
-        "pressure_disruption": jev_noul("Probability defense generates immediate backfield pressure disruption on this snap."),
+        "pressure_disruption": jev_noul(
+            "Probability defense generates immediate backfield pressure disruption on this snap."
+        ),
     }
     questions_fourth = dict(questions_early)
     questions_fourth["off_play_call"] = jev_choice(
@@ -440,7 +916,9 @@ def _run_full_game_jev(
             resolved_type = str(rng.choice(keys, p=probs))
             if resolved_type == "turnover":
                 poss, opp = opp, poss
-                down, ydstogo, yl100, drive_num = 1, 10, max(15, 100 - yl100), drive_num + 1
+                down, ydstogo = 1, 10
+                yl100 = max(15, 100 - yl100)
+                drive_num += 1
             elif resolved_type == "sack_or_tfl":
                 yds = -int(rng.integers(3, 9))
                 yl100 = min(99, yl100 - yds)
@@ -466,7 +944,9 @@ def _run_full_game_jev(
                     down, ydstogo = down + 1, ydstogo - yds
             if down > 4:
                 poss, opp = opp, poss
-                down, ydstogo, yl100, drive_num = 1, 10, max(15, 100 - yl100), drive_num + 1
+                down, ydstogo = 1, 10
+                yl100 = max(15, 100 - yl100)
+                drive_num += 1
             clock_left -= int(rng.integers(26, 39))
 
         snap_log.append(
@@ -479,7 +959,10 @@ def _run_full_game_jev(
                     "off_play_call": {"choice": play_choice, "probabilities": off_p},
                     "def_shell_call": ans["def_shell_call"],
                     "target_carrier": ans["target_carrier"],
-                    "snap_outcome": {"choice": ans["snap_outcome"]["choice"], "probabilities": out_p},
+                    "snap_outcome": {
+                        "choice": ans["snap_outcome"]["choice"],
+                        "probabilities": out_p,
+                    },
                     "pressure_disruption_noul": round(pd_prob, 4),
                 },
                 "resolved_play": {"type": resolved_type, "yards": yds},
@@ -489,7 +972,9 @@ def _run_full_game_jev(
             qtr += 1
             clock_left = 900
             if qtr == 3:
-                poss, opp, down, ydstogo, yl100, drive_num = home, away, 1, 10, 70, drive_num + 1
+                poss, opp = home, away
+                down, ydstogo, yl100 = 1, 10, 70
+                drive_num += 1
 
     tensor = build_jev_state_tensor({"snap_by_snap_log": snap_log}, enforce_freshness=False)
     if int(tensor.get("total_snaps_ingested", 0)) <= 0:
@@ -535,9 +1020,9 @@ def _iso_kickoff_utc(gameday: str, gametime: str) -> str:
     if utc_hr >= 24:
         utc_hr -= 24
         day_shift = 1
-    dt = datetime.strptime(gameday, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    dt = datetime.strptime(gameday, "%Y-%m-%d").replace(tzinfo=UTC)
     if day_shift:
-        dt = dt.fromordinal(dt.toordinal() + 1).replace(tzinfo=timezone.utc)
+        dt = dt.fromordinal(dt.toordinal() + 1).replace(tzinfo=UTC)
     return f"{dt.strftime('%Y-%m-%d')}T{utc_hr:02d}:{mn:02d}:00Z"
 
 
@@ -550,7 +1035,10 @@ def _window_stage_and_eval_one(
     sealed_hash: str,
     heads_bundle: dict[str, Any],
     idx_seed: int,
+    stage0_truth: Mapping[str, Any] | None = None,
+    market_lines: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
+    truth = stage0_truth if stage0_truth is not None else load_stage0_truth_w13()
     away = _norm_team(str(row.get("away_team") or ""))
     home = _norm_team(str(row.get("home_team") or ""))
     matchup = f"{away} @ {home}"
@@ -560,13 +1048,23 @@ def _window_stage_and_eval_one(
     weekday = _ascii(row.get("weekday") or "Sunday")
     pkt = build_game_packet(row, ctx)
 
-    inj_away = _fetch_team_injuries_and_qb(away)
-    inj_home = _fetch_team_injuries_and_qb(home)
+    inj_away = _fetch_team_injuries_and_qb(away, stage0_truth=truth)
+    inj_home = _fetch_team_injuries_and_qb(home, stage0_truth=truth)
     wx = _fetch_open_meteo_weather(home, gameday, gametime, pkt.get("weather") or {})
-    ngs_profiles = fetch_live_ngs_matchup_profiles(away, home, REPO_ROOT / "data" / "nflverse" / "roster_2026.parquet")
+    ngs_profiles = fetch_live_ngs_matchup_profiles(
+        away, home, REPO_ROOT / "data" / "nflverse" / "roster_2026.parquet"
+    )
 
-    away_out = [x for x in inj_away["structured"] if "out" in x["status"].lower() or "ir" in x["status"].lower()]
-    home_out = [x for x in inj_home["structured"] if "out" in x["status"].lower() or "ir" in x["status"].lower()]
+    away_out = [
+        x
+        for x in inj_away["structured"]
+        if "out" in x["status"].lower() or "ir" in x["status"].lower()
+    ]
+    home_out = [
+        x
+        for x in inj_home["structured"]
+        if "out" in x["status"].lower() or "ir" in x["status"].lower()
+    ]
     away_ol_out = sum(1 for x in away_out if x["pos"] in ("G", "OT", "T", "C"))
     home_ol_out = sum(1 for x in home_out if x["pos"] in ("G", "OT", "T", "C"))
     away_skill_out = sum(1 for x in away_out if x["pos"] in ("WR", "TE", "RB"))
@@ -603,8 +1101,14 @@ def _window_stage_and_eval_one(
     )
 
     pressure_delta = round(0.015 * home_ol_out - 0.015 * away_ol_out, 4)
-    weather_delta = round(-0.003 * max(0.0, float(wx["wind_mph"]) - 12.0), 4) if not wx["is_dome"] else 0.0
-    coverage_delta = round(-0.010 * min(3, away_skill_out) + 0.010 * min(3, home_skill_out), 4)
+    weather_delta = (
+        round(-0.003 * max(0.0, float(wx["wind_mph"]) - 12.0), 4)
+        if not wx["is_dome"]
+        else 0.0
+    )
+    coverage_delta = round(
+        -0.010 * min(3, away_skill_out) + 0.010 * min(3, home_skill_out), 4
+    )
     qb_skill_delta = round((pkt["away_off_grade"] - pkt["home_off_grade"]) * 0.004, 4)
     raw_sum = pressure_delta + weather_delta + coverage_delta + qb_skill_delta
     js_shrink = float(ts_bridge.get("stage_d_shrinkage") or 0.84)
@@ -614,8 +1118,14 @@ def _window_stage_and_eval_one(
 
     aw_off, aw_def = _load_real_2026_team_epa(away)
     hm_off, hm_def = _load_real_2026_team_epa(home)
-    away_off_adj = round(0.75 * aw_off - 0.009 * min(2, away_ol_out) - 0.008 * min(2, away_skill_out), 4)
-    home_off_adj = round(0.75 * hm_off - 0.009 * min(2, home_ol_out) - 0.008 * min(2, home_skill_out), 4)
+    away_off_adj = round(
+        0.75 * aw_off - 0.009 * min(2, away_ol_out) - 0.008 * min(2, away_skill_out),
+        4,
+    )
+    home_off_adj = round(
+        0.75 * hm_off - 0.009 * min(2, home_ol_out) - 0.008 * min(2, home_skill_out),
+        4,
+    )
     away_def_adj = round(0.75 * aw_def, 4)
     home_def_adj = round(0.75 * hm_def, 4)
 
@@ -653,14 +1163,23 @@ def _window_stage_and_eval_one(
             },
         },
         "laws_triggered_count": len(layer2.get("laws_triggered") or []),
-        "pregame_ledger_sha256": (layer2.get("stage5_guardrails") or {}).get("pregame_ledger_sha256", ""),
+        "pregame_ledger_sha256": (layer2.get("stage5_guardrails") or {}).get(
+            "pregame_ledger_sha256", ""
+        ),
     }
 
     is_flagship = matchup in JEV_FLAGSHIP_MATCHUPS
     if is_flagship:
         try:
             spine = _run_full_game_jev(
-                away, home, inj_away["qb1"], inj_home["qb1"], pkt, stage2, wx, seed=20261204 + idx_seed
+                away,
+                home,
+                inj_away["qb1"],
+                inj_home["qb1"],
+                pkt,
+                stage2,
+                wx,
+                seed=20261204 + idx_seed,
             )
         except Exception as err:
             spine = {
@@ -696,14 +1215,14 @@ def _window_stage_and_eval_one(
     ew = np.asarray(vecs["entropic_weights"], dtype=np.float64)
     ew = ew / np.sum(ew)
 
-    kc_cost = (
-        (0.0, 0.4, 0.7, 0.8, 1.0),
-        (0.4, 0.0, 0.3, 0.5, 0.9),
-        (0.7, 0.3, 0.0, 0.4, 0.8),
-        (0.8, 0.5, 0.4, 0.0, 0.6),
-        (1.0, 0.9, 0.8, 0.6, 0.0),
+    injury_realloc = compute_stage0_injury_sinkhorn_reallocation(
+        away,
+        home,
+        truth,
+        pkt=pkt,
+        eps=0.10,
     )
-    _, mass_moved = sinkhorn_reallocate_weights(kc_cost, [0.28, 0.20, 0.14, 0.22, 0.16], [], eps=0.10)
+    mass_moved = injury_realloc["combined_mass_moved"]
 
     aw_sc = np.asarray(vecs["away_score"], dtype=np.float64)
     hm_sc = np.asarray(vecs["home_score"], dtype=np.float64)
@@ -712,8 +1231,12 @@ def _window_stage_and_eval_one(
 
     p_aw_raw = float(np.sum(ew[aw_sc > hm_sc]) + 0.5 * np.sum(ew[aw_sc == hm_sc]))
     p_hm_raw = 1.0 - p_aw_raw
-    cal_aw = _apply_stage4_calibration_head(p_aw_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True)
-    cal_hm = _apply_stage4_calibration_head(p_hm_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True)
+    cal_aw = _apply_stage4_calibration_head(
+        p_aw_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True
+    )
+    cal_hm = _apply_stage4_calibration_head(
+        p_hm_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True
+    )
     surface_head = "indoor_dome" if wx["is_dome"] else "outdoor"
 
     # Explicit Stage 5 WS2 Tackle & Short-Week / Target-ADOT Firewalls verification
@@ -759,7 +1282,27 @@ def _window_stage_and_eval_one(
     mg_stats["p05"] = round(_weighted_quantile(-margin_hm, ew, 0.05), 3)
     mg_stats["p95"] = round(_weighted_quantile(-margin_hm, ew, 0.95), 3)
 
-    kickoff_utc = _ascii((sb_events.get(matchup) or {}).get("date_utc") or _iso_kickoff_utc(gameday, gametime))
+    hit_vectors = {
+        f"{gid}|FG|ML|{away}": (aw_sc > hm_sc).astype(np.float64),
+        f"{gid}|FG|ML|{home}": (hm_sc > aw_sc).astype(np.float64),
+    }
+    stage5_eval = evaluate_stage5_game_candidates(
+        game_id=gid,
+        away=away,
+        home=home,
+        cal_aw=cal_aw,
+        cal_hm=cal_hm,
+        aw_stats=aw_stats,
+        hm_stats=hm_stats,
+        mg_stats=mg_stats,
+        tot_stats=tot_stats,
+        market_lines=market_lines,
+        hit_vectors=hit_vectors,
+    )
+
+    kickoff_utc = _ascii(
+        (sb_events.get(matchup) or {}).get("date_utc") or _iso_kickoff_utc(gameday, gametime)
+    )
     slot = _window_slot_for_game(weekday, gametime)
 
     return {
@@ -802,6 +1345,7 @@ def _window_stage_and_eval_one(
             "sealed_hash": sealed_hash,
             "jev_state_tensor_active": bool(vecs.get("jev_state_tensor_active")),
             "sinkhorn_mass_moved": round(float(mass_moved), 4),
+            "injury_reallocation_summary": injury_realloc,
             "away_score": aw_stats,
             "home_score": hm_stats,
             "total_pts": tot_stats,
@@ -815,11 +1359,12 @@ def _window_stage_and_eval_one(
             "margin_90_interval": [mg_stats["p05"], mg_stats["p95"]],
         },
         "stage5_gate_and_firewalls": {
-            "decision": "PASS",
-            "publishAllowed": False,
-            "reason": "UNPRICED_OR_BELOW_CLASS_B_CONJUNCTION_GATE",
+            **stage5_eval,
             "solo_vs_combined_tackle_firewall": {
-                "mismatch_blocked": (not fw_tackle_mismatch["passed"]) and fw_tackle_mismatch["action"] == "BLOCK_PASS",
+                "mismatch_blocked": (
+                    (not fw_tackle_mismatch["passed"])
+                    and fw_tackle_mismatch["action"] == "BLOCK_PASS"
+                ),
                 "matched_allowed": bool(fw_tackle_matched["passed"]),
             },
             "short_week_under_bias_guardrail": fw_short_week["action"],
@@ -832,7 +1377,11 @@ def _clean_public_text(text: str) -> str:
     out = _ascii(text)
     for bad in BANNED_COPY_SUBSTRINGS:
         if bad in out.lower():
-            out = out.replace(bad, "matchup model").replace(bad.upper(), "Matchup Model").replace(bad.title(), "Matchup Model")
+            out = (
+                out.replace(bad, "matchup model")
+                .replace(bad.upper(), "Matchup Model")
+                .replace(bad.title(), "Matchup Model")
+            )
     return out
 
 
@@ -849,7 +1398,11 @@ def _write_public_injuries_snapshot(games: list[dict[str, Any]], generated_utc: 
                 "commence_time_utc": g["kickoff_utc"],
                 "weekday": g["weekday"],
                 "roof": g["stage1_context"]["weather"]["roof"],
-                "environment": "indoor_dome" if g["stage1_context"]["weather"]["is_dome"] else "outdoor",
+                "environment": (
+                    "indoor_dome"
+                    if g["stage1_context"]["weather"]["is_dome"]
+                    else "outdoor"
+                ),
                 "temp_f": g["stage1_context"]["weather"]["temp_f"],
                 "wind_mph": g["stage1_context"]["weather"]["wind_mph"],
                 "injuries": g["stage1_context"]["injuries_by_team"],
@@ -880,7 +1433,9 @@ def _write_week13_writeups_ts(games: list[dict[str, Any]]) -> None:
             else f"Outdoor conditions ({wx['temp_f']}F, {wx['wind_mph']} mph wind)"
         )
         # Never name a currently Out-listed player in public coach copy
-        out_set = set(s1["out_players_lower"].get(aw, [])) | set(s1["out_players_lower"].get(hm, []))
+        out_set = set(s1["out_players_lower"].get(aw, [])) | set(
+            s1["out_players_lower"].get(hm, [])
+        )
         aw_qb = s1["away_qb1"] if s1["away_qb1"].lower() not in out_set else f"{aw} QB room"
         hm_qb = s1["home_qb1"] if s1["home_qb1"].lower() not in out_set else f"{hm} QB room"
 
@@ -907,7 +1462,8 @@ def _write_week13_writeups_ts(games: list[dict[str, Any]]) -> None:
                     "rushEpaPlay": -0.02,
                     "noHuddleRate": 0.08,
                     "notes": _clean_public_text(
-                        f"{aw_name} ({s1['away_off_grade']}/100 offense) at {hm_name} ({s1['home_off_grade']}/100 offense) under {wx_desc}."
+                        f"{aw_name} ({s1['away_off_grade']}/100 offense) at "
+                        f"{hm_name} ({s1['home_off_grade']}/100 offense) under {wx_desc}."
                     ),
                 },
                 "schemeMatchup": {
@@ -915,16 +1471,21 @@ def _write_week13_writeups_ts(games: list[dict[str, Any]]) -> None:
                         f"Expected QB pairing: {aw_qb} at {hm_qb}. Venue weather: {wx_desc}."
                     ),
                     "blitzRateVsPressureToSack": _clean_public_text(
-                        f"Defense grades: {aw} {s1['away_def_grade']}/100 vs {hm} {s1['home_def_grade']}/100 with {inj_aw_count} {aw} and {inj_hm_count} {hm} roster designations monitored."
+                        f"Defense grades: {aw} {s1['away_def_grade']}/100 vs "
+                        f"{hm} {s1['home_def_grade']}/100 with {inj_aw_count} {aw} "
+                        f"and {inj_hm_count} {hm} roster designations monitored."
                     ),
                     "personnelTendencies": _clean_public_text(
-                        f"Active skill availability and trench health tracked live ahead of {g['weekday']} kickoff."
+                        f"Active skill availability and trench health tracked live "
+                        f"ahead of {g['weekday']} kickoff."
                     ),
                     "coachingEdge": _clean_public_text(
-                        f"Tempo profile: {s1['tempo_label'].lower()}. All pregame checks prioritize verified healthy depth."
+                        f"Tempo profile: {s1['tempo_label'].lower()}. "
+                        "All pregame checks prioritize verified healthy depth."
                     ),
                     "notes": _clean_public_text(
-                        f"Kickoff {g['kickoff_utc']} | {wx_desc} | Member slate holds verified live-line release after inactives."
+                        f"Kickoff {g['kickoff_utc']} | {wx_desc} | "
+                        "Member slate holds verified live-line release after inactives."
                     ),
                 },
                 "sideTotalCall": {
@@ -937,7 +1498,9 @@ def _write_week13_writeups_ts(games: list[dict[str, Any]]) -> None:
                     "totalExpectedClv": 0.0,
                     "totalDecision": "PASS",
                     "rationale": _clean_public_text(
-                        f"Public matchup preview for {aw} @ {hm}; final spread, total, and player tickets stay withheld pending pregame inactives and two-sided price confirmation."
+                        f"Public matchup preview for {aw} @ {hm}; final spread, total, "
+                        "and player tickets stay withheld pending pregame inactives "
+                        "and two-sided price confirmation."
                     ),
                 },
                 "topProps": [],
@@ -945,7 +1508,10 @@ def _write_week13_writeups_ts(games: list[dict[str, Any]]) -> None:
                     "title": f"{aw} @ {hm} Correlated Script",
                     "legs": [
                         {
-                            "description": f"Member-only correlated script withheld publicly on {aw} @ {hm}.",
+                            "description": (
+                                f"Member-only correlated script withheld publicly "
+                                f"on {aw} @ {hm}."
+                            ),
                             "pickType": "PASS",
                             "selection": f"{aw} @ {hm} SEALED",
                             "confidence": "50/100",
@@ -957,7 +1523,10 @@ def _write_week13_writeups_ts(games: list[dict[str, Any]]) -> None:
                     "fairOdds": "n/a",
                     "marketOdds": "n/a",
                     "edgeScore": 0.0,
-                    "correlationRationale": f"Public preview carries zero leaked legs on {aw} @ {hm}; unlock member slate after pregame inactives.",
+                    "correlationRationale": (
+                        f"Public preview carries zero leaked legs on {aw} @ {hm}; "
+                        "unlock member slate after pregame inactives."
+                    ),
                 },
                 "dfsStacks": {
                     "captainPicks": [],
@@ -974,7 +1543,8 @@ def _write_week13_writeups_ts(games: list[dict[str, Any]]) -> None:
         )
 
     body = (
-        "// Generated Week 13 Sunday, SNF (HOU @ PIT) & MNF (DAL @ SEA) public-safe CoachGameWriteup entries.\n"
+        "// Generated Week 13 Sunday, SNF (HOU @ PIT) & MNF (DAL @ SEA) "
+        "public-safe CoachGameWriteup entries.\n"
         "// Pure 7-bit ASCII, zero % in confidence, zero leaked member picks.\n"
         "import type { CoachGameWriteup } from \"./coach-writeup-engine\";\n\n"
         "export const WEEK13_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = "
@@ -992,12 +1562,21 @@ def _write_research_dossier(payload: dict[str, Any]) -> None:
         "",
         f"- Generated (UTC): `{payload['generated_at_utc']}`",
         f"- TNF Result: **{tnf['scoreLine']}** (`{tnf['status']}`)",
-        f"- Upcoming Games Processed: **{payload['upcoming_games_count']}** (11 Sunday + SNF `HOU @ PIT` + MNF `DAL @ SEA`)",
-        f"- Firewalls Active: `Solo-vs-Combined Tackle Firewall` + `Short-Week Under Bias & Target-ADOT Decoy Guardrail`",
+        (
+            f"- Upcoming Games Processed: **{payload['upcoming_games_count']}** "
+            "(11 Sunday + SNF `HOU @ PIT` + MNF `DAL @ SEA`)"
+        ),
+        (
+            "- Firewalls Active: `Solo-vs-Combined Tackle Firewall` + "
+            "`Short-Week Under Bias & Target-ADOT Decoy Guardrail`"
+        ),
         "",
         "## Game Summary Table",
         "",
-        "| Game ID | Matchup | Slot | QB Pairing | Weather | JEV Spine | Sinkhorn Fair Score | Total (p05..p95) | Gate |",
+        (
+            "| Game ID | Matchup | Slot | QB Pairing | Weather | JEV Spine | "
+            "Sinkhorn Fair Score | Total (p05..p95) | Gate |"
+        ),
         "|---|---|---|---|---|---|---|---:|---|",
     ]
     for g in payload["games"]:
@@ -1007,10 +1586,19 @@ def _write_research_dossier(payload: dict[str, Any]) -> None:
         jev_st = g["stage3a_jev"]
         jev_lbl = f"{jev_st['jev_snaps']} snaps ({jev_st['jev_sim_status']})"
         mc = g["stage3b_sinkhorn_10k"]
-        fair_sc = f"{g['away_team']} {mc['away_score']['mean']:.1f} - {g['home_team']} {mc['home_score']['mean']:.1f}"
-        tot_rng = f"{mc['total_pts']['mean']:.1f} ({mc['total_pts']['p05']:.1f}..{mc['total_pts']['p95']:.1f})"
+        fair_sc = (
+            f"{g['away_team']} {mc['away_score']['mean']:.1f} - "
+            f"{g['home_team']} {mc['home_score']['mean']:.1f}"
+        )
+        tot_rng = (
+            f"{mc['total_pts']['mean']:.1f} "
+            f"({mc['total_pts']['p05']:.1f}..{mc['total_pts']['p95']:.1f})"
+        )
+        gate_dec = g["stage5_gate_and_firewalls"]["decision"]
         lines.append(
-            f"| {g['game_id']} | {g['matchup']} | {g['window_slot']} | {s1['away_qb1']} vs {s1['home_qb1']} | {wx_str} | {jev_lbl} | {fair_sc} | {tot_rng} | {g['stage5_gate_and_firewalls']['decision']} |"
+            f"| {g['game_id']} | {g['matchup']} | {g['window_slot']} | "
+            f"{s1['away_qb1']} vs {s1['home_qb1']} | {wx_str} | {jev_lbl} | "
+            f"{fair_sc} | {tot_rng} | {gate_dec} |"
         )
     lines.append("")
     OUT_DOSSIER_MD.parent.mkdir(parents=True, exist_ok=True)
@@ -1018,26 +1606,41 @@ def _write_research_dossier(payload: dict[str, Any]) -> None:
 
 
 def main() -> int:
+    """Run Week 13 Sunday + SNF + MNF 5-stage JEV + 10k Sinkhorn prep."""
     load_gse_env()
     _install_resilient_nflreadpy_schedules_fallback()
-    generated_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    generated_utc = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    print("[1/5] Loading 2026 Week 13 schedule & ESPN scoreboard...", flush=True)
+    print("[1/5] Loading 2026 Week 13 Stage-0 truth, schedule & ESPN scoreboard...", flush=True)
+    stage0_truth = load_stage0_truth_w13()
     ctx = build_all_team_metrics()
     sb = _fetch_espn_scoreboard_w13()
     w13_sched = [
-        g for g in ctx["sched_2026"]
+        g
+        for g in ctx["sched_2026"]
         if int(g.get("week") or 0) == WEEK and _norm_team(str(g.get("away_team") or "")) != "KC"
     ]
-    w13_sched.sort(key=lambda r: (str(r.get("gameday") or ""), str(r.get("gametime") or ""), str(r.get("game_id") or "")))
+    w13_sched.sort(
+        key=lambda r: (
+            str(r.get("gameday") or ""),
+            str(r.get("gametime") or ""),
+            str(r.get("game_id") or ""),
+        )
+    )
     if len(w13_sched) != 13:
-        raise RuntimeError(f"Expected 13 upcoming Week 13 games after TNF KC@LAR, found {len(w13_sched)}")
+        raise RuntimeError(
+            f"Expected 13 upcoming Week 13 games after TNF KC@LAR, found {len(w13_sched)}"
+        )
 
     ts_bridge = _run_ts_stage1b_mcp_bridge()
     sealed_state, sealed_hash = load_sealed_object_readonly()
     heads_bundle = _load_calibration_heads()
 
-    print(f"[2-5/5] Running Stages 1-5 across {len(w13_sched)} games (3 parallel workers for flagship JEV + 10k Sinkhorn)...", flush=True)
+    print(
+        f"[2-5/5] Running Stages 1-5 across {len(w13_sched)} games "
+        "(3 parallel workers for flagship JEV + 10k Sinkhorn)...",
+        flush=True,
+    )
     results: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=3) as pool:
         futs = {
@@ -1051,6 +1654,7 @@ def main() -> int:
                 sealed_hash,
                 heads_bundle,
                 idx + 1,
+                stage0_truth,
             ): idx
             for idx, row in enumerate(w13_sched)
         }
@@ -1060,7 +1664,10 @@ def main() -> int:
             res = fut.result()
             indexed[idx] = res
             print(
-                f"  OK [{idx+1}/13] {res['matchup']} ({res['window_slot']}) | jev={res['stage3a_jev']['jev_snaps']} | tot={res['stage3b_sinkhorn_10k']['total_pts']['mean']:.1f} | gate={res['stage5_gate_and_firewalls']['decision']}",
+                f"  OK [{idx + 1}/13] {res['matchup']} ({res['window_slot']}) | "
+                f"jev={res['stage3a_jev']['jev_snaps']} | "
+                f"tot={res['stage3b_sinkhorn_10k']['total_pts']['mean']:.1f} | "
+                f"gate={res['stage5_gate_and_firewalls']['decision']}",
                 flush=True,
             )
         results = [indexed[i] for i in range(len(w13_sched))]
@@ -1094,7 +1701,8 @@ def main() -> int:
     _write_week13_writeups_ts(results)
 
     print(
-        f"DONE -> {OUT_ENGINE_JSON.name}, {OUT_DOSSIER_MD.name}, {OUT_PUBLIC_INJURIES.name}, {OUT_WRITEUPS_TS.name}",
+        f"DONE -> {OUT_ENGINE_JSON.name}, {OUT_DOSSIER_MD.name}, "
+        f"{OUT_PUBLIC_INJURIES.name}, {OUT_WRITEUPS_TS.name}",
         flush=True,
     )
     return 0
