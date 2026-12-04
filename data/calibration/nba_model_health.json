@@ -1,6 +1,6 @@
 {
   "schema": "gse_nba_model_health_v1",
-  "generated_at_utc": "2026-12-03T20:04:47.307853+00:00",
+  "generated_at_utc": "2026-12-04T00:07:16.226030+00:00",
   "readiness_tier": "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING",
   "publish_official_picks_allowed": false,
   "paper_ledger_only": true,
@@ -8,15 +8,40 @@
     "live_pinnacle_487_paper_n": 0,
     "min_n_required": 150,
     "sample_passed": false,
-    "walkforward_fused_brier_ml": 0.1941,
+    "walkforward_fused_brier_ml": 0.194058,
     "walkforward_market_brier_ml": 0.1941,
-    "walkforward_fused_brier_all": 0.231881,
+    "mean_selected_weight_ml": 0.1,
+    "walkforward_fused_brier_all": 0.231867,
     "walkforward_market_brier_all": 0.231881,
     "walsh_joshi_occupancy_ok": true,
     "walsh_joshi_two_branch_passed": false,
     "live_walsh_joshi_two_branch_passed": false,
     "unlocked": false,
     "fail_closed": true
+  },
+  "reb_pts_prop_calibration": {
+    "available": true,
+    "strictly_causal": true,
+    "REB": {
+      "oos_n": 4553,
+      "oos_dates_evaluated": 35,
+      "benchmark_brier": 0.235276,
+      "model_brier": 0.23304,
+      "brier_improvement": 0.002236,
+      "beats_benchmark": true,
+      "oos_ece_10bin": 0.013297,
+      "ece_passed": true
+    },
+    "PTS": {
+      "oos_n": 4553,
+      "oos_dates_evaluated": 35,
+      "benchmark_brier": 0.248297,
+      "model_brier": 0.246189,
+      "brier_improvement": 0.002108,
+      "beats_benchmark": true,
+      "oos_ece_10bin": 0.01702,
+      "ece_passed": true
+    }
   },
   "capture_schedule": {
     "pinnacle_487_closing_window_minutes": [

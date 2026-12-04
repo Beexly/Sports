@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { db, isStubMode } from "@sports/db";
 import { jsonNoStore } from "@/lib/api/no-store";
 import {
   extractForceParam,
@@ -88,7 +89,7 @@ export interface NbaPropsApiPayload {
     readonly enforced: boolean;
     readonly windowUtc: string;
     readonly windowCt: string;
-    readonly neonTouched: false;
+    readonly neonTouched: boolean;
   };
   readonly counts: {
     readonly total: number;
@@ -531,15 +532,29 @@ export function buildHumanReason(params: {
   return asciiClean(parts.join(" "));
 }
 
-export function buildNbaPropsPayload(request?: Request | null): NbaPropsApiPayload {
+export interface NbaPropsDataOverrides {
+  readonly summary?: RawWorkflowSummary | null;
+  readonly dossiers?: readonly RawDossier[] | null;
+  readonly stage0Truth?: RawStage0Truth | null;
+  readonly neonTouched?: boolean;
+}
+
+export function buildNbaPropsPayload(
+  request?: Request | null,
+  overrides?: NbaPropsDataOverrides,
+): NbaPropsApiPayload {
   const forceParam = extractForceParam(request);
   const sleepWindowActive = isNeonSleepWindow(new Date(), forceParam);
   const sleepWindowEnforced = shouldEnforceNeonSleepWindow();
 
-  const summary = readJsonSafe<RawWorkflowSummary>(
-    "data/engine/nba/nba_connected_workflow_latest_summary.json",
-  );
-  const stage0Truth = readJsonSafe<RawStage0Truth>("data/nba/stage0_truth_latest.json");
+  const summary =
+    overrides?.summary ??
+    readJsonSafe<RawWorkflowSummary>(
+      "data/engine/nba/nba_connected_workflow_latest_summary.json",
+    );
+  const stage0Truth =
+    overrides?.stage0Truth ??
+    readJsonSafe<RawStage0Truth>("data/nba/stage0_truth_latest.json");
   const receipt360 = readJsonSafe<Raw360Receipt>("data/nba/nba_360_board_sample_receipt.json");
   const l10LogsFile = readJsonSafe<RawPlayerL10File>("data/nba/nba_player_l10_logs.json");
 
@@ -568,11 +583,15 @@ export function buildNbaPropsPayload(request?: Request | null): NbaPropsApiPaylo
   }
 
   const dossiers: RawDossier[] = [];
-  for (const g of summary?.games ?? []) {
-    if (!g.dossier_rel_path) continue;
-    const dossier = readJsonSafe<RawDossier>(g.dossier_rel_path);
-    if (dossier) {
-      dossiers.push(dossier);
+  if (overrides?.dossiers && overrides.dossiers.length > 0) {
+    dossiers.push(...overrides.dossiers);
+  } else {
+    for (const g of summary?.games ?? []) {
+      if (!g.dossier_rel_path) continue;
+      const dossier = readJsonSafe<RawDossier>(g.dossier_rel_path);
+      if (dossier) {
+        dossiers.push(dossier);
+      }
     }
   }
 
@@ -796,7 +815,7 @@ export function buildNbaPropsPayload(request?: Request | null): NbaPropsApiPaylo
       enforced: sleepWindowEnforced,
       windowUtc: "08:30-12:30 UTC",
       windowCt: "02:30-06:30 CT",
-      neonTouched: false,
+      neonTouched: Boolean(overrides?.neonTouched),
     },
     counts: {
       total: rows.length,
@@ -807,7 +826,71 @@ export function buildNbaPropsPayload(request?: Request | null): NbaPropsApiPaylo
   };
 }
 
+interface NeonSealedPacketPayloadJson {
+  readonly summary?: RawWorkflowSummary | null;
+  readonly dossiers?: readonly RawDossier[] | null;
+  readonly stage0?: RawStage0Truth | null;
+}
+
+async function loadNbaPropsPacketFromNeonIfAwake(now: Date = new Date()): Promise<{
+  queried: boolean;
+  summary: RawWorkflowSummary | null;
+  dossiers: readonly RawDossier[] | null;
+  stage0Truth: RawStage0Truth | null;
+}> {
+  if (isNeonSleepWindow(now) || isStubMode()) {
+    return { queried: false, summary: null, dossiers: null, stage0Truth: null };
+  }
+
+  try {
+    const dbClient = db as unknown as {
+      nbaSealedSlatePacket?: {
+        findFirst?: (args: {
+          where: { windowSlot: string };
+          orderBy: { sealedAt: "desc" };
+        }) => Promise<{ payloadJson?: unknown } | null>;
+      };
+    };
+    const findFirst = dbClient.nbaSealedSlatePacket?.findFirst;
+    const packet =
+      typeof findFirst === "function"
+        ? await findFirst({
+            where: { windowSlot: "daily_slate" },
+            orderBy: { sealedAt: "desc" },
+          })
+        : null;
+    const rawPayload = packet?.payloadJson;
+    if (!rawPayload || typeof rawPayload !== "object" || Array.isArray(rawPayload)) {
+      return { queried: true, summary: null, dossiers: null, stage0Truth: null };
+    }
+    const parsed = rawPayload as NeonSealedPacketPayloadJson;
+    const summary =
+      parsed.summary && typeof parsed.summary === "object" ? parsed.summary : null;
+    const dossiers =
+      Array.isArray(parsed.dossiers) && parsed.dossiers.length > 0
+        ? parsed.dossiers
+        : null;
+    const stage0Truth =
+      parsed.stage0 && typeof parsed.stage0 === "object" ? parsed.stage0 : null;
+    return { queried: true, summary, dossiers, stage0Truth };
+  } catch {
+    return { queried: true, summary: null, dossiers: null, stage0Truth: null };
+  }
+}
+
+export async function buildNbaPropsPayloadAsync(
+  request?: Request | null,
+): Promise<NbaPropsApiPayload> {
+  const neonPacket = await loadNbaPropsPacketFromNeonIfAwake(new Date());
+  return buildNbaPropsPayload(request, {
+    summary: neonPacket.summary,
+    dossiers: neonPacket.dossiers,
+    stage0Truth: neonPacket.stage0Truth,
+    neonTouched: neonPacket.queried,
+  });
+}
+
 export async function GET(request: Request): Promise<NextResponse> {
-  const payload = buildNbaPropsPayload(request);
+  const payload = await buildNbaPropsPayloadAsync(request);
   return jsonNoStore(payload, { status: 200 });
 }

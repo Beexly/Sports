@@ -37,7 +37,9 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from intelligence.nba.calibration.nba_closing_line_distillation_and_fusion import (  # noqa: E402
+    CausalNbaLakeIndex,
     _compute_walsh_joshi_two_branch,
+    score_pinnacle_487_quote_causal_prob,
 )
 from intelligence.nba.nba_live_feeds import (  # noqa: E402
     devig_two_way_american,
@@ -185,14 +187,20 @@ def extract_two_sided_pinnacle_487_closing_quotes(
     min_minutes: float = CLOSING_WINDOW_MIN_MINUTES,
     max_minutes: float = CLOSING_WINDOW_MAX_MINUTES,
     tipoff_by_matchup: Optional[Mapping[Any, str]] = None,
+    lake_index: Optional[CausalNbaLakeIndex] = None,
+    model_health: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Extract strictly two-sided Pinnacle 487 closing quotes in the T-15m..T-1m
-    pre-tipoff window, prioritizing REB & PTS player props alongside ML/spread/total.
+    pre-tipoff window, prioritizing REB & PTS player props alongside ML/spread/total,
+    and attach a strictly causal non-null p_model to every captured quote.
     """
     ref_now = now_utc or datetime.now(timezone.utc)
     if ref_now.tzinfo is None:
         ref_now = ref_now.replace(tzinfo=timezone.utc)
+
+    idx = lake_index if lake_index is not None else CausalNbaLakeIndex()
+    health_doc = model_health if model_health is not None else _load_model_health_metrics()
 
     captured_props: List[Dict[str, Any]] = []
     captured_games: List[Dict[str, Any]] = []
@@ -229,35 +237,40 @@ def extract_two_sided_pinnacle_487_closing_quotes(
         cat = to_ascii(row.get("category", ""))
         desc = to_ascii(row.get("description", ""))
         stat_family, priority_rank = classify_prop_priority(cat, desc)
-        captured_props.append(
-            {
-                "market_group": "player_prop",
-                "stat_family": stat_family,
-                "priority_rank": priority_rank,
-                "is_reb_or_pts_priority": stat_family in ("REB", "PTS"),
-                "matchup_id": row.get("matchup_id"),
-                "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
-                "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
-                "category": cat,
-                "description": desc,
-                "market_type": to_ascii(row.get("market_type", "")),
-                "tipoff_utc": tipoff_utc,
-                "cutoff_at": cutoff_at,
-                "minutes_to_tip": mins_to_tip,
-                "minutes_to_cutoff": mins_to_cutoff,
-                "side_a": to_ascii(row.get("side_a", "over")),
-                "side_b": to_ascii(row.get("side_b", "under")),
-                "points_a": row.get("points_a"),
-                "points_b": row.get("points_b"),
-                "price_a": row.get("price_a"),
-                "price_b": row.get("price_b"),
-                "fair_prob_a": devig["fair_prob_a"],
-                "fair_prob_b": devig["fair_prob_b"],
-                "overround": devig["overround"],
-                "pinnacle_487_priced": True,
-                "closing_window_t15_t1": bool(in_win),
-            }
+        prop_rec: Dict[str, Any] = {
+            "market_group": "player_prop",
+            "stat_family": stat_family,
+            "priority_rank": priority_rank,
+            "is_reb_or_pts_priority": stat_family in ("REB", "PTS"),
+            "matchup_id": row.get("matchup_id"),
+            "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
+            "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
+            "category": cat,
+            "description": desc,
+            "market_type": to_ascii(row.get("market_type", "")),
+            "tipoff_utc": tipoff_utc,
+            "cutoff_at": cutoff_at,
+            "minutes_to_tip": mins_to_tip,
+            "minutes_to_cutoff": mins_to_cutoff,
+            "side_a": to_ascii(row.get("side_a", "over")),
+            "side_b": to_ascii(row.get("side_b", "under")),
+            "points_a": row.get("points_a"),
+            "points_b": row.get("points_b"),
+            "price_a": row.get("price_a"),
+            "price_b": row.get("price_b"),
+            "fair_prob_a": devig["fair_prob_a"],
+            "fair_prob_b": devig["fair_prob_b"],
+            "overround": devig["overround"],
+            "pinnacle_487_priced": True,
+            "closing_window_t15_t1": bool(in_win),
+        }
+        scored = score_pinnacle_487_quote_causal_prob(
+            prop_rec, lake_index=idx, model_health=health_doc
         )
+        prop_rec["p_model"] = scored["p_model"]
+        prop_rec["delta_logit"] = scored["delta_logit"]
+        prop_rec["causal_feature_version"] = scored["causal_feature_version"]
+        captured_props.append(prop_rec)
 
     for row in pinnacle_payload.get("markets") or []:
         if not isinstance(row, Mapping):
@@ -291,34 +304,39 @@ def extract_two_sided_pinnacle_487_closing_quotes(
         if enforce_window and not in_win:
             skipped_outside_window += 1
             continue
-        captured_games.append(
-            {
-                "market_group": "game_line",
-                "stat_family": m_type.upper(),
-                "priority_rank": 2,
-                "is_reb_or_pts_priority": False,
-                "matchup_id": row.get("matchup_id"),
-                "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
-                "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
-                "market_type": m_type,
-                "period": row.get("period"),
-                "tipoff_utc": tipoff_utc,
-                "cutoff_at": cutoff_at,
-                "minutes_to_tip": mins_to_tip,
-                "minutes_to_cutoff": mins_to_cutoff,
-                "side_a": to_ascii(row.get("side_a", "")),
-                "side_b": to_ascii(row.get("side_b", "")),
-                "points_a": row.get("points_a"),
-                "points_b": row.get("points_b"),
-                "price_a": row.get("price_a"),
-                "price_b": row.get("price_b"),
-                "fair_prob_a": devig["fair_prob_a"],
-                "fair_prob_b": devig["fair_prob_b"],
-                "overround": devig["overround"],
-                "pinnacle_487_priced": True,
-                "closing_window_t15_t1": bool(in_win),
-            }
+        game_rec: Dict[str, Any] = {
+            "market_group": "game_line",
+            "stat_family": m_type.upper(),
+            "priority_rank": 2,
+            "is_reb_or_pts_priority": False,
+            "matchup_id": row.get("matchup_id"),
+            "away_team": normalize_nba_team(row.get("away_team")) if row.get("away_team") else "",
+            "home_team": normalize_nba_team(row.get("home_team")) if row.get("home_team") else "",
+            "market_type": m_type,
+            "period": row.get("period"),
+            "tipoff_utc": tipoff_utc,
+            "cutoff_at": cutoff_at,
+            "minutes_to_tip": mins_to_tip,
+            "minutes_to_cutoff": mins_to_cutoff,
+            "side_a": to_ascii(row.get("side_a", "")),
+            "side_b": to_ascii(row.get("side_b", "")),
+            "points_a": row.get("points_a"),
+            "points_b": row.get("points_b"),
+            "price_a": row.get("price_a"),
+            "price_b": row.get("price_b"),
+            "fair_prob_a": devig["fair_prob_a"],
+            "fair_prob_b": devig["fair_prob_b"],
+            "overround": devig["overround"],
+            "pinnacle_487_priced": True,
+            "closing_window_t15_t1": bool(in_win),
+        }
+        scored = score_pinnacle_487_quote_causal_prob(
+            game_rec, lake_index=idx, model_health=health_doc
         )
+        game_rec["p_model"] = scored["p_model"]
+        game_rec["delta_logit"] = scored["delta_logit"]
+        game_rec["causal_feature_version"] = scored["causal_feature_version"]
+        captured_games.append(game_rec)
 
     captured_props.sort(
         key=lambda r: (

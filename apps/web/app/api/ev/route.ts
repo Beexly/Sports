@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { db, isStubMode } from "@sports/db";
+import { isNeonSleepWindow } from "@/lib/cron/neon-sleep-window";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 
 export const dynamic = "force-dynamic";
@@ -52,7 +54,7 @@ export interface EvBoardDiagnostics {
 
 export interface EvBoardPayload {
   readonly generated_at: string;
-  readonly source?: "live" | "live_cached" | "disk_fallback";
+  readonly source?: "live" | "live_cached" | "disk_fallback" | "neon_live";
   readonly counts: {
     readonly total_edges: number;
     readonly sharp_vs_soft?: number;
@@ -68,12 +70,19 @@ export interface EvBoardPayload {
 const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000;
 const LAST_GOOD_LIVE_TTL_MS = 15 * 60 * 1000;
 const MAX_SNAPSHOT_AGE_MINUTES = 15;
+const NEON_SNAPSHOT_MAX_AGE_MINUTES = 45;
+const NEON_EV_PACKET_ID = "ev_board_v1_latest";
 const MIN_EV_5FLEX_PCT = 3.0;
 const BREAKEVEN_5_FLEX = 0.5434;
 const BREAKEVEN_6_FLEX = 0.5421;
 
 let cachedBoard: { expiresAt: number; payload: EvBoardPayload } | null = null;
 let lastGoodLiveBoard: { capturedAt: number; payload: EvBoardPayload } | null = null;
+
+export function __resetEvBoardCacheForTests(): void {
+  cachedBoard = null;
+  lastGoodLiveBoard = null;
+}
 
 function asciiClean(raw: string): string {
   return raw
@@ -1264,6 +1273,79 @@ function enrichBoardWithCorrelatedSlips(
   };
 }
 
+export async function readNeonEvBoardSnapshot(
+  now: number = Date.now(),
+  nbaScratched: Set<string> = new Set(),
+): Promise<EvBoardPayload | null> {
+  if (isNeonSleepWindow(new Date(now)) || isStubMode()) {
+    return null;
+  }
+  try {
+    const packet = await db.nbaSealedSlatePacket.findUnique({
+      where: { id: NEON_EV_PACKET_ID },
+    });
+    if (!packet || !packet.payloadJson) {
+      return null;
+    }
+    const rawPayload =
+      typeof packet.payloadJson === "string"
+        ? (JSON.parse(packet.payloadJson) as EvBoardPayload)
+        : (packet.payloadJson as unknown as EvBoardPayload);
+    if (!rawPayload || !Array.isArray(rawPayload.edges)) {
+      return null;
+    }
+
+    const sealedMs =
+      packet.sealedAt instanceof Date
+        ? packet.sealedAt.getTime()
+        : Date.parse(String(packet.sealedAt ?? ""));
+    const generatedMs = rawPayload.generated_at ? Date.parse(rawPayload.generated_at) : Number.NaN;
+    const refMs = Number.isFinite(generatedMs) ? generatedMs : sealedMs;
+    if (!Number.isFinite(refMs)) {
+      return null;
+    }
+    const ageMin = (now - refMs) / 60_000;
+    if (ageMin < -5 || ageMin >= NEON_SNAPSHOT_MAX_AGE_MINUTES) {
+      return null;
+    }
+
+    const nflScratched = loadStage0NflScratchedSet();
+    const cleanEdges = rawPayload.edges.filter((e) => {
+      const normPlayer = normalizeName(e.player_name);
+      if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) return false;
+      if (e.sport.toUpperCase() === "NFL" && nflScratched.has(normPlayer)) return false;
+      if (e.sport.toUpperCase() === "NBA" && nbaScratched.has(normPlayer)) return false;
+      return true;
+    });
+    if (cleanEdges.length === 0) {
+      return null;
+    }
+
+    const correlatedSlips = buildCorrelatedSlips(cleanEdges, 8, nbaScratched);
+    const bySport: Record<string, number> = { NFL: 0, NBA: 0, NHL: 0, CFB: 0 };
+    for (const edge of cleanEdges) {
+      bySport[edge.sport] = (bySport[edge.sport] ?? 0) + 1;
+    }
+
+    return {
+      ...rawPayload,
+      source: "neon_live",
+      counts: {
+        ...rawPayload.counts,
+        total_edges: cleanEdges.length,
+        sharp_vs_soft: cleanEdges.filter((e) => e.edge_type === "SHARP_VS_SOFT").length,
+        cross_book_gaps: cleanEdges.filter((e) => e.edge_type === "CROSS_BOOK_LINE_GAP").length,
+        correlated_slips: correlatedSlips.length,
+        by_sport: bySport,
+      },
+      edges: cleanEdges,
+      correlated_slips: correlatedSlips,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function loadEvBoard(nbaScratchedArg?: Set<string>): Promise<EvBoardPayload> {
   const now = Date.now();
   const nflScratched = loadStage0NflScratchedSet();
@@ -1293,6 +1375,13 @@ export async function loadEvBoard(nbaScratchedArg?: Set<string>): Promise<EvBoar
       correlated_slips: cleanCachedSlips,
     };
   }
+
+  const neonSnapshot = await readNeonEvBoardSnapshot(now, nbaScratched);
+  if (neonSnapshot && neonSnapshot.edges.length > 0) {
+    cachedBoard = { expiresAt: now + MEMORY_CACHE_TTL_MS, payload: neonSnapshot };
+    return neonSnapshot;
+  }
+
   const disk = readDiskEvBoard(now, nflScratched, nbaScratched);
   const recentGoodLive =
     lastGoodLiveBoard && now - lastGoodLiveBoard.capturedAt < LAST_GOOD_LIVE_TTL_MS

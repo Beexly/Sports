@@ -30,6 +30,7 @@ from intelligence.nba.calibration.nba_closing_line_distillation_and_fusion impor
     load_nba_devig_records,
     offset_logit_fuse,
     run_phase2_distillation_and_fusion_proof,
+    score_pinnacle_487_quote_causal_prob,
 )
 from scripts.ops.capture_nba_pinnacle_closing_and_settle import (  # noqa: E402
     TIER_A_LABEL,
@@ -158,6 +159,18 @@ def test_phase2_reports_exist_and_remain_tier_b() -> None:
     assert report["publish_official_picks_allowed"] is False
     assert report["target_check"]["moneyline_target_passed"] is True
     assert report["target_check"]["all_nba_ece_passed"] is True
+    assert report["moneyline_oos"]["mean_selected_weight"] > 0.0
+    assert report["moneyline_oos"]["brier_improvement"] > 0.0
+    assert report["moneyline_oos"]["fused_ece_10bin"] <= 0.035
+    assert report["moneyline_oos"]["timestamp_monotonicity_violations"] == 0
+    assert report["all_nba_markets_oos"]["fused_ece_10bin"] <= 0.035
+
+    assert "reb_pts_prop_calibration" in report
+    assert "reb_pts_prop_calibration" in health
+    for fam in ("REB", "PTS"):
+        fam_res = report["reb_pts_prop_calibration"][fam]
+        assert fam_res["oos_n"] > 0
+        assert fam_res["oos_ece_10bin"] <= 0.035
 
     assert health["readiness_tier"] == TIER_B_LABEL
     assert health["publish_official_picks_allowed"] is False
@@ -341,6 +354,24 @@ def test_pinnacle_487_t15_t1_two_sided_capture_and_priority() -> None:
     assert captured["player_props"][0]["priority_rank"] == 1
     assert captured["player_props"][1]["stat_family"] == "AST"
     assert captured["player_props"][0]["pinnacle_487_priced"] is True
+    for q in captured["player_props"] + captured["game_lines"]:
+        assert q["p_model"] is not None
+        assert 0.0 < float(q["p_model"]) < 1.0
+        assert "delta_logit" in q
+        assert "causal_feature_version" in q
+
+    scored = score_pinnacle_487_quote_causal_prob(
+        {
+            "date": "2026-12-03",
+            "away_team": "BOS",
+            "home_team": "DEN",
+            "market_type": "moneyline",
+            "side_a": "home",
+            "fair_prob_a": 0.56,
+        }
+    )
+    assert 0.02 <= scored["p_model"] <= 0.98
+    assert np.isfinite(scored["delta_logit"])
 
 
 def test_real_espn_settlement_and_date_isolation(tmp_path: Path) -> None:
