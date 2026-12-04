@@ -39,6 +39,9 @@ def _sanitize_param_value(val: Any, path: str) -> Any:
         return val
     if isinstance(val, (list, tuple)):
         return tuple(_sanitize_param_value(item, f"{path}[]") for item in val)
+    if isinstance(val, (set, frozenset)):
+        items = [_sanitize_param_value(item, f"{path}[]") for item in val]
+        return tuple(sorted(items, key=repr))
     if isinstance(val, Mapping):
         clean_map: dict[str, Any] = {}
         for k in sorted(val):

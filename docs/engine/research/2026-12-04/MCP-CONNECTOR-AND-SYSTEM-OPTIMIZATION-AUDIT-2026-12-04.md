@@ -23,7 +23,7 @@ Because `<GEMINI_CONFIG_DIR>/plugins/soc/hooks.json` invokes `_in=$(cat); ...` i
 
 ---
 
-## 2. Full 56-Server Session MCP Connector Matrix (+12 Disk-Only Directories = 68 Total)
+## 2. Full 56-Server Session MCP Connector Matrix (+12 Disk-Only Directories & 4 Extra Direct Settings Entries = 72 Listed Entries)
 
 All connectors currently unreachable through `call_mcp_tool` on Windows are recorded as `UNTESTED - QUEUED FOR EVALUATION` (zero fabricated live calls).
 

@@ -167,6 +167,12 @@ def test_dfs_rule_dsl_validation_and_deterministic_hashing() -> None:
     with pytest.raises(TypeError):
         nested.params["nested"]["version"] = 2
 
+    # Set parameters normalize deterministically to sorted tuples and hash stably
+    set_rule = DfsRuleSpec("qb-stack", {"min_receivers": 1, "positions": {"WR", "TE"}})
+    list_rule = DfsRuleSpec("qb-stack", {"min_receivers": 1, "positions": ["TE", "WR"]})
+    assert canonical_rule_params_hash([set_rule]) == canonical_rule_params_hash([list_rule])
+    assert validate_lineup_rules(_sample_classic_roster(), [set_rule]).is_valid is True
+
     h1 = canonical_rule_params_hash(rules)
     h2 = canonical_rule_params_hash(rules)
     assert h1 == h2
