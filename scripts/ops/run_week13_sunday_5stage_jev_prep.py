@@ -232,9 +232,22 @@ def load_stage0_truth_w13(
 
     norm_qb1: dict[str, str] = {}
     for team_key, qb_name in raw_qb1.items():
+        if not isinstance(qb_name, str):
+            raise RuntimeError(
+                f"Malformed Stage-0 confirmed_qb1 entry for {team_key!r} in {chosen}: "
+                f"expected string QB name, got {type(qb_name).__name__}"
+            )
+        if not qb_name.strip():
+            raise RuntimeError(
+                f"Malformed Stage-0 confirmed_qb1 entry for {team_key!r} in {chosen}: "
+                "expected non-empty string QB name"
+            )
         clean_qb = _ascii(qb_name)
         if not clean_qb:
-            continue
+            raise RuntimeError(
+                f"Malformed Stage-0 confirmed_qb1 entry for {team_key!r} in {chosen}: "
+                "QB name normalized to empty string"
+            )
         canon = _norm_team(str(team_key))
         norm_qb1[canon] = clean_qb
         for alias in TEAM_ALIASES.get(canon, (canon,)):
@@ -263,7 +276,14 @@ def resolve_stage0_qb1(
 
     canon = _norm_team(team_abbr)
     for key in TEAM_ALIASES.get(canon, (canon,)):
-        candidate = _ascii(qb1_map.get(key) or "")
+        raw_val = qb1_map.get(key)
+        if raw_val is None:
+            continue
+        if not isinstance(raw_val, str):
+            raise RuntimeError(
+                f"Malformed confirmed_qb1 entry for {canon}: expected string QB name"
+            )
+        candidate = _ascii(raw_val)
         if candidate:
             return candidate
 
@@ -431,7 +451,8 @@ def validate_stage0_injury_schema(stage0_truth: Mapping[str, Any]) -> None:
                 raise ValueError(f"Malformed Stage-0 {field}[{idx}]: expected object")
             tm = _ascii(item.get("team") or "")
             nm = _ascii(item.get("name") or item.get("full_name") or "")
-            if not tm or not nm or "position" not in item:
+            pos = item.get("position")
+            if not tm or not nm or not isinstance(pos, str) or not _ascii(pos):
                 raise ValueError(
                     f"Malformed Stage-0 {field}[{idx}]: requires team, name, and position"
                 )
@@ -510,11 +531,20 @@ def _reallocate_team_usage_from_stage0(
 
     role_shares = dict(DEFAULT_ROLE_BASE_SHARES)
     snap_map = stage0_truth["effective_role_snap_share"]
-    team_override = snap_map.get(tm)
+    team_override: Mapping[str, Any] | None = None
+    direct_override = snap_map.get(tm)
+    if isinstance(direct_override, Mapping):
+        team_override = direct_override
+    else:
+        for raw_key, raw_val in snap_map.items():
+            if isinstance(raw_val, Mapping) and _norm_team(str(raw_key)) == tm:
+                team_override = raw_val
+                break
     if isinstance(team_override, Mapping):
         for role in SKILL_ROLE_ORDER:
-            if role in team_override and isinstance(team_override[role], (int, float)):
-                role_shares[role] = max(0.04, min(0.55, float(team_override[role])))
+            raw_share = team_override.get(role)
+            if isinstance(raw_share, (int, float)) and not isinstance(raw_share, bool):
+                role_shares[role] = max(0.04, min(0.55, float(raw_share)))
     elif snap_map:
         promo_vals = [
             float(v)

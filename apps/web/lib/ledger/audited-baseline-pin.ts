@@ -34,7 +34,9 @@ export const AUDITED_BASELINE_PIN = {
 } as const;
 
 export interface AuditedPinPickRow extends OfficialPickRow {
+  readonly id?: string | null;
   readonly settledAt?: string | null;
+  readonly clvGradedAt?: string | null;
   readonly clvLockPrice?: number | null;
   readonly entryOdds?: number | null;
 }
@@ -67,6 +69,30 @@ function isStrictlyPostCutoff(
 ): boolean {
   const ms = parseAuditTimestampMs(settledAt);
   return ms !== null && ms > cutoffMs;
+}
+
+/** True when a row carries measured closing-line or closing-price CLV backing. */
+export function hasMeasuredClv(
+  row: Pick<OfficialPickRow, "clvCloseLine" | "clvClosePrice">,
+): boolean {
+  return isClvBacked(row.clvCloseLine, row.clvClosePrice);
+}
+
+/**
+ * True when an official settled row qualifies for post-cutoff gate accumulation
+ * either because it settled strictly after the audit cutoff or because its CLV
+ * grade was backfilled strictly after the audit cutoff.
+ */
+export function qualifiesForPostCutoffGate(
+  row: AuditedPinPickRow,
+  cutoffMs: number,
+): boolean {
+  if (!isOfficialPlay(row) || !isSettledResult(row.result)) return false;
+  if (!hasMeasuredClv(row)) return false;
+  return (
+    isStrictlyPostCutoff(row.settledAt, cutoffMs) ||
+    isStrictlyPostCutoff(row.clvGradedAt, cutoffMs)
+  );
 }
 
 /**
@@ -119,20 +145,30 @@ export function applyAuditedBaselinePin(
     );
   }
 
-  const postCutoffAllOfficial = allOfficialRows.filter(
-    (row) =>
-      isOfficialPlay(row) &&
-      isSettledResult(row.result) &&
-      isStrictlyPostCutoff(row.settledAt, cutoffMs),
-  );
-  const postGate = calibrationGate(postCutoffAllOfficial);
+  // Each qualifying CLV-backed settlement is counted exactly once: pre-cutoff
+  // settlements whose CLV existed at the audit remain represented solely in
+  // AUDITED_BASELINE_PIN.clvBackedSettled, while settlements after the cutoff
+  // or pre-cutoff settlements whose CLV was backfilled after the cutoff enter
+  // postCutoffGateRows once (deduplicated by pick id when present).
+  const seenGateIds = new Set<string>();
+  const postCutoffGateRows: AuditedPinPickRow[] = [];
+  for (const row of allOfficialRows) {
+    if (!qualifiesForPostCutoffGate(row, cutoffMs)) continue;
+    if (row.id) {
+      if (seenGateIds.has(row.id)) continue;
+      seenGateIds.add(row.id);
+    }
+    postCutoffGateRows.push(row);
+  }
+  const postGate = calibrationGate(postCutoffGateRows);
   const clvBackedSettled = AUDITED_BASELINE_PIN.clvBackedSettled + postGate.clvBackedSettled;
   const unlocked = clvBackedSettled >= CALIBRATION_TARGET;
 
   let postClvWins = 0;
   let postClvLosses = 0;
-  for (const row of postCutoffAllOfficial) {
-    if (!isClvBacked(row.clvCloseLine, row.clvClosePrice)) continue;
+  for (const row of postCutoffGateRows) {
+    // Pre-cutoff settlements are already counted in AUDITED_BASELINE_PIN.wins/losses.
+    if (!isStrictlyPostCutoff(row.settledAt, cutoffMs)) continue;
     if (row.result === "WIN") postClvWins += 1;
     else if (row.result === "LOSS") postClvLosses += 1;
   }

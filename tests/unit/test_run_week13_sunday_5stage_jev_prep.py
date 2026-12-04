@@ -244,3 +244,76 @@ def test_stage5_conjunction_gate_evaluates_unpriced_and_priced_candidates() -> N
     assert structural_blocked["publishAllowed"] is False
     decisions = {c["id"]: c.get("decision") for c in structural_blocked["evaluated_candidates"]}
     assert decisions["2026_13_BUF_NE|FG|TOTAL|UNDER"] == "PASS_HIGH_TOTAL_SHOOTOUT_UNDER"
+
+
+def test_load_stage0_qb1_rejects_non_string_and_empty_names(tmp_path: Path) -> None:
+    for bad_qb in (42, None, ["Josh Allen"], "", "   "):
+        bad_file = tmp_path / "bad_qb_stage0.json"
+        payload = _base_stage0_payload()
+        payload["confirmed_qb1"] = {"BUF": bad_qb, "NE": "Drake Maye"}
+        bad_file.write_text(json.dumps(payload), encoding="utf-8")
+
+        with pytest.raises(RuntimeError, match="confirmed_qb1"):
+            prep.load_stage0_truth_w13(
+                runtime_path=bad_file,
+                repo_path=tmp_path / "missing_repo.json",
+            )
+
+    # Direct resolve_stage0_qb1 also rejects non-string QB names with RuntimeError
+    with pytest.raises(RuntimeError, match="confirmed_qb1"):
+        prep.resolve_stage0_qb1("BUF", {"confirmed_qb1": {"BUF": 42}})
+
+
+def test_stage0_injury_position_validation_and_non_skill_preservation() -> None:
+    # Null, empty, whitespace, and non-string positions must raise ValueError
+    for bad_pos in (None, "", "   ", 99, ["WR"]):
+        bad_payload = _base_stage0_payload()
+        bad_payload["excluded_players"] = [
+            {
+                "name": "Bad Position Player",
+                "team": "BUF",
+                "position": bad_pos,
+                "status": "Out",
+            }
+        ]
+        with pytest.raises(ValueError, match="requires team, name, and position"):
+            prep.compute_stage0_injury_sinkhorn_reallocation("BUF", "LA", bad_payload)
+
+    # Valid non-skill positions (e.g. CB, LB) must still pass validation
+    non_skill_payload = _base_stage0_payload()
+    non_skill_payload["espn_live_injuries"] = []
+    non_skill_payload["excluded_players"] = [
+        {
+            "name": "Christian Benford",
+            "team": "BUF",
+            "position": "CB",
+            "status": "Out",
+        }
+    ]
+    res = prep.compute_stage0_injury_sinkhorn_reallocation("BUF", "LA", non_skill_payload)
+    assert res["away"]["scratched_roles"] == []
+    assert res["away"]["excluded_skill_players"] == []
+
+
+def test_role_share_override_canonicalizes_team_aliases() -> None:
+    payload = _base_stage0_payload()
+    payload["excluded_players"] = []
+    payload["questionable_players"] = []
+    payload["espn_live_injuries"] = []
+    payload["effective_role_snap_share"] = {
+        "LAR": {"TE1": 0.40},
+        "WSH": {"WR2": 0.32},
+        "JAC": {"RB1": 0.28},
+    }
+
+    la_res = prep._reallocate_team_usage_from_stage0("LA", payload)
+    was_res = prep._reallocate_team_usage_from_stage0("WAS", payload)
+    jax_res = prep._reallocate_team_usage_from_stage0("JAX", payload)
+
+    # SKILL_ROLE_ORDER = ("WR1", "WR2", "WR3", "TE1", "RB1")
+    # Default TE1 = 0.22 (tot=1.00); with TE1=0.40, total=1.18 -> 0.40/1.18 ~= 0.3390
+    assert la_res["baseline_shares"][3] == pytest.approx(0.40 / 1.18, abs=1e-4)
+    # Default WR2 = 0.20; with WR2=0.32, total=1.12 -> 0.32/1.12 ~= 0.2857
+    assert was_res["baseline_shares"][1] == pytest.approx(0.32 / 1.12, abs=1e-4)
+    # Default RB1 = 0.16; with RB1=0.28, total=1.12 -> 0.28/1.12 = 0.25
+    assert jax_res["baseline_shares"][4] == pytest.approx(0.28 / 1.12, abs=1e-4)

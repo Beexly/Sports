@@ -112,4 +112,76 @@ describe("durable audited baseline ledger pin", () => {
     expect(source).toContain("applyAuditedBaselinePin");
     expect(source).not.toContain("contentHash is the Merkle leaf hash");
   });
+
+  it("counts post-cutoff CLV backfills on pre-cutoff settlements exactly once without double-counting", () => {
+    const preCutoffAlreadyGraded = makeRow({
+      id: "pick-pre-graded",
+      result: "WIN",
+      settledAt: "2026-11-20T05:52:11.503Z",
+      clvGradedAt: "2026-11-20T06:00:00.000Z",
+      clvCloseLine: -3.5,
+      clvClosePrice: -110,
+    });
+    const preCutoffBackfilledPostAudit = makeRow({
+      id: "pick-pre-backfill",
+      result: "WIN",
+      settledAt: "2026-11-25T05:52:11.503Z",
+      clvGradedAt: "2026-12-04T12:00:00.000Z",
+      clvCloseLine: null,
+      clvClosePrice: -108,
+    });
+    const preCutoffBackfillMissingClv = makeRow({
+      id: "pick-pre-no-clv",
+      result: "LOSS",
+      settledAt: "2026-11-26T05:52:11.503Z",
+      clvGradedAt: "2026-12-04T12:00:00.000Z",
+      clvCloseLine: null,
+      clvClosePrice: null,
+    });
+    const postCutoffBothTimestamps = makeRow({
+      id: "pick-post-both",
+      result: "WIN",
+      settledAt: "2026-12-04T04:15:00.000Z",
+      clvGradedAt: "2026-12-04T04:20:00.000Z",
+      clvCloseLine: -2.5,
+      clvClosePrice: -112,
+    });
+    const postCutoffDuplicate = makeRow({
+      ...postCutoffBothTimestamps,
+    });
+
+    const allOfficial = [
+      preCutoffAlreadyGraded,
+      preCutoffBackfilledPostAudit,
+      preCutoffBackfillMissingClv,
+      postCutoffBothTimestamps,
+      postCutoffDuplicate,
+    ];
+    const settledOfficial = [
+      preCutoffAlreadyGraded,
+      preCutoffBackfilledPostAudit,
+      preCutoffBackfillMissingClv,
+      postCutoffBothTimestamps,
+    ];
+
+    const pinned = applyAuditedBaselinePin(settledOfficial, allOfficial);
+
+    // W-L-P and units only count the single post-cutoff settlement.
+    expect(pinned.postCutoffSettledCount).toBe(1);
+    expect(pinned.wlp).toEqual({
+      wins: AUDITED_BASELINE_PIN.wins + 1,
+      losses: AUDITED_BASELINE_PIN.losses,
+      pushes: AUDITED_BASELINE_PIN.pushes,
+      settled: AUDITED_BASELINE_PIN.settled + 1,
+    });
+
+    // Gate counts preCutoffBackfilledPostAudit (+1) + postCutoffBothTimestamps (+1) = +2 once each;
+    // preCutoffAlreadyGraded (already in 53 pin), preCutoffBackfillMissingClv, and duplicate are excluded.
+    expect(pinned.gate).toEqual({
+      clvBackedSettled: AUDITED_BASELINE_PIN.clvBackedSettled + 2,
+      target: 200,
+      unlocked: false,
+      winRate: null,
+    });
+  });
 });
