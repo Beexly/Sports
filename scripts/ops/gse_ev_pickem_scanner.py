@@ -808,6 +808,63 @@ def _load_v59_pickem_kernels() -> Any:
     return _v59_pk
 
 
+def _load_nba_360_spine() -> Any:
+    import sys as _sys
+    if str(REPO_ROOT) not in _sys.path:
+        _sys.path.insert(0, str(REPO_ROOT))
+    from intelligence.nba import nba_360_multi_venue_spine as _nba_spine
+    return _nba_spine
+
+
+def _attach_nba_wave3_flex_and_sheaf(edges: List[Dict[str, Any]]) -> None:
+    """Wire V59 exact multinomial Pick'em Flex DP (PUSH_VOID_DOWNGRADE) and CRC Sheaf H^1 check for NBA."""
+    nba_edges = [e for e in edges if str(e.get("sport") or "").upper() == "NBA"]
+    if not nba_edges:
+        return
+    spine = _load_nba_360_spine()
+    for e in nba_edges:
+        soft_line = float(e.get("soft_line", e.get("line", 0.0)))
+        sharp_line = float(e.get("sharp_line", soft_line))
+        fair_prob = float(e.get("fair_prob", 0.55))
+        p_push_int = float(e.get("p_push_integer", 0.0))
+        leg_spec = {
+            "stat_key": str(e.get("stat_key") or "pts"),
+            "soft_line": soft_line,
+            "sharp_line": sharp_line,
+            "direction": str(e.get("direction") or "OVER"),
+            "fair_prob": fair_prob,
+            "p_push_integer": p_push_int,
+            "p_dnp_reboot": 0.01,
+        }
+        dp5 = spine.evaluate_nba_integer_line_flex_ev([leg_spec] * 5, slip_type="5_flex")
+        dp6 = spine.evaluate_nba_integer_line_flex_ev([leg_spec] * 6, slip_type="6_flex")
+        e["flex_dp_mode"] = dp5["push_void_downgrade_mode"]
+        e["is_integer_line"] = bool(abs(soft_line - round(soft_line)) < 1e-6)
+        e["exact_5flex_slip_roi_pct"] = dp5["exact_slip_roi_pct"]
+        e["exact_6flex_slip_roi_pct"] = dp6["exact_slip_roi_pct"]
+        e["push_or_reboot_downgrade_prob"] = dp5["push_or_reboot_downgrade_prob"]
+
+        venue_probs: Dict[str, float] = {
+            str(e.get("compare_book") or "Pinnacle"): fair_prob,
+            str(e.get("book") or "SoftBook"): float(e.get("breakeven_5flex") or BREAKEVEN_5_FLEX),
+        }
+        extra_vp = e.get("extra_venue_probs")
+        if isinstance(extra_vp, Mapping):
+            for vk, vv in extra_vp.items():
+                if vv is not None:
+                    venue_probs[str(vk)] = float(vv)
+        sheaf = spine.check_nba_venue_sheaf_consistency(
+            venue_probs,
+            reference_prob=fair_prob,
+            energy_tol=0.05,
+            mismatch_tol=0.05,
+        )
+        e["sheaf_consistency_class"] = sheaf["consistency_class"]
+        e["sheaf_h1_dim"] = sheaf["dim_H1"]
+        e["sheaf_energy"] = sheaf["energy"]
+        e["sheaf_consistent"] = sheaf["passed"]
+
+
 def devig_shin_two_way(over_american: float, under_american: float) -> Tuple[float, float]:
     """Shin (1993) insider-trading devigger correcting heavy-juice FLB on player props."""
     return _load_v59_pickem_kernels().devig_shin_two_way(over_american, under_american)
@@ -1086,6 +1143,7 @@ def build_ev_opportunities(
             )
 
     _attach_nba_situational_context(edges, repo_root=repo_root)
+    _attach_nba_wave3_flex_and_sheaf(edges)
     edges.sort(key=lambda e: (-float(e.get("ev_5flex_pct") or 0.0), e["sport"], e["player_name"]))
     correlated_slips = build_correlated_slips(edges)
     return {

@@ -17,7 +17,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
@@ -31,6 +31,14 @@ DEFAULT_LEDGER_OUT_PATH = (
     REPO_ROOT / "data" / "engine" / "master_1102_module_accountability_ledger_2026.json"
 )
 _LEGACY_PHASE_RE = re.compile(r"phase\d+|wave[_a-z0-9]+|v\d{2}", re.IGNORECASE)
+
+NBA_WAVE0_3_MODULES: Tuple[str, ...] = (
+    "scripts/ops/sync_nba_live_cup_and_boxscores.py",
+    "intelligence/nba/nba_hmnn_venn_abers_and_csp.py",
+    "intelligence/nba/nba_trap_and_gravity_firewalls.py",
+    "intelligence/nba/nba_360_multi_venue_spine.py",
+    "intelligence/nba/nba_sgp_and_portfolio_kelly.py",
+)
 
 
 def _trace_reachable_intel_files(entrypoints: List[Path], repo_root: Path) -> Set[Path]:
@@ -118,6 +126,7 @@ def build_master_module_accountability_ledger(
         repo_root / "intelligence" / "gse_unified_sovereign_engine.py",
         repo_root / "scripts" / "ops" / "nba_connected_game_workflow.py",
         repo_root / "scripts" / "ops" / "run_nba_pretipoff_consistency_gate.py",
+        *[repo_root / rel for rel in NBA_WAVE0_3_MODULES],
     ]
     mcp_entrypoints = [repo_root / "intelligence" / "mcp" / "gse_intelligence_mcp_server.py"]
 
@@ -161,6 +170,28 @@ def build_master_module_accountability_ledger(
             "bridged_dynamic": rel in bridged_rel_set,
         })
 
+    nba_wave_records: List[Dict[str, Any]] = []
+    for rel in NBA_WAVE0_3_MODULES:
+        fp = repo_root / rel
+        exists = fp.is_file()
+        syntax_ok = False
+        if exists:
+            try:
+                ast.parse(fp.read_text(encoding="utf-8", errors="ignore"), filename=rel)
+                syntax_ok = True
+            except Exception as exc:
+                syntax_errors.append({"path": rel, "error": f"{type(exc).__name__}:{exc}"})
+        nba_wave_records.append({
+            "path": rel,
+            "exists": exists,
+            "syntax_ok": syntax_ok,
+            "lane": (
+                "LANE_2_CONNECTED_WORKFLOW_AND_JEV_SIM"
+                if fp.resolve() in reach_conn
+                else "OPS_CONNECTED_SYNC"
+            ),
+        })
+
     unclassified = sum(1 for r in records if not r.get("lane"))
     intel_abs_set = {p.resolve() for p in all_intel}
     combined_reachable = (reach_live | reach_conn | reach_mcp) & intel_abs_set
@@ -173,6 +204,9 @@ def build_master_module_accountability_ledger(
         "unclassified_modules": unclassified,
         "syntax_errors_count": len(syntax_errors),
         "syntax_errors": syntax_errors,
+        "nba_wave0_3_count": len(nba_wave_records),
+        "nba_wave0_3_all_ok": all(r["exists"] and r["syntax_ok"] for r in nba_wave_records),
+        "nba_wave0_3_registered_modules": nba_wave_records,
         "reachability_counts": {
             "live_spine": len(reach_live & intel_abs_set),
             "connected_workflow": len(reach_conn & intel_abs_set),

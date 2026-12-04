@@ -69,6 +69,11 @@ from intelligence.nba.nba_live_feeds import (  # noqa: E402
     normalize_player_name,
     to_ascii,
 )
+from intelligence.nba.nba_360_multi_venue_spine import (  # noqa: E402
+    fetch_dk_nba_draftables,
+    merge_dk_draftables_into_pool,
+    parse_dk_nba_draftables,
+)
 
 DATA_NBA_DIR = REPO_ROOT / "data" / "nba"
 DEFAULT_STAGE0_TRUTH_PATH = DATA_NBA_DIR / "stage0_truth_latest.json"
@@ -1287,6 +1292,7 @@ def optimize_dk_nba_classic_portfolio(
     n_field_lineups: int = 250,
     seed: int = 20261202,
     locked_assignments: Optional[Mapping[str, str]] = None,
+    dk_draftables_payload: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Build a diversified DraftKings NBA Classic 8-slot (`PG, SG, SF, PF, C, G, F, UTIL`)
@@ -1294,8 +1300,11 @@ def optimize_dk_nba_classic_portfolio(
     50-NN covariance (`lambda_min > 0`), 10,000-world QRE contest evaluation, and
     Newell MMIP vs EFPIP benchmarking.
     """
+    draftables_res = parse_dk_nba_draftables(dk_draftables_payload, mode="classic")
+    merged_players, dk_draftables_verified = merge_dk_draftables_into_pool(players, draftables_res)
+
     clean_players, excluded = sanitize_nba_dfs_pool(
-        players,
+        merged_players,
         stage0_truth=stage0_truth,
         min_expected_minutes=min_expected_minutes,
     )
@@ -1520,6 +1529,7 @@ def optimize_dk_nba_classic_portfolio(
         "covariance_audit": cov_meta,
         "simulation_audit": sim_meta,
         "newell_mmip_vs_efpip": newell_eval,
+        "dk_draftables_verified": bool(dk_draftables_verified),
         "constraints_verified": {
             "all_under_salary_cap": all(r["total_salary"] <= salary_cap for r in lineup_records),
             "all_exact_8_slots": all(len(r["slots"]) == 8 and len(set(r["players"])) == 8 for r in lineup_records),
@@ -1527,6 +1537,7 @@ def optimize_dk_nba_classic_portfolio(
             "max_team_players_observed": int(max_team_count),
             "zero_blocked_players_verified": True,
             "psd_cholesky_lambda_min_gt_zero": bool(cov_meta["pd_floor_meta"]["lambda_min_gt_zero"]),
+            "dk_draftables_verified": bool(dk_draftables_verified),
         },
     }
 
@@ -1654,6 +1665,7 @@ def optimize_dk_nba_showdown_portfolio(
     seed: int = 20261202,
     locked_cpt: Optional[str] = None,
     locked_utils: Optional[Sequence[str]] = None,
+    dk_draftables_payload: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Build a DraftKings NBA Showdown 6-slot (`1 CPT` at 1.5x salary & 1.5x FP + `5 UTIL`)
@@ -1661,8 +1673,11 @@ def optimize_dk_nba_showdown_portfolio(
     both-teams representation, zero-snap/OUT CPT ban, game-script correlation stacking,
     Bergman 2-entry expected-max evaluation, and 10,000-world QRE contest evaluation.
     """
+    draftables_res = parse_dk_nba_draftables(dk_draftables_payload, mode="showdown")
+    merged_players, dk_draftables_verified = merge_dk_draftables_into_pool(players, draftables_res)
+
     clean_players, excluded = sanitize_nba_dfs_pool(
-        players,
+        merged_players,
         stage0_truth=stage0_truth,
         min_expected_minutes=min_expected_minutes,
     )
@@ -1889,6 +1904,7 @@ def optimize_dk_nba_showdown_portfolio(
         "tweedie_shrinkage_audit": shrink_diag,
         "covariance_audit": cov_meta,
         "simulation_audit": sim_meta,
+        "dk_draftables_verified": bool(dk_draftables_verified),
         "constraints_verified": {
             "all_under_salary_cap": all(r["total_salary"] <= salary_cap for r in lineup_records),
             "all_both_teams_represented": all(len(r["teams"]) >= 2 for r in lineup_records),
@@ -1898,6 +1914,7 @@ def optimize_dk_nba_showdown_portfolio(
             "zero_blocked_players_verified": True,
             "zero_snap_cpt_ban_verified": all(r["cpt"]["expected_minutes"] >= min_expected_minutes for r in lineup_records),
             "psd_cholesky_lambda_min_gt_zero": bool(cov_meta["pd_floor_meta"]["lambda_min_gt_zero"]),
+            "dk_draftables_verified": bool(dk_draftables_verified),
         },
     }
 
@@ -2165,6 +2182,7 @@ def build_nba_dk_dfs_verification_receipt(
     output_path: Path = DEFAULT_VERIFICATION_RECEIPT_PATH,
     use_cache: bool = True,
     n_worlds: int = 10000,
+    dk_draftables_payload: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Run live DraftKings NBA Lobby integration + Stage-0 + Lake Classic/Showdown/Late-Swap
@@ -2172,6 +2190,16 @@ def build_nba_dk_dfs_verification_receipt(
     """
     dk_lobby = fetch_dk_nba_contests(use_cache=use_cache)
     scoreboard = fetch_espn_scoreboard(use_cache=use_cache)
+
+    draft_groups_raw = dk_lobby.get("draft_groups", []) or []
+    classic_dgs_raw = [dg for dg in draft_groups_raw if int(dg.get("game_count") or 0) >= 2]
+    resolved_draftables = dk_draftables_payload
+    if resolved_draftables is None and not use_cache and classic_dgs_raw:
+        dg_id = classic_dgs_raw[0].get("draft_group_id") or classic_dgs_raw[0].get("draftGroupId")
+        if dg_id is not None:
+            fetched_dg = fetch_dk_nba_draftables(int(dg_id), mode="classic")
+            if fetched_dg.get("dk_draftables_verified"):
+                resolved_draftables = {"draftables": fetched_dg.get("players", [])}
 
     stage0_truth: Dict[str, Any] = {}
     if DEFAULT_STAGE0_TRUTH_PATH.exists():
@@ -2193,6 +2221,7 @@ def build_nba_dk_dfs_verification_receipt(
         assist_combos_df=assist_df,
         n_worlds=n_worlds,
         n_field_lineups=200,
+        dk_draftables_payload=resolved_draftables,
     )
 
     # Showdown portfolio on the richest single game from tonight's live slate
@@ -2212,6 +2241,7 @@ def build_nba_dk_dfs_verification_receipt(
         assist_combos_df=assist_df,
         n_worlds=n_worlds,
         n_field_lineups=200,
+        dk_draftables_payload=resolved_draftables,
     )
 
     # Late-swap proof: lock first 4 slots of top Classic lineup and mark 1 unlocked player OUT
@@ -2242,6 +2272,7 @@ def build_nba_dk_dfs_verification_receipt(
     receipt: Dict[str, Any] = {
         "schema": "gse-nba-dk-dfs-verification-receipt-v1",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "dk_draftables_verified": bool(classic_res.get("dk_draftables_verified", False)),
         "aurori_scoring_audit": aurori_audit,
         "live_dk_lobby": {
             "source": dk_lobby.get("source"),

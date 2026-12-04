@@ -159,6 +159,79 @@ def _compute_sha256(payload_json: Dict[str, Any], dfs_json: Dict[str, Any]) -> s
     return hashlib.sha256(canonical.encode("ascii")).hexdigest()
 
 
+def upload_nba_slate_r2_mirror(
+    bundle_payload: Dict[str, Any],
+    *,
+    slate_date: str,
+    packet_id: Optional[str] = None,
+    dry_run: bool = False,
+    r2_client: Any = None,
+) -> Dict[str, Any]:
+    """Upload compact NBA slate bundle to Cloudflare R2 when configured."""
+    endpoint = os.environ.get("R2_ENDPOINT_URL", "").strip()
+    access_key = os.environ.get("R2_ACCESS_KEY_ID", "").strip()
+    secret_key = os.environ.get("R2_SECRET_ACCESS_KEY", "").strip()
+    bucket = os.environ.get("R2_BUCKET", "").strip()
+
+    if not (endpoint and access_key and secret_key and bucket):
+        return {"uploaded": False, "reason": "r2_unconfigured"}
+
+    resolved_packet_id = packet_id or f"nba_daily_{slate_date}_{LOCK_VERSION}"
+    keys = ["nba_active_slate_bundle.json", f"{resolved_packet_id}.json"]
+    body = json.dumps(
+        bundle_payload,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+    ).encode("ascii")
+
+    if dry_run:
+        return {
+            "uploaded": False,
+            "reason": "dry_run",
+            "dry_run": True,
+            "bucket": bucket,
+            "keys": keys,
+            "bytes": len(body),
+        }
+
+    client = r2_client
+    if client is None:
+        try:
+            import boto3  # type: ignore[import-not-found]
+        except ImportError:
+            return {"uploaded": False, "reason": "r2_unconfigured"}
+        client = boto3.client(
+            "s3",
+            endpoint_url=endpoint,
+            aws_access_key_id=access_key,
+            aws_secret_access_key=secret_key,
+            region_name="auto",
+        )
+
+    try:
+        for key in keys:
+            client.put_object(
+                Bucket=bucket,
+                Key=key,
+                Body=body,
+                ContentType="application/json",
+            )
+    except Exception as exc:
+        return {
+            "uploaded": False,
+            "reason": f"r2_upload_error:{type(exc).__name__}",
+        }
+
+    return {
+        "uploaded": True,
+        "bucket": bucket,
+        "keys": keys,
+        "bytes": len(body),
+        "sha256": hashlib.sha256(body).hexdigest(),
+    }
+
+
 def publish_slate_packet(
     *,
     refresh_local: bool = False,
@@ -202,6 +275,26 @@ def publish_slate_packet(
 
     packet_id = f"nba_daily_{slate_date}_{LOCK_VERSION}"
     sleep_active = is_neon_sleep_window(ref_utc)
+    r2_bundle: Dict[str, Any] = {
+        "packet_id": packet_id,
+        "slate_date": slate_date,
+        "window_slot": WINDOW_SLOT,
+        "lock_version": LOCK_VERSION,
+        "readiness_tier": TIER_B_LABEL,
+        "publish_official_picks_allowed": False,
+        "paper_ledger_only": True,
+        "sha256_receipt": sha256_receipt,
+        "stage0_receipt_sha256": stage0_sha256,
+        "dossiers_count": len(dossiers),
+        "summary": summary,
+        "dk_dfs": dk_dfs,
+    }
+    r2_mirror = upload_nba_slate_r2_mirror(
+        r2_bundle,
+        slate_date=slate_date,
+        packet_id=packet_id,
+        dry_run=dry_run,
+    )
 
     result: Dict[str, Any] = {
         "ok": True,
@@ -221,6 +314,7 @@ def publish_slate_packet(
         "sleep_window_active": sleep_active,
         "persisted": False,
         "skipped_reason": None,
+        "r2_mirror": r2_mirror,
     }
 
     if dry_run:
