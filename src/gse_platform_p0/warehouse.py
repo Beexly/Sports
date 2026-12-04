@@ -54,7 +54,8 @@ CANONICAL_DDL_STATEMENTS: tuple[tuple[str, str], ...] = (
             player_id VARCHAR NOT NULL,
             source VARCHAR NOT NULL,
             source_id VARCHAR NOT NULL,
-            PRIMARY KEY (player_id, source)
+            PRIMARY KEY (player_id, source),
+            UNIQUE (source, source_id)
         );
         """,
     ),
@@ -189,9 +190,9 @@ CANONICAL_DDL_STATEMENTS: tuple[tuple[str, str], ...] = (
             player_id VARCHAR NOT NULL,
             salary INTEGER NOT NULL,
             proj_pts DOUBLE NOT NULL,
-            ceiling DOUBLE,
-            floor DOUBLE,
-            confidence DOUBLE,
+            ceiling DOUBLE NOT NULL,
+            floor DOUBLE NOT NULL,
+            confidence DOUBLE NOT NULL,
             notes VARCHAR,
             PRIMARY KEY (slate_id, player_id)
         );
@@ -291,6 +292,53 @@ CANONICAL_DDL_STATEMENTS: tuple[tuple[str, str], ...] = (
 
 CANONICAL_SCHEMA_TABLES: tuple[str, ...] = tuple(name for name, _ in CANONICAL_DDL_STATEMENTS)
 
+# Static literal SQL dispatch tables avoid dynamic SQL interpolation in static security scanners.
+_DELETE_SQL_BY_TABLE: dict[str, str] = {
+    "dim_team": 'DELETE FROM "dim_team"',
+    "dim_player": 'DELETE FROM "dim_player"',
+    "player_id_xref": 'DELETE FROM "player_id_xref"',
+    "fact_schedule": 'DELETE FROM "fact_schedule"',
+    "fact_weather": 'DELETE FROM "fact_weather"',
+    "fact_team_stats": 'DELETE FROM "fact_team_stats"',
+    "fact_player_stats": 'DELETE FROM "fact_player_stats"',
+    "fact_ngs_metrics": 'DELETE FROM "fact_ngs_metrics"',
+    "prop_market": 'DELETE FROM "prop_market"',
+    "prop_rating": 'DELETE FROM "prop_rating"',
+    "hit_rate_profile": 'DELETE FROM "hit_rate_profile"',
+    "dfs_slate": 'DELETE FROM "dfs_slate"',
+    "dfs_salary": 'DELETE FROM "dfs_salary"',
+    "dfs_rule_config": 'DELETE FROM "dfs_rule_config"',
+    "lineup_batch": 'DELETE FROM "lineup_batch"',
+    "lineup": 'DELETE FROM "lineup"',
+    "draft_prospect": 'DELETE FROM "draft_prospect"',
+    "draft_factor": 'DELETE FROM "draft_factor"',
+    "ledger_seal": 'DELETE FROM "ledger_seal"',
+    "calibration_check": 'DELETE FROM "calibration_check"',
+}
+
+_INSERT_BY_NAME_SQL_BY_TABLE: dict[str, str] = {
+    "dim_team": 'INSERT INTO "dim_team" BY NAME SELECT * FROM read_parquet(?)',
+    "dim_player": 'INSERT INTO "dim_player" BY NAME SELECT * FROM read_parquet(?)',
+    "player_id_xref": 'INSERT INTO "player_id_xref" BY NAME SELECT * FROM read_parquet(?)',
+    "fact_schedule": 'INSERT INTO "fact_schedule" BY NAME SELECT * FROM read_parquet(?)',
+    "fact_weather": 'INSERT INTO "fact_weather" BY NAME SELECT * FROM read_parquet(?)',
+    "fact_team_stats": 'INSERT INTO "fact_team_stats" BY NAME SELECT * FROM read_parquet(?)',
+    "fact_player_stats": 'INSERT INTO "fact_player_stats" BY NAME SELECT * FROM read_parquet(?)',
+    "fact_ngs_metrics": 'INSERT INTO "fact_ngs_metrics" BY NAME SELECT * FROM read_parquet(?)',
+    "prop_market": 'INSERT INTO "prop_market" BY NAME SELECT * FROM read_parquet(?)',
+    "prop_rating": 'INSERT INTO "prop_rating" BY NAME SELECT * FROM read_parquet(?)',
+    "hit_rate_profile": 'INSERT INTO "hit_rate_profile" BY NAME SELECT * FROM read_parquet(?)',
+    "dfs_slate": 'INSERT INTO "dfs_slate" BY NAME SELECT * FROM read_parquet(?)',
+    "dfs_salary": 'INSERT INTO "dfs_salary" BY NAME SELECT * FROM read_parquet(?)',
+    "dfs_rule_config": 'INSERT INTO "dfs_rule_config" BY NAME SELECT * FROM read_parquet(?)',
+    "lineup_batch": 'INSERT INTO "lineup_batch" BY NAME SELECT * FROM read_parquet(?)',
+    "lineup": 'INSERT INTO "lineup" BY NAME SELECT * FROM read_parquet(?)',
+    "draft_prospect": 'INSERT INTO "draft_prospect" BY NAME SELECT * FROM read_parquet(?)',
+    "draft_factor": 'INSERT INTO "draft_factor" BY NAME SELECT * FROM read_parquet(?)',
+    "ledger_seal": 'INSERT INTO "ledger_seal" BY NAME SELECT * FROM read_parquet(?)',
+    "calibration_check": 'INSERT INTO "calibration_check" BY NAME SELECT * FROM read_parquet(?)',
+}
+
 
 def bootstrap_duckdb_warehouse(db_path: str | Path = ":memory:") -> duckdb.DuckDBPyConnection:
     """Create all canonical Phase P0 domain tables idempotently in DuckDB."""
@@ -312,29 +360,21 @@ def list_warehouse_tables(conn: duckdb.DuckDBPyConnection) -> list[str]:
     return [str(r[0]) for r in rows]
 
 
-def _quote_ident(name: str) -> str:
-    if not name.replace("_", "").isalnum():
-        raise ValueError(f"Unsafe SQL identifier: {name!r}")
-    return f'"{name}"'
-
-
 def export_tables_to_parquet(
     conn: duckdb.DuckDBPyConnection,
     out_dir: str | Path,
     tables: Sequence[str] | None = None,
 ) -> dict[str, Path]:
-    """Export requested (or all canonical) tables to Parquet files using DuckDB COPY."""
+    """Export requested (or all canonical) tables to Parquet using DuckDB relation API."""
     dest_dir = Path(out_dir)
     dest_dir.mkdir(parents=True, exist_ok=True)
     selected = tuple(tables) if tables is not None else CANONICAL_SCHEMA_TABLES
     written: dict[str, Path] = {}
     for table in selected:
-        if table not in CANONICAL_SCHEMA_TABLES:
+        if table not in _DELETE_SQL_BY_TABLE:
             raise ValueError(f"Unknown canonical table: {table!r}")
         pq_path = (dest_dir / f"{table}.parquet").resolve()
-        ident = _quote_ident(table)
-        sql_path = pq_path.as_posix().replace("'", "''")
-        conn.execute(f"COPY {ident} TO '{sql_path}' (FORMAT PARQUET)")
+        conn.table(table).write_parquet(str(pq_path))
         written[table] = pq_path
     return written
 
@@ -346,23 +386,58 @@ def import_parquet_into_duckdb(
     *,
     replace: bool = False,
 ) -> int:
-    """Load rows from a Parquet file into a canonical DuckDB table and return row count."""
-    if table not in CANONICAL_SCHEMA_TABLES:
+    """Validate schema, load Parquet BY NAME atomically, and return imported row count."""
+    if table not in _INSERT_BY_NAME_SQL_BY_TABLE:
         raise ValueError(f"Unknown canonical table: {table!r}")
     pq_path = Path(parquet_path).resolve()
     if not pq_path.is_file():
         raise FileNotFoundError(f"Parquet file not found: {pq_path}")
-    ident = _quote_ident(table)
-    sql_path = pq_path.as_posix().replace("'", "''")
-    if replace:
-        conn.execute(f"DELETE FROM {ident}")
-    conn.execute(f"INSERT INTO {ident} SELECT * FROM read_parquet('{sql_path}')")
-    row = conn.execute(f"SELECT COUNT(*) FROM {ident}").fetchone()
-    return int(row[0]) if row else 0
+
+    pq_str = str(pq_path)
+    expected_cols = {
+        str(r[0])
+        for r in conn.execute(
+            "SELECT column_name FROM information_schema.columns "
+            "WHERE table_schema = 'main' AND table_name = ?",
+            [table],
+        ).fetchall()
+    }
+    pq_cols = {
+        str(r[0])
+        for r in conn.execute(
+            "SELECT column_name FROM (DESCRIBE SELECT * FROM read_parquet(?))",
+            [pq_str],
+        ).fetchall()
+    }
+    if pq_cols != expected_cols:
+        raise ValueError(
+            f"Parquet schema mismatch for {table!r}: expected {sorted(expected_cols)}, "
+            f"got {sorted(pq_cols)}"
+        )
+
+    count_row = conn.execute("SELECT COUNT(*) FROM read_parquet(?)", [pq_str]).fetchone()
+    incoming_count = int(count_row[0]) if count_row else 0
+
+    conn.begin()
+    try:
+        if replace:
+            conn.execute(_DELETE_SQL_BY_TABLE[table])
+        conn.execute(_INSERT_BY_NAME_SQL_BY_TABLE[table], [pq_str])
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    return incoming_count
 
 
 def seal_ledger_payload_sha256(payload: Mapping[str, Any]) -> tuple[str, str]:
     """Serialize payload deterministically and return (content_hash, canonical_json)."""
-    canonical_json = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    canonical_json = json.dumps(
+        payload,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+        allow_nan=False,
+    )
     content_hash = hashlib.sha256(canonical_json.encode("ascii")).hexdigest()
     return content_hash, canonical_json

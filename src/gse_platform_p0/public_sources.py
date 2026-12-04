@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from types import MappingProxyType
 from typing import Mapping
+from urllib.parse import urlparse
 
 
 @dataclass(frozen=True)
@@ -15,9 +17,16 @@ class PublicFeedSpec:
     license_or_terms: str
     auth_mode: str
     env_key_name: str | None
-    required_headers: dict[str, str]
+    required_headers: Mapping[str, str]
     join_key: str
     refresh_cadence: str
+
+    def __post_init__(self) -> None:
+        object.__setattr__(
+            self,
+            "required_headers",
+            MappingProxyType(dict(self.required_headers)),
+        )
 
 
 APPROVED_PUBLIC_FEEDS: tuple[PublicFeedSpec, ...] = (
@@ -66,12 +75,15 @@ APPROVED_PUBLIC_FEEDS: tuple[PublicFeedSpec, ...] = (
         refresh_cadence="weekly_players_hourly_trending",
     ),
     PublicFeedSpec(
-        source_id="open_meteo",
-        base_url="https://api.open-meteo.com/v1/forecast",
-        license_or_terms="open_access_no_key",
+        source_id="nws_weather",
+        base_url="https://api.weather.gov",
+        license_or_terms="public_domain_us_govt",
         auth_mode="none",
         env_key_name=None,
-        required_headers={"Accept": "application/json"},
+        required_headers={
+            "Accept": "application/geo+json",
+            "User-Agent": "GalaxySportsEdge/1.0",
+        },
         join_key="stadium_lat_lon",
         refresh_cadence="daily_and_pregame",
     ),
@@ -97,11 +109,18 @@ APPROVED_PUBLIC_FEEDS: tuple[PublicFeedSpec, ...] = (
     ),
 )
 
+_APPROVED_FEED_INDEX: dict[str, PublicFeedSpec] = {
+    spec.source_id: spec for spec in APPROVED_PUBLIC_FEEDS
+}
+
 
 def validate_feed_registry(
     feeds: tuple[PublicFeedSpec, ...] = APPROVED_PUBLIC_FEEDS,
 ) -> dict[str, object]:
     """Validate that every configured Phase P0 feed respects free/public provenance rules."""
+    if not feeds:
+        raise ValueError("Feed registry cannot be empty")
+
     source_ids = [f.source_id for f in feeds]
     if len(source_ids) != len(set(source_ids)):
         raise ValueError("Duplicate source_id in APPROVED_PUBLIC_FEEDS")
@@ -111,10 +130,23 @@ def validate_feed_registry(
         raise ValueError("NFL NGS public dashboard feed must declare Referer header")
 
     for spec in feeds:
-        if not spec.base_url.startswith("https://"):
-            raise ValueError(f"Non-HTTPS base_url for {spec.source_id}")
         if spec.auth_mode not in {"none", "public_referer", "free_api_key"}:
             raise ValueError(f"Gated/paid auth_mode forbidden in Phase P0: {spec.auth_mode}")
+
+        approved = _APPROVED_FEED_INDEX.get(spec.source_id)
+        if approved is None:
+            raise ValueError(f"Unapproved source_id for Phase P0: {spec.source_id!r}")
+
+        parsed = urlparse(spec.base_url)
+        expected_parsed = urlparse(approved.base_url)
+        if parsed.scheme != "https" or not parsed.netloc:
+            raise ValueError(f"Invalid HTTPS base_url for {spec.source_id}: {spec.base_url!r}")
+        if parsed.netloc != expected_parsed.netloc:
+            raise ValueError(f"Unapproved host {parsed.netloc!r} for {spec.source_id!r}")
+        if spec.auth_mode != approved.auth_mode or spec.license_or_terms != approved.license_or_terms:
+            raise ValueError(f"Mismatched provenance/auth metadata for {spec.source_id!r}")
+        if not spec.join_key.strip():
+            raise ValueError(f"Blank join_key for {spec.source_id!r}")
 
     return {
         "feed_count": len(feeds),
@@ -133,10 +165,16 @@ def build_player_xref_record(
     pid = canonical_player_id.strip()
     if not pid:
         raise ValueError("canonical_player_id cannot be blank")
+
     rows: list[tuple[str, str, str]] = []
+    seen_sources: set[str] = set()
     for source, raw_id in sorted(ids_by_source.items()):
         s_clean = source.strip().lower()
         val_clean = str(raw_id).strip()
-        if s_clean and val_clean:
-            rows.append((pid, s_clean, val_clean))
+        if not s_clean or not val_clean:
+            continue
+        if s_clean in seen_sources:
+            raise ValueError(f"Duplicate normalized xref source {s_clean!r} for {pid!r}")
+        seen_sources.add(s_clean)
+        rows.append((pid, s_clean, val_clean))
     return rows
