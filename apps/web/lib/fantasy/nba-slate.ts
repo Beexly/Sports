@@ -203,43 +203,21 @@ export function loadStage0NbaExcludedSet(repoRoots?: readonly string[]): {
   let slateDate: string | null = null;
   const todayIso = new Date().toISOString().slice(0, 10);
 
-  const candidates: string[] = [];
-  for (const root of roots) {
-    candidates.push(path.resolve(root, "data", "nba", "stage0_truth_latest.json"));
-    candidates.push(path.resolve(root, "data", "nba", `stage0_truth_${todayIso}.json`));
-    const nbaDir = path.resolve(root, "data", "nba");
-    try {
-      if (fs.existsSync(nbaDir)) {
-        const dated = fs
-          .readdirSync(nbaDir)
-          .filter((f) => /^stage0_truth_\d{4}-\d{2}-\d{2}\.json$/.test(f))
-          .sort()
-          .reverse();
-        for (const f of dated) {
-          candidates.push(path.resolve(nbaDir, f));
-        }
-      }
-    } catch {
-      // Ignore unreadable directory
-    }
-  }
-
-  const allowedNbaDirs = roots.map((r) => path.resolve(r, "data", "nba"));
   const seen = new Set<string>();
-  for (const p of candidates) {
-    const resolvedP = path.resolve(p);
-    if (!allowedNbaDirs.some((dir) => resolvedP.startsWith(`${dir}${path.sep}`))) {
-      continue;
-    }
-    if (seen.has(resolvedP)) continue;
-    seen.add(resolvedP);
-    try {
-      if (!fs.existsSync(resolvedP)) continue;
-      const doc = JSON.parse(fs.readFileSync(resolvedP, "utf-8")) as RawStage0Doc;
-      slateDate = extractExcludedFromStage0Doc(doc, excluded) ?? slateDate;
-      break;
-    } catch {
-      // Ignore unreadable stage0 file
+  for (const root of roots) {
+    const latestPath = path.resolve(root, "data", "nba", "stage0_truth_latest.json");
+    const todayPath = path.resolve(root, "data", "nba", `stage0_truth_${todayIso}.json`);
+    for (const candidate of [latestPath, todayPath]) {
+      if (seen.has(candidate)) continue;
+      seen.add(candidate);
+      try {
+        if (!fs.existsSync(candidate)) continue;
+        const doc = JSON.parse(fs.readFileSync(candidate, "utf-8")) as RawStage0Doc;
+        slateDate = extractExcludedFromStage0Doc(doc, excluded) ?? slateDate;
+        return { excluded, slateDate };
+      } catch {
+        // Ignore unreadable stage0 file
+      }
     }
   }
 
