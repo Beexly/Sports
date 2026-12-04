@@ -117,32 +117,43 @@ export default async function PicksPage(): Promise<JSX.Element> {
     }
   })();
 
-  const ledger = verifiedLedger;
-  const gate = ledger.official.gate;
-  const sealedSlatePlaysCount = week12Sovereign
-    ? week12Sovereign.counts.sealed_member_plays
-    : sealedSlate.board.main.length +
-      sealedSlate.board.props.length +
-      (sealedSlate.board.watch?.one_q?.length ?? 0) +
-      (sealedSlate.board.watch?.kicking?.length ?? 0) +
-      (sealedSlate.board.watch?.idp?.length ?? 0) +
-      (sealedSlate.board.watch?.atd?.length ?? 0);
-  const evaluatedMarketsCount = week12Sovereign
-    ? week12Sovereign.counts.evaluated
-    : sealedSlate.board.counts.evaluated;
-
   const activeSlate = getActiveSlateMeta();
-  const sealedPacket = week12Sovereign
-    ? sealedPacketState(week12Sovereign.execution_receipt.primary_matchup)
-    : null;
+  const isArchivedPriorWeek = Boolean(
+    week12Sovereign && (week12Sovereign.week ?? 12) < activeSlate.week,
+  );
+  const sealedSlatePlaysCount = isArchivedPriorWeek
+    ? gateStatus.officialPlayCount
+    : week12Sovereign
+      ? week12Sovereign.counts.sealed_member_plays
+      : sealedSlate.board.main.length +
+        sealedSlate.board.props.length +
+        (sealedSlate.board.watch?.one_q?.length ?? 0) +
+        (sealedSlate.board.watch?.kicking?.length ?? 0) +
+        (sealedSlate.board.watch?.idp?.length ?? 0) +
+        (sealedSlate.board.watch?.atd?.length ?? 0);
+  const evaluatedMarketsCount = isArchivedPriorWeek
+    ? board.zone1.length + board.zone2.length
+    : week12Sovereign
+      ? week12Sovereign.counts.evaluated
+      : sealedSlate.board.counts.evaluated;
+
+  const sealedPacket =
+    !isArchivedPriorWeek && week12Sovereign
+      ? sealedPacketState(week12Sovereign.execution_receipt.primary_matchup)
+      : null;
   const sealedPacketKickedOff = sealedPacket === "KICKED_OFF";
   const laterWindowsAhead = slateHasLaterWindows();
   const sealedWeek = sealedSlate.board.week ?? 0;
-  const displaySlateTitle = week12Sovereign
-    ? week12Sovereign.window_label.replace(/^Sealed Member Slate \(|\)$/g, "") || activeSlate.slateLabel
-    : sealedWeek < activeSlate.week
-      ? `${activeSlate.season} ${activeSlate.slateLabel}`
-      : `${sealedSlate.board.season ?? activeSlate.season} Week ${sealedWeek}`;
+  const displaySlateTitle = isArchivedPriorWeek
+    ? `${activeSlate.season} ${activeSlate.slateLabel}`
+    : week12Sovereign
+      ? week12Sovereign.window_label.replace(/^Sealed Member Slate \(|\)$/g, "") || activeSlate.slateLabel
+      : sealedWeek < activeSlate.week
+        ? `${activeSlate.season} ${activeSlate.slateLabel}`
+        : `${sealedSlate.board.season ?? activeSlate.season} Week ${sealedWeek}`;
+
+  const ledger = verifiedLedger;
+  const gate = ledger.official.gate;
 
   return (
     <div className="min-h-screen bg-obsidian text-ion-white">
@@ -230,7 +241,20 @@ export default async function PicksPage(): Promise<JSX.Element> {
             <div className="mt-1 font-display text-2xl text-ion-white">
               {sealedSlatePlaysCount} member markets sealed ({evaluatedMarketsCount} evaluated)
             </div>
-            {sealedPacketKickedOff && laterWindowsAhead ? (
+            {isArchivedPriorWeek ? (
+              <>
+                <p className="mt-2 text-xs leading-relaxed text-ion-2">
+                  {activeSlate.slateLabel} member cards seal pre-kickoff once 90-minute official
+                  inactive lists and line-steam checks clear. Prior settled slates are archived on
+                  /record and active packs live on /packages.
+                </p>
+                {week12Sovereign && (
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ion-1">
+                    Prior archived Week 12 receipt {week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12)} - see /record
+                  </p>
+                )}
+              </>
+            ) : sealedPacketKickedOff && laterWindowsAhead ? (
               <>
                 <p className="mt-2 text-xs leading-relaxed text-ion-2">
                   {sealedPacketInProgressCopy()} Open packs on /packages and graded results on
