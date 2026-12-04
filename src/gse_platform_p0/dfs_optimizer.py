@@ -263,6 +263,7 @@ def generate_dfs_lineups(
         raise ValueError(f"pool size {len(pool)} < required {req_size}")
 
     scipy_opt: Any = importlib.import_module("scipy.optimize")
+    scipy_sparse: Any = importlib.import_module("scipy.sparse")
     n = len(pool)
     salaries = np.array([float(p.salary) for p in pool], dtype=np.float64)
     projs = np.array([p.projection for p in pool], dtype=np.float64)
@@ -280,6 +281,7 @@ def generate_dfs_lineups(
         _append_showdown_constraints(pool, rows, lbs, ubs)
     extra_cols = _append_rule_constraints(pool, rules, rows, lbs, ubs)
     total_vars = n + extra_cols
+    base_mat = scipy_sparse.csc_matrix(rows, dtype=np.float64)
 
     integrality = np.ones(total_vars, dtype=np.float64)
     max_overlap = req_size - config.min_unique_players
@@ -291,8 +293,16 @@ def generate_dfs_lineups(
 
     rng = np.random.default_rng(config.seed)
     emitted: list[GeneratedLineup] = []
+    emitted_sets: list[frozenset[int]] = []
+    cut_sets: set[frozenset[int]] = set()
+    cut_rows: list[list[float]] = []
     rules_hash = canonical_rule_params_hash(rules)
     max_attempts = num_lineups * 4 + 25
+    milp_options: dict[str, Any] | None = (
+        {"mip_rel_gap": min(0.035, config.projection_noise_std * 0.45)}
+        if config.projection_noise_std > 0.0
+        else None
+    )
 
     for _attempt in range(max_attempts):
         if len(emitted) >= num_lineups:
@@ -324,7 +334,14 @@ def generate_dfs_lineups(
                         obj_players[idx] -= max(1.0, abs(float(obj_players[idx])) * 0.5)
 
         obj = np.concatenate([obj_players, np.zeros(extra_cols, dtype=np.float64)])
-        mat = np.array(rows, dtype=np.float64)
+        mat = (
+            scipy_sparse.vstack(
+                [base_mat, scipy_sparse.csc_matrix(cut_rows, dtype=np.float64)],
+                format="csc",
+            )
+            if cut_rows
+            else base_mat
+        )
         constraints = scipy_opt.LinearConstraint(
             mat,
             np.array(lbs, dtype=np.float64),
@@ -335,6 +352,7 @@ def generate_dfs_lineups(
             integrality=integrality,
             bounds=scipy_opt.Bounds(np.zeros(total_vars, dtype=np.float64), ub_vec),
             constraints=constraints,
+            options=milp_options,
         )
         if not res.success or res.x is None:
             break
@@ -343,11 +361,18 @@ def generate_dfs_lineups(
         if len(chosen_idx) != req_size:
             break
 
-        # Add explicit overlap / no-good cut so identical or over-overlapping lineups cannot repeat.
-        cut_row = [1.0 if i in chosen_idx else 0.0 for i in range(n)] + [0.0] * extra_cols
-        rows.append(cut_row)
-        lbs.append(0.0)
-        ubs.append(float(max_overlap))
+        # Lazy no-good cuts: add overlap constraints only when a candidate violates uniqueness.
+        violated = [prev for prev in emitted_sets if len(chosen_idx & prev) > max_overlap]
+        if violated:
+            for prev in violated:
+                if prev not in cut_sets:
+                    cut_sets.add(prev)
+                    cut_rows.append(
+                        [1.0 if i in prev else 0.0 for i in range(n)] + [0.0] * extra_cols
+                    )
+                    lbs.append(0.0)
+                    ubs.append(float(max_overlap))
+            continue
 
         roster = tuple(pool[i] for i in sorted(chosen_idx))
         check = validate_lineup_rules(
@@ -357,12 +382,20 @@ def generate_dfs_lineups(
             required_roster_size=req_size,
         )
         if not check.is_valid:
+            if chosen_idx not in cut_sets:
+                cut_sets.add(chosen_idx)
+                cut_rows.append(
+                    [1.0 if i in chosen_idx else 0.0 for i in range(n)] + [0.0] * extra_cols
+                )
+                lbs.append(0.0)
+                ubs.append(float(req_size - 1))
             continue
 
         for i in chosen_idx:
             k = player_keys[i]
             exp_counts_by_key[k] = exp_counts_by_key.get(k, 0) + 1
 
+        emitted_sets.append(chosen_idx)
         emitted.append(
             GeneratedLineup(
                 rank=len(emitted) + 1,
