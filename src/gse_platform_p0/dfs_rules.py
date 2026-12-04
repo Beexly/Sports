@@ -267,7 +267,7 @@ def _check_exposure(
 
 def _check_captain_sync(roster: Sequence[RosterPlayer], rule: DfsRuleSpec) -> list[str]:
     require_one = _require_bool_param(rule.params, "exact_one_captain", True)
-    require_teammate = _require_bool_param(rule.params, "require_teammate_pass_catcher", True)
+    require_teammate = _require_bool_param(rule.params, "require_teammate_receiver", True)
     require_qb_pair = _require_bool_param(rule.params, "require_qb_pair", True)
 
     captains = [p for p in roster if p.is_captain]

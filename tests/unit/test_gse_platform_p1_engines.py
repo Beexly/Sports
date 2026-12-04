@@ -230,7 +230,7 @@ def test_dfs_rule_dsl_validation_and_deterministic_hashing() -> None:
     )
     assert cap_ok.is_valid is True
 
-    # Independent require_qb_pair check fires even if require_teammate_pass_catcher is False
+    # Independent require_qb_pair check fires even if require_teammate_receiver is False
     wr_cap_no_qb = [
         RosterPlayer("s1", "Khalil Shakir", "WR", "BUF", "KC", "KC_BUF", 16200, 24.5, True),
         RosterPlayer("s2", "James Cook", "RB", "BUF", "KC", "KC_BUF", 8800, 13.4, False),
@@ -246,7 +246,7 @@ def test_dfs_rule_dsl_validation_and_deterministic_hashing() -> None:
                 "captain-sync",
                 {
                     "exact_one_captain": True,
-                    "require_teammate_pass_catcher": False,
+                    "require_teammate_receiver": False,
                     "require_qb_pair": True,
                 },
             )
