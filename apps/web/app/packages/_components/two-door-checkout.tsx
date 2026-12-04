@@ -198,7 +198,7 @@ export function SingleSlateCard({
               {tier === "credit-back" ? "7-Day Free Replacement" : "Code SHARP20 ($23.20)"}
             </span>
           ) : (
-            <span className={`${eyebrow} text-ion-2`}>Door 2 | Single slate</span>
+            <span className={`${eyebrow} text-ion-2`}>Single-slate pack</span>
           )}
         </div>
         <h3 className="mt-3 font-display text-2xl text-ion-white sm:text-3xl">
@@ -406,9 +406,9 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
               </span>
               <span className="mt-1 block text-xs leading-5 opacity-80">
                 {plan.id === "founding-monthly"
-                  ? "Live +EV Scanner + Sniper 5 + DK DFS"
+                  ? "Live Price Gaps + Galaxy Picks + DK DFS"
                   : plan.id === "standard-monthly"
-                    ? "Full +EV board + Correlated Slips + MME"
+                    ? "Full Price Gaps + Correlated Slips + MME"
                     : "One-time through Playoffs - Full Season Access"}
               </span>
               {state === "loading" && activePlan === plan.id && (
@@ -421,9 +421,9 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
 
       {!gate.checkoutEnabled ? (
         <DisabledNote>
-          Members get immediate access to the live multi-sport +EV &amp; Pick&apos;em edge scanner
-          and DraftKings DFS cores today. Single-slate NFL Sniper packs remain in honest PASS
-          mode until an upcoming play clears all five verification checks.
+          Members get immediate access to Live Price Gaps and DraftKings DFS cores today.
+          Single-slate NFL packs stay in honest PASS mode until an upcoming play clears all five
+          verification checks.
         </DisabledNote>
       ) : (
         <DisabledNote>

@@ -338,7 +338,7 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
   {
     id: "redzone-dfs-pro-pack",
     slug: "redzone-dfs-pro-pack",
-    title: "RedZone Standalone Week 12 Black Friday & Sunday DFS Pro Pack",
+    title: "Galaxy Week 12 Black Friday & Sunday DFS Pro Pack",
     subtitle:
       "Week 12 Black Friday DEN @ PIT Showdown & Sunday Classic Optimal Lineups + Core Pool",
     description:
@@ -355,9 +355,9 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
       "14-Player Position Core Pool with Active Snap-Share & Role Audits",
       "Complete Active-Player Pool with OUT/IR Exclusions Verified Pre-Kickoff",
     ],
-    badge: "REDZONE STANDALONE DFS - $39.99",
+    badge: "GALAXY DFS PRO - $39.99",
     postKickoff: {
-      title: "RedZone Standalone Week 12 Sunday DFS Pro Pack",
+      title: "Galaxy Week 12 Sunday DFS Pro Pack",
       subtitle: "Week 12 Sunday Classic Optimal Lineups + Core Pool",
       description:
         "Complete Week 12 Sunday Daily Fantasy (DFS) package for the Sunday Main builds (Sun Nov 29 - Mon Nov 30). Includes Optimal Cash and GPP lineups plus our injury-audited active player pool. Black Friday DEN @ PIT has kicked off, so its Showdown slate is no longer part of this pack.",
@@ -380,7 +380,7 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     subtitle:
       "Every Week 12 Pack Included + 30-Day Positive-CLV Pledge Alignment",
     description:
-      "Unlock every active Week 12 pack in one click covering Black Friday DEN @ PIT ({{PRIMETIME}}) and the Sunday Main Slate (building on our Week 12 Thanksgiving holiday slate): Props, Plus-Money Parlays, Defense/IDP, Anytime TDs, Kicking/1Q/1H, and full RedZone DFS. Verified record lives at /record.",
+      "Unlock every active Week 12 pack in one click covering Black Friday DEN @ PIT ({{PRIMETIME}}) and the Sunday Main Slate (building on our Week 12 Thanksgiving holiday slate): Props, Plus-Money Parlays, Defense/IDP, Anytime TDs, Kicking/1Q/1H, and full Galaxy DFS. Verified record lives at /record.",
     windowSlot: "WEEKLY_PASS",
     standardPriceCents: 4900,
     creditBackPriceCents: null,
@@ -391,7 +391,7 @@ export const LIVE_PACKAGE_CATALOG: readonly PickPackageOffering[] = [
     highlights: [
       "Active Week 12 Slate: Black Friday DEN @ PIT ({{PRIMETIME}}) + Sunday Main",
       "Every Pack Included: Main Lines, Skill/QB Props, 2-Leg Parlays, IDP, Anytime TD & 1Q/1H",
-      "Full RedZone DFS Included: Black Friday Showdown (#157076) + Sunday Optimal Lineups",
+      "Full Galaxy DFS Included: Black Friday Showdown (#157076) + Sunday Optimal Lineups",
     ],
     badge: "WEEK 12 ALL-ACCESS VIP - FULL SLATE + DFS",
     postKickoff: {
