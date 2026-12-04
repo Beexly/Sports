@@ -32,7 +32,10 @@ try:
     from bs4 import BeautifulSoup
 except ImportError:
     BeautifulSoup = None
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    pymupdf = None
 import requests
 
 
@@ -1087,6 +1090,10 @@ def parse_injury_report_pdf_bytes(pdf_bytes: bytes) -> Dict[str, Any]:
     Handles wrapped multi-line reasons (including across page breaks), wrapped
     team names, 'Last, First' player formatting, and 'NOT YET SUBMITTED' teams.
     """
+    if pymupdf is None:
+        raise RuntimeError(
+            "pymupdf is required for parse_injury_report_pdf_bytes; install pymupdf."
+        )
     doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
     records: List[Dict[str, Any]] = []
     not_yet_submitted: List[Dict[str, str]] = []

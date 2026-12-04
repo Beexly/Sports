@@ -59,3 +59,39 @@ def test_manifest_merkle_root_matches_commitment_without_selection_leaks() -> No
     assert len(manifest["committed_pick_ids"]) == len(plays)
     for play in plays:
         assert play["selection"] not in manifest_raw
+
+
+def test_fantasy_pts_composite_uses_real_dk_ppr_history(tmp_path: Path) -> None:
+    import duckdb
+    from intelligence.props.tnf_360_conserved_prop_evaluator import _load_nflverse_player_logs
+
+    src = EVALUATOR_PATH.read_text(encoding="utf-8")
+    assert '"fantasy_pts": "fantasy_pts"' in src
+    assert '"fantasy_pts": "rec_yds"' not in src
+
+    parquet_path = tmp_path / "stats_player_week_2026.parquet"
+    con = duckdb.connect()
+    con.execute(
+        f"""
+        COPY (
+            SELECT 'Test Runner' AS player_display_name, 'LA' AS team, 'RB' AS position, 12 AS week, 'REG' AS season_type,
+                   0.0 AS passing_yards, 0.0 AS passing_tds, 0.0 AS passing_interceptions, 0.0 AS attempts, 0.0 AS completions,
+                   105.0 AS rushing_yards, 20.0 AS carries, 1.0 AS rushing_tds,
+                   15.0 AS receiving_yards, 2.0 AS receptions, 3.0 AS targets, 0.0 AS receiving_tds,
+                   0.0 AS fg_made, 0.0 AS pat_made, 0.0 AS def_sacks, 0.0 AS def_tackles_solo, 0.0 AS def_tackle_assists
+            UNION ALL
+            SELECT 'Test Quarterback' AS player_display_name, 'KC' AS team, 'QB' AS position, 12 AS week, 'REG' AS season_type,
+                   310.0 AS passing_yards, 2.0 AS passing_tds, 1.0 AS passing_interceptions, 34.0 AS attempts, 23.0 AS completions,
+                   20.0 AS rushing_yards, 4.0 AS carries, 0.0 AS rushing_tds,
+                   0.0 AS receiving_yards, 0.0 AS receptions, 0.0 AS targets, 0.0 AS receiving_tds,
+                   0.0 AS fg_made, 0.0 AS pat_made, 0.0 AS def_sacks, 0.0 AS def_tackles_solo, 0.0 AS def_tackle_assists
+        ) TO '{parquet_path.as_posix()}' (FORMAT PARQUET)
+        """
+    )
+    con.close()
+
+    logs = _load_nflverse_player_logs(parquet_path, "KC", "LA")
+    # RB: 105*0.1 + 1*6 + 15*0.1 + 2*1 + 3 (100+ rush bonus) = 23.0 (NOT rec_yds 15.0)
+    assert logs["test runner"]["fantasy_pts"] == [23.0]
+    # QB: 310*0.04 + 2*4 - 1*1 + 20*0.1 + 3 (300+ pass bonus) = 24.4
+    assert logs["test quarterback"]["fantasy_pts"] == [24.4]

@@ -116,6 +116,7 @@ def _load_nflverse_player_logs(
                 "solo_tkl": [],
                 "ast_tkl": [],
                 "tot_tkl": [],
+                "fantasy_pts": [],
             },
         )
         rec["weeks"].append(int(row[3]))
@@ -137,6 +138,23 @@ def _load_nflverse_player_logs(
         rec["solo_tkl"].append(float(row[19]))
         rec["ast_tkl"].append(float(row[20]))
         rec["tot_tkl"].append(float(row[19]) + float(row[20]))
+        p_yds, p_tds, p_int = float(row[4]), float(row[5]), float(row[6])
+        ru_yds, ru_tds = float(row[9]), float(row[11])
+        rc_yds, rc_cnt, rc_tds = float(row[12]), float(row[13]), float(row[15])
+        dk_fp = (
+            p_yds * 0.04
+            + p_tds * 4.0
+            - p_int * 1.0
+            + ru_yds * 0.10
+            + ru_tds * 6.0
+            + rc_yds * 0.10
+            + rc_cnt * 1.0
+            + rc_tds * 6.0
+            + (3.0 if p_yds >= 300.0 else 0.0)
+            + (3.0 if ru_yds >= 100.0 else 0.0)
+            + (3.0 if rc_yds >= 100.0 else 0.0)
+        )
+        rec["fantasy_pts"].append(round(dk_fp, 2))
     return by_player
 
 
@@ -904,7 +922,7 @@ def build_conserved_player_vectors_and_evaluate_360(
                 "pass_att": "pass_att",
                 "pass_comp": "pass_comp",
                 "rush_att": "carries",
-                "fantasy_pts": "rec_yds",
+                "fantasy_pts": "fantasy_pts",
                 "idp_tackles": "tot_tkl",
                 "idp_sacks": "sacks",
             }
