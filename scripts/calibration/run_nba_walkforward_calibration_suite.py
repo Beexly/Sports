@@ -62,6 +62,19 @@ from intelligence.calibration.wiring_order_v2_learned_weights_and_gates import (
     recalibrate_pit_monotone_spline,
     split_conformal_prediction_band,
 )
+from intelligence.nba.nba_hmnn_venn_abers_and_csp import (  # noqa: E402
+    NbaSequentialHMNNFilter,
+    asymmetric_time_adaptive_cqr,
+    centered_isotonic_regression,
+    compute_smooth_ece,
+    conformal_5pool_seasonal_predict,
+    cross_venn_abers_calibrate,
+    fit_predict_4block_cascading_fwl,
+    nba_betting_martingale_e_process,
+    offset_logit_fuse,
+    run_nba_conformal_pid_series,
+    swap_antisymmetric_beta_calibrate,
+)
 from scripts.calibration.train_multisport_nhl_nba_walkforward import (  # noqa: E402
     NBA_30_TEAMS,
     NBA_ALTITUDE_TEAMS,
@@ -634,6 +647,122 @@ def _evaluate_game_level_walkforward(
     )
     wj_clean = {k: v for k, v in wj_gate.items() if not k.startswith("_")}
 
+    # Wave 2 Calibration Stack: 4-Block FWL (BK-579P) + df_eff (BK-582) + offset_logit_fuse (BK-581)
+    # + 3-Head HMNN + Cross-Venn-Abers (BK-501) + Swap-Antisymmetric Beta (BK-579) + CIR + SmoothECE (BK-580) + e-Process (BK-592)
+    fwl_tr_m = seas_all < 2025
+    fwl_q_m = (seas_all >= 2025) & (seas_all <= oos_max_season)
+    fwl_res = fit_predict_4block_cascading_fwl(
+        [
+            X_all[fwl_tr_m][:, [0, 1, 2]],
+            X_all[fwl_tr_m][:, [7, 8, 9]],
+            X_all[fwl_tr_m][:, [3, 4]],
+            X_all[fwl_tr_m][:, [5, 6]],
+        ],
+        y_all[fwl_tr_m],
+        [
+            X_all[fwl_q_m][:, [0, 1, 2]],
+            X_all[fwl_q_m][:, [7, 8, 9]],
+            X_all[fwl_q_m][:, [3, 4]],
+            X_all[fwl_q_m][:, [5, 6]],
+        ],
+        offset_logit_train=off_all[fwl_tr_m],
+        offset_logit_query=off_all[fwl_q_m],
+    )
+    fwl_q_probs = np.asarray(fwl_res["query_probs"], dtype=np.float64)
+    fwl_q_y = y_all[fwl_q_m]
+    fwl_q_mkt = mkt_all[fwl_q_m]
+    fused_q_probs = np.asarray(
+        [
+            offset_logit_fuse(
+                float(pm),
+                float(pf),
+                weight=0.25,
+                df_eff_kappa=float(fwl_res["bll_deflation_kappa"]),
+                lineup_confirmed=True,
+            )["p_fused"]
+            for pm, pf in zip(fwl_q_mkt, fwl_q_probs)
+        ],
+        dtype=np.float64,
+    )
+
+    hmnn = NbaSequentialHMNNFilter()
+    regime_counts: dict[str, int] = {
+        "high_altitude_den_uta": 0,
+        "b2b_road_fatigue": 0,
+        "standard_indoor": 0,
+    }
+    for r in recs_oos:
+        head_nm = hmnn.select_regime_head(
+            str(r["home_team"]),
+            str(r["away_team"]),
+            is_home_b2b=bool(r["is_b2b"]),
+            is_away_b2b=False,
+        )
+        regime_counts[head_nm] = regime_counts.get(head_nm, 0) + 1
+
+    cal_split_n = min(600, max(20, int(recal_probs_oos.size // 2)))
+    qry_split_n = min(400, max(10, int(recal_probs_oos.size - cal_split_n)))
+    p_cal_slice = recal_probs_oos[:cal_split_n]
+    y_cal_slice = y_oos[:cal_split_n]
+    p_qry_slice = recal_probs_oos[cal_split_n : cal_split_n + qry_split_n]
+    y_qry_slice = y_oos[cal_split_n : cal_split_n + qry_split_n]
+
+    cvap_res = cross_venn_abers_calibrate(
+        p_cal_slice.tolist(),
+        y_cal_slice.tolist(),
+        p_qry_slice.tolist(),
+        fold_ids=[i % 4 for i in range(int(p_cal_slice.size))],
+    )
+    beta_res = swap_antisymmetric_beta_calibrate(
+        p_cal_slice.tolist(),
+        y_cal_slice.tolist(),
+        p_qry_slice.tolist(),
+    )
+    cir_res = centered_isotonic_regression(
+        p_cal_slice.tolist(),
+        y_cal_slice.tolist(),
+        p_qry_slice.tolist(),
+    )
+    sm_ece_res = compute_smooth_ece(
+        recal_probs_oos[-1500:].tolist(),
+        y_oos[-1500:].tolist(),
+    )
+    e_proc_res = nba_betting_martingale_e_process(
+        recal_probs_oos[-1000:].tolist(),
+        y_oos[-1000:].tolist(),
+    )
+
+    wave2_cal = {
+        "fwl_4block_bk579p": {
+            "df_eff": fwl_res["df_eff"],
+            "df_blocks": fwl_res["df_blocks"],
+            "bll_deflation_kappa": fwl_res["bll_deflation_kappa"],
+            "max_cross_block_cov_before_fwl": fwl_res["max_cross_block_cov_before_fwl"],
+            "max_cross_block_cov_after_fwl": fwl_res["max_cross_block_cov_after_fwl"],
+            "brier_score": round(float(np.mean((fwl_q_probs - fwl_q_y) ** 2)), 6),
+        },
+        "offset_logit_fuse_bk581": {
+            "brier_score": round(float(np.mean((fused_q_probs - fwl_q_y) ** 2)), 6),
+        },
+        "hmnn_3head_regimes": regime_counts,
+        "cross_venn_abers_bk501": {
+            "mode": cvap_res["mode"],
+            "mean_epistemic_width": cvap_res["mean_epistemic_width"],
+            "brier_score": round(float(np.mean((np.asarray(cvap_res["p_calibrated"]) - y_qry_slice) ** 2)), 6),
+        },
+        "swap_antisymmetric_beta_bk579": {
+            "a_log_p": beta_res["a_log_p"],
+            "b_neg_log_1mp": beta_res["b_neg_log_1mp"],
+            "brier_score": round(float(np.mean((np.asarray(beta_res["p_calibrated"]) - y_qry_slice) ** 2)), 6),
+        },
+        "centered_isotonic_regression": {
+            "n_blocks": cir_res["n_blocks"],
+            "brier_score": round(float(np.mean((np.asarray(cir_res["p_calibrated"]) - y_qry_slice) ** 2)), 6),
+        },
+        "smooth_ece_bk580": sm_ece_res,
+        "betting_martingale_e_process_bk592": e_proc_res,
+    }
+
     return {
         "n_oos_games": int(oos_indices.size),
         "seasons_oos": [oos_min_season, oos_max_season],
@@ -647,6 +776,7 @@ def _evaluate_game_level_walkforward(
         "by_season": by_season,
         "regime_heads": regimes,
         "walsh_joshi_two_branch_gate": wj_clean,
+        "wave2_calibration": wave2_cal,
         "external_calibration_bar_reference": {
             "ref_id": "prx1903",
             "brier_benchmark": 0.2045,
@@ -1048,6 +1178,63 @@ def _evaluate_player_props_walkforward(
         key=lambda x: x["priority_rank"],
     )
 
+    # Wave 2 Conformal Stack: TA-CQR (BK-583) + 5-Pool Seasonal Pools (BK-596) + Conformal PID
+    pts_mb = market_bufs["PTS"]
+    pts_mu = np.asarray(pts_mb["mu"], dtype=np.float64)
+    pts_k = np.asarray(pts_mb["k"], dtype=np.float64)
+    pts_y = np.asarray(pts_mb["y_val"], dtype=np.float64)
+    pts_sd = np.sqrt(np.maximum(0.5, pts_mu + (pts_mu ** 2) / np.maximum(1.0, pts_k)))
+    pts_ql = np.maximum(0.0, pts_mu - 1.28155 * pts_sd)
+    pts_qh = pts_mu + 1.64485 * pts_sd
+    n_pts_w2 = min(1200, int(pts_y.size))
+    cal_n_w2 = max(100, n_pts_w2 // 2)
+    ta_cqr_res = asymmetric_time_adaptive_cqr(
+        pts_ql[-n_pts_w2 : -n_pts_w2 + cal_n_w2],
+        pts_qh[-n_pts_w2 : -n_pts_w2 + cal_n_w2],
+        pts_y[-n_pts_w2 : -n_pts_w2 + cal_n_w2],
+        pts_ql[-n_pts_w2 + cal_n_w2 :],
+        pts_qh[-n_pts_w2 + cal_n_w2 :],
+        alpha=0.10,
+        decay=0.96,
+        y_test=pts_y[-n_pts_w2 + cal_n_w2 :],
+    )
+    pool_hist = {
+        "opening_month_pool": pts_y[-400:-320].tolist(),
+        "midseason_grind_pool": pts_y[-320:-240].tolist(),
+        "trade_deadline_post_asb_pool": pts_y[-240:-160].tolist(),
+        "playoff_push_seed_pool": pts_y[-160:-80].tolist(),
+        "b2b_altitude_stress_pool": pts_y[-80:].tolist(),
+    }
+    csp5_res = conformal_5pool_seasonal_predict(
+        pool_hist,
+        active_pool="midseason_grind_pool",
+        season_period=1,
+        horizon=1,
+        alpha=0.10,
+    )
+    pid_res = run_nba_conformal_pid_series(
+        np.abs(pts_y[-500:] - pts_mu[-500:]).tolist(),
+        q_init=float(np.quantile(np.abs(pts_y[-1000:-500] - pts_mu[-1000:-500]), 0.90)),
+        alpha=0.10,
+    )
+    wave2_conformal = {
+        "ta_cqr_bk583": {
+            "empirical_coverage": ta_cqr_res["empirical_coverage"],
+            "mean_width": ta_cqr_res["mean_width"],
+            "q_adj_low": ta_cqr_res["q_adj_low"],
+            "q_adj_high": ta_cqr_res["q_adj_high"],
+        },
+        "conformal_5pool_bk596": {
+            "n_pools": csp5_res["n_pools"],
+            "active_pool": csp5_res["active_pool"],
+            "seasonal_pool_weight": csp5_res["seasonal_pool_weight"],
+        },
+        "conformal_pid": {
+            "empirical_coverage": pid_res["empirical_coverage"],
+            "q_final": pid_res["q_final"],
+        },
+    }
+
     return {
         "n_oos_props": int(agg_y.size),
         "n_oos_player_games": int(seas_arr.size),
@@ -1065,6 +1252,7 @@ def _evaluate_player_props_walkforward(
         "regime_heads": prop_regimes,
         "trap_blocker_1_selectivity_ledger": selectivity_ledger,
         "walsh_joshi_reb_two_branch_gate": wj_props_clean,
+        "wave2_conformal": wave2_conformal,
     }
 
 
@@ -1521,6 +1709,7 @@ def run_nba_walkforward_calibration_suite(
         "no_fake_data_law": True,
         "tier": "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING",
         "publish_official_picks_allowed": False,
+        "wave2_calibration_enabled": True,
         "model_version_flipped": False,
         "live_pinnacle_487_closing_n": 0,
         "required_live_pinnacle_closing_n": 150,

@@ -84,6 +84,12 @@ from intelligence.nba.reasoning.nba_26_layer_context_builder import (  # noqa: E
     assert_zero_bookmaker_contamination_pre_stage5,
     build_nba_26_layer_context_packet,
 )
+from intelligence.nba.nba_hmnn_venn_abers_and_csp import (  # noqa: E402
+    NbaSequentialHMNNFilter,
+    nba_betting_martingale_e_process,
+    offset_logit_fuse,
+    select_nba_seasonal_pool,
+)
 from intelligence.nba.sim.nba_zero_book_possession_simulator import (  # noqa: E402
     simulate_nba_game_10k_worlds,
 )
@@ -517,6 +523,10 @@ def evaluate_stage5_offer(
     player_name: Optional[str] = None,
     prop_family: Optional[str] = None,
     analytic_meta: Optional[Mapping[str, Any]] = None,
+    use_layer1_offset_logit_fuse: bool = False,
+    offset_fuse_weight: float = 0.25,
+    lineup_confirmed: bool = True,
+    hmnn_regime_meta: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Evaluate a single two-sided Pinnacle 487 market offer through every Stage-5 gate:
@@ -610,31 +620,54 @@ def evaluate_stage5_offer(
 
     fair_a = float(devig["shin_prob_a"])
     fair_b = float(devig["shin_prob_b"])
-    edge_a = p_cond_sim_a - fair_a
-    edge_b = p_cond_sim_b - fair_b
+    fuse_a_meta: Optional[Dict[str, Any]] = None
+    fuse_b_meta: Optional[Dict[str, Any]] = None
+    if use_layer1_offset_logit_fuse:
+        fuse_a_meta = offset_logit_fuse(
+            fair_a,
+            p_cond_sim_a,
+            weight=float(offset_fuse_weight),
+            lineup_confirmed=bool(lineup_confirmed),
+        )
+        fuse_b_meta = offset_logit_fuse(
+            fair_b,
+            p_cond_sim_b,
+            weight=float(offset_fuse_weight),
+            lineup_confirmed=bool(lineup_confirmed),
+        )
+        p_eval_a = float(fuse_a_meta["p_fused"])
+        p_eval_b = float(fuse_b_meta["p_fused"])
+    else:
+        p_eval_a = p_cond_sim_a
+        p_eval_b = p_cond_sim_b
+
+    edge_a = p_eval_a - fair_a
+    edge_b = p_eval_b - fair_b
 
     if edge_a >= edge_b:
         sel_side = side_a_label
         opp_side = side_b_label
         sel_odds = int(round(float(price_a)))
         opp_odds = int(round(float(price_b)))
-        sel_p_sim = p_cond_sim_a
+        sel_p_sim = p_eval_a
         sel_p_ana = p_cond_ana_a
-        sel_p_raw = float(p_sim_a)
+        sel_p_raw = float(p_eval_a * non_push)
         sel_fair = fair_a
         sel_edge = edge_a
         sel_causal_bias = float(causal_prior_edge_a)
+        sel_fuse_meta = fuse_a_meta
     else:
         sel_side = side_b_label
         opp_side = side_a_label
         sel_odds = int(round(float(price_b)))
         opp_odds = int(round(float(price_a)))
-        sel_p_sim = p_cond_sim_b
+        sel_p_sim = p_eval_b
         sel_p_ana = p_cond_ana_b
-        sel_p_raw = float(p_sim_b)
+        sel_p_raw = float(p_eval_b * non_push)
         sel_fair = fair_b
         sel_edge = edge_b
         sel_causal_bias = float(causal_prior_edge_b)
+        sel_fuse_meta = fuse_b_meta
 
     market_be = american_to_implied_prob(sel_odds)
     b_profit = _american_to_decimal_profit(sel_odds)
@@ -754,6 +787,11 @@ def evaluate_stage5_offer(
     }
     if analytic_meta:
         out_rec["analytic_meta"] = dict(analytic_meta)
+    if sel_fuse_meta is not None or hmnn_regime_meta is not None:
+        out_rec["wave2_calibration_meta"] = {
+            "layer1_offset_logit_fuse": sel_fuse_meta,
+            "hmnn_regime": dict(hmnn_regime_meta) if hmnn_regime_meta is not None else None,
+        }
     return out_rec
 
 
@@ -825,10 +863,42 @@ def _price_game_stage5_against_pinnacle(
     }
 
     layers = packet.get("layers") or {}
+    l01_s = (layers.get("L01_nba_schedule_and_tipoff") or {}).get("signals") or {}
     l03 = (layers.get("L03_nba_net_rating_and_lrapm") or {}).get("signals") or {}
+    l05_s = (layers.get("L05_nba_rest_b2b_travel_altitude") or {}).get("signals") or {}
     l25 = (layers.get("L25_nba_80_rules_interactions_and_treecomp") or {}).get("signals") or {}
     net_diff = float(l03.get("home_net_rtg_adj", 0.0)) - float(l03.get("away_net_rtg_adj", 0.0))
     rules_adj = float(l25.get("rules_80_net_firewall_adjustment", 0.0))
+
+    hmnn_filter = NbaSequentialHMNNFilter()
+    hs_state = hmnn_filter.get_state(home_team)
+    as_state = hmnn_filter.get_state(away_team)
+    hs_state.off_rtg_mean = float(l03.get("home_ortg_adj") or 113.0)
+    hs_state.def_rtg_mean = float(l03.get("home_drtg_adj") or 113.0)
+    hs_state.games_seen = int(home_gp)
+    as_state.off_rtg_mean = float(l03.get("away_ortg_adj") or 113.0)
+    as_state.def_rtg_mean = float(l03.get("away_drtg_adj") or 113.0)
+    as_state.games_seen = int(away_gp)
+    is_h_b2b = bool(l05_s.get("home_is_b2b", False))
+    is_a_b2b = bool(l05_s.get("away_is_b2b", False))
+    rest_diff_val = float(l05_s.get("rest_days_diff", 0.0))
+    hmnn_post = hmnn_filter.predict_game_posterior(
+        home_team,
+        away_team,
+        spread_line=0.0,
+        is_home_b2b=is_h_b2b,
+        is_away_b2b=is_a_b2b,
+        rest_diff=rest_diff_val,
+        neutral_site=bool(l01_s.get("neutral_site", False)),
+        n_samples=160,
+        seed=20261204,
+    )
+    tip_month = _parse_utc(kickoff_utc).month if kickoff_utc else 12
+    seasonal_pool = select_nba_seasonal_pool(
+        tip_month,
+        is_b2b=(is_h_b2b or is_a_b2b),
+        is_altitude=(hmnn_post["regime_head"] == "high_altitude_den_uta"),
+    )
 
     matched_markets = [
         m
@@ -922,6 +992,10 @@ def _price_game_stage5_against_pinnacle(
                     qualification_tier="PRIMARY_ALPHA" if is_full else "SECONDARY_MONITOR",
                     oos_cleared=is_full,
                     pinnacle_cutoff_at=cutoff_at,
+                    use_layer1_offset_logit_fuse=True,
+                    offset_fuse_weight=0.25,
+                    lineup_confirmed=True,
+                    hmnn_regime_meta=hmnn_post,
                 )
             )
 
@@ -978,6 +1052,10 @@ def _price_game_stage5_against_pinnacle(
                     qualification_tier="PRIMARY_ALPHA" if is_full else "SECONDARY_MONITOR",
                     oos_cleared=is_full,
                     pinnacle_cutoff_at=cutoff_at,
+                    use_layer1_offset_logit_fuse=True,
+                    offset_fuse_weight=0.25,
+                    lineup_confirmed=True,
+                    hmnn_regime_meta=hmnn_post,
                 )
             )
 
@@ -1033,6 +1111,10 @@ def _price_game_stage5_against_pinnacle(
                     qualification_tier="PRIMARY_ALPHA" if is_full else "SECONDARY_MONITOR",
                     oos_cleared=is_full,
                     pinnacle_cutoff_at=cutoff_at,
+                    use_layer1_offset_logit_fuse=True,
+                    offset_fuse_weight=0.25,
+                    lineup_confirmed=True,
+                    hmnn_regime_meta=hmnn_post,
                 )
             )
 
@@ -1217,6 +1299,10 @@ def _price_game_stage5_against_pinnacle(
                             "matchup_ratio": round(fam_matchup_ratio, 4),
                             "minutes_ratio": round(minutes_ratio, 4),
                         },
+                        use_layer1_offset_logit_fuse=True,
+                        offset_fuse_weight=0.25,
+                        lineup_confirmed=True,
+                        hmnn_regime_meta=hmnn_post,
                     )
                 )
 
@@ -1235,6 +1321,9 @@ def _price_game_stage5_against_pinnacle(
         "paper_candidates_count": len(paper_candidates),
         "divergence_quarantined_count": len(quarantined_divergence),
         "heavy_juice_rejected_count": len(heavy_juice_rejected),
+        "wave2_offset_logit_fuse_enabled": True,
+        "wave2_seasonal_pool": seasonal_pool,
+        "wave2_hmnn_posterior": hmnn_post,
         "evaluations": evaluations,
     }
 
