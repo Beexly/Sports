@@ -81,7 +81,7 @@ const FIVE_STAGES: readonly { readonly title: string; readonly body: string }[] 
   },
   {
     title: "5. Honest play cap (3-8/wk)",
-    body: "Max 3-8 official NFL plays per week (1 per game max). If nothing clears, we sit out.",
+    body: "Max 3-8 official plays per week (1 per game max). If nothing clears, we sit out.",
   },
 ];
 

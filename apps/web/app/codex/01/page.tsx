@@ -94,8 +94,8 @@ export default function CodexEpisodeOnePage(): JSX.Element {
               Try this first
             </p>
             <p className="mt-1 text-sm leading-relaxed text-ion-1">
-              Click the orange &quot;Simulate 95 Max-Heat Tout (2-1)&quot; button below. Watch a
-              2-1 record jump to 0.3025, which is worse than flipping a coin.
+              Click the orange &quot;Simulate 95 Max-Heat Tout&quot; button below. Watch two wins
+              and one miss jump to 0.3025, which is worse than flipping a coin.
             </p>
           </div>
         </section>
