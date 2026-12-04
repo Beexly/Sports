@@ -10,13 +10,14 @@ Designed for X API v2 pay-per-use credit safety:
 from __future__ import annotations
 
 import argparse
+import http.client
+import io
 import json
 import os
 import re
 import unicodedata
 import urllib.error
 import urllib.parse
-import urllib.request
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -428,17 +429,34 @@ def load_bearer_token(env_file: Path | None = None) -> str:
 
 
 def _http_get_json(url: str, bearer_token: str, timeout: int = 20) -> dict[str, Any]:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "Authorization": f"Bearer {bearer_token}",
-            "User-Agent": "GalaxySportsEdgeIntel/1.0",
-        },
-        method="GET",
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        payload: dict[str, Any] = json.loads(resp.read().decode("utf-8"))
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != "api.x.com":
+        raise ValueError(f"Blocked non-X HTTPS URL: {url!r}")
+    path = parsed.path + (f"?{parsed.query}" if parsed.query else "")
+    conn = http.client.HTTPSConnection("api.x.com", timeout=timeout)
+    try:
+        conn.request(
+            "GET",
+            path,
+            headers={
+                "Authorization": f"Bearer {bearer_token}",
+                "User-Agent": "GalaxySportsEdgeIntel/1.0",
+            },
+        )
+        resp = conn.getresponse()
+        body = resp.read()
+        if resp.status >= 400:
+            raise urllib.error.HTTPError(
+                url,
+                resp.status,
+                resp.reason or "HTTP Error",
+                resp.headers,
+                io.BytesIO(body),
+            )
+        payload: dict[str, Any] = json.loads(body.decode("utf-8"))
         return payload
+    finally:
+        conn.close()
 
 
 def fetch_usage_tweets(bearer_token: str) -> dict[str, Any]:
@@ -979,7 +997,7 @@ def run_harvest(
         usage_after: dict[str, Any] = {}
         try:
             usage_after = fetch_usage_tweets(bearer_token)
-        except (urllib.error.URLError, json.JSONDecodeError, TimeoutError):
+        except Exception:
             usage_after = {}
         pack = compile_harvest_payload(
             lane_responses=lane_responses,

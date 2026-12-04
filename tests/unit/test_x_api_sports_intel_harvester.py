@@ -265,12 +265,15 @@ def test_classification_quarantine_staleness_and_reader_validation(tmp_path: Pat
         },
     }
     ledger = BudgetLedger(max_budget_usd=2.75)
-    ledger.record_response(["valid_den_nfl", "valid_den_nba", "chatter_only"], ["u1"])
+    ledger.record_response(
+        ["valid_den_nfl", "valid_den_nba", "chatter_only", "missing_ts", "stale_ts"],
+        ["u1"],
+    )
     pack = compile_harvest_payload(
         lane_responses=[(QUERY_LANES[7], mixed_raw)],
         budget_ledger=ledger,
         usage_before={"data": {"project_usage": "0", "project_cap": "3000000"}},
-        usage_after={"data": {"project_usage": "3", "project_cap": "3000000"}},
+        usage_after={"data": {"project_usage": "5", "project_cap": "3000000"}},
         stopped_reason="all_lanes_completed",
         generated_at="2026-12-04T18:00:00Z",
         lane_errors=["http_500_on_dummy"],
@@ -289,6 +292,21 @@ def test_classification_quarantine_staleness_and_reader_validation(tmp_path: Pat
         max_age_hours=24.0,
         now_utc=datetime(2026, 12, 4, 20, 0, tzinfo=UTC),
     )
+    loaded_nfl = load_x_api_situational_pack(
+        out_json,
+        sport="NFL",
+        max_age_hours=24.0,
+        now_utc=datetime(2026, 12, 4, 20, 0, tzinfo=UTC),
+    )
+    assert loaded_nfl["counts"]["total_unique_posts"] == 1
+    assert loaded_nfl["counts"]["nfl_posts"] == 1
+    assert loaded_nfl["counts"]["nba_posts"] == 0
+
+    dup_json = tmp_path / "dup.json"
+    dup_payload = {**pack, "signals": [pack["signals"][0], pack["signals"][0]]}
+    dup_json.write_text(json.dumps(dup_payload), encoding="ascii")
+    with pytest.raises(ValueError, match="Duplicate signal post_id"):
+        load_x_api_situational_pack(dup_json, max_age_hours=None)
     den_nfl = summarize_team_situational_flags(loaded_all, "DEN", sport="NFL")
     den_nba = summarize_team_situational_flags(loaded_all, "DEN", sport="NBA")
     assert den_nfl["signal_count"] == 1 and "PressureRate" in den_nfl["metrics_mentioned"]

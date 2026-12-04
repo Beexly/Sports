@@ -47,19 +47,24 @@ def _validate_payload_schema(payload: Any) -> dict[str, Any]:
         "metrics_mentioned",
         "engine_wire_targets",
     )
+    seen_post_ids: set[str] = set()
     for idx, sig in enumerate(signals):
         if not isinstance(sig, dict):
             raise ValueError(f"Signal record at index {idx} must be an object")
-        if not isinstance(sig.get("post_id"), str) or not sig["post_id"].strip():
+        pid = sig.get("post_id")
+        if not isinstance(pid, str) or not pid.strip():
             raise ValueError(f"Signal record at index {idx} missing non-empty post_id")
+        if pid in seen_post_ids:
+            raise ValueError(f"Duplicate signal post_id detected: {pid!r}")
+        seen_post_ids.add(pid)
         if sig.get("sport") not in _VALID_SPORT_FILTERS:
             raise ValueError(
-                f"Signal record {sig['post_id']!r} has invalid sport {sig.get('sport')!r}"
+                f"Signal record {pid!r} has invalid sport {sig.get('sport')!r}"
             )
         for field_name in required_list_fields:
             if not isinstance(sig.get(field_name), list):
                 raise ValueError(
-                    f"Signal record {sig['post_id']!r} field {field_name!r} must be a list"
+                    f"Signal record {pid!r} field {field_name!r} must be a list"
                 )
     return payload
 
@@ -102,9 +107,29 @@ def load_x_api_situational_pack(
         return payload
 
     filtered_signals = [sig for sig in payload["signals"] if sig.get("sport") == sport]
+    active_users = {str(sig.get("username") or "") for sig in filtered_signals}
+    filtered_analysts = [
+        analyst
+        for analyst in (payload.get("analysts") or [])
+        if str(analyst.get("username") or "") in active_users
+    ]
+    base_counts = payload.get("counts") or {}
+    filtered_counts = {
+        **base_counts,
+        "total_unique_posts": len(filtered_signals),
+        "nfl_posts": len(filtered_signals) if sport == "NFL" else 0,
+        "nba_posts": len(filtered_signals) if sport == "NBA" else 0,
+        "cross_sport_posts": len(filtered_signals) if sport == "CROSS_SPORT" else 0,
+        "unique_analysts": len(filtered_analysts),
+        "newly_discovered_analysts": sum(
+            1 for analyst in filtered_analysts if analyst.get("is_newly_discovered_analyst")
+        ),
+    }
     return {
         **payload,
         "sport_filter": sport,
+        "counts": filtered_counts,
+        "analysts": filtered_analysts,
         "signals": filtered_signals,
     }
 
