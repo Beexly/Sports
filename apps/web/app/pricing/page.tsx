@@ -65,7 +65,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
       <div className="relative min-h-screen w-full bg-carbon text-ion-white">
         <Nav />
         <main id="main-content">
-          <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
             <TonightPrimetimeFastDoors surface="pricing" checkoutEnabled={gate.checkoutEnabled} />
           </div>
           <TerminalV2PricingView />
@@ -82,9 +82,9 @@ export default async function PricingPage(): Promise<JSX.Element> {
   return (
     <div className="relative min-h-screen w-full bg-carbon text-ion-white">
       <Nav />
-      <main id="main-content" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <header className="border-b border-mineral pb-10 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-plasma">
+      <main id="main-content" className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+        <header className="scroll-mt-32 border-b border-mineral pb-10 text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-caution sm:text-sm">
             {activeSlate.slateLabel} Active | Official Ledger {formatWlp(verifiedLedger.official.wlp)} |{" "}
             {PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS} flat 1u ({formatUnits(verifiedLedger.official.units.total)} weighted) |{" "}
             <Link href="/record" className="underline underline-offset-2 hover:text-ion-white">
@@ -94,58 +94,69 @@ export default async function PricingPage(): Promise<JSX.Element> {
           <h1 className="mt-3 font-display text-4xl uppercase tracking-tight text-ion-white sm:text-6xl">
             Sports Market Data, Live Price-Gap Software &amp; Galaxy Picks
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-ion-1 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ion-white/90 sm:text-lg">
             Choose what fits you best: <strong className="text-ion-white">$39/mo Pro Founding</strong>,{" "}
             <strong className="text-ion-white">$79/mo Elite</strong>, or the{" "}
-            <strong className="text-plasma">$149 Rest-of-Season Pass</strong> + Playoffs. Prefer one
+            <strong className="font-bold text-caution">$149 Rest-of-Season Pass</strong> + Playoffs. Prefer one
             weekend? Grab the <strong className="text-ion-white">$39 Credit-Back Sunday Slate</strong>: if
             it finishes even or down, you get a free same-tier replacement pack for 7 days (use it or
             lose it; does not apply toward $149 Rest-of-Season). Use code{" "}
-            <strong className="text-plasma">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong> for 20% off your
-            first payment (new users, all products - $29 Standard drops to $23.20).
+            <strong className="rounded border border-caution/50 bg-caution/15 px-1.5 py-0.5 font-mono text-sm font-bold text-caution">
+              {ACTIVE_PRE_KICKOFF_PROMO_CODE}
+            </strong>{" "}
+            for 20% off your first payment (new users, all products - $29 Standard drops to $23.20).
           </p>
           <div
             aria-label="Not Sure Which One To Pick"
             className="mx-auto mt-6 grid max-w-5xl gap-3 text-left sm:grid-cols-3"
           >
-            <div className="border border-mineral bg-eclipse/80 p-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-plasma">
-                1. Start Free
+            <div className="rounded-lg border border-mineral-hi border-l-2 border-l-plasma bg-eclipse p-5">
+              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.1em] text-ion-white">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded border border-caution/50 bg-caution/15 font-mono text-xs font-bold text-caution">
+                  1
+                </span>
+                Start Free
               </p>
-              <p className="mt-1 text-sm leading-6 text-ion-1">
+              <p className="mt-2 text-[15px] leading-6 text-ion-white/90">
                 Join the Free Whop War Room ($0) or open /ev to browse live price gaps first.
               </p>
             </div>
-            <div className="border border-mineral bg-eclipse/80 p-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-plasma">
-                2. Try Weekend
+            <div className="rounded-lg border border-mineral-hi border-l-2 border-l-plasma bg-eclipse p-5">
+              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.1em] text-ion-white">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded border border-caution/50 bg-caution/15 font-mono text-xs font-bold text-caution">
+                  2
+                </span>
+                Try Weekend
               </p>
-              <p className="mt-1 text-sm leading-6 text-ion-1">
+              <p className="mt-2 text-[15px] leading-6 text-ion-white/90">
                 $29 Standard or $39 Credit-Back (free same-tier replacement for 7 days if it misses).
               </p>
             </div>
-            <div className="border border-mineral bg-eclipse/80 p-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-plasma">
-                3. Go Pro
+            <div className="rounded-lg border border-mineral-hi border-l-2 border-l-plasma bg-eclipse p-5">
+              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.1em] text-ion-white">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded border border-caution/50 bg-caution/15 font-mono text-xs font-bold text-caution">
+                  3
+                </span>
+                Go Pro
               </p>
-              <p className="mt-1 text-sm leading-6 text-ion-1">
+              <p className="mt-2 text-[15px] leading-6 text-ion-white/90">
                 $39/mo Pro Founding or $149 Rest-of-Season Pass covering every sport daily.
               </p>
             </div>
           </div>
           <div
             data-testid="tonight-pricing-urgent-bar"
-            className="mx-auto mt-6 flex max-w-5xl flex-col gap-4 border border-mineral-hi bg-eclipse p-5"
+            className="mx-auto mt-6 flex max-w-5xl flex-col gap-4 rounded-lg border border-mineral-hi bg-eclipse p-6"
           >
             <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-plasma">
+              <span className="text-sm font-bold tracking-wide text-ion-white sm:text-base">
                 {gate.checkoutEnabled
                   ? "$39 Credit-Back Sunday Slate - 7-Day Free Same-Tier Replacement (Use It or Lose It)"
                   : "Live Now: $39/mo Pro Founding & $149 Rest-of-Season Pass + Playoffs"}
               </span>
               <span
                 data-testid="pricing-sharp20-badge"
-                className="border border-plasma/60 bg-plasma/10 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-plasma"
+                className="rounded border border-caution/60 bg-caution/15 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wide text-caution sm:text-sm"
               >
                 Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} - 20% Off $29 = $5.80 Off -&gt; $23.20 (First Payment, New Users, All Products)
               </span>
@@ -160,7 +171,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
                   packageSlug="sunday-full-slate-pack"
                   plan="credit-back"
                   ctaLabel="sunday_credit_back_39"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded bg-plasma px-6 text-xs font-bold uppercase tracking-wider text-plasma-ink transition hover:bg-plasma-glow"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded bg-plasma px-6 text-sm font-extrabold uppercase tracking-wider text-carbon transition hover:bg-plasma-glow"
                 >
                   $39 Credit-Back Sunday Slate -&gt;
                 </TrackedCheckoutLink>
@@ -171,7 +182,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
                   packageSlug="season-membership"
                   plan="founding-monthly"
                   ctaLabel="pro_founding_39_mo"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded bg-plasma px-6 text-xs font-bold uppercase tracking-wider text-plasma-ink transition hover:bg-plasma-glow"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded bg-plasma px-6 text-sm font-extrabold uppercase tracking-wider text-carbon transition hover:bg-plasma-glow"
                 >
                   Start GSE Pro Founding | $39/mo -&gt;
                 </TrackedCheckoutLink>
@@ -186,7 +197,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
                 packageSlug="free-war-room"
                 plan="free"
                 ctaLabel="free_whop_war_room"
-                className="inline-flex min-h-[46px] items-center justify-center rounded border border-mineral-hi bg-carbon px-6 text-xs font-semibold uppercase tracking-wider text-ion-white transition hover:border-plasma"
+                className="inline-flex min-h-[46px] items-center justify-center rounded border border-ion-2/70 bg-carbon px-6 text-sm font-bold uppercase tracking-wider text-ion-white transition hover:border-plasma"
               >
                 $0 Free Whop War Room -&gt;
               </TrackedCheckoutLink>
@@ -200,7 +211,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
                 packageSlug="season-membership"
                 plan="rest-of-season"
                 ctaLabel="rest_of_season_149"
-                className="font-semibold text-plasma hover:text-ion-white"
+                className="font-bold text-caution underline decoration-caution/60 underline-offset-4 hover:text-ion-white"
               >
                 $149 Rest-of-Season + Playoffs -&gt;
               </TrackedCheckoutLink>
@@ -251,17 +262,17 @@ export default async function PricingPage(): Promise<JSX.Element> {
         </header>
 
         {/* Door 1: Continuous GSE Pro / Elite Whop Membership */}
-        <section id="season-membership" className="mt-12" aria-labelledby="pricing-pro-heading">
+        <section id="season-membership" className="mt-12 scroll-mt-32" aria-labelledby="pricing-pro-heading">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-plasma">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-caution">
                 Galaxy Sports Edge - Monthly &amp; Season Plans
               </p>
               <h2 id="pricing-pro-heading" className="mt-2 font-display text-3xl uppercase text-ion-white">
                 GSE Pro &amp; Elite Membership
               </h2>
             </div>
-            <span className="border border-plasma px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-plasma">
+            <span className="rounded border border-caution/60 bg-caution/15 px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.14em] text-caution">
               {FOUNDING_SEAT_COPY}
             </span>
           </div>
@@ -269,12 +280,12 @@ export default async function PricingPage(): Promise<JSX.Element> {
           <div className="mt-6 border border-mineral bg-eclipse p-6 sm:p-8">
             <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
               <div>
-                <p className="text-sm leading-6 text-ion-1">
+                <p className="text-[15px] leading-6 text-ion-white/90">
                   Full daily access to Live Price Gaps (PrizePicks &amp; Underdog vs sharper
                   sportsbooks across NFL, NBA, NHL, and CFB), selective Galaxy Picks, DraftKings
                   lineups, and plain-English pass notes.
                 </p>
-                <ul className="mt-4 grid gap-2 text-xs text-ion-white sm:grid-cols-2">
+                <ul className="mt-4 grid gap-2 text-sm text-ion-white sm:grid-cols-2">
                   <li>[+] Live PrizePicks &amp; Underdog Price Gaps (/ev)</li>
                   <li>[+] Galaxy Picks Releases (XX/100 scale)</li>
                   <li>[+] DraftKings Cash &amp; Tournament Lineups</li>
@@ -282,14 +293,14 @@ export default async function PricingPage(): Promise<JSX.Element> {
                 </ul>
               </div>
               <div className="border-t border-mineral pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ion-2">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ion-1">
                   Founding monthly rate | Pro $39/mo | Elite $79/mo | $149 Rest-of-Season
                 </p>
                 <p className="mt-1 font-display text-4xl text-ion-white">
                   ${(MEMBERSHIP_PRICING.foundingMonthlyCents / 100).toFixed(0)}
-                  <span className="text-base font-normal text-ion-2">/mo Pro Founding</span>
+                  <span className="text-base font-normal text-ion-1">/mo Pro Founding</span>
                 </p>
-                <p className="mt-2 text-xs text-ion-1">
+                <p className="mt-2 text-sm text-ion-1">
                   ${(MEMBERSHIP_PRICING.standardMonthlyCents / 100).toFixed(0)}/mo Elite full suite | $
                   {(MEMBERSHIP_PRICING.restOfSeasonCents / 100).toFixed(0)} one-time Rest-of-Season + Playoffs
                 </p>
@@ -302,17 +313,17 @@ export default async function PricingPage(): Promise<JSX.Element> {
         </section>
 
         {/* Door 2: Single-Slate Auto-Rotating Packs */}
-        <section id="single-slate-packs" className="mt-14" aria-labelledby="pricing-slate-heading">
+        <section id="single-slate-packs" className="mt-14 scroll-mt-32" aria-labelledby="pricing-slate-heading">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ion-2">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-caution">
                 Door 2 | One-Time Stage-5 Gated Single-Slate Passes ({activeSlate.slateLabel})
               </p>
               <h2 id="pricing-slate-heading" className="mt-2 font-display text-3xl uppercase text-ion-white">
                 Single-Slate NFL Packs
               </h2>
             </div>
-            <span className="font-mono text-xs text-ion-1">
+            <span className="font-mono text-xs font-semibold text-ion-1">
               Gate: {gate.checkoutEnabled ? `OPEN (${gate.officialPlayCount} plays)` : "PASS MODE"}
             </span>
           </div>
