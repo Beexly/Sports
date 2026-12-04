@@ -40,14 +40,18 @@ def test_parse_injury_report_pdf_bytes_raises_clear_error_when_pymupdf_missing(
     from intelligence.nba import nba_live_feeds
 
     monkeypatch.setattr(nba_live_feeds, "pymupdf", None)
+    monkeypatch.setitem(sys.modules, "pymupdf", None)
     with pytest.raises(RuntimeError, match="pymupdf is required"):
         nba_live_feeds.parse_injury_report_pdf_bytes(b"%PDF-1.4")
 
 
-def test_nba_487_workflow_installs_pymupdf() -> None:
+def test_nba_487_workflow_installs_pymupdf_and_pyarrow_without_dead_env_vars() -> None:
     wf_path = REPO_ROOT / ".github" / "workflows" / "nba-pinnacle-487-paper-loop.yml"
     src = wf_path.read_text(encoding="utf-8")
     assert "pip install" in src
     assert "numpy" in src
     assert "requests" in src
     assert "pymupdf" in src
+    assert "pyarrow" in src
+    assert "PINNACLE_487_CAPTURE_WINDOW" not in src
+    assert "PINNACLE_487_UPSERT_KEY" not in src

@@ -206,6 +206,47 @@ interface RawPlayerL10File {
   readonly players?: Readonly<Record<string, RawPlayerL10Entry>>;
 }
 
+interface RawActiveSlateBundle {
+  readonly summary?: RawWorkflowSummary | null;
+  readonly dossiers?: readonly RawDossier[] | null;
+  readonly stage0?: RawStage0Truth | null;
+  readonly l10_logs?: RawPlayerL10File | null;
+  readonly league_team_drtg?: Readonly<Record<string, number>> | null;
+}
+
+const NBA_30_TEAM_BASELINE_DRTG: Readonly<Record<string, number>> = {
+  ATL: 109.42,
+  BKN: 121.1,
+  BOS: 107.23,
+  CHA: 115.81,
+  CHI: 118.94,
+  CLE: 117.95,
+  DAL: 113.2,
+  DEN: 116.04,
+  DET: 108.3,
+  GSW: 113.28,
+  HOU: 112.46,
+  IND: 113.9,
+  LAC: 116.29,
+  LAL: 112.22,
+  MEM: 111.53,
+  MIA: 116.14,
+  MIL: 119.25,
+  MIN: 105.73,
+  NOP: 117.94,
+  NYK: 110.67,
+  OKC: 112.64,
+  ORL: 114.3,
+  PHI: 113.83,
+  PHX: 116.64,
+  POR: 110.83,
+  SAC: 120.01,
+  SAS: 107.86,
+  TOR: 114.12,
+  UTA: 114.71,
+  WAS: 117.71,
+};
+
 function resolveRepoFile(relPath: string): string | null {
   const candidates = [
     path.resolve(process.cwd(), relPath),
@@ -519,6 +560,7 @@ export function buildHumanReason(params: {
   paceFactor: number;
   matchupFactor: number;
   oppDefRating: number;
+  defRank?: number;
   oppB2b: boolean;
   sampleGames: number;
 }): string {
@@ -548,10 +590,14 @@ export function buildHumanReason(params: {
     parts.push("Slower projected tempo trims total possessions.");
   }
 
-  if (params.oppDefRating >= 113.5 || params.matchupFactor >= 1.03) {
+  if (params.oppDefRating >= 115.0) {
     parts.push(`Soft defensive matchup (${params.oppDefRating.toFixed(1)} def rating).`);
-  } else if (params.oppDefRating <= 110.5 || params.matchupFactor <= 0.97) {
-    parts.push(`Disciplined opponent defense (${params.oppDefRating.toFixed(1)} def rating).`);
+  } else if (params.oppDefRating <= 111.5) {
+    parts.push(`Tough defensive matchup (${params.oppDefRating.toFixed(1)} def rating).`);
+  } else if (params.defRank !== undefined && params.defRank >= 21) {
+    parts.push(`Soft defensive matchup (${params.oppDefRating.toFixed(1)} def rating).`);
+  } else if (params.defRank !== undefined && params.defRank <= 10) {
+    parts.push(`Tough defensive matchup (${params.oppDefRating.toFixed(1)} def rating).`);
   } else if (params.sampleGames > 0) {
     parts.push(`Backed by ${params.sampleGames} recent logged appearances.`);
   }
@@ -563,6 +609,8 @@ export interface NbaPropsDataOverrides {
   readonly summary?: RawWorkflowSummary | null;
   readonly dossiers?: readonly RawDossier[] | null;
   readonly stage0Truth?: RawStage0Truth | null;
+  readonly l10Logs?: RawPlayerL10File | null;
+  readonly leagueTeamDrtg?: Readonly<Record<string, number>> | null;
   readonly neonTouched?: boolean;
 }
 
@@ -575,8 +623,12 @@ export function buildNbaPropsPayload(
   const sleepWindowActive = isNeonSleepWindow(now, forceParam);
   const sleepWindowEnforced = shouldEnforceNeonSleepWindow();
 
+  const activeBundle = readJsonSafe<RawActiveSlateBundle>(
+    "data/engine/nba/nba_active_slate_bundle.json",
+  );
   const summary =
     overrides?.summary ??
+    activeBundle?.summary ??
     readJsonSafe<RawWorkflowSummary>(
       "data/engine/nba/nba_connected_workflow_latest_summary.json",
     );
@@ -610,9 +662,13 @@ export function buildNbaPropsPayload(
 
   const stage0Truth =
     overrides?.stage0Truth ??
+    activeBundle?.stage0 ??
     readJsonSafe<RawStage0Truth>("data/nba/stage0_truth_latest.json");
   const receipt360 = readJsonSafe<Raw360Receipt>("data/nba/nba_360_board_sample_receipt.json");
-  const l10LogsFile = readJsonSafe<RawPlayerL10File>("data/nba/nba_player_l10_logs.json");
+  const l10LogsFile =
+    overrides?.l10Logs ??
+    activeBundle?.l10_logs ??
+    readJsonSafe<RawPlayerL10File>("data/nba/nba_player_l10_logs.json");
 
   const playerLogsMap = l10LogsFile?.players ?? {};
 
@@ -642,6 +698,8 @@ export function buildNbaPropsPayload(
   const dossiers: RawDossier[] = [];
   if (overrides?.dossiers && overrides.dossiers.length > 0) {
     dossiers.push(...overrides.dossiers);
+  } else if (Array.isArray(activeBundle?.dossiers) && activeBundle.dossiers.length > 0) {
+    dossiers.push(...activeBundle.dossiers);
   } else {
     for (const g of summary?.games ?? []) {
       if (!g.dossier_rel_path) continue;
@@ -652,8 +710,19 @@ export function buildNbaPropsPayload(
     }
   }
 
-  // Compute slate-wide defensive rating ranks (1 = lowest/best defensive rating).
+  // Compute league-wide defensive rating ranks across all 30 lake teams (1 = lowest/best DRtg).
   const teamDefRatings = new Map<string, number>();
+  for (const [abbr, drtg] of Object.entries(NBA_30_TEAM_BASELINE_DRTG)) {
+    teamDefRatings.set(normalizeNbaTeamAbbr(abbr), drtg);
+  }
+  const leagueDrtgOverlay = overrides?.leagueTeamDrtg ?? activeBundle?.league_team_drtg ?? null;
+  if (leagueDrtgOverlay) {
+    for (const [abbr, drtg] of Object.entries(leagueDrtgOverlay)) {
+      if (typeof drtg === "number" && Number.isFinite(drtg)) {
+        teamDefRatings.set(normalizeNbaTeamAbbr(abbr), drtg);
+      }
+    }
+  }
   for (const d of dossiers) {
     const eff = d.stage1_26_layer_context?.l03_efficiency;
     if (d.home_team && typeof eff?.home_drtg_adj === "number") {
@@ -772,11 +841,15 @@ export function buildNbaPropsPayload(
 
       const defRank = defRankMap.get(opponent) ?? Math.ceil(totalTeamsRated / 2);
       const defLabel: NbaPropDefensiveMatchup["label"] =
-        oppDefRating >= 113.5
+        oppDefRating >= 115.0
           ? "Favorable Matchup"
-          : oppDefRating <= 110.5
+          : oppDefRating <= 111.5
             ? "Tough Defense"
-            : "Neutral Matchup";
+            : defRank >= 21
+              ? "Favorable Matchup"
+              : defRank <= 10
+                ? "Tough Defense"
+                : "Neutral Matchup";
 
       const spotTag = oppB2b
         ? "Opponent B2B"
@@ -841,6 +914,7 @@ export function buildNbaPropsPayload(
           paceFactor,
           matchupFactor,
           oppDefRating,
+          defRank,
           oppB2b,
           sampleGames,
         }),
@@ -890,6 +964,8 @@ interface NeonSealedPacketPayloadJson {
   readonly summary?: RawWorkflowSummary | null;
   readonly dossiers?: readonly RawDossier[] | null;
   readonly stage0?: RawStage0Truth | null;
+  readonly l10_logs?: RawPlayerL10File | null;
+  readonly league_team_drtg?: Readonly<Record<string, number>> | null;
 }
 
 async function loadNbaPropsPacketFromNeonIfAwake(now: Date = new Date()): Promise<{
@@ -897,16 +973,25 @@ async function loadNbaPropsPacketFromNeonIfAwake(now: Date = new Date()): Promis
   summary: RawWorkflowSummary | null;
   dossiers: readonly RawDossier[] | null;
   stage0Truth: RawStage0Truth | null;
+  l10Logs: RawPlayerL10File | null;
+  leagueTeamDrtg: Readonly<Record<string, number>> | null;
 }> {
   if (isNeonSleepWindow(now) || isStubMode()) {
-    return { queried: false, summary: null, dossiers: null, stage0Truth: null };
+    return {
+      queried: false,
+      summary: null,
+      dossiers: null,
+      stage0Truth: null,
+      l10Logs: null,
+      leagueTeamDrtg: null,
+    };
   }
 
   try {
     const dbClient = db as unknown as {
       nbaSealedSlatePacket?: {
         findFirst?: (args: {
-          where: { windowSlot: string };
+          where: { windowSlot: { in: readonly string[] } };
           orderBy: { sealedAt: "desc" };
         }) => Promise<{ payloadJson?: unknown } | null>;
       };
@@ -915,13 +1000,20 @@ async function loadNbaPropsPacketFromNeonIfAwake(now: Date = new Date()): Promis
     const packet =
       typeof findFirst === "function"
         ? await findFirst({
-            where: { windowSlot: "daily_slate" },
+            where: { windowSlot: { in: ["DAILY_MORNING", "daily_slate"] } },
             orderBy: { sealedAt: "desc" },
           })
         : null;
     const rawPayload = packet?.payloadJson;
     if (!rawPayload || typeof rawPayload !== "object" || Array.isArray(rawPayload)) {
-      return { queried: true, summary: null, dossiers: null, stage0Truth: null };
+      return {
+        queried: true,
+        summary: null,
+        dossiers: null,
+        stage0Truth: null,
+        l10Logs: null,
+        leagueTeamDrtg: null,
+      };
     }
     const parsed = rawPayload as NeonSealedPacketPayloadJson;
     const summary =
@@ -932,9 +1024,22 @@ async function loadNbaPropsPacketFromNeonIfAwake(now: Date = new Date()): Promis
         : null;
     const stage0Truth =
       parsed.stage0 && typeof parsed.stage0 === "object" ? parsed.stage0 : null;
-    return { queried: true, summary, dossiers, stage0Truth };
+    const l10Logs =
+      parsed.l10_logs && typeof parsed.l10_logs === "object" ? parsed.l10_logs : null;
+    const leagueTeamDrtg =
+      parsed.league_team_drtg && typeof parsed.league_team_drtg === "object"
+        ? parsed.league_team_drtg
+        : null;
+    return { queried: true, summary, dossiers, stage0Truth, l10Logs, leagueTeamDrtg };
   } catch {
-    return { queried: true, summary: null, dossiers: null, stage0Truth: null };
+    return {
+      queried: true,
+      summary: null,
+      dossiers: null,
+      stage0Truth: null,
+      l10Logs: null,
+      leagueTeamDrtg: null,
+    };
   }
 }
 
@@ -946,6 +1051,8 @@ export async function buildNbaPropsPayloadAsync(
     summary: neonPacket.summary,
     dossiers: neonPacket.dossiers,
     stage0Truth: neonPacket.stage0Truth,
+    l10Logs: neonPacket.l10Logs,
+    leagueTeamDrtg: neonPacket.leagueTeamDrtg,
     neonTouched: neonPacket.queried,
   });
 }

@@ -213,7 +213,10 @@ def _get_live_feeds_module() -> Any:
 
 
 def normalize_nba_team(abbr: str) -> str:
-    mod = _get_live_feeds_module()
+    try:
+        mod = _get_live_feeds_module()
+    except NbaRosterFreshnessError:
+        mod = None
     if mod is not None and hasattr(mod, "normalize_nba_team"):
         try:
             res = str(mod.normalize_nba_team(abbr) or "").strip().upper()
@@ -225,7 +228,10 @@ def normalize_nba_team(abbr: str) -> str:
 
 
 def normalize_player_name(name: str) -> str:
-    mod = _get_live_feeds_module()
+    try:
+        mod = _get_live_feeds_module()
+    except NbaRosterFreshnessError:
+        mod = None
     if mod is not None and hasattr(mod, "normalize_player_name"):
         try:
             res = str(mod.normalize_player_name(name) or "").strip()
@@ -1256,7 +1262,10 @@ def extract_confirmed_starters_from_espn_summary(
                 seen_starters.add(norm)
                 bucket["starters"].append(norm)
 
-    if isinstance(summary.get("starters"), Mapping):
+    if (
+        summary.get("starters_source") != "prior_game_lake_fallback"
+        and isinstance(summary.get("starters"), Mapping)
+    ):
         for tm_k, slist in summary["starters"].items():
             bucket = _ensure_team(str(tm_k))
             seen_starters = {normalize_player_name(x) for x in bucket["starters"]}
@@ -1468,23 +1477,67 @@ def _fetch_live_feeds_bundle(
 
     mod = _get_live_feeds_module()
     if mod is None:
-        feed_status["errors"]["module"] = "intelligence.nba.nba_live_feeds unavailable"
-        return bundle, feed_status
+        raise NbaRosterFreshnessError("intelligence.nba.nba_live_feeds unavailable")
 
     feed_status["live_feeds_module_available"] = True
 
-    def _safe_call(name: str, fn_name: str, *args: Any, default: Any, **kwargs: Any) -> Any:
+    def _validate_fresh_payload(name: str, payload: Any, max_age_minutes: float = 120.0) -> None:
+        if not isinstance(payload, Mapping):
+            return
+        if str(payload.get("status") or "").strip().lower() == "error" or bool(payload.get("error")):
+            err_msg = str(payload.get("error") or "feed returned error status")
+            feed_status["errors"][name] = err_msg
+            feed_status[name] = "error"
+            raise NbaRosterFreshnessError(f"Live NBA feed '{name}' failed: {err_msg}")
+        if bool(payload.get("stale")):
+            feed_status["errors"][name] = "stale feed payload"
+            feed_status[name] = "stale"
+            raise NbaRosterFreshnessError(f"Live NBA feed '{name}' is stale")
+        fetched_raw = payload.get("fetched_at_utc")
+        if fetched_raw:
+            try:
+                f_dt = datetime.fromisoformat(str(fetched_raw).replace("Z", "+00:00"))
+                if f_dt.tzinfo is None:
+                    f_dt = f_dt.replace(tzinfo=timezone.utc)
+                age_min = (datetime.now(timezone.utc) - f_dt.astimezone(timezone.utc)).total_seconds() / 60.0
+                if age_min > max_age_minutes:
+                    feed_status["errors"][name] = f"stale_age_min={age_min:.1f}"
+                    feed_status[name] = "stale"
+                    raise NbaRosterFreshnessError(
+                        f"Live NBA feed '{name}' is stale ({age_min:.1f}m > {max_age_minutes:.1f}m)"
+                    )
+            except ValueError:
+                pass
+
+    def _safe_call(
+        name: str,
+        fn_name: str,
+        *args: Any,
+        default: Any,
+        required: bool = False,
+        **kwargs: Any,
+    ) -> Any:
         fn = getattr(mod, fn_name, None)
         if fn is None:
             feed_status["errors"][name] = f"missing {fn_name}"
+            if required:
+                raise NbaRosterFreshnessError(f"Required live NBA feed '{name}' missing {fn_name}")
             return default
         try:
             res = fn(*args, **kwargs)
+            if required:
+                _validate_fresh_payload(name, res)
             feed_status[name] = "ok"
             return res
+        except NbaRosterFreshnessError:
+            raise
         except Exception as exc:
             feed_status["errors"][name] = f"{type(exc).__name__}: {exc}"
             feed_status[name] = "error"
+            if required:
+                raise NbaRosterFreshnessError(
+                    f"Required live NBA feed '{name}' unreachable: {type(exc).__name__}: {exc}"
+                ) from exc
             return default
 
     bundle["official_injury_report"] = _safe_call(
@@ -1492,6 +1545,7 @@ def _fetch_live_feeds_bundle(
         "fetch_official_nba_injury_report",
         use_cache=use_cache,
         default=None,
+        required=True,
     )
     bundle["espn_scoreboard"] = _safe_call(
         "espn_scoreboard",
@@ -1499,24 +1553,28 @@ def _fetch_live_feeds_bundle(
         date_yyyymmdd=date_yyyymmdd,
         use_cache=use_cache,
         default={"events": []},
+        required=True,
     )
     bundle["espn_injuries"] = _safe_call(
         "espn_injuries",
         "fetch_espn_injuries",
         use_cache=use_cache,
         default=[],
+        required=True,
     )
     bundle["prizepicks_lines"] = _safe_call(
         "prizepicks_nba",
         "fetch_prizepicks_nba",
         use_cache=use_cache,
         default=[],
+        required=False,
     )
     bundle["underdog_lines"] = _safe_call(
         "underdog_nba",
         "fetch_underdog_nba",
         use_cache=use_cache,
         default=[],
+        required=False,
     )
 
     events = (bundle["espn_scoreboard"] or {}).get("events") or []
@@ -1530,9 +1588,16 @@ def _fetch_live_feeds_bundle(
             if not eid:
                 continue
             try:
-                summaries[eid] = summary_fn(eid, use_cache=use_cache)
+                s_res = summary_fn(eid, use_cache=use_cache)
+                _validate_fresh_payload(f"espn_summary_{eid}", s_res)
+                summaries[eid] = s_res
+            except NbaRosterFreshnessError:
+                raise
             except Exception as exc:
                 feed_status["errors"][f"espn_summary_{eid}"] = f"{type(exc).__name__}: {exc}"
+                raise NbaRosterFreshnessError(
+                    f"Required live NBA feed 'espn_summary_{eid}' unreachable: {type(exc).__name__}: {exc}"
+                ) from exc
     bundle["espn_summaries"] = summaries
     feed_status["espn_summaries_count"] = len(summaries)
     return bundle, feed_status
@@ -1787,7 +1852,9 @@ def build_and_write_stage0_truth(
 
     for gid, summary in eff_summaries.items():
         parsed_teams = extract_confirmed_starters_from_espn_summary(summary)
-        if parsed_teams:
+        if parsed_teams and any(
+            tdata.get("starters") or tdata.get("roster") for tdata in parsed_teams.values()
+        ):
             confirmed_starters_by_game[str(gid)] = {"teams": parsed_teams}
         for tm_u, tdata in parsed_teams.items():
             for nm in tdata.get("roster") or []:
@@ -1797,6 +1864,34 @@ def build_and_write_stage0_truth(
                 derived_expected_starters.setdefault(tm_u, []).append(
                     {"name": nm, "team": tm_u, "is_starter": True}
                 )
+        if isinstance(summary, Mapping):
+            fb_map = summary.get("projected_starters_fallback")
+            if not isinstance(fb_map, Mapping) and summary.get("starters_source") == "prior_game_lake_fallback":
+                fb_map = summary.get("starters")
+            if isinstance(fb_map, Mapping):
+                for tm_k, slist in fb_map.items():
+                    tm_u = normalize_nba_team(str(tm_k or ""))
+                    if not tm_u:
+                        continue
+                    existing_names = {
+                        normalize_player_name(str(x.get("name") or ""))
+                        for x in derived_expected_starters.get(tm_u, [])
+                    }
+                    for item in slist or []:
+                        nm = _extract_player_name(item) if isinstance(item, Mapping) else str(item or "")
+                        norm_nm = normalize_player_name(nm)
+                        if norm_nm:
+                            roster_by_team.setdefault(tm_u, set()).add(norm_nm)
+                            if norm_nm not in existing_names:
+                                existing_names.add(norm_nm)
+                                derived_expected_starters.setdefault(tm_u, []).append(
+                                    {
+                                        "name": norm_nm,
+                                        "team": tm_u,
+                                        "is_starter": True,
+                                        "source": "prior_game_lake_fallback",
+                                    }
+                                )
 
     if expected_starters is None and games:
         missing_starter_teams: list[str] = []

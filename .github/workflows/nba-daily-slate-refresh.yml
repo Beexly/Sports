@@ -58,4 +58,5 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/ops/sync_nba_live_cup_and_boxscores.py
+          python scripts/data/export_nba_player_l10_logs.py
           python scripts/ops/publish_nba_slate_to_neon.py --refresh-local

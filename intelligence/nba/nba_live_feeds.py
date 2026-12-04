@@ -32,10 +32,7 @@ try:
     from bs4 import BeautifulSoup
 except ImportError:
     BeautifulSoup = None
-try:
-    import pymupdf
-except ImportError:
-    pymupdf = None
+pymupdf: Any = None
 import requests
 
 
@@ -1090,11 +1087,19 @@ def parse_injury_report_pdf_bytes(pdf_bytes: bytes) -> Dict[str, Any]:
     Handles wrapped multi-line reasons (including across page breaks), wrapped
     team names, 'Last, First' player formatting, and 'NOT YET SUBMITTED' teams.
     """
-    if pymupdf is None:
+    pdf_mod = pymupdf
+    if pdf_mod is None:
+        try:
+            import pymupdf as pdf_mod  # type: ignore[no-redef]
+        except ImportError as exc:
+            raise RuntimeError(
+                "pymupdf is required for parse_injury_report_pdf_bytes; install pymupdf."
+            ) from exc
+    if pdf_mod is None:
         raise RuntimeError(
             "pymupdf is required for parse_injury_report_pdf_bytes; install pymupdf."
         )
-    doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
+    doc = pdf_mod.open(stream=pdf_bytes, filetype="pdf")
     records: List[Dict[str, Any]] = []
     not_yet_submitted: List[Dict[str, str]] = []
 
@@ -1648,7 +1653,7 @@ def fetch_espn_game_summary(event_id: str | int, use_cache: bool = True) -> Dict
         "predictor": data.get("predictor") or {},
     }
     if fallback_starters:
-        summary["starters"] = fallback_starters
+        summary["projected_starters_fallback"] = fallback_starters
         summary["starters_source"] = "prior_game_lake_fallback"
     write_disk_cache(cache_key, summary, meta={"http_status": 200})
     _record_status(
@@ -1946,6 +1951,56 @@ def parse_pinnacle_nba_payload(
         if isinstance(m, Mapping) and m.get("id") is not None:
             matchups_by_id[int(m["id"])] = m
 
+    def _resolve_matchup_meta(m_obj: Mapping[str, Any]) -> Dict[str, Any]:
+        pid_raw = m_obj.get("parentId") if m_obj.get("parentId") is not None else m_obj.get("parent_id")
+        pid = int(pid_raw) if pid_raw is not None else None
+        ref = matchups_by_id.get(pid) if pid is not None else None
+        if ref is None and isinstance(m_obj.get("parent"), Mapping):
+            ref = m_obj.get("parent")
+        if ref is None:
+            ref = m_obj
+
+        away_name = ""
+        home_name = ""
+        for p_src in (ref.get("participants") or [], m_obj.get("participants") or []):
+            for p in p_src:
+                if not isinstance(p, Mapping):
+                    continue
+                if p.get("alignment") == "away" and not away_name:
+                    away_name = to_ascii(p.get("name", ""))
+                elif p.get("alignment") == "home" and not home_name:
+                    home_name = to_ascii(p.get("name", ""))
+            if away_name and home_name:
+                break
+
+        away_tm = normalize_nba_team(away_name) if away_name else ""
+        home_tm = normalize_nba_team(home_name) if home_name else ""
+        start_time = to_ascii(ref.get("startTime") or m_obj.get("startTime") or "")
+        return {
+            "parent_id": pid,
+            "away_name": away_name,
+            "home_name": home_name,
+            "away_team": away_tm,
+            "home_team": home_tm,
+            "start_time": start_time,
+        }
+
+    compact_matchups: List[Dict[str, Any]] = []
+    meta_by_id: Dict[int, Dict[str, Any]] = {}
+    for mid_int, m_obj in matchups_by_id.items():
+        meta = _resolve_matchup_meta(m_obj)
+        meta_by_id[mid_int] = meta
+        compact_matchups.append(
+            {
+                "id": mid_int,
+                "parent_id": meta["parent_id"],
+                "type": to_ascii(m_obj.get("type", "")),
+                "away_team": meta["away_team"],
+                "home_team": meta["home_team"],
+                "start_time": meta["start_time"],
+            }
+        )
+
     game_markets: List[Dict[str, Any]] = []
     player_props: List[Dict[str, Any]] = []
     skipped_one_sided = 0
@@ -1956,7 +2011,9 @@ def parse_pinnacle_nba_payload(
         mid = mk.get("matchupId")
         if mid is None or int(mid) not in matchups_by_id:
             continue
-        m = matchups_by_id[int(mid)]
+        mid_int = int(mid)
+        m = matchups_by_id[mid_int]
+        meta = meta_by_id.get(mid_int) or _resolve_matchup_meta(m)
         prices = [p for p in (mk.get("prices") or []) if isinstance(p, Mapping) and p.get("price") is not None]
         if len(prices) != 2:
             skipped_one_sided += 1
@@ -1993,7 +2050,11 @@ def parse_pinnacle_nba_payload(
             category = to_ascii(special.get("category", ""))
             player_props.append(
                 {
-                    "matchup_id": int(mid),
+                    "matchup_id": mid_int,
+                    "parent_id": meta["parent_id"],
+                    "away_team": meta["away_team"],
+                    "home_team": meta["home_team"],
+                    "start_time": meta["start_time"],
                     "category": category,
                     "description": desc,
                     "market_type": to_ascii(mk.get("type", "")),
@@ -2009,22 +2070,14 @@ def parse_pinnacle_nba_payload(
                 }
             )
         else:
-            away_name = ""
-            home_name = ""
-            for p in parts:
-                if not isinstance(p, Mapping):
-                    continue
-                if p.get("alignment") == "away":
-                    away_name = to_ascii(p.get("name", ""))
-                elif p.get("alignment") == "home":
-                    home_name = to_ascii(p.get("name", ""))
             game_markets.append(
                 {
-                    "matchup_id": int(mid),
-                    "away_team": normalize_nba_team(away_name),
-                    "home_team": normalize_nba_team(home_name),
-                    "away_name": away_name,
-                    "home_name": home_name,
+                    "matchup_id": mid_int,
+                    "away_team": meta["away_team"],
+                    "home_team": meta["home_team"],
+                    "away_name": meta["away_name"],
+                    "home_name": meta["home_name"],
+                    "start_time": meta["start_time"],
                     "market_type": to_ascii(mk.get("type", "")),
                     "period": mk.get("period"),
                     "is_alternate": bool(mk.get("isAlternate", False)),
@@ -2043,6 +2096,7 @@ def parse_pinnacle_nba_payload(
         "source": "pinnacle_arcadia_487",
         "fetched_at_utc": _utc_now_iso(),
         "matchups_count": len(matchups_raw),
+        "matchups": compact_matchups,
         "markets": game_markets,
         "player_props": player_props,
         "skipped_one_sided": skipped_one_sided,
