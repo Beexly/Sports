@@ -34,7 +34,7 @@ JARGON_PATTERNS = [
     re.compile(r"\bjev\b", re.IGNORECASE),
     re.compile(r"10,000\s+worlds", re.IGNORECASE),
     re.compile(r"log-?odds", re.IGNORECASE),
-    re.compile(r"\b(?:62-23-1|31-11|14-6|16-5|72\.9%)\b", re.IGNORECASE),
+    re.compile(r"\b(?:62-23-1|31-11|14-6|16-5|72\.9%)\b", re.IGNORECASE),  # voided_nov_5_batch - never cite
     re.compile(r"\bwin\s*rate\s*\d+(?:\.\d+)?%", re.IGNORECASE),
 ]
 

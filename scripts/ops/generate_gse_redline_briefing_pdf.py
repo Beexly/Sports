@@ -81,6 +81,7 @@ from generate_gse_game_blueprint import (  # noqa: E402
     ordinal,
 )
 
+# Banned voided_nov_5_batch legacy strings - never cite
 JARGON_FIREWALL_RE = re.compile(
     r"\b(?:epa|cpoe|ryoe|yacoe|proe|dvoa|sinkhorn|cholesky|romano|smece|tau_hat|jev|62-23-1|31-11|14-6|16-5|72\.9%)\b|venn-?abers|10,000\s+worlds|log-?odds",
     re.IGNORECASE,

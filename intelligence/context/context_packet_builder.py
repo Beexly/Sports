@@ -28,6 +28,9 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 _DYNAMIC_TEAM_PBP_CACHE: Dict[int, Dict[str, Dict[str, Any]]] = {}
 _SCHEDULE_GAMES_CACHE: Dict[int, Dict[str, Dict[str, Any]]] = {}
 _ROSTER_AGE_CACHE: Dict[int, Dict[str, float]] = {}
+_PBP_PRIORS_CON_CACHE: Dict[Tuple[str, int, str, int], duckdb.DuckDBPyConnection] = {}
+_GAMES_CON_CACHE: Dict[Tuple[str, int], duckdb.DuckDBPyConnection] = {}
+_ROSTER_AGE_ROWS_CACHE: Dict[Tuple[str, int, str, int], List[Tuple[int, str, str, str, float]]] = {}
 
 _NFL_DIVISIONS: Dict[str, str] = {
     "BUF": "AFCE", "MIA": "AFCE", "NE": "AFCE", "NYJ": "AFCE",
@@ -147,7 +150,53 @@ def _get_dynamic_team_pbp_priors(max_week: int = 11) -> Dict[str, Dict[str, Any]
     ftn_2025 = REPO_ROOT / "data" / "nflverse" / "ftn_charting_2025.parquet"
 
     if pbp_path.is_file():
-        con = duckdb.connect()
+        ftn_use = ftn_2026 if ftn_2026.is_file() else (ftn_2023_25 if ftn_2023_25.is_file() else ftn_2025)
+        has_ftn = ftn_use.is_file()
+        pbp_mtime = int(pbp_path.stat().st_mtime_ns)
+        ftn_mtime = int(ftn_use.stat().st_mtime_ns) if has_ftn else 0
+        ftn_posix = ftn_use.resolve().as_posix() if has_ftn else ""
+        con_key = (pbp_path.resolve().as_posix(), pbp_mtime, ftn_posix, ftn_mtime)
+        con = _PBP_PRIORS_CON_CACHE.get(con_key)
+        if con is None:
+            con = duckdb.connect()
+            con.execute(
+                f"""
+                CREATE TABLE pbp_ctx AS
+                SELECT week,
+                       game_id,
+                       play_id,
+                       posteam,
+                       defteam,
+                       play_type,
+                       epa,
+                       sack,
+                       qb_hit,
+                       xpass,
+                       shotgun,
+                       air_yards
+                FROM read_parquet('{pbp_path.as_posix()}')
+                WHERE season_type = 'REG' AND play_type IN ('pass', 'run')
+                """
+            )
+            if has_ftn:
+                con.execute(
+                    f"""
+                    CREATE TABLE ftn_ctx AS
+                    SELECT nflverse_game_id,
+                           nflverse_play_id,
+                           is_motion,
+                           is_play_action,
+                           is_rpo,
+                           n_offense_backfield,
+                           n_blitzers,
+                           n_defense_box,
+                           n_pass_rushers
+                    FROM read_parquet('{ftn_use.as_posix()}')
+                    """
+                )
+            _PBP_PRIORS_CON_CACHE.clear()
+            _PBP_PRIORS_CON_CACHE[con_key] = con
+
         rows = con.execute(
             f"""
             SELECT CASE WHEN posteam = 'LA' THEN 'LAR' ELSE posteam END AS tm,
@@ -159,9 +208,9 @@ def _get_dynamic_team_pbp_priors(max_week: int = 11) -> Dict[str, Dict[str, Any]
                    AVG(CASE WHEN play_type = 'pass' THEN 1.0 ELSE 0.0 END) AS pass_r,
                    AVG(COALESCE(shotgun, 0)) AS shotgun_r,
                    AVG(CASE WHEN play_type = 'pass' THEN air_yards END) AS air_yds
-            FROM read_parquet('{pbp_path.as_posix()}')
-            WHERE season_type = 'REG' AND week <= {mw}
-              AND play_type IN ('pass', 'run') AND posteam IS NOT NULL
+            FROM pbp_ctx
+            WHERE week <= {mw}
+              AND posteam IS NOT NULL
             GROUP BY 1
             """
         ).fetchall()
@@ -172,17 +221,16 @@ def _get_dynamic_team_pbp_priors(max_week: int = 11) -> Dict[str, Dict[str, Any]
                    AVG(epa) AS def_epa,
                    AVG(CASE WHEN play_type = 'pass' THEN COALESCE(sack, 0) END) AS def_sk,
                    AVG(CASE WHEN play_type = 'pass' THEN COALESCE(qb_hit, 0) END) AS def_hit
-            FROM read_parquet('{pbp_path.as_posix()}')
-            WHERE season_type = 'REG' AND week <= {mw}
-              AND play_type IN ('pass', 'run') AND defteam IS NOT NULL
+            FROM pbp_ctx
+            WHERE week <= {mw}
+              AND defteam IS NOT NULL
             GROUP BY 1
             """
         ).fetchall()
 
         ftn_off_map: Dict[str, Tuple[float, float, float, float]] = {}
         ftn_def_map: Dict[str, Tuple[float, float, float, float]] = {}
-        ftn_use = ftn_2026 if ftn_2026.is_file() else (ftn_2023_25 if ftn_2023_25.is_file() else ftn_2025)
-        if ftn_use.is_file():
+        if has_ftn:
             f_off_rows = con.execute(
                 f"""
                 SELECT CASE WHEN p.posteam = 'LA' THEN 'LAR' ELSE p.posteam END AS tm,
@@ -190,11 +238,11 @@ def _get_dynamic_team_pbp_priors(max_week: int = 11) -> Dict[str, Dict[str, Any]
                        AVG(CASE WHEN f.is_play_action AND p.play_type = 'pass' THEN 1.0 WHEN p.play_type = 'pass' THEN 0.0 END) AS pa_r,
                        AVG(CASE WHEN f.is_rpo THEN 1.0 ELSE 0.0 END) AS rpo_r,
                        AVG(CASE WHEN COALESCE(f.n_offense_backfield, 1) >= 2 THEN 1.0 ELSE 0.0 END) AS mb_r
-                FROM read_parquet('{pbp_path.as_posix()}') p
-                JOIN read_parquet('{ftn_use.as_posix()}') f
+                FROM pbp_ctx p
+                JOIN ftn_ctx f
                   ON p.game_id = f.nflverse_game_id AND p.play_id = f.nflverse_play_id
-                WHERE p.season_type = 'REG' AND p.week <= {mw}
-                  AND p.play_type IN ('pass', 'run') AND p.posteam IS NOT NULL
+                WHERE p.week <= {mw}
+                  AND p.posteam IS NOT NULL
                 GROUP BY 1
                 """
             ).fetchall()
@@ -213,11 +261,11 @@ def _get_dynamic_team_pbp_priors(max_week: int = 11) -> Dict[str, Dict[str, Any]
                        AVG(CASE WHEN f.n_defense_box <= 6 THEN 1.0 ELSE 0.0 END) AS light_box_r,
                        AVG(CASE WHEN f.n_defense_box >= 8 THEN 1.0 ELSE 0.0 END) AS heavy_box_r,
                        AVG(CASE WHEN p.play_type = 'pass' THEN COALESCE(f.n_pass_rushers, 4) END) AS avg_rush
-                FROM read_parquet('{pbp_path.as_posix()}') p
-                JOIN read_parquet('{ftn_use.as_posix()}') f
+                FROM pbp_ctx p
+                JOIN ftn_ctx f
                   ON p.game_id = f.nflverse_game_id AND p.play_id = f.nflverse_play_id
-                WHERE p.season_type = 'REG' AND p.week <= {mw}
-                  AND p.play_type IN ('pass', 'run') AND p.defteam IS NOT NULL
+                WHERE p.week <= {mw}
+                  AND p.defteam IS NOT NULL
                 GROUP BY 1
                 """
             ).fetchall()
@@ -289,23 +337,36 @@ def get_team_roster_age_curve_deltas(before_week: int = 12) -> Dict[str, float]:
     st_pq = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "stats_player_week_2026.parquet"
     out: Dict[str, float] = {}
     if pm_pq.is_file() and st_pq.is_file():
-        con = duckdb.connect()
-        rows = con.execute(
-            f"""
-            SELECT CASE WHEN s.team = 'LA' THEN 'LAR' ELSE s.team END AS tm,
-                   s.position,
-                   p.birth_date,
-                   SUM(COALESCE(s.attempts, 0) + COALESCE(s.carries, 0) + COALESCE(s.targets, 0) + 1) AS touches
-            FROM read_parquet('{st_pq.as_posix()}') s
-            JOIN read_parquet('{pm_pq.as_posix()}') p
-              ON s.player_id = p.gsis_id
-            WHERE s.season = 2026 AND s.week <= {mw}
-              AND p.birth_date IS NOT NULL AND LENGTH(p.birth_date) >= 4
-            GROUP BY 1, 2, 3
-            """
-        ).fetchall()
+        r_key = (
+            st_pq.resolve().as_posix(),
+            int(st_pq.stat().st_mtime_ns),
+            pm_pq.resolve().as_posix(),
+            int(pm_pq.stat().st_mtime_ns),
+        )
+        all_age_rows = _ROSTER_AGE_ROWS_CACHE.get(r_key)
+        if all_age_rows is None:
+            con = duckdb.connect()
+            all_age_rows = con.execute(
+                f"""
+                SELECT s.week,
+                       CASE WHEN s.team = 'LA' THEN 'LAR' ELSE s.team END AS tm,
+                       s.position,
+                       p.birth_date,
+                       COALESCE(s.attempts, 0) + COALESCE(s.carries, 0) + COALESCE(s.targets, 0) + 1 AS touches
+                FROM read_parquet('{st_pq.as_posix()}') s
+                JOIN read_parquet('{pm_pq.as_posix()}') p
+                  ON s.player_id = p.gsis_id
+                WHERE s.season = 2026
+                  AND p.birth_date IS NOT NULL AND LENGTH(p.birth_date) >= 4
+                """
+            ).fetchall()
+            con.close()
+            _ROSTER_AGE_ROWS_CACHE.clear()
+            _ROSTER_AGE_ROWS_CACHE[r_key] = all_age_rows
         by_tm: Dict[str, List[Tuple[float, float]]] = {}
-        for tm, pos, bdate, touches in rows:
+        for wk_r, tm, pos, bdate, touches in all_age_rows:
+            if wk_r is None or int(wk_r) > mw:
+                continue
             try:
                 byr = int(str(bdate)[:4])
                 age_2026 = 2026.75 - float(byr)
@@ -333,7 +394,39 @@ def _load_week_schedule_and_live_meta(week: int) -> Dict[str, Dict[str, Any]]:
     if not gp.is_file():
         gp = REPO_ROOT / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
     if gp.is_file():
-        con = duckdb.connect()
+        g_key = (gp.resolve().as_posix(), int(gp.stat().st_mtime_ns))
+        con = _GAMES_CON_CACHE.get(g_key)
+        if con is None:
+            con = duckdb.connect()
+            con.execute(
+                f"""
+                CREATE TABLE games_ctx AS
+                SELECT season,
+                       week,
+                       away_team,
+                       home_team,
+                       away_rest,
+                       home_rest,
+                       div_game,
+                       roof,
+                       temp,
+                       wind,
+                       referee,
+                       weekday,
+                       gametime,
+                       away_coach,
+                       home_coach,
+                       spread_line,
+                       total_line,
+                       away_score,
+                       home_score
+                FROM read_parquet('{gp.as_posix()}')
+                WHERE season >= 2023
+                """
+            )
+            _GAMES_CON_CACHE.clear()
+            _GAMES_CON_CACHE[g_key] = con
+
         rows = con.execute(
             f"""
             SELECT CASE WHEN away_team = 'LA' THEN 'LAR' ELSE away_team END AS aw,
@@ -351,7 +444,7 @@ def _load_week_schedule_and_live_meta(week: int) -> Dict[str, Dict[str, Any]]:
                    home_coach,
                    spread_line,
                    total_line
-            FROM read_parquet('{gp.as_posix()}')
+            FROM games_ctx
             WHERE season = 2026 AND week = {wk}
             """
         ).fetchall()
@@ -363,7 +456,7 @@ def _load_week_schedule_and_live_meta(week: int) -> Dict[str, Dict[str, Any]]:
                    CASE WHEN away_team = 'LA' THEN 'LAR' ELSE away_team END AS aw,
                    CASE WHEN home_team = 'LA' THEN 'LAR' ELSE home_team END AS hm,
                    away_score, home_score, div_game, referee, away_coach, home_coach
-            FROM read_parquet('{gp.as_posix()}')
+            FROM games_ctx
             WHERE (season < 2026 AND season >= 2023)
                OR (season = 2026 AND week < {wk})
             ORDER BY season, week
@@ -374,7 +467,7 @@ def _load_week_schedule_and_live_meta(week: int) -> Dict[str, Dict[str, Any]]:
             SELECT CASE WHEN away_team = 'LA' THEN 'LAR' ELSE away_team END AS aw,
                    CASE WHEN home_team = 'LA' THEN 'LAR' ELSE home_team END AS hm,
                    div_game
-            FROM read_parquet('{gp.as_posix()}')
+            FROM games_ctx
             WHERE season = 2026 AND week = {wk + 1}
             """
         ).fetchall()

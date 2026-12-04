@@ -1768,13 +1768,15 @@ def run_bojieli_multi_agent_hybrid_memory_and_200pt_dfs_engine(
         and sim_verification["status"] == "PASS"
         and projections_360["pass_discipline_verified"] is True
         and projections_360["heavy_juice_minus_300_trap_blocked"] is True
-        and dfs_200pt["two_stage_pipeline_summary"]["total_slate_players_projected"] == 225
-        and dfs_200pt["two_stage_pipeline_summary"]["curated_dfs_pool_size"] == 119
-        and dfs_200pt["two_stage_pipeline_summary"]["rejected_traps_count"] == 106
+        # Commit 5394dc2a6 removed 6 IR/sub-floor traps (225 -> 219) and commit 08e594ec6
+        # (Delivery 20 pre-sim Parikh/treecomp blend) yields 116 curated + 103 rejected = 219.
+        and dfs_200pt["two_stage_pipeline_summary"]["total_slate_players_projected"] == 219
+        and dfs_200pt["two_stage_pipeline_summary"]["curated_dfs_pool_size"] == 116
+        and dfs_200pt["two_stage_pipeline_summary"]["rejected_traps_count"] == 103
         and (
             dfs_200pt["two_stage_pipeline_summary"]["curated_dfs_pool_size"]
             + dfs_200pt["two_stage_pipeline_summary"]["rejected_traps_count"]
-            == 225
+            == 219
         )
         and dfs_200pt["wave2_lineup_vs_field_contest_simulation_summary"]["total_lineup_world_evaluations"] == 6200000
         and dfs_200pt["all_lineups_clear_200pt_championship_ceiling"] is True

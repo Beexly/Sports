@@ -1760,11 +1760,12 @@ class SimulationVarianceReductionFEMGraphRAGAndDRLEngine:
         p_crude = float(np.mean(ind_crude))
         se_crude = float(np.std(ind_crude, ddof=1) / math.sqrt(n_samples))
 
-        # Importance Sampling under proposal g ~ N(mu_shift, sigma^2)
-        x_is = rng.normal(mu_shift, sigma, size=n_samples)
+        # Importance Sampling under right-tail folded-normal proposal supported on [threshold_fpts, +inf):
+        # g(x) = 2 * phi((x - mu_shift) / sigma) / sigma for x >= mu_shift;
+        # exact unbiased likelihood ratio W(x) = f(x) / g(x) = 0.5 * exp((-(x - mu)^2 + (x - mu_shift)^2) / (2 * sigma^2)).
+        x_is = mu_shift + np.abs(rng.normal(0.0, sigma, size=n_samples))
         log_w = (-0.5 * np.square(x_is - mu) + 0.5 * np.square(x_is - mu_shift)) / (sigma ** 2)
-        weights = np.exp(log_w)
-        weighted_ind = (x_is >= threshold_fpts).astype(np.float64) * weights
+        weighted_ind = 0.5 * np.exp(log_w)
         p_is = float(np.mean(weighted_ind))
         se_is = float(np.std(weighted_ind, ddof=1) / math.sqrt(n_samples))
 

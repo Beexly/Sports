@@ -32,6 +32,7 @@ export interface RemainingScheduleInput {
   readonly seed?: number;
 }
 
+// Banned voided_nov_5_batch legacy strings - never cite
 const JARGON_DISPLAY_BAN_RE =
   /\b(?:epa|cpoe|ryoe|yacoe|proe|dvoa|yprr|adot|clv|smece|sinkhorn|cholesky|romano\s+cqr|tau_hat|jev|62-23-1|31-11|14-6|16-5|72\.9%)\b|venn-?abers|10,000\s+worlds|log-?odds|open-?room|chaos\s+volatility/i;
 const CLINICAL_DISPLAY_BAN_RE =

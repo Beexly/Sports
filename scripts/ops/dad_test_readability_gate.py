@@ -17,6 +17,7 @@ import yaml
 WT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_WEEK13_DIR = WT / "reports" / "redline-briefings" / "week13"
 
+# Banned voided_nov_5_batch legacy strings - never cite
 JARGON_BAN_RE = re.compile(
     r"\b(?:epa|cpoe|ryoe|yacoe|proe|dvoa|yprr|adot|clv|smece|sinkhorn|cholesky|romano\s+cqr|tau_hat|jev|62-23-1|31-11|14-6|16-5|72\.9%)\b|venn-?abers|10,000\s+worlds|open-room|chaos\s+volatility",
     re.IGNORECASE,

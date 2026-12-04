@@ -226,7 +226,55 @@ def resolve_causal_pbp_and_player_paths(repo_root: Path = REPO_ROOT) -> Dict[str
 # Finding 1: Special-Teams & Field-Position 1-Pass Trilogy
 # ---------------------------------------------------------------------------
 
-_F1_CACHE: Dict[Tuple[str, int], Dict[str, Any]] = {}
+_F1_CACHE: Dict[Tuple[str, int, int], Dict[str, Any]] = {}
+_F1_PBP_CON_CACHE: Dict[Tuple[str, int], duckdb.DuckDBPyConnection] = {}
+
+
+def _get_f1_pbp_con(pbp_path: Path) -> Tuple[duckdb.DuckDBPyConnection, int]:
+    """Return an mtime-keyed in-memory DuckDB connection holding minimal F1 PBP columns."""
+    pbp_posix = pbp_path.resolve().as_posix()
+    try:
+        mtime_ns = int(pbp_path.stat().st_mtime_ns)
+    except OSError:
+        mtime_ns = 0
+    cache_key = (pbp_posix, mtime_ns)
+    con = _F1_PBP_CON_CACHE.get(cache_key)
+    if con is None:
+        con = duckdb.connect()
+        con.execute(
+            f"""
+            CREATE TABLE pbp_f1 AS
+            SELECT season_type,
+                   week,
+                   down,
+                   ydstogo,
+                   yardline_100,
+                   ep,
+                   pass,
+                   rush,
+                   posteam,
+                   defteam,
+                   play_type,
+                   epa,
+                   special_teams_play,
+                   game_id,
+                   fixed_drive,
+                   play_id,
+                   punt_fair_catch,
+                   touchback,
+                   punt_blocked,
+                   punt_out_of_bounds,
+                   punt_downed,
+                   kickoff_fair_catch,
+                   kickoff_out_of_bounds,
+                   own_kickoff_recovery
+            FROM read_parquet('{pbp_posix}')
+            WHERE season_type = 'REG'
+            """
+        )
+        _F1_PBP_CON_CACHE.clear()
+        _F1_PBP_CON_CACHE[cache_key] = con
+    return con, mtime_ns
 
 
 def compute_special_teams_and_field_position_trilogy(
@@ -243,13 +291,11 @@ def compute_special_teams_and_field_position_trilogy(
       4. Computes `fair_catch_ep_delta` (punt/kickoff fair-catch or touchback vs live return EP delta).
     """
     mw = max(1, int(max_week))
-    ck = (str(repo_root), mw)
+    paths = resolve_causal_pbp_and_player_paths(repo_root)
+    con, pbp_mtime_ns = _get_f1_pbp_con(paths["pbp"])
+    ck = (str(repo_root), mw, pbp_mtime_ns)
     if ck in _F1_CACHE:
         return _F1_CACHE[ck]
-
-    paths = resolve_causal_pbp_and_player_paths(repo_root)
-    pbp_posix = paths["pbp"].as_posix()
-    con = duckdb.connect()
 
     # 1A. Empirical EP-by-own-yardline (1..99) on 1st & 10 plays, monotone smoothed via PAVA
     ep_rows = con.execute(
@@ -257,8 +303,8 @@ def compute_special_teams_and_field_position_trilogy(
         SELECT CAST(100 - ROUND(yardline_100) AS INTEGER) AS own_yl,
                COUNT(*) AS n_plays,
                AVG(ep) AS mean_ep
-        FROM read_parquet('{pbp_posix}')
-        WHERE season_type = 'REG' AND week <= {mw}
+        FROM pbp_f1
+        WHERE week <= {mw}
           AND down = 1 AND ydstogo = 10
           AND yardline_100 BETWEEN 1 AND 99
           AND ep IS NOT NULL AND (pass = 1 OR rush = 1)
@@ -316,16 +362,16 @@ def compute_special_teams_and_field_position_trilogy(
             SELECT posteam AS team,
                    play_type,
                    epa AS st_epa
-            FROM read_parquet('{pbp_posix}')
-            WHERE season_type = 'REG' AND week <= {mw}
+            FROM pbp_f1
+            WHERE week <= {mw}
               AND posteam IS NOT NULL AND defteam IS NOT NULL AND epa IS NOT NULL
               AND (special_teams_play = 1 OR play_type IN ('kickoff', 'punt', 'field_goal', 'extra_point'))
             UNION ALL
             SELECT defteam AS team,
                    play_type,
                    -epa AS st_epa
-            FROM read_parquet('{pbp_posix}')
-            WHERE season_type = 'REG' AND week <= {mw}
+            FROM pbp_f1
+            WHERE week <= {mw}
               AND posteam IS NOT NULL AND defteam IS NOT NULL AND epa IS NOT NULL
               AND (special_teams_play = 1 OR play_type IN ('kickoff', 'punt', 'field_goal', 'extra_point'))
         )
@@ -348,8 +394,8 @@ def compute_special_teams_and_field_position_trilogy(
                    posteam,
                    defteam,
                    FIRST(100.0 - yardline_100 ORDER BY play_id) AS start_own_yl
-            FROM read_parquet('{pbp_posix}')
-            WHERE season_type = 'REG' AND week <= {mw}
+            FROM pbp_f1
+            WHERE week <= {mw}
               AND posteam IS NOT NULL AND defteam IS NOT NULL
               AND fixed_drive IS NOT NULL AND yardline_100 BETWEEN 1 AND 99
               AND (pass = 1 OR rush = 1)
@@ -382,8 +428,8 @@ def compute_special_teams_and_field_position_trilogy(
                    'punt' AS phase,
                    CASE WHEN COALESCE(punt_fair_catch, 0) = 1 OR COALESCE(touchback, 0) = 1 THEN 1 ELSE 0 END AS is_fc_or_tb,
                    -epa AS recv_epa
-            FROM read_parquet('{pbp_posix}')
-            WHERE season_type = 'REG' AND week <= {mw}
+            FROM pbp_f1
+            WHERE week <= {mw}
               AND play_type = 'punt' AND defteam IS NOT NULL AND epa IS NOT NULL
               AND COALESCE(punt_blocked, 0) = 0 AND COALESCE(punt_out_of_bounds, 0) = 0 AND COALESCE(punt_downed, 0) = 0
             UNION ALL
@@ -391,8 +437,8 @@ def compute_special_teams_and_field_position_trilogy(
                    'kickoff' AS phase,
                    CASE WHEN COALESCE(kickoff_fair_catch, 0) = 1 OR COALESCE(touchback, 0) = 1 THEN 1 ELSE 0 END AS is_fc_or_tb,
                    epa AS recv_epa
-            FROM read_parquet('{pbp_posix}')
-            WHERE season_type = 'REG' AND week <= {mw}
+            FROM pbp_f1
+            WHERE week <= {mw}
               AND play_type = 'kickoff' AND posteam IS NOT NULL AND epa IS NOT NULL
               AND COALESCE(kickoff_out_of_bounds, 0) = 0 AND COALESCE(own_kickoff_recovery, 0) = 0
         )

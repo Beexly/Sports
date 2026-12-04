@@ -1394,8 +1394,16 @@ class HybridRFIDOpticalSkeletalFuser:
         )
 
 
+_STAGE2_JACOBIANS_CACHE: dict[str, float] | None = None
+_ELASTIC_PLAN_CACHE: Any = None
+_GATEWAY_PUB_CARD_CACHE: dict[str, Any] | None = None
+
+
 def verify_nonzero_stage2_jacobians() -> dict[str, float]:
     """Verify non-zero physical Stage-2 Jacobians and zero AP-06 public chalk gradient."""
+    global _STAGE2_JACOBIANS_CACHE
+    if _STAGE2_JACOBIANS_CACHE is not None:
+        return dict(_STAGE2_JACOBIANS_CACHE)
     smoother = StadiumEdgeRFIDSmoother()
     fuser = HybridRFIDOpticalSkeletalFuser()
 
@@ -1482,13 +1490,14 @@ def verify_nonzero_stage2_jacobians() -> dict[str, float]:
     if jac_chalk != 0.0:
         raise ChalkContaminationError("AP-06 violation: non-zero public chalk gradient.")
 
-    return {
+    _STAGE2_JACOBIANS_CACHE = {
         "d_epa_d_skeletal_reach": round(jac_reach, 6),
         "d_epa_d_pad_leverage": round(jac_pad, 6),
         "d_epa_d_epaulet_crossbody_yaw": round(jac_yaw, 6),
         "d_baxley_e_d_cervical_shear": round(jac_tbi, 6),
         "d_epa_d_public_chalk": round(jac_chalk, 6),
     }
+    return dict(_STAGE2_JACOBIANS_CACHE)
 
 
 _TRACKING_SURFACE = "src/gse_engine/tracking/aws_ngs_going_deep_gse_gsi_suite.py"
@@ -1604,7 +1613,7 @@ def evaluate_aws_ngs_going_deep_stage2_bridge(
     is_short_week: bool,
 ) -> dict[str, Any]:
     """Run cached AWS + NFL NGS Going Deep Stage-2 diagnostic bridge (live_stage2_weight=0.0)."""
-    global _DEFAULT_BRIDGE_ENGINE
+    global _DEFAULT_BRIDGE_ENGINE, _ELASTIC_PLAN_CACHE, _GATEWAY_PUB_CARD_CACHE
     key = (
         round(float(away_clean_epa), 4),
         round(float(home_clean_epa), 4),
@@ -1635,18 +1644,22 @@ def evaluate_aws_ngs_going_deep_stage2_bridge(
             skeletal_catch_radius_margin_m=0.28,
         )
     )
-    ctrl = ElasticWaveShardController()
-    plan = ctrl.compute_game_day_scaling(
-        events_per_sec_by_service={"java_ingest": 1600.0, "python_ml_75": 850.0, "node_api": 350.0},
-        p95_service_ms_by_service={"java_ingest": 12.0, "python_ml_75": 48.0, "node_api": 9.0},
-        pipeline_critical_stages=("java_ingest", "python_ml_75", "node_api"),
-    )
-    gw = ManagedPartnerAPIGateway()
-    gw.register_client("PUB_BRIDGE", "PUBLIC_TEASE", per_minute_quota=10)
-    pub_card = gw.serve_validated_payload(
-        "PUB_BRIDGE",
-        {"matchup": "STAGE2_DIAG", "conviction_score_0_100": 68.0, "vip_pick_side": "HIDDEN"},
-    )
+    if _ELASTIC_PLAN_CACHE is None:
+        ctrl = ElasticWaveShardController()
+        _ELASTIC_PLAN_CACHE = ctrl.compute_game_day_scaling(
+            events_per_sec_by_service={"java_ingest": 1600.0, "python_ml_75": 850.0, "node_api": 350.0},
+            p95_service_ms_by_service={"java_ingest": 12.0, "python_ml_75": 48.0, "node_api": 9.0},
+            pipeline_critical_stages=("java_ingest", "python_ml_75", "node_api"),
+        )
+    plan = _ELASTIC_PLAN_CACHE
+    if _GATEWAY_PUB_CARD_CACHE is None:
+        gw = ManagedPartnerAPIGateway()
+        gw.register_client("PUB_BRIDGE", "PUBLIC_TEASE", per_minute_quota=10)
+        _GATEWAY_PUB_CARD_CACHE = gw.serve_validated_payload(
+            "PUB_BRIDGE",
+            {"matchup": "STAGE2_DIAG", "conviction_score_0_100": 68.0, "vip_pick_side": "HIDDEN"},
+        )
+    pub_card = _GATEWAY_PUB_CARD_CACHE
     all_nz = (
         jac["d_epa_d_skeletal_reach"] > 0.0
         and jac["d_epa_d_pad_leverage"] > 0.0

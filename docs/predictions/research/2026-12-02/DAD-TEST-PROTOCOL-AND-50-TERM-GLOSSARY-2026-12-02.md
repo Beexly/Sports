@@ -106,7 +106,7 @@ Every term below is programmatically asserted by `packages/prediction-engine/src
 ## 5. Regulatory Red / Yellow / Green Compliance Matrix & Vale CI Enforcement
 
 - **Automated Configs:** `.vale.ini` + `docs/ops/vale-plain-language/GSEPlain/{NoJargon,NoToutHype,NoEmDash,ShortSentences}.yml` validated via `dad_test_readability_gate.py --check-vale`.
-- **RED (Hard Block in Generator & CI Gate):** Any tout hype (`guaranteed winner`, `72.9%`, `62-23-1`, `31-11`), leaked gated pick/spread recommendation, banned jargon (`EPA`, `CPOE`, `open-room`, `chaos volatility`, `Sinkhorn`), missing `Public matchup preview only` disclosure, missing `galaxysportsedge.com/packages` gate CTA, non-ASCII or em-dash characters, or CSS font `< 11.0px` / SVG `< 10.5px`.
+- **RED (Hard Block in Generator & CI Gate):** Any tout hype (`guaranteed winner`, `72.9%`, `62-23-1`, `31-11`; voided_nov_5_batch, never cite), leaked gated pick/spread recommendation, banned jargon (`EPA`, `CPOE`, `open-room`, `chaos volatility`, `Sinkhorn`), missing `Public matchup preview only` disclosure, missing `galaxysportsedge.com/packages` gate CTA, non-ASCII or em-dash characters, or CSS font `< 11.0px` / SVG `< 10.5px`.
 - **YELLOW (Editorial Warning):** Visible prose `> 750` words, average sentence length `> 20` words, or Flesch-Kincaid grade `> 9.5`.
 - **GREEN (Approved to Publish / Export):** All 14 Week 13 matchup guides currently measure **14/14 GREEN** (`0 RED`, `0 YELLOW`).
 

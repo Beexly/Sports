@@ -1399,9 +1399,32 @@ def construct_and_verify_200pt_dk_championship_portfolio(
         0.0,
         None,
     )
+    curated_mask = np.ones(len(hydrated_df), dtype=bool)
+    for idx_m, (_, row_m) in enumerate(hydrated_df.iterrows()):
+        nm_m = str(row_m.get("name", row_m.get("player", "")))
+        key_m = norm_key(nm_m)
+        pos_m = str(row_m.get("position", ""))
+        tm_m = str(row_m.get("team", ""))
+        proj_m = round(float(row_m["projection"]), 2)
+        if bool(row_m.get("is_sub_floor_trap", False)) or key_m in SUB_FLOOR_ROLE_TRAP_DENYLIST:
+            curated_mask[idx_m] = False
+        elif pos_m == "DST" and tm_m in BLOCKED_PUNT_DSTS_BY_TEAM:
+            curated_mask[idx_m] = False
+        elif pos_m == "QB" and proj_m < 14.5:
+            curated_mask[idx_m] = False
+        elif pos_m == "RB" and proj_m < 8.5 and key_m not in VERIFIED_VACATED_ROLE_CATALYSTS:
+            curated_mask[idx_m] = False
+        elif pos_m == "WR" and proj_m < 8.5 and key_m not in VERIFIED_VACATED_ROLE_CATALYSTS:
+            curated_mask[idx_m] = False
+        elif pos_m == "TE" and proj_m < 7.5 and key_m not in VERIFIED_VACATED_ROLE_CATALYSTS:
+            curated_mask[idx_m] = False
+        elif pos_m == "DST" and proj_m < 6.0:
+            curated_mask[idx_m] = False
+    milp_df = hydrated_df.loc[curated_mask].reset_index(drop=True)
+    milp_fpts_matrix = fpts_matrix[:, curated_mask]
     lineups = optimize_3_archetype_classic_portfolio(
-        hydrated_df,
-        fpts_matrix=fpts_matrix,
+        milp_df,
+        fpts_matrix=milp_fpts_matrix,
         num_lineups=3,
         salary_cap=50000.0,
     )

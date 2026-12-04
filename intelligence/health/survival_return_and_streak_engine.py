@@ -324,12 +324,34 @@ def compute_harrell_c_index_comparable_pairs(
 # ---------------------------------------------------------------------------
 
 
+def _precompute_cox_efron_groups(
+    x_mat: np.ndarray,
+    y_vec: np.ndarray,
+    d_vec: np.ndarray,
+) -> Tuple[float, List[Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]]]:
+    """Precompute risk/tie index groups and constants for Efron (1977) Cox partial likelihood."""
+    event_times = np.unique(y_vec[d_vec == 1])
+    groups: List[Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = []
+    for t_val in event_times:
+        risk_idx = np.flatnonzero(y_vec >= t_val)
+        tie_idx = np.flatnonzero((y_vec == t_val) & (d_vec == 1))
+        m_ties = int(tie_idx.size)
+        if m_ties == 0:
+            continue
+        x_tie_sum = np.sum(x_mat[tie_idx], axis=0)
+        fracs = np.arange(m_ties, dtype=np.float64) / float(m_ties)
+        groups.append((risk_idx, tie_idx, x_tie_sum, fracs))
+    n_events = max(1.0, float(np.sum(d_vec == 1)))
+    return n_events, groups
+
+
 def _cox_efron_neg_log_pl_and_grad(
     beta: np.ndarray,
     x_mat: np.ndarray,
     y_vec: np.ndarray,
     d_vec: np.ndarray,
     l2_lambda: float,
+    precomputed: Optional[Tuple[float, List[Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]]]] = None,
 ) -> Tuple[float, np.ndarray]:
     """
     Exact Efron (1977) tied negative log partial likelihood + L2 ridge penalty and gradient.
@@ -338,34 +360,31 @@ def _cox_efron_neg_log_pl_and_grad(
     lin = np.clip(x_mat @ beta, -20.0, 20.0)
     exp_lin = np.exp(lin)
 
-    event_times = np.unique(y_vec[d_vec == 1])
+    if precomputed is None:
+        n_events, groups = _precompute_cox_efron_groups(x_mat, y_vec, d_vec)
+    else:
+        n_events, groups = precomputed
+
     log_pl = 0.0
     grad_pl = np.zeros(p, dtype=np.float64)
 
-    for t_val in event_times:
-        risk_mask = y_vec >= t_val
-        tie_mask = (y_vec == t_val) & (d_vec == 1)
-        m_ties = int(np.sum(tie_mask))
-        if m_ties == 0:
-            continue
+    for risk_idx, tie_idx, x_tie_sum, fracs in groups:
+        exp_risk = exp_lin[risk_idx]
+        s0_risk = float(np.sum(exp_risk))
+        s1_risk = x_mat[risk_idx].T @ exp_risk
 
-        s0_risk = float(np.sum(exp_lin[risk_mask]))
-        s1_risk = np.sum(x_mat[risk_mask] * exp_lin[risk_mask, None], axis=0)
+        exp_tie = exp_lin[tie_idx]
+        s0_tie = float(np.sum(exp_tie))
+        s1_tie = x_mat[tie_idx].T @ exp_tie
 
-        s0_tie = float(np.sum(exp_lin[tie_mask]))
-        s1_tie = np.sum(x_mat[tie_mask] * exp_lin[tie_mask, None], axis=0)
+        log_pl += float(np.sum(lin[tie_idx]))
+        grad_pl += x_tie_sum
 
-        log_pl += float(np.sum(lin[tie_mask]))
-        grad_pl += np.sum(x_mat[tie_mask], axis=0)
+        denoms = np.maximum(1e-12, s0_risk - fracs * s0_tie)
+        log_pl -= float(np.sum(np.log(denoms)))
+        inv_denoms = 1.0 / denoms
+        grad_pl -= float(np.sum(inv_denoms)) * s1_risk - float(np.sum(fracs * inv_denoms)) * s1_tie
 
-        for l_idx in range(m_ties):
-            frac = float(l_idx) / float(m_ties)
-            denom = max(1e-12, s0_risk - frac * s0_tie)
-            num_vec = s1_risk - frac * s1_tie
-            log_pl -= math.log(denom)
-            grad_pl -= num_vec / denom
-
-    n_events = max(1.0, float(np.sum(d_vec == 1)))
     neg_ll = -log_pl / n_events + 0.5 * l2_lambda * float(np.sum(beta ** 2))
     grad = -grad_pl / n_events + l2_lambda * beta
     return float(neg_ll), grad
@@ -426,53 +445,77 @@ def fit_penalized_cox_efron(
     else:
         cutpoints[-1] = float(np.max(comp_end)) + 1.0
 
+    prepared_folds = []
+    for b_idx in range(len(cutpoints) - 1):
+        val_start_t = cutpoints[b_idx]
+        val_end_t = cutpoints[b_idx + 1]
+        # Strict causal non-overlapping spell split:
+        # Every training spell finished BEFORE val_start_t (`comp_end < val_start_t`)!
+        tr = comp_end < val_start_t
+        va = (comp_start >= val_start_t) & (comp_start < val_end_t)
+        if int(np.sum(d_vec[tr] == 1)) < 2 or int(np.sum(va)) < 2:
+            continue
+        # Right-censor any validation spell still ongoing at val_end_t so zero future info enters val!
+        va_max_dur = np.maximum(1.0, val_end_t - comp_start[va])
+        y_va = np.minimum(y_vec[va], va_max_dur)
+        d_va = np.where(comp_end[va] <= val_end_t, d_vec[va], 0).astype(np.int32)
+        if int(np.sum(d_va == 1)) < 1:
+            continue
+
+        # Strictly in-fold standardization using ONLY training-fold mean and std!
+        mu_tr = np.mean(x_arr[tr], axis=0)
+        sd_tr = np.std(x_arr[tr], axis=0)
+        sd_tr_safe = np.where(sd_tr > 1e-8, sd_tr, 1.0)
+        x_tr_std = (x_arr[tr] - mu_tr) / sd_tr_safe
+        x_va_std = (x_arr[va] - mu_tr) / sd_tr_safe
+        y_tr = y_vec[tr]
+        d_tr = d_vec[tr]
+        pre_tr = _precompute_cox_efron_groups(x_tr_std, y_tr, d_tr)
+        x_trva = np.vstack([x_tr_std, x_va_std])
+        y_trva = np.concatenate([y_tr, y_va])
+        d_trva = np.concatenate([d_tr, d_va])
+        pre_trva = _precompute_cox_efron_groups(x_trva, y_trva, d_trva)
+        n_ev_tr = pre_tr[0]
+        n_ev_va = max(1.0, float(np.sum(d_va == 1)))
+        prepared_folds.append(
+            (x_tr_std, y_tr, d_tr, pre_tr, x_trva, y_trva, d_trva, pre_trva, n_ev_tr, n_ev_va)
+        )
+
     cv_means: List[float] = []
     cv_ses: List[float] = []
-    valid_folds_used = 0
+    valid_folds_used = len(prepared_folds)
     for lam in lambda_grid:
         fold_losses: List[float] = []
-        for b_idx in range(len(cutpoints) - 1):
-            val_start_t = cutpoints[b_idx]
-            val_end_t = cutpoints[b_idx + 1]
-            # Strict causal non-overlapping spell split:
-            # Every training spell finished BEFORE val_start_t (`comp_end < val_start_t`)!
-            tr = comp_end < val_start_t
-            va = (comp_start >= val_start_t) & (comp_start < val_end_t)
-            if int(np.sum(d_vec[tr] == 1)) < 2 or int(np.sum(va)) < 2:
-                continue
-            # Right-censor any validation spell still ongoing at val_end_t so zero future info enters val!
-            va_max_dur = np.maximum(1.0, val_end_t - comp_start[va])
-            y_va = np.minimum(y_vec[va], va_max_dur)
-            d_va = np.where(comp_end[va] <= val_end_t, d_vec[va], 0).astype(np.int32)
-            if int(np.sum(d_va == 1)) < 1:
-                continue
-
-            # Strictly in-fold standardization using ONLY training-fold mean and std!
-            mu_tr = np.mean(x_arr[tr], axis=0)
-            sd_tr = np.std(x_arr[tr], axis=0)
-            sd_tr_safe = np.where(sd_tr > 1e-8, sd_tr, 1.0)
-            x_tr_std = (x_arr[tr] - mu_tr) / sd_tr_safe
-            x_va_std = (x_arr[va] - mu_tr) / sd_tr_safe
-
+        for (
+            x_tr_std,
+            y_tr,
+            d_tr,
+            pre_tr,
+            x_trva,
+            y_trva,
+            d_trva,
+            pre_trva,
+            n_ev_tr,
+            n_ev_va,
+        ) in prepared_folds:
             res_f = optimize.minimize(
-                fun=lambda b: _cox_efron_neg_log_pl_and_grad(b, x_tr_std, y_vec[tr], d_vec[tr], lam),
+                fun=lambda b, xm=x_tr_std, yv=y_tr, dv=d_tr, pr=pre_tr, lv=lam: _cox_efron_neg_log_pl_and_grad(
+                    b, xm, yv, dv, lv, precomputed=pr
+                ),
                 x0=np.zeros(p, dtype=np.float64),
                 jac=True,
                 method="L-BFGS-B",
             )
             # Verweij & Van Houwelingen cross-validated partial-likelihood deviance on (tr U va) minus tr
-            x_trva = np.vstack([x_tr_std, x_va_std])
-            y_trva = np.concatenate([y_vec[tr], y_va])
-            d_trva = np.concatenate([d_vec[tr], d_va])
-            ll_trva, _ = _cox_efron_neg_log_pl_and_grad(res_f.x, x_trva, y_trva, d_trva, 0.0)
-            ll_tr, _ = _cox_efron_neg_log_pl_and_grad(res_f.x, x_tr_std, y_vec[tr], d_vec[tr], 0.0)
-            n_ev_tr = float(np.sum(d_vec[tr] == 1))
-            n_ev_va = max(1.0, float(np.sum(d_va == 1)))
+            ll_trva, _ = _cox_efron_neg_log_pl_and_grad(
+                res_f.x, x_trva, y_trva, d_trva, 0.0, precomputed=pre_trva
+            )
+            ll_tr, _ = _cox_efron_neg_log_pl_and_grad(
+                res_f.x, x_tr_std, y_tr, d_tr, 0.0, precomputed=pre_tr
+            )
             n_ev_trva = n_ev_tr + n_ev_va
             val_dev = (ll_trva * n_ev_trva - ll_tr * n_ev_tr) / n_ev_va
             fold_losses.append(float(val_dev))
-        if lam == lambda_grid[0]:
-            valid_folds_used = len(fold_losses)
         if fold_losses:
             cv_means.append(float(np.mean(fold_losses)))
             cv_ses.append(
@@ -497,9 +540,12 @@ def fit_penalized_cox_efron(
     col_sds = np.std(x_arr, axis=0)
     col_sds_safe = np.where(col_sds > 1e-8, col_sds, 1.0)
     x_std = (x_arr - col_means) / col_sds_safe
+    pre_full = _precompute_cox_efron_groups(x_std, y_vec, d_vec)
 
     res_full = optimize.minimize(
-        fun=lambda b: _cox_efron_neg_log_pl_and_grad(b, x_std, y_vec, d_vec, chosen_lambda),
+        fun=lambda b: _cox_efron_neg_log_pl_and_grad(
+            b, x_std, y_vec, d_vec, chosen_lambda, precomputed=pre_full
+        ),
         x0=np.zeros(p, dtype=np.float64),
         jac=True,
         method="L-BFGS-B",
@@ -509,13 +555,17 @@ def fit_penalized_cox_efron(
 
     # Numerical observed Fisher information Hessian for SEs (CASI Ch. 4.3)
     eps = 1e-4
-    n_ev_tot = max(1.0, float(np.sum(d_vec == 1)))
+    n_ev_tot = pre_full[0]
     hess = np.zeros((p, p), dtype=np.float64)
     for j in range(p):
         step = np.zeros(p, dtype=np.float64)
         step[j] = eps
-        _, g_plus = _cox_efron_neg_log_pl_and_grad(beta_std + step, x_std, y_vec, d_vec, chosen_lambda)
-        _, g_minus = _cox_efron_neg_log_pl_and_grad(beta_std - step, x_std, y_vec, d_vec, chosen_lambda)
+        _, g_plus = _cox_efron_neg_log_pl_and_grad(
+            beta_std + step, x_std, y_vec, d_vec, chosen_lambda, precomputed=pre_full
+        )
+        _, g_minus = _cox_efron_neg_log_pl_and_grad(
+            beta_std - step, x_std, y_vec, d_vec, chosen_lambda, precomputed=pre_full
+        )
         hess[:, j] = ((g_plus - g_minus) / (2.0 * eps)) * n_ev_tot
     cov_std = np.linalg.pinv(hess + np.eye(p) * 1e-6)
     se_std = np.sqrt(np.maximum(1e-12, np.diag(cov_std)))
@@ -667,6 +717,10 @@ def fit_cubic_linear_spline_logit_hazard(
 # ---------------------------------------------------------------------------
 
 
+_CHURN_TEMPLATE_CACHE: Dict[Tuple[int, int], Dict[str, Any]] = {}
+_PARQUET_DF_CACHE: Dict[Tuple[str, int, int, str], List[Tuple[Any, ...]]] = {}
+
+
 def fit_call_center_churn_template(seed: int = 20261129, n_callers: int = 400) -> Dict[str, Any]:
     """
     ISLR 2e Sec. 11.8.3 Call Center Lab worked template for GSE subscriber churn:
@@ -675,6 +729,10 @@ def fit_call_center_churn_template(seed: int = 20261129, n_callers: int = 400) -
     queue load (`Operators`), time-of-day window (`Morning`, `Afternoon`), and
     engagement usage rate.
     """
+    cache_key = (int(seed), int(n_callers))
+    cached = _CHURN_TEMPLATE_CACHE.get(cache_key)
+    if cached is not None:
+        return dict(cached)
     rng = np.random.default_rng(seed)
     operators = rng.integers(5, 16, size=n_callers).astype(np.float64)
     morning = rng.binomial(1, 0.35, size=n_callers).astype(np.float64)
@@ -704,7 +762,7 @@ def fit_call_center_churn_template(seed: int = 20261129, n_callers: int = 400) -
         start_times=arrival_t,
         end_times=end_t,
     )
-    return {
+    out = {
         "template": "ISLR_2e_Sec_11_8_3_Call_Center_Censored_Churn",
         "n_subjects": n_callers,
         "n_events": km["n_events"],
@@ -712,6 +770,8 @@ def fit_call_center_churn_template(seed: int = 20261129, n_callers: int = 400) -
         "c_index_comparable_pairs": cox["c_index_comparable_pairs"],
         "cox_coefficients": cox["coefficients"],
     }
+    _CHURN_TEMPLATE_CACHE[cache_key] = dict(out)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -737,8 +797,10 @@ def extract_2026_nfl_injury_return_spells(
     snap_fallback = repo_root / "data" / "nflverse" / "snap_counts_2026.parquet"
 
     if inj_path.is_file():
+        inj_src_path = inj_path
         inj_scan = f"read_parquet('{inj_path.as_posix()}')"
     elif inj_csv_fallback.is_file():
+        inj_src_path = inj_csv_fallback
         inj_scan = f"read_csv_auto('{inj_csv_fallback.as_posix()}', header=true)"
     else:
         raise FileNotFoundError(f"Missing both {inj_path} and fallback {inj_csv_fallback}")
@@ -746,28 +808,39 @@ def extract_2026_nfl_injury_return_spells(
     if not snap_path.is_file() and snap_fallback.is_file():
         snap_path = snap_fallback
 
-    con = duckdb.connect()
-    inj_rows = con.execute(
-        f"""
-        SELECT team, week, gsis_id, full_name, position,
-               COALESCE(report_primary_injury, practice_primary_injury, '') AS primary_injury,
-               COALESCE(report_status, '') AS report_status,
-               COALESCE(practice_status, '') AS practice_status
-        FROM {inj_scan}
-        WHERE season = 2026 AND week <= {mw + 1}
-        ORDER BY week, team, full_name
-        """
-    ).fetchall()
-
-    snap_rows = con.execute(
-        f"""
-        SELECT team, week, player, position,
-               COALESCE(offense_snaps, 0) + COALESCE(defense_snaps, 0) + COALESCE(st_snaps, 0) AS total_snaps,
-               GREATEST(COALESCE(offense_pct, 0.0), COALESCE(defense_pct, 0.0), COALESCE(st_pct, 0.0)) AS max_pct
-        FROM read_parquet('{snap_path.as_posix()}')
-        WHERE season = 2026 AND week <= {mw}
-        """
-    ).fetchall()
+    inj_key = (str(inj_src_path.resolve()), int(inj_src_path.stat().st_mtime_ns), "inj_all_2026")
+    snap_key = (str(snap_path.resolve()), int(snap_path.stat().st_mtime_ns), "snap_all_2026")
+    all_inj_rows = _PARQUET_DF_CACHE.get(inj_key)
+    all_snap_rows = _PARQUET_DF_CACHE.get(snap_key)
+    if all_inj_rows is None or all_snap_rows is None:
+        con = duckdb.connect()
+        if all_inj_rows is None:
+            all_inj_rows = con.execute(
+                f"""
+                SELECT team, week, gsis_id, full_name, position,
+                       COALESCE(report_primary_injury, practice_primary_injury, '') AS primary_injury,
+                       COALESCE(report_status, '') AS report_status,
+                       COALESCE(practice_status, '') AS practice_status
+                FROM {inj_scan}
+                WHERE season = 2026
+                ORDER BY week, team, full_name
+                """
+            ).fetchall()
+            _PARQUET_DF_CACHE[inj_key] = all_inj_rows
+        if all_snap_rows is None:
+            all_snap_rows = con.execute(
+                f"""
+                SELECT team, week, player, position,
+                       COALESCE(offense_snaps, 0) + COALESCE(defense_snaps, 0) + COALESCE(st_snaps, 0) AS total_snaps,
+                       GREATEST(COALESCE(offense_pct, 0.0), COALESCE(defense_pct, 0.0), COALESCE(st_pct, 0.0)) AS max_pct
+                FROM read_parquet('{snap_path.as_posix()}')
+                WHERE season = 2026
+                """
+            ).fetchall()
+            _PARQUET_DF_CACHE[snap_key] = all_snap_rows
+        con.close()
+    inj_rows = [r for r in all_inj_rows if r[1] is not None and int(r[1]) <= mw + 1]
+    snap_rows = [r for r in all_snap_rows if r[1] is not None and int(r[1]) <= mw]
 
     snaps_by_player_week: Dict[Tuple[str, str, int], Tuple[int, float]] = {}
     prior_snaps_by_player: Dict[Tuple[str, str], List[Tuple[int, float]]] = {}
@@ -950,17 +1023,22 @@ def extract_team_win_streak_survival_spells(
             games_path = games_fallback
         elif sched_fallback.is_file():
             games_path = sched_fallback
-    con = duckdb.connect()
-    rows = con.execute(
-        f"""
-        SELECT season, week, away_team, home_team, away_score, home_score
-        FROM read_parquet('{games_path.as_posix()}')
-        WHERE season >= 2024
-          AND (season < 2026 OR week <= {int(max_week)})
-          AND home_score IS NOT NULL AND away_score IS NOT NULL
-        ORDER BY season, week, game_id
-        """
-    ).fetchall()
+    games_key = (str(games_path.resolve()), int(games_path.stat().st_mtime_ns), int(max_week), "games")
+    rows = _PARQUET_DF_CACHE.get(games_key)
+    if rows is None:
+        con = duckdb.connect()
+        rows = con.execute(
+            f"""
+            SELECT season, week, away_team, home_team, away_score, home_score
+            FROM read_parquet('{games_path.as_posix()}')
+            WHERE season >= 2024
+              AND (season < 2026 OR week <= {int(max_week)})
+              AND home_score IS NOT NULL AND away_score IS NOT NULL
+            ORDER BY season, week, game_id
+            """
+        ).fetchall()
+        con.close()
+        _PARQUET_DF_CACHE[games_key] = rows
 
     streaks_by_team: Dict[Tuple[int, str], int] = {}
     durations: List[float] = []

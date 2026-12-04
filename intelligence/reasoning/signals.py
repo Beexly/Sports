@@ -1190,6 +1190,9 @@ def signals_from_action_network(
     return out
 
 
+_INJURY_PARQUET_ROWS_CACHE: dict[tuple[str, int, int, int], list[tuple[Any, ...]]] = {}
+
+
 def signals_from_firecrawl_injuries(
     path: str | Path | None = None,
     hypotheses: dict[str, str] | None = None,
@@ -1275,17 +1278,24 @@ def signals_from_firecrawl_injuries(
         else (REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "injuries_2026.parquet")
     )
     inj_csv = REPO_ROOT / "data" / "nflverse" / "injuries_2026.csv"
-    con = duckdb.connect()
     if inj_pq.is_file():
-        rows = con.execute(
-            f"""
-            SELECT team, week, position, full_name, report_status, practice_status, report_primary_injury
-            FROM read_parquet('{inj_pq.as_posix()}')
-            WHERE season = {int(season)} AND week = {int(week)}
-            """
-        ).fetchall()
+        inj_stat = inj_pq.stat()
+        cache_key = (str(inj_pq.resolve()), int(inj_stat.st_mtime_ns), int(season), int(week))
+        rows = _INJURY_PARQUET_ROWS_CACHE.get(cache_key)
+        if rows is None:
+            con = duckdb.connect()
+            rows = con.execute(
+                f"""
+                SELECT team, week, position, full_name, report_status, practice_status, report_primary_injury
+                FROM read_parquet('{inj_pq.as_posix()}')
+                WHERE season = {int(season)} AND week = {int(week)}
+                """
+            ).fetchall()
+            con.close()
+            _INJURY_PARQUET_ROWS_CACHE[cache_key] = rows
         src_pq = str(inj_pq.relative_to(REPO_ROOT)) if inj_pq.is_relative_to(REPO_ROOT) else str(inj_pq)
     elif inj_csv.is_file():
+        con = duckdb.connect()
         rows = con.execute(
             f"""
             SELECT team, week, position, full_name, report_status, practice_status, report_primary_injury
@@ -1293,6 +1303,7 @@ def signals_from_firecrawl_injuries(
             WHERE season = {int(season)} AND week = {int(week)}
             """
         ).fetchall()
+        con.close()
         src_pq = str(inj_csv.relative_to(REPO_ROOT))
     else:
         return out

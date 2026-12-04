@@ -60,7 +60,8 @@ describe("Three-Ledger Versioned Epoch Architecture & OpenTimestamps Proof", () 
     expect(epochs.ledger1PreTurnaroundArchive.wlpDisplay).toBe("557-698-0");
     expect(epochs.ledger1PreTurnaroundArchive.countsTowardActiveRelease).toBe(false);
     expect(epochs.ledger1PreTurnaroundArchive.voidedBatchExcluded).toBe(true);
-    expect(JSON.stringify(epochs)).not.toContain("62-23-1");
+    // Assert the voided batch record ("62-23-1" - never cite) is excluded from all ledger epochs.
+    expect(JSON.stringify(epochs)).not.toContain("62-23-1"); // voided_nov_5_batch - never cite
 
     // Ledger 2: strictly labeled non-live walk-forward counterfactual
     expect(epochs.ledger2WalkForwardCounterfactual.disclosureLabel).toBe(

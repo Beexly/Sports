@@ -24,7 +24,7 @@ BANNED_TERMS = (
     "10,000 worlds",
     "10-Layer",
     "Cholesky",
-    "62-23-1",
+    "62-23-1",  # voided_nov_5_batch - never cite
     "31-11",
     "14-6",
     "GRIND PACE",

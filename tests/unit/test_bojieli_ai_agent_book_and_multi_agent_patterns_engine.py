@@ -359,10 +359,12 @@ def test_end_to_end_two_wave_projections_and_200pt_dfs_workflow(full_engine_rece
     assert summary["l26_market_entered_last_weight_le_0_08"] is True
     assert summary["heavy_juice_minus_300_trap_blocked"] is True
     assert summary["pass_discipline_verified"] is True
-    assert summary["wave1_total_slate_players_projected"] == 225
-    assert summary["wave1_curated_dfs_pool_size"] == 119
-    assert summary["wave1_rejected_traps_count"] == 106
-    assert summary["wave1_curated_dfs_pool_size"] + summary["wave1_rejected_traps_count"] == 225
+    # Commit 5394dc2a6 removed 6 IR/sub-floor traps (225 -> 219) and commit 08e594ec6
+    # (Delivery 20 pre-sim Parikh/treecomp blend) yields 116 curated + 103 rejected = 219.
+    assert summary["wave1_total_slate_players_projected"] == 219
+    assert summary["wave1_curated_dfs_pool_size"] == 116
+    assert summary["wave1_rejected_traps_count"] == 103
+    assert summary["wave1_curated_dfs_pool_size"] + summary["wave1_rejected_traps_count"] == 219
     assert summary["wave2_total_lineup_world_evaluations"] == 6200000
     assert summary["all_3_lineups_clear_200pt_championship_target"] is True
     assert summary["max_cvar_099_championship_dk_pts"] >= 200.0
@@ -383,7 +385,7 @@ def test_end_to_end_two_wave_projections_and_200pt_dfs_workflow(full_engine_rece
     assert second_run["digest_sha256"] == full_engine_receipt["digest_sha256"]
     assert (
         second_run["gse_two_wave_projections_and_200pt_dfs_summary"]["wave1_curated_dfs_pool_size"]
-        == 119
+        == 116
     )
     assert (
         second_run["gse_two_wave_projections_and_200pt_dfs_summary"]["max_cvar_099_championship_dk_pts"]

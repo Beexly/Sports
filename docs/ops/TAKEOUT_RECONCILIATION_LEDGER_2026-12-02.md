@@ -4,7 +4,7 @@ Relevant Gemini/NotebookLM files scanned with GSE/GSI hits: **20**
 
 ## Contradiction & Canonical Truth Policy
 - Canonical `v5.6` (`shadow4_logit_equal` `0.216947`, `Barber NexCP`, `Student-t SGP copula`, `SAVI` drift) and `00-TRUTH-FILE` override any older experimental ledger or draft claim found in Takeout conversations.
-- Superseded legacy banners (`16-5`, `62-23-1`, `31-11`, `14-6`) remain strictly voided.
+- Superseded legacy banners (`16-5`, `62-23-1`, `31-11`, `14-6`) remain strictly voided (voided_nov_5_batch; never cite).
 
 ## Reconciled Artifacts & Highlights
 ### `Takeout/NotebookLM/GSE updates/GSE updates metadata.json` (236 B)

@@ -255,7 +255,7 @@ def test_vector2_content_pack_4_lineups_and_json_packets_match_real_dk_csv(
                 f"Team mismatch for {p_name}: {team} != {csv_rec['team']}"
             )
             # Frozen Nov 7 Week-9 pack predated Malik Davis's Nov 8 IR placement.
-            assert norm_key(p_name) not in (SUB_FLOOR_ROLE_TRAP_DENYLIST - {"malik davis"}), (
+            assert norm_key(p_name) not in (set(SUB_FLOOR_ROLE_TRAP_DENYLIST) - {"malik davis"}), (
                 f"Sub-floor trap {p_name} in Lineup {idx + 1}"
             )
             if pos == "DST":
