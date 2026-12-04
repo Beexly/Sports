@@ -1,0 +1,323 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import rawSnapshot from "@/lib/nfl-analytics/props-hit-rates-snapshot.json";
+import type {
+  PropHitRateRow,
+  PropMarketType,
+  PropsHitRatesSnapshot,
+} from "@/lib/nfl-analytics/types";
+
+const SNAPSHOT = rawSnapshot as PropsHitRatesSnapshot;
+
+type SideFilter = "BOTH" | "OVER" | "UNDER";
+type SortKey = "ev" | "l5" | "season" | "edge";
+
+function SeasonSvgRing({ rate }: { rate: number }) {
+  const r = 16;
+  const c = 2 * Math.PI * r;
+  const clamped = Math.max(0, Math.min(100, rate));
+  const strokeLen = (clamped / 100) * c;
+  const color = clamped >= 65 ? "#34D399" : clamped >= 45 ? "#FF4D2E" : "#FB7185";
+
+  return (
+    <div className="inline-flex items-center gap-2">
+      <svg viewBox="0 0 40 40" className="h-10 w-10 -rotate-90" role="img" aria-label={`Season rate ${clamped.toFixed(0)}%`}>
+        <circle cx="20" cy="20" r={r} fill="none" stroke="#191C23" strokeWidth="4" />
+        <circle
+          cx="20"
+          cy="20"
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth="4"
+          strokeDasharray={`${strokeLen} ${c - strokeLen}`}
+          strokeLinecap="round"
+        />
+      </svg>
+      <span className="font-mono text-xs font-semibold text-[#EDE8E0]">
+        {clamped.toFixed(0)}%
+      </span>
+    </div>
+  );
+}
+
+function HitRateBar({ hits, games, rate, label }: { hits: number; games: number; rate: number; label: string }) {
+  const clamped = Math.max(0, Math.min(100, rate));
+  const barClass =
+    clamped >= 70 ? "bg-verify" : clamped >= 50 ? "bg-[#FF4D2E]" : "bg-alert";
+
+  return (
+    <div className="min-w-[92px]">
+      <div className="flex items-center justify-between font-mono text-[10px] text-[#C4BFB6]">
+        <span>{label}</span>
+        <span className="font-semibold text-[#EDE8E0]">
+          {hits}/{games} ({clamped.toFixed(0)}%)
+        </span>
+      </div>
+      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#191C23]">
+        <div className={`h-full rounded-full ${barClass}`} style={{ width: `${clamped}%` }} />
+      </div>
+    </div>
+  );
+}
+
+export function PropsHitRateBoard({
+  snapshot = SNAPSHOT,
+}: {
+  snapshot?: PropsHitRatesSnapshot;
+}) {
+  const [propFilter, setPropFilter] = useState<"ALL" | PropMarketType>("ALL");
+  const [bookFilter, setBookFilter] = useState<string>("ALL");
+  const [sideFilter, setSideFilter] = useState<SideFilter>("BOTH");
+  const [teamFilter, setTeamFilter] = useState<string>("ALL");
+  const [sortBy, setSortBy] = useState<SortKey>("ev");
+  const [search, setSearch] = useState<string>("");
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return snapshot.rows
+      .filter((r) => {
+        if (propFilter !== "ALL" && r.propType !== propFilter) return false;
+        if (bookFilter !== "ALL" && r.book !== bookFilter) return false;
+        if (sideFilter !== "BOTH" && r.recommendedSide !== sideFilter) return false;
+        if (teamFilter !== "ALL" && r.team !== teamFilter) return false;
+        if (q && !r.name.toLowerCase().includes(q) && !r.matchup.toLowerCase().includes(q)) {
+          return false;
+        }
+        return true;
+      })
+      .sort((a: PropHitRateRow, b: PropHitRateRow) => {
+        if (sortBy === "l5") return b.l5Rate - a.l5Rate || b.evPct - a.evPct;
+        if (sortBy === "season") return b.seasonRate - a.seasonRate || b.evPct - a.evPct;
+        if (sortBy === "edge") return b.edgePct - a.edgePct || b.evPct - a.evPct;
+        return b.evPct - a.evPct || b.l5Rate - a.l5Rate;
+      });
+  }, [snapshot.rows, propFilter, bookFilter, sideFilter, teamFilter, sortBy, search]);
+
+  return (
+    <section
+      data-testid="props-hit-rate-board"
+      className="mt-10 rounded-2xl border border-[#23262E] bg-[#12141A] p-5"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#23262E] pb-5">
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF4D2E]">
+            NFL Week {snapshot.meta.week} Props &amp; Hit-Rate Analyzer
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-semibold text-[#EDE8E0]">
+            6-Factor NFL Player Props +EV Board
+          </h2>
+          <p className="mt-1 max-w-3xl text-xs text-[#C4BFB6]">
+            L5, L10, and Season clearing rates from 2026 game logs joined with live Week{" "}
+            {snapshot.meta.week} market lines, matchup defense rank, usage, environment, and
+            opening-to-current movement.
+          </p>
+        </div>
+        <span className="rounded-full border border-[#23262E] bg-[#08090C] px-3 py-1 font-mono text-[11px] text-[#C4BFB6]">
+          {filtered.length} Props Ranked
+        </span>
+      </div>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-wider text-[#8F8A82]">
+            Prop Type
+          </label>
+          <select
+            aria-label="Prop type filter"
+            value={propFilter}
+            onChange={(e) => setPropFilter(e.target.value as "ALL" | PropMarketType)}
+            className="mt-1 w-full rounded-lg border border-[#23262E] bg-[#08090C] px-2.5 py-2 font-mono text-xs text-[#EDE8E0] focus:border-[#FF4D2E] focus:outline-none"
+          >
+            <option value="ALL">All Props ({snapshot.rows.length})</option>
+            {snapshot.propTypes.map((pt) => (
+              <option key={pt} value={pt}>
+                {pt}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-wider text-[#8F8A82]">
+            Books
+          </label>
+          <select
+            aria-label="Book filter"
+            value={bookFilter}
+            onChange={(e) => setBookFilter(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-[#23262E] bg-[#08090C] px-2.5 py-2 font-mono text-xs text-[#EDE8E0] focus:border-[#FF4D2E] focus:outline-none"
+          >
+            <option value="ALL">All Books</option>
+            {snapshot.books.map((bk) => (
+              <option key={bk} value={bk}>
+                {bk}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-wider text-[#8F8A82]">
+            Side
+          </label>
+          <select
+            aria-label="Side filter"
+            value={sideFilter}
+            onChange={(e) => setSideFilter(e.target.value as SideFilter)}
+            className="mt-1 w-full rounded-lg border border-[#23262E] bg-[#08090C] px-2.5 py-2 font-mono text-xs text-[#EDE8E0] focus:border-[#FF4D2E] focus:outline-none"
+          >
+            <option value="BOTH">Both (Over / Under)</option>
+            <option value="OVER">Over Only</option>
+            <option value="UNDER">Under Only</option>
+          </select>
+        </div>
+
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-wider text-[#8F8A82]">
+            Teams
+          </label>
+          <select
+            aria-label="Team filter"
+            value={teamFilter}
+            onChange={(e) => setTeamFilter(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-[#23262E] bg-[#08090C] px-2.5 py-2 font-mono text-xs text-[#EDE8E0] focus:border-[#FF4D2E] focus:outline-none"
+          >
+            <option value="ALL">All Teams</option>
+            {snapshot.teams.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-wider text-[#8F8A82]">
+            Sort By
+          </label>
+          <select
+            aria-label="Sort props"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortKey)}
+            className="mt-1 w-full rounded-lg border border-[#23262E] bg-[#08090C] px-2.5 py-2 font-mono text-xs text-[#EDE8E0] focus:border-[#FF4D2E] focus:outline-none"
+          >
+            <option value="ev">Best Value (+EV %)</option>
+            <option value="l5">Last 5 Rate</option>
+            <option value="season">Season Rate</option>
+            <option value="edge">Model Edge %</option>
+          </select>
+        </div>
+
+        <div>
+          <label className="block font-mono text-[10px] uppercase tracking-wider text-[#8F8A82]">
+            Search
+          </label>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Player or team..."
+            className="mt-1 w-full rounded-lg border border-[#23262E] bg-[#08090C] px-2.5 py-2 text-xs text-[#EDE8E0] placeholder:text-[#8F8A82] focus:border-[#FF4D2E] focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div className="mt-5 overflow-x-auto rounded-xl border border-[#23262E] bg-[#08090C]">
+        <table className="w-full min-w-[980px] border-collapse text-left text-xs">
+          <thead className="border-b border-[#23262E] bg-[#191C23] font-mono text-[10px] uppercase tracking-wider text-[#8F8A82]">
+            <tr>
+              <th className="px-3 py-2.5">Player / Matchup</th>
+              <th className="px-3 py-2.5">Market &amp; Line</th>
+              <th className="px-3 py-2.5">Last 5</th>
+              <th className="px-3 py-2.5">Last 10</th>
+              <th className="px-3 py-2.5">Season %</th>
+              <th className="px-3 py-2.5 text-right">Last Game</th>
+              <th className="px-3 py-2.5 text-right">Model Proj</th>
+              <th className="px-3 py-2.5 text-right">Score</th>
+              <th className="px-3 py-2.5 text-right">Edge %</th>
+              <th className="px-3 py-2.5 text-right">+EV %</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#23262E]">
+            {filtered.slice(0, 75).map((row) => (
+              <tr key={row.id} data-testid="props-hit-rate-row" className="hover:bg-[#12141A]">
+                <td className="px-3 py-3">
+                  <div className="font-semibold text-[#EDE8E0]">{row.name}</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                    <span className="rounded border border-[#23262E] bg-[#12141A] px-1.5 py-0.5 font-mono text-[10px] text-[#C4BFB6]">
+                      {row.pos}
+                    </span>
+                    <span className="rounded border border-[#23262E] bg-[#12141A] px-1.5 py-0.5 font-mono text-[10px] text-[#8F8A82]">
+                      {row.matchup}
+                    </span>
+                  </div>
+                </td>
+                <td className="px-3 py-3">
+                  <div className="font-semibold text-[#EDE8E0]">{row.propType}</div>
+                  <div className="mt-1 flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-affiliate-slot="prop-odds-pill"
+                      data-affiliate-market={row.propType}
+                      data-affiliate-player={row.name}
+                      data-affiliate-odds={row.bestOdds ?? ""}
+                      className="rounded border border-[#FF4D2E]/40 bg-[#FF4D2E]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#EDE8E0]"
+                    >
+                      {row.recommendedSide} {row.line} (
+                      {row.bestOdds !== null ? `${row.bestOdds}` : "No Quote"})
+                    </button>
+                  </div>
+                </td>
+                <td className="px-3 py-3">
+                  <HitRateBar
+                    hits={row.l5Hits}
+                    games={row.l5Games}
+                    rate={row.l5Rate}
+                    label="L5"
+                  />
+                </td>
+                <td className="px-3 py-3">
+                  <HitRateBar
+                    hits={row.l10Hits}
+                    games={row.l10Games}
+                    rate={row.l10Rate}
+                    label="L10"
+                  />
+                </td>
+                <td className="px-3 py-3">
+                  <SeasonSvgRing rate={row.seasonRate} />
+                </td>
+                <td className="px-3 py-3 text-right font-mono text-[#C4BFB6]">
+                  {row.lastGameVal !== null ? row.lastGameVal : "-"}
+                </td>
+                <td className="px-3 py-3 text-right font-mono font-semibold text-[#EDE8E0]">
+                  {row.propType === "Anytime TD"
+                    ? `${(row.modelProjection * 100).toFixed(1)}%`
+                    : row.modelProjection.toFixed(1)}
+                </td>
+                <td className="px-3 py-3 text-right font-mono font-semibold text-[#EDE8E0]">
+                  {row.confidence}/100
+                </td>
+                <td className="px-3 py-3 text-right font-mono text-[#C4BFB6]">
+                  {row.edgePct.toFixed(1)}%
+                </td>
+                <td
+                  className={`px-3 py-3 text-right font-mono font-semibold ${
+                    row.evPct >= 0 ? "text-verify" : "text-alert"
+                  }`}
+                >
+                  {row.evPct >= 0 ? "+" : ""}
+                  {row.evPct.toFixed(1)}%
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+export default PropsHitRateBoard;

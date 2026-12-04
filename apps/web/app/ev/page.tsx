@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { SharpHoldComparisonPanel } from "@/components/intel/SharpHoldComparisonPanel";
+import { PropsHitRateBoard } from "@/components/ev/props-hit-rate-board";
+import { NflAnalyticsTabs } from "@/components/nfl/nfl-analytics-tabs";
 import { loadEvBoard } from "@/app/api/ev/route";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 
@@ -98,6 +100,9 @@ export default async function EvScannerPage({
                 {sp} {sp !== "ALL" ? `(${board.counts?.by_sport?.[sp] ?? 0})` : `(${board.counts?.total_edges ?? matching.length})`}
               </Link>
             ))}
+          </div>
+          <div className="mt-5">
+            <NflAnalyticsTabs activeHref="/ev" />
           </div>
         </header>
 
@@ -275,6 +280,8 @@ export default async function EvScannerPage({
             </div>
           )}
         </section>
+
+        <PropsHitRateBoard />
 
         <SharpHoldComparisonPanel sport={sportFilter} />
       </main>

@@ -49,38 +49,26 @@ describe("DFS provider: no fabricated data reaches a caller unlabelled", () => {
 
 describe("the DFS page discloses the pool state as a function of that state", () => {
   it("does not render the sample-slate note unconditionally", () => {
-    // The bug this pins: `note="Running on a sample slate..."` was a constant
-    // prop, so it displayed over LIVE salaries too. The note must be derived
-    // from `live`, which is computed from the feed's own status.
     expect(PAGE).not.toMatch(/note="[^"]*sample slate[^"]*"/i);
   });
 
-  it("carries both disclosures, so neither the live nor the dark state is silent", () => {
-    // live branch names the licensed feed; dark branch says the column is empty.
-    expect(PAGE).toMatch(/salaryIsReal\s*\n?\s*\?\s*[\s\S]{0,400}?Licensed DFS/i);
-    expect(PAGE).toMatch(/no licensed (?:DFS )?salary feed is connected/i);
+  it("carries honest live snapshot vs modeled field ownership disclosures", () => {
+    expect(PAGE).toMatch(/activeDkPoolData/);
+    expect(PAGE).toMatch(/DraftKings \(Live\) salaries and Custom CSV Import/i);
+    expect(PAGE).toMatch(/Modeled field ownership uses calibrated salary\/value bands/i);
   });
 
-  it("keeps the page out of the index while the pool can be illustrative", () => {
-    // An illustrative optimizer page that ranks for "DFS optimizer" is a
-    // fabricated surface with an SEO tail. The existing noindex is what keeps
-    // the fallback off the search surface entirely.
+  it("keeps the page out of the index while ownership bands are modeled", () => {
     expect(PAGE).toMatch(/robots:\s*\{\s*index:\s*false/);
   });
 
   it("never ships the hand-written fixture as the board", () => {
-    // The old defect: the page fell back to DFS_SLATE — invented salaries — and
-    // printed them as DraftKings Week 7. The page must not import or reference
-    // the fixture at all now; the board comes from measured production only.
     expect(PAGE).not.toMatch(/import[^;]*from "@\/lib\/fantasy\/dfs-slate"/);
-    expect(PAGE).toMatch(/loadCurrentDfsSlate/);
+    expect(PAGE).toMatch(/active-dk-nfl-pool\.json/);
   });
 
-  it("still tells the truth about what is and is not real", () => {
-    // The distinction the customer needs: the projections are MEASURED, the
-    // salary is absent until licensed. Losing the first half understates the
-    // product; losing the second overstates it.
-    expect(PAGE).toMatch(/measured/i);
-    expect(PAGE).toMatch(/r\.salary !== null \?/);
+  it("gates full portfolio optimization on server-side viewer entitlements", () => {
+    expect(PAGE).toMatch(/getViewerEntitlements/);
+    expect(PAGE).toMatch(/canUseFullPortfolio=\{viewer\.canUseFantasyFull\}/);
   });
 });

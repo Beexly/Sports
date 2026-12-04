@@ -1,21 +1,24 @@
 /**
  * Stage-0-Verified DraftKings Lineup Doctor (`Classic $50K 2-TE` & `Showdown CPT`).
  *
- * Audits a submitted lineup in <50ms against active `stage0_truth_s*_w*.json`
- * exclusions, confirmed QB1 starters, $50,000 salary cap, roster slot geometry
- * (including legal 2-TE Classic Flex + latest-kickoff FLEX placement), and computes
- * an optimal salary-legal repair while redacting paid repairs for FREE viewers.
+ * Audits a submitted lineup in <50ms against active `stage0_truth_active.json` +
+ * `active-dk-nfl-pool.json` exclusions, confirmed QB1 starters, BYE/TNF status,
+ * $50,000 salary cap, roster slot geometry (including legal 2-TE Classic Flex +
+ * latest-kickoff FLEX placement), and computes an optimal salary-legal repair for
+ * EXCLUDED, BACKUP_QB, and UNRESOLVED slots while redacting paid repairs for FREE viewers.
  */
 
 import fs from "node:fs";
 import path from "node:path";
-import { STAGE0_VERIFIED_DFS_CORE_POOL } from "@/lib/engine/engine-live-bridge";
+import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
+import { SALARY_CAP, type DfsPos } from "@/lib/fantasy/dfs-slate";
 import {
-  DFS_SLATE,
-  SALARY_CAP,
-  WEEK12_SUNDAY_DFS_SLATE,
-  type DfsPos,
-} from "@/lib/fantasy/dfs-slate";
+  EntityResolver,
+  normalizePlayerKey,
+  resolveDstTeamCode,
+} from "@/lib/fantasy/entity-resolver";
+
+export { normalizePlayerKey };
 
 export type ContestFormat = "classic" | "showdown";
 
@@ -43,6 +46,7 @@ export interface LineupDoctorPoolPlayer {
   readonly salary: number;
   readonly projectedPoints: number;
   readonly kickoffUtc: string;
+  readonly status?: string;
 }
 
 export interface LineupDoctorSubmittedPlayer {
@@ -99,40 +103,17 @@ export interface LineupDoctorReport {
   readonly requiresUpgradeForRepairs: boolean;
 }
 
-const NAME_ALIASES: Readonly<Record<string, string>> = {
-  cmc: "christian mccaffrey",
-  lamb: "ceedee lamb",
-  ceedee: "ceedee lamb",
-  chase: "jamarr chase",
-  "jamar chase": "jamarr chase",
-  jsn: "jaxon smithnjigba",
-  aj: "aj brown",
-  stroud: "cj stroud",
-  jeanty: "ashton jeanty",
-  cook: "james cook iii",
-  "james cook": "james cook iii",
-  schultz: "dalton schultz",
-  vikings: "vikings dst",
-  jets: "jets dst",
-  falcons: "falcons dst",
-  steelers: "steelers dst",
-  rams: "rams dst",
-  broncos: "broncos dst",
-  titans: "titans dst",
-  chargers: "chargers dst",
-};
-
-export function normalizePlayerKey(raw: string): string {
-  const cleaned = raw
-    .trim()
-    .toLowerCase()
-    .replace(/\([^)]*\)/g, " ")
-    .replace(/\b(?:cpt|captain|flex|dst|d\/st)\b/g, (m) => (m === "dst" || m === "d/st" ? "dst" : " "))
-    .replace(/[^a-z0-9\s]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-  return NAME_ALIASES[cleaned] ?? cleaned;
-}
+const CLASSIC_SLOT_ORDER: readonly string[] = [
+  "QB",
+  "RB",
+  "RB",
+  "WR",
+  "WR",
+  "WR",
+  "TE",
+  "FLEX",
+  "DST",
+];
 
 function parseSeasonWeekSortKey(filename: string): number {
   const m = /s(\d{4})_w(\d{1,2})/.exec(filename);
@@ -151,31 +132,31 @@ function resolveRepoPath(rel: string): string | null {
   return null;
 }
 
-function parseSalaryString(raw: string): number {
-  const num = Number(raw.replace(/[^0-9.]/g, ""));
-  return Number.isFinite(num) ? Math.round(num) : 0;
-}
-
 /**
  * Loads the active Stage-0 truth file (`data/published/stage0_truth_active.json`
- * first, falling back to `data/nflverse/stage0_truth_s2026_w12.json` or the
- * latest `stage0_truth_s*_w*.json`) and merges verified active pool rows
- * without ever inventing fake injuries or overriding explicit exclusions.
+ * first, falling back to `data/nflverse/stage0_truth_s2026_w13.json` or the
+ * latest `stage0_truth_s*_w*.json`) and merges the statically bundled live
+ * DraftKings pool (`active-dk-nfl-pool.json`) so serverless builds always resolve.
  */
 export function loadActiveStage0AndDfsPool(): {
   readonly stage0: Stage0TruthSnapshot;
   readonly pool: readonly LineupDoctorPoolPlayer[];
 } {
-  let season = 2026;
-  let week = 12;
-  let confirmedQb1: Record<string, string> = {};
+  let season = activeDkPoolData.season ?? 2026;
+  let week = activeDkPoolData.week ?? 13;
+  let confirmedQb1: Record<string, string> = { ...(activeDkPoolData.confirmedQb1 ?? {}) };
   const excludedPlayers: Stage0ExcludedEntry[] = [];
   const kickoffByTeam: Record<string, string> = {};
+
+  for (const g of activeDkPoolData.games ?? []) {
+    if (g.homeTeam && g.kickoffUtc) kickoffByTeam[g.homeTeam] = g.kickoffUtc;
+    if (g.awayTeam && g.kickoffUtc) kickoffByTeam[g.awayTeam] = g.kickoffUtc;
+  }
 
   try {
     let targetPath =
       resolveRepoPath("data/published/stage0_truth_active.json") ??
-      resolveRepoPath("data/nflverse/stage0_truth_s2026_w12.json");
+      resolveRepoPath("data/nflverse/stage0_truth_s2026_w13.json");
     if (!targetPath) {
       const dir = resolveRepoPath("data/nflverse");
       if (dir) {
@@ -194,7 +175,7 @@ export function loadActiveStage0AndDfsPool(): {
       if (typeof raw["week"] === "number") week = raw["week"];
       const qbMap = raw["confirmed_qb1"];
       if (qbMap && typeof qbMap === "object") {
-        confirmedQb1 = { ...(qbMap as Record<string, string>) };
+        confirmedQb1 = { ...confirmedQb1, ...(qbMap as Record<string, string>) };
       }
       const exList = raw["excluded_players"];
       if (Array.isArray(exList)) {
@@ -230,99 +211,24 @@ export function loadActiveStage0AndDfsPool(): {
       }
     }
   } catch {
-    // Safe fallback to empty Stage-0 overlay when filesystem is restricted.
+    // Safe fallback to bundled pool metadata when filesystem is restricted.
   }
 
   const byKey = new Map<string, LineupDoctorPoolPlayer>();
-
-  // Merge live Week 12 DraftKings salary pool if present on disk so every
-  // Sunday/MNF starter (e.g. ARI Josh Johnson, CLE Deshaun Watson, TEN @ JAX,
-  // BAL @ HOU) resolves with exact Week 12 salaries and positions.
-  try {
-    const dkPath = resolveRepoPath("data/dfs/week12_sunday_dk_salaries_2026_11_29.json");
-    if (dkPath) {
-      const dkRaw = JSON.parse(fs.readFileSync(dkPath, "utf8")) as Record<string, unknown>;
-      const rows = Array.isArray(dkRaw["full_11game"]) ? dkRaw["full_11game"] : [];
-      for (const item of rows) {
-        if (!item || typeof item !== "object") continue;
-        const rec = item as Record<string, unknown>;
-        const playerName = typeof rec["player"] === "string" ? rec["player"].trim() : "";
-        const posRaw = typeof rec["pos"] === "string" ? rec["pos"].trim().toUpperCase() : "";
-        const team = typeof rec["team"] === "string" ? rec["team"].trim().toUpperCase() : "";
-        const salary = typeof rec["salary"] === "number" ? rec["salary"] : 0;
-        const fppg = typeof rec["fppg"] === "number" ? rec["fppg"] : 0;
-        const comp = typeof rec["competition"] === "string" ? rec["competition"] : "";
-        if (!playerName || !team || !["QB", "RB", "WR", "TE", "DST"].includes(posRaw)) continue;
-        const key = normalizePlayerKey(playerName);
-        if (!byKey.has(key)) {
-          const opp = comp
-            .split("@")
-            .map((s) => s.trim().toUpperCase())
-            .find((t) => t && t !== team) ?? "";
-          byKey.set(key, {
-            id: `w12dk_${key.replace(/\s+/g, "_")}`,
-            name: playerName,
-            pos: posRaw as DfsPos,
-            team,
-            opp,
-            salary,
-            projectedPoints: fppg > 0 ? fppg : 8.0,
-            kickoffUtc: kickoffByTeam[team] ?? "2026-11-29T18:00:00Z",
-          });
-        }
-      }
-    }
-  } catch {
-    // Optional live DK file fallback
-  }
-
-  for (const row of STAGE0_VERIFIED_DFS_CORE_POOL) {
-    const pos = (["QB", "RB", "WR", "TE", "DST"].includes(row.pos) ? row.pos : "WR") as DfsPos;
-    const teamMatch = /\bWeek \d+ ([A-Z]{2,3})\b/.exec(row.why);
-    const team = teamMatch?.[1] ?? "NFL";
-    const key = normalizePlayerKey(row.player);
-    if (!byKey.has(key)) {
-      byKey.set(key, {
-        id: `core_${key.replace(/\s+/g, "_")}`,
-        name: row.player,
-        pos,
-        team,
-        opp: "",
-        salary: parseSalaryString(row.sal),
-        projectedPoints: Number(row.proj) || 0,
-        kickoffUtc: kickoffByTeam[team] ?? "2026-11-29T18:00:00Z",
-      });
-    }
-  }
-
-  for (const p of WEEK12_SUNDAY_DFS_SLATE) {
-    const key = normalizePlayerKey(p.name);
+  for (const p of activeDkPoolData.players) {
+    if (!["QB", "RB", "WR", "TE", "DST"].includes(p.pos)) continue;
+    const key = `${normalizePlayerKey(p.name)}|${p.pos}|${p.team}`;
     if (!byKey.has(key)) {
       byKey.set(key, {
         id: p.id,
         name: p.name,
-        pos: p.pos,
+        pos: p.pos as DfsPos,
         team: p.team,
         opp: p.opp,
         salary: p.salary,
         projectedPoints: p.proj,
-        kickoffUtc: kickoffByTeam[p.team] ?? "2026-11-29T18:00:00Z",
-      });
-    }
-  }
-
-  for (const p of DFS_SLATE) {
-    const key = normalizePlayerKey(p.name);
-    if (!byKey.has(key)) {
-      byKey.set(key, {
-        id: p.id,
-        name: p.name,
-        pos: p.pos,
-        team: p.team,
-        opp: p.opp,
-        salary: p.salary,
-        projectedPoints: p.proj,
-        kickoffUtc: kickoffByTeam[p.team] ?? "2026-11-29T18:00:00Z",
+        kickoffUtc: p.kickoffUtc || kickoffByTeam[p.team] || "2026-12-06T18:00:00Z",
+        status: p.status,
       });
     }
   }
@@ -333,21 +239,39 @@ export function loadActiveStage0AndDfsPool(): {
   };
 }
 
-function findBestPoolMatch(rawName: string, poolByKey: Map<string, LineupDoctorPoolPlayer>): LineupDoctorPoolPlayer | null {
-  const key = normalizePlayerKey(rawName);
-  if (!key) return null;
-  const exact = poolByKey.get(key);
-  if (exact) return exact;
-  for (const [k, player] of poolByKey.entries()) {
-    if (k.includes(key) || (key.length >= 5 && key.includes(k))) {
-      return player;
+function inferRepairTargetPos(
+  broken: LineupDoctorSlotResult,
+  index: number,
+  contestType: ContestFormat,
+): DfsPos {
+  if (broken.pos !== "UNKNOWN") return broken.pos;
+  const slot = broken.assignedSlot.toUpperCase();
+  if (slot === "QB" || slot === "RB" || slot === "WR" || slot === "TE" || slot === "DST") {
+    return slot;
+  }
+  if (resolveDstTeamCode(broken.inputName) !== null) return "DST";
+  if (contestType === "classic") {
+    const expected = CLASSIC_SLOT_ORDER[index];
+    if (expected === "QB" || expected === "RB" || expected === "WR" || expected === "TE" || expected === "DST") {
+      return expected;
     }
   }
+  return "WR";
+}
+
+function isInactiveStatus(status: string | undefined): string | null {
+  if (!status) return null;
+  const u = status.trim().toUpperCase();
+  if (u === "BYE") return "is on BYE this week";
+  if (u === "TNF") return "already kicked off on Thursday Night Football";
+  if (u === "O" || u === "OUT") return "is ruled OUT";
+  if (u === "IR") return "is on Injured Reserve";
+  if (u === "D") return "is listed Doubtful";
   return null;
 }
 
 /**
- * Pure, sub-50ms Stage-0 lineup audit + single-swap salary-legal repair engine.
+ * Pure, sub-50ms Stage-0 lineup audit + salary-legal repair engine.
  */
 export function auditAndRepairDfsLineup(
   input: LineupDoctorInput,
@@ -368,11 +292,7 @@ export function auditAndRepairDfsLineup(
     excludedMap.set(normalizePlayerKey(entry.name), entry);
   }
 
-  const poolByKey = new Map<string, LineupDoctorPoolPlayer>();
-  for (const player of pool) {
-    poolByKey.set(normalizePlayerKey(player.name), player);
-  }
-
+  const resolver = new EntityResolver(pool);
   const seenKeys = new Set<string>();
   const resolvedSlots: LineupDoctorSlotResult[] = [];
   const teamsSeen = new Set<string>();
@@ -388,32 +308,55 @@ export function auditAndRepairDfsLineup(
       issues.push(`Slot ${i + 1} is empty.`);
       continue;
     }
-    if (seenKeys.has(normKey)) {
-      issues.push(`Duplicate player in lineup: ${rawName}.`);
-    }
-    seenKeys.add(normKey);
 
-    const matched = findBestPoolMatch(rawName, poolByKey);
+    const preferredPos =
+      explicitSlot && ["QB", "RB", "WR", "TE", "DST"].includes(explicitSlot)
+        ? explicitSlot
+        : input.contestType === "classic" && i < CLASSIC_SLOT_ORDER.length && CLASSIC_SLOT_ORDER[i] !== "FLEX"
+          ? CLASSIC_SLOT_ORDER[i]
+          : undefined;
+
+    const matchRes = resolver.resolve(rawName, preferredPos);
+    const matched = matchRes.entity;
+    const dedupeKey = matched ? `${normalizePlayerKey(matched.name)}|${matched.pos}` : normKey;
+    if (seenKeys.has(dedupeKey)) {
+      issues.push(`Duplicate player in lineup: ${matched?.name ?? rawName}.`);
+    }
+    seenKeys.add(dedupeKey);
+
     const resolvedName = matched?.name ?? rawName.trim();
     const team = matched?.team ?? "";
     const pos: DfsPos | "UNKNOWN" = matched?.pos ?? "UNKNOWN";
     const baseSalary = explicitSalary ?? matched?.salary ?? 0;
-    const isCaptain = input.contestType === "showdown" && (explicitSlot === "CPT" || (explicitSlot === undefined && i === 0));
+    const isCaptain =
+      input.contestType === "showdown" &&
+      (explicitSlot === "CPT" || (explicitSlot === undefined && i === 0));
     const effectiveSalary = isCaptain ? Math.round(baseSalary * 1.5) : baseSalary;
-    const effectiveProj = isCaptain ? Number(((matched?.projectedPoints ?? 0) * 1.5).toFixed(2)) : matched?.projectedPoints ?? 0;
-    const kickoffUtc = matched?.kickoffUtc ?? stage0.kickoffByTeam[team] ?? "2026-11-29T18:00:00Z";
+    const effectiveProj = isCaptain
+      ? Number(((matched?.projectedPoints ?? 0) * 1.5).toFixed(2))
+      : matched?.projectedPoints ?? 0;
+    const kickoffUtc = matched?.kickoffUtc ?? stage0.kickoffByTeam[team] ?? "2026-12-06T18:00:00Z";
 
     if (team && team !== "NFL") {
       teamsSeen.add(team);
     }
 
     let status: LineupDoctorSlotResult["status"] = matched ? "OK" : "UNRESOLVED";
-    let warning: string | null = matched ? null : `Player '${rawName.trim()}' was not found on the active pool.`;
+    let warning: string | null = matched
+      ? null
+      : matchRes.matchType === "ambiguous" && matchRes.ambiguousCandidates
+        ? `Ambiguous player '${rawName.trim()}' (did you mean ${matchRes.ambiguousCandidates.join(", ")}?).`
+        : `Player '${rawName.trim()}' was not found on the active Week ${stage0.week} pool.`;
 
     const excluded = excludedMap.get(normalizePlayerKey(resolvedName)) ?? excludedMap.get(normKey);
+    const inactiveReason = isInactiveStatus(matched?.status);
     if (excluded) {
       status = "EXCLUDED";
       warning = `${resolvedName} is Stage-0 excluded (${excluded.reason}).`;
+      issues.push(warning);
+    } else if (inactiveReason) {
+      status = "EXCLUDED";
+      warning = `${resolvedName} ${inactiveReason}.`;
       issues.push(warning);
     } else if (pos === "QB" && team && stage0.confirmedQb1[team]) {
       const expectedQb = stage0.confirmedQb1[team]!;
@@ -429,7 +372,15 @@ export function auditAndRepairDfsLineup(
     }
 
     resolvedSlots.push({
-      assignedSlot: explicitSlot ?? (input.contestType === "showdown" ? (i === 0 ? "CPT" : "FLEX") : pos),
+      assignedSlot:
+        explicitSlot ??
+        (input.contestType === "showdown"
+          ? i === 0
+            ? "CPT"
+            : "FLEX"
+          : pos !== "UNKNOWN"
+            ? pos
+            : CLASSIC_SLOT_ORDER[i] ?? "FLEX"),
       inputName: rawName.trim(),
       resolvedName,
       pos,
@@ -451,49 +402,51 @@ export function auditAndRepairDfsLineup(
     const wrCount = resolvedSlots.filter((s) => s.pos === "WR").length;
     const teCount = resolvedSlots.filter((s) => s.pos === "TE").length;
     const dstCount = resolvedSlots.filter((s) => s.pos === "DST").length;
-
     const unknownCount = resolvedSlots.filter((s) => s.pos === "UNKNOWN").length;
-    if (unknownCount === 0) {
-      const validClassicShape =
-        qbCount === 1 &&
-        dstCount === 1 &&
-        rbCount >= 2 &&
-        rbCount <= 3 &&
-        wrCount >= 3 &&
-        wrCount <= 4 &&
-        teCount >= 1 &&
-        teCount <= 2 &&
-        rbCount + wrCount + teCount === 7;
-      if (!validClassicShape) {
-        issues.push(
-          `Classic requires 1 QB, 2-3 RB, 3-4 WR, 1-2 TE, 1 DST (received QB:${qbCount} RB:${rbCount} WR:${wrCount} TE:${teCount} DST:${dstCount}).`,
-        );
-      }
 
-      // Compute late-swap FLEX recommendation (skill position above positional minimum).
-      const flexCandidates = resolvedSlots.filter(
-        (s) =>
-          (s.pos === "RB" && rbCount > 2) ||
-          (s.pos === "WR" && wrCount > 3) ||
-          (s.pos === "TE" && teCount > 1),
+    // P0 Fix: never skip Classic roster shape validation when unknownCount > 0.
+    const validClassicShape =
+      unknownCount === 0 &&
+      qbCount === 1 &&
+      dstCount === 1 &&
+      rbCount >= 2 &&
+      rbCount <= 3 &&
+      wrCount >= 3 &&
+      wrCount <= 4 &&
+      teCount >= 1 &&
+      teCount <= 2 &&
+      rbCount + wrCount + teCount === 7;
+
+    if (!validClassicShape) {
+      issues.push(
+        `Classic requires 1 QB, 2-3 RB, 3-4 WR, 1-2 TE, 1 DST (received QB:${qbCount} RB:${rbCount} WR:${wrCount} TE:${teCount} DST:${dstCount}${unknownCount > 0 ? ` UNRESOLVED:${unknownCount}` : ""}).`,
       );
-      if (flexCandidates.length > 0) {
-        const latest = [...flexCandidates].sort((a, b) => b.kickoffUtc.localeCompare(a.kickoffUtc))[0]!;
-        recommendedFlexPlayer = latest.resolvedName;
-        const currentFlex = resolvedSlots.find((s) => s.assignedSlot === "FLEX");
-        if (currentFlex && currentFlex.kickoffUtc < latest.kickoffUtc) {
-          lateSwapOptimal = false;
-        }
-        // Assign normalized Classic slots while placing latest-kickoff candidate into FLEX.
-        let flexAssigned = false;
-        for (let idx = 0; idx < resolvedSlots.length; idx++) {
-          const slot = resolvedSlots[idx]!;
-          if (!flexAssigned && slot.resolvedName === latest.resolvedName) {
-            resolvedSlots[idx] = { ...slot, assignedSlot: "FLEX" };
-            flexAssigned = true;
-          } else if (slot.pos !== "UNKNOWN") {
-            resolvedSlots[idx] = { ...slot, assignedSlot: slot.pos };
-          }
+    }
+
+    // Compute late-swap FLEX recommendation even if another slot is unresolved.
+    const flexCandidates = resolvedSlots.filter(
+      (s) =>
+        (s.pos === "RB" && rbCount > 2) ||
+        (s.pos === "WR" && wrCount > 3) ||
+        (s.pos === "TE" && teCount > 1),
+    );
+    if (flexCandidates.length > 0) {
+      const latest = [...flexCandidates].sort((a, b) =>
+        b.kickoffUtc.localeCompare(a.kickoffUtc),
+      )[0]!;
+      recommendedFlexPlayer = latest.resolvedName;
+      const currentFlex = resolvedSlots.find((s) => s.assignedSlot === "FLEX");
+      if (currentFlex && currentFlex.kickoffUtc < latest.kickoffUtc) {
+        lateSwapOptimal = false;
+      }
+      let flexAssigned = false;
+      for (let idx = 0; idx < resolvedSlots.length; idx++) {
+        const slot = resolvedSlots[idx]!;
+        if (!flexAssigned && slot.resolvedName === latest.resolvedName) {
+          resolvedSlots[idx] = { ...slot, assignedSlot: "FLEX" };
+          flexAssigned = true;
+        } else if (slot.pos !== "UNKNOWN") {
+          resolvedSlots[idx] = { ...slot, assignedSlot: slot.pos };
         }
       }
     }
@@ -501,37 +454,79 @@ export function auditAndRepairDfsLineup(
 
   const totalSalary = resolvedSlots.reduce((acc, s) => acc + s.salary, 0);
   if (totalSalary > SALARY_CAP) {
-    issues.push(`Lineup salary $${totalSalary.toLocaleString()} exceeds $50,000 DraftKings cap.`);
+    issues.push(
+      `Lineup salary $${totalSalary.toLocaleString("en-US")} exceeds $50,000 DraftKings cap.`,
+    );
   }
 
   if (resolvedSlots.length >= 2 && teamsSeen.size < 2) {
     issues.push("DraftKings lineups must include players from at least 2 NFL teams.");
   }
 
-  // Compute salary-legal 1-swap repair suggestions for invalid slots.
+  // Compute salary-legal 1-swap repair suggestions for EXCLUDED, BACKUP_QB, and UNRESOLVED slots.
   const swaps: LineupDoctorRepairMove[] = [];
   const repaired = resolvedSlots.map((s) => ({ ...s }));
   const brokenIndices = resolvedSlots
-    .map((s, idx) => (s.status === "EXCLUDED" || s.status === "BACKUP_QB" ? idx : -1))
+    .map((s, idx) =>
+      s.status === "EXCLUDED" || s.status === "BACKUP_QB" || s.status === "UNRESOLVED"
+        ? idx
+        : -1,
+    )
     .filter((idx) => idx >= 0);
 
   if (brokenIndices.length > 0) {
     const usedRepairKeys = new Set(seenKeys);
     let runningSalary = totalSalary;
-    for (const idx of brokenIndices) {
+
+    const minActiveSalaryForPos = (pos: DfsPos, mult: number): number => {
+      let minSal = Infinity;
+      for (const cand of pool) {
+        if (cand.pos !== pos || cand.salary <= 0 || cand.projectedPoints <= 0) continue;
+        if (isInactiveStatus(cand.status) !== null) continue;
+        const k = `${normalizePlayerKey(cand.name)}|${cand.pos}`;
+        if (usedRepairKeys.has(k) || excludedMap.has(normalizePlayerKey(cand.name))) continue;
+        const s = Math.round(cand.salary * mult);
+        if (s < minSal) minSal = s;
+      }
+      return Number.isFinite(minSal) ? minSal : 0;
+    };
+
+    for (let bIdx = 0; bIdx < brokenIndices.length; bIdx++) {
+      const idx = brokenIndices[bIdx]!;
       const broken = repaired[idx]!;
-      const targetPos: DfsPos = broken.pos === "UNKNOWN" ? "WR" : broken.pos;
+      const targetPos = inferRepairTargetPos(broken, idx, input.contestType);
       const isCpt = broken.assignedSlot === "CPT";
       const mult = isCpt ? 1.5 : 1;
-      const budgetForSlot = SALARY_CAP - (runningSalary - broken.salary);
+
+      // Reserve minimum cap for any subsequent broken slots still awaiting repair
+      let reserveForRemaining = 0;
+      for (let j = bIdx + 1; j < brokenIndices.length; j++) {
+        const nextIdx = brokenIndices[j]!;
+        const nextBroken = repaired[nextIdx]!;
+        const nextPos = inferRepairTargetPos(nextBroken, nextIdx, input.contestType);
+        const nextMult = nextBroken.assignedSlot === "CPT" ? 1.5 : 1;
+        const minNeeded = minActiveSalaryForPos(nextPos, nextMult);
+        reserveForRemaining += Math.max(0, minNeeded - nextBroken.salary);
+      }
+
+      const budgetForSlot = SALARY_CAP - (runningSalary - broken.salary) - reserveForRemaining;
 
       const candidates = pool
         .filter((cand) => {
-          const k = normalizePlayerKey(cand.name);
-          if (usedRepairKeys.has(k) || excludedMap.has(k)) return false;
+          const k = `${normalizePlayerKey(cand.name)}|${cand.pos}`;
+          if (usedRepairKeys.has(k) || excludedMap.has(normalizePlayerKey(cand.name))) {
+            return false;
+          }
+          if (isInactiveStatus(cand.status) !== null) return false;
           if (cand.pos !== targetPos) return false;
+          if (cand.salary <= 0) return false;
           if (cand.pos === "QB" && stage0.confirmedQb1[cand.team]) {
-            if (normalizePlayerKey(stage0.confirmedQb1[cand.team]!) !== k) return false;
+            if (
+              normalizePlayerKey(stage0.confirmedQb1[cand.team]!) !==
+              normalizePlayerKey(cand.name)
+            ) {
+              return false;
+            }
           }
           return Math.round(cand.salary * mult) <= budgetForSlot && cand.projectedPoints > 0;
         })
@@ -541,7 +536,7 @@ export function auditAndRepairDfsLineup(
       if (best) {
         const addSal = Math.round(best.salary * mult);
         const addProj = Number((best.projectedPoints * mult).toFixed(2));
-        usedRepairKeys.add(normalizePlayerKey(best.name));
+        usedRepairKeys.add(`${normalizePlayerKey(best.name)}|${best.pos}`);
         runningSalary = runningSalary - broken.salary + addSal;
         swaps.push({
           slot: broken.assignedSlot,
