@@ -14,13 +14,13 @@ import { MatchupAndToolDirectory } from "@/components/seo/MatchupAndToolDirector
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: { absolute: "Galaxy Sports Edge | Week 13 NFL Board & +EV Scanner" },
+  title: { absolute: "Galaxy Sports Edge | Week 13 NFL Board & Live Price Gaps" },
   description:
-    "Week 13 opening board (TNF KC @ LA, Sunday main slate 12 games, SNF HOU @ PIT, MNF DAL @ SEA), interactive Matchup X-Ray, $0 Free Whop War Room, and public graded ledger.",
+    "Week 13 opening board (TNF KC @ LA, Sunday main slate 12 games, SNF HOU @ PIT, MNF DAL @ SEA), Week 13 Matchups, $0 Free Whop War Room, and public graded record.",
   openGraph: {
-    title: "Galaxy Sports Edge | Week 13 NFL Board & +EV Scanner",
+    title: "Galaxy Sports Edge | Week 13 NFL Board & Live Price Gaps",
     description:
-      "$29 Standard & $39 Credit-Back Sunday Slate, $149 Rest-of-Season, $39/mo Pro Founding (code SHARP20 on memberships), $0 Free Whop War Room, and Week 13 Matchup X-Ray.",
+      "$29 Standard & $39 Credit-Back Sunday Slate (7-day free same-tier replacement), $149 Rest-of-Season, $39/mo Pro Founding (SHARP20 on memberships), $0 Free Whop War Room, and Week 13 Matchups.",
     url: "https://www.galaxysportsedge.com",
     siteName: "Galaxy Sports Edge",
     type: "website",
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Galaxy Sports Edge | Week 13 NFL Board & +EV Scanner",
+    title: "Galaxy Sports Edge | Week 13 NFL Board & Live Price Gaps",
     description:
-      "$29 Standard & $39 Credit-Back Sunday Slate, Pro Founding ($39/mo, code SHARP20 on memberships), $0 Free Whop War Room, and Week 13 Matchup X-Ray on /matchups.",
+      "$29 Standard & $39 Credit-Back Sunday Slate, Pro Founding ($39/mo, code SHARP20 on memberships), $0 Free Whop War Room, and Week 13 Matchups on /matchups.",
     images: ["https://www.galaxysportsedge.com/api/og?page=home&v=20261203-sun"],
   },
 };
@@ -49,8 +49,8 @@ export const metadata: Metadata = {
  * record, and the price list. Dropping one removes it from the front door.
  */
 const TRUST_LINKS = [
-  { label: "Week 13 Matchup X-Ray", href: "/matchups" },
-  { label: "Read the methodology", href: "/methodology" },
+  { label: "Week 13 Matchups", href: "/matchups" },
+  { label: "How it works", href: "/methodology" },
   { label: "Responsible play", href: "/responsible-play" },
   { label: "How we make money", href: "/how-we-make-money" },
   { label: "Accountability", href: "/accountability" },
@@ -81,7 +81,7 @@ export default async function HomePage(): Promise<JSX.Element> {
         >
           <div className="mx-auto max-w-5xl">
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-plasma">
-              The board / Plays and passes
+              Galaxy Picks - Plays and Passes
             </p>
             <div className="mt-6">
               <DoctrineBoardView board={doctrine} compact />

@@ -336,7 +336,7 @@ export default async function PackagesPage({
                 Open Live +EV Scanner -&gt;
               </Link>{" "}
               <Link href="/picks" className="ml-3 text-xs font-semibold uppercase tracking-[0.12em] text-ion-white underline hover:text-plasma">
-                View Sniper Card -&gt;
+                View Galaxy Picks -&gt;
               </Link>
             </span>
           </div>
@@ -345,7 +345,7 @@ export default async function PackagesPage({
         {/* Door 2 first: Featured Single-Slate Packs right above the fold */}
         <section id="pack-cards" aria-labelledby="door-2-heading" className="mt-12">
           <div>
-            <p className={`${eyebrow} text-plasma`}>Door 2 | Single-Slate Packs (Featured First)</p>
+            <p className={`${eyebrow} text-plasma`}>Galaxy Sports Edge - Single-Slate Packs</p>
             <h2 id="door-2-heading" className="mt-2 font-display text-3xl text-ion-white sm:text-4xl">
               Choose Your Football Pack ({activeSlate.slateLabel})
             </h2>
@@ -376,7 +376,7 @@ export default async function PackagesPage({
         <section id="season-membership" aria-labelledby="door-1-heading" className="mt-16">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <div>
-              <p className={`${eyebrow} text-ion-2`}>Door 1 | Daily +EV &amp; Full Card</p>
+              <p className={`${eyebrow} text-ion-2`}>Galaxy Sports Edge - Monthly &amp; Season Plans</p>
               <h2 id="door-1-heading" className="mt-2 font-display text-3xl text-ion-white sm:text-4xl">
                 GSE Pro &amp; Elite Membership
               </h2>
@@ -390,14 +390,13 @@ export default async function PackagesPage({
             <div className="grid gap-0 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
               <div className="border-b border-mineral p-6 sm:p-8 lg:border-b-0 lg:border-r">
                 <p className="text-base leading-7 text-ion-1">
-                  Year-round sports market data and edge software: live PrizePicks &amp; Underdog +EV
-                  edges across NFL, NBA, NHL, and CFB, the strict Sniper 5 NFL desk, and DraftKings
-                  DFS cores verified against live market and injury feeds.
+                  Year-round sports tools in one place: live PrizePicks &amp; Underdog price gaps
+                  across NFL, NBA, NHL, and CFB, weekly Galaxy Picks, and DraftKings DFS lineups.
                 </p>
                 <ul className="mt-6 space-y-2.5 text-sm leading-6 text-ion-1">
-                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>Real-time Multi-Sport +EV, Correlated 2-Leg Parlays &amp; Pick&apos;em Slip Builder</li>
-                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>All single-slate Sniper 5 packs included automatically</li>
-                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>DraftKings Classic &amp; Showdown optimal cores</li>
+                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>Live PrizePicks &amp; Underdog Price Gaps, Correlated 2-Leg Parlays &amp; Pick&apos;em Builder</li>
+                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>All weekly Galaxy Picks packs included automatically</li>
+                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>DraftKings Classic &amp; Showdown lineups</li>
                   <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>30-Day Closing-Line Benchmark Pledge; cancel anytime</li>
                 </ul>
               </div>
@@ -456,7 +455,7 @@ export default async function PackagesPage({
                 Every pick, pass, and unit stays sealed in public view.
               </p>
               <p className="mt-2 text-sm leading-6 text-ion-1">
-                Inspect our full historical archive and live Sniper 5 tracking before spending a dollar.
+                Inspect our full public archive and live Galaxy Picks tracking before spending a dollar.
               </p>
             </div>
             <Link

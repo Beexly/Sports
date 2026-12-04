@@ -184,7 +184,7 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     subtitle: "Sun Dec 6 Main Slate (12 Games) + MNF DAL @ SEA - $29 Standard / $39 Credit-Back",
     badge: "Featured Sunday Slate - $29 / $39",
     description:
-      "Weekly Sunday NFL coverage across early, late, SNF, and MNF windows. Includes 3-8 selective Sniper plays (max 1 play per game), live PrizePicks and Underdog +EV edges, DraftKings Main Classic DFS cores, and free pass notes.",
+      "Weekly Sunday NFL coverage across early, late, SNF, and MNF windows. Includes 3-8 selective Galaxy Picks plays (max 1 play per game), live PrizePicks and Underdog price gaps, DraftKings Main Classic DFS lineups, and free pass notes.",
     highlights: [
       "Strict 3-8 official play cap (never forced action)",
       "Fresh pre-kickoff injury and line checks",
@@ -247,14 +247,14 @@ export interface MembershipPlan {
 export const MEMBERSHIP_PLANS: readonly MembershipPlan[] = [
   {
     id: "founding-monthly",
-    label: "GSE Pro Founding - $39/mo (Live Multi-Sport +EV Scanner + Sniper 5)",
+    label: "GSE Pro Founding - $39/mo (Live Price Gaps + Galaxy Picks)",
     priceCents: MEMBERSHIP_PRICING.foundingMonthlyCents,
     cadence: "monthly",
     whopCheckoutEnv: "WHOP_CHECKOUT_MEMBERSHIP_FOUNDING",
   },
   {
     id: "standard-monthly",
-    label: "GSE Elite Desk - $79/mo (Full +EV Board + Correlated Slips + DK MME DFS)",
+    label: "GSE Elite Desk - $79/mo (Full Price-Gap Board + Connected Slips + DFS)",
     priceCents: MEMBERSHIP_PRICING.standardMonthlyCents,
     cadence: "monthly",
     whopCheckoutEnv: "WHOP_CHECKOUT_MEMBERSHIP_STANDARD",

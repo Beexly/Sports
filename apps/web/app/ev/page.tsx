@@ -10,14 +10,14 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: { absolute: "Live Multi-Sport +EV & Pick'em Scanner | Galaxy Sports Edge" },
+  title: { absolute: "Live Price Gaps | Galaxy Sports Edge" },
   description:
-    "Compare live PrizePicks and Underdog lines across NFL, NBA, NHL, and CFB against de-vigged consensus pricing to spot immediate line discrepancies.",
+    "Compare live PrizePicks and Underdog lines across NFL, NBA, NHL, and CFB against sharper sportsbooks to spot real price gaps fast.",
   alternates: { canonical: "/ev" },
   openGraph: {
-    title: "Live Multi-Sport +EV & Pick'em Line-Gap Scanner | Galaxy Sports Edge",
+    title: "Live Price Gaps | Galaxy Sports Edge",
     description:
-      "Top 3 live PrizePicks vs Underdog line discrepancies always open free across NFL, NBA, NHL, and CFB.",
+      "Top 3 live PrizePicks vs Underdog price gaps always open free across NFL, NBA, NHL, and CFB.",
     url: "https://www.galaxysportsedge.com/ev",
     siteName: "Galaxy Sports Edge",
     type: "website",
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
         url: "https://www.galaxysportsedge.com/api/og?page=ev&v=20261203-w13",
         width: 1200,
         height: 630,
-        alt: "Live Multi-Sport +EV & Pick'em Scanner",
+        alt: "Galaxy Sports Edge Live Price Gaps",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Live Multi-Sport +EV & Pick'em Line-Gap Scanner",
+    title: "Live Price Gaps | Galaxy Sports Edge",
     description:
       "Spot live PrizePicks vs Underdog half-point gaps free in the top 3 preview on /ev.",
     images: ["https://www.galaxysportsedge.com/api/og?page=ev&v=20261203-w13"],
@@ -71,16 +71,17 @@ export default async function EvScannerPage({
       <main id="main-content" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <header className="border-b border-[#252833] pb-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D2E]">
-            Live Multi-Sport Edge Software | PrizePicks &amp; Underdog
+            Galaxy Sports Edge - Live Price Gaps
           </p>
           <h1 className="mt-3 font-display text-4xl uppercase tracking-tight text-white sm:text-5xl">
-            Live +EV &amp; Pick&apos;em Discrepancy Scanner
+            Live Price Gaps
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[#C4BFB6]">
-            Compares active PrizePicks and Underdog player lines across NFL, NBA, NHL, and CFB against
-            sharp consensus and cross-book pricing gaps. Top 3 edges preview free; Pro unlocks all{" "}
-            <strong className="text-white">{board.counts?.total_edges ?? matching.length}</strong> live discrepancies plus
-            correlated slip pairings.
+            We compare PrizePicks and Underdog player lines against sharper sportsbooks across NFL,
+            NBA, NHL, and CFB so you can see where a number is still soft. The top 3 gaps are
+            always open free; Pro unlocks all{" "}
+            <strong className="text-white">{board.counts?.total_edges ?? matching.length}</strong>{" "}
+            live gaps and connected 2-pick pairings.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-xs">
@@ -114,9 +115,9 @@ export default async function EvScannerPage({
                     <th className="px-4 py-3">Player</th>
                     <th className="px-4 py-3">Market</th>
                     <th className="px-4 py-3">Play On</th>
-                    <th className="px-4 py-3">Line vs Anchor</th>
-                    <th className="px-4 py-3">Conviction</th>
-                    <th className="px-4 py-3">5-Flex Edge</th>
+                    <th className="px-4 py-3">Line vs Market</th>
+                    <th className="px-4 py-3">Score</th>
+                    <th className="px-4 py-3">Edge</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#252833]">
@@ -168,7 +169,8 @@ export default async function EvScannerPage({
                   Unlock the full real-time Multi-Sport +EV Board &amp; Pick&apos;em Slip Builder
                 </h2>
                 <p className="mt-1 text-xs text-[#C4BFB6]">
-                  Included with GSE Pro ($39/mo) alongside Sniper 5 NFL plays and DraftKings DFS cores, or unlock the active Sunday Full-Slate Pack ($29).
+                  Included with GSE Pro ($39/mo) alongside Galaxy Picks and DraftKings DFS, or pick
+                  up the active Sunday Full-Slate Pack ($29).
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -190,7 +192,7 @@ export default async function EvScannerPage({
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#252833] px-4 text-xs font-semibold uppercase tracking-wider text-[#C4BFB6] hover:border-[#FF4D2E] hover:text-white"
                 >
-                  $0 Proof Room
+                  $0 Free War Room
                 </a>
               </div>
             </div>

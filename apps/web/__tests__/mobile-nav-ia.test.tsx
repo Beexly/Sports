@@ -28,7 +28,7 @@ describe("Mobile Navigation IA", () => {
     const headings = Array.from(panel.querySelectorAll(".mobile-nav-heading")).map((el) =>
       el.textContent?.trim(),
     );
-    expect(headings).toEqual(["EDGE & PICKS", "DFS", "Membership & Packs"]);
+    expect(headings).toEqual(["GALAXY SPORTS EDGE", "DFS", "Plans & Account"]);
 
     const links = Array.from(panel.querySelectorAll("a")).map((a) => ({
       label: a.textContent?.trim(),
@@ -36,11 +36,11 @@ describe("Mobile Navigation IA", () => {
     }));
 
     expect(links).toEqual([
-      { label: "Live +EV Scanner", href: "/ev" },
-      { label: "Sniper Picks", href: "/picks" },
-      { label: "Verified Record", href: "/record" },
-      { label: "DraftKings DFS Cores", href: "/fantasy/dfs" },
-      { label: "Pricing & Checkout", href: "/pricing" },
+      { label: "Live Price Gaps", href: "/ev" },
+      { label: "Galaxy Picks", href: "/picks" },
+      { label: "Public Record", href: "/record" },
+      { label: "DraftKings DFS", href: "/fantasy/dfs" },
+      { label: "Pricing & Packs", href: "/pricing" },
       { label: "Dashboard", href: "/dashboard" },
       { label: "Sign in", href: "/auth/signin" },
     ]);

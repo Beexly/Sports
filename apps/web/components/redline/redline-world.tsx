@@ -539,8 +539,8 @@ export function RedlineWorld({
           <div className="overhead-board plate-c" data-active={stage === 2} data-no-camera>
             <div className="overhead-header">
               <div>
-                <p className="plate-kicker">PUBLIC LEDGER {LEDGER_LINE} · {activeSlate.slateLabel.toUpperCase()}</p>
-                <h1>Pick your gate.</h1>
+                <p className="plate-kicker">PUBLIC LEDGER {LEDGER_LINE} - {activeSlate.slateLabel.toUpperCase()}</p>
+                <h1>Choose your plan.</h1>
                 <p className="plate-deck">{activeSlate.slateLabel} ({activeSlate.matchupsSummary}) - Pro Founding live now ($39/mo) or choose a single-slate pack below.</p>
               </div>
               <div className="overhead-quick-links">
@@ -604,7 +604,7 @@ export function RedlineWorld({
               <button type="button" className="preview-chip" onClick={() => setPanel("dfs")}>Preview DFS Lineups &amp; Pool</button>
               <button type="button" className="preview-chip" onClick={() => setPanel("slate")}>Preview Sealed Calls &amp; Props</button>
               <button type="button" className="preview-chip" onClick={() => setPanel("board")}>Browse {activeSlate.slateLabel} Matchups{displayWriteups.length > 0 ? ` (${displayWriteups.length})` : ""}</button>
-              <Link href="/ev" className="preview-chip preview-chip-accent">Open Live +EV Scanner -&gt;</Link>
+              <Link href="/ev" className="preview-chip preview-chip-accent">Open Live Price Gaps -&gt;</Link>
             </div>
             <div className="sideline">
               {displayWriteups.slice(0, 6).map((fixture) => (
@@ -633,9 +633,9 @@ export function RedlineWorld({
           <div className="world-header-left">
             <BrandLockup kinetic={false} />
             <nav className="world-header-nav" aria-label="Primary field navigation">
-              <Link href="/ev">LIVE +EV</Link>
+              <Link href="/ev">PRICE GAPS</Link>
               <Link href="/matchups">MATCHUPS</Link>
-              <Link href="/pricing">PRO &amp; PACKS</Link>
+              <Link href="/pricing">PLANS &amp; PACKS</Link>
               <Link href="/record">RECORD</Link>
             </nav>
           </div>
@@ -709,7 +709,7 @@ export function RedlineWorld({
         </button>
 
         {panel === "packs" && (
-          <PanelFrame eyebrow="Two-Door Storefront · Direct Access" title="Choose your pack" close={closePanel} className="pack-panel">
+          <PanelFrame eyebrow="Galaxy Sports Edge - Plans & Packs" title="Choose your pack" close={closePanel} className="pack-panel">
             <p className="panel-intro">Unified {activeSlate.slateLabel} offers: $29 Sunday Full-Slate Standard, $39 Credit-Back Sunday Slate, $39/mo Pro Founding, $79/mo Elite + DFS, and $149 Rest-of-Season.</p>
             <div className="edition-list">
               {activePacks.map((pack, index) => (
@@ -729,7 +729,7 @@ export function RedlineWorld({
         )}
 
         {panel === "dfs" && (
-          <PanelFrame eyebrow="Pro & Elite DFS Desk · $39/mo Founding" title={`${activeSlate.slateLabel} DFS Lineups`} close={closePanel} className="dfs-panel">
+          <PanelFrame eyebrow="Galaxy Sports Edge - DraftKings DFS" title={`${activeSlate.slateLabel} DFS Lineups`} close={closePanel} className="dfs-panel">
             <p className="panel-intro">
               Included in GSE Pro ($39/mo) and Elite ($79/mo): {activeSlate.slateLabel} ({activeSlate.matchupsSummary}) Cash High-Floor &amp; GPP Stack optimal lineups plus injury replacement notes.
             </p>
@@ -826,7 +826,7 @@ export function RedlineWorld({
         )}
 
         {panel === "slate" && (
-          <PanelFrame eyebrow={`RedZone Board · ${LEDGER_LINE}`} title={`${activeSlate.slateLabel} Sealed Board & Trench Matchup Breakdown`} close={closePanel} className="slate-panel">
+          <PanelFrame eyebrow={`Galaxy Picks Board - ${LEDGER_LINE}`} title={`${activeSlate.slateLabel} Sealed Board & Matchup Breakdown`} close={closePanel} className="slate-panel">
             <h3 className="sub-heading">Free Matchup &amp; Game-Environment Analytics · {activeSlate.slateLabel}</h3>
             <div className="table-scroll" data-testid="slate-free-game-environment-analytics" style={{ marginBottom: 20 }}>
               <table className="world-table">
@@ -962,7 +962,7 @@ export function RedlineWorld({
             <div className="detail-focus">Matchup Film &amp; Trench Breakdown</div>
             <p className="fixture-copy">{sanitizePlainFootballText(selectedFixture.schemeMatchup.coverageShell)}</p>
             <p className="fixture-copy mt-4">{sanitizePlainFootballText(selectedFixture.paceOfPlay.notes)}</p>
-            <p className="panel-footnote">Official spread, total, props, and parlays unlock inside the RedZone packs.</p>
+            <p className="panel-footnote">Official spread, total, props, and parlays unlock inside Galaxy Sports Edge packs.</p>
             <div className="detail-nav">
               <button type="button" className="subtle-action" onClick={() => setPanel("board")}>Back to all matchups</button>
               <button type="button" className="plate-go" onClick={() => setPanel("packs")}>Unlock Pack →</button>

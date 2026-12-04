@@ -59,29 +59,23 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
             {boardEyebrow}
           </p>
           <h1 className="mt-3 font-display text-4xl uppercase tracking-tight sm:text-5xl">
-            NFL Matchups &amp; Post-Game Board
+            NFL Matchups
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ion-1">
             {heroSubtitle} Paid card selections remain behind member access on the packages
             board.
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3 font-mono text-[11px] text-ion-2">
-            <span>Feed as of: {feed.asOf}</span>
-            <span>·</span>
-            <span>
-              {slateStat}
-            </span>
-            <span>·</span>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] text-ion-2">
+            <span>Updated: {feed.asOf}</span>
+            <span>{slateStat}</span>
             <Link href="/standings" className="text-plasma hover:text-ion-white">
-              View AFC &amp; NFC standings →
+              Standings -&gt;
             </Link>
-            <span>·</span>
             <Link href="/api/context" className="text-plasma hover:text-ion-white">
-              Live weather &amp; injuries JSON
+              Weather &amp; Injuries
             </Link>
-            <span>·</span>
             <Link href="/codex" className="text-plasma hover:text-ion-white">
-              Interactive Math Codex
+              How It Works
             </Link>
           </div>
         </header>

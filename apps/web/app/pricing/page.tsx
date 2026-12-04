@@ -91,7 +91,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
             </Link>
           </p>
           <h1 className="mt-3 font-display text-4xl uppercase tracking-tight text-ion-white sm:text-6xl">
-            Sports Market Data, Live Price-Gap Software &amp; Sniper Desk
+            Sports Market Data, Live Price-Gap Software &amp; Galaxy Picks
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-ion-1 sm:text-lg">
             Choose what fits you best: <strong className="text-ion-white">$39/mo Pro Founding</strong>,{" "}
@@ -252,7 +252,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-plasma">
-                Door 1 | Continuous Software &amp; Analytics Access
+                Galaxy Sports Edge - Monthly &amp; Season Plans
               </p>
               <h2 id="pricing-pro-heading" className="mt-2 font-display text-3xl uppercase text-ion-white">
                 GSE Pro &amp; Elite Membership
@@ -267,15 +267,14 @@ export default async function PricingPage(): Promise<JSX.Element> {
             <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
               <div>
                 <p className="text-sm leading-6 text-ion-1">
-                  Full access to our daily Multi-Sport Pick&apos;em &amp; Consensus Price Scanner
-                  (PrizePicks &amp; Underdog vs two-sided sharp books across NFL, NBA, NHL, and CFB),
-                  the ultra-selective Sniper 5 NFL desk (3-8 official plays per slate week max), DraftKings
-                  Classic &amp; Showdown cores, and free pass reasoning.
+                  Full daily access to Live Price Gaps (PrizePicks &amp; Underdog vs sharper
+                  sportsbooks across NFL, NBA, NHL, and CFB), selective Galaxy Picks, DraftKings
+                  lineups, and plain-English pass notes.
                 </p>
                 <ul className="mt-4 grid gap-2 text-xs text-ion-white sm:grid-cols-2">
-                  <li>[+] Live PrizePicks &amp; Underdog Price-Gap Board (/ev)</li>
-                  <li>[+] Sniper 5 NFL Official Releases (XX/100 scale)</li>
-                  <li>[+] DraftKings Cash &amp; GPP Lineup Cores</li>
+                  <li>[+] Live PrizePicks &amp; Underdog Price Gaps (/ev)</li>
+                  <li>[+] Galaxy Picks Releases (XX/100 scale)</li>
+                  <li>[+] DraftKings Cash &amp; Tournament Lineups</li>
                   <li>[+] 30-Day Closing-Line Audit Pledge (/packages)</li>
                 </ul>
               </div>

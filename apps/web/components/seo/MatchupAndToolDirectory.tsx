@@ -53,9 +53,9 @@ const DIRECTORY_GROUPS: ReadonlyArray<DirectoryGroup> = [
     id: "slates-and-proof",
     heading: "Slates, Prices & Public Proof",
     links: [
-      { href: "/ev", label: "Live +EV Scanner" },
+      { href: "/ev", label: "Live Price Gaps" },
       { href: "/board", label: "Plays & Passes Board" },
-      { href: "/picks", label: "Official Picks" },
+      { href: "/picks", label: "Galaxy Picks" },
       { href: "/props", label: "Player Props" },
       { href: "/matchups", label: "All Matchups" },
       { href: "/standings", label: "Standings" },
@@ -85,10 +85,10 @@ const DIRECTORY_GROUPS: ReadonlyArray<DirectoryGroup> = [
   },
   {
     id: "fantasy-and-codex",
-    heading: "Fantasy, DFS & Math Codex",
+    heading: "Fantasy, DFS & How It Works",
     links: [
       { href: "/fantasy", label: "Fantasy Hub" },
-      { href: "/fantasy/dfs", label: "DFS Optimizer & Slates" },
+      { href: "/fantasy/dfs", label: "DFS Lineups & Slates" },
       { href: "/fantasy/props", label: "Fantasy Prop Projections" },
       { href: "/fantasy/lineup", label: "Lineup Builder" },
       { href: "/fantasy/waivers", label: "Waiver Wire Targets" },
@@ -107,13 +107,13 @@ const DIRECTORY_GROUPS: ReadonlyArray<DirectoryGroup> = [
       { href: "/fantasy/scheme", label: "Offensive Scheme Fit" },
       { href: "/fantasy/studio", label: "Projection Studio" },
       { href: "/optimizer", label: "Lineup Optimizer" },
-      { href: "/codex", label: "Interactive Math Codex" },
-      { href: "/codex/01", label: "Codex #01: Brier Score" },
-      { href: "/codex/02", label: "Codex #02: Low-Discrepancy Sampling" },
-      { href: "/codex/03", label: "Codex #03: Key Numbers 3 & 7" },
-      { href: "/codex/04", label: "Codex #04: Clock Drain Math" },
-      { href: "/codex/05", label: "Codex #05: Parlay Dependence" },
-      { href: "/codex/06", label: "Codex #06: Pre-Game Hashing" },
+      { href: "/codex", label: "How It Works (6 Short Guides)" },
+      { href: "/codex/01", label: "Guide #01: Honest Confidence" },
+      { href: "/codex/02", label: "Guide #02: Even Testing" },
+      { href: "/codex/03", label: "Guide #03: Key Numbers 3 & 7" },
+      { href: "/codex/04", label: "Guide #04: Late-Game Clock Math" },
+      { href: "/codex/05", label: "Guide #05: Connected Parlay Legs" },
+      { href: "/codex/06", label: "Guide #06: Tamper-Proof Receipts" },
       { href: "/academy", label: "Betting Academy" },
       { href: "/journal", label: "Research Journal" },
       { href: "/blog", label: "Matchup Notes & Blog" },
@@ -133,34 +133,36 @@ export function MatchupAndToolDirectory(): JSX.Element {
       aria-label="Public directory of matchups, slates, calculators, and fantasy tools"
       className="mt-10 border-t border-mineral pt-8"
     >
-      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-plasma">
-        Directory / Public Slates, Matchups &amp; Tools
-      </p>
-      <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {DIRECTORY_GROUPS.map((group) => {
-          const visibleLinks = group.links.filter((item) => isPagePublic(item.href));
-          if (visibleLinks.length === 0) return null;
-          return (
-            <div key={group.id}>
-              <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-ion-white">
-                {group.heading}
-              </h3>
-              <ul className="mt-3 space-y-1.5">
-                {visibleLinks.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="text-xs text-ion-2 transition-colors hover:text-plasma"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-      </div>
+      <details className="mt-2">
+        <summary className="cursor-pointer font-mono text-[11px] uppercase tracking-[0.18em] text-plasma hover:text-ion-white">
+          Browse All Galaxy Sports Edge Pages &amp; Matchups
+        </summary>
+        <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {DIRECTORY_GROUPS.map((group) => {
+            const visibleLinks = group.links.filter((item) => isPagePublic(item.href));
+            if (visibleLinks.length === 0) return null;
+            return (
+              <div key={group.id}>
+                <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-ion-white">
+                  {group.heading}
+                </h3>
+                <ul className="mt-3 space-y-1.5">
+                  {visibleLinks.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="text-xs text-ion-2 transition-colors hover:text-plasma"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </details>
     </section>
   );
 }
