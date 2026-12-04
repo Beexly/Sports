@@ -9,6 +9,7 @@
  * Strictly read-only in --dry-run mode (exits 0).
  * Pure 7-bit ASCII ONLY.
  */
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +19,9 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
 
 const args = new Set(process.argv.slice(2));
-const dryRun = args.has("--dry-run") || !args.has("--apply");
+const hasDryRun = args.has("--dry-run");
+const hasApply = args.has("--apply");
+const dryRun = hasDryRun || !hasApply;
 
 function readTextSafe(relPath) {
   const fullPath = path.join(REPO_ROOT, relPath);
@@ -26,6 +29,19 @@ function readTextSafe(relPath) {
     return { exists: false, text: "", path: relPath };
   }
   return { exists: true, text: fs.readFileSync(fullPath, "utf8"), path: relPath };
+}
+
+function isVersionAtLeast710(versionStr) {
+  const m = String(versionStr || "").match(/^(\d+)\.(\d+)\.(\d+)/);
+  if (!m) return false;
+  const major = Number(m[1]);
+  const minor = Number(m[2]);
+  const patch = Number(m[3]);
+  if (major > 7) return true;
+  if (major < 7) return false;
+  if (minor > 1) return true;
+  if (minor < 1) return false;
+  return patch >= 0;
 }
 
 function inspectCrossSpawn() {
@@ -49,7 +65,6 @@ function inspectCrossSpawn() {
         }
       }
     } catch {
-      // Fallback regex scan if lockfile is non-JSON
       const matches = lockFile.text.match(/cross-spawn[^\n"]{0,60}/g) || [];
       for (const m of matches.slice(0, 10)) {
         lockVersions.push({ path: "text_match", version: m, resolved: null });
@@ -98,10 +113,64 @@ function inspectCrossSpawn() {
     dependency_audit_test_mentions_cross_spawn: testMentionsCrossSpawn,
     waiver_expired: expired,
     action_taken: dryRun ? "READ_ONLY_DRY_RUN" : "INSPECT_ONLY",
-    status: "OK",
+    status: expired && !hasDryRun ? "WAIVER_EXPIRED" : "OK",
   };
 }
 
-const report = inspectCrossSpawn();
+function applyCrossSpawnBump() {
+  const pkgPath = path.join(REPO_ROOT, "package.json");
+  const pkgRaw = fs.readFileSync(pkgPath, "utf8");
+  const pkgJson = JSON.parse(pkgRaw);
+  const currentOverrides =
+    pkgJson.overrides && typeof pkgJson.overrides === "object" ? pkgJson.overrides : {};
+  pkgJson.overrides = {
+    ...currentOverrides,
+    "cross-spawn": ">=7.1.0",
+  };
+  fs.writeFileSync(pkgPath, `${JSON.stringify(pkgJson, null, 2)}\n`, "utf8");
+
+  execFileSync(
+    "npm",
+    ["install", "--package-lock-only", "--no-audit", "--ignore-scripts"],
+    { cwd: REPO_ROOT, encoding: "utf8", stdio: "pipe" }
+  );
+
+  const updated = inspectCrossSpawn();
+  const allPatched =
+    updated.lockfile_cross_spawn_entries.length > 0 &&
+    updated.lockfile_cross_spawn_entries.every((e) => isVersionAtLeast710(e.version));
+
+  return {
+    ...updated,
+    action_taken: allPatched ? "APPLIED_OVERRIDE_AND_LOCK_BUMP" : "APPLIED_OVERRIDE_LOCK_UNVERIFIED",
+    status: updated.waiver_expired ? "WAIVER_EXPIRED" : allPatched ? "OK" : "BUMP_INCOMPLETE",
+  };
+}
+
+let report;
+let exitCode = 0;
+
+if (!dryRun && hasApply) {
+  try {
+    report = applyCrossSpawnBump();
+    if (report.waiver_expired || report.status !== "OK") {
+      exitCode = 1;
+    }
+  } catch (err) {
+    report = {
+      ...inspectCrossSpawn(),
+      action_taken: "APPLY_FAILED",
+      status: "APPLY_FAILED",
+      error: err instanceof Error ? err.message : String(err),
+    };
+    exitCode = 1;
+  }
+} else {
+  report = inspectCrossSpawn();
+  if (report.waiver_expired && !hasDryRun) {
+    exitCode = 1;
+  }
+}
+
 console.log(JSON.stringify(report, null, 2));
-process.exit(0);
+process.exit(exitCode);

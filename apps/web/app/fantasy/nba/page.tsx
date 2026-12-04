@@ -85,7 +85,7 @@ export default async function NbaFantasyPage() {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link href="/ev" className="btn btn-ghost">
-                    Open +EV Scanner -&gt;
+                    Open Live Price Gaps -&gt;
                   </Link>
                   <Link href="/fantasy" className="btn btn-ghost">
                     Fantasy Hub -&gt;
@@ -423,7 +423,7 @@ export default async function NbaFantasyPage() {
                         Fantasy home
                       </Link>
                       <Link href="/ev" className="btn btn-ghost">
-                        Live +EV Scanner
+                        Live Price Gaps
                       </Link>
                     </div>
                   </div>

@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any, Callable, Mapping
 from urllib.error import URLError
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 for _p in (str(REPO_ROOT / "src"), str(REPO_ROOT)):
@@ -41,6 +42,11 @@ ESPN_NFL_INJURIES_URL = (
 ESPN_NBA_SCOREBOARD_URL = (
     "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
 )
+
+
+def _nba_scoreboard_url(now_dt: datetime) -> str:
+    slate_ymd = now_dt.astimezone(ZoneInfo("America/New_York")).strftime("%Y%m%d")
+    return f"{ESPN_NBA_SCOREBOARD_URL}?dates={slate_ymd}"
 ESPN_NBA_INJURIES_URL = (
     "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
 )
@@ -225,7 +231,7 @@ def _run_nba_pretip_sync(
 
     if not dry_run:
         try:
-            sb = fetch_json(ESPN_NBA_SCOREBOARD_URL)
+            sb = fetch_json(_nba_scoreboard_url(now_dt))
             events = _extract_events(sb)
         except (URLError, TimeoutError, OSError, ValueError) as exc:
             degraded_reasons.append(f"espn_nba_scoreboard_error:{type(exc).__name__}")
@@ -409,7 +415,7 @@ def execute_automation_mode(
         return _run_postgame_settle(
             sport="nba",
             mode=mode,
-            scoreboard_url=ESPN_NBA_SCOREBOARD_URL,
+            scoreboard_url=_nba_scoreboard_url(now_dt),
             now_dt=now_dt,
             output_dir=out_dir,
             feeds_root=f_root,
