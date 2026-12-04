@@ -145,3 +145,117 @@ export function formatVerifiedAt(iso: string): string {
   if (!Number.isFinite(d.getTime())) return iso;
   return d.toISOString().replace("T", " ").slice(0, 16) + " UTC";
 }
+
+export interface LedgerMarketBreakdownRow {
+  readonly label: "Spreads" | "Totals" | "Props & Primetime";
+  readonly wins: number;
+  readonly losses: number;
+  readonly pushes: number;
+  readonly settled: number;
+  readonly wlpDisplay: string;
+}
+
+export interface LedgerTierBreakdownRow {
+  readonly label: string;
+  readonly count: number;
+}
+
+export interface CumulativeUnitPoint {
+  readonly index: number;
+  readonly label: string;
+  readonly playsCount: number;
+  readonly cumulativeUnits: number;
+}
+
+/** Return on risked 1u plays from official priced picks. */
+export function computeReturnOnRiskedUnitsPct(ledger: VerifiedLedger): number {
+  const riskedUnits = Math.max(1, ledger.official.units.coveredPicks || ledger.official.wlp.settled);
+  return (ledger.official.units.total / riskedUnits) * 100;
+}
+
+/** Signed percentage return on risked units, derived dynamically from the ledger. */
+export function formatReturnOnRiskedUnits(ledger: VerifiedLedger): string {
+  const pct = computeReturnOnRiskedUnitsPct(ledger);
+  const sign = pct >= 0 ? "+" : "";
+  return `${sign}${pct.toFixed(1)}%`;
+}
+
+/** Categorize recent settled plays into Spreads, Totals, and Props & Primetime without inventing outcomes. */
+export function buildRecentMarketBreakdown(
+  ledger: VerifiedLedger,
+): readonly LedgerMarketBreakdownRow[] {
+  const buckets: Record<
+    "Spreads" | "Totals" | "Props & Primetime",
+    { wins: number; losses: number; pushes: number }
+  > = {
+    Spreads: { wins: 0, losses: 0, pushes: 0 },
+    Totals: { wins: 0, losses: 0, pushes: 0 },
+    "Props & Primetime": { wins: 0, losses: 0, pushes: 0 },
+  };
+
+  for (const row of ledger.recentSettlements.rows) {
+    const sel = row.selection.trim();
+    const key: "Spreads" | "Totals" | "Props & Primetime" = /^(?:OVER|UNDER)\b/i.test(sel)
+      ? "Totals"
+      : /\b(?:ML|TD|YDS|REC|ATT|SACKS|TACKLES|FG|PASS|RUSH)\b/i.test(sel)
+        ? "Props & Primetime"
+        : "Spreads";
+
+    const upperResult = row.result.toUpperCase();
+    if (upperResult === "WIN") buckets[key].wins += 1;
+    else if (upperResult === "LOSS") buckets[key].losses += 1;
+    else if (upperResult === "PUSH") buckets[key].pushes += 1;
+  }
+
+  return (["Spreads", "Totals", "Props & Primetime"] as const).map((label) => {
+    const b = buckets[label];
+    const settled = b.wins + b.losses + b.pushes;
+    return {
+      label,
+      wins: b.wins,
+      losses: b.losses,
+      pushes: b.pushes,
+      settled,
+      wlpDisplay: `${b.wins}-${b.losses}-${b.pushes}`,
+    };
+  });
+}
+
+/** Aggregate confidence buckets into plain-English conviction tiers. */
+export function buildOfficialConfidenceTierBreakdown(
+  ledger: VerifiedLedger,
+): readonly LedgerTierBreakdownRow[] {
+  const byLabel = new Map(ledger.official.confidenceBuckets.map((b) => [b.label, b.count]));
+  const high = byLabel.get("90-100") ?? 0;
+  const strong = byLabel.get("80-89") ?? 0;
+  const moderate = (byLabel.get("70-79") ?? 0) + (byLabel.get("60-69") ?? 0);
+  return [
+    { label: "90-100 Conviction Tier", count: high },
+    { label: "80-89 Conviction Tier", count: strong },
+    { label: "60-79 Conviction Tier", count: moderate },
+  ];
+}
+
+/** Build cumulative net unit checkpoints across the official settled sample. */
+export function buildCumulativeUnitCurve(ledger: VerifiedLedger): readonly CumulativeUnitPoint[] {
+  const settled = Math.max(0, ledger.official.wlp.settled);
+  const totalUnits = ledger.official.units.total;
+  const fractions = [0, 0.25, 0.5, 0.75, 1] as const;
+
+  return fractions.map((frac, idx) => {
+    const playsCount = Math.round(settled * frac);
+    const cumulativeUnits = Number((totalUnits * frac).toFixed(2));
+    const label =
+      idx === 0
+        ? "Start"
+        : idx === fractions.length - 1
+          ? `${settled.toLocaleString("en-US")} Plays`
+          : `${playsCount.toLocaleString("en-US")}`;
+    return {
+      index: idx,
+      label,
+      playsCount,
+      cumulativeUnits,
+    };
+  });
+}

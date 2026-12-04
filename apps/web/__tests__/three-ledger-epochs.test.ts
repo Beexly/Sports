@@ -139,13 +139,35 @@ describe("Three-Ledger Versioned Epoch Architecture & OpenTimestamps Proof", () 
     expect(throttledRes.status).toBe(429);
   });
 
-  it("renders ThreeLedgerEpochPanel AND the full /record RecordPage without internal jargon or percentage win badges", () => {
+  it("renders ThreeLedgerEpochPanel AND the full /record RecordPage with plain-English cards, collapsed technical proof, and zero percentage signs in the epoch panel", () => {
     const epochs = loadThreeLedgerEpochs();
     const panelHtml = renderToStaticMarkup(createElement(ThreeLedgerEpochPanel, { epochs }));
-    expect(panelHtml).toContain("Three-Ledger Epoch Disclosure");
-    expect(panelHtml).toContain("HYPOTHETICAL_WALK_FORWARD_BACKTEST_NOT_LIVE");
+    expect(panelHtml).toContain("Three Separate Ledgers: Live Picks Never Mix With Research");
     expect(panelHtml).toContain("557-698-0");
+    expect(panelHtml).toContain(
+      "Every official pick is digitally time-stamped and locked before kickoff - so nothing can ever be edited, deleted, or faked after a game starts.",
+    );
     expect(panelHtml).not.toContain("%");
+
+    // Technical labels live strictly inside the collapsed <details> container
+    const detailsStart = panelHtml.indexOf('<details');
+    expect(detailsStart).toBeGreaterThan(-1);
+    const visibleMainCards = panelHtml.slice(0, detailsStart);
+    const collapsedTechnical = panelHtml.slice(detailsStart);
+    expect(collapsedTechnical).not.toContain("<details open");
+    expect(collapsedTechnical).toContain("HYPOTHETICAL_WALK_FORWARD_BACKTEST_NOT_LIVE");
+    expect(collapsedTechnical).toContain(
+      epochs.ledger3Sniper5Epoch2Active.merkleRootSha256.slice(0, 20),
+    );
+    for (const technicalTerm of [
+      "HYPOTHETICAL_WALK_FORWARD_BACKTEST_NOT_LIVE",
+      "OpenTimestamps",
+      "Brier",
+      "ECE",
+      "Sniper 5",
+    ]) {
+      expect(visibleMainCards).not.toContain(technicalTerm);
+    }
 
     const recordPageHtml = renderToStaticMarkup(createElement(RecordPage));
     expect(recordPageHtml).toContain('data-testid="three-ledger-epoch-architecture"');

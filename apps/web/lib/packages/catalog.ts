@@ -190,7 +190,7 @@ export const WEEK11_WHOP_SKU_LADDER: readonly WhopLadderSku[] = [
     cadence: "one-time",
     badge: "Black Friday DEN @ PIT",
     summary:
-      "Black Friday DEN @ PIT Stage-5 Sniper, 360 props & DraftKings Showdown core, with verified Thanksgiving 2-0 Merkle Sniper results on /record.",
+      "Black Friday DEN @ PIT top game picks, 360 props & DraftKings Showdown core, with verified Thanksgiving 2-0 pre-kickoff sealed results on /record.",
   },
   {
     slug: "sunday-full-slate-pack",

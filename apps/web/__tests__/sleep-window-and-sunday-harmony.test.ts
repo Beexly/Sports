@@ -362,7 +362,7 @@ describe("Neon sleep-window guards & Week 12 Sunday Nov 29 surface harmony", () 
     }
   });
 
-  it("enforces zero FanDuel in stealth-skeleton-brain.ts, settled 3-0-0 (+1.32u) Holiday Merkle Sniper on /record, and Week 12 Sunday mobile bootstrap analytics", () => {
+  it("enforces zero FanDuel in stealth-skeleton-brain.ts, settled 3-0-0 (+1.32u) plain-English Week 12 breakdown on /record, and Week 12 Sunday mobile bootstrap analytics", () => {
     const brainSrc = readFileSync(
       resolve(WEB_ROOT, "lib/jarvis/stealth-skeleton-brain.ts"),
       "utf-8",
@@ -373,7 +373,9 @@ describe("Neon sleep-window guards & Week 12 Sunday Nov 29 surface harmony", () 
     expect(dfsBrain.answer).not.toMatch(/fanduel/i);
 
     const recordHtml = renderToStaticMarkup(createElement(RecordPage));
-    expect(recordHtml).toContain("Holiday Merkle Sniper plays settled 3-0-0 (+1.32u)");
+    expect(recordHtml).toContain("View Week Breakdown");
+    expect(recordHtml).toContain("Pre-committed Week 12 Holiday plays settled 3-0-0 (+1.32u)");
+    expect(recordHtml).not.toContain("Holiday Merkle Sniper");
     expect(recordHtml).toContain("Sunday Slate Closed");
     expect(recordHtml).toContain("39-35");
     expect(recordHtml).toContain("39-38");
