@@ -101,16 +101,16 @@ export default async function PackagesPage({
   const packagesJsonLd = serializeJsonLdForScriptTag(buildRouteJsonLdGraph("/packages"));
 
   return (
-    <div className="relative min-h-screen bg-gse-obsidian text-gse-white">
+    <div className="relative min-h-screen bg-carbon text-ion-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: packagesJsonLd }}
       />
       <Nav />
       <main id="main-content" className="mx-auto w-full max-w-6xl px-4 pb-24 pt-12 sm:px-6">
-        <header className="border-b border-gse-border pb-10">
+        <header className="border-b border-mineral pb-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className={`${eyebrow} text-gse-cyan`}>{activeSlate.headerLabel}</p>
+            <p className={`${eyebrow} text-plasma`}>{activeSlate.headerLabel}</p>
             <TrackedCheckoutLink
               href={FREE_WAR_ROOM_WHOP_URL}
               target="_blank"
@@ -121,7 +121,7 @@ export default async function PackagesPage({
               plan="free"
               ctaLabel="join_free_whop_war_room_header"
               data-testid="free-war-room-cta"
-              className="inline-flex min-h-[44px] items-center gap-2 border border-gse-cyan bg-gse-cyan/10 px-4 py-2 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-gse-cyan transition-colors hover:bg-gse-cyan hover:text-gse-obsidian"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-mineral-hi bg-eclipse px-4 py-2 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-ion-white transition-colors hover:border-plasma hover:text-plasma"
             >
               Join Free Whop War Room | $0
             </TrackedCheckoutLink>
@@ -134,32 +134,32 @@ export default async function PackagesPage({
             checkoutEnabled={gate.checkoutEnabled}
           />
           <p className="mt-5 max-w-2xl text-base leading-7 text-ion-1 sm:text-lg">
-            Unlock the featured{" "}
-            <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong> (full $39
-            upgrade credit toward the <strong className="text-gse-white">$149 Rest-of-Season Pass</strong>),
-            use code <strong className="text-gse-gold">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong> on
-            Standard Packs ($29 -&gt; $23.20) &amp; Pro/Elite Memberships, or start free inside our{" "}
-            <strong className="text-gse-cyan">$0 Whop War Room</strong>.
+            Start immediately with{" "}
+            <strong className="text-ion-white">GSE Pro Founding ($39/mo)</strong> or the{" "}
+            <strong className="text-ion-white">$149 Rest-of-Season Pass</strong>, apply code{" "}
+            <strong className="text-plasma">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong> on Standard
+            Packs ($29 -&gt; $23.20) &amp; Pro/Elite Memberships, or start free inside our{" "}
+            <strong className="text-ion-white">$0 Whop War Room</strong>.
           </p>
 
           <div
             data-testid="tonight-kickoff-urgent-bar"
-            className="mt-7 flex flex-col gap-4 border border-gse-gold/60 bg-gse-surface p-5"
+            className="mt-7 flex flex-col gap-4 border border-mineral-hi bg-eclipse p-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className={`${eyebrow} text-gse-cyan`}>
+                <span className={`${eyebrow} text-plasma`}>
                   {activeSlate.slateLabel} | Instant Whop Checkout
                 </span>
                 <span
                   data-testid="packages-sharp20-badge"
-                  className={`${eyebrow} border border-gse-gold bg-gse-gold/15 px-2.5 py-1 font-semibold text-gse-gold`}
+                  className={`${eyebrow} border border-plasma/50 bg-plasma/10 px-2.5 py-1 font-semibold text-plasma`}
                 >
-                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | Save $6 on Standard &amp; Memberships (Credit-Back Excluded)
+                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | Save 20% on Standard &amp; Memberships (Credit-Back Excluded)
                 </span>
               </div>
-              <span className="font-numerals text-[11px] uppercase tracking-[0.14em] text-ion-1">
-                Full Sunday credit applies toward $149 Rest-of-Season + Playoffs
+              <span className="font-numerals text-[11px] uppercase tracking-[0.14em] text-ion-2">
+                Full $39 Sunday Credit-Back applies toward $149 Rest-of-Season + Playoffs
               </span>
             </div>
 
@@ -168,40 +168,56 @@ export default async function PackagesPage({
                 role="status"
                 aria-live="polite"
                 data-testid="packages-checkout-closed-banner"
-                className="flex flex-wrap items-center justify-between gap-3 border border-gse-cyan/50 bg-gse-cyan/10 px-4 py-3 text-xs leading-5 text-ion-1"
+                className="flex flex-wrap items-center justify-between gap-3 border border-mineral bg-carbon px-4 py-3 text-xs leading-5 text-ion-1"
               >
                 <span>
                   Single-slate checkout opens once pregame injury, line-move, and final verification
-                  checks clear. Inspect live market edges now or join free pre-inactives alerts below.
+                  checks clear. Pro Founding ($39/mo) and Live /ev tools are open right now.
                 </span>
                 <span className="flex flex-wrap items-center gap-4 font-numerals font-semibold uppercase tracking-[0.12em]">
-                  <Link href="/ev" className="text-gse-cyan underline underline-offset-4 hover:text-gse-white">
+                  <Link href="/ev" className="text-plasma underline underline-offset-4 hover:text-ion-white">
                     Open Free /ev Scanner -&gt;
                   </Link>
-                  <a href="#offer-email-capture" className="text-gse-gold underline underline-offset-4 hover:text-gse-white">
+                  <a href="#offer-email-capture" className="text-ion-white underline underline-offset-4 hover:text-plasma">
                     Get Free Pre-Inactives Alerts -&gt;
                   </a>
                 </span>
               </div>
             ) : null}
 
-            {/* Two clear focal doors: zero competing button wall */}
+            {/* Two clear focal doors aligned with live gate status */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <TrackedCheckoutLink
-                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
-                data-whop-plan="plan_sJD1XkNEFaPS4"
-                data-whop-url={SUNDAY_CREDIT_BACK_WHOP_URL}
-                surface="packages_hero"
-                packageSlug="sunday-full-slate-pack"
-                plan="credit-back"
-                ctaLabel="unlock_sunday_credit_back_hero"
-                className="flex min-h-[52px] items-center justify-between bg-gse-gold px-5 py-3 font-numerals text-xs font-bold uppercase tracking-[0.14em] text-gse-obsidian transition hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-plasma"
-              >
-                <span>Unlock Sunday Credit-Back Pack</span>
-                <span className="ml-3 rounded bg-gse-obsidian/15 px-2 py-0.5 text-[11px] font-bold">
-                  $39 | Full Upgrade Credit
-                </span>
-              </TrackedCheckoutLink>
+              {gate.checkoutEnabled ? (
+                <TrackedCheckoutLink
+                  href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
+                  data-whop-plan="plan_sJD1XkNEFaPS4"
+                  data-whop-url={SUNDAY_CREDIT_BACK_WHOP_URL}
+                  surface="packages_hero"
+                  packageSlug="sunday-full-slate-pack"
+                  plan="credit-back"
+                  ctaLabel="unlock_sunday_credit_back_hero"
+                  className="flex min-h-[52px] items-center justify-between bg-plasma px-5 py-3 font-numerals text-xs font-bold uppercase tracking-[0.14em] text-plasma-ink transition hover:bg-plasma-glow focus:outline-none focus:ring-2 focus:ring-plasma"
+                >
+                  <span>Unlock Sunday Credit-Back Pack</span>
+                  <span className="ml-3 rounded bg-carbon/15 px-2 py-0.5 text-[11px] font-bold">
+                    $39 | Full Upgrade Credit
+                  </span>
+                </TrackedCheckoutLink>
+              ) : (
+                <TrackedCheckoutLink
+                  href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                  surface="packages_hero"
+                  packageSlug="season-membership"
+                  plan="founding-monthly"
+                  ctaLabel="pro_founding_39_hero"
+                  className="flex min-h-[52px] items-center justify-between bg-plasma px-5 py-3 font-numerals text-xs font-bold uppercase tracking-[0.14em] text-plasma-ink transition hover:bg-plasma-glow focus:outline-none focus:ring-2 focus:ring-plasma"
+                >
+                  <span>Start GSE Pro Founding [Live Now]</span>
+                  <span className="ml-3 rounded bg-carbon/15 px-2 py-0.5 text-[11px] font-bold">
+                    $39/mo | Live /ev + DFS
+                  </span>
+                </TrackedCheckoutLink>
+              )}
 
               <TrackedCheckoutLink
                 href={FREE_WAR_ROOM_WHOP_URL}
@@ -212,17 +228,17 @@ export default async function PackagesPage({
                 packageSlug="free-war-room"
                 plan="free"
                 ctaLabel="join_free_whop_war_room_hero"
-                className="flex min-h-[52px] items-center justify-between border border-gse-cyan bg-gse-cyan/15 px-5 py-3 font-numerals text-xs font-bold uppercase tracking-[0.14em] text-gse-cyan transition hover:bg-gse-cyan hover:text-gse-obsidian"
+                className="flex min-h-[52px] items-center justify-between border border-mineral-hi bg-carbon px-5 py-3 font-numerals text-xs font-bold uppercase tracking-[0.14em] text-ion-white transition hover:border-plasma"
               >
                 <span>Join Free Whop War Room</span>
-                <span className="ml-3 text-[11px] font-semibold">
+                <span className="ml-3 text-[11px] font-semibold text-ion-1">
                   $0 Live Drops &amp; Receipts -&gt;
                 </span>
               </TrackedCheckoutLink>
             </div>
 
             {/* Compact secondary routes */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-gse-border/70 pt-3 font-numerals text-xs uppercase tracking-[0.12em]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-mineral pt-3 font-numerals text-xs uppercase tracking-[0.12em]">
               <TrackedCheckoutLink
                 href="/api/packages/checkout?packageSlug=season-membership&plan=rest-of-season"
                 data-whop-plan="plan_uQBNjfb1VOsWu"
@@ -231,24 +247,39 @@ export default async function PackagesPage({
                 packageSlug="season-membership"
                 plan="rest-of-season"
                 ctaLabel="rest_of_season_149_hero"
-                className="font-semibold text-gse-gold hover:text-gse-white"
+                className="font-semibold text-plasma hover:text-ion-white"
               >
                 Upgrade: $149 Rest-of-Season -&gt;
               </TrackedCheckoutLink>
-              <TrackedCheckoutLink
-                href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
-                surface="packages_hero_secondary"
-                packageSlug="season-membership"
-                plan="founding-monthly"
-                ctaLabel="pro_founding_39_hero"
-                className="font-semibold text-gse-cyan hover:text-gse-white"
-              >
-                Pro Founding | $39/mo -&gt;
-              </TrackedCheckoutLink>
-              <Link href="/record" className="rounded-sm text-ion-2 underline underline-offset-4 hover:text-gse-white focus:outline-none focus:ring-2 focus:ring-plasma">
+              {!gate.checkoutEnabled ? (
+                <TrackedCheckoutLink
+                  href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
+                  data-whop-plan="plan_sJD1XkNEFaPS4"
+                  data-whop-url={SUNDAY_CREDIT_BACK_WHOP_URL}
+                  surface="packages_hero_secondary"
+                  packageSlug="sunday-full-slate-pack"
+                  plan="credit-back"
+                  ctaLabel="sunday_credit_back_gated_hero"
+                  className="font-semibold text-ion-1 hover:text-ion-white"
+                >
+                  Sunday Credit-Back Slate ($39 - Opens at Gate Clear) -&gt;
+                </TrackedCheckoutLink>
+              ) : (
+                <TrackedCheckoutLink
+                  href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                  surface="packages_hero_secondary"
+                  packageSlug="season-membership"
+                  plan="founding-monthly"
+                  ctaLabel="pro_founding_39_hero"
+                  className="font-semibold text-ion-1 hover:text-ion-white"
+                >
+                  Pro Founding | $39/mo -&gt;
+                </TrackedCheckoutLink>
+              )}
+              <Link href="/record" className="rounded-sm text-ion-2 underline underline-offset-4 hover:text-ion-white focus:outline-none focus:ring-2 focus:ring-plasma">
                 Inspect Public /record
               </Link>
-              <Link href="/ev" className="text-ion-2 underline underline-offset-4 hover:text-gse-white">
+              <Link href="/ev" className="text-ion-2 underline underline-offset-4 hover:text-ion-white">
                 Free Live /ev Scanner
               </Link>
             </div>
@@ -290,7 +321,7 @@ export default async function PackagesPage({
         {/* Door 2 first: Featured Single-Slate Packs right above the fold */}
         <section id="pack-cards" aria-labelledby="door-2-heading" className="mt-12">
           <div>
-            <p className={`${eyebrow} text-gse-gold`}>Door 2 | Single-Slate Packs (Featured First)</p>
+            <p className={`${eyebrow} text-plasma`}>Door 2 | Single-Slate Packs (Featured First)</p>
             <h2 id="door-2-heading" className="mt-2 font-display text-3xl text-ion-white sm:text-4xl">
               Choose Your Football Pack ({activeSlate.slateLabel})
             </h2>

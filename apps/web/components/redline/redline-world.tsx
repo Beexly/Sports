@@ -12,6 +12,7 @@ import {
   type ReactNode,
   type WheelEvent,
 } from "react";
+import { BrandLockup } from "@/components/brand/brand-lockup";
 import {
   WEEK8_GAME_DAY_CATALOG_METADATA,
   type PickPackageOffering,
@@ -45,26 +46,30 @@ const DRAG_RANGE = 1800; // long, smooth drag range across the full tunnel-to-en
 const LEDGER = WEEK8_GAME_DAY_CATALOG_METADATA.seasonLedgerOfRecord;
 const LEDGER_LINE = `${LEDGER.verifiedRecord} (${LEDGER.verifiedUnits} - see /record)`;
 const SLATE_WINDOW_LINE = `${ACTIVE_SLATE_META.slateLabel.toUpperCase()} · ${ACTIVE_SLATE_META.matchupsSummary}`;
+const SLATE_TAG = `${ACTIVE_SLATE_META.slateLabel.toUpperCase()} SUN`;
+const MNF_TAG = /^MNF\b/i.test(ACTIVE_SLATE_META.mnfMatchup)
+  ? ACTIVE_SLATE_META.mnfMatchup.toUpperCase()
+  : `MNF ${ACTIVE_SLATE_META.mnfMatchup.toUpperCase()}`;
 
 const SEALED_MAIN_CALLS = [
-  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday Main Early Window Spread Read", market: "Spread", conf: "68/100", freeTeaser: false },
-  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday Main Early Trench & Pace Read", market: "1Q / 1H", conf: "66/100", freeTeaser: false },
-  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday Afternoon Division Matchup Read", market: "Spread", conf: "70/100", freeTeaser: false },
-  { matchup: "WEEK 12 SUN", selection: "[SEALED - MEMBER ACCESS] Sunday AFC/NFC Weather & Total Read", market: "Total", conf: "67/100", freeTeaser: false },
-  { matchup: "MNF CAR @ TB", selection: "[SEALED - MEMBER ACCESS] Monday Night Primetime Matchup Read", market: "Primetime", conf: "65/100", freeTeaser: false },
+  { matchup: SLATE_TAG, selection: "[SEALED - MEMBER ACCESS] Sunday Main Early Window Spread Read", market: "Spread", conf: "68/100", freeTeaser: false },
+  { matchup: SLATE_TAG, selection: "[SEALED - MEMBER ACCESS] Sunday Main Early Trench & Pace Read", market: "1Q / 1H", conf: "66/100", freeTeaser: false },
+  { matchup: SLATE_TAG, selection: "[SEALED - MEMBER ACCESS] Sunday Afternoon Division Matchup Read", market: "Spread", conf: "70/100", freeTeaser: false },
+  { matchup: SLATE_TAG, selection: "[SEALED - MEMBER ACCESS] Sunday AFC/NFC Weather & Total Read", market: "Total", conf: "67/100", freeTeaser: false },
+  { matchup: MNF_TAG, selection: "[SEALED - MEMBER ACCESS] Monday Night Primetime Matchup Read", market: "Primetime", conf: "65/100", freeTeaser: false },
 ] as const;
 
 const SEALED_PROPS = [
-  { matchup: "WEEK 12 SUN", player: "Active Slate Prop #1 (Lead RB Rush Volume & Box Count)", prop: "[SEALED - MEMBER ACCESS]", conf: "68/100", freeTeaser: false },
-  { matchup: "WEEK 12 SUN", player: "Active Slate Prop #2 (Primary WR Target Share vs Zone)", prop: "[SEALED - MEMBER ACCESS]", conf: "67/100", freeTeaser: false },
-  { matchup: "WEEK 12 SUN", player: "Active Slate Prop #3 (QB Quick-Release Completion Rate)", prop: "[SEALED - MEMBER ACCESS]", conf: "66/100", freeTeaser: false },
-  { matchup: "WEEK 12 SUN", player: "Active Slate Prop #4 (Edge Pressure & Trench Mismatch)", prop: "[SEALED - MEMBER ACCESS]", conf: "69/100", freeTeaser: false },
-  { matchup: "MNF CAR @ TB", player: "Active Slate Prop #5 (Kicker Outdoor Field Goals Made)", prop: "[SEALED - MEMBER ACCESS]", conf: "65/100", freeTeaser: false },
+  { matchup: SLATE_TAG, player: "Active Slate Prop #1 (Lead RB Rush Volume & Box Count)", prop: "[SEALED - MEMBER ACCESS]", conf: "68/100", freeTeaser: false },
+  { matchup: SLATE_TAG, player: "Active Slate Prop #2 (Primary WR Target Share vs Zone)", prop: "[SEALED - MEMBER ACCESS]", conf: "67/100", freeTeaser: false },
+  { matchup: SLATE_TAG, player: "Active Slate Prop #3 (QB Quick-Release Completion Rate)", prop: "[SEALED - MEMBER ACCESS]", conf: "66/100", freeTeaser: false },
+  { matchup: SLATE_TAG, player: "Active Slate Prop #4 (Edge Pressure & Trench Mismatch)", prop: "[SEALED - MEMBER ACCESS]", conf: "69/100", freeTeaser: false },
+  { matchup: MNF_TAG, player: "Active Slate Prop #5 (Kicker Outdoor Field Goals Made)", prop: "[SEALED - MEMBER ACCESS]", conf: "65/100", freeTeaser: false },
 ] as const;
 
 const SEALED_SGPS = [
-  { matchup: "Week 12 Sunday Main", legs: "[SEALED - MEMBER ACCESS · PICK'EM +EV SLIP BUILDER ON /EV]", odds: "Member Portal" },
-  { matchup: "MNF CAR @ TB", legs: "[SEALED - MEMBER ACCESS · CORRELATED GAME-SCRIPT VIEW]", odds: "Member Portal" },
+  { matchup: `${ACTIVE_SLATE_META.slateLabel} Sunday Main`, legs: "[SEALED - MEMBER ACCESS · PICK'EM +EV SLIP BUILDER ON /EV]", odds: "Member Portal" },
+  { matchup: MNF_TAG, legs: "[SEALED - MEMBER ACCESS · CORRELATED GAME-SCRIPT VIEW]", odds: "Member Portal" },
 ] as const;
 
 const DFS_CORE_POOL = STAGE0_VERIFIED_DFS_CORE_POOL;
@@ -180,7 +185,7 @@ export function RedlineWorld({
   const initialProgress = clamp01(initialStage / 2);
   const [stage, setStage] = useState<Stage>(initialStage);
   const [panel, setPanel] = useState<Panel>(initialPanel);
-  const [selectedSlug, setSelectedSlug] = useState(activePacks[0]?.slug ?? "");
+  const [selectedSlug, setSelectedSlug] = useState("");
   const [selectedFixture, setSelectedFixture] = useState<CoachGameWriteup | null>(null);
   const [userStatic, setUserStatic] = useState(true);
   const [systemReduced, setSystemReduced] = useState(false);
@@ -421,7 +426,7 @@ export function RedlineWorld({
           </div>
 
           <div className="plate-copy plate-a" data-active={stage === 0} data-no-camera>
-            <p className="plate-kicker">REDZONE · WEEK 12 NFL DESK · SUNDAY MAIN SLATE (SUN NOV 29)</p>
+            <p className="plate-kicker">REDZONE · {SLATE_WINDOW_LINE}</p>
             <h1>Leave the noise.<br /><em>Enter the field.</em></h1>
             <p>
               Plain-English NFL picks, player props, Same-Game Parlays, and Sunday DraftKings DFS cores - all in one unified board.
@@ -496,13 +501,23 @@ export function RedlineWorld({
           <div className="overhead-board plate-c" data-active={stage === 2} data-no-camera>
             <div className="overhead-header">
               <div>
-                <p className="plate-kicker">REDZONE STOREFRONT · PUBLIC LEDGER {LEDGER_LINE} · {ACTIVE_SLATE_META.slateLabel.toUpperCase()}</p>
+                <p className="plate-kicker">PUBLIC LEDGER {LEDGER_LINE} · {ACTIVE_SLATE_META.slateLabel.toUpperCase()}</p>
                 <h1>Pick your gate.</h1>
-                <p className="plate-deck">{ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) - unlock in one click via Whop or pick a full-slate bundle below.</p>
+                <p className="plate-deck">{ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) - Pro Founding live now ($39/mo) or choose a single-slate pack below.</p>
               </div>
               <div className="overhead-quick-links">
-                <button type="button" className="plate-ghost" onClick={() => setPanel("dfs")}>Preview DFS Lineups &amp; Pool</button>
-                <button type="button" className="plate-ghost" onClick={() => setPanel("slate")}>Preview Sealed Calls &amp; Props</button>
+                <TrackedCheckoutLink
+                  href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                  surface="redline_plate_c"
+                  packageSlug="season-membership"
+                  packageName="GSE Pro Founding"
+                  plan="founding-monthly"
+                  price={39}
+                  ctaLabel="pro_founding_39_mo"
+                  className="plate-primary-cta"
+                >
+                  GSE Pro Founding · $39/mo -&gt;
+                </TrackedCheckoutLink>
                 <Link
                   href="/packages#sunday-full-slate-pack"
                   className="plate-ghost"
@@ -515,106 +530,43 @@ export function RedlineWorld({
                 >
                   Full Pack Catalog -&gt;
                 </Link>
+                <TrackedCheckoutLink
+                  href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
+                  surface="redline_plate_c"
+                  packageSlug="sunday-full-slate-pack"
+                  packageName="Sunday Credit-Back Slate"
+                  plan="credit-back"
+                  price={39}
+                  ctaLabel="credit_back_sunday_39"
+                  className="plate-secondary-cta"
+                >
+                  Sunday Credit-Back · $39
+                </TrackedCheckoutLink>
               </div>
             </div>
-            <div
-              data-testid="tonight-whop-fast-doors"
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 10,
-                marginBottom: 14,
-              }}
-            >
-              <TrackedCheckoutLink
-                href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
-                surface="redline_plate_c"
-                packageSlug="sunday-full-slate-pack"
-                packageName="Sunday Credit-Back Slate"
-                plan="credit-back"
-                price={39}
-                ctaLabel="credit_back_sunday_39"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  padding: "10px 16px",
-                  borderRadius: 6,
-                  background: "#FF4D2E",
-                  color: "#FFFFFF",
-                  fontSize: 12,
-                  fontWeight: 700,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  textDecoration: "none",
-                }}
-              >
-                Unlock Sunday Credit-Back · $39 -&gt;
-              </TrackedCheckoutLink>
-              <a
-                href="/packages#sunday-full-slate-pack"
-                onClick={() =>
-                  capturePostHogEvent("packages_funnel_clicked", {
-                    surface: "redline_plate_c",
-                    cta_label: "active_slate_packs_and_gate",
-                  })
-                }
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  padding: "10px 16px",
-                  borderRadius: 6,
-                  border: "1px solid rgba(255,77,46,0.7)",
-                  background: "rgba(18,20,28,0.92)",
-                  color: "#EDE8E0",
-                  fontSize: 12,
-                  fontWeight: 700,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  textDecoration: "none",
-                }}
-              >
-                Active Slate Packs &amp; Gate -&gt;
-              </a>
-              <TrackedCheckoutLink
-                href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
-                surface="redline_plate_c"
-                packageSlug="season-membership"
-                packageName="GSE Pro Founding"
-                plan="founding-monthly"
-                price={39}
-                ctaLabel="pro_founding_39_mo"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  padding: "10px 16px",
-                  borderRadius: 6,
-                  border: "1px solid rgba(237,232,224,0.3)",
-                  background: "rgba(12,14,18,0.88)",
-                  color: "#EDE8E0",
-                  fontSize: 12,
-                  fontWeight: 700,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  textDecoration: "none",
-                }}
-              >
-                GSE Pro Founding · $39/mo (NFL + Live /ev) -&gt;
-              </TrackedCheckoutLink>
-            </div>
-            <div className="gate-row">
-              {activePacks.map((pack) => (
+            <div className="gate-row" data-testid="tonight-whop-fast-doors">
+              {activePacks.map((pack, index) => (
                 <button
                   key={pack.slug}
                   type="button"
-                  className={`real-gate${selectedSlug === pack.slug ? " selected" : ""}`}
+                  className={`real-gate${index === 0 ? " featured-gate" : ""}${selectedSlug === pack.slug ? " selected" : ""}`}
                   onClick={() => openPurchase(pack)}
                 >
                   <small>{pack.badge ?? "ACTIVE SLATE PACK"}</small>
                   <strong>{pack.title.split("(")[0]?.trim()}</strong>
                   <span className="gate-sub">{pack.subtitle}</span>
-                  <b>{price(pack)}</b>
+                  <div className="gate-footer">
+                    <b>{price(pack)}</b>
+                    <span className="gate-review">Review -&gt;</span>
+                  </div>
                 </button>
               ))}
+            </div>
+            <div className="world-preview-links">
+              <button type="button" className="preview-chip" onClick={() => setPanel("dfs")}>Preview DFS Lineups &amp; Pool</button>
+              <button type="button" className="preview-chip" onClick={() => setPanel("slate")}>Preview Sealed Calls &amp; Props</button>
+              <button type="button" className="preview-chip" onClick={() => setPanel("board")}>Browse {ACTIVE_SLATE_META.slateLabel} Matchups{displayWriteups.length > 0 ? ` (${displayWriteups.length})` : ""}</button>
+              <Link href="/ev" className="preview-chip preview-chip-accent">Open Live +EV Scanner -&gt;</Link>
             </div>
             <div className="sideline">
               {displayWriteups.slice(0, 6).map((fixture) => (
@@ -640,12 +592,22 @@ export function RedlineWorld({
         </div>
 
         <header className="world-header">
-          <Link className="brand-lockup" href="/" aria-label="Galaxy Sports Edge home">
-            <span className="brand-mark">G<span>/</span></span>
-            <span className="brand-name">GALAXY SPORTS EDGE<small>REDZONE · NFL DESK</small></span>
-          </Link>
-          <div className="header-state">
-            <span className="live-dot" /> PUBLIC LEDGER: {LEDGER_LINE} · {SLATE_WINDOW_LINE}
+          <div className="world-header-left">
+            <BrandLockup kinetic={false} />
+            <nav className="world-header-nav" aria-label="Primary field navigation">
+              <Link href="/ev">LIVE +EV</Link>
+              <Link href="/matchups">MATCHUPS</Link>
+              <Link href="/pricing">PRO &amp; PACKS</Link>
+              <Link href="/record">RECORD</Link>
+            </nav>
+          </div>
+          <div className="world-header-right">
+            <div className="header-state">
+              <span className="live-dot" /> LEDGER: {LEDGER_LINE}
+            </div>
+            <Link href="/packages" className="world-header-cta">
+              Get Picks -&gt;
+            </Link>
           </div>
         </header>
 
@@ -731,13 +693,13 @@ export function RedlineWorld({
         {panel === "dfs" && (
           <PanelFrame eyebrow="Pro & Elite DFS Desk · $39/mo Founding" title={`${ACTIVE_SLATE_META.slateLabel} DFS Lineups`} close={closePanel} className="dfs-panel">
             <p className="panel-intro">
-              Included in GSE Pro ($39/mo) and Elite ($79/mo): Week 12 Sunday Main &amp; MNF CAR @ TB Cash High-Floor &amp; GPP Stack optimal lineups plus injury replacement notes.
+              Included in GSE Pro ($39/mo) and Elite ($79/mo): {ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) Cash High-Floor &amp; GPP Stack optimal lineups plus injury replacement notes.
             </p>
 
             <h3 className="sub-heading">Free {ACTIVE_SLATE_META.slateLabel} Matchup Environment Setup</h3>
             <div className="fixture-list">
               <div className="fixture-row">
-                <span className="fixture-week">WK 12</span>
+                <span className="fixture-week">WK {ACTIVE_SLATE_META.week}</span>
                 <div className="fixture-match">{ACTIVE_SLATE_META.matchupsSummary} <small>{ACTIVE_SLATE_META.slateLabel} Slate &amp; Primetime</small></div>
                 <span className="fixture-angle">Indoor pace splits, early-down pass rates, trench pressure differentials, and active inactive pivots shape our {ACTIVE_SLATE_META.slateLabel} optimal lineups. Official cash and GPP builds unlock below.</span>
               </div>

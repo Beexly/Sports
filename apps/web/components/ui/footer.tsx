@@ -1,3 +1,4 @@
+import React from "react";
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand/brand-lockup";
 import { BRAND_NAME, CLOSING_LINE, GSN_NAME, HELPLINE, SOCIAL } from "@/lib/brand";

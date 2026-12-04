@@ -80,14 +80,14 @@ export default async function LinksPage({
   );
 
   return (
-    <div className="relative min-h-screen bg-gse-obsidian text-gse-white">
+    <div className="relative min-h-screen bg-carbon text-ion-white">
       <Nav />
       <main id="main-content" className="mx-auto w-full max-w-2xl px-4 pb-20 pt-10 sm:px-6">
-        <header className="border-b border-gse-border pb-7 text-center">
-          <p className="font-numerals text-[11px] uppercase tracking-[0.22em] text-gse-cyan">
+        <header className="border-b border-mineral pb-7 text-center">
+          <p className="font-numerals text-[11px] uppercase tracking-[0.22em] text-plasma">
             {activeSlate.headerLabel}
           </p>
-          <h1 className="mt-3 font-display text-3xl leading-tight text-gse-white sm:text-4xl">
+          <h1 className="mt-3 font-display text-3xl leading-tight text-ion-white sm:text-4xl">
             Galaxy Sports Edge Hub
           </h1>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-ion-1">
@@ -95,12 +95,12 @@ export default async function LinksPage({
             free or jump straight into member access.
           </p>
           <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 text-xs text-ion-2">
-            <span className="border border-gse-border bg-gse-surface px-3 py-1 font-numerals">
+            <span className="border border-mineral bg-eclipse px-3 py-1 font-numerals">
               {gate.checkoutEnabled
                 ? "Active Slate Checkout Open"
                 : "Discipline Gate: Open Free Tools"}
             </span>
-            <span className="border border-gse-gold/40 bg-gse-gold/10 px-3 py-1 font-numerals text-gse-gold">
+            <span className="border border-plasma/50 bg-plasma/10 px-3 py-1 font-numerals text-plasma">
               Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} on Standard &amp; Pro
             </span>
           </div>
@@ -117,32 +117,32 @@ export default async function LinksPage({
             plan="free"
             price={0}
             ctaLabel="links_free_whop_war_room"
-            className="flex min-h-[56px] items-center justify-between gap-4 border border-gse-cyan bg-gse-cyan/10 px-5 py-4 transition-colors hover:bg-gse-cyan hover:text-gse-obsidian"
+            className="flex min-h-[56px] items-center justify-between gap-4 border border-plasma bg-plasma px-5 py-4 text-plasma-ink transition-colors hover:bg-plasma-glow"
           >
             <div>
-              <p className="font-numerals text-[11px] uppercase tracking-[0.18em] text-gse-cyan">
+              <p className="font-numerals text-[11px] font-bold uppercase tracking-[0.18em] text-plasma-ink">
                 Start Here | $0
               </p>
-              <p className="mt-0.5 text-base font-semibold">Join the Free Whop War Room</p>
+              <p className="mt-0.5 text-base font-bold">Join the Free Whop War Room</p>
             </div>
-            <span className="font-numerals text-xs font-semibold uppercase tracking-[0.14em]">
+            <span className="font-numerals text-xs font-bold uppercase tracking-[0.14em]">
               Open -&gt;
             </span>
           </TrackedCheckoutLink>
 
           <Link
             href={packagesUrl}
-            className="flex min-h-[56px] items-center justify-between gap-4 border border-gse-gold/60 bg-gse-surface px-5 py-4 transition-colors hover:border-gse-gold"
+            className="flex min-h-[56px] items-center justify-between gap-4 border border-plasma/60 bg-eclipse px-5 py-4 transition-colors hover:border-plasma"
           >
             <div>
-              <p className="font-numerals text-[11px] uppercase tracking-[0.18em] text-gse-gold">
+              <p className="font-numerals text-[11px] uppercase tracking-[0.18em] text-plasma">
                 All Passes &amp; Plans
               </p>
-              <p className="mt-0.5 text-base font-semibold text-gse-white">
+              <p className="mt-0.5 text-base font-semibold text-ion-white">
                 View Active Slate Packs &amp; Pro Membership
               </p>
             </div>
-            <span className="font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-gse-gold">
+            <span className="font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-plasma">
               Browse -&gt;
             </span>
           </Link>
@@ -155,30 +155,30 @@ export default async function LinksPage({
             plan="credit-back"
             price={39}
             ctaLabel="links_sunday_credit_back_39"
-            className="flex min-h-[56px] items-center justify-between gap-4 border border-gse-border bg-gse-surface px-5 py-4 transition-colors hover:border-gse-white"
+            className="flex min-h-[56px] items-center justify-between gap-4 border border-mineral bg-eclipse px-5 py-4 transition-colors hover:border-plasma"
           >
             <div>
               <p className="font-numerals text-[11px] uppercase tracking-[0.18em] text-ion-2">
                 Featured Single Slate | $39 Credit-Back
               </p>
-              <p className="mt-0.5 text-base font-semibold text-gse-white">
+              <p className="mt-0.5 text-base font-semibold text-ion-white">
                 Unlock Sunday Main Slate ($39 Credits Toward Rest-of-Season)
               </p>
             </div>
-            <span className="font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-gse-white">
+            <span className="font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-ion-white">
               Unlock -&gt;
             </span>
           </TrackedCheckoutLink>
 
           <Link
             href={evUrl}
-            className="flex min-h-[56px] items-center justify-between gap-4 border border-gse-border bg-gse-surface px-5 py-4 transition-colors hover:border-gse-cyan"
+            className="flex min-h-[56px] items-center justify-between gap-4 border border-mineral bg-eclipse px-5 py-4 transition-colors hover:border-plasma"
           >
             <div>
               <p className="font-numerals text-[11px] uppercase tracking-[0.18em] text-ion-2">
                 Free Live Preview
               </p>
-              <p className="mt-0.5 text-base font-semibold text-gse-white">
+              <p className="mt-0.5 text-base font-semibold text-ion-white">
                 Live +EV Line Scanner
               </p>
             </div>
@@ -189,13 +189,13 @@ export default async function LinksPage({
 
           <Link
             href={recordUrl}
-            className="flex min-h-[56px] items-center justify-between gap-4 border border-gse-border bg-gse-surface px-5 py-4 transition-colors hover:border-gse-white"
+            className="flex min-h-[56px] items-center justify-between gap-4 border border-mineral bg-eclipse px-5 py-4 transition-colors hover:border-plasma"
           >
             <div>
               <p className="font-numerals text-[11px] uppercase tracking-[0.18em] text-ion-2">
                 Verified History
               </p>
-              <p className="mt-0.5 text-base font-semibold text-gse-white">
+              <p className="mt-0.5 text-base font-semibold text-ion-white">
                 Public Timestamped Record &amp; Grading
               </p>
             </div>
