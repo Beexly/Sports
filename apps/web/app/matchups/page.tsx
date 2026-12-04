@@ -5,9 +5,22 @@ import { Footer } from "@/components/ui/footer";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Week13XrayLab } from "@/components/matchups/week13-xray-lab";
 import { WEEK13_XRAY_GAMES } from "@/lib/matchups/week13-xray-snapshot";
+import matchupHubsSnapshot from "@/lib/matchups/matchup-hubs-snapshot.json";
+import type { MatchupHubSnapshot } from "@/lib/matchups/matchup-hubs-types";
 import { loadPublicNflPostgameFeed, isSlateGameKickedOff, WEEK12_FINAL_RESULTS, WEEK12_SUNDAY_ONLY_GAMES, WEEK13_FINAL_RESULTS, WEEK13_MNF_MATCHUP, WEEK13_SCHEDULE, WEEK13_TNF_MATCHUP } from "@/lib/nfl-postgame/public-feed";
 
 export const revalidate = 300;
+
+const MATCHUP_HUBS = matchupHubsSnapshot as unknown as MatchupHubSnapshot;
+
+function findMatchupHubSlug(awayName: string, homeName: string): string | null {
+  const aw = awayName.trim().toLowerCase();
+  const hm = homeName.trim().toLowerCase();
+  const hit = MATCHUP_HUBS.games.find(
+    (g) => g.awayName.toLowerCase() === aw && g.homeName.toLowerCase() === hm,
+  );
+  return hit ? hit.slug : null;
+}
 
 export const metadata: Metadata = {
   title: { absolute: "2026 NFL Matchups & Scores | Galaxy Sports Edge" },
@@ -106,6 +119,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
                 : !isMnfPhase
                   ? WEEK12_FINAL_SCORES[game.matchup]
                   : undefined;
+              const hubSlug = findMatchupHubSlug(game.away, game.home);
               return (
                 <div
                   key={`${game.date}-${game.matchup}`}
@@ -129,6 +143,14 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
                       {game.matchup} · {game.timeEt}
                     </p>
                   )}
+                  {hubSlug ? (
+                    <Link
+                      href={`/nfl/matchups/${hubSlug}`}
+                      className="mt-3 inline-block font-mono text-[11px] uppercase tracking-[0.12em] text-plasma hover:text-ion-white"
+                    >
+                      Matchup Breakdown &amp; Odds -&gt;
+                    </Link>
+                  ) : null}
                 </div>
               );
             })}
