@@ -5,7 +5,7 @@ import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
 import { parseDkCsv } from "@/lib/fantasy/dk-import";
 import { buildDkUploadCsv } from "@/lib/fantasy/dk-csv-export";
 import { EntityResolver } from "@/lib/fantasy/entity-resolver";
-import { SALARY_CAP, type DfsPos } from "@/lib/fantasy/dfs-slate";
+import { SALARY_CAP } from "@/lib/fantasy/dfs-slate";
 import {
   DfsPoolGrid,
   type DfsCommandPlayer,

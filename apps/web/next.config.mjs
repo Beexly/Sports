@@ -237,6 +237,7 @@ const nextConfig = {
         "../../data/nflverse/stage0_truth_s2026_w13.json",
         "../../data/nflverse/stage0_truth_s2026_w12.json",
         "../../data/published/stage0_truth_active.json",
+        "../../data/dfs/week13_dk_salaries_active.json",
       ],
       "/ev": [
         "../../data/ev/live_ev_board.json",

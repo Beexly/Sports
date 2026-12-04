@@ -3,6 +3,7 @@ import Link from "next/link";
 import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
 import { FantasyShell } from "@/components/fantasy/fantasy-shell";
 import { DfsCommandCenter } from "@/components/fantasy/dfs-command-center";
+import { NflAnalyticsTabs } from "@/components/nfl/nfl-analytics-tabs";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 import { LIVE_PACKAGE_CATALOG, getPackageBySlug } from "@/lib/packages/catalog";
 import { applyStorefrontPackCopy } from "@/lib/packages/slate-aware-copy";
@@ -84,6 +85,9 @@ export default async function DfsSuitePage() {
       note={note}
       wide
     >
+      <div className="mb-6">
+        <NflAnalyticsTabs activeHref="/fantasy/dfs" />
+      </div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border border-mineral bg-eclipse px-5 py-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-plasma">
