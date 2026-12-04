@@ -259,20 +259,20 @@ const nextConfig = {
       "/fantasy/nba": [
         "../../data/nba/stage0_truth_latest.json",
         "../../data/nba/nba_dk_dfs_verification_receipt.json",
-        "../../data/engine/nba/nba_workflow_dossier_*.json",
+        "../../data/engine/nba/nba_active_slate_bundle.json",
       ],
       "/props": [
         "../../data/nba/stage0_truth_latest.json",
         "../../data/nba/nba_360_board_sample_receipt.json",
         "../../data/engine/nba/nba_connected_workflow_latest_summary.json",
-        "../../data/engine/nba/nba_workflow_dossier_*.json",
+        "../../data/engine/nba/nba_active_slate_bundle.json",
       ],
       "/api/props/nba": [
         "../../data/nba/stage0_truth_latest.json",
         "../../data/nba/nba_360_board_sample_receipt.json",
         "../../data/nba/nba_player_l10_logs.json",
         "../../data/engine/nba/nba_connected_workflow_latest_summary.json",
-        "../../data/engine/nba/nba_workflow_dossier_*.json",
+        "../../data/engine/nba/nba_active_slate_bundle.json",
       ],
       "/api/cron/refresh-nba-slate": [
         "../../data/nba/stage0_truth_latest.json",

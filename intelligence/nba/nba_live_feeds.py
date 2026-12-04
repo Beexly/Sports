@@ -1484,6 +1484,85 @@ def fetch_espn_injuries(use_cache: bool = True) -> List[Dict[str, Any]]:
     return records
 
 
+def load_prior_game_lake_starters(
+    teams: Optional[Sequence[str]] = None,
+    lake_dir: Optional[Path] = None,
+) -> Dict[str, List[str]]:
+    """
+    Load the most recent game's 5 starters per team from data/nba/lake/player_box.parquet.
+    Used as a pregame fallback when ESPN summary has not yet published confirmed starters.
+    """
+    eff_lake = Path(lake_dir) if lake_dir is not None else (DATA_NBA_DIR / "lake")
+    pbox_path = eff_lake / "player_box.parquet"
+    if not pbox_path.exists():
+        return {}
+    try:
+        import polars as pl
+    except ImportError:
+        return {}
+
+    try:
+        df = pl.read_parquet(
+            pbox_path,
+            columns=["game_id", "game_date", "team_abbreviation", "athlete_display_name", "starter"],
+        )
+    except Exception:
+        return {}
+
+    starters_df = df.filter(pl.col("starter") == True)  # noqa: E712
+    if starters_df.is_empty():
+        return {}
+
+    target_teams: Optional[set[str]] = (
+        {normalize_nba_team(t) for t in teams if str(t or "").strip()}
+        if teams is not None
+        else None
+    )
+
+    # Sort descending by game_date, game_id so the first game seen per team is the latest.
+    starters_df = starters_df.sort(["game_date", "game_id"], descending=[True, True])
+    latest_game_by_team: Dict[str, int] = {}
+    out: Dict[str, List[str]] = {}
+    for row in starters_df.iter_rows(named=True):
+        tm = normalize_nba_team(str(row.get("team_abbreviation") or ""))
+        if not tm:
+            continue
+        if target_teams is not None and tm not in target_teams:
+            continue
+        gid = int(row.get("game_id") or 0)
+        if tm not in latest_game_by_team:
+            latest_game_by_team[tm] = gid
+        if gid != latest_game_by_team[tm]:
+            continue
+        player_name = normalize_player_name(str(row.get("athlete_display_name") or ""))
+        if player_name and player_name not in out.setdefault(tm, []):
+            out[tm].append(player_name)
+    return out
+
+
+def fetch_nba_official_injury_pdf_links(
+    html: Optional[str] = None,
+    index_url: str = "https://official.nba.com/nba-injury-report-2026-27-season/",
+) -> List[str]:
+    """
+    Extract official NBA Injury-Report_*.pdf links from index HTML (lazy-importing pymupdf only if needed).
+    """
+    try:
+        import fitz  # type: ignore[import-not-found]  # noqa: F401
+    except ImportError:
+        pass
+    raw_html = html
+    if raw_html is None:
+        status_idx, fetched_html, _lat, _err = http_get_with_retry(
+            index_url, response_mode="text", timeout=20
+        )
+        if status_idx != 200 or not isinstance(fetched_html, str):
+            return []
+        raw_html = fetched_html
+    matches = _INJURY_PDF_URL_RE.findall(raw_html or "")
+    return list(dict.fromkeys(matches))
+
+
 def fetch_espn_game_summary(event_id: str | int, use_cache: bool = True) -> Dict[str, Any]:
     """Fetch ESPN NBA detailed game summary for an event_id."""
     eid = str(event_id).strip()
@@ -1517,11 +1596,50 @@ def fetch_espn_game_summary(event_id: str | int, use_cache: bool = True) -> Dict
         )
         return {"source": "espn_summary", "event_id": eid, "error": err or f"HTTP {status_code}"}
 
-    summary = {
+    header = data.get("header") or {}
+    rosters = data.get("rosters") or []
+    boxscore = data.get("boxscore") or {}
+
+    # Check if ESPN summary already has starters; if not (pregame), fall back to prior-game lake starters.
+    teams_in_header: List[str] = []
+    for comp in (header.get("competitions") or [])[:1]:
+        if isinstance(comp, Mapping):
+            for ctm in comp.get("competitors") or []:
+                if isinstance(ctm, Mapping):
+                    abbr = normalize_nba_team(str((ctm.get("team") or {}).get("abbreviation") or ""))
+                    if abbr:
+                        teams_in_header.append(abbr)
+
+    has_live_starters = False
+    for tblk in boxscore.get("players") or []:
+        if isinstance(tblk, Mapping):
+            for sblk in tblk.get("statistics") or []:
+                if isinstance(sblk, Mapping) and any(
+                    isinstance(a, Mapping) and bool(a.get("starter"))
+                    for a in (sblk.get("athletes") or [])
+                ):
+                    has_live_starters = True
+                    break
+    if not has_live_starters:
+        for rblk in rosters or []:
+            if isinstance(rblk, Mapping) and any(
+                isinstance(e, Mapping) and bool(e.get("starter"))
+                for e in (rblk.get("roster") or rblk.get("entries") or [])
+            ):
+                has_live_starters = True
+                break
+
+    fallback_starters: Dict[str, List[str]] = {}
+    if not has_live_starters and teams_in_header:
+        fallback_starters = load_prior_game_lake_starters(teams=teams_in_header)
+
+    summary: Dict[str, Any] = {
         "source": "espn_summary",
         "event_id": eid,
         "fetched_at_utc": _utc_now_iso(),
-        "boxscore": data.get("boxscore") or {},
+        "header": header,
+        "rosters": rosters,
+        "boxscore": boxscore,
         "gameInfo": data.get("gameInfo") or {},
         "leaders": data.get("leaders") or [],
         "injuries": data.get("injuries") or [],
@@ -1529,6 +1647,9 @@ def fetch_espn_game_summary(event_id: str | int, use_cache: bool = True) -> Dict
         "odds": data.get("odds") or [],
         "predictor": data.get("predictor") or {},
     }
+    if fallback_starters:
+        summary["starters"] = fallback_starters
+        summary["starters_source"] = "prior_game_lake_fallback"
     write_disk_cache(cache_key, summary, meta={"http_status": 200})
     _record_status(
         "espn_summary",

@@ -31,6 +31,7 @@ export interface EvOpportunityRow {
   readonly ev_6flex_pct: number;
   readonly kelly_units: number;
   readonly snapshot_age_minutes: number | null;
+  readonly start_time?: string | null;
 }
 
 export interface CorrelatedSlipRow {
@@ -70,8 +71,9 @@ export interface EvBoardPayload {
 const MEMORY_CACHE_TTL_MS = 5 * 60 * 1000;
 const LAST_GOOD_LIVE_TTL_MS = 15 * 60 * 1000;
 const MAX_SNAPSHOT_AGE_MINUTES = 15;
-const NEON_SNAPSHOT_MAX_AGE_MINUTES = 45;
+const NEON_SNAPSHOT_MAX_AGE_MINUTES = 15;
 const NEON_EV_PACKET_ID = "ev_board_v1_latest";
+const EV_BOARD_WINDOW_SLOTS = new Set(["EV_BOARD_LATEST", "ev_board_v1"]);
 const MIN_EV_5FLEX_PCT = 3.0;
 const BREAKEVEN_5_FLEX = 0.5434;
 const BREAKEVEN_6_FLEX = 0.5421;
@@ -199,6 +201,13 @@ export function loadStage0NbaScratchedSet(
   return out;
 }
 
+function isStartTimeFutureOrUnset(startTime: string | null | undefined, nowMs: number): boolean {
+  if (!startTime) return true;
+  const parsedMs = Date.parse(startTime);
+  if (!Number.isFinite(parsedMs)) return true;
+  return parsedMs > nowMs;
+}
+
 function computeVerifiedAgeMinutes(rawTimestamp: string | null | undefined, nowMs: number): number | null {
   if (!rawTimestamp) return null;
   const parsedMs = Date.parse(rawTimestamp);
@@ -221,6 +230,7 @@ export function sanitizeDiskPayload(
 
   const cleanEdges: EvOpportunityRow[] = [];
   for (const e of payload.edges) {
+    if (!isStartTimeFutureOrUnset(e.start_time, nowMs)) continue;
     const normPlayer = normalizeName(e.player_name);
     if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) continue;
     if (e.sport === "NFL" && nflScratched.has(normPlayer)) continue;
@@ -1186,6 +1196,7 @@ function evaluateSharpVsSoftEdge(
     ev_6flex_pct: Math.round(ev6 * 100) / 100,
     kelly_units: Math.round(Math.min(1.25, Math.max(0.25, ev5 * 0.08)) * 100) / 100,
     snapshot_age_minutes: ageMinutes,
+    start_time: new Date(soft.startMs).toISOString(),
   };
 }
 
@@ -1281,10 +1292,21 @@ export async function readNeonEvBoardSnapshot(
     return null;
   }
   try {
-    const packet = await db.nbaSealedSlatePacket.findUnique({
+    const packet = (await db.nbaSealedSlatePacket.findUnique({
       where: { id: NEON_EV_PACKET_ID },
-    });
+    })) as {
+      windowSlot?: string | null;
+      sealedAt?: Date | string | null;
+      payloadJson?: unknown;
+    } | null;
     if (!packet || !packet.payloadJson) {
+      return null;
+    }
+    if (
+      typeof packet.windowSlot === "string" &&
+      packet.windowSlot.trim().length > 0 &&
+      !EV_BOARD_WINDOW_SLOTS.has(packet.windowSlot.trim())
+    ) {
       return null;
     }
     const rawPayload =
@@ -1311,6 +1333,7 @@ export async function readNeonEvBoardSnapshot(
 
     const nflScratched = loadStage0NflScratchedSet();
     const cleanEdges = rawPayload.edges.filter((e) => {
+      if (!isStartTimeFutureOrUnset(e.start_time, now)) return false;
       const normPlayer = normalizeName(e.player_name);
       if (!normPlayer || HARD_SCRATCHED_PLAYERS.has(normPlayer)) return false;
       if (e.sport.toUpperCase() === "NFL" && nflScratched.has(normPlayer)) return false;
@@ -1352,7 +1375,9 @@ export async function loadEvBoard(nbaScratchedArg?: Set<string>): Promise<EvBoar
   const nbaScratched = nbaScratchedArg ?? loadStage0NbaScratchedSet();
   if (cachedBoard && cachedBoard.expiresAt > now) {
     const cleanCachedEdges = cachedBoard.payload.edges.filter(
-      (e) => !(e.sport.toUpperCase() === "NBA" && nbaScratched.has(normalizeName(e.player_name))),
+      (e) =>
+        isStartTimeFutureOrUnset(e.start_time, now) &&
+        !(e.sport.toUpperCase() === "NBA" && nbaScratched.has(normalizeName(e.player_name))),
     );
     if (cleanCachedEdges.length === cachedBoard.payload.edges.length) {
       return cachedBoard.payload;
@@ -1478,8 +1503,11 @@ export async function GET(request?: Request): Promise<NextResponse> {
   const nbaScratched = loadStage0NbaScratchedSet();
   const [board, viewer] = await Promise.all([loadEvBoard(nbaScratched), getViewerEntitlements()]);
   const isPro = Boolean(viewer.canSeePremiumPicks || viewer.canUseFantasyFull);
+  const nowMs = Date.now();
   const cleanEdges = board.edges.filter(
-    (e) => !(e.sport.toUpperCase() === "NBA" && nbaScratched.has(normalizeName(e.player_name))),
+    (e) =>
+      isStartTimeFutureOrUnset(e.start_time, nowMs) &&
+      !(e.sport.toUpperCase() === "NBA" && nbaScratched.has(normalizeName(e.player_name))),
   );
   const cleanSlips = buildCorrelatedSlips(cleanEdges, 8, nbaScratched);
   const bySport: Record<string, number> = { NFL: 0, NBA: 0, NHL: 0, CFB: 0 };

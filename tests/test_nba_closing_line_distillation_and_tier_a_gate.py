@@ -31,6 +31,7 @@ from intelligence.nba.calibration.nba_closing_line_distillation_and_fusion impor
     offset_logit_fuse,
     run_phase2_distillation_and_fusion_proof,
     score_pinnacle_487_quote_causal_prob,
+    to_nba_us_slate_date,
 )
 from scripts.ops.capture_nba_pinnacle_closing_and_settle import (  # noqa: E402
     TIER_A_LABEL,
@@ -43,6 +44,7 @@ from scripts.ops.capture_nba_pinnacle_closing_and_settle import (  # noqa: E402
     main as capture_cli_main,
     merge_captured_snapshots,
     persist_captured_snapshots_to_neon,
+    propagate_walsh_joshi_to_model_health,
     settle_nba_closing_paper_ledger,
 )
 
@@ -717,3 +719,252 @@ def test_orthogonal_causal_features_and_strict_cutoff() -> None:
     assert orth_empty["fatigue_3in4_delta"] == 0.0
     assert orth_empty["ref_pace_prior"] == 0.0
     assert orth_empty["spatial_net_delta"] == 0.0
+
+
+def test_under_sign_not_double_negated_and_pace_monotone() -> None:
+    idx = CausalNbaLakeIndex(
+        lake_dir=Path("/nonexistent/lake"),
+        nba_data_dir=Path("/nonexistent/nba"),
+    )
+    fast_state = {
+        "elo": 1520.0,
+        "net_rating": 2.0,
+        "pace": 106.0,
+        "foul_rate": 21.0,
+        "spatial_net": 1.0,
+    }
+    idx.team_dates["IND"] = ["2026-12-01"]
+    idx.team_states["IND"] = [dict(fast_state)]
+    idx.team_dates["ATL"] = ["2026-12-01"]
+    idx.team_states["ATL"] = [dict(fast_state)]
+
+    over_res = score_pinnacle_487_quote_causal_prob(
+        {
+            "date": "2026-12-03",
+            "away_team": "IND",
+            "home_team": "ATL",
+            "market_type": "total",
+            "side_a": "over",
+            "fair_prob_a": 0.52,
+        },
+        lake_index=idx,
+    )
+    under_res = score_pinnacle_487_quote_causal_prob(
+        {
+            "date": "2026-12-03",
+            "away_team": "IND",
+            "home_team": "ATL",
+            "market_type": "total",
+            "side_a": "under",
+            "fair_prob_a": 0.48,
+        },
+        lake_index=idx,
+    )
+    assert over_res["delta_logit"] > 0.0
+    assert under_res["delta_logit"] == pytest.approx(-over_res["delta_logit"], abs=1e-6)
+    assert over_res["p_model"] > 0.52
+    assert under_res["p_model"] < 0.48
+    assert over_res["p_model"] + under_res["p_model"] == pytest.approx(1.0, abs=1e-5)
+
+
+def test_to_nba_us_slate_date_eliminates_post_midnight_utc_leak() -> None:
+    assert to_nba_us_slate_date("2026-12-04T00:30:00Z") == "2026-12-03"
+    assert to_nba_us_slate_date("2026-12-04T03:30:00+00:00") == "2026-12-03"
+    assert to_nba_us_slate_date("2026-12-03T18:00:00Z") == "2026-12-03"
+    assert to_nba_us_slate_date("2026-12-04T09:00:00Z") == "2026-12-04"
+
+    idx = CausalNbaLakeIndex(
+        lake_dir=Path("/nonexistent/lake"),
+        nba_data_dir=Path("/nonexistent/nba"),
+    )
+    st = {"elo": 1500.0, "net_rating": 0.0, "pace": 98.0, "foul_rate": 20.0, "spatial_net": 0.0}
+    idx.team_dates["BOS"] = ["2026-12-02"]
+    idx.team_states["BOS"] = [dict(st)]
+    idx.team_dates["DEN"] = ["2026-11-30"]
+    idx.team_states["DEN"] = [dict(st)]
+
+    # Game at 2026-12-04T01:00:00Z is 2026-12-03 US slate -> BOS is on B2B (1 day rest)
+    res = score_pinnacle_487_quote_causal_prob(
+        {
+            "tipoff_utc": "2026-12-04T01:00:00Z",
+            "away_team": "BOS",
+            "home_team": "DEN",
+            "market_type": "moneyline",
+            "side_a": "home",
+            "fair_prob_a": 0.50,
+        },
+        lake_index=idx,
+    )
+    assert res["delta_logit"] > 0.0
+
+
+def test_fitted_ridge_beta_and_zero_weight_honored() -> None:
+    idx = CausalNbaLakeIndex(
+        lake_dir=Path("/nonexistent/lake"),
+        nba_data_dir=Path("/nonexistent/nba"),
+    )
+    idx.team_dates["BOS"] = ["2026-12-01"]
+    idx.team_states["BOS"] = [
+        {"elo": 1450.0, "net_rating": -2.0, "pace": 98.0, "foul_rate": 20.0, "spatial_net": 0.0}
+    ]
+    idx.team_dates["DEN"] = ["2026-12-01"]
+    idx.team_states["DEN"] = [
+        {"elo": 1600.0, "net_rating": 5.0, "pace": 98.0, "foul_rate": 20.0, "spatial_net": 0.0}
+    ]
+    quote = {
+        "date": "2026-12-03",
+        "away_team": "BOS",
+        "home_team": "DEN",
+        "market_type": "moneyline",
+        "side_a": "home",
+        "fair_prob_a": 0.55,
+    }
+    res_zero_ridge = score_pinnacle_487_quote_causal_prob(
+        quote,
+        lake_index=idx,
+        model_health={
+            "fitted_ridge_params": {
+                "moneyline": {
+                    "cols": [1, 2],
+                    "beta": [0.5, 0.3],
+                    "mu": [0.0, 0.0],
+                    "sd": [1.0, 1.0],
+                    "weight": 0.0,
+                    "temperature": 1.0,
+                }
+            }
+        },
+    )
+    assert res_zero_ridge["weight"] == 0.0
+    assert res_zero_ridge["p_model"] == pytest.approx(0.55, abs=1e-6)
+
+    res_zero_promo = score_pinnacle_487_quote_causal_prob(
+        quote,
+        lake_index=idx,
+        model_health={"promotion_gate": {"mean_selected_weight_ml": 0.0}},
+    )
+    assert res_zero_promo["weight"] == 0.0
+    assert res_zero_promo["p_model"] == pytest.approx(0.55, abs=1e-6)
+
+    res_nonzero_ridge = score_pinnacle_487_quote_causal_prob(
+        quote,
+        lake_index=idx,
+        model_health={
+            "fitted_ridge_params": {
+                "moneyline": {
+                    "cols": [1, 2],
+                    "beta": [0.5, 0.3],
+                    "mu": [0.0, 0.0],
+                    "sd": [1.0, 1.0],
+                    "weight": 0.20,
+                    "temperature": 1.0,
+                }
+            }
+        },
+    )
+    assert res_nonzero_ridge["weight"] == pytest.approx(0.20, abs=1e-6)
+    assert res_nonzero_ridge["p_model"] > 0.55
+
+
+def test_player_prop_matchup_parent_join_and_empirical_nb_scoring() -> None:
+    now = datetime(2026, 12, 3, 23, 50, 0, tzinfo=timezone.utc)
+    in_window = (now + timedelta(minutes=8)).isoformat()
+    payload = {
+        "source": "pinnacle_arcadia_487",
+        "matchups": [
+            {
+                "id": 777000,
+                "participants": [
+                    {"alignment": "away", "name": "Boston Celtics"},
+                    {"alignment": "home", "name": "Denver Nuggets"},
+                ],
+                "startTime": in_window,
+            },
+            {
+                "id": 777001,
+                "parentId": 777000,
+                "startTime": in_window,
+            },
+        ],
+        "player_props": [
+            {
+                "matchup_id": 777001,
+                "category": "Player Rebounds",
+                "description": "Nikola Jokic Total Rebounds",
+                "market_type": "total",
+                "cutoff_at": in_window,
+                "side_a": "over",
+                "side_b": "under",
+                "points_a": 10.5,
+                "points_b": 10.5,
+                "price_a": -110,
+                "price_b": -110,
+            }
+        ],
+        "markets": [
+            {
+                "matchup_id": 777000,
+                "away_team": "BOS",
+                "home_team": "DEN",
+                "market_type": "moneyline",
+                "is_alternate": False,
+                "cutoff_at": in_window,
+                "side_a": "away",
+                "side_b": "home",
+                "price_a": 120,
+                "price_b": -135,
+            }
+        ],
+    }
+    l10_players = {
+        "nikola jokic": {
+            "games": [
+                {"game_date": f"2026-11-{10 + i:02d}", "REB": 14 + (i % 3), "PTS": 30}
+                for i in range(10)
+            ]
+        }
+    }
+    dossier_stats = {
+        "nikola jokic": {"reb_mean": 13.5, "reb_sd": 3.2, "pts_mean": 29.0, "pts_sd": 6.0}
+    }
+    captured = extract_two_sided_pinnacle_487_closing_quotes(
+        payload,
+        now_utc=now,
+        enforce_window=True,
+        l10_players=l10_players,
+        dossier_stats=dossier_stats,
+    )
+    assert captured["player_props_captured"] == 1
+    prop = captured["player_props"][0]
+    assert prop["away_team"] == "BOS"
+    assert prop["home_team"] == "DEN"
+    assert prop["tipoff_utc"] == in_window
+    assert prop["p_model"] is not None
+    assert prop["p_model"] != prop["fair_prob_a"]
+    assert prop["p_model"] > prop["fair_prob_a"]
+
+
+def test_propagate_walsh_joshi_to_model_health_keeps_tier_b(tmp_path: Path) -> None:
+    health_file = tmp_path / "nba_model_health.json"
+    rng = np.random.default_rng(99)
+    probs = np.linspace(0.05, 0.95, 80)
+    ys = (rng.random(80) < probs).astype(np.float64)
+    records = [
+        {
+            "stat_family": "REB" if i % 2 == 0 else "PTS",
+            "p_model": float(probs[i]),
+            "y": float(ys[i]),
+        }
+        for i in range(80)
+    ]
+    out = propagate_walsh_joshi_to_model_health(records, health_path=health_file)
+    assert health_file.exists()
+    assert out["readiness_tier"] == TIER_B_LABEL
+    assert out["publish_official_picks_allowed"] is False
+    wj = out["walsh_joshi_occupancy"]
+    assert "two_branch_passed" in wj
+    assert "reb_slice" in wj
+    assert "pts_slice" in wj
+    assert wj["reb_slice"]["n_samples"] == 40
+    assert wj["pts_slice"]["n_samples"] == 40
+
