@@ -80,6 +80,66 @@ def audit_prop_candidate_traps(
         if (lean == "UNDER" and move <= -1.0) or (lean == "OVER" and move >= 1.0):
             traps.append("TRAP_STALE_LINE_MOVED_PAST_EDGE")
 
+    if "tackle" in market:
+        from intelligence.kernels.solo_tackle_and_short_week_firewalls import (
+            evaluate_solo_vs_combined_tackle_firewall,
+        )
+
+        tackle_res = evaluate_solo_vs_combined_tackle_firewall(
+            market_label=str(candidate.get("market_label") or candidate.get("market") or market),
+            projection_stat_type=candidate.get("projection_stat_type"),
+            projected_mean=candidate.get("projected_mean"),
+            line=line,
+            side=lean,
+            solo_mean=candidate.get("solo_mean"),
+            combined_mean=candidate.get("combined_mean"),
+        )
+        if not tackle_res["passed"] and tackle_res.get("trap_code"):
+            traps.append(str(tackle_res["trap_code"]))
+
+    if candidate.get("is_tnf_or_short_week"):
+        from intelligence.kernels.solo_tackle_and_short_week_firewalls import (
+            evaluate_tnf_short_week_under_bias_guardrail,
+        )
+
+        tnf_res = evaluate_tnf_short_week_under_bias_guardrail(
+            is_tnf_or_short_week=bool(candidate.get("is_tnf_or_short_week")),
+            market_total=float(candidate.get("market_total") or 45.0),
+            stat_key=market,
+            side=lean,
+            position=pos,
+            opp_pressure_rate=candidate.get("opp_pressure_rate"),
+            neutral_pace_slow=bool(candidate.get("neutral_pace_slow", False)),
+            lead_rb_early_down_snap_share=candidate.get("lead_rb_early_down_snap_share"),
+            is_backup_rb=bool(candidate.get("is_backup_rb", False)),
+            has_explicit_over_catalyst=bool(candidate.get("has_explicit_over_catalyst", False)),
+        )
+        if not tnf_res["passed"] and tnf_res.get("trap_code"):
+            traps.append(str(tnf_res["trap_code"]))
+
+    if (
+        candidate.get("adot") is not None
+        or candidate.get("bracket_coverage")
+        or candidate.get("recent_yds_per_target") is not None
+    ):
+        from intelligence.kernels.solo_tackle_and_short_week_firewalls import (
+            evaluate_target_vs_adot_decoy_guardrail,
+        )
+
+        adot_res = evaluate_target_vs_adot_decoy_guardrail(
+            position=pos,
+            stat_key=market,
+            side=lean,
+            targets=candidate.get("targets"),
+            target_share=candidate.get("target_share"),
+            adot=candidate.get("adot"),
+            recent_yds_per_target=candidate.get("recent_yds_per_target"),
+            recent_long=candidate.get("recent_long"),
+            bracket_coverage=bool(candidate.get("bracket_coverage", False)),
+        )
+        if not adot_res["passed"] and adot_res.get("trap_code"):
+            traps.append(str(adot_res["trap_code"]))
+
     from intelligence.kernels.sovereign_v62_tan_ids_second_opinion_and_drift_firewall import (
         bk558_apply_monotone_logodds_recalibrator,
         bk559_evaluate_asymmetric_second_opinion_gate,
