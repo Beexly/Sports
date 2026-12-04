@@ -25,14 +25,14 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
       id="tonight-whop-fast-doors"
       data-testid={`tonight-kickoff-urgent-bar-${surface}`}
       aria-label="Featured Sunday Slate and Rest-of-Season Access"
-      className="w-full max-w-full overflow-hidden rounded-2xl border border-gse-gold/45 bg-gse-obsidian p-4 text-gse-white shadow-2xl sm:p-5"
+      className="w-full max-w-full overflow-hidden rounded-2xl border border-mineral-hi bg-eclipse p-4 text-ion-white shadow-2xl sm:p-5"
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full bg-gse-gold/20 px-2.5 py-1 text-xs font-semibold text-gse-gold">
+          <span className="inline-flex items-center rounded-full border border-plasma/50 bg-plasma/15 px-2.5 py-1 text-xs font-semibold text-plasma">
             {activeSlate.slateLabel.toUpperCase()} · CODE {ACTIVE_PRE_KICKOFF_PROMO_CODE} ON PRO
           </span>
-          <span className="text-xs font-semibold tracking-wide text-gse-cyan sm:text-sm">
+          <span className="text-xs font-semibold tracking-wide text-ion-1 sm:text-sm">
             {activeSlate.matchupsSummary}
           </span>
         </div>
@@ -41,21 +41,21 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
           eventName="record_link_clicked"
           surface={`fast_doors_${surface}`}
           ctaLabel="inspect_public_record"
-          className="inline-flex min-h-[36px] items-center text-xs font-medium text-ion-1 underline decoration-mineral underline-offset-4 hover:text-gse-white"
+          className="inline-flex min-h-[36px] items-center text-xs font-medium text-ion-1 underline decoration-mineral underline-offset-4 hover:text-ion-white"
         >
           Inspect public graded ledger on /record -&gt;
         </TrackedCheckoutLink>
       </div>
 
       <p className="mt-2 text-xs leading-relaxed text-ion-1 sm:text-sm">
-        Unlock the sealed <strong className="text-gse-white">$39 Credit-Back Sunday Slate</strong>{" "}
+        Unlock the sealed <strong className="text-ion-white">$39 Credit-Back Sunday Slate</strong>{" "}
         (full credit applies toward{" "}
-        <strong className="text-gse-cyan">$149 Rest-of-Season + Playoffs</strong>), use code{" "}
-        <code className="rounded bg-gse-surface px-1.5 py-0.5 font-mono text-gse-gold">
+        <strong className="text-ion-white">$149 Rest-of-Season + Playoffs</strong>), use code{" "}
+        <code className="rounded border border-mineral bg-carbon px-1.5 py-0.5 font-mono text-plasma">
           {ACTIVE_PRE_KICKOFF_PROMO_CODE}
         </code>{" "}
-        on <strong className="text-gse-gold">$39/mo Pro Founding</strong>, or jump into our{" "}
-        <strong className="text-gse-white">$0 Free Whop War Room</strong> for live drops and public receipts.
+        on <strong className="text-plasma">$39/mo Pro Founding</strong>, or jump into our{" "}
+        <strong className="text-ion-white">$0 Free Whop War Room</strong> for live drops and public receipts.
       </p>
 
       {/* Primary two-door action row: zero decision paralysis */}
@@ -67,10 +67,10 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
           packageSlug="sunday-full-slate-pack"
           plan="credit-back"
           ctaLabel="unlock_sunday_credit_back_39"
-          className="flex min-h-[52px] w-full items-center justify-between rounded-xl bg-gse-gold px-4 py-3 text-sm font-bold text-gse-obsidian transition hover:opacity-90"
+          className="flex min-h-[52px] w-full items-center justify-between rounded-xl bg-plasma px-4 py-3 text-sm font-bold text-plasma-ink transition hover:bg-plasma-glow"
         >
           <span>Unlock Sunday Credit-Back Slate</span>
-          <span className="rounded-md bg-gse-obsidian/15 px-2.5 py-0.5 text-xs font-bold">
+          <span className="rounded-md bg-carbon/20 px-2.5 py-0.5 text-xs font-bold">
             $39 Full Upgrade Credit
           </span>
         </TrackedCheckoutLink>
@@ -84,17 +84,17 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
           packageSlug="free-war-room"
           plan="free"
           ctaLabel="join_free_whop_war_room"
-          className="flex min-h-[52px] w-full items-center justify-between rounded-xl border border-gse-cyan bg-gse-cyan/15 px-4 py-3 text-sm font-bold text-gse-cyan transition hover:bg-gse-cyan hover:text-gse-obsidian"
+          className="flex min-h-[52px] w-full items-center justify-between rounded-xl border border-mineral-hi bg-carbon px-4 py-3 text-sm font-bold text-ion-white transition hover:border-plasma"
         >
           <span>Join Free Whop War Room</span>
-          <span className="rounded-md bg-gse-obsidian/45 px-2.5 py-0.5 text-xs font-semibold text-gse-white">
+          <span className="rounded-md border border-mineral bg-eclipse px-2.5 py-0.5 text-xs font-semibold text-ion-1">
             $0 Access -&gt;
           </span>
         </TrackedCheckoutLink>
       </div>
 
       {/* Compact secondary row: Season upgrade, Pro Founding, All Packs, Live /ev */}
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-gse-border/60 pt-2.5 text-xs">
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-mineral pt-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <TrackedCheckoutLink
             href="/api/packages/checkout?packageSlug=season-membership&plan=rest-of-season"
@@ -103,7 +103,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
             packageSlug="season-membership"
             plan="rest-of-season"
             ctaLabel="rest_of_season_149"
-            className="inline-flex min-h-[36px] items-center rounded-lg border border-gse-gold/50 bg-gse-gold/10 px-3 py-1.5 font-semibold text-gse-gold transition hover:bg-gse-gold/20"
+            className="inline-flex min-h-[36px] items-center rounded-lg border border-plasma/50 bg-plasma/10 px-3 py-1.5 font-semibold text-plasma transition hover:bg-plasma/20"
           >
             Rest-of-Season + Playoffs · $149
           </TrackedCheckoutLink>
@@ -113,7 +113,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
             packageSlug="season-membership"
             plan="founding-monthly"
             ctaLabel="pro_founding_39_mo"
-            className="inline-flex min-h-[36px] items-center rounded-lg border border-gse-cyan/40 bg-gse-cyan/10 px-3 py-1.5 font-semibold text-gse-cyan transition hover:bg-gse-cyan/20"
+            className="inline-flex min-h-[36px] items-center rounded-lg border border-mineral-hi bg-carbon px-3 py-1.5 font-semibold text-ion-white transition hover:border-plasma"
           >
             Pro Founding All-Sports · $39/mo
           </TrackedCheckoutLink>
@@ -123,7 +123,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
               eventName="packages_funnel_clicked"
               surface={`fast_doors_${surface}`}
               ctaLabel="compare_all_packs"
-              className="inline-flex min-h-[36px] items-center rounded-lg border border-gse-border bg-gse-surface px-3 py-1.5 font-semibold text-gse-white transition hover:border-gse-cyan"
+              className="inline-flex min-h-[36px] items-center rounded-lg border border-mineral bg-carbon px-3 py-1.5 font-semibold text-ion-1 transition hover:border-plasma hover:text-ion-white"
             >
               Compare All Slate Packs -&gt;
             </TrackedCheckoutLink>
@@ -134,7 +134,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
           eventName="ev_scanner_clicked"
           surface={`fast_doors_${surface}`}
           ctaLabel="open_live_ev_scanner"
-          className="inline-flex min-h-[36px] items-center font-semibold text-gse-cyan underline decoration-gse-cyan/50 underline-offset-4 hover:text-gse-white"
+          className="inline-flex min-h-[36px] items-center font-semibold text-plasma underline decoration-plasma/50 underline-offset-4 hover:text-ion-white"
         >
           Open Free Live /ev Scanner -&gt;
         </TrackedCheckoutLink>

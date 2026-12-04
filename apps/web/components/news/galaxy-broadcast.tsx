@@ -74,7 +74,7 @@ export function GalaxyBroadcast({ broadcast }: { broadcast: Broadcast }) {
         </p>
         <span
           className="ml-auto rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider"
-          style={{ background: "rgba(0,229,255,0.16)", color: "#00E5FF" }}
+          style={{ background: "rgba(255,77,46,0.16)", color: "#FF4D2E" }}
         >
           Scored Signals
         </span>

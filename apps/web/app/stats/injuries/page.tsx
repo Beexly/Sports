@@ -133,13 +133,13 @@ export default function Page() {
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <Link
             href="/packages#sunday-full-slate-pack"
-            className="inline-flex min-h-[38px] items-center rounded-lg border border-gse-gold/60 bg-gse-gold/10 px-3 py-1.5 font-semibold text-gse-gold transition hover:bg-gse-gold hover:text-gse-obsidian"
+            className="inline-flex min-h-[38px] items-center rounded-lg border border-plasma/60 bg-plasma/10 px-3 py-1.5 font-semibold text-plasma transition hover:bg-plasma hover:text-plasma-ink"
           >
             Sunday Slate Pack ($31.20 w/ SHARP20) -&gt;
           </Link>
           <Link
             href="/ev"
-            className="inline-flex min-h-[38px] items-center rounded-lg border border-orbital-cyan/50 bg-orbital-cyan/10 px-3 py-1.5 font-semibold text-orbital-cyan transition hover:bg-orbital-cyan hover:text-obsidian"
+            className="inline-flex min-h-[38px] items-center rounded-lg border border-mineral-hi bg-eclipse px-3 py-1.5 font-semibold text-ion-white transition hover:border-plasma"
           >
             Free Live /ev Scanner -&gt;
           </Link>

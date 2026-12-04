@@ -190,11 +190,11 @@ export function SingleSlateCard({
     >
       <header className="border-b border-mineral p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className={`${eyebrow} text-gse-cyan`}>{offer.badge}</span>
+          <span className={`${eyebrow} text-plasma`}>{offer.badge}</span>
           {isSundayFeatured ? (
             <span
               data-testid="sharp20-promo-badge"
-              className={`${eyebrow} border border-gse-gold bg-gse-gold/10 px-2 py-0.5 font-semibold text-gse-gold`}
+              className={`${eyebrow} border border-plasma/60 bg-plasma/10 px-2 py-0.5 font-semibold text-plasma`}
             >
               {tier === "credit-back" ? "Full $39 Upgrade Credit" : "Code SHARP20 ($23.20)"}
             </span>

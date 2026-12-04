@@ -28,7 +28,7 @@ const SECTIONS: readonly Section[] = [
   {
     heading: "Membership & Packs",
     links: [
-      { label: "Packs & Pro", href: "/packages" },
+      { label: "Pricing & Checkout", href: "/pricing" },
       { label: "Dashboard", href: "/dashboard" },
       { label: "Sign in", href: "/auth/signin" },
     ],

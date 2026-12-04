@@ -55,9 +55,10 @@ describe("banned FIELD phrases stay off customer chrome", () => {
     // The front door's eyebrow moved into the field's first plate during the
     // RedlineWorld rebuild. It must still name the product (an NFL desk), not
     // an abstract category.
-    // The slate week rolls; the invariant is that the front door names an NFL
-    // desk, not which week it happens to be showing.
-    expect(world).toMatch(/REDZONE · WEEK \d+ NFL DESK/);
+    // The slate week rolls dynamically via getActiveSlateMeta(); enforce the
+    // concrete REDZONE NFL DESK eyebrow without allowing a hardcoded Week 12.
+    expect(world).toMatch(/REDZONE · (?:\{activeSlate\.slateLabel\.toUpperCase\(\)\}|WEEK \d+) NFL DESK/);
+    expect(world).not.toMatch(/REDZONE · WEEK 12 NFL DESK/);
     expect(world).not.toMatch(/sports decision intelligence/i);
   });
 });

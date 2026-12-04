@@ -83,12 +83,12 @@ const config: Config = {
         "caution-on-light":      "#9A4D00",
 
         gse: {
-          obsidian: "#0B0F19",
-          cyan: "#00E5FF",
-          gold: "#F5B700",
-          white: "#F8FAFC",
-          surface: "#121826",
-          border: "#1E293B",
+          obsidian: "#08090C",
+          cyan: "#C4BFB6",
+          gold: "#FF4D2E",
+          white: "#EDE8E0",
+          surface: "#12141A",
+          border: "#23262E",
         },
 
         // ── FIELD EMBER — the single action accent ──────

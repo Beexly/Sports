@@ -175,6 +175,10 @@ const EXEMPT_FILES: ReadonlyArray<readonly [string, string]> = [
     "docs/revenue/REVENUE_OPERATING_LEDGER.md",
     "documents live one-time specialty pass rungs ($19-$24 one-time, matching the live TNF pack, not the retired $19/mo recurring Pro subscription; recurring Pro is $39/mo)",
   ],
+  [
+    "docs/ops/GOOGLE-DEEP-RESEARCH-BRIEF4-JARVIS-COMMAND-ROOM-2026-12-02.md",
+    "dated 2026-12-02 research brief quoting GitHub Copilot third-party enterprise seat pricing ($19 to $39 per user/month), not GSE subscription tiers",
+  ],
 ];
 
 const SKIP_DIRS = new Set([

@@ -15,7 +15,7 @@
  */
 
 import type { PickPackageOffering } from "./catalog";
-import { resolveActiveNflSlate } from "./current-slate-meta";
+import { resolveActiveNflSlate, type ScheduledSlateWindow } from "./current-slate-meta";
 
 export const PRIMETIME_KICKOFF_TOKEN = "{{PRIMETIME}}";
 
@@ -98,6 +98,35 @@ export function scrubPrimetimePromises(text: string): string {
     .trim();
 }
 
+export function rollSlateCopyForward(text: string, slate: ScheduledSlateWindow): string {
+  if (slate.week <= 12) return text;
+  const cleanMnf = slate.mnfMatchup.replace(/\s*\(MNF[^)]*\)\s*/gi, "").trim();
+  const mnfDisplay = /^MNF\b/i.test(cleanMnf)
+    ? cleanMnf
+    : cleanMnf.includes("@")
+      ? `MNF ${cleanMnf}`
+      : cleanMnf;
+  return text
+    .replace(/Week 12 Black Friday \(DEN @ PIT\) & Sunday/g, slate.slateLabel)
+    .replace(/Week 12 Black Friday & Sunday/g, slate.slateLabel)
+    .replace(/Week 12 Sunday Main & MNF CAR @ TB/g, `${slate.slateLabel} (${slate.matchupsSummary})`)
+    .replace(/WEEK 12 ALL-ACCESS VIP/g, `${slate.slateLabel.toUpperCase()} ALL-ACCESS VIP`)
+    .replace(/WEEK 12 SUNDAY MAIN SLATE/g, `${slate.slateLabel.toUpperCase()} SUNDAY MAIN SLATE`)
+    .replace(/WEEK 12 BLACK FRIDAY & SUNDAY/g, `${slate.slateLabel.toUpperCase()} FULL SLATE`)
+    .replace(/Week 12 Black Friday DEN @ PIT(?: Showdown)?(?: \(#157076\))?/g, `${slate.slateLabel} Primetime`)
+    .replace(/Black Friday DEN @ PIT(?: Showdown)?(?: \(#157076\))?/g, `${slate.slateLabel} Primetime`)
+    .replace(/Black Friday Showdown(?: \(#157076\))?/g, `${slate.slateLabel} Primetime`)
+    .replace(/DEN @ PIT/g, slate.tnfMatchup)
+    .replace(/Sun Nov 29\s*-\s*Mon Nov 30/g, `${slate.sundayMainDateLabel} - ${cleanMnf}`)
+    .replace(/Sunday Nov 29 Main \(10 Games\)\s*\+\s*MNF CAR @ TB/g, slate.matchupsSummary)
+    .replace(/Sunday Nov 29|Sun Nov 29/g, slate.sundayMainDateLabel)
+    .replace(/Mon Nov 30/g, cleanMnf)
+    .replace(/MNF CAR @ TB/g, mnfDisplay)
+    .replace(/WEEK 12/g, slate.slateLabel.toUpperCase())
+    .replace(/Week 12/g, slate.slateLabel)
+    .replace(/WK 12/g, `WK ${slate.week}`);
+}
+
 /**
  * One pack's display copy for the given moment. Pregame: tokens resolved from
  * the calendar. After kickoff: the pack's `postKickoff` override, so nothing
@@ -107,39 +136,50 @@ export function resolveStorefrontPackCopy<T extends PickPackageOffering>(
   pack: T,
   now: Date = new Date(),
 ): T {
+  const slate = resolveActiveNflSlate(now);
   const phase = resolvePrimetimePhase(now);
   const override = pack.postKickoff;
   if (phase === "started" && override) {
     return {
       ...pack,
-      title: override.title ?? fillToken(pack.title, null),
-      subtitle: override.subtitle ?? pack.subtitle,
-      description: override.description ?? pack.description,
-      highlights: override.highlights ? [...override.highlights] : pack.highlights,
-      badge: override.badge ?? pack.badge,
+      title: rollSlateCopyForward(override.title ?? fillToken(pack.title, null), slate),
+      subtitle: rollSlateCopyForward(override.subtitle ?? pack.subtitle, slate),
+      description: rollSlateCopyForward(override.description ?? pack.description, slate),
+      highlights: (override.highlights ? [...override.highlights] : pack.highlights).map((h) =>
+        rollSlateCopyForward(h, slate),
+      ),
+      badge: override.badge
+        ? rollSlateCopyForward(override.badge, slate)
+        : pack.badge
+          ? rollSlateCopyForward(pack.badge, slate)
+          : pack.badge,
     } as T;
   }
-  const label = formatPrimetimeKickoffEt(resolveActiveNflSlate(now).tnfKickoffIso);
+  const label = formatPrimetimeKickoffEt(slate.tnfKickoffIso);
   if (phase === "started" && !override) {
     // No hand-written variant: scrub the primetime promise out of the live copy.
     return {
       ...pack,
-      title: scrubPrimetimePromises(fillToken(pack.title, label)),
-      subtitle: scrubPrimetimePromises(fillToken(pack.subtitle, label)),
-      description: scrubPrimetimePromises(fillToken(pack.description, label)),
+      title: rollSlateCopyForward(scrubPrimetimePromises(fillToken(pack.title, label)), slate),
+      subtitle: rollSlateCopyForward(scrubPrimetimePromises(fillToken(pack.subtitle, label)), slate),
+      description: rollSlateCopyForward(scrubPrimetimePromises(fillToken(pack.description, label)), slate),
       highlights: pack.highlights.map((highlight) =>
-        scrubPrimetimePromises(fillToken(highlight, label)),
+        rollSlateCopyForward(scrubPrimetimePromises(fillToken(highlight, label)), slate),
       ),
-      badge: pack.badge ? scrubPrimetimePromises(fillToken(pack.badge, label)) : pack.badge,
+      badge: pack.badge
+        ? rollSlateCopyForward(scrubPrimetimePromises(fillToken(pack.badge, label)), slate)
+        : pack.badge,
     } as T;
   }
   return {
     ...pack,
-    title: fillToken(pack.title, label),
-    subtitle: fillToken(pack.subtitle, label),
-    description: fillToken(pack.description, label),
-    highlights: pack.highlights.map((highlight) => fillToken(highlight, label)),
-    badge: pack.badge ? fillToken(pack.badge, label) : pack.badge,
+    title: rollSlateCopyForward(fillToken(pack.title, label), slate),
+    subtitle: rollSlateCopyForward(fillToken(pack.subtitle, label), slate),
+    description: rollSlateCopyForward(fillToken(pack.description, label), slate),
+    highlights: pack.highlights.map((highlight) =>
+      rollSlateCopyForward(fillToken(highlight, label), slate),
+    ),
+    badge: pack.badge ? rollSlateCopyForward(fillToken(pack.badge, label), slate) : pack.badge,
   } as T;
 }
 
