@@ -201,23 +201,18 @@ export function loadStage0NbaExcludedSet(repoRoots?: readonly string[]): {
   const roots = defaultRoots(repoRoots);
   const excluded = new Set<string>();
   let slateDate: string | null = null;
-  const todayIso = new Date().toISOString().slice(0, 10);
-
   const seen = new Set<string>();
   for (const root of roots) {
     const latestPath = path.resolve(root, "data", "nba", "stage0_truth_latest.json");
-    const todayPath = path.resolve(root, "data", "nba", `stage0_truth_${todayIso}.json`);
-    for (const candidate of [latestPath, todayPath]) {
-      if (seen.has(candidate)) continue;
-      seen.add(candidate);
-      try {
-        if (!fs.existsSync(candidate)) continue;
-        const doc = JSON.parse(fs.readFileSync(candidate, "utf-8")) as RawStage0Doc;
-        slateDate = extractExcludedFromStage0Doc(doc, excluded) ?? slateDate;
-        return { excluded, slateDate };
-      } catch {
-        // Ignore unreadable stage0 file
-      }
+    if (seen.has(latestPath)) continue;
+    seen.add(latestPath);
+    try {
+      if (!fs.existsSync(latestPath)) continue;
+      const doc = JSON.parse(fs.readFileSync(latestPath, "utf-8")) as RawStage0Doc;
+      slateDate = extractExcludedFromStage0Doc(doc, excluded) ?? slateDate;
+      return { excluded, slateDate };
+    } catch {
+      // Ignore unreadable stage0 file
     }
   }
 
