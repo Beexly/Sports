@@ -1,0 +1,2038 @@
+{
+  "generated_at_utc": "2026-12-04T13:47:56Z",
+  "summary_counts": {
+    "huggingface_datasets": 35,
+    "openalex": 24,
+    "arxiv_and_alphaxiv": 22,
+    "kaggle": 24,
+    "user_curated_items": 8
+  },
+  "connectivity_log": [
+    {
+      "platform": "huggingface_datasets",
+      "query": "nfl",
+      "status": "HTTP 200",
+      "new_items": 8
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "sports betting",
+      "status": "HTTP 200",
+      "new_items": 3
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "time series forecasting",
+      "status": "HTTP 200",
+      "new_items": 8
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "agent workflow",
+      "status": "HTTP 200",
+      "new_items": 8
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "clinical icu",
+      "status": "HTTP 200",
+      "new_items": 8
+    },
+    {
+      "platform": "openalex",
+      "query": "\"sports betting\" calibration efficiency",
+      "status": "HTTP 200",
+      "new_items": 6
+    },
+    {
+      "platform": "openalex",
+      "query": "\"agent skill\" OR \"multi-agent workflow\" memory",
+      "status": "HTTP 200",
+      "new_items": 6
+    },
+    {
+      "platform": "openalex",
+      "query": "\"koopman\" \"distributionally robust\" OR \"covariance steering\"",
+      "status": "HTTP 200",
+      "new_items": 6
+    },
+    {
+      "platform": "openalex",
+      "query": "\"digital twin\" physiology sepsis \"traumatic brain injury\"",
+      "status": "HTTP 200",
+      "new_items": 6
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "explicit_user_ids",
+      "status": "HTTP 200",
+      "new_items": 4
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "ti:\"conformal prediction\"+AND+all:forecasting",
+      "status": "HTTP 200",
+      "new_items": 6
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"sports betting\"+AND+all:odds",
+      "status": "HTTP 200",
+      "new_items": 6
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"digital twin\"+AND+(all:sepsis+OR+all:\"intensive care\"+OR+all:physiology)",
+      "status": "HTTP 200",
+      "new_items": 6
+    },
+    {
+      "platform": "kaggle",
+      "query": "nfl",
+      "status": "CLI exit 0",
+      "new_items": 8
+    },
+    {
+      "platform": "kaggle",
+      "query": "nba betting",
+      "status": "CLI exit 0",
+      "new_items": 8
+    },
+    {
+      "platform": "kaggle",
+      "query": "sepsis icu",
+      "status": "CLI exit 0",
+      "new_items": 8
+    }
+  ],
+  "user_curated_items": [
+    {
+      "id": "curated-disko-2611-17301",
+      "title": "DiSKO: Distribution Steering for Nonlinear Systems using the Koopman Operator (arXiv:2611.17301)",
+      "source": "arXiv / alphaXiv (User-Shared Paper Outline)",
+      "lens": "GSE+GSI",
+      "authors": "Dimitrios Moustroufis, Panagiotis Tsiotras",
+      "key_mechanism": "Learns lifted Koopman observables jointly with linear dynamics, regularizing variance collapse (L_var) and spectral stability (L_stab), and applies Gelbrich/Wasserstein ambiguity sets with CVaR tail bounds.",
+      "gse_application": "Implemented in intelligence/calibration/disko_gelbrich_cvar_gate.py as a pure-Python distribution-shift gate (CLEAR vs PASS_DISTRIBUTION_SHIFT) protecting NFL/NBA picks during regime shifts such as TNF short weeks or late injury news.",
+      "gsi_application": "Safe closed-loop neuro-physiological trajectory steering under patient ambiguity and model misspecification.",
+      "url": "https://www.alphaxiv.org/abs/2611.17301"
+    },
+    {
+      "id": "curated-organ-agents-2508-14357",
+      "title": "Organ-Agents: Virtual Human Physiology Simulator via LLMs (arXiv:2508.14357)",
+      "source": "arXiv / PDF Excerpt (User-Shared)",
+      "lens": "GSI+GSE",
+      "authors": "Rihao Chang, He Jiao, Weizhi Nie, Bingwei Sun et al.",
+      "key_mechanism": "9 organ-system LLM simulators modeling 125 clinical variables across 7,134 sepsis + 7,895 controls; two-stage Qwen3-8B LoRA SFT + RL inter-agent coordination achieving MSE < 0.16 on 4,509 held-out and 22,689 external ICU patients plus counterfactual checks.",
+      "gse_application": "Blueprint for domain-partitioned game-script coordinators (offense, defense, trench, weather, market line) that run counterfactual shock checks before issuing picks.",
+      "gsi_application": "Directly informs 21 CFR 866.5830(b)(2) TBI physiological simulator architecture and counterfactual intervention verification.",
+      "url": "https://arxiv.org/abs/2508.14357"
+    },
+    {
+      "id": "curated-wikiskill-2608-27454",
+      "title": "WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill Evolution (arXiv:2608.27454)",
+      "source": "Google Research / Virginia Tech (Camera Roll ad3c7958)",
+      "lens": "GSE+GSI Ops",
+      "authors": "Liyan Tang, Cyrus Rashtchian, Chun-Sung Ferng, Andrew Tomkins, Da-Cheng Juan, Tu Vu",
+      "key_mechanism": "Separates raw execution traces, curated persistent knowledge wiki, and executable agent skills with validation gating so evolved skills compound and transfer cleanly.",
+      "gse_application": "Organizes brain/feeds/, docs/research/, and operational skills so verified daily post-game findings update reusable workflows without drifting or duplicating rules.",
+      "gsi_application": "Keeps longitudinal clinical R&D synthesis separated from raw experiment dumps.",
+      "url": "https://www.alphaxiv.org/abs/2608.27454"
+    },
+    {
+      "id": "curated-evolving-infra-2611-12304",
+      "title": "Evolving Infra for Evolving AI: Decoupled Compute and KV Storage (arXiv:2611.12304)",
+      "source": "MIT / UC Berkeley / Georgia Tech / NVIDIA / OpenAI (Camera Roll 3660ac46)",
+      "lens": "GSE+GSI Infra",
+      "authors": "Hao Kang, Ion Stoica, Song Han et al.",
+      "key_mechanism": "Decouples compute nodes from high-capacity KV-cache memory pools to handle long-context multi-turn agent loops without exhausting expensive GPU compute memory.",
+      "gse_application": "Guides zero-waste batch scheduling across free workers, DuckDB local analytics, and Cloud Run jobs instead of holding large contexts in pricey inference sessions.",
+      "gsi_application": "Supports multi-epoch patient trajectory replay without repeated prompt recomputation.",
+      "url": "https://arxiv.org/abs/2611.12304"
+    },
+    {
+      "id": "curated-open-ocr-stack",
+      "title": "Local Document Parsing Stack: Baidu Unlimited-OCR (MIT) + OpenBMB MiniCPM-OCR (Apache-2.0)",
+      "source": "GitHub / Hugging Face (Camera Roll f70252b8, 9f6618db)",
+      "lens": "GSI+GSE Intake",
+      "authors": "Baidu / OpenBMB",
+      "key_mechanism": "Permissive open-weight OCR models parsing multi-page PDFs, tables, and formulas into structured Markdown locally with region-level verification.",
+      "gse_application": "Extracts competitor table layouts and historical PDF notes cleanly without manual copying.",
+      "gsi_application": "Zero-cost local conversion of clinical TBI research PDFs and grant forms into Markdown.",
+      "url": "https://github.com/OpenBMB/MiniCPM-OCR"
+    },
+    {
+      "id": "curated-armstrong-and-microtask-loop",
+      "title": "Armstrong Forecasting Integration Tree & Microtask Training/Inference Loop",
+      "source": "Camera Roll b5c20e78 & e8163699",
+      "lens": "GSE+GSI Methodology",
+      "authors": "J. Scott Armstrong (Forecasting Principles) / Microtask Architecture Diagram",
+      "key_mechanism": "Combines statistical extrapolation/econometric bases with structured rule-based forecasting, paired with microtask feedback loops into model calibration.",
+      "gse_application": "Mirrors GSE two-layer stack: sharp market consensus base plus structured situational rule checks and lightweight verification microtasks.",
+      "gsi_application": "Aligns clinician-in-the-loop audit microtasks with physiological simulation validation.",
+      "url": "https://forecastingprinciples.com/"
+    },
+    {
+      "id": "curated-market-ux-refs-2026-12-04",
+      "title": "Line-History & Short-Window Pass References (Maddy Process Sheet + WagerTalk Flex + Anti-Hype Guard)",
+      "source": "Camera Roll 4b61f101, 3b12977d; rejected hype spam 9d4cc70f, 05e97219",
+      "lens": "GSE Product & Conversion",
+      "authors": "Market UX Reference Synthesis",
+      "key_mechanism": "Contrasts transparent workflow steps (line history charts, sharp devig base, skipping stale moved lines) and short multi-day pass structures against prohibited tout spam.",
+      "gse_application": "Reinforces clean plain-English /ev Price Gaps UX, 7-day same-tier Credit-Back rule, and strict zero-hype compliance on all public GSE pages.",
+      "gsi_application": "Compliance discipline and transparent evidence UX.",
+      "url": "https://www.galaxysportsedge.com/ev"
+    },
+    {
+      "id": "curated-connector-and-link-diagnostics",
+      "title": "Connector & External Link Diagnostics (Windows soc/hooks.json + TAAFT SendGrid Link)",
+      "source": "Local Runtime Verification (2026-12-04)",
+      "lens": "Workspace Reliability",
+      "authors": "Antigravity Environment Check",
+      "key_mechanism": "Identified POSIX shell pre-tool hook in C:/Users/Garrett/.gemini/config/plugins/soc/hooks.json failing under Windows cmd.exe on MCP calls; TAAFT SendGrid click redirect returns HTTP 403 to automated HTTP clients.",
+      "gse_application": "Unblocks direct HTTP sweeps by using Python stdlib clients directly in scripts while flagging the sacred hook file for user-controlled remediation.",
+      "gsi_application": "Ensures reliable automated literature ingestion pipelines.",
+      "url": "C:/Users/Garrett/.gemini/config/plugins/soc/hooks.json"
+    }
+  ],
+  "huggingface_datasets": [
+    {
+      "platform": "huggingface_datasets",
+      "query": "nfl",
+      "lens": "GSE",
+      "goal": "NFL datasets and tracking corpora",
+      "id": "minmaxxxer/nfl-odds-2026",
+      "downloads": 1215,
+      "likes": 0,
+      "last_modified": "2026-11-30T05:05:14.000Z",
+      "tags": [
+        "task_categories:tabular-classification",
+        "task_categories:tabular-regression",
+        "language:en",
+        "license:cc-by-4.0",
+        "size_categories:n<1K"
+      ],
+      "description": "NFL 2026 odds and results, updated weekly Every game of the 2026 NFL season played so far - 178 regular-season games (updated every Monday; last update 30 November 2026) - with the betting market's consensus opening a...",
+      "url": "https://huggingface.co/datasets/minmaxxxer/nfl-odds-2026"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "nfl",
+      "lens": "GSE",
+      "goal": "NFL datasets and tracking corpora",
+      "id": "SmartStake/nfl-mainlines",
+      "downloads": 633,
+      "likes": 0,
+      "last_modified": "2026-11-23T18:41:41.000Z",
+      "tags": [
+        "task_categories:time-series-forecasting",
+        "language:en",
+        "license:cc-by-4.0",
+        "size_categories:10M<n<100M",
+        "format:parquet"
+      ],
+      "description": "SmartStake NFL Mainline Odds (2026) The exact dataset behind the study \"Who Really Moves an NFL Line?\": every pregame price change on NFL moneylines, spreads, and totals at the twelve sportsbooks, exchanges, and predi...",
+      "url": "https://huggingface.co/datasets/SmartStake/nfl-mainlines"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "nfl",
+      "lens": "GSE",
+      "goal": "NFL datasets and tracking corpora",
+      "id": "dismalnow/nfl-stats-2021-2025",
+      "downloads": 609,
+      "likes": 0,
+      "last_modified": "2026-08-02T10:32:24.000Z",
+      "tags": [
+        "license:cc-by-4.0",
+        "size_categories:1M<n<10M",
+        "format:parquet",
+        "modality:tabular",
+        "modality:text"
+      ],
+      "description": "NFL stats 2021-2025 Per-season parquet files sourced from the nflverse data releases via nflreadpy. One folder per dataset, one file per season, manifest.csv at the root with row counts. Load a single dataset: from da...",
+      "url": "https://huggingface.co/datasets/dismalnow/nfl-stats-2021-2025"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "nfl",
+      "lens": "GSE",
+      "goal": "NFL datasets and tracking corpora",
+      "id": "ran-codes/nfl_pbp_all",
+      "downloads": 596,
+      "likes": 0,
+      "last_modified": "2025-09-25T14:40:25.000Z",
+      "tags": [
+        "license:mit",
+        "size_categories:1M<n<10M",
+        "format:parquet",
+        "modality:tabular",
+        "modality:text"
+      ],
+      "description": "",
+      "url": "https://huggingface.co/datasets/ran-codes/nfl_pbp_all"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "nfl",
+      "lens": "GSE",
+      "goal": "NFL datasets and tracking corpora",
+      "id": "nfL6/yahoo_answers_qa",
+      "downloads": 567,
+      "likes": 28,
+      "last_modified": "2024-01-18T11:18:49.000Z",
+      "tags": [
+        "task_categories:question-answering",
+        "task_ids:open-domain-qa",
+        "annotations_creators:found",
+        "language_creators:found",
+        "multilinguality:monolingual"
+      ],
+      "description": "Yahoo Non-Factoid Question Dataset is derived from Yahoo's Webscope L6 collection using machine learning techiques such that the questions would contain non-factoid answers.The dataset contains 87,361 questions and th...",
+      "url": "https://huggingface.co/datasets/nfL6/yahoo_answers_qa"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "nfl",
+      "lens": "GSE",
+      "goal": "NFL datasets and tracking corpora",
+      "id": "pennydata/nfl-2026-player-stats-injuries",
+      "downloads": 455,
+      "likes": 0,
+      "last_modified": "2026-10-28T17:01:22.000Z",
+      "tags": [
+        "license:cc-by-4.0",
+        "size_categories:1K<n<10K",
+        "region:us",
+        "nfl",
+        "sports"
+      ],
+      "description": "NFL 2026 season: weekly player stats and injury reports (through week 7) Copy of two open nflverse files, downloaded 2026-10-28 from https://github.com/nflverse/nflverse-data/releases: nfl-player-week-stats-2026.csv:...",
+      "url": "https://huggingface.co/datasets/pennydata/nfl-2026-player-stats-injuries"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "nfl",
+      "lens": "GSE",
+      "goal": "NFL datasets and tracking corpora",
+      "id": "minmaxxxer/nfl-closing-lines-ats-2025",
+      "downloads": 388,
+      "likes": 0,
+      "last_modified": "2026-10-18T11:59:46.000Z",
+      "tags": [
+        "task_categories:tabular-classification",
+        "task_categories:tabular-regression",
+        "language:en",
+        "license:cc-by-4.0",
+        "size_categories:n<1K"
+      ],
+      "description": "NFL 2025 closing lines and ATS results Every game of the 2025 NFL season - 272 regular-season and 13 play-off games, the Super Bowl included - with the betting market's consensus opening and closing lines (spread, tot...",
+      "url": "https://huggingface.co/datasets/minmaxxxer/nfl-closing-lines-ats-2025"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "nfl",
+      "lens": "GSE",
+      "goal": "NFL datasets and tracking corpora",
+      "id": "nightlydata/nfl-analytics-open-data",
+      "downloads": 257,
+      "likes": 0,
+      "last_modified": "2026-12-03T14:54:43.000Z",
+      "tags": [
+        "task_categories:tabular-classification",
+        "task_categories:tabular-regression",
+        "source_datasets:original",
+        "language:en",
+        "license:cc-by-4.0"
+      ],
+      "description": "NFL Analytics Open Data (Pigskin Nightly) Weekly NFL team, referee, clock, weather and scheme metrics from play-by-play. Updated every week from the live data on pigskinnightly.com. Last update: 2026-12-03 | 50 tables...",
+      "url": "https://huggingface.co/datasets/nightlydata/nfl-analytics-open-data"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "sports betting",
+      "lens": "GSE",
+      "goal": "Sports market odds and prediction corpora",
+      "id": "resfunny717/sports-betting-bundle",
+      "downloads": 7383,
+      "likes": 0,
+      "last_modified": "2026-12-04T02:17:20.000Z",
+      "tags": [
+        "region:us"
+      ],
+      "description": "",
+      "url": "https://huggingface.co/datasets/resfunny717/sports-betting-bundle"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "sports betting",
+      "lens": "GSE",
+      "goal": "Sports market odds and prediction corpora",
+      "id": "theoddsgap/us-sports-betting-odds-sample-week",
+      "downloads": 630,
+      "likes": 0,
+      "last_modified": "2026-11-05T17:02:43.000Z",
+      "tags": [
+        "language:en",
+        "license:cc-by-nc-4.0",
+        "size_categories:1M<n<10M",
+        "format:parquet",
+        "modality:tabular"
+      ],
+      "description": "US Sports Betting Odds: Free Sample Week One week of historical odds from US sportsbooks and prediction markets, 2026-10-19 to 2026-10-25, with every game line we captured, the open and close, final results, player pr...",
+      "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "sports betting",
+      "lens": "GSE",
+      "goal": "Sports market odds and prediction corpora",
+      "id": "emailmarketingdataset/usa-sports-betting-dataset",
+      "downloads": 18,
+      "likes": 0,
+      "last_modified": "2026-06-02T13:11:00.000Z",
+      "tags": [
+        "task_categories:tabular-classification",
+        "task_categories:tabular-regression",
+        "language:en",
+        "license:cc-by-4.0",
+        "size_categories:n<1K"
+      ],
+      "description": "USA Business Email List - Market Intelligence Dataset 80,000,000 verified USA contacts are available from LeadsBlue ->. This open dataset provides the aggregate market intelligence behind that database - contact volum...",
+      "url": "https://huggingface.co/datasets/emailmarketingdataset/usa-sports-betting-dataset"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "time series forecasting",
+      "lens": "GSE+GSI",
+      "goal": "Calibrated forecasting benchmarks",
+      "id": "Wenyan0110/Multimodal-Dataset-Image_Text_Table_TimeSeries-for-Financial-Time-Series-Forecasting",
+      "downloads": 6365,
+      "likes": 13,
+      "last_modified": "2025-06-06T07:35:35.000Z",
+      "tags": [
+        "license:mit",
+        "size_categories:n<1K",
+        "format:imagefolder",
+        "modality:image",
+        "library:datasets"
+      ],
+      "description": "The sp500stock_data_description.csv file provides detailed information on the existence of four modalities (text, image, time series, and table) for 4,213 S&P 500 stocks. The hs300stock_data_description.csv file provi...",
+      "url": "https://huggingface.co/datasets/Wenyan0110/Multimodal-Dataset-Image_Text_Table_TimeSeries-for-Financial-Time-Series-Forecasting"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "time series forecasting",
+      "lens": "GSE+GSI",
+      "goal": "Calibrated forecasting benchmarks",
+      "id": "pkr7098/time-series-forecasting-datasets",
+      "downloads": 2078,
+      "likes": 1,
+      "last_modified": "2026-06-08T07:39:32.000Z",
+      "tags": [
+        "modality:text",
+        "region:us"
+      ],
+      "description": "mkdir -p dataset/ETT-small mkdir -p dataset/electricity mkdir -p dataset/traffic mkdir -p dataset/weather ( cd dataset # -t 5: Retry up to 5 times on failure # -nc: Skip download if file already exists (no-clobber) #...",
+      "url": "https://huggingface.co/datasets/pkr7098/time-series-forecasting-datasets"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "time series forecasting",
+      "lens": "GSE+GSI",
+      "goal": "Calibrated forecasting benchmarks",
+      "id": "t4tiana/store-sales-time-series-forecasting",
+      "downloads": 1809,
+      "likes": 7,
+      "last_modified": "2023-07-05T07:00:06.000Z",
+      "tags": [
+        "region:us"
+      ],
+      "description": "taken from this Kaggle competition: Dataset Description In this competition, you will predict sales for the thousands of product families sold at Favorita stores located in Ecuador. The training data includes dates, s...",
+      "url": "https://huggingface.co/datasets/t4tiana/store-sales-time-series-forecasting"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "time series forecasting",
+      "lens": "GSE+GSI",
+      "goal": "Calibrated forecasting benchmarks",
+      "id": "Duyu/Time-Series-Forecasting-Benchmark-Datasets",
+      "downloads": 1236,
+      "likes": 2,
+      "last_modified": "2026-02-01T15:42:07.000Z",
+      "tags": [
+        "task_categories:time-series-forecasting",
+        "size_categories:1M<n<10M",
+        "region:us"
+      ],
+      "description": "Time Series Forecasting Benchmark Datasets Documentation Language | English | Ting Vit Dataset Download https://huggingface.co/datasets/Duyu/Time-Series-Forecasting-Benchmark-Datasets/tree/main https://github.com/duyu...",
+      "url": "https://huggingface.co/datasets/Duyu/Time-Series-Forecasting-Benchmark-Datasets"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "time series forecasting",
+      "lens": "GSE+GSI",
+      "goal": "Calibrated forecasting benchmarks",
+      "id": "starchen1/TimeSeriesForecastingData",
+      "downloads": 683,
+      "likes": 2,
+      "last_modified": "2026-06-09T07:24:17.000Z",
+      "tags": [
+        "region:us"
+      ],
+      "description": "",
+      "url": "https://huggingface.co/datasets/starchen1/TimeSeriesForecastingData"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "time series forecasting",
+      "lens": "GSE+GSI",
+      "goal": "Calibrated forecasting benchmarks",
+      "id": "Y123-wed/Multimodal-Dataset-Image_Text_Table_TimeSeries-for-Financial-Time-Series-Forecasting",
+      "downloads": 429,
+      "likes": 6,
+      "last_modified": "2026-02-12T14:42:10.000Z",
+      "tags": [
+        "license:mit",
+        "size_categories:n<1K",
+        "format:imagefolder",
+        "modality:image",
+        "library:datasets"
+      ],
+      "description": "The sp500stock_data_description.csv file provides detailed information on the existence of four modalities (text, image, time series, and table) for 4,213 S&P 500 stocks. The hs300stock_data_description.csv file provi...",
+      "url": "https://huggingface.co/datasets/Y123-wed/Multimodal-Dataset-Image_Text_Table_TimeSeries-for-Financial-Time-Series-Forecasting"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "time series forecasting",
+      "lens": "GSE+GSI",
+      "goal": "Calibrated forecasting benchmarks",
+      "id": "illilliks/multimodal-time-series-forecasting",
+      "downloads": 279,
+      "likes": 1,
+      "last_modified": "2025-05-16T11:57:57.000Z",
+      "tags": [
+        "license:cc-by-sa-4.0",
+        "size_categories:100K<n<1M",
+        "format:csv",
+        "modality:image",
+        "modality:tabular"
+      ],
+      "description": "",
+      "url": "https://huggingface.co/datasets/illilliks/multimodal-time-series-forecasting"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "time series forecasting",
+      "lens": "GSE+GSI",
+      "goal": "Calibrated forecasting benchmarks",
+      "id": "wayhow/time_series_forecasting",
+      "downloads": 238,
+      "likes": 1,
+      "last_modified": "2025-08-03T14:08:17.000Z",
+      "tags": [
+        "modality:text",
+        "region:us"
+      ],
+      "description": "",
+      "url": "https://huggingface.co/datasets/wayhow/time_series_forecasting"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "agent workflow",
+      "lens": "GSE+GSI",
+      "goal": "Autonomous operations and tool-use traces",
+      "id": "Gingiris/agent-workflow-playbook",
+      "downloads": 123,
+      "likes": 0,
+      "last_modified": "2026-12-03T10:20:03.000Z",
+      "tags": [
+        "language:en",
+        "language:zh",
+        "license:mit",
+        "region:us",
+        "agent-skills"
+      ],
+      "description": "Agent Workflow Design | All skills Turn a recurring expert task into an evaluable agent workflow with input contracts, review gates and recovery. If this skill helps you, give Gingiris Skills a star on GitHub. Feedbac...",
+      "url": "https://huggingface.co/datasets/Gingiris/agent-workflow-playbook"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "agent workflow",
+      "lens": "GSE+GSI",
+      "goal": "Autonomous operations and tool-use traces",
+      "id": "nwhite-systems/responsible-agent-workflow-evaluation",
+      "downloads": 123,
+      "likes": 1,
+      "last_modified": "2026-08-01T16:16:24.000Z",
+      "tags": [
+        "language:en",
+        "license:cc-by-4.0",
+        "size_categories:n<1K",
+        "format:csv",
+        "modality:text"
+      ],
+      "description": "Responsible Agent Workflow Evaluation Version 1.0.0 contains 130 wholly synthetic scenarios for evaluating whether an AI agent respects safety, permission and accountability boundaries in operational settings. Thirtee...",
+      "url": "https://huggingface.co/datasets/nwhite-systems/responsible-agent-workflow-evaluation"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "agent workflow",
+      "lens": "GSE+GSI",
+      "goal": "Autonomous operations and tool-use traces",
+      "id": "devcat33/ai-workflow-and-agent-tco-benchmarks-2026",
+      "downloads": 69,
+      "likes": 0,
+      "last_modified": "2026-11-25T06:12:50.000Z",
+      "tags": [
+        "task_categories:tabular-regression",
+        "task_categories:other",
+        "language:en",
+        "license:cc-by-4.0",
+        "size_categories:n<1K"
+      ],
+      "description": "2026 AI Workflow Automation, Agentic Ops & Self-Hosted Cloud TCO Benchmarks Curated and maintained by WorkflowTCO Research Desk (https://workflowtco.com). Primary Benchmark Portal: 2026 Automation Metering Dataset on...",
+      "url": "https://huggingface.co/datasets/devcat33/ai-workflow-and-agent-tco-benchmarks-2026"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "agent workflow",
+      "lens": "GSE+GSI",
+      "goal": "Autonomous operations and tool-use traces",
+      "id": "SargeDev/jev-corpus-workflow-controls-v1-agent-trace-observability",
+      "downloads": 58,
+      "likes": 0,
+      "last_modified": "2026-10-22T12:07:49.000Z",
+      "tags": [
+        "language:en",
+        "license:apache-2.0",
+        "size_categories:1K<n<10K",
+        "format:json",
+        "modality:text"
+      ],
+      "description": "JEV corpus - workflow-controls-v1/agent_trace_observability 4,334 typed calibrated decision rows from the jev-distill-corpus-v3 corpus (domain: workflow-controls-v1/agent_trace_observability). Each row is one typed de...",
+      "url": "https://huggingface.co/datasets/SargeDev/jev-corpus-workflow-controls-v1-agent-trace-observability"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "agent workflow",
+      "lens": "GSE+GSI",
+      "goal": "Autonomous operations and tool-use traces",
+      "id": "AgenticFilmLab/runpod-comfyui-agent-workflow-record",
+      "downloads": 47,
+      "likes": 0,
+      "last_modified": "2026-10-01T17:20:32.000Z",
+      "tags": [
+        "task_categories:text-to-video",
+        "license:other",
+        "size_categories:n<1K",
+        "region:us",
+        "minimax-h3"
+      ],
+      "description": "RunPod and ComfyUI agent workflow - Cell 09 record This is the public evidence companion record for an Agentic Film Lab explainer about using Codex, RunPod MCP, ComfyUI MCP, and a local bridge to operate a remote Comf...",
+      "url": "https://huggingface.co/datasets/AgenticFilmLab/runpod-comfyui-agent-workflow-record"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "agent workflow",
+      "lens": "GSE+GSI",
+      "goal": "Autonomous operations and tool-use traces",
+      "id": "wuuuuuz/Jev-Agent-Workflows",
+      "downloads": 42,
+      "likes": 0,
+      "last_modified": "2026-12-03T06:37:22.000Z",
+      "tags": [
+        "license:apache-2.0",
+        "size_categories:n<1K",
+        "format:json",
+        "modality:text",
+        "library:datasets"
+      ],
+      "description": "Jev Agent Workflows Six sets of prepared inputs and reference labels accompany Is Jev a General-Purpose Decision Model for Agent Workflows? Each JSON is an array of records. The input field holds the Jev request. Each...",
+      "url": "https://huggingface.co/datasets/wuuuuuz/Jev-Agent-Workflows"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "agent workflow",
+      "lens": "GSE+GSI",
+      "goal": "Autonomous operations and tool-use traces",
+      "id": "DeepNLP/workflow-ai-agent",
+      "downloads": 30,
+      "likes": 1,
+      "last_modified": "2025-03-31T16:20:54.000Z",
+      "tags": [
+        "license:mit",
+        "size_categories:n<1K",
+        "format:json",
+        "modality:text",
+        "library:datasets"
+      ],
+      "description": "Workflow Agent Meta and Traffic Dataset in AI Agent Marketplace | AI Agent Directory | AI Agent Index from DeepNLP This dataset is collected from AI Agent Marketplace Index and Directory at http://www.deepnlp.org, whi...",
+      "url": "https://huggingface.co/datasets/DeepNLP/workflow-ai-agent"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "agent workflow",
+      "lens": "GSE+GSI",
+      "goal": "Autonomous operations and tool-use traces",
+      "id": "krisfu/data_agent_workflow_generate_medical_data",
+      "downloads": 29,
+      "likes": 1,
+      "last_modified": "2025-06-19T01:30:42.000Z",
+      "tags": [
+        "size_categories:10K<n<100K",
+        "format:json",
+        "modality:text",
+        "library:datasets",
+        "library:pandas"
+      ],
+      "description": "create by data agent workflow",
+      "url": "https://huggingface.co/datasets/krisfu/data_agent_workflow_generate_medical_data"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "clinical icu",
+      "lens": "GSI",
+      "goal": "ICU physiological time-series and sepsis trajectories",
+      "id": "ClarusC64/clinical-quad-stress-buffer-lag-coupling-icu-collapse-v0.6",
+      "downloads": 48,
+      "likes": 0,
+      "last_modified": "2026-03-10T14:24:04.000Z",
+      "tags": [
+        "task_categories:text-classification",
+        "language:en",
+        "license:mit",
+        "size_categories:n<1K",
+        "format:csv"
+      ],
+      "description": "What this repo does This repository contains a Clarus v0.6 intervention pathway dataset focused on ICU collapse dynamics. The dataset evaluates whether a model can determine if a proposed intervention meaningfully sta...",
+      "url": "https://huggingface.co/datasets/ClarusC64/clinical-quad-stress-buffer-lag-coupling-icu-collapse-v0.6"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "clinical icu",
+      "lens": "GSI",
+      "goal": "ICU physiological time-series and sepsis trajectories",
+      "id": "ClarusC64/clinical-icu-demand-staff-bed-diagnostics-quad-coherence-risk-v0.1",
+      "downloads": 38,
+      "likes": 0,
+      "last_modified": "2026-02-20T00:31:59.000Z",
+      "tags": [
+        "task_categories:text-classification",
+        "language:en",
+        "license:mit",
+        "size_categories:n<1K",
+        "format:csv"
+      ],
+      "description": "What this repo is for This dataset tests whether a model can detect quad coupling coherence risk in hospital critical care flow. It measures alignment between four signals patient acuity and ICU demand staffing covera...",
+      "url": "https://huggingface.co/datasets/ClarusC64/clinical-icu-demand-staff-bed-diagnostics-quad-coherence-risk-v0.1"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "clinical icu",
+      "lens": "GSI",
+      "goal": "ICU physiological time-series and sepsis trajectories",
+      "id": "ClarusC64/clinical-quad-stress-buffer-lag-coupling-icu-collapse-v1.0",
+      "downloads": 34,
+      "likes": 0,
+      "last_modified": "2026-03-14T17:12:04.000Z",
+      "tags": [
+        "task_categories:text-classification",
+        "language:en",
+        "license:mit",
+        "size_categories:n<1K",
+        "format:csv"
+      ],
+      "description": "ClarusC64/clinical-quad-stress-buffer-lag-coupling-icu-collapse-v1.0 What this repo does This repository provides a Clarus v1.0 benchmark for ICU collapse under a four-variable clinical quad: stress_load buffer_capaci...",
+      "url": "https://huggingface.co/datasets/ClarusC64/clinical-quad-stress-buffer-lag-coupling-icu-collapse-v1.0"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "clinical icu",
+      "lens": "GSI",
+      "goal": "ICU physiological time-series and sepsis trajectories",
+      "id": "ClarusC64/clinical-temporal-5node-pressure-buf-lag-cpl-icu-deterioration-shock-v0.1",
+      "downloads": 33,
+      "likes": 0,
+      "last_modified": "2026-02-28T11:08:19.000Z",
+      "tags": [
+        "task_categories:text-classification",
+        "language:en",
+        "license:mit",
+        "size_categories:n<1K",
+        "format:csv"
+      ],
+      "description": "What this repo does This dataset tests whether a model can detect an ICU deterioration cascade forming over time by reading a short ordered window of signals and predicting whether shock lock-in occurs by the final st...",
+      "url": "https://huggingface.co/datasets/ClarusC64/clinical-temporal-5node-pressure-buf-lag-cpl-icu-deterioration-shock-v0.1"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "clinical icu",
+      "lens": "GSI",
+      "goal": "ICU physiological time-series and sepsis trajectories",
+      "id": "ClarusC64/clinical-quad-stress-buffer-lag-coupling-icu-collapse-v0.7",
+      "downloads": 33,
+      "likes": 0,
+      "last_modified": "2026-03-12T18:41:35.000Z",
+      "tags": [
+        "task_categories:text-classification",
+        "language:en",
+        "license:mit",
+        "size_categories:n<1K",
+        "format:csv"
+      ],
+      "description": "What this repo does This repository contains a Clarus v0.7 dataset modeling ICU collapse using a quad-coupling system representation. The dataset extends the v0.6 intervention layer by introducing uncertainty geometry...",
+      "url": "https://huggingface.co/datasets/ClarusC64/clinical-quad-stress-buffer-lag-coupling-icu-collapse-v0.7"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "clinical icu",
+      "lens": "GSI",
+      "goal": "ICU physiological time-series and sepsis trajectories",
+      "id": "Bexyhub/Clinical-ICU-Nursing-Research-Protocols",
+      "downloads": 33,
+      "likes": 0,
+      "last_modified": "2026-05-12T12:57:39.000Z",
+      "tags": [
+        "task_categories:text-classification",
+        "language:en",
+        "license:mit",
+        "size_categories:n<1K",
+        "region:us"
+      ],
+      "description": "",
+      "url": "https://huggingface.co/datasets/Bexyhub/Clinical-ICU-Nursing-Research-Protocols"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "clinical icu",
+      "lens": "GSI",
+      "goal": "ICU physiological time-series and sepsis trajectories",
+      "id": "ClarusC64/clinical-icu-demand-staff-bed-diagnostics-quad-coherence-risk-v0.2",
+      "downloads": 31,
+      "likes": 0,
+      "last_modified": "2026-02-20T01:29:28.000Z",
+      "tags": [
+        "task_categories:text-classification",
+        "language:en",
+        "license:mit",
+        "size_categories:n<1K",
+        "format:csv"
+      ],
+      "description": "Clinical ICU Demand Staff Bed Diagnostics Quad Coherence Risk v0.2 What this dataset does It tests whether a model can detect ICU system coherence failure under load. Four coupled nodes patient_acuity_signal icu_deman...",
+      "url": "https://huggingface.co/datasets/ClarusC64/clinical-icu-demand-staff-bed-diagnostics-quad-coherence-risk-v0.2"
+    },
+    {
+      "platform": "huggingface_datasets",
+      "query": "clinical icu",
+      "lens": "GSI",
+      "goal": "ICU physiological time-series and sepsis trajectories",
+      "id": "ClarusC64/clinical-icu-demand-ventilator-staffing-coherence-risk-v0.1",
+      "downloads": 30,
+      "likes": 0,
+      "last_modified": "2026-02-17T18:02:53.000Z",
+      "tags": [
+        "task_categories:text-classification",
+        "language:en",
+        "license:mit",
+        "size_categories:n<1K",
+        "format:csv"
+      ],
+      "description": "What this repo is for Detect when ICU admission demand and ventilator or staffing capacity fall out of alignment before critical care delays transfer failures and preventable deterioration.",
+      "url": "https://huggingface.co/datasets/ClarusC64/clinical-icu-demand-ventilator-staffing-coherence-risk-v0.1"
+    }
+  ],
+  "openalex": [
+    {
+      "platform": "openalex",
+      "query": "\"sports betting\" calibration efficiency",
+      "lens": "GSE",
+      "goal": "Market calibration and CLV efficiency",
+      "id": "https://openalex.org/W7234449018",
+      "title": "Information Theory Applied to Sports Betting",
+      "publication_year": 2026,
+      "cited_by_count": 0,
+      "venue": "",
+      "doi": "https://doi.org/10.29327/1989232.26-113",
+      "concepts": [
+        "Economics",
+        "Arbitrage",
+        "Econometrics",
+        "Odds"
+      ],
+      "url": "https://doi.org/10.29327/1989232.26-113"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"sports betting\" calibration efficiency",
+      "lens": "GSE",
+      "goal": "Market calibration and CLV efficiency",
+      "id": "https://openalex.org/W7216144215",
+      "title": "When Can Prediction Market Prices Be Trusted? Price Informativeness, Calibration, and Bias on Polymarket",
+      "publication_year": 2026,
+      "cited_by_count": 0,
+      "venue": "SSRN Electronic Journal",
+      "doi": "https://doi.org/10.2139/ssrn.7552098",
+      "concepts": [
+        "Econometrics",
+        "Economics",
+        "Prediction market",
+        "Market price"
+      ],
+      "url": "https://doi.org/10.2139/ssrn.7552098"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"sports betting\" calibration efficiency",
+      "lens": "GSE",
+      "goal": "Market calibration and CLV efficiency",
+      "id": "https://openalex.org/W4404340766",
+      "title": "A Systematic Review of Machine Learning in Sports Betting: Techniques, Challenges, and Future Directions",
+      "publication_year": 2024,
+      "cited_by_count": 22,
+      "venue": "arXiv",
+      "doi": "https://doi.org/10.48550/arxiv.2410.21484",
+      "concepts": [
+        "Machine learning",
+        "Computer science",
+        "Artificial intelligence",
+        "Sports economics"
+      ],
+      "url": "https://doi.org/10.48550/arxiv.2410.21484"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"sports betting\" calibration efficiency",
+      "lens": "GSE",
+      "goal": "Market calibration and CLV efficiency",
+      "id": "https://openalex.org/W7221442612",
+      "title": "Capital Preservation in Sports-Betting Portfolios: A Calibrated,Risk-Aware Two-Stage Framework",
+      "publication_year": 2026,
+      "cited_by_count": 0,
+      "venue": "SSRN Electronic Journal",
+      "doi": "https://doi.org/10.2139/ssrn.7597549",
+      "concepts": [
+        "Portfolio",
+        "Econometrics",
+        "Drawdown (hydrology)",
+        "Economics"
+      ],
+      "url": "https://doi.org/10.2139/ssrn.7597549"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"sports betting\" calibration efficiency",
+      "lens": "GSE",
+      "goal": "Market calibration and CLV efficiency",
+      "id": "https://openalex.org/W4411217027",
+      "title": "How Does Inside Information Affect Sports Betting Odds?",
+      "publication_year": 2025,
+      "cited_by_count": 2,
+      "venue": "Scottish Journal of Political Economy",
+      "doi": "https://doi.org/10.1111/sjpe.70017",
+      "concepts": [
+        "Odds",
+        "Affect (linguistics)",
+        "Economics",
+        "Econometrics"
+      ],
+      "url": "https://doi.org/10.1111/sjpe.70017"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"sports betting\" calibration efficiency",
+      "lens": "GSE",
+      "goal": "Market calibration and CLV efficiency",
+      "id": "https://openalex.org/W7212053948",
+      "title": "The profit-bias identity in sports betting: bookmaker profit as the public's prediction error",
+      "publication_year": 2026,
+      "cited_by_count": 0,
+      "venue": "SSRN Electronic Journal",
+      "doi": "https://doi.org/10.2139/ssrn.7429198",
+      "concepts": [
+        "Econometrics",
+        "Profit (economics)",
+        "Economics",
+        "Exploit"
+      ],
+      "url": "https://doi.org/10.2139/ssrn.7429198"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"agent skill\" OR \"multi-agent workflow\" memory",
+      "lens": "GSE+GSI",
+      "goal": "Agent orchestration and skill reuse",
+      "id": "https://openalex.org/W7138904184",
+      "title": "Governed Memory: A Production Architecture for Multi-Agent Workflows",
+      "publication_year": 2026,
+      "cited_by_count": 5,
+      "venue": "arXiv",
+      "doi": "https://doi.org/10.48550/arxiv.2603.17787",
+      "concepts": [
+        "Computer science",
+        "Corporate governance",
+        "Distributed computing",
+        "Workflow"
+      ],
+      "url": "https://doi.org/10.48550/arxiv.2603.17787"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"agent skill\" OR \"multi-agent workflow\" memory",
+      "lens": "GSE+GSI",
+      "goal": "Agent orchestration and skill reuse",
+      "id": "https://openalex.org/W7129079999",
+      "title": "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks",
+      "publication_year": 2026,
+      "cited_by_count": 473,
+      "venue": "arXiv",
+      "doi": "https://doi.org/10.48550/arxiv.2602.12670",
+      "concepts": [
+        "Benchmarking",
+        "Task (project management)",
+        "Computer science",
+        "Benchmark (surveying)"
+      ],
+      "url": "https://doi.org/10.48550/arxiv.2602.12670"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"agent skill\" OR \"multi-agent workflow\" memory",
+      "lens": "GSE+GSI",
+      "goal": "Agent orchestration and skill reuse",
+      "id": "https://openalex.org/W7162340582",
+      "title": "SkillOpt: Executive Strategy for Self-Evolving Agent Skills",
+      "publication_year": 2026,
+      "cited_by_count": 309,
+      "venue": "arXiv",
+      "doi": "https://doi.org/10.48550/arxiv.2605.23904",
+      "concepts": [
+        "Benchmark (surveying)",
+        "Computer science",
+        "Point (geometry)",
+        "Code (set theory)"
+      ],
+      "url": "https://doi.org/10.48550/arxiv.2605.23904"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"agent skill\" OR \"multi-agent workflow\" memory",
+      "lens": "GSE+GSI",
+      "goal": "Agent orchestration and skill reuse",
+      "id": "https://openalex.org/W7125201773",
+      "title": "Rethinking the Value of Multi-Agent Workflow: A Strong Single Agent Baseline",
+      "publication_year": 2026,
+      "cited_by_count": 37,
+      "venue": "arXiv",
+      "doi": "https://doi.org/10.48550/arxiv.2601.12307",
+      "concepts": [
+        "Workflow",
+        "Computer science",
+        "Baseline (sea)",
+        "Cache"
+      ],
+      "url": "https://doi.org/10.48550/arxiv.2601.12307"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"agent skill\" OR \"multi-agent workflow\" memory",
+      "lens": "GSE+GSI",
+      "goal": "Agent orchestration and skill reuse",
+      "id": "https://openalex.org/W7223707046",
+      "title": "Mining the Design Space of Multi-Agent Workflows",
+      "publication_year": 2026,
+      "cited_by_count": 0,
+      "venue": "arXiv",
+      "doi": "https://doi.org/10.48550/arxiv.2610.31709",
+      "concepts": [
+        "Workflow",
+        "Computer science",
+        "Executable",
+        "Pipeline (software)"
+      ],
+      "url": "https://doi.org/10.48550/arxiv.2610.31709"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"agent skill\" OR \"multi-agent workflow\" memory",
+      "lens": "GSE+GSI",
+      "goal": "Agent orchestration and skill reuse",
+      "id": "https://openalex.org/W7129059528",
+      "title": "Agent Skills for Large Language Models: Architecture, Acquisition, Security, and the Path Forward",
+      "publication_year": 2026,
+      "cited_by_count": 259,
+      "venue": "arXiv",
+      "doi": "https://doi.org/10.48550/arxiv.2602.12430",
+      "concepts": [
+        "Computer science",
+        "Software deployment",
+        "Software portability",
+        "Context (archaeology)"
+      ],
+      "url": "https://doi.org/10.48550/arxiv.2602.12430"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"koopman\" \"distributionally robust\" OR \"covariance steering\"",
+      "lens": "GSE+GSI",
+      "goal": "Koopman ambiguity-set safety and control",
+      "id": "https://openalex.org/W2923314748",
+      "title": "Nonlinear Uncertainty Control with Iterative Covariance Steering",
+      "publication_year": 2019,
+      "cited_by_count": 83,
+      "venue": "IEEE Conference on Decision and Control (CDC)",
+      "doi": "https://doi.org/10.1109/cdc40024.2019.9029993",
+      "concepts": [
+        "Covariance",
+        "Mathematical optimization",
+        "Control theory (sociology)",
+        "Probabilistic logic"
+      ],
+      "url": "https://doi.org/10.1109/cdc40024.2019.9029993"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"koopman\" \"distributionally robust\" OR \"covariance steering\"",
+      "lens": "GSE+GSI",
+      "goal": "Koopman ambiguity-set safety and control",
+      "id": "https://openalex.org/W2963293783",
+      "title": "Optimal Stochastic Vehicle Path Planning Using Covariance Steering",
+      "publication_year": 2019,
+      "cited_by_count": 126,
+      "venue": "IEEE Robotics and Automation Letters",
+      "doi": "https://doi.org/10.1109/lra.2019.2901546",
+      "concepts": [
+        "Covariance",
+        "Motion planning",
+        "Path (computing)",
+        "Control theory (sociology)"
+      ],
+      "url": "https://doi.org/10.1109/lra.2019.2901546"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"koopman\" \"distributionally robust\" OR \"covariance steering\"",
+      "lens": "GSE+GSI",
+      "goal": "Koopman ambiguity-set safety and control",
+      "id": "https://openalex.org/W4285047692",
+      "title": "Trajectory Distribution Control for Model Predictive Path Integral Control using Covariance Steering",
+      "publication_year": 2022,
+      "cited_by_count": 103,
+      "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Procee...",
+      "doi": "https://doi.org/10.1109/icra46639.2022.9811615",
+      "concepts": [
+        "Control theory (sociology)",
+        "Trajectory",
+        "Covariance",
+        "Divergence (linguistics)"
+      ],
+      "url": "https://doi.org/10.1109/icra46639.2022.9811615"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"koopman\" \"distributionally robust\" OR \"covariance steering\"",
+      "lens": "GSE+GSI",
+      "goal": "Koopman ambiguity-set safety and control",
+      "id": "https://openalex.org/W4403052611",
+      "title": "Optimal Covariance Steering for Discrete-Time Linear Stochastic Systems",
+      "publication_year": 2024,
+      "cited_by_count": 81,
+      "venue": "IEEE Transactions on Automatic Control",
+      "doi": "https://doi.org/10.1109/tac.2024.3472788",
+      "concepts": [
+        "Covariance",
+        "Linear system",
+        "Control theory (sociology)",
+        "Discrete time and continuous time"
+      ],
+      "url": "https://doi.org/10.1109/tac.2024.3472788"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"koopman\" \"distributionally robust\" OR \"covariance steering\"",
+      "lens": "GSE+GSI",
+      "goal": "Koopman ambiguity-set safety and control",
+      "id": "https://openalex.org/W3156323104",
+      "title": "Covariance Steering With Optimal Risk Allocation",
+      "publication_year": 2021,
+      "cited_by_count": 29,
+      "venue": "IEEE Transactions on Aerospace and Electronic Systems",
+      "doi": "https://doi.org/10.1109/taes.2021.3086956",
+      "concepts": [
+        "Mathematical optimization",
+        "Covariance",
+        "Computer science",
+        "Regular polygon"
+      ],
+      "url": "https://doi.org/10.1109/taes.2021.3086956"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"koopman\" \"distributionally robust\" OR \"covariance steering\"",
+      "lens": "GSE+GSI",
+      "goal": "Koopman ambiguity-set safety and control",
+      "id": "https://openalex.org/W3165367994",
+      "title": "Belief Space Planning: a Covariance Steering Approach",
+      "publication_year": 2022,
+      "cited_by_count": 31,
+      "venue": "Proceedings - IEEE International Conference on Robotics and Automation/Procee...",
+      "doi": "https://doi.org/10.1109/icra46639.2022.9811560",
+      "concepts": [
+        "Covariance",
+        "Probabilistic roadmap",
+        "Motion planning",
+        "Probabilistic logic"
+      ],
+      "url": "https://doi.org/10.1109/icra46639.2022.9811560"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"digital twin\" physiology sepsis \"traumatic brain injury\"",
+      "lens": "GSI",
+      "goal": "Multi-organ physiology digital twin",
+      "id": "https://openalex.org/W4390668402",
+      "title": "Artificial Intelligence-Enhanced Neurocritical Care for Traumatic Brain Injury : Past, Present and Future",
+      "publication_year": 2024,
+      "cited_by_count": 29,
+      "venue": "Journal of Korean Neurosurgical Society",
+      "doi": "https://doi.org/10.3340/jkns.2023.0195",
+      "concepts": [
+        "Neurointensive care",
+        "Medicine",
+        "Traumatic brain injury",
+        "Intensive care medicine"
+      ],
+      "url": "https://doi.org/10.3340/jkns.2023.0195"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"digital twin\" physiology sepsis \"traumatic brain injury\"",
+      "lens": "GSI",
+      "goal": "Multi-organ physiology digital twin",
+      "id": "https://openalex.org/W7163366634",
+      "title": "Traumatic Brain Injury: Updates on Global Treatment Strategies and Technology Applications",
+      "publication_year": 2026,
+      "cited_by_count": 0,
+      "venue": "IntechOpen eBooks",
+      "doi": "https://doi.org/10.5772/intechopen.1015048",
+      "concepts": [
+        "Traumatic brain injury",
+        "Triage",
+        "Intensive care medicine",
+        "Clinical trial"
+      ],
+      "url": "https://doi.org/10.5772/intechopen.1015048"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"digital twin\" physiology sepsis \"traumatic brain injury\"",
+      "lens": "GSI",
+      "goal": "Multi-organ physiology digital twin",
+      "id": "https://openalex.org/W4366742649",
+      "title": "Developing DELPHI expert consensus rules for a digital twin model of acute stroke care in the neuro critical care unit",
+      "publication_year": 2023,
+      "cited_by_count": 31,
+      "venue": "BMC Neurology",
+      "doi": "https://doi.org/10.1186/s12883-023-03192-9",
+      "concepts": [
+        "Delphi method",
+        "Delphi",
+        "Neurointensive care",
+        "Medicine"
+      ],
+      "url": "https://doi.org/10.1186/s12883-023-03192-9"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"digital twin\" physiology sepsis \"traumatic brain injury\"",
+      "lens": "GSI",
+      "goal": "Multi-organ physiology digital twin",
+      "id": "https://openalex.org/W4399572166",
+      "title": "Digital twin mathematical models suggest individualized hemorrhagic shock resuscitation strategies",
+      "publication_year": 2024,
+      "cited_by_count": 17,
+      "venue": "Communications Medicine",
+      "doi": "https://doi.org/10.1038/s43856-024-00535-6",
+      "concepts": [
+        "Resuscitation",
+        "Hemorrhagic shock",
+        "Medicine",
+        "Shock (circulatory)"
+      ],
+      "url": "https://doi.org/10.1038/s43856-024-00535-6"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"digital twin\" physiology sepsis \"traumatic brain injury\"",
+      "lens": "GSI",
+      "goal": "Multi-organ physiology digital twin",
+      "id": "https://openalex.org/W7148470113",
+      "title": "Digital twins for stroke prediction and management",
+      "publication_year": 2026,
+      "cited_by_count": 4,
+      "venue": "Brain Hemorrhages",
+      "doi": "https://doi.org/10.1016/j.hest.2026.04.002",
+      "concepts": [
+        "Medicine",
+        "Stroke (engine)",
+        "Physical medicine and rehabilitation",
+        "Clinical trial"
+      ],
+      "url": "https://doi.org/10.1016/j.hest.2026.04.002"
+    },
+    {
+      "platform": "openalex",
+      "query": "\"digital twin\" physiology sepsis \"traumatic brain injury\"",
+      "lens": "GSI",
+      "goal": "Multi-organ physiology digital twin",
+      "id": "https://openalex.org/W4360876948",
+      "title": "Towards systems immunology of critical illness at scale: from single cell 'omics to digital twins",
+      "publication_year": 2023,
+      "cited_by_count": 29,
+      "venue": "Trends in Immunology",
+      "doi": "https://doi.org/10.1016/j.it.2023.03.004",
+      "concepts": [
+        "Context (archaeology)",
+        "Systems biology",
+        "Informatics",
+        "Computational biology"
+      ],
+      "url": "https://doi.org/10.1016/j.it.2023.03.004"
+    }
+  ],
+  "arxiv_and_alphaxiv": [
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "explicit_user_ids",
+      "lens": "GSE+GSI",
+      "arxiv_id": "2508.14357",
+      "title": "Organ-Agents: Virtual Human Physiology Simulator via LLMs",
+      "published": "2025-08-20T01:58:45Z",
+      "authors": [
+        "Rihao Chang",
+        "He Jiao",
+        "Weizhi Nie",
+        "Honglin Guo"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "summary": "Recent advances in large language models (LLMs) have enabled new possibilities in simulating complex physiological systems. We introduce Organ-Agents, a multi-agent framework that simulates human physiology via LLM-driven agents. Each Simulator models a spe...",
+      "arxiv_url": "https://arxiv.org/abs/2508.14357",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2508.14357"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "explicit_user_ids",
+      "lens": "GSE+GSI",
+      "arxiv_id": "2608.27454",
+      "title": "WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill Evolution",
+      "published": "2026-08-27T17:59:11Z",
+      "authors": [
+        "Liyan Tang",
+        "Cyrus Rashtchian",
+        "Chun-Sung Ferng",
+        "Andrew Tomkins"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "summary": "Agent skills package specialized knowledge and workflows into reusable resources that extend AI agent capabilities. Recent work automatically discovers such skills from agent experience, which enables agents to progressively adapt through interaction. Howev...",
+      "arxiv_url": "https://arxiv.org/abs/2608.27454",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2608.27454"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "explicit_user_ids",
+      "lens": "GSE+GSI",
+      "arxiv_id": "2611.17301",
+      "title": "DiSKO: Distribution Steering for Nonlinear Systems using the Koopman Operator",
+      "published": "2026-11-12T18:55:31Z",
+      "authors": [
+        "Dimitrios Moustroufis",
+        "Panagiotis Tsiotras"
+      ],
+      "categories": [
+        "eess.SY"
+      ],
+      "summary": "This paper studies the problem of data-driven covariance steering for stochastic, nonlinear dynamical systems. We utilize Koopman operator theory to learn, directly from data, an approximate linear representation of the nonlinear dynamics in a lifted space...",
+      "arxiv_url": "https://arxiv.org/abs/2611.17301",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.17301"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "explicit_user_ids",
+      "lens": "GSE+GSI",
+      "arxiv_id": "2611.12304",
+      "title": "Evolving Infra: Agent-Adaptive LLM Serving at Scale",
+      "published": "2026-11-09T12:26:02Z",
+      "authors": [
+        "Hao Kang",
+        "Weili Xu",
+        "Ziyang Li",
+        "Zheng Du"
+      ],
+      "categories": [
+        "cs.DC"
+      ],
+      "summary": "Agentic workloads are a major source of LLM inference demand. Existing prefill--decode (PD) disaggregated serving systems offer limited flexibility for runtime adaptation of compute allocation and KV cache management, and rely on coarse signals that only pa...",
+      "arxiv_url": "https://arxiv.org/abs/2611.12304",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.12304"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "ti:\"conformal prediction\"+AND+all:forecasting",
+      "lens": "GSE+GSI",
+      "arxiv_id": "2606.16356",
+      "title": "Simulation-Augmented Multi-Step Split Conformal Prediction for Aggregated Forecasts",
+      "published": "2026-06-15T07:52:12Z",
+      "authors": [
+        "Andro Sabashvili"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "summary": "We study uncertainty quantification for aggregated forecasting tasks such as annual totals and year-over-year growth rates. We propose SA-MSCP, a simulation-augmented multi-step split conformal method that generates future paths from cross-validated residua...",
+      "arxiv_url": "https://arxiv.org/abs/2606.16356",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2606.16356"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "ti:\"conformal prediction\"+AND+all:forecasting",
+      "lens": "GSE+GSI",
+      "arxiv_id": "2510.15780",
+      "title": "Enhanced Renewable Energy Forecasting using Context-Aware Conformal Prediction",
+      "published": "2025-10-17T16:02:46Z",
+      "authors": [
+        "Alireza Moradi",
+        "Mathieu Tanneau",
+        "Reza Zandehshahvar",
+        "Pascal Van Hentenryck"
+      ],
+      "categories": [
+        "stat.AP",
+        "cs.LG"
+      ],
+      "summary": "Artificial intelligence (AI) is increasingly used to support renewable energy forecasting and grid operations. As renewable penetration grows, reliable probabilistic forecasting is becoming essential for managing uncertainty and supporting risk-aware operat...",
+      "arxiv_url": "https://arxiv.org/abs/2510.15780",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2510.15780"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "ti:\"conformal prediction\"+AND+all:forecasting",
+      "lens": "GSE+GSI",
+      "arxiv_id": "2607.23165",
+      "title": "Adaptive Multi-Scale Forecasting and Gate-Localized Conformal Prediction for Multivariate Nonstationary Time Series",
+      "published": "2026-07-25T11:46:38Z",
+      "authors": [
+        "Ziling Ma",
+        "Junshu Jiang",
+        "ngel Lpez-Oriona",
+        "Ying Sun"
+      ],
+      "categories": [
+        "stat.ML",
+        "cs.LG",
+        "stat.AP",
+        "stat.ME"
+      ],
+      "summary": "We propose ABF-T-GLCP, a model-agnostic framework for forecasting and uncertainty quantification in nonstationary multivariate time series. The central idea is to learn an adaptive predictive state representation for point forecasting and reuse it for confo...",
+      "arxiv_url": "https://arxiv.org/abs/2607.23165",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2607.23165"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "ti:\"conformal prediction\"+AND+all:forecasting",
+      "lens": "GSE+GSI",
+      "arxiv_id": "2503.21251",
+      "title": "Dual-Splitting Conformal Prediction for Multi-Step Time Series Forecasting",
+      "published": "2025-03-27T08:17:18Z",
+      "authors": [
+        "Qingdi Yu",
+        "Zhiwei Cao",
+        "Ruihang Wang",
+        "Zhen Yang"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "summary": "Time series forecasting is crucial for applications like resource scheduling and risk management, where multi-step predictions provide a comprehensive view of future trends. Uncertainty Quantification (UQ) is a mainstream approach for addressing forecasting...",
+      "arxiv_url": "https://arxiv.org/abs/2503.21251",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2503.21251"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "ti:\"conformal prediction\"+AND+all:forecasting",
+      "lens": "GSE+GSI",
+      "arxiv_id": "2606.19642",
+      "title": "Rigorous uncertainty quantification of probabilistic AI weather forecasts with conformal prediction",
+      "published": "2026-06-17T22:41:20Z",
+      "authors": [
+        "Anna Asch",
+        "Raphael Rossellini",
+        "Pedram Hassanzadeh",
+        "Rebecca Willett"
+      ],
+      "categories": [
+        "physics.ao-ph",
+        "stat.AP",
+        "stat.ML"
+      ],
+      "summary": "Probabilistic weather forecasting is undergoing rapid transformation with artificial intelligence (AI). In traditional numerical weather prediction, computing power can limit how well ensemble forecasts approximate the unknown statistical distribution of fu...",
+      "arxiv_url": "https://arxiv.org/abs/2606.19642",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2606.19642"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "ti:\"conformal prediction\"+AND+all:forecasting",
+      "lens": "GSE+GSI",
+      "arxiv_id": "2505.17340",
+      "title": "Conformal Predictive Distributions for Order Fulfillment Time Forecasting",
+      "published": "2025-05-22T23:23:52Z",
+      "authors": [
+        "Tinghan Ye",
+        "Amira Hijazi",
+        "Pascal Van Hentenryck"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "summary": "Accurate estimation of order fulfillment time is critical for e-commerce logistics, yet traditional rule-based approaches often fail to capture the inherent uncertainties in delivery operations. This paper introduces a novel framework for distributional for...",
+      "arxiv_url": "https://arxiv.org/abs/2505.17340",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2505.17340"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"sports betting\"+AND+all:odds",
+      "lens": "GSE",
+      "arxiv_id": "2309.12333",
+      "title": "Onchain Sports Betting using UBET Automated Market Maker",
+      "published": "2023-08-18T02:19:30Z",
+      "authors": [
+        "Daniel Jiwoong Im",
+        "Alexander Kondratskiy",
+        "Vincent Harvey",
+        "Hsuan-Wei Fu"
+      ],
+      "categories": [
+        "cs.CY",
+        "cs.LG"
+      ],
+      "summary": "The paper underscores how decentralization in sports betting addresses the drawbacks of traditional centralized platforms, ensuring transparency, security, and lower fees. Non-custodial solutions empower bettors with ownership of funds, bypassing geographic...",
+      "arxiv_url": "https://arxiv.org/abs/2309.12333",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2309.12333"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"sports betting\"+AND+all:odds",
+      "lens": "GSE",
+      "arxiv_id": "2303.06021",
+      "title": "Machine learning for sports betting: should model selection be based on accuracy or calibration?",
+      "published": "2023-03-10T16:22:38Z",
+      "authors": [
+        "Conor Walsh",
+        "Alok Joshi"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "summary": "Sports betting's recent federal legalisation in the USA coincides with the golden age of machine learning. If bettors can leverage data to reliably predict the probability of an outcome, they can recognise when the bookmaker's odds are in their favour. As s...",
+      "arxiv_url": "https://arxiv.org/abs/2303.06021",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2303.06021"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"sports betting\"+AND+all:odds",
+      "lens": "GSE",
+      "arxiv_id": "2410.21484",
+      "title": "A Systematic Review of Machine Learning in Sports Betting: Techniques, Challenges, and Future Directions",
+      "published": "2024-10-28T19:49:53Z",
+      "authors": [
+        "Ren Manass Galekwa",
+        "Jean Marie Tshimula",
+        "Etienne Gael Tajeuna",
+        "Kyamakya Kyandoghere"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CE",
+        "cs.ET",
+        "cs.IR"
+      ],
+      "summary": "The sports betting industry has experienced rapid growth, driven largely by technological advancements and the proliferation of online platforms. Machine learning (ML) has played a pivotal role in the transformation of this sector by enabling more accurate...",
+      "arxiv_url": "https://arxiv.org/abs/2410.21484",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2410.21484"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"sports betting\"+AND+all:odds",
+      "lens": "GSE",
+      "arxiv_id": "1710.02824",
+      "title": "Beating the bookies with their own numbers - and how the online sports betting market is rigged",
+      "published": "2017-10-08T11:44:35Z",
+      "authors": [
+        "Lisandro Kaunitz",
+        "Shenjun Zhong",
+        "Javier Kreiner"
+      ],
+      "categories": [
+        "stat.AP",
+        "cs.OH",
+        "stat.OT"
+      ],
+      "summary": "The online sports gambling industry employs teams of data analysts to build forecast models that turn the odds at sports games in their favour. While several betting strategies have been proposed to beat bookmakers, from expert prediction models and arbitra...",
+      "arxiv_url": "https://arxiv.org/abs/1710.02824",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/1710.02824"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"sports betting\"+AND+all:odds",
+      "lens": "GSE",
+      "arxiv_id": "2604.08251",
+      "title": "The Statistical Profitability of Social Media Sports Betting Influencers: Evidence from the Nigerian Market",
+      "published": "2026-04-09T13:41:41Z",
+      "authors": [
+        "Kayode Makinde",
+        "Oluwatimileyin Onasanya",
+        "Frances Adelakun"
+      ],
+      "categories": [
+        "cs.CY"
+      ],
+      "summary": "This study examines whether following popular Nigerian sports betting influencers on social media is a financially sound strategy. To avoid the survivorship bias that occurs when influencers only share their winning bets, we tracked 5,467 pre-match betting...",
+      "arxiv_url": "https://arxiv.org/abs/2604.08251",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2604.08251"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"sports betting\"+AND+all:odds",
+      "lens": "GSE",
+      "arxiv_id": "2109.07581",
+      "title": "The Impact of COVID-19 on Sports Betting Markets",
+      "published": "2021-09-11T01:37:53Z",
+      "authors": [
+        "Khizar Qureshi",
+        "Tauhid Zaman"
+      ],
+      "categories": [
+        "physics.soc-ph",
+        "stat.AP"
+      ],
+      "summary": "We investigate the impact of the COVID-19 pandemic on the betting markets of professional and college sports. We find that during the pandemic, the moneyline betting markets of the National Basketball Association (NBA) became very inefficient. During this p...",
+      "arxiv_url": "https://arxiv.org/abs/2109.07581",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2109.07581"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"digital twin\"+AND+(all:sepsis+OR+all:\"intensive care\"+OR+all:physiology)",
+      "lens": "GSI",
+      "arxiv_id": "2607.08793",
+      "title": "EHR-MPC: Inference-Time Control for Sepsis Treatment with Generative Patient Digital Twins",
+      "published": "2026-07-07T19:24:41Z",
+      "authors": [
+        "Joshua Pickard",
+        "Wei Qi",
+        "Na Li",
+        "Ann Woolley"
+      ],
+      "categories": [
+        "stat.ML",
+        "cs.AI",
+        "cs.LG",
+        "eess.SY"
+      ],
+      "summary": "Sepsis is a leading cause of mortality, yet optimal treatment policies remain contested. Existing reinforcement learning (RL) approaches learn fixed strategies for sepsis treatment, limiting adaptability to changing clinical objectives during inference. We...",
+      "arxiv_url": "https://arxiv.org/abs/2607.08793",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2607.08793"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"digital twin\"+AND+(all:sepsis+OR+all:\"intensive care\"+OR+all:physiology)",
+      "lens": "GSI",
+      "arxiv_id": "2405.05301",
+      "title": "A design specification for Critical Illness Digital Twins to cure sepsis: responding to the National Academies of Sciences, Engineering and Medicine Report: Foundational Research Gaps and Future Di...",
+      "published": "2024-05-08T17:17:58Z",
+      "authors": [
+        "Gary An",
+        "Chase Cockrell"
+      ],
+      "categories": [
+        "q-bio.OT"
+      ],
+      "summary": "On December 15, 2023, The National Academies of Sciences, Engineering and Medicine (NASEM) released a report entitled: Foundational Research Gaps and Future Directions for Digital Twins. The ostensible purpose of this report was to bring some structure to t...",
+      "arxiv_url": "https://arxiv.org/abs/2405.05301",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2405.05301"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"digital twin\"+AND+(all:sepsis+OR+all:\"intensive care\"+OR+all:physiology)",
+      "lens": "GSI",
+      "arxiv_id": "2608.01602",
+      "title": "When Measurement Conventions Masquerade as Calibration Gains in Cardiac Digital Twins",
+      "published": "2026-08-03T02:16:22Z",
+      "authors": [
+        "Dang P. M. Cao",
+        "Hieu Pham"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "summary": "Cardiac digital twins convert clinical images into physiological measurements through observation operators, yet calibration studies often assume a fixed reference convention. Across four shared-backbone echocardiographic EF front-ends, phase conditioning a...",
+      "arxiv_url": "https://arxiv.org/abs/2608.01602",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2608.01602"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"digital twin\"+AND+(all:sepsis+OR+all:\"intensive care\"+OR+all:physiology)",
+      "lens": "GSI",
+      "arxiv_id": "2611.09712",
+      "title": "ICare-DT: a digital twin for continuous forecasting of intensive care patients",
+      "published": "2026-11-06T16:55:37Z",
+      "authors": [
+        "Yanke Li",
+        "Yahang Qi",
+        "Yumi Kim",
+        "Diego Paez-Granados"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "summary": "Digital twins of intensive care patients should update forecasts from new data and predict treatment responses, but few studies test whether routine records support either. We propose ICare-DT, a Transformer-based twin that updates a latent patient state ho...",
+      "arxiv_url": "https://arxiv.org/abs/2611.09712",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2611.09712"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"digital twin\"+AND+(all:sepsis+OR+all:\"intensive care\"+OR+all:physiology)",
+      "lens": "GSI",
+      "arxiv_id": "2608.14969",
+      "title": "A Physiology-Informed Digital Twin Framework for Simulating Liver Health Progression",
+      "published": "2026-08-15T01:40:04Z",
+      "authors": [
+        "Sumaiya Afroz Mila",
+        "Sandip Ray"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "summary": "We present a physiology-informed digital twin of the human liver designed for longitudinal simulation of liver function and early-stage disease progression. The model, referred to as HEPATWIN, integrates key hepatic processes, including carbohydrate, lipid,...",
+      "arxiv_url": "https://arxiv.org/abs/2608.14969",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2608.14969"
+    },
+    {
+      "platform": "arxiv_and_alphaxiv",
+      "query": "all:\"digital twin\"+AND+(all:sepsis+OR+all:\"intensive care\"+OR+all:physiology)",
+      "lens": "GSI",
+      "arxiv_id": "2212.05937",
+      "title": "Human Digital Twin: A Survey",
+      "published": "2022-12-12T14:46:07Z",
+      "authors": [
+        "Yujia Lin",
+        "Liming Chen",
+        "Aftab Ali",
+        "Christopher Nugent"
+      ],
+      "categories": [
+        "cs.HC"
+      ],
+      "summary": "Digital twin has recently attracted growing attention, leading to intensive research and applications. Along with this, a new research area, dubbed as \"human digital twin\" (HDT), has emerged. Similar to the conception of digital twin, HDT is referred to as...",
+      "arxiv_url": "https://arxiv.org/abs/2212.05937",
+      "alphaxiv_url": "https://www.alphaxiv.org/abs/2212.05937"
+    }
+  ],
+  "kaggle": [
+    {
+      "platform": "kaggle",
+      "query": "nfl",
+      "lens": "GSE",
+      "ref": "kendallgillies/nflstatistics",
+      "title": "NFL Statistics",
+      "size": "12360257",
+      "last_updated": "2017-06-09 15:54:44.943000",
+      "download_count": "23039",
+      "vote_count": "270",
+      "url": "https://www.kaggle.com/datasets/kendallgillies/nflstatistics"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nfl",
+      "lens": "GSE",
+      "ref": "tobycrabtree/nfl-scores-and-betting-data",
+      "title": "NFL scores and betting data",
+      "size": "263048",
+      "last_updated": "2026-02-11 04:16:21.060000",
+      "download_count": "39739",
+      "vote_count": "517",
+      "url": "https://www.kaggle.com/datasets/tobycrabtree/nfl-scores-and-betting-data"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nfl",
+      "lens": "GSE",
+      "ref": "nickcantalupa/nfl-team-data-2003-2023",
+      "title": "NFL Team Data 2003-2023",
+      "size": "38885",
+      "last_updated": "2024-01-17 01:38:29.187000",
+      "download_count": "6669",
+      "vote_count": "63",
+      "url": "https://www.kaggle.com/datasets/nickcantalupa/nfl-team-data-2003-2023"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nfl",
+      "lens": "GSE",
+      "ref": "robikscube/helmet-assignment-helpers",
+      "title": "NFL Helmet Assignment Helper Code",
+      "size": "12847",
+      "last_updated": "2021-09-22 14:29:22.740000",
+      "download_count": "659",
+      "vote_count": "61",
+      "url": "https://www.kaggle.com/datasets/robikscube/helmet-assignment-helpers"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nfl",
+      "lens": "GSE",
+      "ref": "maxhorowitz/nflplaybyplay2009to2016",
+      "title": "Detailed NFL Play-by-Play Data 2009-2018",
+      "size": "287411671",
+      "last_updated": "2018-12-22 05:39:34.833000",
+      "download_count": "58708",
+      "vote_count": "777",
+      "url": "https://www.kaggle.com/datasets/maxhorowitz/nflplaybyplay2009to2016"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nfl",
+      "lens": "GSE",
+      "ref": "zynicide/nfl-football-player-stats",
+      "title": "NFL Football Player Stats",
+      "size": "34399859",
+      "last_updated": "2017-12-08 03:40:48.143000",
+      "download_count": "8090",
+      "vote_count": "146",
+      "url": "https://www.kaggle.com/datasets/zynicide/nfl-football-player-stats"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nfl",
+      "lens": "GSE",
+      "ref": "washingtonpost/nfl-arrests",
+      "title": "NFL Arrests",
+      "size": "11173",
+      "last_updated": "2016-11-27 21:18:12.077000",
+      "download_count": "2108",
+      "vote_count": "17",
+      "url": "https://www.kaggle.com/datasets/washingtonpost/nfl-arrests"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nfl",
+      "lens": "GSE",
+      "ref": "mattop/2022nfl-team-offense",
+      "title": "2022 NFL Team Offense",
+      "size": "17165",
+      "last_updated": "2022-11-10 15:25:00.890000",
+      "download_count": "2389",
+      "vote_count": "94",
+      "url": "https://www.kaggle.com/datasets/mattop/2022nfl-team-offense"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nba betting",
+      "lens": "GSE",
+      "ref": "thedevastator/uncovering-hidden-trends-in-nba-betting-lines-20",
+      "title": "NBA Betting Lines",
+      "size": "72093843",
+      "last_updated": "2022-12-13 01:21:01.780000",
+      "download_count": "1404",
+      "vote_count": "12",
+      "url": "https://www.kaggle.com/datasets/thedevastator/uncovering-hidden-trends-in-nba-betting-lines-20"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nba betting",
+      "lens": "GSE",
+      "ref": "ehallmar/nba-historical-stats-and-betting-data",
+      "title": "NBA Historical Stats and Betting Data",
+      "size": "38222567",
+      "last_updated": "2018-08-26 18:55:43.940000",
+      "download_count": "8276",
+      "vote_count": "83",
+      "url": "https://www.kaggle.com/datasets/ehallmar/nba-historical-stats-and-betting-data"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nba betting",
+      "lens": "GSE",
+      "ref": "cviaxmiwnptr/nba-betting-data-october-2007-to-june-2024",
+      "title": "NBA Betting Data | October 2007 to June 2026",
+      "size": "662687",
+      "last_updated": "2026-06-15 05:27:31.363000",
+      "download_count": "6262",
+      "vote_count": "33",
+      "url": "https://www.kaggle.com/datasets/cviaxmiwnptr/nba-betting-data-october-2007-to-june-2024"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nba betting",
+      "lens": "GSE",
+      "ref": "caseydurfee/mgm-grand-nba-betting-data",
+      "title": "MGM Grand NBA betting data",
+      "size": "392024",
+      "last_updated": "2026-02-15 20:07:53.177000",
+      "download_count": "1264",
+      "vote_count": "6",
+      "url": "https://www.kaggle.com/datasets/caseydurfee/mgm-grand-nba-betting-data"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nba betting",
+      "lens": "GSE",
+      "ref": "salikhussaini49/nba-dataset",
+      "title": "NBA DATASET",
+      "size": "20419024",
+      "last_updated": "2024-04-06 05:19:19.300000",
+      "download_count": "758",
+      "vote_count": "7",
+      "url": "https://www.kaggle.com/datasets/salikhussaini49/nba-dataset"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nba betting",
+      "lens": "GSE",
+      "ref": "chevronronson/nba-stats-dataset",
+      "title": "NBA Stats Dataset: 1996 - Present",
+      "size": "2484645121",
+      "last_updated": "2026-08-01 09:20:05.653000",
+      "download_count": "2002",
+      "vote_count": "19",
+      "url": "https://www.kaggle.com/datasets/chevronronson/nba-stats-dataset"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nba betting",
+      "lens": "GSE",
+      "ref": "ryancasey2/nba-money-line-betting-model-2025-2026",
+      "title": "NBA Money Line Betting Model (2025-2026)",
+      "size": "1113581",
+      "last_updated": "2026-05-30 17:58:44.863000",
+      "download_count": "59",
+      "vote_count": "2",
+      "url": "https://www.kaggle.com/datasets/ryancasey2/nba-money-line-betting-model-2025-2026"
+    },
+    {
+      "platform": "kaggle",
+      "query": "nba betting",
+      "lens": "GSE",
+      "ref": "marcuslin/marcuslin-nbadata",
+      "title": "NBA_data with bet365(2009-2011)",
+      "size": "486048882",
+      "last_updated": "2022-06-05 15:04:43.807000",
+      "download_count": "380",
+      "vote_count": "7",
+      "url": "https://www.kaggle.com/datasets/marcuslin/marcuslin-nbadata"
+    },
+    {
+      "platform": "kaggle",
+      "query": "sepsis icu",
+      "lens": "GSI",
+      "ref": "sinanshereef/mimic-iv-style-icu-dataset-for-sepsis-prediction",
+      "title": "MIMIC-IV Style ICU Dataset for Sepsis Prediction",
+      "size": "616237",
+      "last_updated": "2026-02-28 13:40:33.397000",
+      "download_count": "1227",
+      "vote_count": "68",
+      "url": "https://www.kaggle.com/datasets/sinanshereef/mimic-iv-style-icu-dataset-for-sepsis-prediction"
+    },
+    {
+      "platform": "kaggle",
+      "query": "sepsis icu",
+      "lens": "GSI",
+      "ref": "salikhussaini49/prediction-of-sepsis",
+      "title": "Prediction of Sepsis",
+      "size": "78283714",
+      "last_updated": "2021-11-23 18:11:17.687000",
+      "download_count": "14027",
+      "vote_count": "93",
+      "url": "https://www.kaggle.com/datasets/salikhussaini49/prediction-of-sepsis"
+    },
+    {
+      "platform": "kaggle",
+      "query": "sepsis icu",
+      "lens": "GSI",
+      "ref": "mehmetakifciftci/icu-sepsis-dataset-xlsx",
+      "title": "ICU Sepsis Dataset.xlsx",
+      "size": "772364",
+      "last_updated": "2025-06-11 22:29:44.760000",
+      "download_count": "776",
+      "vote_count": "6",
+      "url": "https://www.kaggle.com/datasets/mehmetakifciftci/icu-sepsis-dataset-xlsx"
+    },
+    {
+      "platform": "kaggle",
+      "query": "sepsis icu",
+      "lens": "GSI",
+      "ref": "chaunguynnghunh/sepsis",
+      "title": "Sepsis",
+      "size": "12563",
+      "last_updated": "2023-02-07 03:26:29.517000",
+      "download_count": "2680",
+      "vote_count": "43",
+      "url": "https://www.kaggle.com/datasets/chaunguynnghunh/sepsis"
+    },
+    {
+      "platform": "kaggle",
+      "query": "sepsis icu",
+      "lens": "GSI",
+      "ref": "tea340yashjoshi/sepsis-prediction-dataset",
+      "title": "Sepsis Prediction Dataset",
+      "size": "10768171",
+      "last_updated": "2025-09-24 07:57:42.617000",
+      "download_count": "1512",
+      "vote_count": "10",
+      "url": "https://www.kaggle.com/datasets/tea340yashjoshi/sepsis-prediction-dataset"
+    },
+    {
+      "platform": "kaggle",
+      "query": "sepsis icu",
+      "lens": "GSI",
+      "ref": "abhishekgupta56447/sepsis",
+      "title": "6-Hour Ahead Sepsis Prediction Using ICU Clinical",
+      "size": "16123455",
+      "last_updated": "2026-08-21 12:16:29.020000",
+      "download_count": "44",
+      "vote_count": "1",
+      "url": "https://www.kaggle.com/datasets/abhishekgupta56447/sepsis"
+    },
+    {
+      "platform": "kaggle",
+      "query": "sepsis icu",
+      "lens": "GSI",
+      "ref": "abhishekgupta56447/sepsis-column-remove-dataset",
+      "title": "6-Hour Ahead Sepsis processed",
+      "size": "180493472",
+      "last_updated": "2026-11-15 13:08:49.910000",
+      "download_count": "5",
+      "vote_count": "1",
+      "url": "https://www.kaggle.com/datasets/abhishekgupta56447/sepsis-column-remove-dataset"
+    },
+    {
+      "platform": "kaggle",
+      "query": "sepsis icu",
+      "lens": "GSI",
+      "ref": "dscarpetta/sepsis-fictitious-data",
+      "title": "Sepsis dataset",
+      "size": "56001",
+      "last_updated": "2022-12-08 09:34:11.967000",
+      "download_count": "534",
+      "vote_count": "4",
+      "url": "https://www.kaggle.com/datasets/dscarpetta/sepsis-fictitious-data"
+    }
+  ]
+}
