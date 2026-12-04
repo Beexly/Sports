@@ -298,11 +298,14 @@ def generate_dfs_lineups(
     cut_rows: list[list[float]] = []
     rules_hash = canonical_rule_params_hash(rules)
     max_attempts = num_lineups * 4 + 25
-    milp_options: dict[str, Any] | None = (
-        {"mip_rel_gap": min(0.035, config.projection_noise_std * 0.45)}
-        if config.projection_noise_std > 0.0
-        else None
+    lb_vec = np.zeros(total_vars, dtype=np.float64)
+    extra_ones = np.ones(extra_cols, dtype=np.float64)
+    cached_constraints = scipy_opt.LinearConstraint(
+        base_mat,
+        np.array(lbs, dtype=np.float64),
+        np.array(ubs, dtype=np.float64),
     )
+    cached_cut_len = 0
 
     for _attempt in range(max_attempts):
         if len(emitted) >= num_lineups:
@@ -317,7 +320,7 @@ def generate_dfs_lineups(
         )
         if np.sum(ub_player) < req_size:
             break
-        ub_vec = np.concatenate([ub_player, np.ones(extra_cols, dtype=np.float64)])
+        ub_vec = np.concatenate([ub_player, extra_ones])
 
         noise = rng.normal(0.0, config.projection_noise_std, n) if emitted else np.zeros(n)
         obj_players = -(projs * np.maximum(0.1, 1.0 + noise))
@@ -334,25 +337,22 @@ def generate_dfs_lineups(
                         obj_players[idx] -= max(1.0, abs(float(obj_players[idx])) * 0.5)
 
         obj = np.concatenate([obj_players, np.zeros(extra_cols, dtype=np.float64)])
-        mat = (
-            scipy_sparse.vstack(
+        if len(cut_rows) != cached_cut_len:
+            mat = scipy_sparse.vstack(
                 [base_mat, scipy_sparse.csc_matrix(cut_rows, dtype=np.float64)],
                 format="csc",
             )
-            if cut_rows
-            else base_mat
-        )
-        constraints = scipy_opt.LinearConstraint(
-            mat,
-            np.array(lbs, dtype=np.float64),
-            np.array(ubs, dtype=np.float64),
-        )
+            cached_constraints = scipy_opt.LinearConstraint(
+                mat,
+                np.array(lbs, dtype=np.float64),
+                np.array(ubs, dtype=np.float64),
+            )
+            cached_cut_len = len(cut_rows)
         res = scipy_opt.milp(
             c=obj,
             integrality=integrality,
-            bounds=scipy_opt.Bounds(np.zeros(total_vars, dtype=np.float64), ub_vec),
-            constraints=constraints,
-            options=milp_options,
+            bounds=scipy_opt.Bounds(lb_vec, ub_vec),
+            constraints=cached_constraints,
         )
         if not res.success or res.x is None:
             break

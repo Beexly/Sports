@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -124,6 +125,7 @@ def _sample_props() -> list[PropCandidateInput]:
             rho_initial=0.0001,
             rho_disturbance=0.0001,
             nws_payload=nws_cold_wind,
+            captured_at="2026-12-04T11:30:00Z",
         ),
         PropCandidateInput(
             market_id="mkt_shift_2",
@@ -151,6 +153,7 @@ def _sample_props() -> list[PropCandidateInput]:
             rho_initial=0.004,
             rho_disturbance=0.004,
             is_indoor_dome=True,
+            captured_at="2026-12-04T11:30:00Z",
         ),
     ]
 
@@ -251,7 +254,7 @@ def test_p6_end_to_end_cycle_persists_duckdb_parquet_and_deterministic_seal(tmp_
         assert out_a.ledger_content_hash == out_b.ledger_content_hash
 
         for card in out_a.evaluated_props:
-            assert "/100)" in card.card_text
+            assert re.search(r"\(Rating: \d{1,3}/100\)", card.card_text)
             lower_text = card.card_text.lower()
             for term in _FORBIDDEN_PUBLIC_JARGON:
                 assert term not in lower_text
@@ -337,6 +340,46 @@ def test_p6_empty_settled_and_duplicate_market_rejection() -> None:
                 external_source_name="espn_athlete_id",
                 prop_candidates=[props[0], props[0]],
                 dfs_pool=(),
+            )
+
+        with pytest.raises(ValueError, match="Duplicate seal_id"):
+            run_end_to_end_platform_cycle(
+                conn=conn,
+                config=cfg,
+                primary_roster=roster,
+                external_records=external,
+                external_source_name="espn_athlete_id",
+                prop_candidates=props[:1],
+                dfs_pool=(),
+                settled_records=[
+                    SettledPickRecord(
+                        "dup_s", "p2", "receiving_yards", "over", 0.6, 1, 0.9,
+                        "2026-12-01T01:00:00Z",
+                    ),
+                    SettledPickRecord(
+                        "dup_s", "p2", "receiving_yards", "over", 0.6, 0, -1.0,
+                        "2026-12-01T02:00:00Z",
+                    ),
+                ],
+            )
+
+        with pytest.raises(ValueError, match="Ledger seal conflict"):
+            run_end_to_end_platform_cycle(
+                conn=conn,
+                config=cfg,
+                primary_roster=roster,
+                external_records=external,
+                external_source_name="espn_athlete_id",
+                prop_candidates=props,
+                dfs_pool=(),
+            )
+
+        with pytest.raises(ValueError, match="kelly_multiplier"):
+            PipelineCycleConfig(
+                slate_id="bad_k",
+                slate_date="2026-12-06",
+                generated_at="2026-12-04T17:00:00Z",
+                kelly_multiplier=0.5,
             )
     finally:
         conn.close()

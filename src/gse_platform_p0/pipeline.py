@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from collections.abc import Mapping, Sequence
@@ -115,11 +116,11 @@ class PropCandidateInput:
     raw_model_prob: float
     prob_samples: tuple[float, ...]
     prob_std: float
+    captured_at: str
     rho_initial: float = 0.0004
     rho_disturbance: float = 0.0004
     is_indoor_dome: bool = False
     nws_payload: Mapping[str, Any] | None = None
-    captured_at: str = "2026-12-04T12:00:00Z"
 
     def __post_init__(self) -> None:
         """Validate identifiers, odds, sample sequence, and shift inputs."""
@@ -249,6 +250,14 @@ class PipelineCycleConfig:
             raise ValueError(f"shift_min_buffer must lie in [0, 1) (got {buf_f})")
         object.__setattr__(self, "shift_delta", delta_f)
         object.__setattr__(self, "shift_min_buffer", buf_f)
+        km = _require_finite(self.kelly_multiplier, "kelly_multiplier")
+        if km <= 0.0 or km > 0.25:
+            raise ValueError(f"kelly_multiplier must lie in (0, 0.25] (got {km})")
+        mpd = _require_finite(self.max_prob_delta, "max_prob_delta")
+        if mpd < 0.0 or mpd > 1.0:
+            raise ValueError(f"max_prob_delta must lie in [0, 1] (got {mpd})")
+        object.__setattr__(self, "kelly_multiplier", km)
+        object.__setattr__(self, "max_prob_delta", mpd)
         if not isinstance(self.require_p1_xref_gate, bool):
             raise ValueError("require_p1_xref_gate must be bool")
 
@@ -392,23 +401,19 @@ def _persist_prop_card(
             cand.market_id,
             cand.captured_at,
             prob_over,
-            card.edge_result.edge,
+            card.edge_result.edge if cand.side == "over" else -card.edge_result.edge,
             card.composite_score,
             components_payload,
         ],
     )
 
     if weather is not None:
-        precip_val = (
-            None
-            if weather.precip_prob_pct is None
-            else round(weather.precip_prob_pct / 100.0, 4)
-        )
         forecast_json = json.dumps(
             {
                 "impact_label": weather.impact_label,
                 "short_forecast": weather.short_forecast,
                 "is_indoor_dome": weather.is_indoor_dome,
+                "precip_prob_pct": weather.precip_prob_pct,
             },
             sort_keys=True,
             separators=(",", ":"),
@@ -430,7 +435,7 @@ def _persist_prop_card(
                 cand.captured_at,
                 weather.temperature_f,
                 weather.wind_mph,
-                precip_val,
+                None,
                 forecast_json,
             ],
         )
@@ -465,9 +470,9 @@ def _persist_dfs_outputs(
 
     for player in dfs_pool:
         card = cards_by_player.get(player.player_id)
-        ceiling = card.quantiles.ceiling_q90 if card else round(player.projection * 1.25, 2)
-        floor = card.quantiles.floor_q10 if card else round(player.projection * 0.75, 2)
-        confidence = round(card.composite_score, 2) if card else 50.0
+        ceiling = round(player.projection * 1.25, 2)
+        floor = round(player.projection * 0.75, 2)
+        confidence = round(card.composite_score, 2) if card else 0.0
         conn.execute(
             """
             INSERT INTO dfs_salary (
@@ -509,7 +514,22 @@ def _persist_dfs_outputs(
         [f"rules_{config.slate_id}_{params_hash[:12]}", config.slate_id, rule_json],
     )
 
-    batch_id = f"batch_{config.slate_id}_{params_hash[:12]}"
+    opt_sig = hashlib.sha256(
+        json.dumps(
+            {
+                "num_lineups": config.num_lineups,
+                "slate_mode": config.optimizer_config.slate_mode,
+                "salary_cap": config.optimizer_config.salary_cap,
+                "max_global_exposure": config.optimizer_config.max_global_exposure,
+                "min_unique_players": config.optimizer_config.min_unique_players,
+                "seed": config.optimizer_config.seed,
+                "projection_noise_std": config.optimizer_config.projection_noise_std,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode("ascii")
+    ).hexdigest()
+    batch_id = f"batch_{config.slate_id}_{params_hash[:8]}_{opt_sig[:8]}"
     conn.execute(
         """
         INSERT INTO lineup_batch (batch_id, slate_id, generated_at, n_lineups, params_hash)
@@ -521,6 +541,7 @@ def _persist_dfs_outputs(
         """,
         [batch_id, config.slate_id, config.generated_at, len(lineups), params_hash],
     )
+    conn.execute("DELETE FROM lineup WHERE batch_id = ?", [batch_id])
 
     exposures: dict[str, int] = {}
     for lu in lineups:
@@ -577,24 +598,31 @@ def run_end_to_end_platform_cycle(
     """Execute one complete clean-room Phase P0-P6 slate cycle and persist receipts."""
     feed_summary = validate_feed_registry(APPROVED_PUBLIC_FEEDS)
 
+    seen_market_ids: set[str] = set()
+    for cand in prop_candidates:
+        if cand.market_id in seen_market_ids:
+            raise ValueError(f"Duplicate market_id in prop_candidates: {cand.market_id!r}")
+        seen_market_ids.add(cand.market_id)
+
+    seen_seal_ids: set[str] = set()
+    for rec in settled_records:
+        if rec.seal_id in seen_seal_ids:
+            raise ValueError(f"Duplicate seal_id in settled_records: {rec.seal_id!r}")
+        seen_seal_ids.add(rec.seal_id)
+
     xref_pairs, xref_report = resolve_player_xrefs(
         primary_roster,
         external_records,
         external_source_name,
         require_p1_gate=config.require_p1_xref_gate,
     )
-    ingest_roster_and_xrefs(conn, primary_roster, xref_pairs)
 
     evaluated: list[EvaluatedPropCard] = []
     cleared_ids: list[str] = []
     quarantined_ids: list[str] = []
     cards_by_player: dict[str, EvaluatedPropCard] = {}
-    seen_market_ids: set[str] = set()
 
     for cand in prop_candidates:
-        if cand.market_id in seen_market_ids:
-            raise ValueError(f"Duplicate market_id in prop_candidates: {cand.market_id!r}")
-        seen_market_ids.add(cand.market_id)
         breakdown = compute_composite_prop_rating(
             side=cand.side,
             game_total=cand.game_total,
@@ -660,7 +688,6 @@ def run_end_to_end_platform_cycle(
             cleared_ids.append(cand.market_id)
         else:
             quarantined_ids.append(cand.market_id)
-        _persist_prop_card(conn, cand, card, weather)
 
     lineups: list[GeneratedLineup] = []
     dk_csv = ""
@@ -672,39 +699,15 @@ def run_end_to_end_platform_cycle(
             config=config.optimizer_config,
         )
         dk_csv = export_lineups_to_dk_csv(lineups, slate_mode=config.dfs_style)
-        _persist_dfs_outputs(conn, config, dfs_pool, dfs_rules, lineups, cards_by_player)
 
-    accuracy_report: AccuracyReport | None = None
-    if settled_records:
-        accuracy_report = compute_settled_accuracy(settled_records)
-        for rec in settled_records:
-            if rec.settled_at is not None and rec.settled_at.strip() and rec.outcome in (0, 1):
-                conn.execute(
-                    """
-                    INSERT INTO calibration_check (
-                        seal_id, settled_at, predicted_p, outcome,
-                        roi_delta, band_low, band_high
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?)
-                    ON CONFLICT (seal_id) DO UPDATE SET
-                        settled_at = EXCLUDED.settled_at,
-                        predicted_p = EXCLUDED.predicted_p,
-                        outcome = EXCLUDED.outcome,
-                        roi_delta = EXCLUDED.roi_delta,
-                        band_low = EXCLUDED.band_low,
-                        band_high = EXCLUDED.band_high
-                    """,
-                    [
-                        rec.seal_id,
-                        rec.settled_at.strip(),
-                        rec.model_prob,
-                        float(rec.outcome),
-                        rec.unit_pnl,
-                        accuracy_report.wilson_low_95,
-                        accuracy_report.wilson_high_95,
-                    ],
-                )
+    accuracy_report: AccuracyReport | None = (
+        compute_settled_accuracy(settled_records) if settled_records else None
+    )
 
-    cleared_cards = [c for c in evaluated if c.shift_gate.status == "CLEAR"]
+    cleared_cards = sorted(
+        (c for c in evaluated if c.shift_gate.status == "CLEAR"),
+        key=lambda card: card.market_id,
+    )
     seal_payload: dict[str, Any] = {
         "slate_id": config.slate_id,
         "slate_date": config.slate_date,
@@ -727,22 +730,67 @@ def run_end_to_end_platform_cycle(
     }
     ledger_hash, ledger_payload_json = seal_ledger_payload_sha256(seal_payload)
     ledger_seal_id = f"seal_{config.slate_id}"
-    conn.execute(
-        """
-        INSERT INTO ledger_seal (seal_id, published_at, content_hash, payload_json)
-        VALUES (?, ?, ?, ?)
-        ON CONFLICT (seal_id) DO UPDATE SET
-            published_at = EXCLUDED.published_at,
-            content_hash = EXCLUDED.content_hash,
-            payload_json = EXCLUDED.payload_json
-        """,
-        [
-            ledger_seal_id,
-            config.generated_at,
-            ledger_hash,
-            ledger_payload_json,
-        ],
-    )
+    existing_seal = conn.execute(
+        "SELECT content_hash FROM ledger_seal WHERE seal_id = ?",
+        [ledger_seal_id],
+    ).fetchone()
+    if existing_seal is not None and str(existing_seal[0]) != ledger_hash:
+        raise ValueError(
+            f"Ledger seal conflict for {ledger_seal_id!r}: existing seal hash differs"
+        )
+
+    ingest_roster_and_xrefs(conn, primary_roster, xref_pairs)
+    conn.begin()
+    try:
+        for cand, card in zip(prop_candidates, evaluated, strict=True):
+            _persist_prop_card(conn, cand, card, card.weather)
+        if dfs_pool:
+            _persist_dfs_outputs(conn, config, dfs_pool, dfs_rules, lineups, cards_by_player)
+        if accuracy_report is not None:
+            for rec in settled_records:
+                if rec.settled_at is not None and rec.settled_at.strip() and rec.outcome in (0, 1):
+                    conn.execute(
+                        """
+                        INSERT INTO calibration_check (
+                            seal_id, settled_at, predicted_p, outcome,
+                            roi_delta, band_low, band_high
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                        ON CONFLICT (seal_id) DO UPDATE SET
+                            settled_at = EXCLUDED.settled_at,
+                            predicted_p = EXCLUDED.predicted_p,
+                            outcome = EXCLUDED.outcome,
+                            roi_delta = EXCLUDED.roi_delta,
+                            band_low = EXCLUDED.band_low,
+                            band_high = EXCLUDED.band_high
+                        """,
+                        [
+                            rec.seal_id,
+                            rec.settled_at.strip(),
+                            rec.model_prob,
+                            float(rec.outcome),
+                            rec.unit_pnl,
+                            accuracy_report.wilson_low_95,
+                            accuracy_report.wilson_high_95,
+                        ],
+                    )
+        if existing_seal is None:
+            conn.execute(
+                """
+                INSERT INTO ledger_seal (seal_id, published_at, content_hash, payload_json)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT (seal_id) DO NOTHING
+                """,
+                [
+                    ledger_seal_id,
+                    config.generated_at,
+                    ledger_hash,
+                    ledger_payload_json,
+                ],
+            )
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
 
     exported_parquet: dict[str, Path] = {}
     if config.export_parquet_dir is not None:
