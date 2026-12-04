@@ -90,61 +90,73 @@ describe("Sunday Game-Day P0/P1 Web, Checkout, Unlock, PostHog, DFS, EV & Bundle
   });
 
   it("2. /api/packages/unlock & WEEK12_SUNDAY_COACH_WRITEUPS serve all 11 Sunday/MNF matchups with Tee Higgins OUT and verified Stage-0 QB1s", async () => {
-    expect(WEEK12_SUNDAY_COACH_WRITEUPS).toHaveLength(11);
-    const writeupJson = JSON.stringify(WEEK12_SUNDAY_COACH_WRITEUPS);
-    expect(isPureAscii(writeupJson)).toBe(true);
-    expect(writeupJson).not.toContain("%");
+    // Week 13 slate rollout moved default `now` past Week 12; pin Date for Week 12 unlock regression assertions.
+    vi.useFakeTimers({ now: new Date("2026-11-29T16:30:00Z"), toFake: ["Date"] });
+    try {
+      expect(WEEK12_SUNDAY_COACH_WRITEUPS).toHaveLength(11);
+      const writeupJson = JSON.stringify(WEEK12_SUNDAY_COACH_WRITEUPS);
+      expect(isPureAscii(writeupJson)).toBe(true);
+      expect(writeupJson).not.toContain("%");
 
-    const noCin = WEEK12_SUNDAY_COACH_WRITEUPS.find((w) => w.gameId === "2026_12_NO_CIN");
-    expect(noCin).toBeDefined();
-    expect(JSON.stringify(noCin)).toMatch(/Tee Higgins.*OUT/i);
-    expect(JSON.stringify(noCin)).toContain("Ja'Marr Chase");
-    expect(JSON.stringify(noCin)).toContain("Chase Brown");
-    expect(JSON.stringify(noCin)).toContain("Mike Gesicki");
+      const noCin = WEEK12_SUNDAY_COACH_WRITEUPS.find((w) => w.gameId === "2026_12_NO_CIN");
+      expect(noCin).toBeDefined();
+      expect(JSON.stringify(noCin)).toMatch(/Tee Higgins.*OUT/i);
+      expect(JSON.stringify(noCin)).toContain("Ja'Marr Chase");
+      expect(JSON.stringify(noCin)).toContain("Chase Brown");
+      expect(JSON.stringify(noCin)).toContain("Mike Gesicki");
 
-    // Verify all 5 required backup/active QB1 starters
-    expect(writeupJson).toContain("Josh Johnson (ARI)");
-    expect(writeupJson).toContain("Deshaun Watson (CLE)");
-    expect(writeupJson).toContain("Jacoby Brissett (BAL)");
-    expect(writeupJson).toContain("Tommy DeVito (NE)");
-    expect(writeupJson).toContain("DJ Uiagalelei (LAC)");
+      // Verify all 5 required backup/active QB1 starters
+      expect(writeupJson).toContain("Josh Johnson (ARI)");
+      expect(writeupJson).toContain("Deshaun Watson (CLE)");
+      expect(writeupJson).toContain("Jacoby Brissett (BAL)");
+      expect(writeupJson).toContain("Tommy DeVito (NE)");
+      expect(writeupJson).toContain("DJ Uiagalelei (LAC)");
 
-    const res = await unlockGet(
-      new Request(
-        "http://localhost/api/packages/unlock?package=sunday-full-slate-pack&session_id=cs_test_mock_w12_sun",
-      ),
-    );
-    expect(res.status).toBe(200);
-    const body = await res.json();
-    expect(body.unlocked).toBe(true);
-    expect(body.writeups).toHaveLength(11);
-    expect(body.memberSlate.unlocked).toBe(true);
-    expect(body.memberSlate.props360Summary).not.toBeNull();
-    expect(Array.isArray(body.memberSlate.sgpConstructions)).toBe(true);
-    expect(Array.isArray(body.memberSlate.crossGameParlays)).toBe(true);
+      const res = await unlockGet(
+        new Request(
+          "http://localhost/api/packages/unlock?package=sunday-full-slate-pack&session_id=cs_test_mock_w12_sun",
+        ),
+      );
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(body.unlocked).toBe(true);
+      expect(body.writeups).toHaveLength(11);
+      expect(body.memberSlate.unlocked).toBe(true);
+      expect(body.memberSlate.props360Summary).not.toBeNull();
+      expect(Array.isArray(body.memberSlate.sgpConstructions)).toBe(true);
+      expect(Array.isArray(body.memberSlate.crossGameParlays)).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("3. /packages/success renders gracefully without session_id and unlocks Week 12 Sniper + 360 Props + Writeups with valid session_id", async () => {
-    const pendingElement = await PackageCheckoutSuccessPage({
-      searchParams: { package: "sunday-full-slate-pack", session_id: "{CHECKOUT_SESSION_ID}" },
-    });
-    const pendingHtml = renderToStaticMarkup(pendingElement);
-    expect(pendingHtml).toContain("Verification Token Needed");
-    expect(pendingHtml).toContain('href="/picks"');
-    expect(pendingHtml).toContain('href="/packages"');
-    expect(pendingHtml).toContain('href="/record"');
+    // Week 13 slate rollout moved default `now` past Week 12; pin Date for Week 12 checkout success regression assertions.
+    vi.useFakeTimers({ now: new Date("2026-11-29T16:30:00Z"), toFake: ["Date"] });
+    try {
+      const pendingElement = await PackageCheckoutSuccessPage({
+        searchParams: { package: "sunday-full-slate-pack", session_id: "{CHECKOUT_SESSION_ID}" },
+      });
+      const pendingHtml = renderToStaticMarkup(pendingElement);
+      expect(pendingHtml).toContain("Verification Token Needed");
+      expect(pendingHtml).toContain('href="/picks"');
+      expect(pendingHtml).toContain('href="/packages"');
+      expect(pendingHtml).toContain('href="/record"');
 
-    const unlockedElement = await PackageCheckoutSuccessPage({
-      searchParams: {
-        package: "sunday-full-slate-pack",
-        session_id: "cs_test_mock_sunday_success",
-      },
-    });
-    const unlockedHtml = renderToStaticMarkup(unlockedElement);
-    expect(unlockedHtml).toContain("Order Confirmed - Instant Member Access");
-    expect(unlockedHtml).toContain("Official Sniper 5 Card");
-    expect(unlockedHtml).toContain("360-Degree Prop Board");
-    expect(unlockedHtml).toContain("Active Slate Coach Writeups (11 Games)");
+      const unlockedElement = await PackageCheckoutSuccessPage({
+        searchParams: {
+          package: "sunday-full-slate-pack",
+          session_id: "cs_test_mock_sunday_success",
+        },
+      });
+      const unlockedHtml = renderToStaticMarkup(unlockedElement);
+      expect(unlockedHtml).toContain("Order Confirmed - Instant Member Access");
+      expect(unlockedHtml).toContain("Official Sniper 5 Card");
+      expect(unlockedHtml).toContain("360-Degree Prop Board");
+      expect(unlockedHtml).toContain("Active Slate Coach Writeups (11 Games)");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("4. PostHogClientInit identifies HttpOnly-authenticated sessions without document.cookie and throttles via sessionStorage", async () => {

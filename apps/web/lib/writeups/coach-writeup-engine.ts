@@ -18,8 +18,9 @@
 
 import { LIVE_WEEK8_2026_BOARD } from "./week8-2026-board";
 import { WEEK12_SUNDAY_COACH_WRITEUPS } from "./week12-sunday-writeups";
+import { WEEK13_SUNDAY_COACH_WRITEUPS } from "./week13-sunday-writeups";
 
-export { LIVE_WEEK8_2026_BOARD, WEEK12_SUNDAY_COACH_WRITEUPS };
+export { LIVE_WEEK8_2026_BOARD, WEEK12_SUNDAY_COACH_WRITEUPS, WEEK13_SUNDAY_COACH_WRITEUPS };
 export type { Week8BoardCard } from "./week8-2026-board";
 
 export type WindowSlot =
@@ -3971,17 +3972,25 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
  */
 export function getActiveUpcomingWriteups(now: Date = new Date()): CoachGameWriteup[] {
   const cutoffMs = now.getTime() - 3.5 * 60 * 60 * 1000;
-  const candidateWriteups = [...WEEK12_SUNDAY_COACH_WRITEUPS, ...LIVE_SLATE_COACH_WRITEUPS];
-  const filtered = candidateWriteups.filter((w) => {
+  const isUpcoming = (w: CoachGameWriteup) => {
     const kMs = Date.parse(w.kickoff);
     return Number.isNaN(kMs) || kMs >= cutoffMs;
-  });
-  // Fall back to the active Week 12 Sunday/MNF slate when all games have kicked off,
-  // ensuring the live storefront never wipes to 0 or regresses to older weeks.
-  if (filtered.length === 0) {
-    return [...WEEK12_SUNDAY_COACH_WRITEUPS];
+  };
+  const activeWeek12 = WEEK12_SUNDAY_COACH_WRITEUPS.filter(isUpcoming);
+  if (activeWeek12.length > 0) {
+    return activeWeek12;
   }
-  return filtered;
+  const activeWeek13 = WEEK13_SUNDAY_COACH_WRITEUPS.filter(isUpcoming);
+  if (activeWeek13.length > 0) {
+    return activeWeek13;
+  }
+  const activeLegacy = LIVE_SLATE_COACH_WRITEUPS.filter(isUpcoming);
+  if (activeLegacy.length > 0) {
+    return activeLegacy;
+  }
+  // Fall back to the active Week 13 Sunday/SNF/MNF slate when all games have kicked off,
+  // ensuring the live storefront never wipes to 0 or regresses to older weeks.
+  return [...WEEK13_SUNDAY_COACH_WRITEUPS];
 }
 
 export function filterWriteupsForWindowSlot(

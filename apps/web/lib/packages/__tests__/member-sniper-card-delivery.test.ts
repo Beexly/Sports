@@ -112,20 +112,26 @@ describe("member-sniper-card-server - fail-closed active Week 12 Sunday delivery
   });
 
   it("GET /api/packages/unlock returns unlocked memberSlate and Week 12 Sunday/MNF writeups for verified purchase", async () => {
-    const { expectedSelections } = loadActiveManifestAndSelections();
-    const res = await unlockGet(
-      new Request(
-        "http://localhost/api/packages/unlock?package=sunday-full-slate-pack&session_id=cs_test_mock_sunday",
-      ),
-    );
-    expect(res.status).toBe(200);
-    const data = await res.json();
-    expect(data.unlocked).toBe(true);
-    expect(data.memberSlate?.unlocked).toBe(true);
-    expect(data.memberSlate?.sniperPlays?.length).toBe(expectedSelections.length);
-    expect(data.writeups?.length).toBe(11);
-    const noCin = data.writeups.find((w: { gameId: string }) => w.gameId === "2026_12_NO_CIN");
-    expect(noCin).toBeDefined();
-    expect(JSON.stringify(noCin)).toMatch(/Tee Higgins.*OUT/i);
+    // Week 13 slate rollout moved default `now` past Week 12; pin Date for Week 12 Sunday/MNF unlock assertions.
+    vi.useFakeTimers({ now: new Date("2026-11-29T16:30:00Z"), toFake: ["Date"] });
+    try {
+      const { expectedSelections } = loadActiveManifestAndSelections();
+      const res = await unlockGet(
+        new Request(
+          "http://localhost/api/packages/unlock?package=sunday-full-slate-pack&session_id=cs_test_mock_sunday",
+        ),
+      );
+      expect(res.status).toBe(200);
+      const data = await res.json();
+      expect(data.unlocked).toBe(true);
+      expect(data.memberSlate?.unlocked).toBe(true);
+      expect(data.memberSlate?.sniperPlays?.length).toBe(expectedSelections.length);
+      expect(data.writeups?.length).toBe(11);
+      const noCin = data.writeups.find((w: { gameId: string }) => w.gameId === "2026_12_NO_CIN");
+      expect(noCin).toBeDefined();
+      expect(JSON.stringify(noCin)).toMatch(/Tee Higgins.*OUT/i);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
