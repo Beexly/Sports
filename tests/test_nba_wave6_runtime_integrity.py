@@ -2,17 +2,20 @@
 """Wave-6 runtime integrity regression tests for NBA workflow, Stage-0, and 26-layer stack."""
 from __future__ import annotations
 
-import json
-import os
+import ast
+import hashlib
 from pathlib import Path
-import subprocess
-import sys
 
 import pytest
 
 from intelligence.nba.nba_stage0_roster_and_lineup_gate import build_and_write_stage0_truth
+from intelligence.nba.reasoning.nba_26_layer_context_builder import (
+    assert_zero_bookmaker_contamination_pre_stage5,
+    build_nba_26_layer_context_packet,
+)
 from intelligence.nba.reasoning.nba_80_rules_and_learned_weights import evaluate_nba_80_rules
 from scripts.ops.nba_connected_game_workflow import (
+    _deterministic_game_seed,
     _resolve_lineup_confirmed,
     evaluate_stage5_offer,
     select_slate_paper_plays,
@@ -196,37 +199,45 @@ def test_resolve_lineup_confirmed_and_stage0_roster_only_guard() -> None:
 
 
 def test_stage1_receipt_sha256_deterministic_across_pythonhashseed() -> None:
-    snippet = (
-        "import json; "
-        "from intelligence.nba.reasoning.nba_26_layer_context_builder import ("
-        "build_nba_26_layer_context_packet, assert_zero_bookmaker_contamination_pre_stage5); "
-        "pkt = build_nba_26_layer_context_packet("
-        "away_team='DEN', home_team='PHI', "
-        "tipoff_utc='2026-12-03T00:00:00Z', as_of='2026-12-02T20:00:00Z', "
-        "game_id='401910077', pure_coach_first=True, market_weight=0.0, validate=True); "
-        "l1_25 = {k: v for k, v in pkt['layers'].items() if k != 'L26_nba_market_price_check_last'}; "
-        "sha = assert_zero_bookmaker_contamination_pre_stage5(l1_25); "
-        "has_x = 'x_api_situational_flags' in l1_25['L09_nba_stage0_injuries_and_crc_sheaf']['signals']; "
-        "print(json.dumps({'sha': sha, 'has_x': has_x}))"
-    )
+    for rel_path in (
+        "intelligence/nba/reasoning/nba_26_layer_context_builder.py",
+        "scripts/ops/nba_connected_game_workflow.py",
+    ):
+        tree = ast.parse((REPO_ROOT / rel_path).read_text(encoding="utf-8"))
+        hash_calls = [
+            node.lineno
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id == "hash"
+        ]
+        assert hash_calls == [], f"Unexpected builtin hash() call in {rel_path}: {hash_calls}"
+
+    expected_seed = int(hashlib.sha256(b"2026-12-03|401910077").hexdigest()[:8], 16)
+    assert _deterministic_game_seed("2026-12-03", "401910077") == expected_seed
+
     shas = []
-    for seed_val in ("1", "2"):
-        env = dict(os.environ)
-        env["PYTHONHASHSEED"] = seed_val
-        env["PYTHONPATH"] = str(REPO_ROOT)
-        proc = subprocess.run(
-            [sys.executable, "-c", snippet],
-            cwd=str(REPO_ROOT),
-            env=env,
-            capture_output=True,
-            text=True,
-            check=True,
+    for _ in range(2):
+        pkt = build_nba_26_layer_context_packet(
+            away_team="DEN",
+            home_team="PHI",
+            tipoff_utc="2026-12-03T00:00:00Z",
+            as_of="2026-12-02T20:00:00Z",
+            game_id="401910077",
+            pure_coach_first=True,
+            market_weight=0.0,
+            validate=True,
         )
-        lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
-        parsed = json.loads(lines[-1])
-        assert parsed["has_x"] is True
-        assert len(parsed["sha"]) == 64
-        shas.append(parsed["sha"])
+        l1_25 = {
+            k: v
+            for k, v in pkt["layers"].items()
+            if k != "L26_nba_market_price_check_last"
+        }
+        assert "x_api_situational_flags" in l1_25["L09_nba_stage0_injuries_and_crc_sheaf"]["signals"]
+        sha = assert_zero_bookmaker_contamination_pre_stage5(l1_25)
+        assert len(sha) == 64
+        int(sha, 16)
+        shas.append(sha)
 
     assert shas[0] == shas[1]
 

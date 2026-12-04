@@ -23,8 +23,14 @@ test("check_and_bump_cross_spawn_waiver --dry-run runs cleanly and sees current 
 });
 
 test("removeCrossSpawnWaiverFromDependencyAuditText strips only cross-spawn waiver cleanly", () => {
-  const auditPath = path.join(REPO_ROOT, "scripts/guardrails/dependency-audit.mjs");
-  const realAudit = fs.readFileSync(auditPath, "utf8");
+  const prevCwd = process.cwd();
+  process.chdir(REPO_ROOT);
+  let realAudit;
+  try {
+    realAudit = fs.readFileSync("scripts/guardrails/dependency-audit.mjs", "utf8");
+  } finally {
+    process.chdir(prevCwd);
+  }
   const res = removeCrossSpawnWaiverFromDependencyAuditText(realAudit);
   assert.equal(res.changed, true);
   assert.equal(res.text.includes('package: "cross-spawn"'), false);

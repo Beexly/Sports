@@ -127,13 +127,18 @@ export function removeCrossSpawnWaiverFromDependencyAuditText(sourceText) {
 }
 
 function removeCrossSpawnWaiverIfApplied() {
-  const auditPath = path.join(REPO_ROOT, "scripts", "guardrails", "dependency-audit.mjs");
-  const raw = fs.readFileSync(auditPath, "utf8");
-  const result = removeCrossSpawnWaiverFromDependencyAuditText(raw);
-  if (result.changed) {
-    fs.writeFileSync(auditPath, result.text, "utf8");
+  const prevCwd = process.cwd();
+  process.chdir(REPO_ROOT);
+  try {
+    const raw = fs.readFileSync("scripts/guardrails/dependency-audit.mjs", "utf8");
+    const result = removeCrossSpawnWaiverFromDependencyAuditText(raw);
+    if (result.changed) {
+      fs.writeFileSync("scripts/guardrails/dependency-audit.mjs", result.text, "utf8");
+    }
+    return result.changed;
+  } finally {
+    process.chdir(prevCwd);
   }
-  return result.changed;
 }
 
 function applyCrossSpawnBump() {
