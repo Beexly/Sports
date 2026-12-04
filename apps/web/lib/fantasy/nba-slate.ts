@@ -200,17 +200,21 @@ export function loadStage0NbaExcludedSet(repoRoots?: readonly string[]): {
 } {
   const roots = defaultRoots(repoRoots);
   const excluded = new Set<string>();
-  const latestPath = findFirstFile(roots, ["data", "nba", "stage0_truth_latest.json"]);
-  if (!latestPath) {
-    return { excluded, slateDate: null };
+  for (const root of roots) {
+    const safeRoot = path.resolve(root);
+    const candidate = path.resolve(safeRoot, "data", "nba", "stage0_truth_latest.json");
+    if (!candidate.startsWith(`${safeRoot}${path.sep}`) || !fs.existsSync(candidate)) {
+      continue;
+    }
+    try {
+      const doc = JSON.parse(fs.readFileSync(candidate, "utf-8")) as RawStage0Doc;
+      const slateDate = extractExcludedFromStage0Doc(doc, excluded);
+      return { excluded, slateDate };
+    } catch {
+      return { excluded, slateDate: null };
+    }
   }
-  try {
-    const doc = JSON.parse(fs.readFileSync(latestPath, "utf-8")) as RawStage0Doc;
-    const slateDate = extractExcludedFromStage0Doc(doc, excluded);
-    return { excluded, slateDate };
-  } catch {
-    return { excluded, slateDate: null };
-  }
+  return { excluded, slateDate: null };
 }
 
 interface RawDkReceipt {

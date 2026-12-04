@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "vitest";
 import { exportProofReceipt, type ProofExportReceipt } from "./worker";
 
 const VALID_SHA = "a".repeat(64);
