@@ -155,11 +155,11 @@ export default async function PackagesPage({
                   data-testid="packages-sharp20-badge"
                   className={`${eyebrow} border border-plasma/50 bg-plasma/10 px-2.5 py-1 font-semibold text-plasma`}
                 >
-                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | Save 20% on Standard &amp; Memberships (Credit-Back Excluded)
+                  Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | Save $6 on Standard &amp; Memberships (Credit-Back Excluded)
                 </span>
               </div>
               <span className="font-numerals text-[11px] uppercase tracking-[0.14em] text-ion-2">
-                Full $39 Sunday Credit-Back applies toward $149 Rest-of-Season + Playoffs
+                Full $39 Credit-Back Sunday Slate applies toward $149 Rest-of-Season + Playoffs
               </span>
             </div>
 

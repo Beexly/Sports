@@ -24,7 +24,7 @@ export const FIVE_REVENUE_PILLARS: readonly RevenuePillar[] = [
   { label: "Sniper Picks", href: "/picks", desc: "Strict 3-8 plays/week NFL Sniper board" },
   { label: "DK DFS", href: "/fantasy/dfs", desc: "DraftKings Cash & GPP lineup builder" },
   { label: "Record", href: "/record", desc: "Verified public settlement ledger" },
-  { label: "Packs & Pro", href: "/pricing", desc: "Pro membership & auto-rotating slate packs" },
+  { label: "Pricing", href: "/pricing", desc: "Pro membership & auto-rotating slate packs" },
 ];
 
 export const COMMERCIAL_REVENUE_PILLARS = FIVE_REVENUE_PILLARS;
@@ -61,7 +61,7 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
           </span>
           <nav
             className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto whitespace-nowrap py-1.5 text-[11px] uppercase tracking-[0.1em] sm:gap-7"
-            aria-label="This week’s packs"
+            aria-label="Desks"
           >
             {FIVE_REVENUE_PILLARS.map((pillar) => (
               <a

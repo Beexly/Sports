@@ -268,18 +268,36 @@ describe("Whop v1 entitlement mapping fallback when custom metadata is omitted",
   });
 
   it("opens Week 13 TNF primetime-showdown-pack in /products.json and publishes active plan IDs", async () => {
-    const res = await productsJsonGet();
-    expect(res.status).toBe(200);
-    const body = (await res.json()) as {
-      singleSlateOffers: Array<{ slug: string; forSale: boolean }>;
-      whopProducts: Array<{ planId: string }>;
-    };
-    const primetime = body.singleSlateOffers.find((o) => o.slug === "primetime-showdown-pack");
-    expect(primetime?.forSale).toBe(true);
-    const planIds = new Set(body.whopProducts.map((p) => p.planId));
-    expect(planIds.has("plan_dtbuLS510yf7z")).toBe(true);
-    expect(planIds.has("plan_sJD1XkNEFaPS4")).toBe(true);
-    expect(planIds.has("plan_kwZsIGavKmNNQ")).toBe(true);
-    expect(planIds.has("plan_uQBNjfb1VOsWu")).toBe(true);
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date("2026-12-03T20:00:00Z"));
+      const res = await productsJsonGet();
+      expect(res.status).toBe(200);
+      const body = (await res.json()) as {
+        singleSlateOffers: Array<{ slug: string; forSale: boolean }>;
+        whopProducts: Array<{ planId: string }>;
+      };
+      const primetime = body.singleSlateOffers.find((o) => o.slug === "primetime-showdown-pack");
+      expect(primetime?.forSale).toBe(true);
+      const planIds = new Set(body.whopProducts.map((p) => p.planId));
+      expect(planIds.has("plan_dtbuLS510yf7z")).toBe(true);
+      expect(planIds.has("plan_sJD1XkNEFaPS4")).toBe(true);
+      expect(planIds.has("plan_kwZsIGavKmNNQ")).toBe(true);
+      expect(planIds.has("plan_uQBNjfb1VOsWu")).toBe(true);
+
+      // Post-kickoff Week 13 TNF closes primetime-showdown-pack cleanly.
+      vi.setSystemTime(new Date("2026-12-04T02:00:00Z"));
+      const postRes = await productsJsonGet();
+      expect(postRes.status).toBe(200);
+      const postBody = (await postRes.json()) as {
+        singleSlateOffers: Array<{ slug: string; forSale: boolean }>;
+      };
+      const postPrimetime = postBody.singleSlateOffers.find(
+        (o) => o.slug === "primetime-showdown-pack",
+      );
+      expect(postPrimetime?.forSale).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

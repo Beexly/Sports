@@ -9,6 +9,7 @@
 
 import Link from "next/link";
 import { STALENESS_LAW, type DoctrineBoard } from "@/lib/board/staleness-law";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 
 export function DoctrineBoardView({
   board,
@@ -52,7 +53,7 @@ export function DoctrineBoardView({
               href="/matchups"
               className="inline-flex min-h-[42px] items-center rounded border border-mineral-hi bg-carbon px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ion-white transition hover:border-plasma"
             >
-              Week 13 Matchup X-Ray -&gt;
+              {getActiveSlateMeta().slateLabel} Matchup X-Ray -&gt;
             </Link>
             <Link
               href="/packages"

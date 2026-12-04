@@ -99,7 +99,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
             Start with <strong className="text-ion-white">$39/mo Pro Founding</strong>, compare{" "}
             <strong className="text-ion-white">$79/mo Elite</strong>, or unlock the{" "}
             <strong className="text-plasma">$149 Rest-of-Season Pass</strong> + Playoffs (apply full
-            $39 Sunday Credit-Back or use code{" "}
+            $39 Credit-Back Sunday Slate upgrade credit or use code{" "}
             <strong className="text-plasma">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong> on Standard &amp; Memberships).
           </p>
           <div
@@ -118,7 +118,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
                 data-testid="pricing-sharp20-badge"
                 className="border border-plasma/60 bg-plasma/10 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-plasma"
               >
-                Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | 20% Off Standard &amp; Memberships (Credit-Back Excluded)
+                Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | Save $6+ on Standard &amp; Memberships (Credit-Back Excluded)
               </span>
             </div>
             <div className="flex flex-wrap justify-center gap-3">
@@ -254,7 +254,7 @@ export default async function PricingPage(): Promise<JSX.Element> {
               </div>
               <div className="border-t border-mineral pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ion-2">
-                  $39/mo Pro Founding · $79/mo Elite · $149 Rest-of-Season
+                  Founding monthly rate | Pro $39/mo | Elite $79/mo | $149 Rest-of-Season
                 </p>
                 <p className="mt-1 font-display text-4xl text-ion-white">
                   ${(MEMBERSHIP_PRICING.foundingMonthlyCents / 100).toFixed(0)}

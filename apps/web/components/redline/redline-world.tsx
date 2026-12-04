@@ -17,7 +17,7 @@ import {
   WEEK8_GAME_DAY_CATALOG_METADATA,
   type PickPackageOffering,
 } from "@/lib/packages/catalog";
-import { ACTIVE_SLATE_META } from "@/lib/packages/current-slate-meta";
+import { getActiveSlateMeta, type ActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 import {
   formatWindowSlotLabel,
   sanitizePlainFootballText,
@@ -45,49 +45,57 @@ const DRAG_RANGE = 1800; // long, smooth drag range across the full tunnel-to-en
 // Standing record lives at /record; never quote win-rate percentages on public plates.
 const LEDGER = WEEK8_GAME_DAY_CATALOG_METADATA.seasonLedgerOfRecord;
 const LEDGER_LINE = `${LEDGER.verifiedRecord} (${LEDGER.verifiedUnits} - see /record)`;
-const SLATE_WINDOW_LINE = `${ACTIVE_SLATE_META.slateLabel.toUpperCase()} · ${ACTIVE_SLATE_META.matchupsSummary}`;
-const SLATE_TAG = `${ACTIVE_SLATE_META.slateLabel.toUpperCase()} SUN`;
-const MNF_TAG = /^MNF\b/i.test(ACTIVE_SLATE_META.mnfMatchup)
-  ? ACTIVE_SLATE_META.mnfMatchup.toUpperCase()
-  : `MNF ${ACTIVE_SLATE_META.mnfMatchup.toUpperCase()}`;
 
-const SEALED_MAIN_CALLS = [
-  { matchup: SLATE_TAG, selection: "[SEALED - MEMBER ACCESS] Sunday Main Early Window Spread Read", market: "Spread", conf: "68/100", freeTeaser: false },
-  { matchup: SLATE_TAG, selection: "[SEALED - MEMBER ACCESS] Sunday Main Early Trench & Pace Read", market: "1Q / 1H", conf: "66/100", freeTeaser: false },
-  { matchup: SLATE_TAG, selection: "[SEALED - MEMBER ACCESS] Sunday Afternoon Division Matchup Read", market: "Spread", conf: "70/100", freeTeaser: false },
-  { matchup: SLATE_TAG, selection: "[SEALED - MEMBER ACCESS] Sunday AFC/NFC Weather & Total Read", market: "Total", conf: "67/100", freeTeaser: false },
-  { matchup: MNF_TAG, selection: "[SEALED - MEMBER ACCESS] Monday Night Primetime Matchup Read", market: "Primetime", conf: "65/100", freeTeaser: false },
-] as const;
+function buildSlateBoardData(activeSlate: ActiveSlateMeta) {
+  const slateWindowLine = `${activeSlate.slateLabel.toUpperCase()} · ${activeSlate.matchupsSummary}`;
+  const slateTag = `WEEK ${activeSlate.week} SUN`;
+  const cleanMnf = activeSlate.mnfMatchup.replace(/\s*\(MNF[^)]*\)\s*/gi, "").trim();
+  const mnfTag = /^MNF\b/i.test(cleanMnf)
+    ? cleanMnf.toUpperCase()
+    : cleanMnf.includes("@")
+      ? `MNF ${cleanMnf.toUpperCase()}`
+      : cleanMnf.toUpperCase();
 
-const SEALED_PROPS = [
-  { matchup: SLATE_TAG, player: "Active Slate Prop #1 (Lead RB Rush Volume & Box Count)", prop: "[SEALED - MEMBER ACCESS]", conf: "68/100", freeTeaser: false },
-  { matchup: SLATE_TAG, player: "Active Slate Prop #2 (Primary WR Target Share vs Zone)", prop: "[SEALED - MEMBER ACCESS]", conf: "67/100", freeTeaser: false },
-  { matchup: SLATE_TAG, player: "Active Slate Prop #3 (QB Quick-Release Completion Rate)", prop: "[SEALED - MEMBER ACCESS]", conf: "66/100", freeTeaser: false },
-  { matchup: SLATE_TAG, player: "Active Slate Prop #4 (Edge Pressure & Trench Mismatch)", prop: "[SEALED - MEMBER ACCESS]", conf: "69/100", freeTeaser: false },
-  { matchup: MNF_TAG, player: "Active Slate Prop #5 (Kicker Outdoor Field Goals Made)", prop: "[SEALED - MEMBER ACCESS]", conf: "65/100", freeTeaser: false },
-] as const;
+  const sealedMainCalls = [
+    { matchup: slateTag, selection: "[SEALED - MEMBER ACCESS] Sunday Main Early Window Spread Read", market: "Spread", conf: "68/100", freeTeaser: false },
+    { matchup: slateTag, selection: "[SEALED - MEMBER ACCESS] Sunday Main Early Trench & Pace Read", market: "1Q / 1H", conf: "66/100", freeTeaser: false },
+    { matchup: slateTag, selection: "[SEALED - MEMBER ACCESS] Sunday Afternoon Division Matchup Read", market: "Spread", conf: "70/100", freeTeaser: false },
+    { matchup: slateTag, selection: "[SEALED - MEMBER ACCESS] Sunday AFC/NFC Weather & Total Read", market: "Total", conf: "67/100", freeTeaser: false },
+    { matchup: mnfTag, selection: "[SEALED - MEMBER ACCESS] Monday Night Primetime Matchup Read", market: "Primetime", conf: "65/100", freeTeaser: false },
+  ] as const;
 
-const SEALED_SGPS = [
-  { matchup: `${ACTIVE_SLATE_META.slateLabel} Sunday Main`, legs: "[SEALED - MEMBER ACCESS · PICK'EM +EV SLIP BUILDER ON /EV]", odds: "Member Portal" },
-  { matchup: MNF_TAG, legs: "[SEALED - MEMBER ACCESS · CORRELATED GAME-SCRIPT VIEW]", odds: "Member Portal" },
-] as const;
+  const sealedProps = [
+    { matchup: slateTag, player: "Active Slate Prop #1 (Lead RB Rush Volume & Box Count)", prop: "[SEALED - MEMBER ACCESS]", conf: "68/100", freeTeaser: false },
+    { matchup: slateTag, player: "Active Slate Prop #2 (Primary WR Target Share vs Zone)", prop: "[SEALED - MEMBER ACCESS]", conf: "67/100", freeTeaser: false },
+    { matchup: slateTag, player: "Active Slate Prop #3 (QB Quick-Release Completion Rate)", prop: "[SEALED - MEMBER ACCESS]", conf: "66/100", freeTeaser: false },
+    { matchup: slateTag, player: "Active Slate Prop #4 (Edge Pressure & Trench Mismatch)", prop: "[SEALED - MEMBER ACCESS]", conf: "69/100", freeTeaser: false },
+    { matchup: mnfTag, player: "Active Slate Prop #5 (Kicker Outdoor Field Goals Made)", prop: "[SEALED - MEMBER ACCESS]", conf: "65/100", freeTeaser: false },
+  ] as const;
+
+  const sealedSgps = [
+    { matchup: `${activeSlate.slateLabel} Sunday Main`, legs: "[SEALED - MEMBER ACCESS · PICK'EM +EV SLIP BUILDER ON /EV]", odds: "Member Portal" },
+    { matchup: mnfTag, legs: "[SEALED - MEMBER ACCESS · CORRELATED GAME-SCRIPT VIEW]", odds: "Member Portal" },
+  ] as const;
+
+  const freeAnalytics = [
+    {
+      metric: "Public Record & Pass Discipline",
+      breakdown: "Every graded play, loss, and pass is published on /record - single-slate checkout opens only when plays clear all five Sniper checks.",
+    },
+    {
+      metric: "Live Multi-Sport +EV Scanner (/ev)",
+      breakdown: "Real-time PrizePicks & Underdog edge comparison against de-vigged sharp consensus across NFL, NBA, NHL, and CFB.",
+    },
+    {
+      metric: `${activeSlate.slateLabel} Trench & Pace Watch`,
+      breakdown: `Neutral snap pace, offensive line protection splits, and pre-kickoff injury tracking across ${activeSlate.matchupsSummary}.`,
+    },
+  ] as const;
+
+  return { slateWindowLine, sealedMainCalls, sealedProps, sealedSgps, freeAnalytics };
+}
 
 const DFS_CORE_POOL = STAGE0_VERIFIED_DFS_CORE_POOL;
-
-const ACTIVE_FREE_GAME_ENVIRONMENT_ANALYTICS = [
-  {
-    metric: "Public Record & Pass Discipline",
-    breakdown: "Every graded play, loss, and pass is published on /record - single-slate checkout opens only when plays clear all five Sniper checks.",
-  },
-  {
-    metric: "Live Multi-Sport +EV Scanner (/ev)",
-    breakdown: "Real-time PrizePicks & Underdog edge comparison against de-vigged sharp consensus across NFL, NBA, NHL, and CFB.",
-  },
-  {
-    metric: `${ACTIVE_SLATE_META.slateLabel} Trench & Pace Watch`,
-    breakdown: `Neutral snap pace, offensive line protection splits, and pre-kickoff injury tracking across ${ACTIVE_SLATE_META.matchupsSummary}.`,
-  },
-] as const;
 
 function clamp01(value: number): number {
   return value < 0 ? 0 : value > 1 ? 1 : value;
@@ -172,6 +180,15 @@ export function RedlineWorld({
   initialStage = 0,
   initialPanel = null,
 }: RedlineWorldProps): JSX.Element {
+  const activeSlate = useMemo(() => getActiveSlateMeta(), []);
+  const {
+    slateWindowLine,
+    sealedMainCalls,
+    sealedProps,
+    sealedSgps,
+    freeAnalytics,
+  } = useMemo(() => buildSlateBoardData(activeSlate), [activeSlate]);
+
   const activePacks = useMemo(
     () => packs.filter((pack) => pack.forSale !== false),
     [packs],
@@ -307,17 +324,35 @@ export function RedlineWorld({
     // the rAF loop (or re-enter the static branch) - with [] the toggle was inert.
   }, [staticMode]);
 
-  const goProgress = useCallback((value: number) => {
-    progressRef.current = clamp01(value);
-    loopRef.current?.();
+  const applyStaticProgress = useCallback((value: number) => {
+    const next = clamp01(value);
+    progressRef.current = next;
+    renderedRef.current = next;
+    if (rootRef.current) rootRef.current.style.setProperty("--scrub", next.toFixed(4));
+    const nextStage = stageFromProgress(next);
+    stageRef.current = nextStage;
+    setStage(nextStage);
   }, []);
 
+  const goProgress = useCallback((value: number) => {
+    if (staticMode) {
+      applyStaticProgress(value);
+      return;
+    }
+    progressRef.current = clamp01(value);
+    loopRef.current?.();
+  }, [staticMode, applyStaticProgress]);
+
   const setScrub = useCallback((value: number) => {
+    if (staticMode) {
+      applyStaticProgress(value);
+      return;
+    }
     const next = clamp01(value);
     progressRef.current = next;
     renderedRef.current = next;
     loopRef.current?.();
-  }, []);
+  }, [staticMode, applyStaticProgress]);
 
   const closePanel = useCallback(() => setPanel(null), []);
   useEffect(() => {
@@ -347,6 +382,7 @@ export function RedlineWorld({
   const isCameraTarget = (target: HTMLElement) =>
     target.closest("[data-no-camera],button,input,select,textarea,a,[role=dialog]");
   const wheel = (event: WheelEvent<HTMLDivElement>) => {
+    if (staticMode) return;
     if (isCameraTarget(event.target as HTMLElement)) return;
     // Hand the scroll back to the document at the two ends of the field walk.
     // Inside the journey the wheel only scrubs the camera; past the last stage
@@ -360,11 +396,13 @@ export function RedlineWorld({
     goProgress(progressRef.current + event.deltaY * WHEEL_STEP);
   };
   const pointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (staticMode) return;
     if (isCameraTarget(event.target as HTMLElement)) return;
     pointer.current = { x: event.clientX, y: event.clientY, start: progressRef.current };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const pointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (staticMode) return;
     if (!pointer.current) return;
     const dy = pointer.current.y - event.clientY;
     goProgress(pointer.current.start + dy / DRAG_RANGE);
@@ -426,7 +464,7 @@ export function RedlineWorld({
           </div>
 
           <div className="plate-copy plate-a" data-active={stage === 0} data-no-camera>
-            <p className="plate-kicker">REDZONE · {SLATE_WINDOW_LINE}</p>
+            <p className="plate-kicker">REDZONE · {activeSlate.slateLabel.toUpperCase()} NFL DESK · {activeSlate.matchupsSummary}</p>
             <h1>Leave the noise.<br /><em>Enter the field.</em></h1>
             <p>
               Plain-English NFL picks, player props, Same-Game Parlays, and Sunday DraftKings DFS cores - all in one unified board.
@@ -463,8 +501,8 @@ export function RedlineWorld({
           </div>
 
           <div className="plate-copy plate-b" data-active={stage === 1} data-no-camera>
-            <p className="plate-kicker">LINE OF SCRIMMAGE · {SLATE_WINDOW_LINE}</p>
-            <h1>{headline?.matchup ?? ACTIVE_SLATE_META.slateLabel}</h1>
+            <p className="plate-kicker">LINE OF SCRIMMAGE · {slateWindowLine}</p>
+            <h1>{headline?.matchup ?? activeSlate.slateLabel}</h1>
             <p>{headline ? sanitizePlainFootballText(headline.schemeMatchup.coverageShell) : "Official game calls, player props, Same-Game Parlays, and optimal DFS lineups."}</p>
             <div className="scrimmage-rule"><span>LINE OF SCRIMMAGE</span><b /></div>
             <div
@@ -479,11 +517,11 @@ export function RedlineWorld({
               }}
             >
               <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#FF4D2E", marginBottom: 8 }}>
-                Free Matchup &amp; Game-Environment Analytics · {ACTIVE_SLATE_META.slateLabel}
+                Free Matchup &amp; Game-Environment Analytics · {activeSlate.slateLabel}
               </div>
-              <span className="sr-only">Free Matchup &amp; Game-Environment Analytics: {ACTIVE_SLATE_META.matchupsSummary}</span>
+              <span className="sr-only">Free Matchup &amp; Game-Environment Analytics: {activeSlate.matchupsSummary}</span>
               <div style={{ display: "grid", gap: 6, fontSize: 12, color: "#EDE8E0" }}>
-                {ACTIVE_FREE_GAME_ENVIRONMENT_ANALYTICS.map((row) => (
+                {freeAnalytics.map((row) => (
                   <div key={row.metric} style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     <strong style={{ color: "#FFFFFF" }}>{row.metric}:</strong>
                     <span style={{ color: "#C4BFB6" }}>{row.breakdown}</span>
@@ -501,9 +539,9 @@ export function RedlineWorld({
           <div className="overhead-board plate-c" data-active={stage === 2} data-no-camera>
             <div className="overhead-header">
               <div>
-                <p className="plate-kicker">PUBLIC LEDGER {LEDGER_LINE} · {ACTIVE_SLATE_META.slateLabel.toUpperCase()}</p>
+                <p className="plate-kicker">PUBLIC LEDGER {LEDGER_LINE} · {activeSlate.slateLabel.toUpperCase()}</p>
                 <h1>Pick your gate.</h1>
-                <p className="plate-deck">{ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) - Pro Founding live now ($39/mo) or choose a single-slate pack below.</p>
+                <p className="plate-deck">{activeSlate.slateLabel} ({activeSlate.matchupsSummary}) - Pro Founding live now ($39/mo) or choose a single-slate pack below.</p>
               </div>
               <div className="overhead-quick-links">
                 <TrackedCheckoutLink
@@ -555,17 +593,17 @@ export function RedlineWorld({
                   <small>{pack.badge ?? "ACTIVE SLATE PACK"}</small>
                   <strong>{pack.title.split("(")[0]?.trim()}</strong>
                   <span className="gate-sub">{pack.subtitle}</span>
-                  <div className="gate-footer">
+                  <span className="gate-footer">
                     <b>{price(pack)}</b>
                     <span className="gate-review">Review -&gt;</span>
-                  </div>
+                  </span>
                 </button>
               ))}
             </div>
             <div className="world-preview-links">
               <button type="button" className="preview-chip" onClick={() => setPanel("dfs")}>Preview DFS Lineups &amp; Pool</button>
               <button type="button" className="preview-chip" onClick={() => setPanel("slate")}>Preview Sealed Calls &amp; Props</button>
-              <button type="button" className="preview-chip" onClick={() => setPanel("board")}>Browse {ACTIVE_SLATE_META.slateLabel} Matchups{displayWriteups.length > 0 ? ` (${displayWriteups.length})` : ""}</button>
+              <button type="button" className="preview-chip" onClick={() => setPanel("board")}>Browse {activeSlate.slateLabel} Matchups{displayWriteups.length > 0 ? ` (${displayWriteups.length})` : ""}</button>
               <Link href="/ev" className="preview-chip preview-chip-accent">Open Live +EV Scanner -&gt;</Link>
             </div>
             <div className="sideline">
@@ -672,7 +710,7 @@ export function RedlineWorld({
 
         {panel === "packs" && (
           <PanelFrame eyebrow="Two-Door Storefront · Direct Access" title="Choose your pack" close={closePanel} className="pack-panel">
-            <p className="panel-intro">Unified {ACTIVE_SLATE_META.slateLabel} offers: $29 Sunday Full-Slate Standard, $39 Credit-Back Sunday Slate, $39/mo Pro Founding, $79/mo Elite + DFS, and $149 Rest-of-Season.</p>
+            <p className="panel-intro">Unified {activeSlate.slateLabel} offers: $29 Sunday Full-Slate Standard, $39 Credit-Back Sunday Slate, $39/mo Pro Founding, $79/mo Elite + DFS, and $149 Rest-of-Season.</p>
             <div className="edition-list">
               {activePacks.map((pack, index) => (
                 <div className={`edition-row${selectedSlug === pack.slug ? " selected" : ""}`} key={pack.slug}>
@@ -691,17 +729,17 @@ export function RedlineWorld({
         )}
 
         {panel === "dfs" && (
-          <PanelFrame eyebrow="Pro & Elite DFS Desk · $39/mo Founding" title={`${ACTIVE_SLATE_META.slateLabel} DFS Lineups`} close={closePanel} className="dfs-panel">
+          <PanelFrame eyebrow="Pro & Elite DFS Desk · $39/mo Founding" title={`${activeSlate.slateLabel} DFS Lineups`} close={closePanel} className="dfs-panel">
             <p className="panel-intro">
-              Included in GSE Pro ($39/mo) and Elite ($79/mo): {ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) Cash High-Floor &amp; GPP Stack optimal lineups plus injury replacement notes.
+              Included in GSE Pro ($39/mo) and Elite ($79/mo): {activeSlate.slateLabel} ({activeSlate.matchupsSummary}) Cash High-Floor &amp; GPP Stack optimal lineups plus injury replacement notes.
             </p>
 
-            <h3 className="sub-heading">Free {ACTIVE_SLATE_META.slateLabel} Matchup Environment Setup</h3>
+            <h3 className="sub-heading">Free {activeSlate.slateLabel} Matchup Environment Setup</h3>
             <div className="fixture-list">
               <div className="fixture-row">
-                <span className="fixture-week">WK {ACTIVE_SLATE_META.week}</span>
-                <div className="fixture-match">{ACTIVE_SLATE_META.matchupsSummary} <small>{ACTIVE_SLATE_META.slateLabel} Slate &amp; Primetime</small></div>
-                <span className="fixture-angle">Indoor pace splits, early-down pass rates, trench pressure differentials, and active inactive pivots shape our {ACTIVE_SLATE_META.slateLabel} optimal lineups. Official cash and GPP builds unlock below.</span>
+                <span className="fixture-week">WK {activeSlate.week}</span>
+                <div className="fixture-match">{activeSlate.matchupsSummary} <small>{activeSlate.slateLabel} Slate &amp; Primetime</small></div>
+                <span className="fixture-angle">Indoor pace splits, early-down pass rates, trench pressure differentials, and active inactive pivots shape our {activeSlate.slateLabel} optimal lineups. Official cash and GPP builds unlock below.</span>
               </div>
             </div>
 
@@ -775,7 +813,7 @@ export function RedlineWorld({
               <div className="locked-paywall-modal">
                 <h4>🔒 Unlocked with Standalone DFS Pack</h4>
                 <p>
-                  2 {ACTIVE_SLATE_META.slateLabel} Sunday Optimal Lineups (Cash High-Floor &amp; GPP Tournament Stack) plus SNF/MNF Primetime builds and full 14-player core allocations.
+                  2 {activeSlate.slateLabel} Sunday Optimal Lineups (Cash High-Floor &amp; GPP Tournament Stack) plus SNF/MNF Primetime builds and full 14-player core allocations.
                 </p>
                 {dfsPack && (
                   <button type="button" className="unlock-action-btn" onClick={() => openPurchase(dfsPack)}>
@@ -788,19 +826,19 @@ export function RedlineWorld({
         )}
 
         {panel === "slate" && (
-          <PanelFrame eyebrow={`RedZone Board · ${LEDGER_LINE}`} title={`${ACTIVE_SLATE_META.slateLabel} Sealed Board & Trench Matchup Breakdown`} close={closePanel} className="slate-panel">
-            <h3 className="sub-heading">Free Matchup &amp; Game-Environment Analytics · {ACTIVE_SLATE_META.slateLabel}</h3>
+          <PanelFrame eyebrow={`RedZone Board · ${LEDGER_LINE}`} title={`${activeSlate.slateLabel} Sealed Board & Trench Matchup Breakdown`} close={closePanel} className="slate-panel">
+            <h3 className="sub-heading">Free Matchup &amp; Game-Environment Analytics · {activeSlate.slateLabel}</h3>
             <div className="table-scroll" data-testid="slate-free-game-environment-analytics" style={{ marginBottom: 20 }}>
               <table className="world-table">
-                <caption>{ACTIVE_SLATE_META.slateLabel} game-environment and trench tendencies.</caption>
+                <caption>{activeSlate.slateLabel} game-environment and trench tendencies.</caption>
                 <thead>
                   <tr>
-                    <th scope="col">{ACTIVE_SLATE_META.slateLabel.toUpperCase()} MATCHUP</th>
+                    <th scope="col">{activeSlate.slateLabel.toUpperCase()} MATCHUP</th>
                     <th scope="col">GAME-ENVIRONMENT &amp; TRENCH BREAKDOWN</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {ACTIVE_FREE_GAME_ENVIRONMENT_ANALYTICS.map((row) => (
+                  {freeAnalytics.map((row) => (
                     <tr key={row.metric}>
                       <th scope="row">{row.metric}</th>
                       <td>{row.breakdown}</td>
@@ -836,9 +874,9 @@ export function RedlineWorld({
 
             <div className="locked-card-wrapper">
               <div className="locked-blur-item">
-                <h3 className="sub-heading">Sealed {ACTIVE_SLATE_META.slateLabel} Main-Line Calls</h3>
+                <h3 className="sub-heading">Sealed {activeSlate.slateLabel} Main-Line Calls</h3>
                 <div className="fixture-list">
-                  {SEALED_MAIN_CALLS.map((c) => (
+                  {sealedMainCalls.map((c) => (
                     <div className="fixture-row" key={`${c.matchup}-${c.selection}`}>
                       <span className="fixture-week">{c.conf}</span>
                       <div className="fixture-match">{c.matchup} · {c.selection}</div>
@@ -847,9 +885,9 @@ export function RedlineWorld({
                   ))}
                 </div>
 
-                <h3 className="sub-heading" style={{ marginTop: 24 }}>Sealed {ACTIVE_SLATE_META.slateLabel} Player Props</h3>
+                <h3 className="sub-heading" style={{ marginTop: 24 }}>Sealed {activeSlate.slateLabel} Player Props</h3>
                 <div className="fixture-list">
-                  {SEALED_PROPS.map((p) => (
+                  {sealedProps.map((p) => (
                     <div className="fixture-row" key={`${p.matchup}-${p.player}`}>
                       <span className="fixture-week">{p.conf}</span>
                       <div className="fixture-match">{p.player} <small>{p.matchup}</small> · {p.prop}</div>
@@ -858,9 +896,9 @@ export function RedlineWorld({
                   ))}
                 </div>
 
-                <h3 className="sub-heading" style={{ marginTop: 24 }}>Sealed {ACTIVE_SLATE_META.slateLabel} Correlated Same-Game Parlays</h3>
+                <h3 className="sub-heading" style={{ marginTop: 24 }}>Sealed {activeSlate.slateLabel} Correlated Same-Game Parlays</h3>
                 <div className="fixture-list">
-                  {SEALED_SGPS.slice(0, 3).map((s) => (
+                  {sealedSgps.slice(0, 3).map((s) => (
                     <div className="fixture-row" key={s.matchup}>
                       <span className="fixture-week">{s.matchup}</span>
                       <div className="fixture-match">{s.legs}</div>
@@ -873,7 +911,7 @@ export function RedlineWorld({
               <div className="locked-paywall-modal">
                 <h4>🔒 Official Sealed Board</h4>
                 <p>
-                  Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock {ACTIVE_SLATE_META.slateLabel} ({ACTIVE_SLATE_META.matchupsSummary}) sides, totals, player props, and correlated 2-leg parlays when Stage-5 gates clear.
+                  Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock {activeSlate.slateLabel} ({activeSlate.matchupsSummary}) sides, totals, player props, and correlated 2-leg parlays when Stage-5 gates clear.
                 </p>
                 <a
                   href="/packages#sunday-full-slate-pack"
@@ -933,7 +971,7 @@ export function RedlineWorld({
         )}
 
         {panel === "board" && (
-          <PanelFrame eyebrow={`${ACTIVE_SLATE_META.slateLabel} · Matchup Previews & Film Breakdown`} title="The field board" close={closePanel} className="board-panel">
+          <PanelFrame eyebrow={`${activeSlate.slateLabel} · Matchup Previews & Film Breakdown`} title="The field board" close={closePanel} className="board-panel">
             <div className="board-controls" data-no-camera>
               <label>SEARCH MATCHUPS<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Team or coverage angle" /></label>
               <label>SLATE<select value={slot} onChange={(event) => setSlot(event.target.value)}><option value="all">All slates</option>{Array.from(new Set(displayWriteups.map((fixture) => fixture.windowSlot))).map((windowSlot) => <option key={windowSlot} value={windowSlot}>{formatWindowSlotLabel(windowSlot)}</option>)}</select></label>

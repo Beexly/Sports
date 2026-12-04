@@ -100,7 +100,12 @@ export function scrubPrimetimePromises(text: string): string {
 
 export function rollSlateCopyForward(text: string, slate: ScheduledSlateWindow): string {
   if (slate.week <= 12) return text;
-  const mnfDisplay = /^MNF\b/i.test(slate.mnfMatchup) ? slate.mnfMatchup : `MNF ${slate.mnfMatchup}`;
+  const cleanMnf = slate.mnfMatchup.replace(/\s*\(MNF[^)]*\)\s*/gi, "").trim();
+  const mnfDisplay = /^MNF\b/i.test(cleanMnf)
+    ? cleanMnf
+    : cleanMnf.includes("@")
+      ? `MNF ${cleanMnf}`
+      : cleanMnf;
   return text
     .replace(/Week 12 Black Friday \(DEN @ PIT\) & Sunday/g, slate.slateLabel)
     .replace(/Week 12 Black Friday & Sunday/g, slate.slateLabel)
@@ -108,11 +113,14 @@ export function rollSlateCopyForward(text: string, slate: ScheduledSlateWindow):
     .replace(/WEEK 12 ALL-ACCESS VIP/g, `${slate.slateLabel.toUpperCase()} ALL-ACCESS VIP`)
     .replace(/WEEK 12 SUNDAY MAIN SLATE/g, `${slate.slateLabel.toUpperCase()} SUNDAY MAIN SLATE`)
     .replace(/WEEK 12 BLACK FRIDAY & SUNDAY/g, `${slate.slateLabel.toUpperCase()} FULL SLATE`)
+    .replace(/Week 12 Black Friday DEN @ PIT(?: Showdown)?(?: \(#157076\))?/g, `${slate.slateLabel} Primetime`)
     .replace(/Black Friday DEN @ PIT(?: Showdown)?(?: \(#157076\))?/g, `${slate.slateLabel} Primetime`)
-    .replace(/Sun Nov 29\s*-\s*Mon Nov 30/g, `${slate.sundayMainDateLabel} - ${slate.mnfMatchup}`)
+    .replace(/Black Friday Showdown(?: \(#157076\))?/g, `${slate.slateLabel} Primetime`)
+    .replace(/DEN @ PIT/g, slate.tnfMatchup)
+    .replace(/Sun Nov 29\s*-\s*Mon Nov 30/g, `${slate.sundayMainDateLabel} - ${cleanMnf}`)
     .replace(/Sunday Nov 29 Main \(10 Games\)\s*\+\s*MNF CAR @ TB/g, slate.matchupsSummary)
     .replace(/Sunday Nov 29|Sun Nov 29/g, slate.sundayMainDateLabel)
-    .replace(/Mon Nov 30/g, slate.mnfMatchup)
+    .replace(/Mon Nov 30/g, cleanMnf)
     .replace(/MNF CAR @ TB/g, mnfDisplay)
     .replace(/WEEK 12/g, slate.slateLabel.toUpperCase())
     .replace(/Week 12/g, slate.slateLabel)
