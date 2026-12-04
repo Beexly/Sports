@@ -146,6 +146,15 @@ export const WEEK12_FINAL_RESULTS: Readonly<Record<string, Week12FinalResult>> =
 };
 
 /**
+ * Completed Week 13 finals recorded after game settlement.
+ * Week 13 TNF KC @ LAR closed 2026-12-03: KC 17 @ LAR 10.
+ */
+export const WEEK13_FINAL_RESULTS: Readonly<Record<string, Week12FinalResult>> = {
+  "KC @ LAR": { scoreLine: "KC 17 @ LAR 10", margin: "Kansas City Chiefs +7" },
+  "KC @ LA": { scoreLine: "KC 17 @ LAR 10", margin: "Kansas City Chiefs +7" },
+};
+
+/**
  * Week 12 Sunday + Monday Night Football schedule, the games that follow the
  * holiday slate. Kickoffs are taken from the same ESPN artifact
  * (`data/engine/espn_2026_week12_scoreboard.json`), which reports them in UTC;

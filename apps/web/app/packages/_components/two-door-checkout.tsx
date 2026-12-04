@@ -179,7 +179,7 @@ export function SingleSlateCard({
     offer.slateKey === "primetime-showdown"
       ? "this primetime showdown slate"
       : offer.slateKey === "thanksgiving-slate"
-        ? "today's Black Friday slate"
+        ? "this holiday slate"
         : "this Sunday slate";
 
   return (
