@@ -34,6 +34,8 @@ WINDOW_SLOT = "daily_slate"
 LOCK_VERSION = "v1"
 NEON_SLEEP_START_UTC_HM = 830
 NEON_SLEEP_END_UTC_HM = 1230
+ACTIVE_SLATE_BUNDLE_PATH = DATA_ENGINE_NBA_DIR / "nba_active_slate_bundle.json"
+MAX_ACTIVE_BUNDLE_BYTES = 1_900_000
 
 
 def is_neon_sleep_window(now_utc: Optional[datetime] = None) -> bool:
@@ -84,13 +86,15 @@ def _run_local_refresh(slate_date_override: Optional[str]) -> None:
     from scripts.ops.nba_connected_game_workflow import main as wf_main
     from intelligence.nba.dfs.nba_dk_classic_and_showdown_optimizer import main as dfs_main
 
-    wf_args = ["--date", slate_date_override] if slate_date_override else []
+    wf_args = ["--no-cache"]
+    if slate_date_override:
+        wf_args.extend(["--date", slate_date_override])
     wf_rc = wf_main(wf_args)
     if wf_rc != 0:
         raise RuntimeError(f"nba_connected_game_workflow exited with {wf_rc}")
     orig_argv = sys.argv[:]
     try:
-        sys.argv = [orig_argv[0]]
+        sys.argv = [orig_argv[0], "--no-cache"]
         dfs_rc = dfs_main()
     finally:
         sys.argv = orig_argv
@@ -232,6 +236,186 @@ def upload_nba_slate_r2_mirror(
     }
 
 
+def _load_league_team_drtg(
+    pbpstats_path: Optional[Path] = None,
+) -> Dict[str, float]:
+    target = pbpstats_path or (DATA_NBA_DIR / "lake" / "pbpstats_team_totals.parquet")
+    if not target.exists():
+        return {}
+    try:
+        import duckdb  # type: ignore[import-not-found]
+    except ImportError:
+        return {}
+    con = duckdb.connect()
+    try:
+        rows = con.execute(
+            """
+            SELECT TeamAbbreviation,
+                   ROUND(SUM(OpponentPoints) * 100.0 / NULLIF(SUM(DefPoss), 0), 2) AS drtg
+            FROM read_parquet(?)
+            WHERE season = (SELECT MAX(season) FROM read_parquet(?))
+            GROUP BY TeamAbbreviation
+            ORDER BY TeamAbbreviation ASC
+            """,
+            [str(target), str(target)],
+        ).fetchall()
+        out: Dict[str, float] = {}
+        for abbr, val in rows:
+            if abbr and val is not None:
+                out[str(abbr).strip().upper()] = float(val)
+        return out
+    except Exception:
+        return {}
+    finally:
+        con.close()
+
+
+def _serialize_compact_ascii(obj: Any) -> bytes:
+    return json.dumps(
+        obj,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=True,
+    ).encode("ascii")
+
+
+def _filter_l10_logs_for_slate(
+    l10_logs: Optional[Dict[str, Any]],
+    dossiers: Sequence[Dict[str, Any]],
+    stage0: Optional[Dict[str, Any]],
+) -> Optional[Dict[str, Any]]:
+    if not isinstance(l10_logs, dict):
+        return None
+    players_map = l10_logs.get("players")
+    if not isinstance(players_map, dict):
+        return l10_logs
+
+    slate_teams: set[str] = set()
+    slate_players: set[str] = set()
+    for d in dossiers:
+        for tk in ("away_team", "home_team"):
+            tv = d.get(tk)
+            if isinstance(tv, str) and tv.strip():
+                slate_teams.add(tv.strip().upper())
+        evals = (d.get("stage5_pinnacle_487") or {}).get("evaluations") or []
+        for ev in evals:
+            if isinstance(ev, dict) and isinstance(ev.get("player_name"), str):
+                slate_players.add(ev["player_name"].strip().lower())
+
+    allowlists = stage0.get("team_allowlists") if isinstance(stage0, dict) else None
+    if isinstance(allowlists, dict):
+        for tm, plist in allowlists.items():
+            if isinstance(tm, str) and tm.strip().upper() in slate_teams and isinstance(plist, list):
+                for pname in plist:
+                    if isinstance(pname, str):
+                        slate_players.add(pname.strip().lower())
+
+    if not slate_teams and not slate_players:
+        return l10_logs
+
+    filtered: Dict[str, Any] = {}
+    for pkey, entry in players_map.items():
+        if not isinstance(entry, dict):
+            continue
+        eteam = str(entry.get("team") or "").strip().upper()
+        ename = str(entry.get("name") or pkey).strip().lower()
+        if eteam in slate_teams or pkey in slate_players or ename in slate_players:
+            filtered[pkey] = entry
+
+    out = dict(l10_logs)
+    out["players"] = filtered if filtered else players_map
+    return out
+
+
+def _compact_dossier_for_bundle(dossier: Dict[str, Any]) -> Dict[str, Any]:
+    keep_keys = (
+        "schema",
+        "sport",
+        "slate_date",
+        "game_id",
+        "away_team",
+        "home_team",
+        "matchup",
+        "as_of_utc",
+        "kickoff_utc",
+        "oddsApiRequired",
+        "readiness_tier",
+        "publish_official_picks_allowed",
+        "paper_ledger_only",
+        "stage0_roster_gate",
+        "stage1_26_layer_context",
+        "stage5_pinnacle_487",
+    )
+    return {k: dossier[k] for k in keep_keys if k in dossier}
+
+
+def build_bounded_active_slate_bundle(
+    *,
+    packet_id: str,
+    slate_date: str,
+    sha256_receipt: str,
+    stage0_sha256: Optional[str],
+    summary: Optional[Dict[str, Any]],
+    dossiers: List[Dict[str, Any]],
+    stage0: Optional[Dict[str, Any]],
+    l10_logs: Optional[Dict[str, Any]],
+    dk_dfs: Optional[Dict[str, Any]],
+    league_team_drtg: Optional[Dict[str, float]] = None,
+    max_bytes: int = MAX_ACTIVE_BUNDLE_BYTES,
+) -> Tuple[Dict[str, Any], bytes]:
+    bundle: Dict[str, Any] = {
+        "schema": "gse-nba-active-slate-bundle-v1",
+        "packet_id": packet_id,
+        "slate_date": slate_date,
+        "window_slot": WINDOW_SLOT,
+        "lock_version": LOCK_VERSION,
+        "readiness_tier": TIER_B_LABEL,
+        "publish_official_picks_allowed": False,
+        "paper_ledger_only": True,
+        "sha256_receipt": sha256_receipt,
+        "stage0_receipt_sha256": stage0_sha256,
+        "dossiers_count": len(dossiers),
+        "league_team_drtg": league_team_drtg or {},
+        "summary": summary,
+        "dossiers": dossiers,
+        "stage0": stage0,
+        "l10_logs": l10_logs,
+        "dk_dfs": dk_dfs,
+    }
+    raw = _serialize_compact_ascii(bundle)
+    if len(raw) <= max_bytes:
+        return bundle, raw
+
+    # Step 1: filter L10 logs to active slate teams/players
+    bundle["l10_logs"] = _filter_l10_logs_for_slate(l10_logs, dossiers, stage0)
+    raw = _serialize_compact_ascii(bundle)
+    if len(raw) <= max_bytes:
+        return bundle, raw
+
+    # Step 2: compact dossiers to essential stage0/stage1/stage5 fields
+    bundle["dossiers"] = [_compact_dossier_for_bundle(d) for d in dossiers]
+    raw = _serialize_compact_ascii(bundle)
+    if len(raw) <= max_bytes:
+        return bundle, raw
+
+    # Step 3: trim stage0 to allowlists & exclusion lists
+    if isinstance(stage0, dict):
+        bundle["stage0"] = {
+            k: stage0[k]
+            for k in (
+                "slate_date",
+                "receipt_sha256",
+                "team_allowlists",
+                "scratched_players",
+                "doubtful_players",
+                "book_pulled_star_names",
+            )
+            if k in stage0
+        }
+        raw = _serialize_compact_ascii(bundle)
+    return bundle, raw
+
+
 def publish_slate_packet(
     *,
     refresh_local: bool = False,
@@ -239,6 +423,7 @@ def publish_slate_packet(
     slate_date_override: Optional[str] = None,
     database_url: Optional[str] = None,
     now_utc: Optional[datetime] = None,
+    bundle_output_path: Optional[Path] = None,
 ) -> Dict[str, Any]:
     ref_utc = now_utc or datetime.now(timezone.utc)
     if ref_utc.tzinfo is None:
@@ -257,11 +442,15 @@ def publish_slate_packet(
 
     dossiers = _load_dossiers(summary, slate_date)
     dk_dfs = _read_json_optional(DATA_NBA_DIR / "nba_dk_dfs_verification_receipt.json")
+    l10_logs = _read_json_optional(DATA_NBA_DIR / "nba_player_l10_logs.json")
+    league_team_drtg = _load_league_team_drtg()
 
     payload_json: Dict[str, Any] = {
         "summary": summary,
         "dossiers": dossiers,
         "stage0": stage0,
+        "l10_logs": l10_logs,
+        "league_team_drtg": league_team_drtg,
     }
     dfs_json: Dict[str, Any] = {
         "dk_dfs": dk_dfs,
@@ -275,20 +464,23 @@ def publish_slate_packet(
 
     packet_id = f"nba_daily_{slate_date}_{LOCK_VERSION}"
     sleep_active = is_neon_sleep_window(ref_utc)
-    r2_bundle: Dict[str, Any] = {
-        "packet_id": packet_id,
-        "slate_date": slate_date,
-        "window_slot": WINDOW_SLOT,
-        "lock_version": LOCK_VERSION,
-        "readiness_tier": TIER_B_LABEL,
-        "publish_official_picks_allowed": False,
-        "paper_ledger_only": True,
-        "sha256_receipt": sha256_receipt,
-        "stage0_receipt_sha256": stage0_sha256,
-        "dossiers_count": len(dossiers),
-        "summary": summary,
-        "dk_dfs": dk_dfs,
-    }
+    r2_bundle, active_bundle_bytes = build_bounded_active_slate_bundle(
+        packet_id=packet_id,
+        slate_date=slate_date,
+        sha256_receipt=sha256_receipt,
+        stage0_sha256=stage0_sha256,
+        summary=summary,
+        dossiers=dossiers,
+        stage0=stage0,
+        l10_logs=l10_logs,
+        dk_dfs=dk_dfs,
+        league_team_drtg=league_team_drtg,
+    )
+    target_bundle_path = bundle_output_path or ACTIVE_SLATE_BUNDLE_PATH
+    if not dry_run:
+        target_bundle_path.parent.mkdir(parents=True, exist_ok=True)
+        target_bundle_path.write_bytes(active_bundle_bytes + b"\n")
+
     r2_mirror = upload_nba_slate_r2_mirror(
         r2_bundle,
         slate_date=slate_date,
@@ -310,6 +502,9 @@ def publish_slate_packet(
         "has_summary": summary is not None,
         "has_stage0": stage0 is not None,
         "has_dk_dfs": dk_dfs is not None,
+        "has_l10_logs": l10_logs is not None,
+        "league_team_drtg_count": len(league_team_drtg),
+        "bundle_bytes": len(active_bundle_bytes),
         "dry_run": dry_run,
         "sleep_window_active": sleep_active,
         "persisted": False,

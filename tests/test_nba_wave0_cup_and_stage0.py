@@ -189,7 +189,7 @@ def test_sync_incremental_boxscores_and_dry_run(tmp_path: Path) -> None:
     mock_sb = {
         "2026-12-03": _mock_scoreboard_payload(
             event_id="401990001",
-            date_iso="2026-12-03T00:00:00Z",
+            date_iso="2026-12-03T23:00:00Z",
             home_abbr="BOS",
             away_abbr="NY",
             completed=True,
@@ -197,7 +197,7 @@ def test_sync_incremental_boxscores_and_dry_run(tmp_path: Path) -> None:
     }
     mock_sum = {
         "401990001": _mock_completed_summary_payload(
-            "401990001", "2026-12-03T00:00:00Z", "BOS", "NY"
+            "401990001", "2026-12-03T23:00:00Z", "BOS", "NY"
         )
     }
 
@@ -422,15 +422,19 @@ def test_espn_summary_preserves_header_rosters_and_falls_back_to_lake_starters(
     assert summary["header"]["id"] == "401999111"
     assert len(summary["rosters"]) == 1
     assert summary["starters_source"] == "prior_game_lake_fallback"
+    assert "starters" not in summary
+    assert len(summary["projected_starters_fallback"]["LAL"]) == 5
+    assert len(summary["projected_starters_fallback"]["BOS"]) == 5
 
+    # Confirmed starters must NOT be contaminated by prior_game_lake_fallback.
     parsed = s0.extract_confirmed_starters_from_espn_summary(summary)
-    assert len(parsed["LAL"]["starters"]) == 5
-    assert len(parsed["BOS"]["starters"]) == 5
+    assert parsed.get("LAL", {}).get("starters", []) == []
+    assert parsed.get("BOS", {}).get("starters", []) == []
 
-    # Verify detect_nba_book_pulled_stars audits all 10 starters and flags a pulled star.
+    # Verify detect_nba_book_pulled_stars audits all 10 projected fallback starters.
     expected = {
-        "LAL": [{"name": nm, "team": "LAL", "is_starter": True} for nm in parsed["LAL"]["starters"]],
-        "BOS": [{"name": nm, "team": "BOS", "is_starter": True} for nm in parsed["BOS"]["starters"]],
+        "LAL": [{"name": nm, "team": "LAL", "is_starter": True} for nm in summary["projected_starters_fallback"]["LAL"]],
+        "BOS": [{"name": nm, "team": "BOS", "is_starter": True} for nm in summary["projected_starters_fallback"]["BOS"]],
     }
     pp_lines = [
         {"player": f"LAL Starter {i}", "team": "LAL", "stat": "PTS"}
@@ -461,3 +465,137 @@ def test_lazy_fitz_import_when_fitz_and_pymupdf_absent() -> None:
     )
     assert proc.returncode == 0, f"stderr={proc.stderr}"
     assert "LAZY_FITZ_OK" in proc.stdout
+
+
+def test_us_slate_date_prevents_b2b_hallucination_and_cup_date_drift(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from datetime import datetime, timezone
+
+    # Dec 2 7:00 PM ET = 2026-12-03T00:00:00Z -> must stamp 2026-12-02, not 2026-12-03.
+    # Dec 11 8:30 PM ET = 2026-12-12T01:30:00Z -> must stamp 2026-12-11, not 2026-12-12.
+    assert cup_sync.to_nba_us_slate_date("2026-12-03T00:00:00Z") == "2026-12-02"
+    assert cup_sync.to_nba_us_slate_date("2026-12-12T01:30:00Z") == "2026-12-11"
+
+    sb_dec2 = _mock_scoreboard_payload(
+        event_id="401990501",
+        date_iso="2026-12-03T00:00:00Z",
+        home_abbr="PHI",
+        away_abbr="DEN",
+        completed=True,
+    )
+    rows = cup_sync.parse_espn_scoreboard_to_schedule_rows(sb_dec2)
+    assert len(rows) == 1
+    assert rows[0]["game_date"] == "2026-12-02"
+
+    # Default end_date during Dec 4-17 resolves to max(today_us, "2026-12-17").
+    monkeypatch.setattr(
+        cup_sync,
+        "_utc_now",
+        lambda: datetime(2026, 12, 5, 16, 0, 0, tzinfo=timezone.utc),
+    )
+    res = cup_sync.sync_nba_live_cup_and_boxscores(
+        lake_dir=tmp_path / "lake",
+        start_date="2026-12-05",
+        end_date=None,
+        dry_run=True,
+        mock_scoreboards={},
+        mock_summaries={},
+    )
+    assert res["end_date"] == "2026-12-17"
+
+
+def test_cup_overlay_no_fabricated_standings_pairs_and_restricted_consolation() -> None:
+    seed = [
+        {
+            "game_id": 401990601,
+            "game_date": "2026-12-08",
+            "home_abbreviation": "TBD",
+            "away_abbreviation": "TBD",
+            "notes_headline": "NBA Cup - Semifinals",
+            "venue_address_city": "Las Vegas",
+            "status_type_completed": False,
+        },
+        {
+            "game_id": 401990602,
+            "game_date": "2026-12-10",
+            "home_abbreviation": "BOS",
+            "away_abbreviation": "PHI",
+            "notes_headline": "",
+            "venue_address_city": "Boston",
+            "status_type_completed": False,
+        },
+    ]
+    mock_standings = {
+        "children": [
+            {
+                "standings": {
+                    "entries": [
+                        {"team": {"abbreviation": "CLE"}},
+                        {"team": {"abbreviation": "NYK"}},
+                    ]
+                }
+            }
+        ]
+    }
+    updated, stats = cup_sync.apply_cup_overlay_to_schedule_rows(
+        seed, scoreboard_rows=[], standings_payload=mock_standings
+    )
+    by_id = {r["game_id"]: r for r in updated}
+    assert by_id[401990601]["home_abbreviation"] == "TBD"
+    assert by_id[401990601]["away_abbreviation"] == "TBD"
+    assert stats["cup_tbd_resolved"] == 0
+    assert by_id[401990602]["is_cup_consolation_game"] is False
+
+
+def test_stage0_fetch_live_bundle_fail_closed_and_offline_normalizers(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import importlib
+
+    # Offline normalizers must still work when nba_live_feeds is unavailable.
+    def _boom(name: str) -> Any:
+        raise ImportError(f"cannot import {name}")
+
+    monkeypatch.setattr(importlib, "import_module", _boom)
+    assert s0.normalize_nba_team("lal") == "LAL"
+    assert s0.normalize_nba_team("PHO") == "PHX"
+    assert s0.normalize_player_name("Nikola Jokic") == "nikola jokic"
+    monkeypatch.undo()
+
+    # _fetch_live_bundle must fail closed when a required live feed raises.
+    class _BrokenMod:
+        @staticmethod
+        def fetch_official_nba_injury_report(use_cache: bool = True) -> Any:
+            raise RuntimeError("injury pdf endpoint down")
+
+        @staticmethod
+        def fetch_espn_scoreboard(date_yyyymmdd: str = "", use_cache: bool = True) -> Any:
+            return {"events": []}
+
+        @staticmethod
+        def fetch_espn_injuries(use_cache: bool = True) -> Any:
+            return []
+
+    monkeypatch.setattr(s0, "_get_live_feeds_module", lambda: _BrokenMod())
+    with pytest.raises(s0.NbaRosterFreshnessError, match="unreachable"):
+        s0._fetch_live_feeds_bundle(date_yyyymmdd="20261204", use_cache=False, offline=False)
+
+    # _fetch_live_feeds_bundle must fail closed when a required feed is stale.
+    class _StaleMod:
+        @staticmethod
+        def fetch_official_nba_injury_report(use_cache: bool = True) -> Any:
+            return {"status": "ok", "fetched_at_utc": "2020-01-01T00:00:00+00:00", "records": []}
+
+        @staticmethod
+        def fetch_espn_scoreboard(date_yyyymmdd: str = "", use_cache: bool = True) -> Any:
+            return {"events": []}
+
+        @staticmethod
+        def fetch_espn_injuries(use_cache: bool = True) -> Any:
+            return []
+
+    monkeypatch.setattr(s0, "_get_live_feeds_module", lambda: _StaleMod())
+    with pytest.raises(s0.NbaRosterFreshnessError, match="stale"):
+        s0._fetch_live_feeds_bundle(date_yyyymmdd="20261204", use_cache=False, offline=False)

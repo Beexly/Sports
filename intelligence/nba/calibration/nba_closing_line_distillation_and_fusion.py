@@ -499,7 +499,7 @@ class CausalNbaLakeIndex:
             "spatial_net_delta": 0.0,
             "home_indicator": home_ind,
         }
-        iso_date = _normalize_iso_date(row.get("date"))
+        iso_date = to_nba_us_slate_date(row.get("date"))
         away_tm, home_tm = _parse_event_teams(row)
         if not (iso_date and away_tm and home_tm):
             return out
@@ -1412,8 +1412,20 @@ def score_pinnacle_487_quote_causal_prob(
         "fair": p_mkt,
     }
 
+    is_player_prop = bool(
+        quote_row.get("is_player_prop")
+        or quote_row.get("player_key")
+        or quote_row.get("player_name")
+        or quote_row.get("player")
+        or (
+            str(quote_row.get("stat_family") or "").strip().upper()
+            not in ("", "MONEYLINE", "SPREAD", "TOTAL", "GAME")
+        )
+        or (quote_row.get("description") and quote_row.get("category"))
+    )
+
     ridge_entry: Optional[Mapping[str, Any]] = None
-    if isinstance(model_health, Mapping):
+    if not is_player_prop and isinstance(model_health, Mapping):
         frp = model_health.get("fitted_ridge_params")
         if isinstance(frp, Mapping):
             cand = frp.get(mkt_raw)
@@ -1497,7 +1509,16 @@ def score_pinnacle_487_quote_causal_prob(
             except (TypeError, ValueError):
                 weight = 0.10
 
-    p_fused = float(offset_logit_fuse(p_mkt, delta_logit, weight=weight, temperature=1.0))
+    temperature = 1.0
+    if ridge_entry is not None and ridge_entry.get("temperature") is not None:
+        try:
+            t_cand = float(ridge_entry["temperature"])
+            if math.isfinite(t_cand) and t_cand > 0.0:
+                temperature = t_cand
+        except (TypeError, ValueError):
+            temperature = 1.0
+
+    p_fused = float(offset_logit_fuse(p_mkt, delta_logit, weight=weight, temperature=temperature))
     p_model = float(min(max(p_fused, 0.02), 0.98))
     return {
         "p_model": round(p_model, 6),

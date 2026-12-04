@@ -968,3 +968,137 @@ def test_propagate_walsh_joshi_to_model_health_keeps_tier_b(tmp_path: Path) -> N
     assert wj["reb_slice"]["n_samples"] == 40
     assert wj["pts_slice"]["n_samples"] == 40
 
+
+def test_parse_pinnacle_nba_payload_attaches_parent_teams_start_time_and_matchups() -> None:
+    from intelligence.nba.nba_live_feeds import parse_pinnacle_nba_payload
+
+    matchups_raw = [
+        {
+            "id": 1001,
+            "type": "matchup",
+            "startTime": "2026-12-05T01:00:00Z",
+            "participants": [
+                {"id": 1, "name": "Boston Celtics", "alignment": "away"},
+                {"id": 2, "name": "Denver Nuggets", "alignment": "home"},
+            ],
+        },
+        {
+            "id": 2001,
+            "parentId": 1001,
+            "type": "special",
+            "special": {"category": "Player Rebounds", "description": "Nikola Jokic Total Rebounds"},
+            "participants": [],
+        },
+    ]
+    markets_raw = [
+        {
+            "matchupId": 2001,
+            "type": "total",
+            "period": 0,
+            "cutoffAt": "2026-12-05T01:00:00Z",
+            "prices": [
+                {"designation": "over", "points": 12.5, "price": -115},
+                {"designation": "under", "points": 12.5, "price": -105},
+            ],
+        }
+    ]
+    parsed = parse_pinnacle_nba_payload(matchups_raw, markets_raw)
+    assert len(parsed["player_props"]) == 1
+    prop = parsed["player_props"][0]
+    assert prop["parent_id"] == 1001
+    assert prop["away_team"] == "BOS"
+    assert prop["home_team"] == "DEN"
+    assert prop["start_time"] == "2026-12-05T01:00:00Z"
+    assert isinstance(parsed["matchups"], list)
+    assert len(parsed["matchups"]) == 2
+    by_id = {m["id"]: m for m in parsed["matchups"]}
+    assert by_id[2001]["parent_id"] == 1001
+    assert by_id[2001]["away_team"] == "BOS"
+    assert by_id[2001]["home_team"] == "DEN"
+
+
+def test_score_pinnacle_487_applies_ridge_temperature_and_isolates_prop_total() -> None:
+    fake_health = {
+        "fitted_ridge_params": {
+            "moneyline": {
+                "cols": [0],
+                "beta": [0.0],
+                "mu": [0.0],
+                "sd": [1.0],
+                "weight": 0.15,
+                "temperature": 0.5,
+            },
+            "total": {
+                "cols": [0],
+                "beta": [0.0],
+                "mu": [0.0],
+                "sd": [1.0],
+                "weight": 0.0,
+                "temperature": 1.0,
+            },
+        },
+        "promotion_gate": {"mean_selected_weight_ml": 0.10},
+    }
+    # Game moneyline quote must apply temperature=0.5 (compresses logit(0.70) by 0.5).
+    ml_res = score_pinnacle_487_quote_causal_prob(
+        {
+            "date": "2026-12-03T00:00:00Z",
+            "away_team": "BOS",
+            "home_team": "DEN",
+            "market_type": "moneyline",
+            "side_a": "home",
+            "fair_prob_a": 0.70,
+        },
+        lake_index=CausalNbaLakeIndex(lake_dir=Path("/nonexistent/lake")),
+        model_health=fake_health,
+    )
+    assert ml_res["p_model"] == pytest.approx(
+        float(offset_logit_fuse(0.70, 0.0, weight=0.15, temperature=0.5)), abs=1e-5
+    )
+    assert ml_res["p_model"] < 0.70
+
+    # Player-prop with market_type == "total" must NOT match game "total" ridge weight=0.0.
+    prop_res = score_pinnacle_487_quote_causal_prob(
+        {
+            "date": "2026-12-03T00:00:00Z",
+            "away_team": "BOS",
+            "home_team": "DEN",
+            "market_type": "total",
+            "stat_family": "REB",
+            "category": "Player Rebounds",
+            "description": "Nikola Jokic Total Rebounds",
+            "side_a": "over",
+            "fair_prob_a": 0.55,
+        },
+        lake_index=CausalNbaLakeIndex(lake_dir=Path("/nonexistent/lake")),
+        model_health=fake_health,
+    )
+    assert prop_res["weight"] > 0.0
+
+
+def test_causal_lake_index_uses_us_slate_date_and_health_json_has_ridge_and_wj() -> None:
+    idx = CausalNbaLakeIndex(lake_dir=Path("/nonexistent/lake"))
+    # Seed synthetic team_states so 2026-12-02 game lookup only sees < 2026-12-02.
+    idx.team_dates["BOS"] = ["2026-12-01", "2026-12-02"]
+    idx.team_states["BOS"] = [
+        {"elo": 1520.0, "net_rating": 3.0, "pace": 99.0, "foul_rate": 20.0, "spatial_net": 1.0},
+        {"elo": 1600.0, "net_rating": 12.0, "pace": 105.0, "foul_rate": 22.0, "spatial_net": 5.0},
+    ]
+    idx.team_dates["DEN"] = ["2026-12-01"]
+    idx.team_states["DEN"] = [
+        {"elo": 1500.0, "net_rating": 1.0, "pace": 98.0, "foul_rate": 19.0, "spatial_net": 0.5},
+    ]
+    # 2026-12-03T00:00:00Z is 2026-12-02 US slate date -> strictly causal (< 2026-12-02)
+    # must use 2026-12-01 state (elo=1520), NOT 2026-12-02 state (elo=1600).
+    orth = idx.get_orthogonal_features(
+        {"date": "2026-12-03T00:00:00Z", "away_team": "BOS", "home_team": "DEN", "side": "home"}
+    )
+    assert orth["elo_delta"] == pytest.approx((1500.0 - 1520.0) / 400.0, abs=1e-6)
+
+    health = json.loads(DEFAULT_MODEL_HEALTH_PATH.read_text(encoding="utf-8"))
+    assert health["readiness_tier"] == TIER_B_LABEL
+    assert health["publish_official_picks_allowed"] is False
+    assert "fitted_ridge_params" in health and isinstance(health["fitted_ridge_params"], dict)
+    assert "walsh_joshi_occupancy" in health and isinstance(health["walsh_joshi_occupancy"], dict)
+
+

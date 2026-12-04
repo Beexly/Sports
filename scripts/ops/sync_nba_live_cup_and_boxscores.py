@@ -111,6 +111,24 @@ def _safe_float(val: Any, default: Optional[float] = None) -> Optional[float]:
         return default
 
 
+def to_nba_us_slate_date(raw_ts: Any) -> str:
+    """
+    Convert a UTC timestamp (or ISO date) to the NBA US slate date using a
+    09:00 UTC (-9h) cutoff, matching America/New_York evening slate dates.
+    """
+    s = str(raw_ts or "").strip()
+    if not s:
+        return ""
+    if len(s) == 8 and s.isdigit():
+        return f"{s[:4]}-{s[4:6]}-{s[6:8]}"
+    if len(s) == 10 and s[4] == "-" and s[7] == "-":
+        return s
+    dt = _parse_iso_dt(s)
+    if dt is None:
+        return s[:10] if len(s) >= 10 and s[4] == "-" and s[7] == "-" else ""
+    return (dt.astimezone(timezone.utc) - timedelta(hours=9)).strftime("%Y-%m-%d")
+
+
 def _parse_made_attempted(val: Any) -> Tuple[Optional[int], Optional[int]]:
     txt = str(val or "").strip()
     if "-" not in txt:
@@ -145,6 +163,7 @@ def is_cup_consolation_game(
     home_abbr: str,
     away_abbr: str,
     notes_headline: str = "",
+    qf_loser_teams: Optional[Iterable[str]] = None,
 ) -> bool:
     gd = str(game_date or "")
     if not (CUP_CONSOLATION_START <= gd <= CUP_WINDOW_END):
@@ -154,12 +173,12 @@ def is_cup_consolation_game(
     hl = str(notes_headline or "").lower()
     if "consolation" in hl:
         return True
-    h_u = canonical_lake_team_abbr(home_abbr)
-    a_u = canonical_lake_team_abbr(away_abbr)
-    return (
-        h_u in CUP_QF_LOSER_CONSOLATION_TEAMS
-        and a_u in CUP_QF_LOSER_CONSOLATION_TEAMS
-    )
+    if qf_loser_teams:
+        losers = {canonical_lake_team_abbr(t) for t in qf_loser_teams if t}
+        h_u = canonical_lake_team_abbr(home_abbr)
+        a_u = canonical_lake_team_abbr(away_abbr)
+        return bool(h_u and a_u and h_u in losers and a_u in losers)
+    return False
 
 
 def _extract_notes_headline(comp: Mapping[str, Any]) -> str:
@@ -189,9 +208,9 @@ def parse_espn_scoreboard_to_schedule_rows(
         comp = comps[0] if comps and isinstance(comps[0], Mapping) else {}
         start_raw = str(comp.get("date") or ev.get("date") or "")
         tip_dt = _parse_iso_dt(start_raw)
-        game_date_str = start_raw[:10] if len(start_raw) >= 10 else ""
+        game_date_str = to_nba_us_slate_date(start_raw)
         if tip_dt is not None and not game_date_str:
-            game_date_str = tip_dt.date().isoformat()
+            game_date_str = to_nba_us_slate_date(tip_dt.isoformat())
 
         venue = comp.get("venue") or {}
         venue_addr = venue.get("address") or {}
@@ -365,8 +384,6 @@ def apply_cup_overlay_to_schedule_rows(
         if CUP_WINDOW_START <= gd <= CUP_WINDOW_END and ("cup" in hl or gd in CUP_VEGAS_SEMIS_DATES or gd == CUP_FINAL_DATE):
             sb_by_date_cup.setdefault(gd, []).append(row)
 
-    standings_pairs = _extract_cup_seed_pairs_from_standings(standings_payload)
-
     by_gid: Dict[int, Dict[str, Any]] = {}
     for r in schedule_rows:
         gid = _safe_int(r.get("game_id"))
@@ -400,7 +417,24 @@ def apply_cup_overlay_to_schedule_rows(
         else:
             by_gid[gid] = dict(sb_row)
 
-    standings_idx = 0
+    actual_qf_losers: set[str] = set()
+    for row in by_gid.values():
+        gd_qf = str(row.get("game_date") or "")
+        hl_qf = str(row.get("notes_headline") or "").lower()
+        if (
+            CUP_WINDOW_START <= gd_qf <= CUP_WINDOW_END
+            and "quarterfinal" in hl_qf
+            and bool(row.get("status_type_completed", False))
+        ):
+            if row.get("home_winner") is False:
+                h_ab = canonical_lake_team_abbr(row.get("home_abbreviation") or "")
+                if h_ab and h_ab != "TBD":
+                    actual_qf_losers.add(h_ab)
+            if row.get("away_winner") is False:
+                a_ab = canonical_lake_team_abbr(row.get("away_abbreviation") or "")
+                if a_ab and a_ab != "TBD":
+                    actual_qf_losers.add(a_ab)
+
     for gid in sorted(by_gid.keys()):
         row = by_gid[gid]
         gd = str(row.get("game_date") or "")
@@ -409,7 +443,7 @@ def apply_cup_overlay_to_schedule_rows(
         home_abbr = canonical_lake_team_abbr(row.get("home_abbreviation") or "TBD")
         away_abbr = canonical_lake_team_abbr(row.get("away_abbreviation") or "TBD")
 
-        # Resolve TBD @ TBD Cup matchups dynamically.
+        # Resolve TBD @ TBD Cup matchups dynamically from ESPN scoreboard only.
         if home_abbr == "TBD" or away_abbr == "TBD":
             resolved = False
             cand_sb = sb_by_gid.get(gid)
@@ -431,19 +465,14 @@ def apply_cup_overlay_to_schedule_rows(
                         home_abbr, away_abbr = c_home, c_away
                         resolved = True
                         break
-            if not resolved and standings_idx < len(standings_pairs):
-                s_home, s_away = standings_pairs[standings_idx]
-                standings_idx += 1
-                row["home_abbreviation"] = s_home
-                row["away_abbreviation"] = s_away
-                home_abbr, away_abbr = s_home, s_away
-                resolved = True
             if resolved:
                 stats["cup_tbd_resolved"] += 1
 
         vegas_semi = is_cup_vegas_semi(gd, hl, vc)
         cup_final = is_cup_championship_83rd_game(gd, hl)
-        consolation = is_cup_consolation_game(gd, home_abbr, away_abbr, hl)
+        consolation = is_cup_consolation_game(
+            gd, home_abbr, away_abbr, hl, qf_loser_teams=actual_qf_losers
+        )
 
         if vegas_semi or cup_final:
             row["neutral_site"] = True
@@ -486,7 +515,7 @@ def parse_espn_summary_to_boxscores(
 
     start_raw = str(comp0.get("date") or (schedule_row or {}).get("start_date") or "")
     tip_dt = _parse_iso_dt(start_raw)
-    game_date = str((schedule_row or {}).get("game_date") or start_raw[:10])
+    game_date = str((schedule_row or {}).get("game_date") or to_nba_us_slate_date(start_raw))
     season = _safe_int((schedule_row or {}).get("season"), 2027) or 2027
     season_type = _safe_int((schedule_row or {}).get("season_type"), 2) or 2
     now_dt = _utc_now()
@@ -741,7 +770,13 @@ def sync_nba_live_cup_and_boxscores(
     Run incremental ESPN NBA boxscore sync (post-2026-12-01) and Dec 4-17 Emirates
     NBA Cup overlay.
     """
-    eff_end = end_date or _utc_now().date().isoformat()
+    today_us = to_nba_us_slate_date(_utc_now().isoformat())
+    if end_date:
+        eff_end = end_date
+    elif CUP_WINDOW_START <= today_us <= CUP_WINDOW_END:
+        eff_end = max(today_us, CUP_WINDOW_END)
+    else:
+        eff_end = today_us
     getter = http_get_fn or _http_get_json
 
     schedule_path = lake_dir / "schedule.parquet"

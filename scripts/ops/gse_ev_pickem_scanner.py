@@ -908,6 +908,13 @@ def build_ev_opportunities(
         except Exception:
             return None
 
+    def _normalize_start_time_iso(*candidates: Any) -> Optional[str]:
+        for raw_iso in candidates:
+            ts = _parse_ts(raw_iso)
+            if ts is not None:
+                return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        return None
+
     pp_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     ud_index: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
     for r in prizepicks_rows:
@@ -1047,6 +1054,7 @@ def build_ev_opportunities(
                 "exact_6flex_slip_roi_pct": exact_6flex["slip_roi_pct"],
                 "kelly_units": quarter_kelly_stake(fair_prob),
                 "snapshot_age_minutes": age,
+                "start_time": _normalize_start_time_iso(row.get("start_time"), sharp.get("start_time")),
             }
         )
 
@@ -1139,6 +1147,11 @@ def build_ev_opportunities(
                     "exact_6flex_slip_roi_pct": exact_6flex["slip_roi_pct"],
                     "kelly_units": quarter_kelly_stake(est_fair_prob),
                     "snapshot_age_minutes": age_x,
+                    "start_time": (
+                        _normalize_start_time_iso(pp.get("start_time"), ud.get("start_time"))
+                        if target_book == "PrizePicks"
+                        else _normalize_start_time_iso(ud.get("start_time"), pp.get("start_time"))
+                    ),
                 }
             )
 

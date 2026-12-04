@@ -319,7 +319,7 @@ describe("NBA Props Cheatsheet API and UI", () => {
     const payload = (await res.json()) as NbaPropsApiPayload;
 
     expect(dbMocks.findFirst).toHaveBeenCalledWith({
-      where: { windowSlot: "daily_slate" },
+      where: { windowSlot: { in: ["DAILY_MORNING", "daily_slate"] } },
       orderBy: { sealedAt: "desc" },
     });
     expect(payload.sleepWindow.active).toBe(false);
@@ -445,5 +445,86 @@ describe("NBA Props Cheatsheet API and UI", () => {
     expect(stalePayload.slateDate).toBe("2026-12-02");
     expect(stalePayload.rows).toEqual([]);
     expect(stalePayload.counts.total).toBe(0);
+  });
+
+  it("never labels 107.0 DRtg as Soft, computes 30-team defensive ranks, and queries DAILY_MORNING/daily_slate on Neon", async () => {
+    const toughReason = buildHumanReason({
+      player: "Jalen Brunson",
+      team: "NYK",
+      opponent: "BOS",
+      market: "PTS",
+      side: "OVER",
+      line: 25.5,
+      fairLine: 26.8,
+      paceFactor: 1.0,
+      matchupFactor: 1.06,
+      oppDefRating: 107.0,
+      defRank: 2,
+      oppB2b: false,
+      sampleGames: 10,
+    });
+    expect(toughReason).toContain("Tough defensive matchup (107.0 def rating).");
+    expect(toughReason).not.toContain("Soft defensive matchup");
+
+    const softReason = buildHumanReason({
+      player: "Jalen Brunson",
+      team: "NYK",
+      opponent: "BKN",
+      market: "PTS",
+      side: "OVER",
+      line: 25.5,
+      fairLine: 27.4,
+      paceFactor: 1.0,
+      matchupFactor: 1.04,
+      oppDefRating: 118.2,
+      defRank: 29,
+      oppB2b: false,
+      sampleGames: 10,
+    });
+    expect(softReason).toContain("Soft defensive matchup (118.2 def rating).");
+
+    const singleGamePayload = buildNbaPropsPayload(null, {
+      summary: { slate_date: "2026-12-02", generated_at_utc: "2026-12-02T18:00:00Z", games: [] },
+      dossiers: [
+        {
+          game_id: "g_nyk_bos",
+          away_team: "NYK",
+          home_team: "BOS",
+          kickoff_utc: "2026-12-02T23:30:00Z",
+          stage1_26_layer_context: {
+            l03_efficiency: { home_drtg_adj: 107.0, away_drtg_adj: 110.7 },
+          },
+          stage5_pinnacle_487: {
+            evaluations: [
+              {
+                market_group: "PLAYER_PROP",
+                player_name: "Jalen Brunson",
+                prop_family: "PTS",
+                line: 25.5,
+                selection: "OVER",
+                edge: 0.04,
+                ev_pct: 4.5,
+                conviction_score: 64,
+                analytic_meta: { pace_ratio: 1.0, matchup_ratio: 1.05, causal_games_n: 8 },
+              },
+            ],
+          },
+        },
+      ],
+    });
+    expect(singleGamePayload.rows.length).toBe(1);
+    expect(singleGamePayload.rows[0]?.defensiveMatchup.totalTeamsRated).toBe(30);
+    expect(singleGamePayload.rows[0]?.defensiveMatchup.label).toBe("Tough Defense");
+    expect(singleGamePayload.rows[0]?.reason).not.toContain("Soft defensive matchup");
+
+    // Verify awake Neon query uses windowSlot in ["DAILY_MORNING", "daily_slate"]
+    dbMocks.isStubMode.mockReturnValue(false);
+    dbMocks.findFirst.mockResolvedValueOnce(null);
+    await GET(new Request("http://localhost:3000/api/props/nba"));
+    expect(dbMocks.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { windowSlot: { in: ["DAILY_MORNING", "daily_slate"] } },
+      }),
+    );
   });
 });

@@ -232,6 +232,7 @@ export function loadStage0NbaExcludedSet(repoRoots?: readonly string[]): {
 interface RawDkReceipt {
   generated_at_utc?: string;
   salary_source?: string;
+  dk_draftables_verified?: boolean;
   draftables_verified?: boolean;
   salary_verified?: boolean;
   live_dk_lobby?: {
@@ -258,7 +259,11 @@ interface RawDkReceipt {
   };
   classic_portfolio_summary?: {
     salary_source?: string;
+    dk_draftables_verified?: boolean;
     draftables_verified?: boolean;
+    constraints_verified?: {
+      dk_draftables_verified?: boolean;
+    };
     top_lineups?: Array<{
       lineup_id?: string;
       total_salary?: number;
@@ -541,9 +546,12 @@ function detectDkSalariesVerified(
     .trim()
     .toLowerCase();
   if (
+    dkReceipt.dk_draftables_verified === false ||
     dkReceipt.draftables_verified === false ||
     dkReceipt.salary_verified === false ||
+    dkReceipt.classic_portfolio_summary?.dk_draftables_verified === false ||
     dkReceipt.classic_portfolio_summary?.draftables_verified === false ||
+    dkReceipt.classic_portfolio_summary?.constraints_verified?.dk_draftables_verified === false ||
     /synthetic|formula|estimated|unverified/.test(sourceFlag)
   ) {
     return false;
@@ -565,9 +573,12 @@ function detectDkSalariesVerified(
   }
 
   if (
+    dkReceipt.dk_draftables_verified === true ||
     dkReceipt.draftables_verified === true ||
     dkReceipt.salary_verified === true ||
+    dkReceipt.classic_portfolio_summary?.dk_draftables_verified === true ||
     dkReceipt.classic_portfolio_summary?.draftables_verified === true ||
+    dkReceipt.classic_portfolio_summary?.constraints_verified?.dk_draftables_verified === true ||
     sourceFlag === "draftkings_draftables"
   ) {
     return true;

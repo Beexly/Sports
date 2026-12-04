@@ -1272,6 +1272,25 @@ def _solve_single_classic_milp(
     return {"slot_map": slot_map, "selected_indices": set(slot_map.values())}
 
 
+def _resolve_draftables_result(
+    dk_draftables_payload: Optional[Mapping[str, Any]],
+    *,
+    mode: str,
+) -> Dict[str, Any]:
+    """
+    Resolve DK draftables without double-parsing an already-parsed result from
+    `fetch_dk_nba_draftables()` / `parse_dk_nba_draftables()`.
+    """
+    if (
+        isinstance(dk_draftables_payload, Mapping)
+        and "dk_draftables_verified" in dk_draftables_payload
+        and isinstance(dk_draftables_payload.get("players"), list)
+        and "draftables" not in dk_draftables_payload
+    ):
+        return dict(dk_draftables_payload)
+    return parse_dk_nba_draftables(dk_draftables_payload, mode=mode)
+
+
 def optimize_dk_nba_classic_portfolio(
     players: Sequence[Mapping[str, Any]],
     *,
@@ -1300,7 +1319,7 @@ def optimize_dk_nba_classic_portfolio(
     50-NN covariance (`lambda_min > 0`), 10,000-world QRE contest evaluation, and
     Newell MMIP vs EFPIP benchmarking.
     """
-    draftables_res = parse_dk_nba_draftables(dk_draftables_payload, mode="classic")
+    draftables_res = _resolve_draftables_result(dk_draftables_payload, mode="classic")
     merged_players, dk_draftables_verified = merge_dk_draftables_into_pool(players, draftables_res)
 
     clean_players, excluded = sanitize_nba_dfs_pool(
@@ -1673,7 +1692,7 @@ def optimize_dk_nba_showdown_portfolio(
     both-teams representation, zero-snap/OUT CPT ban, game-script correlation stacking,
     Bergman 2-entry expected-max evaluation, and 10,000-world QRE contest evaluation.
     """
-    draftables_res = parse_dk_nba_draftables(dk_draftables_payload, mode="showdown")
+    draftables_res = _resolve_draftables_result(dk_draftables_payload, mode="showdown")
     merged_players, dk_draftables_verified = merge_dk_draftables_into_pool(players, draftables_res)
 
     clean_players, excluded = sanitize_nba_dfs_pool(
@@ -2193,13 +2212,14 @@ def build_nba_dk_dfs_verification_receipt(
 
     draft_groups_raw = dk_lobby.get("draft_groups", []) or []
     classic_dgs_raw = [dg for dg in draft_groups_raw if int(dg.get("game_count") or 0) >= 2]
-    resolved_draftables = dk_draftables_payload
-    if resolved_draftables is None and not use_cache and classic_dgs_raw:
+    showdown_dgs_raw = [dg for dg in draft_groups_raw if int(dg.get("game_count") or 0) == 1]
+    resolved_classic_draftables = dk_draftables_payload
+    if resolved_classic_draftables is None and not use_cache and classic_dgs_raw:
         dg_id = classic_dgs_raw[0].get("draft_group_id") or classic_dgs_raw[0].get("draftGroupId")
         if dg_id is not None:
             fetched_dg = fetch_dk_nba_draftables(int(dg_id), mode="classic")
             if fetched_dg.get("dk_draftables_verified"):
-                resolved_draftables = {"draftables": fetched_dg.get("players", [])}
+                resolved_classic_draftables = fetched_dg
 
     stage0_truth: Dict[str, Any] = {}
     if DEFAULT_STAGE0_TRUTH_PATH.exists():
@@ -2221,7 +2241,7 @@ def build_nba_dk_dfs_verification_receipt(
         assist_combos_df=assist_df,
         n_worlds=n_worlds,
         n_field_lineups=200,
-        dk_draftables_payload=resolved_draftables,
+        dk_draftables_payload=resolved_classic_draftables,
     )
 
     # Showdown portfolio on the richest single game from tonight's live slate
@@ -2231,6 +2251,29 @@ def build_nba_dk_dfs_verification_receipt(
             by_game.setdefault(str(p["game_id"]), []).append(p)
     best_gid = max(by_game.keys(), key=lambda g: len(by_game[g]))
     sd_pool = [p for p in pool if str(p["game_id"]) == best_gid]
+    sd_teams = {str(p.get("team", "")).upper() for p in sd_pool if p.get("team")}
+    resolved_showdown_draftables = dk_draftables_payload
+    if resolved_showdown_draftables is None and not use_cache and showdown_dgs_raw:
+        first_verified_sd: Optional[Dict[str, Any]] = None
+        for sd_dg in showdown_dgs_raw[:8]:
+            sd_dg_id = sd_dg.get("draft_group_id") or sd_dg.get("draftGroupId")
+            if sd_dg_id is None:
+                continue
+            fetched_sd = fetch_dk_nba_draftables(int(sd_dg_id), mode="showdown")
+            if not fetched_sd.get("dk_draftables_verified"):
+                continue
+            if first_verified_sd is None:
+                first_verified_sd = fetched_sd
+            fetched_teams = {
+                str(dp.get("team", "")).upper()
+                for dp in fetched_sd.get("players", [])
+                if dp.get("team")
+            }
+            if len(sd_teams & fetched_teams) >= 2:
+                resolved_showdown_draftables = fetched_sd
+                break
+        if resolved_showdown_draftables is None and first_verified_sd is not None:
+            resolved_showdown_draftables = first_verified_sd
     showdown_res = optimize_dk_nba_showdown_portfolio(
         sd_pool,
         n_lineups=5,
@@ -2241,7 +2284,7 @@ def build_nba_dk_dfs_verification_receipt(
         assist_combos_df=assist_df,
         n_worlds=n_worlds,
         n_field_lineups=200,
-        dk_draftables_payload=resolved_draftables,
+        dk_draftables_payload=resolved_showdown_draftables,
     )
 
     # Late-swap proof: lock first 4 slots of top Classic lineup and mark 1 unlocked player OUT
@@ -2292,6 +2335,7 @@ def build_nba_dk_dfs_verification_receipt(
             "showdown_pool_size": len(sd_pool),
         },
         "classic_portfolio_summary": {
+            "dk_draftables_verified": bool(classic_res.get("dk_draftables_verified", False)),
             "n_lineups_generated": classic_res["n_lineups_generated"],
             "portfolio_summary": classic_res["portfolio_summary"],
             "tweedie_shrinkage_audit": classic_res["tweedie_shrinkage_audit"],
@@ -2301,6 +2345,7 @@ def build_nba_dk_dfs_verification_receipt(
             "top_lineups": classic_res["lineups"][:3],
         },
         "showdown_portfolio_summary": {
+            "dk_draftables_verified": bool(showdown_res.get("dk_draftables_verified", False)),
             "n_lineups_generated": showdown_res["n_lineups_generated"],
             "bergman_top2_expected_max": showdown_res["bergman_top2_expected_max"],
             "constraints_verified": showdown_res["constraints_verified"],

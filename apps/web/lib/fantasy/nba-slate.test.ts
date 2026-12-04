@@ -222,4 +222,46 @@ describe("nba-slate", () => {
       expect(["GS", "NY", "NO", "SA", "UTAH", "WSH"]).not.toContain(p.team);
     }
   });
+
+  it("unifies dk_draftables_verified false from Python receipt as salaryVerified=false", () => {
+    const root = makeTempDir();
+    fs.mkdirSync(path.join(root, "data", "nba"), { recursive: true });
+    fs.mkdirSync(path.join(root, "data", "engine", "nba"), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, "data", "nba", "nba_dk_dfs_verification_receipt.json"),
+      JSON.stringify({
+        generated_at_utc: "2026-12-04T15:00:00Z",
+        dk_draftables_verified: false,
+        live_dk_lobby: {
+          source: "draftkings_nba_lobby",
+          fetched_at_utc: "2026-12-04T15:00:00Z",
+          contests_count: 10,
+          draft_groups_count: 2,
+          featured_contests_sample: [],
+        },
+        classic_portfolio_summary: {
+          dk_draftables_verified: false,
+          top_lineups: [
+            {
+              lineup_id: "CLASSIC_1",
+              slots: {
+                PG: { player: "Jalen Brunson", team: "NYK", game_id: "g1", eligible_positions: "PG", salary: 9000, eb_projection: 44.2 },
+                SG: { player: "Derrick White", team: "BOS", game_id: "g1", eligible_positions: "PG/SG", salary: 7400, eb_projection: 36.1 },
+                SF: { player: "Mikal Bridges", team: "NYK", game_id: "g1", eligible_positions: "SG/SF", salary: 6800, eb_projection: 33.4 },
+                PF: { player: "Aaron Gordon", team: "DEN", game_id: "g2", eligible_positions: "PF", salary: 6200, eb_projection: 30.8 },
+                C: { player: "Luke Kornet", team: "SAS", game_id: "g2", eligible_positions: "C", salary: 4300, eb_projection: 19.5 },
+                G: { player: "Payton Pritchard", team: "BOS", game_id: "g1", eligible_positions: "PG", salary: 5200, eb_projection: 25.0 },
+                F: { player: "Harrison Barnes", team: "SAS", game_id: "g2", eligible_positions: "SF/PF", salary: 4600, eb_projection: 21.1 },
+                UTIL: { player: "Miles McBride", team: "NYK", game_id: "g1", eligible_positions: "SG", salary: 4400, eb_projection: 20.4 },
+              },
+            },
+          ],
+        },
+      }),
+      "utf-8",
+    );
+    const slate = loadRealNbaDfsSlate({ repoRoots: [root] });
+    expect(slate.status).toBe("LIVE");
+    expect(slate.salaryVerified).toBe(false);
+  });
 });
