@@ -165,43 +165,78 @@ _NBA_ONLY_TOKENS: frozenset[str] = frozenset(
 )
 
 _TEAM_NAME_HINTS: dict[str, tuple[str, str]] = {
-    "bills": ("BUF", "NFL"),
-    "chiefs": ("KC", "NFL"),
+    "cardinals": ("ARI", "NFL"),
+    "falcons": ("ATL", "NFL"),
     "ravens": ("BAL", "NFL"),
+    "bills": ("BUF", "NFL"),
+    "panthers": ("CAR", "NFL"),
+    "bears": ("CHI", "NFL"),
     "bengals": ("CIN", "NFL"),
-    "eagles": ("PHI", "NFL"),
+    "browns": ("CLE", "NFL"),
+    "cowboys": ("DAL", "NFL"),
+    "broncos": ("DEN", "NFL"),
     "lions": ("DET", "NFL"),
     "packers": ("GB", "NFL"),
+    "texans": ("HOU", "NFL"),
+    "colts": ("IND", "NFL"),
+    "jaguars": ("JAX", "NFL"),
+    "jags": ("JAX", "NFL"),
+    "chiefs": ("KC", "NFL"),
+    "raiders": ("LV", "NFL"),
+    "chargers": ("LAC", "NFL"),
+    "rams": ("LAR", "NFL"),
+    "dolphins": ("MIA", "NFL"),
+    "vikings": ("MIN", "NFL"),
+    "patriots": ("NE", "NFL"),
+    "pats": ("NE", "NFL"),
+    "saints": ("NO", "NFL"),
+    "giants": ("NYG", "NFL"),
+    "jets": ("NYJ", "NFL"),
+    "eagles": ("PHI", "NFL"),
+    "steelers": ("PIT", "NFL"),
     "niners": ("SF", "NFL"),
     "49ers": ("SF", "NFL"),
     "seahawks": ("SEA", "NFL"),
-    "cowboys": ("DAL", "NFL"),
-    "steelers": ("PIT", "NFL"),
-    "texans": ("HOU", "NFL"),
-    "vikings": ("MIN", "NFL"),
-    "broncos": ("DEN", "NFL"),
-    "dolphins": ("MIA", "NFL"),
+    "buccaneers": ("TB", "NFL"),
+    "bucs": ("TB", "NFL"),
+    "titans": ("TEN", "NFL"),
+    "commanders": ("WAS", "NFL"),
+    "hawks": ("ATL", "NBA"),
     "celtics": ("BOS", "NBA"),
-    "knicks": ("NYK", "NBA"),
-    "lakers": ("LAL", "NBA"),
-    "nuggets": ("DEN", "NBA"),
-    "thunder": ("OKC", "NBA"),
-    "bucks": ("MIL", "NBA"),
+    "nets": ("BKN", "NBA"),
+    "hornets": ("CHA", "NBA"),
+    "bulls": ("CHI", "NBA"),
     "cavaliers": ("CLE", "NBA"),
     "cavs": ("CLE", "NBA"),
-    "warriors": ("GSW", "NBA"),
     "mavericks": ("DAL", "NBA"),
     "mavs": ("DAL", "NBA"),
+    "nuggets": ("DEN", "NBA"),
+    "pistons": ("DET", "NBA"),
+    "warriors": ("GSW", "NBA"),
+    "rockets": ("HOU", "NBA"),
+    "pacers": ("IND", "NBA"),
+    "clippers": ("LAC", "NBA"),
+    "lakers": ("LAL", "NBA"),
+    "grizzlies": ("MEM", "NBA"),
+    "heat": ("MIA", "NBA"),
+    "bucks": ("MIL", "NBA"),
+    "timberwolves": ("MIN", "NBA"),
+    "wolves": ("MIN", "NBA"),
+    "pelicans": ("NOP", "NBA"),
+    "pels": ("NOP", "NBA"),
+    "knicks": ("NYK", "NBA"),
+    "thunder": ("OKC", "NBA"),
+    "magic": ("ORL", "NBA"),
     "sixers": ("PHI", "NBA"),
     "76ers": ("PHI", "NBA"),
     "suns": ("PHX", "NBA"),
+    "blazers": ("POR", "NBA"),
+    "trail blazers": ("POR", "NBA"),
+    "kings": ("SAC", "NBA"),
     "spurs": ("SAS", "NBA"),
-    "grizzlies": ("MEM", "NBA"),
-    "timberwolves": ("MIN", "NBA"),
-    "wolves": ("MIN", "NBA"),
-    "magic": ("ORL", "NBA"),
-    "pacers": ("IND", "NBA"),
-    "rockets": ("HOU", "NBA"),
+    "raptors": ("TOR", "NBA"),
+    "jazz": ("UTA", "NBA"),
+    "wizards": ("WAS", "NBA"),
 }
 
 
@@ -352,9 +387,7 @@ class BudgetLedger:
 
     def can_afford_lane(self, lane: QueryLaneSpec) -> bool:
         """Return True iff estimated worst-case marginal cost fits within remaining cap."""
-        marginal_worst_case = (lane.max_results * POST_READ_USD) + (
-            min(lane.max_results, 15) * USER_READ_USD
-        )
+        marginal_worst_case = lane.max_results * (POST_READ_USD + USER_READ_USD)
         return (self.estimated_spend_usd + marginal_worst_case) <= (self.max_budget_usd + 1e-9)
 
     def record_response(self, post_ids: Sequence[str], user_ids: Sequence[str]) -> None:
@@ -439,37 +472,35 @@ def _extract_mentions_and_teams(
 
     sport: SportTag = default_sport
     if default_sport == "CROSS_SPORT":
+        nba_tokens = (
+            "nba",
+            "minutes restriction",
+            "back-to-back",
+            "b2b",
+            "rebound",
+            "assist",
+            "drop coverage",
+            "epm",
+            "darko",
+            "rim",
+        )
+        nfl_tokens = (
+            "nfl",
+            "qb",
+            "snap count",
+            "dropback",
+            "epa",
+            "yprr",
+            "ryoe",
+            "touchdown",
+            "rushing",
+            "receiving",
+        )
         nba_hits = sum(
-            1
-            for tok in (
-                "nba",
-                "minutes restriction",
-                "back-to-back",
-                "b2b",
-                "rebound",
-                "assist",
-                "drop coverage",
-                "epm",
-                "darko",
-                "rim",
-            )
-            if tok in lower
+            1 for tok in nba_tokens if re.search(rf"\b{re.escape(tok)}\b", lower)
         )
         nfl_hits = sum(
-            1
-            for tok in (
-                "nfl",
-                "qb",
-                "snap count",
-                "dropback",
-                "epa",
-                "yprr",
-                "ryoe",
-                "touchdown",
-                "rushing",
-                "receiving",
-            )
-            if tok in lower
+            1 for tok in nfl_tokens if re.search(rf"\b{re.escape(tok)}\b", lower)
         )
         if nba_hits > nfl_hits:
             sport = "NBA"
@@ -477,12 +508,23 @@ def _extract_mentions_and_teams(
             sport = "NFL"
         elif upper_words & _NBA_ONLY_TOKENS:
             sport = "NBA"
+        else:
+            hint_sports = {
+                hint_sport
+                for hint, (_, hint_sport) in _TEAM_NAME_HINTS.items()
+                if re.search(rf"\b{re.escape(hint)}\b", lower)
+            }
+            if hint_sports == {"NBA"}:
+                sport = "NBA"
+            elif hint_sports == {"NFL"}:
+                sport = "NFL"
 
     metric_patterns: tuple[tuple[str, str], ...] = (
         (r"epa/play", "EPA_per_play"),
         (r"\bepa\b", "EPA"),
+        (r"\bwpa\b|win probability added", "WPA"),
         (r"\bcpoe\b", "CPOE"),
-        (r"\bryoe\b", "RYOE"),
+        (r"\bryoe\b|rushing yards over expectation", "RYOE"),
         (r"\byprr\b", "YPRR"),
         (r"\bproe\b", "PROE"),
         (r"\badot\b", "aDOT"),
@@ -491,16 +533,21 @@ def _extract_mentions_and_teams(
         (r"\bcushion\b", "NGS_Cushion"),
         (r"pressure rate", "PressureRate"),
         (r"\bblitz(?:es|ed|ing)?\b", "BlitzRate"),
+        (r"\b(pass block(?:ing)?|pass rush|run block(?:ing)?)\b", "TrenchGrading"),
+        (r"\bpersonnel\b", "PersonnelGrouping"),
         (r"\bsnaps?\b", "SnapShare"),
         (r"target share", "TargetShare"),
         (r"\broutes?\b", "RouteParticipation"),
         (r"\bepm\b", "NBA_EPM"),
         (r"\bdarko\b", "NBA_DARKO"),
+        (r"\blebron\b", "NBA_LEBRON"),
+        (r"\bsor\b", "NBA_SOR"),
         (r"second spectrum", "SecondSpectrum"),
         (r"\bsynergy\b", "SynergyPlayType"),
         (r"net rating", "NetRating"),
+        (r"efficiency landscape", "EfficiencyLandscape"),
         (r"\brim\b", "RimFrequencyOrDefense"),
-        (r"drop coverage", "DropCoverage"),
+        (r"drop coverage|double team|double drag|soft hedge|pre-switch", "DropCoverage"),
         (r"\bminutes\b", "MinutesRotation"),
         (r"back-to-back|\bb2b\b", "B2B_Rest"),
         (r"rest disadvantage|\brest\b", "RestDisadvantage"),
@@ -512,17 +559,25 @@ def _extract_mentions_and_teams(
     metrics = [label for pattern, label in metric_patterns if re.search(pattern, lower)]
 
     families: list[str] = []
-    if any(
-        re.search(rf"\b{w}\b", lower)
-        for w in ("questionable", "doubtful", "inactive", "injury", "decoy", "limited")
+    if re.search(
+        r"\b(questionable|doubtful|probable|inactive|injury|decoy|limited|mri|"
+        r"concussion|hamstring|ankle|knee|illness)\b|"
+        r"\b(?:available|out)\s+(?:tonight|today|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b|"
+        r"injured reserve|practice squad|back at practice|return window",
+        lower,
     ):
         families.append("injury_decoy_or_snap_cap")
-    if re.search(r"\b(pressure|sacks?|o-line|trench|blitz|pass block)\b|\bol\b", lower):
+    if re.search(
+        r"\b(pressure|sacks?|o-line|trench|blitz|pass block(?:ing)?|pass rush|run d)\b|\bol\b",
+        lower,
+    ):
         families.append("ol_trench_or_pressure")
-    if re.search(r"\b(cpoe|epa|adot|proe|qb|dropback)\b|time to throw", lower):
+    if re.search(r"\b(cpoe|epa|wpa|adot|proe|qb|dropback)\b|time to throw", lower):
         families.append("qb_ngs_or_efficiency")
     if re.search(
-        r"\b(yprr|ryoe|routes?|separation|rb|wr|te)\b|target share", lower
+        r"\b(yprr|ryoe|routes?|separation|rb|wr|te|personnel)\b|"
+        r"target share|rushing yards over expectation",
+        lower,
     ):
         families.append("wr_rb_usage_or_yprr")
     if re.search(
@@ -530,27 +585,51 @@ def _extract_mentions_and_teams(
     ):
         families.append("weather_or_travel_rest")
     if re.search(
-        r"\b(starter|gtd)\b|starting lineup|minutes restriction|minutes limit", lower
+        r"\b(starter|gtd)\b|will start|starting lineup|minutes restriction|minutes limit",
+        lower,
     ):
         families.append("nba_lineup_or_minutes_limit")
     if re.search(
-        r"\b(epm|darko|synergy|rim)\b|second spectrum|drop coverage|on/off", lower
+        r"\b(epm|darko|lebron|sor|synergy|rim)\b|"
+        r"second spectrum|drop coverage|double team|double drag|soft hedge|pre-switch|"
+        r"efficiency landscape|shot making|on/off",
+        lower,
     ):
         families.append("nba_tracking_or_scheme")
     if re.search(r"\b(refs?|referee|fouls?)\b|free throw", lower):
         families.append("nba_ref_or_foul_env")
 
-    team_pool = _NBA_TEAM_TOKENS if sport == "NBA" else _NFL_TEAM_TOKENS
+    if sport == "NBA":
+        team_pool = _NBA_TEAM_TOKENS
+    elif sport == "CROSS_SPORT":
+        team_pool = _NFL_TEAM_TOKENS + _NBA_TEAM_TOKENS
+    else:
+        team_pool = _NFL_TEAM_TOKENS
     teams: list[str] = sorted(upper_words.intersection(team_pool))
     for hint, (abbr, hint_sport) in _TEAM_NAME_HINTS.items():
         if (
             re.search(rf"\b{re.escape(hint)}\b", lower)
-            and (default_sport == "CROSS_SPORT" or hint_sport == sport)
+            and (sport == "CROSS_SPORT" or hint_sport == sport)
             and abbr not in teams
         ):
             teams.append(abbr)
 
     return sport, sorted(set(metrics)), sorted(set(families)), sorted(set(teams))
+
+
+def _parse_created_at_utc(raw_ts: str) -> datetime | None:
+    """Parse an ISO-8601 UTC timestamp string into a timezone-aware datetime."""
+    text = raw_ts.strip()
+    if not text:
+        return None
+    normalized = text[:-1] + "+00:00" if text.endswith("Z") else text
+    try:
+        dt = datetime.fromisoformat(normalized)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=UTC)
+    return dt.astimezone(UTC)
 
 
 def _wire_targets_for_post(sport: SportTag, families: Sequence[str]) -> list[str]:
@@ -561,7 +640,7 @@ def _wire_targets_for_post(sport: SportTag, families: Sequence[str]) -> list[str
             targets.add("intelligence/nba/nba_stage0_roster_and_lineup_gate.py")
         if "nba_tracking_or_scheme" in families or "weather_or_travel_rest" in families:
             targets.add("intelligence/nba/nba_live_feeds.py")
-    else:
+    elif sport == "NFL":
         targets.add("intelligence/coaching/x_sweep_production_signals.py")
         targets.add("src/gse_platform_p0/pipeline.py")
         if "injury_decoy_or_snap_cap" in families:
@@ -570,6 +649,8 @@ def _wire_targets_for_post(sport: SportTag, families: Sequence[str]) -> list[str
             targets.add("intelligence/engine/unified_xsituational_and_settlement_bridge.py")
         if "weather_or_travel_rest" in families:
             targets.add("src/gse_platform_p0/audit_and_narrative.py")
+    else:
+        targets.add("intelligence/context/x_api_situational_feed.py")
     return sorted(targets)
 
 
@@ -581,12 +662,21 @@ def compile_harvest_payload(
     usage_after: Mapping[str, Any],
     stopped_reason: str,
     generated_at: str | None = None,
+    lane_errors: Sequence[str] | None = None,
+    max_post_age_hours: float | None = 168.0,
+    reference_utc: datetime | None = None,
+    require_classified_signal: bool = True,
 ) -> dict[str, Any]:
     """Transform raw X API v2 responses into a deduplicated pure-ASCII engine signal pack."""
     ts = generated_at or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ref_now = reference_utc or _parse_created_at_utc(ts) or datetime.now(UTC)
+    if ref_now.tzinfo is None:
+        ref_now = ref_now.replace(tzinfo=UTC)
     users_by_id: dict[str, dict[str, Any]] = {}
     records_by_post_id: dict[str, dict[str, Any]] = {}
     lane_summaries: list[dict[str, Any]] = []
+    dropped_stale_or_invalid_posts = 0
+    quarantined_unclassified_posts = 0
 
     for lane, raw in lane_responses:
         includes = raw.get("includes") or {}
@@ -617,6 +707,16 @@ def compile_harvest_payload(
             pid = str(tw.get("id") or "").strip()
             if not pid:
                 continue
+            raw_created_at = str(tw.get("created_at") or "").strip()
+            created_dt = _parse_created_at_utc(raw_created_at)
+            if created_dt is None:
+                dropped_stale_or_invalid_posts += 1
+                continue
+            age_hours = (ref_now - created_dt).total_seconds() / 3600.0
+            is_stale = max_post_age_hours is not None and age_hours > max_post_age_hours
+            if age_hours < -0.5 or is_stale:
+                dropped_stale_or_invalid_posts += 1
+                continue
             note_obj = tw.get("note_tweet") or {}
             raw_text = str(note_obj.get("text") or tw.get("text") or "")
             ascii_text = to_pure_ascii(raw_text)
@@ -634,6 +734,9 @@ def compile_harvest_payload(
             engagement_score = likes + (2 * reposts) + (2 * bookmarks) + replies
 
             sport, metrics, families, teams = _extract_mentions_and_teams(ascii_text, lane.sport)
+            if require_classified_signal and not metrics and not families:
+                quarantined_unclassified_posts += 1
+                continue
             wire_targets = _wire_targets_for_post(sport, families)
             is_new_analyst = username.lower() not in _SEEDED_HANDLES
             signal_score = engagement_score + (15 * len(metrics)) + (10 * len(families))
@@ -740,6 +843,7 @@ def compile_harvest_payload(
             "unique_users_billed": len(budget_ledger.seen_user_ids),
             "api_calls_executed": budget_ledger.calls_executed,
             "stopped_reason": stopped_reason,
+            "lane_errors": list(lane_errors or []),
             "project_usage_before": u_before,
             "project_usage_after": u_after,
             "project_cap": cap,
@@ -754,6 +858,8 @@ def compile_harvest_payload(
             "newly_discovered_analysts": sum(
                 1 for a in analysts if a["is_newly_discovered_analyst"]
             ),
+            "dropped_stale_or_invalid_posts": dropped_stale_or_invalid_posts,
+            "quarantined_unclassified_posts": quarantined_unclassified_posts,
         },
         "analysts": analysts,
         "signals": signals,
@@ -815,8 +921,7 @@ def run_harvest(
     ledger = BudgetLedger(max_budget_usd=max_budget_usd)
     if dry_run:
         projected_worst = sum(
-            (lane.max_results * POST_READ_USD) + (min(lane.max_results, 15) * USER_READ_USD)
-            for lane in QUERY_LANES
+            lane.max_results * (POST_READ_USD + USER_READ_USD) for lane in QUERY_LANES
         )
         return {
             "mode": "dry_run",
@@ -838,41 +943,62 @@ def run_harvest(
     usage_before = fetch_usage_tweets(bearer_token)
 
     lane_responses: list[tuple[QueryLaneSpec, dict[str, Any]]] = []
+    lane_errors: list[str] = []
     stopped_reason = "all_lanes_completed"
+    pack: dict[str, Any] = {}
 
-    for lane in QUERY_LANES:
-        if not ledger.can_afford_lane(lane):
-            stopped_reason = f"budget_cap_reached_before_{lane.lane_id}"
-            break
-        try:
-            raw = fetch_recent_search_lane(lane, bearer_token)
-        except urllib.error.HTTPError as exc:
-            err_body = exc.read().decode("utf-8", errors="ignore")[:200]
-            stopped_reason = f"http_{exc.code}_on_{lane.lane_id}:{to_pure_ascii(err_body)}"
-            if exc.code in (401, 402, 403, 429):
+    try:
+        for lane in QUERY_LANES:
+            if not ledger.can_afford_lane(lane):
+                stopped_reason = f"budget_cap_reached_before_{lane.lane_id}"
                 break
-            continue
-        post_ids = [str(item.get("id") or "") for item in (raw.get("data") or [])]
-        user_ids = [
-            str(item.get("id") or "") for item in ((raw.get("includes") or {}).get("users") or [])
-        ]
-        ledger.record_response(post_ids, user_ids)
-        lane_responses.append((lane, raw))
-
-    usage_after = fetch_usage_tweets(bearer_token)
-    pack = compile_harvest_payload(
-        lane_responses=lane_responses,
-        budget_ledger=ledger,
-        usage_before=usage_before,
-        usage_after=usage_after,
-        stopped_reason=stopped_reason,
-    )
-    write_ascii_outputs(pack, json_out=json_out, feed_out=feed_out)
+            try:
+                raw = fetch_recent_search_lane(lane, bearer_token)
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="ignore")[:200]
+                msg = f"http_{exc.code}_on_{lane.lane_id}:{to_pure_ascii(err_body)}"
+                lane_errors.append(msg)
+                if exc.code in (401, 402, 403, 429):
+                    stopped_reason = msg
+                    break
+                continue
+            except (urllib.error.URLError, json.JSONDecodeError, TimeoutError) as exc:
+                lane_errors.append(f"network_or_parse_error_on_{lane.lane_id}:{type(exc).__name__}")
+                continue
+            post_ids = [str(item.get("id") or "") for item in (raw.get("data") or [])]
+            user_ids = [
+                str(item.get("id") or "")
+                for item in ((raw.get("includes") or {}).get("users") or [])
+            ]
+            ledger.record_response(post_ids, user_ids)
+            lane_responses.append((lane, raw))
+            if ledger.estimated_spend_usd >= max_budget_usd:
+                stopped_reason = f"budget_cap_reached_after_{lane.lane_id}"
+                break
+    finally:
+        usage_after: dict[str, Any] = {}
+        try:
+            usage_after = fetch_usage_tweets(bearer_token)
+        except (urllib.error.URLError, json.JSONDecodeError, TimeoutError):
+            usage_after = {}
+        pack = compile_harvest_payload(
+            lane_responses=lane_responses,
+            budget_ledger=ledger,
+            usage_before=usage_before,
+            usage_after=usage_after,
+            stopped_reason=stopped_reason,
+            lane_errors=lane_errors,
+        )
+        if lane_responses or ledger.calls_executed > 0 or lane_errors:
+            write_ascii_outputs(pack, json_out=json_out, feed_out=feed_out)
     return pack
 
 
 def main() -> int:
     """CLI entrypoint for metered NFL + NBA X API v2 situational harvesting."""
+    now_utc = datetime.now(UTC)
+    date_tag_us = now_utc.strftime("%Y_%m_%d")
+    date_tag_iso = now_utc.strftime("%Y-%m-%d")
     parser = argparse.ArgumentParser(
         description="Budget-metered read-only X API v2 NFL & NBA situational intel harvester."
     )
@@ -896,12 +1022,12 @@ def main() -> int:
     parser.add_argument(
         "--json-out",
         type=Path,
-        default=Path("data/engine/x_api_nfl_nba_situational_intel_2026_12_04.json"),
+        default=Path(f"data/engine/x_api_nfl_nba_situational_intel_{date_tag_us}.json"),
     )
     parser.add_argument(
         "--feed-out",
         type=Path,
-        default=Path("brain/feeds/2026-12-04/x_api_nfl_nba_situational_intel_2026_12_04.jsonl"),
+        default=Path(f"brain/feeds/{date_tag_iso}/x_api_nfl_nba_situational_intel_{date_tag_us}.jsonl"),
     )
     args = parser.parse_args()
     result = run_harvest(

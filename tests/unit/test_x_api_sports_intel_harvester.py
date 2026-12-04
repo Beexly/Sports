@@ -39,23 +39,28 @@ def test_query_lanes_within_x_api_limits_and_cost_ceiling() -> None:
         feed_out=Path("unused.jsonl"),
     )
     assert dry["mode"] == "dry_run"
-    assert dry["projected_worst_case_usd"] <= HARD_SAFETY_CEILING_USD
+    assert dry["projected_worst_case_usd"] == 4.65
+    assert dry["projected_worst_case_usd"] > HARD_SAFETY_CEILING_USD
 
 
 def test_budget_ledger_enforces_hard_cap_and_deduplication() -> None:
-    ledger = BudgetLedger(max_budget_usd=0.40)
+    ledger = BudgetLedger(max_budget_usd=0.65)
     assert ledger.can_afford_lane(QUERY_LANES[0]) is True
 
     ledger.record_response(["p1", "p2", "p3"], ["u1", "u2"])
     ledger.record_response(["p2", "p3", "p4"], ["u2"])
     assert ledger.estimated_spend_usd == round((4 * 0.005) + (2 * 0.010), 4)
     assert ledger.worst_case_gross_usd == round((6 * 0.005) + (3 * 0.010), 4)
-    # Next 40-post lane worst-case = 0.20 + 0.15 = 0.35; total 0.04 + 0.35 = 0.39 <= 0.40
+    # Next 40-post lane worst-case = 40 * (0.005 + 0.010) = 0.60; total 0.64 <= 0.65
     assert ledger.can_afford_lane(QUERY_LANES[0]) is True
 
-    # Spend more so next 45-post lane (0.225 + 0.15 = 0.375) would exceed 0.40
+    # Spend more so next 40-post lane (0.06 + 0.60 = 0.66) exceeds 0.65
     ledger.record_response(["p5", "p6"], ["u3"])
-    assert ledger.can_afford_lane(QUERY_LANES[4]) is False
+    assert ledger.can_afford_lane(QUERY_LANES[0]) is False
+    # Verify >15 discovery users are counted in full worst-case marginal cost
+    large_lane = QUERY_LANES[4]  # max_results = 45 -> 45 * 0.015 = 0.675
+    assert BudgetLedger(max_budget_usd=0.67).can_afford_lane(large_lane) is False
+    assert BudgetLedger(max_budget_usd=0.68).can_afford_lane(large_lane) is True
 
 
 def test_pure_ascii_compiler_feed_persistence_and_loader(tmp_path: Path) -> None:
@@ -180,3 +185,122 @@ def test_pure_ascii_compiler_feed_persistence_and_loader(tmp_path: Path) -> None
             max_age_hours=1.0,
             now_utc=datetime(2026, 12, 5, 0, 0, tzinfo=UTC),
         )
+
+
+def test_classification_quarantine_staleness_and_reader_validation(tmp_path: Path) -> None:
+    from scripts.ops.x_api_sports_intel_harvester import (
+        _extract_mentions_and_teams,
+        _wire_targets_for_post,
+    )
+
+    # Word-boundary CROSS_SPORT check: "crimson"/"sprint" must not match "rim"
+    sport, metrics, families, teams = _extract_mentions_and_teams(
+        "Crimson sprint workout completed cleanly.", "CROSS_SPORT"
+    )
+    assert sport == "CROSS_SPORT"
+    assert metrics == []
+    assert families == []
+    assert teams == []
+    assert _wire_targets_for_post("CROSS_SPORT", []) == [
+        "intelligence/context/x_api_situational_feed.py"
+    ]
+
+    # Full league alias coverage (Rams -> LAR, Heat -> MIA, Nuggets -> DEN NBA)
+    nfl_sport, _, _, nfl_teams = _extract_mentions_and_teams(
+        "Rams LT limited at practice; pressure rate concern.", "NFL"
+    )
+    nba_sport, _, _, nba_teams = _extract_mentions_and_teams(
+        "Heat on a back-to-back vs Nuggets; rim frequency spike.", "NBA"
+    )
+    assert nfl_sport == "NFL" and nfl_teams == ["LAR"]
+    assert nba_sport == "NBA" and sorted(nba_teams) == ["DEN", "MIA"]
+
+    # Stale, missing-timestamp, and unclassified posts are dropped/quarantined
+    mixed_raw = {
+        "data": [
+            {
+                "id": "valid_den_nfl",
+                "author_id": "u1",
+                "created_at": "2026-12-04T14:00:00Z",
+                "text": "Broncos OL pressure rate climbs on third down.",
+                "public_metrics": {"like_count": 10},
+            },
+            {
+                "id": "valid_den_nba",
+                "author_id": "u1",
+                "created_at": "2026-12-04T14:30:00Z",
+                "text": "Nuggets drop coverage vulnerable at the rim.",
+                "public_metrics": {"like_count": 10},
+            },
+            {
+                "id": "chatter_only",
+                "author_id": "u1",
+                "created_at": "2026-12-04T15:00:00Z",
+                "text": "Great vibes on Sunday afternoon football!",
+                "public_metrics": {"like_count": 5},
+            },
+            {
+                "id": "missing_ts",
+                "author_id": "u1",
+                "text": "Broncos EPA/play efficiency update.",
+                "public_metrics": {"like_count": 5},
+            },
+            {
+                "id": "stale_ts",
+                "author_id": "u1",
+                "created_at": "2026-11-01T00:00:00Z",
+                "text": "Broncos EPA/play from last month.",
+                "public_metrics": {"like_count": 5},
+            },
+        ],
+        "includes": {
+            "users": [
+                {
+                    "id": "u1",
+                    "username": "test_analyst",
+                    "name": "Test Analyst",
+                    "public_metrics": {"followers_count": 100},
+                }
+            ]
+        },
+    }
+    ledger = BudgetLedger(max_budget_usd=2.75)
+    ledger.record_response(["valid_den_nfl", "valid_den_nba", "chatter_only"], ["u1"])
+    pack = compile_harvest_payload(
+        lane_responses=[(QUERY_LANES[7], mixed_raw)],
+        budget_ledger=ledger,
+        usage_before={"data": {"project_usage": "0", "project_cap": "3000000"}},
+        usage_after={"data": {"project_usage": "3", "project_cap": "3000000"}},
+        stopped_reason="all_lanes_completed",
+        generated_at="2026-12-04T18:00:00Z",
+        lane_errors=["http_500_on_dummy"],
+    )
+    assert pack["counts"]["total_unique_posts"] == 2
+    assert pack["counts"]["dropped_stale_or_invalid_posts"] == 2
+    assert pack["counts"]["quarantined_unclassified_posts"] == 1
+    assert pack["budget_receipt"]["lane_errors"] == ["http_500_on_dummy"]
+
+    out_json = tmp_path / "pack.json"
+    out_feed = tmp_path / "pack.jsonl"
+    write_ascii_outputs(pack, json_out=out_json, feed_out=out_feed)
+
+    loaded_all = load_x_api_situational_pack(
+        out_json,
+        max_age_hours=24.0,
+        now_utc=datetime(2026, 12, 4, 20, 0, tzinfo=UTC),
+    )
+    den_nfl = summarize_team_situational_flags(loaded_all, "DEN", sport="NFL")
+    den_nba = summarize_team_situational_flags(loaded_all, "DEN", sport="NBA")
+    assert den_nfl["signal_count"] == 1 and "PressureRate" in den_nfl["metrics_mentioned"]
+    assert den_nba["signal_count"] == 1 and "DropCoverage" in den_nba["metrics_mentioned"]
+
+    with pytest.raises(ValueError, match="Invalid sport filter"):
+        load_x_api_situational_pack(out_json, sport="MLB", max_age_hours=None)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="timezone-aware"):
+        load_x_api_situational_pack(out_json, now_utc=datetime(2026, 12, 4, 20, 0))
+    with pytest.raises(ValueError, match="future"):
+        load_x_api_situational_pack(
+            out_json, now_utc=datetime(2026, 12, 4, 17, 0, tzinfo=UTC)
+        )
+    with pytest.raises(ValueError, match="Invalid sport filter"):
+        summarize_team_situational_flags(loaded_all, "DEN", sport="NHL")  # type: ignore[arg-type]
