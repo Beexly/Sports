@@ -88,7 +88,12 @@ def _run_local_refresh(slate_date_override: Optional[str]) -> None:
     wf_rc = wf_main(wf_args)
     if wf_rc != 0:
         raise RuntimeError(f"nba_connected_game_workflow exited with {wf_rc}")
-    dfs_rc = dfs_main()
+    orig_argv = sys.argv[:]
+    try:
+        sys.argv = [orig_argv[0]]
+        dfs_rc = dfs_main()
+    finally:
+        sys.argv = orig_argv
     if dfs_rc != 0:
         raise RuntimeError(f"nba_dk_classic_and_showdown_optimizer exited with {dfs_rc}")
 
