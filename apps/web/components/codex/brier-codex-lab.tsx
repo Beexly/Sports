@@ -67,18 +67,18 @@ export function BrierCodexLab(): JSX.Element {
 
   const novaVoice = useMemo(() => {
     if (probs[0] === 95 && probs[1] === 95 && probs[2] === 95) {
-      return "Nova: Two-and-one looks heroic in a graphic. Squared error puts him at 0.3025 - losing straight up to a quarter.";
+      return "2-1 looks great in a hype post, right? Under fair scoring, calling 95 on every game gives 0.3025 - worse than flipping a coin.";
     }
     if (!beatsCoin && maxSlider >= 85) {
-      return "Nova: Oof. Squared error just taxed you heavily on one miss. Calling 95 means you only get to be wrong once in twenty.";
+      return "Ouch. One surprise upset just added a huge miss penalty. Calling 95 means you only get to be wrong 1 time in 20.";
     }
     if (!beatsCoin) {
-      return "Nova: Above 0.2500 means a literal quarter beat this slip. Dial the heat back where uncertainty is real.";
+      return "Scoring above 0.2500 means a coin flip beat this card. Lower the confidence when a game is close.";
     }
     if (breakdown.meanBrier < 0.16) {
-      return "Nova: Sharp, honest probability mass - rewarded without bluffing certainty. Everybody else hides their misses.";
+      return "Clean, honest numbers. Good confidence without faking locks.";
     }
-    return "Nova: Under the 0.2500 coin benchmark. Respectable calibration - drag Jacksonville to 95 if you want to watch the Bluff Tax explode.";
+    return "Under the 0.2500 coin-flip score. Click the orange 95 Tout button to watch fake certainty backfire.";
   }, [probs, beatsCoin, maxSlider, breakdown.meanBrier]);
 
   const curvePoints = useMemo(() => {
@@ -103,7 +103,7 @@ export function BrierCodexLab(): JSX.Element {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF4D2E]">
-              GSE Math Codex - Episode 01 - Glenn W. Brier (1950)
+              Guide #01 - Honest Confidence
             </p>
             <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-white">
               Interactive 3-Play Bluff Tax Lab
@@ -127,9 +127,9 @@ export function BrierCodexLab(): JSX.Element {
           </div>
         </div>
 
-        <div className="mt-6 rounded-xl border border-mineral bg-eclipse/70 p-4 font-mono text-sm text-ion-1">
-          BS = (1 / N) * sum((f_t - o_t)^2) &nbsp;|&nbsp; Coin-Flip Benchmark (0.50 on every game) ={" "}
-          <strong className="text-white">0.2500</strong> (lower is better)
+        <div className="mt-6 rounded-xl border border-mineral bg-eclipse/70 p-4 text-sm text-ion-1">
+          How scoring works: Every miss adds a penalty, and lower is better. Flipping a coin on
+          every game scores <strong className="text-white">0.2500</strong>.
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-3">
@@ -138,7 +138,7 @@ export function BrierCodexLab(): JSX.Element {
               <div className="flex items-center justify-between font-mono text-xs text-ion-2">
                 <span>{game.matchup}</span>
                 <span className={game.outcome === 1 ? "text-verify" : "text-[#FF4D2E]"}>
-                  {game.outcome === 1 ? "HIT (o=1)" : "MISS (o=0)"}
+                  {game.outcome === 1 ? "WON" : "MISSED"}
                 </span>
               </div>
               <div className="mt-1 font-display text-lg text-white">{game.scoreLabel}</div>
@@ -148,8 +148,8 @@ export function BrierCodexLab(): JSX.Element {
                 htmlFor={`codex-slider-${game.id}`}
                 className="mt-4 flex items-center justify-between font-mono text-xs text-ion-1"
               >
-                <span>Claimed Probability f_{idx + 1}</span>
-                <span className="text-base font-bold text-white">{f.toFixed(2)}</span>
+                <span>Confidence Called (Game {idx + 1})</span>
+                <span className="text-base font-bold text-white">{pct}/100 ({f.toFixed(2)})</span>
               </label>
               <input
                 id={`codex-slider-${game.id}`}
@@ -168,7 +168,7 @@ export function BrierCodexLab(): JSX.Element {
                 className="mt-2 w-full accent-[#FF4D2E]"
               />
               <div className="mt-3 flex items-center justify-between font-mono text-xs">
-                <span className="text-ion-2">({f.toFixed(2)} - {game.outcome})^2</span>
+                <span className="text-ion-2">Penalty on this game</span>
                 <span className="font-bold text-white">{penalty.toFixed(4)}</span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-ion-2">{game.note}</p>
@@ -179,7 +179,7 @@ export function BrierCodexLab(): JSX.Element {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="rounded-xl border border-mineral bg-eclipse/60 p-5">
             <div className="font-mono text-xs uppercase tracking-wider text-ion-2">
-              Your 3-Game Brier Score
+              Your 3-Game Fairness Score (Lower Wins)
             </div>
             <div className="mt-2 flex items-baseline gap-4">
               <span
@@ -200,13 +200,13 @@ export function BrierCodexLab(): JSX.Element {
 
           <div className="rounded-xl border border-mineral bg-obsidian/70 p-5">
             <div className="font-mono text-xs uppercase tracking-wider text-ion-2">
-              Squared Miss Penalty Curve: L(f, 0) = f^2
+              How Fast the Miss Penalty Grows
             </div>
             <svg
               viewBox="0 0 340 130"
               className="mt-2 h-32 w-full"
               role="img"
-              aria-label="Quadratic Brier miss penalty curve"
+              aria-label="Miss penalty curve"
             >
               <line x1="20" y1="87" x2="320" y2="87" stroke="#475569" strokeDasharray="4 4" />
               <text x="24" y="82" fill="#94A3B8" fontSize="9" fontFamily="monospace">
@@ -216,21 +216,20 @@ export function BrierCodexLab(): JSX.Element {
               <circle cx={thirdDotX} cy={thirdDotY} r="5.5" fill="#10B981" stroke="#FFFFFF" strokeWidth="1.5" />
             </svg>
             <p className="mt-1 font-mono text-[11px] text-ion-2">
-              Play 3 miss dot: f={Number(probs[2] / 100).toFixed(2)} -&gt; squared tax{" "}
-              {thirdDotPenalty.toFixed(4)}
+              Game 3 miss at {probs[2]}/100 confidence adds a {thirdDotPenalty.toFixed(4)} penalty
             </p>
           </div>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/calibration" className="btn btn-primary">
-            Inspect Live Calibration Room
+          <Link href="/codex/02" className="btn btn-primary">
+            Next Guide: Even Testing
           </Link>
           <Link href="/ev" className="btn btn-ghost">
-            Open Live Price-Gap Scanner
+            Open Live Price Gaps
           </Link>
           <Link href="/pricing" className="btn btn-ghost">
-            View Founding Plans
+            View Plans
           </Link>
         </div>
       </div>

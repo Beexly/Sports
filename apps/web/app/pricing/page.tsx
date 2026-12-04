@@ -16,7 +16,7 @@ import {
   SUNDAY_CREDIT_BACK_WHOP_URL,
 } from "@/lib/conversion/week12-primetime-config";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
-import { getActiveSlateMeta, isPackWindowOpen } from "@/lib/packages/current-slate-meta";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 import { verifiedLedger, formatWlp, formatUnits } from "@/lib/ledger/verified-ledger-view";
 import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
 import { SingleSlateCard, MembershipPlans } from "@/app/packages/_components/two-door-checkout";
@@ -30,12 +30,12 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: "Pricing & Plans | Galaxy Sports Edge" },
   description:
-    "Unified Galaxy Sports Edge Whop checkout: $39 Credit-Back Sunday Slate (full $39 upgrade credit toward $149 Rest-of-Season Pass), Pro Founding ($39/mo, code SHARP20 on eligible standard/membership plans), or Free Whop War Room.",
+    "Simple Galaxy Sports Edge Whop checkout: $39 Credit-Back Sunday Slate (free same-tier replacement pack for 7 days if it finishes even or down, use it or lose it; does not apply toward $149 Rest-of-Season), Pro Founding ($39/mo), or Free Whop War Room.",
   alternates: { canonical: "/pricing" },
   openGraph: {
     title: "GSE Plans: $39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
     description:
-      "Use code SHARP20 for 20% off eligible Standard & Membership plans (Credit-Back SKUs excluded), apply full $39 Sunday Credit-Back toward $149 Rest-of-Season + Playoffs, or start free in the Whop War Room.",
+      "Use code SHARP20 for 20% off eligible Standard & Membership plans (Credit-Back excluded), get 7-day same-tier Credit-Back protection on $39 Sunday packs (use it or lose it; not applied toward $149 Rest-of-Season), or join the Free Whop War Room.",
     url: "https://www.galaxysportsedge.com/pricing",
     siteName: "Galaxy Sports Edge",
     type: "website",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "GSE Plans: $39 Credit-Back Sunday Slate & $149 Rest-of-Season",
     description:
-      "1-click Whop access with code SHARP20 on Standard & Memberships, clear $149 Rest-of-Season upgrade, and public graded ledger at /record.",
+      "1-click Whop checkout with code SHARP20 on Standard & Memberships, 7-day same-tier Credit-Back protection, $149 Rest-of-Season Pass, and public graded ledger at /record.",
     images: ["https://www.galaxysportsedge.com/api/og?page=pricing"],
   },
 };
@@ -74,8 +74,6 @@ export default async function PricingPage(): Promise<JSX.Element> {
   }
 
   const activeSlate = getActiveSlateMeta();
-  const blackFridayOffer = TWO_DOOR_PACK_OFFERS.find((o) => o.slug === "thanksgiving-5game-pack");
-  const blackFridayOpen = isPackWindowOpen("THANKSGIVING_SLATE") && blackFridayOffer?.forSale !== false;
   const gate = await getStage5GateStatus();
   const slateAvailability = singleSlateCheckoutAvailability();
   const membershipAvailability = membershipCheckoutAvailability();
@@ -96,29 +94,58 @@ export default async function PricingPage(): Promise<JSX.Element> {
             Sports Market Data, Live Price-Gap Software &amp; Sniper Desk
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-ion-1 sm:text-lg">
-            Start with <strong className="text-ion-white">$39/mo Pro Founding</strong>, compare{" "}
-            <strong className="text-ion-white">$79/mo Elite</strong>, or unlock the{" "}
-            <strong className="text-plasma">$149 Rest-of-Season Pass</strong> + Playoffs (apply full
-            $39 Credit-Back Sunday Slate upgrade credit or use code{" "}
-            <strong className="text-plasma">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong> on Standard &amp; Memberships).
+            Choose what fits you best: <strong className="text-ion-white">$39/mo Pro Founding</strong>,{" "}
+            <strong className="text-ion-white">$79/mo Elite</strong>, or the{" "}
+            <strong className="text-plasma">$149 Rest-of-Season Pass</strong> + Playoffs. Prefer one
+            weekend? Grab the <strong className="text-ion-white">$39 Credit-Back Sunday Slate</strong>: if
+            it finishes even or down, you get a free same-tier replacement pack for 7 days (use it or
+            lose it; does not apply toward $149 Rest-of-Season). Use code{" "}
+            <strong className="text-plasma">{ACTIVE_PRE_KICKOFF_PROMO_CODE}</strong> on Standard Packs &amp; Memberships.
           </p>
+          <div
+            aria-label="Not Sure Which One To Pick"
+            className="mx-auto mt-6 grid max-w-5xl gap-3 text-left sm:grid-cols-3"
+          >
+            <div className="border border-mineral bg-eclipse/80 p-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-plasma">
+                1. Free First Look
+              </p>
+              <p className="mt-1 text-sm leading-6 text-ion-1">
+                Join the Free Whop War Room ($0) or open /ev to browse live price gaps first.
+              </p>
+            </div>
+            <div className="border border-mineral bg-eclipse/80 p-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-plasma">
+                2. Single Weekend Pack
+              </p>
+              <p className="mt-1 text-sm leading-6 text-ion-1">
+                $29 Standard or $39 Credit-Back (free same-tier replacement for 7 days if it misses).
+              </p>
+            </div>
+            <div className="border border-mineral bg-eclipse/80 p-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-plasma">
+                3. Full Daily Access
+              </p>
+              <p className="mt-1 text-sm leading-6 text-ion-1">
+                $39/mo Pro Founding or $149 Rest-of-Season Pass covering every sport daily.
+              </p>
+            </div>
+          </div>
           <div
             data-testid="tonight-pricing-urgent-bar"
             className="mx-auto mt-6 flex max-w-5xl flex-col gap-4 border border-mineral-hi bg-eclipse p-5"
           >
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-plasma">
-                {blackFridayOpen
-                  ? "Featured Revenue Path | Black Friday DEN @ PIT ($14) & $39 Credit-Back Sunday -> $149 Rest-of-Season"
-                  : gate.checkoutEnabled
-                    ? "Featured Revenue Path | $39 Credit-Back Sunday Slate -> $149 Rest-of-Season + Playoffs"
-                    : "Continuous Live Access | $39/mo Pro Founding & $79/mo Elite -> $149 Rest-of-Season + Playoffs"}
+                {gate.checkoutEnabled
+                  ? "$39 Credit-Back Sunday Slate - 7-Day Free Same-Tier Replacement (Use It or Lose It)"
+                  : "Live Now: $39/mo Pro Founding & $149 Rest-of-Season Pass + Playoffs"}
               </span>
               <span
                 data-testid="pricing-sharp20-badge"
                 className="border border-plasma/60 bg-plasma/10 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-plasma"
               >
-                Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} | Save $6+ on Standard &amp; Memberships (Credit-Back Excluded)
+                Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} - Save $6+ on Standard &amp; Memberships (Credit-Back Excluded)
               </span>
             </div>
             <div className="flex flex-wrap justify-center gap-3">

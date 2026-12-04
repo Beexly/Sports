@@ -129,19 +129,18 @@ export function PassReasoningPanel({ slateLabel }: { slateLabel: string }) {
       <ul className="mt-4 space-y-2.5 text-sm leading-6 text-ion-1">
         <li className="flex gap-3">
           <span aria-hidden className="mt-0.5 font-numerals text-plasma">01</span>
-          Every game on this slate failed at least one stage: fresh-data verification, a
-          full-market price scan, edge verification, the number/price check, or the final
-          publication gate.
+          Every matchup failed at least one pre-game check: fresh injury news, real price edge, or
+          final release safety.
         </li>
         <li className="flex gap-3">
           <span aria-hidden className="mt-0.5 font-numerals text-plasma">02</span>
-          When the market has already moved past our fair number, the honest move is to sit
-          out. We never force a side to fill a pack.
+          When oddsmakers already took away the good number, sitting out saves bankroll. We never
+          force a pick just to sell a pack.
         </li>
         <li className="flex gap-3">
           <span aria-hidden className="mt-0.5 font-numerals text-plasma">03</span>
-          You are not paying for a guess. Checkout opens automatically when a play clears
-          all five stages - and the reasoning for every pass stays free, right here.
+          Checkout opens only when a play clears all five checks. Reading why we passed stays free
+          right here.
         </li>
       </ul>
     </div>
@@ -196,7 +195,7 @@ export function SingleSlateCard({
               data-testid="sharp20-promo-badge"
               className={`${eyebrow} border border-plasma/60 bg-plasma/10 px-2 py-0.5 font-semibold text-plasma`}
             >
-              {tier === "credit-back" ? "Full $39 Upgrade Credit" : "Code SHARP20 ($23.20)"}
+              {tier === "credit-back" ? "7-Day Free Replacement" : "Code SHARP20 ($23.20)"}
             </span>
           ) : (
             <span className={`${eyebrow} text-ion-2`}>Door 2 | Single slate</span>
@@ -260,9 +259,7 @@ export function SingleSlateCard({
         {/* Plain-language protection terms */}
         <div className="mt-4 border border-mineral bg-obsidian p-4">
           <p className={`${eyebrow} text-ion-white`}>
-            {isSundayFeatured
-              ? "Credit-Back Sunday Slate | Full $39 upgrade path to $149 Rest-of-Season"
-              : "Store-credit protection | credit-back tier"}
+            Credit-Back Rule - Free Same-Tier Pack (7 Days)
           </p>
           <p className="mt-2 text-sm leading-6 text-ion-1">{offer.protectionCopy}</p>
         </div>
@@ -289,7 +286,7 @@ export function SingleSlateCard({
         <div className="border-t border-mineral pt-5">
           <div className="flex items-baseline justify-between gap-3">
             <span className={`${eyebrow} text-ion-2`}>
-              One-time | {tier === "credit-back" ? "credit-back tier" : "standard tier"}
+              One-time - {tier === "credit-back" ? "credit-back tier" : "standard tier"}
             </span>
             <span className="font-numerals text-3xl font-semibold tabular-nums text-ion-white">
               ${(priceCents / 100).toFixed(0)}
@@ -396,10 +393,10 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
             >
               <span className={`${eyebrow} block ${enabled && isFounding ? "text-plasma-ink" : ""}`}>
                 {plan.id === "founding-monthly"
-                  ? "Founding rate | Pro"
+                  ? "Founding rate - Pro"
                   : plan.id === "standard-monthly"
                     ? "Elite full suite"
-                    : "Rest of season | Best upgrade"}
+                    : "Rest of season - One-time"}
               </span>
               <span className="mt-1.5 block font-numerals text-2xl font-semibold tabular-nums">
                 ${(plan.priceCents / 100).toFixed(2).replace(/\.00$/, "")}
@@ -412,7 +409,7 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
                   ? "Live +EV Scanner + Sniper 5 + DK DFS"
                   : plan.id === "standard-monthly"
                     ? "Full +EV board + Correlated Slips + MME"
-                    : "One-time + Playoffs | Apply $39 Sunday Credit-Back"}
+                    : "One-time through Playoffs - Full Season Access"}
               </span>
               {state === "loading" && activePlan === plan.id && (
                 <span className="mt-1 block text-xs">Opening checkout...</span>

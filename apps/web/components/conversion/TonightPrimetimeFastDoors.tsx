@@ -30,7 +30,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center rounded-full border border-plasma/50 bg-plasma/15 px-2.5 py-1 text-xs font-semibold text-plasma">
-            {activeSlate.slateLabel.toUpperCase()} · CODE {ACTIVE_PRE_KICKOFF_PROMO_CODE} ON PRO
+            {activeSlate.slateLabel.toUpperCase()} - CODE {ACTIVE_PRE_KICKOFF_PROMO_CODE} ON PRO
           </span>
           <span className="text-xs font-semibold tracking-wide text-ion-1 sm:text-sm">
             {activeSlate.matchupsSummary}
@@ -48,13 +48,14 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
       </div>
 
       <p className="mt-2 text-xs leading-relaxed text-ion-1 sm:text-sm">
-        Unlock the sealed <strong className="text-ion-white">$39 Credit-Back Sunday Slate</strong>{" "}
-        (full credit applies toward{" "}
-        <strong className="text-ion-white">$149 Rest-of-Season + Playoffs</strong>), use code{" "}
+        Unlock the <strong className="text-ion-white">$39 Credit-Back Sunday Slate</strong> (if it
+        finishes even or down, you get a free same-tier replacement pack valid for 7 days, use it or
+        lose it; does not apply toward{" "}
+        <strong className="text-ion-white">$149 Rest-of-Season</strong>), use code{" "}
         <code className="rounded border border-mineral bg-carbon px-1.5 py-0.5 font-mono text-plasma">
           {ACTIVE_PRE_KICKOFF_PROMO_CODE}
         </code>{" "}
-        on <strong className="text-plasma">$39/mo Pro Founding</strong>, or jump into our{" "}
+        on <strong className="text-plasma">$39/mo Pro Founding</strong>, or start in our{" "}
         <strong className="text-ion-white">$0 Free Whop War Room</strong> for live drops and public receipts.
       </p>
 
@@ -71,7 +72,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
         >
           <span>Unlock Sunday Credit-Back Slate</span>
           <span className="rounded-md bg-carbon/20 px-2.5 py-0.5 text-xs font-bold">
-            $39 Full Upgrade Credit
+            $39 - 7-Day Free Replacement
           </span>
         </TrackedCheckoutLink>
 
@@ -105,7 +106,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
             ctaLabel="rest_of_season_149"
             className="inline-flex min-h-[36px] items-center rounded-lg border border-plasma/50 bg-plasma/10 px-3 py-1.5 font-semibold text-plasma transition hover:bg-plasma/20"
           >
-            Rest-of-Season + Playoffs · $149
+            Rest-of-Season + Playoffs - $149
           </TrackedCheckoutLink>
           <TrackedCheckoutLink
             href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
@@ -115,7 +116,7 @@ export function TonightPrimetimeFastDoors({ surface }: TonightPrimetimeFastDoors
             ctaLabel="pro_founding_39_mo"
             className="inline-flex min-h-[36px] items-center rounded-lg border border-mineral-hi bg-carbon px-3 py-1.5 font-semibold text-ion-white transition hover:border-plasma"
           >
-            Pro Founding All-Sports · $39/mo
+            Pro Founding All-Sports - $39/mo
           </TrackedCheckoutLink>
           {surface !== "packages" ? (
             <TrackedCheckoutLink

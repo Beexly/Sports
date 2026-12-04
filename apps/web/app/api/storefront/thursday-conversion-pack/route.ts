@@ -35,7 +35,7 @@ export async function GET() {
       { label: `${slateLabel} ${slate.tnfMatchup} Primetime Showdown ($19)`, standaloneValueUsd: 19 },
       { label: `${slateLabel} Sunday Full-Slate Pack ($29)`, standaloneValueUsd: 29 },
       { label: "GSE Pro Founding Membership ($39/mo)", standaloneValueUsd: 39 },
-      { label: "Rest-of-Season All-Access Upgrade Credit ($149 Pass)", standaloneValueUsd: 49 },
+      { label: "Rest-of-Season All-Access Pass ($149 One-Time)", standaloneValueUsd: 49 },
     ],
     29.0,
     49.0,
