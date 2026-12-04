@@ -336,7 +336,7 @@ export default async function PackagesPage({
                 Open Live +EV Scanner -&gt;
               </Link>{" "}
               <Link href="/picks" className="ml-3 text-xs font-semibold uppercase tracking-[0.12em] text-ion-white underline hover:text-plasma">
-                View Sniper Card -&gt;
+                View Galaxy Picks -&gt;
               </Link>
             </span>
           </div>
@@ -394,7 +394,7 @@ export default async function PackagesPage({
                   across NFL, NBA, NHL, and CFB, weekly Galaxy Picks, and DraftKings DFS lineups.
                 </p>
                 <ul className="mt-6 space-y-2.5 text-sm leading-6 text-ion-1">
-                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>Live PrizePicks &amp; Underdog Price Gaps across every major sport</li>
+                  <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>Live PrizePicks &amp; Underdog Price Gaps, Correlated 2-Leg Parlays &amp; Pick&apos;em Builder</li>
                   <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>All weekly Galaxy Picks packs included automatically</li>
                   <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>DraftKings Classic &amp; Showdown lineups</li>
                   <li className="flex gap-2.5"><span aria-hidden className="text-plasma">-</span>30-Day Closing-Line Benchmark Pledge; cancel anytime</li>

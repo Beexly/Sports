@@ -96,7 +96,7 @@ export default async function HomePage(): Promise<JSX.Element> {
         >
           <div className="mx-auto max-w-5xl">
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-plasma">
-              Galaxy Sports Edge - Clear Decisions
+              Close / Responsible Intelligence
             </p>
             <h2 className="mt-4 font-display text-3xl uppercase tracking-tight sm:text-4xl">
               The math can point. The decision stays yours.
