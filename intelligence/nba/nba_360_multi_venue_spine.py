@@ -687,6 +687,34 @@ def parse_actionnetwork_nba_splits(
     return rows
 
 
+def fetch_actionnetwork_nba_splits(
+    slate_date: Optional[str] = None,
+    *,
+    open_lines: Optional[Mapping[str, float]] = None,
+    rlm_divergence_threshold: float = 10.0,
+    timeout: int = 12,
+) -> Dict[str, Any]:
+    """Fetch live ActionNetwork NBA splits & RLM with clean timeout/fallback."""
+    url = ACTIONNETWORK_NBA_SCOREBOARD_URL
+    if slate_date:
+        clean_date = _to_ascii(slate_date).replace("-", "")
+        if len(clean_date) == 8 and clean_date.isdigit():
+            url = f"{ACTIONNETWORK_NBA_SCOREBOARD_URL}?date={clean_date}"
+    payload = _http_get_json(url, timeout=timeout)
+    splits = parse_actionnetwork_nba_splits(
+        payload,
+        open_lines=open_lines,
+        rlm_divergence_threshold=rlm_divergence_threshold,
+    )
+    return {
+        "venue": "ActionNetwork",
+        "ok": bool(splits),
+        "splits_count": len(splits),
+        "splits": splits,
+        "error": None if payload is not None else "fetch_failed_or_empty",
+    }
+
+
 # ---------------------------------------------------------------------------
 # 4. Unauthenticated Kalshi KXNBAGAME / KXNBASPREAD / KXNBATOTAL Parser
 # ---------------------------------------------------------------------------
@@ -812,6 +840,61 @@ def parse_kalshi_nba_markets_batch(
         parsed["title"] = _to_ascii(mk.get("title") or mk.get("subtitle") or "")
         out.append(parsed)
     return out
+
+
+def fetch_kalshi_nba_markets(
+    *,
+    series_tickers: Sequence[str] = KALSHI_NBA_SERIES,
+    status: str = "open",
+    limit: int = 100,
+    timeout: int = 12,
+) -> Dict[str, Any]:
+    """Fetch live unauthenticated Kalshi KXNBA* markets and orderbooks with clean timeout/fallback."""
+    all_meta: List[Mapping[str, Any]] = []
+    orderbooks_by_ticker: Dict[str, Mapping[str, Any]] = {}
+    fetch_errors: List[str] = []
+
+    for series in series_tickers:
+        st = _to_ascii(series).upper()
+        if not st:
+            continue
+        url = f"{KALSHI_API_BASE}/markets?series_ticker={st}&status={_to_ascii(status)}&limit={int(limit)}"
+        payload = _http_get_json(url, timeout=timeout)
+        if not isinstance(payload, Mapping):
+            fetch_errors.append(f"{st}:fetch_failed")
+            continue
+        mkts = payload.get("markets") or []
+        if not isinstance(mkts, list):
+            continue
+        for mk in mkts:
+            if not isinstance(mk, Mapping):
+                continue
+            tk = _to_ascii(mk.get("ticker") or "").upper()
+            if not tk:
+                continue
+            mk_copy = dict(mk)
+            mk_copy.setdefault("series_ticker", st)
+            all_meta.append(mk_copy)
+
+            ob_url = f"{KALSHI_API_BASE}/markets/{tk}/orderbook"
+            ob_payload = _http_get_json(ob_url, timeout=timeout)
+            if isinstance(ob_payload, Mapping):
+                orderbooks_by_ticker[tk] = ob_payload
+            elif mk.get("yes_bid") is not None or mk.get("yes_ask") is not None:
+                orderbooks_by_ticker[tk] = {
+                    "yes_bid": mk.get("yes_bid"),
+                    "yes_ask": mk.get("yes_ask"),
+                }
+
+    parsed = parse_kalshi_nba_markets_batch(all_meta, orderbooks_by_ticker)
+    return {
+        "venue": "Kalshi",
+        "series_tickers": [_to_ascii(s).upper() for s in series_tickers],
+        "ok": bool(parsed),
+        "markets_count": len(parsed),
+        "markets": parsed,
+        "errors": fetch_errors,
+    }
 
 
 # ---------------------------------------------------------------------------

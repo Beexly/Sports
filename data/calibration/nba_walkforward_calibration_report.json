@@ -1,9 +1,10 @@
 {
   "schema": "gse_nba_walkforward_calibration_report_v1",
-  "generated_at_utc": "2026-12-02T21:31:46.227356+00:00",
+  "generated_at_utc": "2026-12-04T18:20:48.026071+00:00",
   "no_fake_data_law": true,
   "tier": "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING",
   "publish_official_picks_allowed": false,
+  "wave2_calibration_enabled": true,
   "model_version_flipped": false,
   "live_pinnacle_487_closing_n": 0,
   "required_live_pinnacle_closing_n": 150,
@@ -1192,6 +1193,111 @@
         }
       },
       "two_branch_gate_pass": true
+    },
+    "wave2_calibration": {
+      "fwl_4block_bk579p": {
+        "df_eff": 10.147412,
+        "df_blocks": [
+          2.975448,
+          2.923495,
+          1.685788,
+          1.562681
+        ],
+        "bll_deflation_kappa": 0.99969111,
+        "max_cross_block_cov_before_fwl": 0.92045065,
+        "max_cross_block_cov_after_fwl": 0.00011282,
+        "brier_score": 0.209592
+      },
+      "offset_logit_fuse_bk581": {
+        "brier_score": 0.231235
+      },
+      "hmnn_3head_regimes": {
+        "high_altitude_den_uta": 606,
+        "b2b_road_fatigue": 2642,
+        "standard_indoor": 6274
+      },
+      "hmnn_causal_brier_score": 0.227636,
+      "cross_venn_abers_bk501": {
+        "mode": "cross_venn_abers_geometric",
+        "mean_epistemic_width": 0.06711888,
+        "brier_score": 0.208603
+      },
+      "swap_antisymmetric_beta_bk579": {
+        "a_log_p": 0.92948199,
+        "b_neg_log_1mp": 0.92948199,
+        "brier_score": 0.210753
+      },
+      "centered_isotonic_regression": {
+        "n_blocks": 14,
+        "brier_score": 0.210276
+      },
+      "smooth_ece_bk580": {
+        "kernel_id": "BK-580",
+        "n_samples": 1500,
+        "bandwidth_sigma": 0.05,
+        "smooth_ece": 0.0261436,
+        "laplace_kernel_ce": 0.01377391,
+        "lower_emc_upper_bound_2x": 0.0522872
+      },
+      "betting_martingale_e_process_bk592": {
+        "kernel_id": "BK-592",
+        "n_steps": 1000,
+        "alpha": 0.05,
+        "threshold": 20.0,
+        "final_e_value": 7.5e-05,
+        "max_e_value": 1.759675,
+        "drift_alarm_triggered": false,
+        "trajectory_tail": [
+          8.7e-05,
+          9.2e-05,
+          0.000109,
+          0.000115,
+          0.00013,
+          8.2e-05,
+          7.6e-05,
+          7.4e-05,
+          7.3e-05,
+          7.5e-05
+        ]
+      },
+      "cpcv_15d_embargo_bk122": {
+        "n_splits": 15,
+        "min_gap_days_observed": 15,
+        "embargo_verified": true
+      },
+      "ks_distribution_shift_gate": {
+        "d_ks": 0.02762,
+        "p_value": 0.72437,
+        "max_d_ks_threshold": 0.08,
+        "passed": true,
+        "shift_quarantined": false
+      },
+      "tan_ids_drift_firewall": {
+        "quarantine_or_veto_count": 0
+      },
+      "b2b_spread_neutrality_bk606": {
+        "kernel_id": "BK-606",
+        "source_doi": "10.51224/sportrxiv.1059",
+        "is_b2b_or_short_rest": true,
+        "b2b_spread_neutrality_triggered": true,
+        "permitted_b2b_spread_edge": 0.0,
+        "mass_rotation_prob": 0.431,
+        "rotation_lift_multiple": 2.817,
+        "starter_minutes_adjusted": 30.03,
+        "bench_minutes_adjusted": 17.97,
+        "conserved_minute_transfer": 3.97,
+        "bench_minute_surge_pct": 28.36
+      },
+      "magnet_star_gravity_bk605": {
+        "ts_tax_applied": true
+      },
+      "disko_gelbrich_cvar_gate": {
+        "status": "PASS_DISTRIBUTION_SHIFT",
+        "rho_total": 0.002,
+        "worst_case_prob_lower": 0.39357864376269047,
+        "required_prob": 0.5388000000000001,
+        "margin_over_breakeven": -0.13022135623730957
+      }
     },
     "external_calibration_bar_reference": {
       "ref_id": "prx1903",
@@ -2559,6 +2665,37 @@
         }
       },
       "two_branch_gate_pass": false
+    },
+    "wave2_conformal": {
+      "ta_cqr_bk583": {
+        "empirical_coverage": 0.816667,
+        "mean_width": 18.215886,
+        "q_adj_low": 0.447858,
+        "q_adj_high": 3.177332
+      },
+      "conformal_5pool_bk596": {
+        "n_pools": 5,
+        "active_pool": "midseason_grind_pool",
+        "seasonal_pool_weight": 0.0,
+        "pool_counts": {
+          "opening_month_pool": 12,
+          "midseason_grind_pool": 12,
+          "trade_deadline_post_asb_pool": 200,
+          "playoff_push_seed_pool": 200,
+          "b2b_altitude_stress_pool": 200
+        }
+      },
+      "conformal_pid": {
+        "empirical_coverage": 0.9,
+        "q_final": 13.040249
+      },
+      "prop_trap_and_gravity_firewalls": {
+        "audit_prop_traps_passed": true,
+        "yara_ast_passed": true,
+        "kalkhoven_rmst_fraction": 0.961442,
+        "split_lrt_bimodal_veto": false,
+        "efron_tweedie_shrinkage_applied": true
+      }
     }
   },
   "settled_odds_validation": {

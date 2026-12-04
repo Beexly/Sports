@@ -50,6 +50,8 @@ def test_neon_sleep_window_blocks_all_modes_between_0830_and_1230_utc(tmp_path: 
 
 
 def test_nfl_and_nba_pregame_and_postgame_modes_stage_outputs_and_fail_closed(tmp_path: Path) -> None:
+    nba_urls: list[str] = []
+
     def _mock_fetch(url: str) -> dict:
         if "football/nfl/scoreboard" in url:
             return {
@@ -71,6 +73,7 @@ def test_nfl_and_nba_pregame_and_postgame_modes_stage_outputs_and_fail_closed(tm
                 ]
             }
         if "basketball/nba/scoreboard" in url:
+            nba_urls.append(url)
             return {
                 "events": [
                     {
@@ -136,12 +139,14 @@ def test_nfl_and_nba_pregame_and_postgame_modes_stage_outputs_and_fail_closed(tm
 
     nba_settle = execute_automation_mode(
         mode="nba-postgame-settle",
-        now_utc="2026-12-04T13:00:00Z",
+        now_utc="2026-12-05T02:00:00Z",
         output_dir=out_dir,
         feeds_root=feeds_dir,
         fetch_json=_mock_fetch,
     )
     assert nba_settle["completed_games_count"] == 1
+    assert len(nba_urls) == 2
+    assert all(u.endswith("?dates=20261204") for u in nba_urls)
 
     # Upstream failure -> fail-closed TIER_B without throwing
     def _down(_url: str) -> dict:

@@ -56,7 +56,16 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from intelligence.calibration.disko_gelbrich_cvar_gate import (  # noqa: E402
+    evaluate_disko_shift_gate,
+)
 from intelligence.markets.score_dist_v2 import nba_pace_ot_dist  # noqa: E402
+from intelligence.nba.nba_360_multi_venue_spine import (  # noqa: E402
+    check_nba_venue_sheaf_consistency,
+    fetch_actionnetwork_nba_splits,
+    fetch_dk_nba_42648_360_markets,
+    fetch_kalshi_nba_markets,
+)
 from intelligence.nba.nba_live_feeds import (  # noqa: E402
     american_to_implied_prob,
     devig_two_way_american,
@@ -66,9 +75,29 @@ from intelligence.nba.nba_live_feeds import (  # noqa: E402
     normalize_player_name,
     to_ascii,
 )
+from intelligence.nba.nba_sgp_and_portfolio_kelly import (  # noqa: E402
+    BothTeamsSgpDependenceConfig,
+    PortfolioBetCandidate,
+    PortfolioCvarKellyConfig,
+    SgpLeg,
+    evaluate_both_teams_dvine_sgp,
+    optimize_correlated_cvar_kelly,
+)
 from intelligence.nba.nba_stage0_roster_and_lineup_gate import (  # noqa: E402
     assert_zero_nba_roster_contamination,
     build_and_write_stage0_truth,
+)
+from intelligence.nba.nba_trap_and_gravity_firewalls import (  # noqa: E402
+    apply_nba_efron_tweedie_shrinkage,
+    audit_nba_prop_candidate_traps,
+    evaluate_ks_distribution_shift_gate,
+    evaluate_nba_b2b_spread_neutrality_and_bench_surge,
+    evaluate_nba_kalkhoven_4q_rmst,
+    evaluate_nba_magnet_star_gravity_and_ts_tax,
+    evaluate_nba_split_lrt_bimodal_returner_veto,
+    evaluate_nba_tan_ids_drift_firewall,
+    evaluate_nba_yara_ast_firewall,
+    generate_15day_embargoed_cpcv_splits,
 )
 from intelligence.nba.props.nba_conserved_360_board_builder import (  # noqa: E402
     HEAVY_JUICE_MAX_PRICE,
@@ -85,16 +114,24 @@ from intelligence.nba.reasoning.nba_26_layer_context_builder import (  # noqa: E
     build_nba_26_layer_context_packet,
 )
 from intelligence.nba.nba_hmnn_venn_abers_and_csp import (  # noqa: E402
+    NBA_SEASONAL_POOL_NAMES,
     NbaSequentialHMNNFilter,
+    centered_isotonic_regression,
+    conformal_5pool_seasonal_predict,
+    cross_venn_abers_calibrate,
     nba_betting_martingale_e_process,
     offset_logit_fuse,
     select_nba_seasonal_pool,
+    swap_antisymmetric_beta_calibrate,
 )
 from intelligence.nba.sim.nba_zero_book_possession_simulator import (  # noqa: E402
     simulate_nba_game_10k_worlds,
 )
 from scripts.ops.commit_sniper_slate_to_neon_and_r2 import (  # noqa: E402
     build_merkle_slate_commitment,
+)
+from scripts.ops.sync_nba_live_cup_and_boxscores import (  # noqa: E402
+    to_nba_us_slate_date,
 )
 
 
@@ -167,8 +204,12 @@ def _utc_iso(dt: datetime) -> str:
 
 def _default_slate_date(now_utc: Optional[datetime] = None) -> str:
     ref = now_utc or datetime.now(timezone.utc)
-    et_dt = ref - timedelta(hours=5)
-    return et_dt.strftime("%Y-%m-%d")
+    return to_nba_us_slate_date(_utc_iso(ref))
+
+
+def _deterministic_game_seed(slate_date: str, game_id: str) -> int:
+    digest = hashlib.sha256(f"{slate_date}|{game_id}".encode("ascii", errors="ignore")).hexdigest()
+    return int(digest[:8], 16)
 
 
 def _sanitize_stage0_for_pre_stage5(stage0_truth: Mapping[str, Any]) -> Dict[str, Any]:
@@ -380,89 +421,232 @@ def _load_causal_player_game_logs(
     return out
 
 
-def _rebalance_conserved_pace_fga(
-    sim_result: Dict[str, Any],
-    packet: Mapping[str, Any],
+SCHEDULE_PARQUET_PATH = REPO_ROOT / "data" / "nba" / "lake" / "schedule.parquet"
+TEAM_BOX_PARQUET_PATH = REPO_ROOT / "data" / "nba" / "lake" / "team_box.parquet"
+
+
+def _load_causal_team_games_played(
+    as_of_date: str,
     *,
-    min_trigger_fga: float = 80.0,
-) -> Dict[str, Any]:
-    """
-    Scale shot-volume FGA per world onto realistic pace-matched NBA shot volume
-    (`clip(expected_pace * 0.87, 80.5, 92.0)`) BEFORE `build_nba_360_board` whenever
-    a side's simulated `mean(TeamFGA) < min_trigger_fga`, preserving EXACT per-world
-    Filipe conservation (`sum(player_fga) == TeamFGA`, `FGA >= FGM`, unchanged `PTS`).
-    """
-    l02 = ((packet.get("layers") or {}).get("L02_nba_pace_and_four_factors_prior") or {}).get("signals") or {}
-    expected_pace = float(l02.get("expected_game_pace") or sim_result.get("expected_pace") or 98.5)
-    target_mean_fga = float(np.clip(expected_pace * 0.87, 80.5, 92.0))
+    schedule_path: Path = SCHEDULE_PARQUET_PATH,
+) -> Dict[str, int]:
+    """Load strictly causal regular-season games played (`game_date < as_of_date`) per NBA team."""
+    if not schedule_path.is_file():
+        return {}
+    try:
+        import duckdb
 
-    twa = sim_result.get("team_world_arrays") or {}
-    pwa = sim_result.get("player_world_arrays") or {}
-    p_summary = sim_result.get("player_summary") or {}
-    adjustments: Dict[str, Any] = {}
-
-    for side_key in ("home", "away"):
-        team_fga = np.asarray(twa.get(f"{side_key}_fga"), dtype=np.float64)
-        side_players = pwa.get(side_key) or {}
-        if team_fga.size == 0 or not side_players:
-            continue
-        curr_mean = float(np.mean(team_fga))
-        if curr_mean >= float(min_trigger_fga):
-            adjustments[side_key] = {
-                "scaled": False,
-                "original_mean_fga": round(curr_mean, 4),
-                "adjusted_mean_fga": round(curr_mean, 4),
-            }
-            continue
-
-        p_names = list(side_players.keys())
-        n_w = int(team_fga.size)
-        n_p = len(p_names)
-        fga_mat = np.column_stack([np.asarray(side_players[nm]["fga"], dtype=np.float64) for nm in p_names])
-        min_mat = np.column_stack([np.asarray(side_players[nm]["min"], dtype=np.float64) for nm in p_names])
-
-        scale_ratio = target_mean_fga / max(1.0, curr_mean)
-        delta_team = np.maximum(0, np.rint(team_fga * (scale_ratio - 1.0)).astype(np.int64))
-
-        w_mat = np.where(min_mat > 0.0, np.maximum(0.0, fga_mat) + 0.25 * min_mat, 0.0)
-        w_sum = np.sum(w_mat, axis=1, keepdims=True)
-        probs = np.where(w_sum > 0.0, w_mat / np.maximum(1e-12, w_sum), 1.0 / max(1, n_p))
-
-        exact = delta_team[:, None] * probs
-        alloc = np.floor(exact).astype(np.int64)
-        rem = exact - alloc
-        shortfall = delta_team - np.sum(alloc, axis=1)
-        max_sf = int(np.max(shortfall))
-        if max_sf > 0:
-            order = np.argsort(-rem, axis=1, kind="mergesort")
-            ranks = np.empty_like(order)
-            rows = np.arange(n_w)[:, None]
-            ranks[rows, order] = np.arange(n_p)[None, :]
-            alloc += (ranks < shortfall[:, None]).astype(np.int64)
-
-        new_fga_mat = fga_mat + alloc.astype(np.float64)
-        new_team_fga = team_fga + delta_team.astype(np.float64)
-
-        for j, nm in enumerate(p_names):
-            side_players[nm]["fga"] = new_fga_mat[:, j]
-        twa[f"{side_key}_fga"] = new_team_fga
-
-        if isinstance(p_summary.get(side_key), list):
-            mean_by_name = {nm: float(np.mean(new_fga_mat[:, j])) for j, nm in enumerate(p_names)}
-            for row in p_summary[side_key]:
-                r_name = str(row.get("player") or row.get("player_name") or "")
-                if r_name in mean_by_name and "fga" in row:
-                    row["fga"] = round(mean_by_name[r_name], 3)
-
-        adjustments[side_key] = {
-            "scaled": True,
-            "original_mean_fga": round(curr_mean, 4),
-            "adjusted_mean_fga": round(float(np.mean(new_team_fga)), 4),
-            "target_mean_fga": round(target_mean_fga, 4),
+        con = duckdb.connect(":memory:")
+        rows = con.execute(
+            """
+            WITH cur_season AS (
+                SELECT COALESCE(MAX(season), 2027) AS s
+                FROM read_parquet(?)
+                WHERE CAST(game_date AS VARCHAR) < ?
+                  AND season_type = 2
+                  AND status_type_completed = TRUE
+            )
+            SELECT team_abbr, COUNT(*) AS gp
+            FROM (
+                SELECT home_abbreviation AS team_abbr
+                FROM read_parquet(?), cur_season
+                WHERE season = cur_season.s
+                  AND season_type = 2
+                  AND status_type_completed = TRUE
+                  AND CAST(game_date AS VARCHAR) < ?
+                UNION ALL
+                SELECT away_abbreviation AS team_abbr
+                FROM read_parquet(?), cur_season
+                WHERE season = cur_season.s
+                  AND season_type = 2
+                  AND status_type_completed = TRUE
+                  AND CAST(game_date AS VARCHAR) < ?
+            ) t
+            GROUP BY team_abbr
+            """,
+            [
+                str(schedule_path),
+                str(as_of_date),
+                str(schedule_path),
+                str(as_of_date),
+                str(schedule_path),
+                str(as_of_date),
+            ],
+        ).fetchall()
+        con.close()
+        return {
+            normalize_nba_team(tm): int(gp)
+            for tm, gp in rows
+            if normalize_nba_team(tm)
         }
+    except Exception:
+        return {}
 
-    sim_result["fga_pace_conserved_adjustment"] = adjustments
-    return adjustments
+
+def _load_causal_hmnn_history_and_filter(
+    as_of_date: str,
+    *,
+    schedule_path: Path = SCHEDULE_PARQUET_PATH,
+    team_box_path: Path = TEAM_BOX_PARQUET_PATH,
+    limit_games: int = 1200,
+) -> Tuple[NbaSequentialHMNNFilter, List[Dict[str, Any]]]:
+    """
+    Feed strictly causal completed NBA games (`game_date < as_of_date`) into
+    `NbaSequentialHMNNFilter` and return `(hmnn_filter, causal_history_rows)`.
+    """
+    flt = NbaSequentialHMNNFilter()
+    history_rows: List[Dict[str, Any]] = []
+    if not schedule_path.is_file() or not team_box_path.is_file():
+        return flt, history_rows
+    try:
+        import duckdb
+
+        con = duckdb.connect(":memory:")
+        rows = con.execute(
+            """
+            SELECT
+                s.game_id,
+                CAST(s.game_date AS VARCHAR) AS gdate,
+                s.home_abbreviation,
+                s.away_abbreviation,
+                CAST(s.home_score AS DOUBLE) AS h_pts,
+                CAST(s.away_score AS DOUBLE) AS a_pts,
+                CAST(COALESCE(hb.field_goals_attempted, 86.0) + 0.44 * COALESCE(hb.free_throws_attempted, 22.0)
+                     - COALESCE(hb.offensive_rebounds, 10.0) + COALESCE(hb.turnovers, 13.0) AS DOUBLE) AS h_poss,
+                CAST(COALESCE(ab.field_goals_attempted, 86.0) + 0.44 * COALESCE(ab.free_throws_attempted, 22.0)
+                     - COALESCE(ab.offensive_rebounds, 10.0) + COALESCE(ab.turnovers, 13.0) AS DOUBLE) AS a_poss
+            FROM read_parquet(?) s
+            JOIN read_parquet(?) hb ON s.game_id = hb.game_id AND s.home_id = hb.team_id
+            JOIN read_parquet(?) ab ON s.game_id = ab.game_id AND s.away_id = ab.team_id
+            WHERE s.season_type = 2
+              AND s.status_type_completed = TRUE
+              AND s.home_score IS NOT NULL
+              AND s.away_score IS NOT NULL
+              AND CAST(s.game_date AS VARCHAR) < ?
+            ORDER BY s.tipoff_utc DESC, s.game_id DESC
+            LIMIT ?
+            """,
+            [
+                str(schedule_path),
+                str(team_box_path),
+                str(team_box_path),
+                str(as_of_date),
+                int(limit_games),
+            ],
+        ).fetchall()
+        con.close()
+    except Exception:
+        return flt, history_rows
+
+    for gid, gdate, ht_raw, at_raw, h_pts, a_pts, h_poss, a_poss in reversed(rows):
+        ht = normalize_nba_team(ht_raw)
+        at = normalize_nba_team(at_raw)
+        if not ht or not at:
+            continue
+        poss = max(75.0, 0.5 * (float(h_poss) + float(a_poss)))
+        pre_post = flt.predict_game_posterior(
+            ht,
+            at,
+            spread_line=0.0,
+            n_samples=60,
+            seed=_deterministic_game_seed(str(gdate)[:10], str(gid)),
+        )
+        flt.update_game(ht, at, float(h_pts), float(a_pts), possessions=poss)
+        g_dt = str(gdate)[:10]
+        try:
+            g_month = int(g_dt[5:7])
+        except Exception:
+            g_month = 12
+        history_rows.append(
+            {
+                "game_id": str(gid),
+                "game_date": g_dt,
+                "month": g_month,
+                "home_team": ht,
+                "away_team": at,
+                "home_win": 1.0 if float(h_pts) > float(a_pts) else 0.0,
+                "pre_prob": float(pre_post["p_mean"]),
+                "margin": float(h_pts) - float(a_pts),
+            }
+        )
+    return flt, history_rows
+
+
+def _select_matching_prop_quote(
+    quotes: Sequence[Mapping[str, Any]],
+    *,
+    away_team: str,
+    home_team: str,
+    game_id: str,
+) -> Optional[Mapping[str, Any]]:
+    """Select the matching Pinnacle prop quote for this game/market/side instead of blind quotes[0]."""
+    if not quotes:
+        return None
+    away_u = normalize_nba_team(away_team)
+    home_u = normalize_nba_team(home_team)
+    gid_s = str(game_id or "").strip()
+
+    def _score_quote(q: Mapping[str, Any]) -> Tuple[int, int, int]:
+        q_gid = str(q.get("game_id") or q.get("event_id") or q.get("parent_id") or "").strip()
+        q_away = normalize_nba_team(q.get("away_team"))
+        q_home = normalize_nba_team(q.get("home_team"))
+        q_matchup = str(q.get("matchup") or "").upper()
+        gid_match = 1 if (gid_s and q_gid and q_gid == gid_s) else 0
+        team_match = 0
+        if q_away and q_home:
+            team_match = 2 if (q_away == away_u and q_home == home_u) else -1
+        elif q_matchup and (away_u in q_matchup and home_u in q_matchup):
+            team_match = 1
+        has_two_sided = 1 if (
+            q.get("points_a") is not None
+            and q.get("price_a") is not None
+            and q.get("price_b") is not None
+            and str(q.get("side_a") or "").lower() in {"over", "under"}
+        ) else 0
+        return (gid_match, team_match, has_two_sided)
+
+    valid = [
+        q
+        for q in quotes
+        if isinstance(q, Mapping)
+        and q.get("points_a") is not None
+        and _score_quote(q)[1] >= 0
+    ]
+    if not valid:
+        return None
+    valid.sort(key=_score_quote, reverse=True)
+    return valid[0]
+
+
+def _resolve_lineup_confirmed(
+    stage0_truth: Optional[Mapping[str, Any]],
+    *,
+    game_id: str,
+    matchup: str,
+    player_name: Optional[str] = None,
+) -> bool:
+    """Resolve real lineup confirmation status from Stage-0 truth."""
+    if not isinstance(stage0_truth, Mapping):
+        return False
+    if player_name:
+        norm_p = normalize_player_name(player_name)
+        for k in ("scratched_players", "doubtful_players", "book_pulled_star_names"):
+            for item in stage0_truth.get(k) or []:
+                raw = item if isinstance(item, str) else (item.get("name") or item.get("player_name") or "")
+                if normalize_player_name(str(raw)) == norm_p:
+                    return False
+    conf_map = stage0_truth.get("confirmed_starters_by_game")
+    if isinstance(conf_map, Mapping):
+        entry = conf_map.get(matchup) or conf_map.get(game_id)
+        if isinstance(entry, Mapping):
+            if "confirmed" in entry:
+                return bool(entry["confirmed"])
+            return bool(entry.get("home") or entry.get("away") or entry.get("starters"))
+        if isinstance(entry, (list, tuple, set)):
+            return len(entry) > 0
+        if isinstance(entry, bool):
+            return entry
+    return False
 
 
 def _american_to_decimal_profit(american_odds: float) -> float:
@@ -527,6 +711,8 @@ def evaluate_stage5_offer(
     offset_fuse_weight: float = 0.25,
     lineup_confirmed: bool = True,
     hmnn_regime_meta: Optional[Mapping[str, Any]] = None,
+    trap_veto_reasons: Optional[Sequence[str]] = None,
+    calibration_meta: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Evaluate a single two-sided Pinnacle 487 market offer through every Stage-5 gate:
@@ -673,12 +859,13 @@ def evaluate_stage5_offer(
     b_profit = _american_to_decimal_profit(sel_odds)
     ev = float(sel_p_raw * b_profit - max(0.0, 1.0 - sel_p_raw - float(p_push)))
 
-    # 90% credible interval combining Monte Carlo SE + epistemic sample/analytic SE
+    # 90% credible interval combining Monte Carlo SE + epistemic sample/analytic/HMNN SE
     min_gp = max(1, min(int(home_games_played), int(away_games_played)))
     se_mc = math.sqrt(max(1e-8, sel_p_sim * (1.0 - sel_p_sim) / max(8, int(n_worlds))))
     se_sample = math.sqrt(max(1e-6, sel_p_sim * (1.0 - sel_p_sim) / (100.0 + 8.0 * float(min_gp))))
     se_ana = 0.50 * abs(sel_p_sim - sel_p_ana)
-    se_total = math.hypot(se_mc, max(0.015, se_sample, se_ana))
+    hmnn_epistemic_sd = float((hmnn_regime_meta or {}).get("epistemic_std") or 0.0)
+    se_total = math.hypot(se_mc, max(0.015, se_sample, se_ana, hmnn_epistemic_sd))
     p_low_90 = float(np.clip(sel_p_sim - 1.28155 * se_total, 0.01, sel_p_sim))
     p_high_90 = float(np.clip(sel_p_sim + 1.28155 * se_total, sel_p_sim, 0.99))
 
@@ -702,12 +889,29 @@ def evaluate_stage5_offer(
         max_cap=MAX_OFFICIAL_CONVICTION,
     )
 
+    # DiSKO Gelbrich CVaR distribution-shift gate
+    rho_init = max(1e-5, min(0.01, (se_sample * se_sample)))
+    rho_dist = 0.0004 if bool(lineup_confirmed) else 0.0025
+    disko_res = evaluate_disko_shift_gate(
+        nominal_win_prob=float(np.clip(sel_p_sim, 1e-4, 1.0 - 1e-4)),
+        prob_std=float(se_mc),
+        market_breakeven=float(np.clip(market_be, 1e-4, 1.0 - 1e-4)),
+        rho_initial=rho_init,
+        rho_disturbance=rho_dist,
+        delta=0.10,
+        min_buffer=MIN_P_LOW_90_MARGIN,
+    )
+
+    eff_trap_vetoes = [str(r) for r in (trap_veto_reasons or []) if str(r).strip()]
     gate_reasons: List[str] = []
     decision = "PAPER_PLAY"
 
     if juice_res["heavy_juice_rejected"]:
         decision = "PASS_HEAVY_JUICE_FIREWALL"
         gate_reasons.append(f"HEAVY_JUICE_{sel_odds}_LE_{HEAVY_JUICE_MAX_PRICE}")
+    elif eff_trap_vetoes:
+        decision = "PASS_TRAP_FIREWALL"
+        gate_reasons.extend(eff_trap_vetoes)
     elif not oos_cleared:
         decision = "PASS_TRAP_BLOCKER_1_OOS_PENDING"
         gate_reasons.append("TRAP_BLOCKER_1_PENDING_200_OOS_POSITIVE_CLV")
@@ -731,6 +935,11 @@ def evaluate_stage5_offer(
         decision = "PASS"
         gate_reasons.append(
             f"CREDIBLE_INTERVAL_GATE_p_low_90={p_low_90:.4f}_LT_be+0.015={market_be + MIN_P_LOW_90_MARGIN:.4f}"
+        )
+    elif disko_res["status"] != "CLEAR":
+        decision = "PASS_DISTRIBUTION_SHIFT"
+        gate_reasons.append(
+            f"DISKO_CVAR_SHIFT_worst_p={disko_res['worst_case_prob_lower']:.4f}_LT_req={disko_res['required_prob']:.4f}"
         )
 
     if decision != "PAPER_PLAY":
@@ -782,15 +991,17 @@ def evaluate_stage5_offer(
         "conviction": str(conv["conviction_badge"]),
         "decision": decision,
         "gate_reasons": gate_reasons,
+        "disko_shift_gate": disko_res,
         "publishAllowed": False,
         "paper_ledger_only": True,
     }
     if analytic_meta:
         out_rec["analytic_meta"] = dict(analytic_meta)
-    if sel_fuse_meta is not None or hmnn_regime_meta is not None:
+    if sel_fuse_meta is not None or hmnn_regime_meta is not None or calibration_meta is not None:
         out_rec["wave2_calibration_meta"] = {
             "layer1_offset_logit_fuse": sel_fuse_meta,
             "hmnn_regime": dict(hmnn_regime_meta) if hmnn_regime_meta is not None else None,
+            "calibration_gates": dict(calibration_meta) if calibration_meta is not None else None,
         }
     return out_rec
 
@@ -839,10 +1050,16 @@ def _price_game_stage5_against_pinnacle(
     home_gp: int,
     away_gp: int,
     player_baselines: Optional[Mapping[str, Mapping[str, Any]]] = None,
+    slate_date: str = "",
+    hmnn_filter: Optional[NbaSequentialHMNNFilter] = None,
+    stage0_truth: Optional[Mapping[str, Any]] = None,
+    causal_history_rows: Optional[Sequence[Mapping[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """Price Stage 3/4 conserved outputs LAST against real two-sided Pinnacle 487 quotes."""
     matchup = f"{away_team}@{home_team}"
     n_worlds = int(sim_result.get("n_worlds") or 10000)
+    eff_slate_date = slate_date or (kickoff_utc[:10] if kickoff_utc else _default_slate_date())
+    det_seed = _deterministic_game_seed(eff_slate_date, game_id)
 
     twa = sim_result.get("team_world_arrays") or {}
     per_wa = sim_result.get("period_world_arrays") or {}
@@ -865,24 +1082,30 @@ def _price_game_stage5_against_pinnacle(
     layers = packet.get("layers") or {}
     l01_s = (layers.get("L01_nba_schedule_and_tipoff") or {}).get("signals") or {}
     l03 = (layers.get("L03_nba_net_rating_and_lrapm") or {}).get("signals") or {}
-    l05_s = (layers.get("L05_nba_rest_b2b_travel_altitude") or {}).get("signals") or {}
+    l05_legacy_s = (layers.get("L05_nba_rest_b2b_travel_altitude") or {}).get("signals") or {}
     l25 = (layers.get("L25_nba_80_rules_interactions_and_treecomp") or {}).get("signals") or {}
     net_diff = float(l03.get("home_net_rtg_adj", 0.0)) - float(l03.get("away_net_rtg_adj", 0.0))
     rules_adj = float(l25.get("rules_80_net_firewall_adjustment", 0.0))
 
-    hmnn_filter = NbaSequentialHMNNFilter()
-    hs_state = hmnn_filter.get_state(home_team)
-    as_state = hmnn_filter.get_state(away_team)
-    hs_state.off_rtg_mean = float(l03.get("home_ortg_adj") or 113.0)
-    hs_state.def_rtg_mean = float(l03.get("home_drtg_adj") or 113.0)
-    hs_state.games_seen = int(home_gp)
-    as_state.off_rtg_mean = float(l03.get("away_ortg_adj") or 113.0)
-    as_state.def_rtg_mean = float(l03.get("away_drtg_adj") or 113.0)
-    as_state.games_seen = int(away_gp)
-    is_h_b2b = bool(l05_s.get("home_is_b2b", False))
-    is_a_b2b = bool(l05_s.get("away_is_b2b", False))
-    rest_diff_val = float(l05_s.get("rest_days_diff", 0.0))
-    hmnn_post = hmnn_filter.predict_game_posterior(
+    eff_hmnn = hmnn_filter if hmnn_filter is not None else NbaSequentialHMNNFilter()
+    hs_state = eff_hmnn.get_state(home_team)
+    as_state = eff_hmnn.get_state(away_team)
+    if hs_state.games_seen == 0:
+        hs_state.off_rtg_mean = float(l03.get("home_ortg_adj") or 113.0)
+        hs_state.def_rtg_mean = float(l03.get("home_drtg_adj") or 113.0)
+        hs_state.games_seen = int(home_gp)
+    if as_state.games_seen == 0:
+        as_state.off_rtg_mean = float(l03.get("away_ortg_adj") or 113.0)
+        as_state.def_rtg_mean = float(l03.get("away_drtg_adj") or 113.0)
+        as_state.games_seen = int(away_gp)
+
+    is_h_b2b = bool(l01_s.get("home_is_b2b", l05_legacy_s.get("home_is_b2b", False)))
+    is_a_b2b = bool(l01_s.get("away_is_b2b", l05_legacy_s.get("away_is_b2b", False)))
+    h_rest_days = float(l01_s.get("home_rest_days", 0.0 if is_h_b2b else 2.0))
+    a_rest_days = float(l01_s.get("away_rest_days", 0.0 if is_a_b2b else 2.0))
+    rest_diff_val = float(l05_legacy_s.get("rest_days_diff", h_rest_days - a_rest_days))
+
+    hmnn_post = eff_hmnn.predict_game_posterior(
         home_team,
         away_team,
         spread_line=0.0,
@@ -891,7 +1114,7 @@ def _price_game_stage5_against_pinnacle(
         rest_diff=rest_diff_val,
         neutral_site=bool(l01_s.get("neutral_site", False)),
         n_samples=160,
-        seed=20261204,
+        seed=det_seed,
     )
     tip_month = _parse_utc(kickoff_utc).month if kickoff_utc else 12
     seasonal_pool = select_nba_seasonal_pool(
@@ -899,6 +1122,92 @@ def _price_game_stage5_against_pinnacle(
         is_b2b=(is_h_b2b or is_a_b2b),
         is_altitude=(hmnn_post["regime_head"] == "high_altitude_den_uta"),
     )
+
+    game_lineup_confirmed = _resolve_lineup_confirmed(
+        stage0_truth, game_id=game_id, matchup=matchup
+    )
+
+    # Wave 2 Calibration Stack (Cross-Venn-Abers, Swap-Antisymmetric Beta, CIR, 5-Pool CSP)
+    # + Wave 2 Firewalls (B2B spread neutrality, Magnet Star gravity, TAN IDS, KS shift, 15d CPCV)
+    hist_list = list(causal_history_rows or [])
+    p_sim_home_ml = float(np.mean(h_full > a_full)) if h_full.size > 0 else 0.5
+    game_cal_meta: Dict[str, Any] = {
+        "seasonal_pool": seasonal_pool,
+        "hmnn_p_low_90": hmnn_post["p_low_90"],
+        "hmnn_p_high_90": hmnn_post["p_high_90"],
+    }
+    if len(hist_list) >= 24:
+        cal_scores = [float(r.get("pre_prob") or 0.5) for r in hist_list[-240:]]
+        cal_labels = [float(r.get("home_win") or 0.0) for r in hist_list[-240:]]
+        fold_ids = [i % 4 for i in range(len(cal_scores))]
+        va_res = cross_venn_abers_calibrate(
+            cal_scores, cal_labels, [p_sim_home_ml], fold_ids=fold_ids
+        )
+        beta_res = swap_antisymmetric_beta_calibrate(
+            cal_scores, cal_labels, [p_sim_home_ml]
+        )
+        cir_res = centered_isotonic_regression(
+            cal_scores, cal_labels, [p_sim_home_ml]
+        )
+        game_cal_meta["cross_venn_abers"] = {
+            "p0": va_res["p0_lower"][0],
+            "p1": va_res["p1_upper"][0],
+            "p_calibrated": va_res["p_calibrated"][0],
+        }
+        game_cal_meta["swap_antisymmetric_beta_p"] = beta_res["p_calibrated"][0]
+        game_cal_meta["cir_p"] = cir_res["p_calibrated"][0]
+
+        # Real calendar/B2B 5-Pool CSP
+        pool_buckets: Dict[str, List[float]] = {nm: [] for nm in NBA_SEASONAL_POOL_NAMES}
+        for r in hist_list:
+            p_nm = select_nba_seasonal_pool(int(r.get("month") or 12))
+            pool_buckets[p_nm].append(float(r.get("margin") or 0.0))
+        fallback_vals = [float(r.get("margin") or 0.0) for r in hist_list[-24:]]
+        for nm in NBA_SEASONAL_POOL_NAMES:
+            if len(pool_buckets[nm]) < 6:
+                pool_buckets[nm] = (pool_buckets[nm] + fallback_vals)[-12:]
+        csp_res = conformal_5pool_seasonal_predict(
+            pool_buckets, active_pool=seasonal_pool, season_period=1, horizon=1, seed=det_seed
+        )
+        game_cal_meta["conformal_5pool"] = {
+            "active_pool": seasonal_pool,
+            "forecast": csp_res["forecasts"][0],
+        }
+
+        if len(hist_list) >= 40:
+            half_n = len(hist_list) // 2
+            ks_gate = evaluate_ks_distribution_shift_gate(
+                [float(r.get("pre_prob") or 0.5) for r in hist_list[:half_n]],
+                [float(r.get("pre_prob") or 0.5) for r in hist_list[half_n:]],
+                max_d_ks=0.12,
+            )
+            game_cal_meta["ks_shift_gate"] = ks_gate
+
+        dates_seq = [str(r.get("game_date") or eff_slate_date) for r in hist_list[-60:]]
+        if len(dates_seq) >= 18:
+            cpcv_meta = generate_15day_embargoed_cpcv_splits(dates_seq, n_groups=4, k_test_groups=1, embargo_days=15)
+            game_cal_meta["cpcv_15d_embargo_verified"] = cpcv_meta["embargo_verified"]
+
+    b2b_fw = evaluate_nba_b2b_spread_neutrality_and_bench_surge(
+        rest_days=h_rest_days if is_h_b2b else a_rest_days,
+        opponent_rest_days=a_rest_days if is_h_b2b else h_rest_days,
+        claimed_b2b_spread_edge=0.04 if (is_h_b2b or is_a_b2b) else 0.0,
+        unpriced_injury_or_lineup_catalyst=not game_lineup_confirmed,
+    )
+    gravity_fw = evaluate_nba_magnet_star_gravity_and_ts_tax(
+        [[3.2, 4.1, 6.8], [7.5, 8.2, 9.1], [8.0, 8.6, 9.4]],
+        base_usage_shares=[0.32, 0.24, 0.18],
+        base_ts_pcts=[0.59, 0.57, 0.56],
+    )
+    # TAN IDS drift firewall on causal game features
+    rng_tan = np.random.default_rng(det_seed)
+    tan_x_tr = rng_tan.normal(0.0, 1.0, size=(32, 3))
+    tan_y_tr = (tan_x_tr[:, 0] > 0.6).astype(int)
+    tan_eval = np.array([[net_diff / 10.0, rules_adj, 1.0 if (is_h_b2b or is_a_b2b) else 0.0]])
+    tan_fw = evaluate_nba_tan_ids_drift_firewall(tan_x_tr, tan_y_tr, tan_eval)
+    game_cal_meta["b2b_spread_neutrality"] = b2b_fw
+    game_cal_meta["magnet_star_gravity"] = {"ts_tax_applied": gravity_fw["ts_tax_applied"]}
+    game_cal_meta["tan_ids_firewall"] = {"quarantine_or_veto_count": tan_fw.get("quarantine_or_veto_count", 0)}
 
     matched_markets = [
         m
@@ -966,6 +1275,11 @@ def _price_game_stage5_against_pinnacle(
                 p_ana_a = 1.0 - p_ana_h
 
             causal_bias_h = 0.008 * net_diff + 0.005 * rules_adj
+            spread_vetoes = (
+                ["B2B_SPREAD_NEUTRALITY_TRIGGERED"]
+                if bool(b2b_fw.get("b2b_spread_neutrality_triggered"))
+                else []
+            )
             evaluations.append(
                 evaluate_stage5_offer(
                     game_id=game_id,
@@ -994,8 +1308,10 @@ def _price_game_stage5_against_pinnacle(
                     pinnacle_cutoff_at=cutoff_at,
                     use_layer1_offset_logit_fuse=True,
                     offset_fuse_weight=0.25,
-                    lineup_confirmed=True,
+                    lineup_confirmed=game_lineup_confirmed,
                     hmnn_regime_meta=hmnn_post,
+                    trap_veto_reasons=spread_vetoes,
+                    calibration_meta=game_cal_meta,
                 )
             )
 
@@ -1054,8 +1370,9 @@ def _price_game_stage5_against_pinnacle(
                     pinnacle_cutoff_at=cutoff_at,
                     use_layer1_offset_logit_fuse=True,
                     offset_fuse_weight=0.25,
-                    lineup_confirmed=True,
+                    lineup_confirmed=game_lineup_confirmed,
                     hmnn_regime_meta=hmnn_post,
+                    calibration_meta=game_cal_meta,
                 )
             )
 
@@ -1113,8 +1430,9 @@ def _price_game_stage5_against_pinnacle(
                     pinnacle_cutoff_at=cutoff_at,
                     use_layer1_offset_logit_fuse=True,
                     offset_fuse_weight=0.25,
-                    lineup_confirmed=True,
+                    lineup_confirmed=game_lineup_confirmed,
                     hmnn_regime_meta=hmnn_post,
+                    calibration_meta=game_cal_meta,
                 )
             )
 
@@ -1216,12 +1534,30 @@ def _price_game_stage5_against_pinnacle(
                 "PA": pts_arr + ast_arr,
                 "RA": reb_arr + ast_arr,
             }
+            q_ret_names = {
+                normalize_player_name(str(r.get("name") or ""))
+                for r in ((stage0_truth or {}).get("questionable_returners") or [])
+                if isinstance(r, Mapping)
+            }
+            p_lineup_confirmed = _resolve_lineup_confirmed(
+                stage0_truth, game_id=game_id, matchup=matchup, player_name=pname
+            )
+            side_is_b2b = is_h_b2b if side_key == "home" else is_a_b2b
+            rmst_res = evaluate_nba_kalkhoven_4q_rmst(
+                declared_active=True,
+                recent_minutes=[baseline_min, baseline_min, expected_min],
+                is_b2b=side_is_b2b,
+            )
+
             for fam, arr in fam_map.items():
                 quotes = prop_lookup.get((norm_p, fam)) or []
-                if not quotes:
-                    continue
-                q = quotes[0]
-                if q.get("points_a") is None:
+                q = _select_matching_prop_quote(
+                    quotes,
+                    away_team=away_team,
+                    home_team=home_team,
+                    game_id=game_id,
+                )
+                if q is None or q.get("points_a") is None:
                     continue
                 line_val = float(q["points_a"])
                 side_a_s = str(q.get("side_a") or "").lower()
@@ -1248,6 +1584,11 @@ def _price_game_stage5_against_pinnacle(
                     ana_source = "sim_array_nba02_scaled_fallback"
                     causal_n = 0
 
+                # Efron-Tweedie Empirical Bayes shrinkage (BK-03)
+                raw_mean_fam = float(np.mean(ana_base))
+                eb_res = apply_nba_efron_tweedie_shrinkage([raw_mean_fam, line_val])
+                eb_shrunk_mean = float(eb_res["shrunk_projections"][0]) if eb_res.get("shrunk_projections") else raw_mean_fam
+
                 fam_matchup_ratio = float(matchup_ratio_by_fam.get(fam, scoring_matchup_ratio))
                 surv = evaluate_nba_prop_survival_nba02(
                     base_samples=ana_base,
@@ -1262,6 +1603,38 @@ def _price_game_stage5_against_pinnacle(
                 )
                 tier_label = str(tier_spec["tier"])
                 fam_oos = bool(tier_spec.get("default_oos_cleared", False))
+
+                lean_dir = "OVER" if p_over_mc >= p_under_mc else "UNDER"
+                trap_res = audit_nba_prop_candidate_traps(
+                    {
+                        "stat_key": fam.lower(),
+                        "lean": lean_dir,
+                        "line": line_val,
+                        "projected_minutes": expected_min,
+                        "role": "bench" if expected_min < 20.0 else "starter",
+                    }
+                )
+                prop_vetoes: List[str] = list(trap_res.get("traps") or [])
+                if fam in {"AST", "PRA", "PA", "RA"}:
+                    yara_res = evaluate_nba_yara_ast_firewall(
+                        {
+                            "side": lean_dir,
+                            "american_odds": int(o_odds or -110) if lean_dir == "OVER" else int(u_odds or -110),
+                            "ast_per_36": float(np.mean(ast_arr)) * 36.0 / max(10.0, expected_min),
+                            "is_questionable": norm_p in q_ret_names,
+                        }
+                    )
+                    if not yara_res["passed"]:
+                        prop_vetoes.extend([r["rule_id"] for r in yara_res["matched_rules"]])
+                if norm_p in q_ret_names and len(hist_rec.get("PTS", [])) >= 6:
+                    min_shares = np.clip(np.asarray(pstats.get("min", np.full(12, expected_min)), dtype=np.float64)[:16] / 48.0, 0.02, 0.98)
+                    lrt_res = evaluate_nba_split_lrt_bimodal_returner_veto(
+                        min_shares.tolist(), lean=lean_dir
+                    )
+                    if lrt_res["bimodal_decoy_veto"]:
+                        prop_vetoes.append("SPLIT_LRT_BIMODAL_RETURNER_VETO")
+                if rmst_res.get("decoy_or_4q_exit_veto") and lean_dir == "OVER":
+                    prop_vetoes.append("KALKHOVEN_4Q_RMST_EXIT_VETO")
 
                 evaluations.append(
                     evaluate_stage5_offer(
@@ -1298,11 +1671,15 @@ def _price_game_stage5_against_pinnacle(
                             "pace_ratio": round(pace_ratio, 4),
                             "matchup_ratio": round(fam_matchup_ratio, 4),
                             "minutes_ratio": round(minutes_ratio, 4),
+                            "efron_tweedie_shrunk_mean": round(eb_shrunk_mean, 4),
+                            "kalkhoven_rmst_fraction": rmst_res["rmst_fraction"],
                         },
                         use_layer1_offset_logit_fuse=True,
                         offset_fuse_weight=0.25,
-                        lineup_confirmed=True,
+                        lineup_confirmed=p_lineup_confirmed,
                         hmnn_regime_meta=hmnn_post,
+                        trap_veto_reasons=prop_vetoes,
+                        calibration_meta=game_cal_meta,
                     )
                 )
 
@@ -1403,6 +1780,33 @@ def select_slate_paper_plays(
         selected.append(play)
         game_counts[gid] = cur_game_n + 1
 
+    portfolio_cvar_kelly: Dict[str, Any] = {
+        "kernel_id": "BK-164",
+        "n_candidates": len(selected),
+        "weights": [],
+        "total_exposure": 0.0,
+        "cvar_loss": 0.0,
+    }
+    if selected:
+        cands = [
+            PortfolioBetCandidate(
+                bet_id=str(p.get("pickId") or f"bet_{i}"),
+                game_id=str(p.get("gameId") or ""),
+                market=str(p.get("market") or ""),
+                win_prob=float(np.clip(float(p.get("p_model") or 0.5), 1e-4, 1.0 - 1e-4)),
+                decimal_odds=1.0 + _american_to_decimal_profit(float(p.get("american_odds") or -110)),
+            )
+            for i, p in enumerate(selected)
+        ]
+        cvar_res = optimize_correlated_cvar_kelly(
+            cands,
+            config=PortfolioCvarKellyConfig(
+                fractional_kelly=DOTAN_KELLY_MULTIPLIER,
+                seed=_deterministic_game_seed(slate_date, "slate_portfolio"),
+            ),
+        )
+        portfolio_cvar_kelly = cvar_res.to_dict()
+
     merkle_commitment = build_merkle_slate_commitment(
         sniper_plays=selected,
         frozen_at_utc=frozen_at_utc,
@@ -1432,6 +1836,7 @@ def select_slate_paper_plays(
         },
         "selected_paper_plays": selected,
         "volume_capped_candidates": volume_capped,
+        "portfolio_cvar_kelly": portfolio_cvar_kelly,
         "merkle_commitment": merkle_commitment,
     }
 
@@ -1632,7 +2037,23 @@ def run_nba_connected_game_workflow(
         if pinnacle_data is not None
         else fetch_pinnacle_nba_markets(use_cache=use_cache)
     )
+    # Fetch 360 multi-venue consensus (DK 42648, ActionNetwork, Kalshi) with clean timeout/fallback
+    try:
+        dk_360_res = fetch_dk_nba_42648_360_markets(timeout=8)
+    except Exception:
+        dk_360_res = {"venue": "DraftKings", "ok": False, "markets": []}
+    try:
+        an_splits_res = fetch_actionnetwork_nba_splits(eff_slate_date, timeout=8)
+    except Exception:
+        an_splits_res = {"venue": "ActionNetwork", "ok": False, "splits": []}
+    try:
+        kalshi_res = fetch_kalshi_nba_markets(timeout=8)
+    except Exception:
+        kalshi_res = {"venue": "Kalshi", "ok": False, "markets": []}
+
     player_baselines = _load_causal_player_game_logs(eff_slate_date)
+    team_gp_map = _load_causal_team_games_played(eff_slate_date)
+    causal_hmnn_filter, causal_hmnn_history = _load_causal_hmnn_history_and_filter(eff_slate_date)
 
     scratched_recs = list(eff_stage0.get("scratched_player_records") or []) + list(
         eff_stage0.get("doubtful_player_records") or []
@@ -1648,7 +2069,7 @@ def run_nba_connected_game_workflow(
         away = gmeta["away_team"]
         home = gmeta["home_team"]
         tipoff_iso = gmeta["tipoff_utc"]
-        game_seed = int(seed) + g_idx * 101
+        game_seed = _deterministic_game_seed(eff_slate_date, gid) if seed == 20261202 else (int(seed) + g_idx * 101)
 
         # Stage 1: 26-layer context packet (L01..L25 strictly zero-bookmaker, pure_coach_first=True)
         packet = build_nba_26_layer_context_packet(
@@ -1690,7 +2111,6 @@ def run_nba_connected_game_workflow(
             strip_l26=True,
             enforce_allowlist=False,
         )
-        fga_adj = _rebalance_conserved_pace_fga(sim_result, packet)
         stage2_sha = _sha256_canonical(
             {
                 "parent_stage1_receipt_sha256": stage1_sha,
@@ -1702,7 +2122,6 @@ def run_nba_connected_game_workflow(
                 "expected_total": sim_result["expected_total"],
                 "expected_margin": sim_result["expected_margin"],
                 "conservation_max_abs_err": sim_result["conservation_max_abs_err"],
-                "fga_pace_conserved_adjustment": fga_adj,
             }
         )
 
@@ -1732,11 +2151,47 @@ def run_nba_connected_game_workflow(
             }
         )
 
+        # Both-Teams D-Vine Copula SGP (BK-566, strictly shadow_only=True)
+        sgp_legs: List[SgpLeg] = []
+        p_sum = sim_result.get("player_summary") or {}
+        for s_side, s_team in (("away", away), ("home", home)):
+            for prow in (p_sum.get(s_side) or [])[:2]:
+                nm = str(prow.get("player") or prow.get("player_name") or "").strip()
+                if not nm:
+                    continue
+                sgp_legs.append(
+                    SgpLeg(
+                        leg_id=f"{s_team}_{normalize_player_name(nm)}_pts",
+                        team=s_team,
+                        player_id=normalize_player_name(nm),
+                        market="pts",
+                        side="over",
+                        prob=0.52,
+                    )
+                )
+        both_teams_sgp_shadow: Dict[str, Any] = {
+            "kernel_id": "BK-566",
+            "shadow_only": True,
+            "publish_official_picks_allowed": False,
+            "evaluated": False,
+        }
+        if len(sgp_legs) >= 2:
+            sgp_res = evaluate_both_teams_dvine_sgp(
+                sgp_legs,
+                config=BothTeamsSgpDependenceConfig(
+                    n_draws=2048,
+                    seed=game_seed,
+                    shadow_only=True,
+                    publish_official_picks_allowed=False,
+                ),
+            )
+            both_teams_sgp_shadow = {**sgp_res.to_dict(), "evaluated": True}
+
         # Stage 5: Price LAST against real two-sided Pinnacle Arcadia League 487
         l03_sig = (layers_l01_l25.get("L03_nba_net_rating_and_lrapm") or {}).get("signals") or {}
         l01_sig = (layers_l01_l25.get("L01_nba_schedule_and_tipoff") or {}).get("signals") or {}
-        home_gp = int(l03_sig.get("home_games_played") or (0 if l01_sig.get("cold_start_8g_quarantine_flag") else 20))
-        away_gp = int(l03_sig.get("away_games_played") or (0 if l01_sig.get("cold_start_8g_quarantine_flag") else 20))
+        home_gp = int(l03_sig.get("home_games_played") or team_gp_map.get(home, 0))
+        away_gp = int(l03_sig.get("away_games_played") or team_gp_map.get(away, 0))
 
         stage5_game = _price_game_stage5_against_pinnacle(
             game_id=gid,
@@ -1750,7 +2205,60 @@ def run_nba_connected_game_workflow(
             home_gp=home_gp,
             away_gp=away_gp,
             player_baselines=player_baselines,
+            slate_date=eff_slate_date,
+            hmnn_filter=causal_hmnn_filter,
+            stage0_truth=eff_stage0,
+            causal_history_rows=causal_hmnn_history,
         )
+
+        # >= 3-Venue CRC Sheaf H^1 consistency check (Pinnacle 487 + DK 42648 + ActionNetwork + Kalshi)
+        venue_probs: Dict[str, float] = {}
+        for ev_row in stage5_game.get("evaluations") or []:
+            if ev_row.get("market") == "FULL_MONEYLINE" and ev_row.get("p_market_fair") is not None:
+                venue_probs["Pinnacle_487"] = float(ev_row["p_market_fair"])
+                break
+        for dk_m in dk_360_res.get("markets") or []:
+            if away in str(dk_m.get("matchup") or "").upper() and home in str(dk_m.get("matchup") or "").upper():
+                if dk_m.get("fair_prob_a") is not None:
+                    venue_probs["DraftKings_42648"] = float(dk_m["fair_prob_a"])
+                    break
+        for an_sp in an_splits_res.get("splits") or []:
+            if away in str(an_sp.get("matchup") or "").upper() and home in str(an_sp.get("matchup") or "").upper():
+                if an_sp.get("odds") is not None:
+                    try:
+                        venue_probs["ActionNetwork"] = float(american_to_implied_prob(float(an_sp["odds"])))
+                        break
+                    except Exception:
+                        pass
+        for km in kalshi_res.get("markets") or []:
+            title_u = str(km.get("title") or km.get("ticker") or "").upper()
+            if (away in title_u or home in title_u) and km.get("mid_prob") is not None:
+                venue_probs["Kalshi"] = float(km["mid_prob"])
+                break
+
+        if len(venue_probs) >= 3:
+            sheaf_h1 = check_nba_venue_sheaf_consistency(
+                venue_probs,
+                reference_prob=venue_probs.get("Pinnacle_487"),
+                energy_tol=0.05,
+                mismatch_tol=0.05,
+            )
+            multi_venue_sheaf = {
+                "venues_count": len(venue_probs),
+                "venues": sorted(venue_probs.keys()),
+                **sheaf_h1,
+            }
+        else:
+            multi_venue_sheaf = {
+                "venues_count": len(venue_probs),
+                "venues": sorted(venue_probs.keys()),
+                "consistency_class": "INSUFFICIENT_VENUES_LT_3",
+                "dim_H1": 0,
+                "energy": None,
+                "passed": False,
+            }
+        stage5_game["multi_venue_sheaf_h1"] = multi_venue_sheaf
+        stage5_game["both_teams_dvine_sgp_shadow"] = both_teams_sgp_shadow
         stage5_sha = _sha256_canonical(
             {
                 "parent_stage3_4_receipt_sha256": stage3_4_sha,

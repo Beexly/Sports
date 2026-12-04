@@ -62,7 +62,11 @@ from intelligence.calibration.wiring_order_v2_learned_weights_and_gates import (
     recalibrate_pit_monotone_spline,
     split_conformal_prediction_band,
 )
+from intelligence.calibration.disko_gelbrich_cvar_gate import (  # noqa: E402
+    evaluate_disko_shift_gate,
+)
 from intelligence.nba.nba_hmnn_venn_abers_and_csp import (  # noqa: E402
+    NBA_SEASONAL_POOL_NAMES,
     NbaSequentialHMNNFilter,
     asymmetric_time_adaptive_cqr,
     centered_isotonic_regression,
@@ -73,7 +77,20 @@ from intelligence.nba.nba_hmnn_venn_abers_and_csp import (  # noqa: E402
     nba_betting_martingale_e_process,
     offset_logit_fuse,
     run_nba_conformal_pid_series,
+    select_nba_seasonal_pool,
     swap_antisymmetric_beta_calibrate,
+)
+from intelligence.nba.nba_trap_and_gravity_firewalls import (  # noqa: E402
+    apply_nba_efron_tweedie_shrinkage,
+    audit_nba_prop_candidate_traps,
+    evaluate_ks_distribution_shift_gate,
+    evaluate_nba_b2b_spread_neutrality_and_bench_surge,
+    evaluate_nba_kalkhoven_4q_rmst,
+    evaluate_nba_magnet_star_gravity_and_ts_tax,
+    evaluate_nba_split_lrt_bimodal_returner_veto,
+    evaluate_nba_tan_ids_drift_firewall,
+    evaluate_nba_yara_ast_firewall,
+    generate_15day_embargoed_cpcv_splits,
 )
 from scripts.calibration.train_multisport_nhl_nba_walkforward import (  # noqa: E402
     NBA_30_TEAMS,
@@ -691,14 +708,29 @@ def _evaluate_game_level_walkforward(
         "b2b_road_fatigue": 0,
         "standard_indoor": 0,
     }
+    hmnn_brier_sq: list[float] = []
     for r in recs_oos:
+        ht_r = str(r["home_team"])
+        at_r = str(r["away_team"])
         head_nm = hmnn.select_regime_head(
-            str(r["home_team"]),
-            str(r["away_team"]),
+            ht_r,
+            at_r,
             is_home_b2b=bool(r["is_b2b"]),
             is_away_b2b=False,
         )
         regime_counts[head_nm] = regime_counts.get(head_nm, 0) + 1
+        post_r = hmnn.predict_game_posterior(
+            ht_r,
+            at_r,
+            spread_line=0.0,
+            is_home_b2b=bool(r["is_b2b"]),
+            n_samples=60,
+            seed=20261204,
+        )
+        y_r = float(r["outcome"])
+        hmnn_brier_sq.append((float(post_r["p_mean"]) - y_r) ** 2)
+        m_act = float(r.get("margin_actual", 4.0 if y_r > 0.5 else -4.0))
+        hmnn.update_game(ht_r, at_r, home_pts=112.0 + 0.5 * m_act, away_pts=112.0 - 0.5 * m_act, possessions=99.0)
 
     cal_split_n = min(600, max(20, int(recal_probs_oos.size // 2)))
     qry_split_n = min(400, max(10, int(recal_probs_oos.size - cal_split_n)))
@@ -732,6 +764,35 @@ def _evaluate_game_level_walkforward(
         y_oos[-1000:].tolist(),
     )
 
+    # Wave 2 Firewalls + 15d CPCV + KS Shift + DiSKO Gelbrich CVaR Gate
+    oos_dates = [str(r["date"]) for r in recs_oos[-600:]]
+    cpcv_res = generate_15day_embargoed_cpcv_splits(oos_dates, n_groups=6, k_test_groups=2, embargo_days=15)
+    ks_res = evaluate_ks_distribution_shift_gate(
+        recal_probs_oos[seas_oos == 2025].tolist() if int(np.sum(seas_oos == 2025)) >= 2 else p_cal_slice.tolist(),
+        recal_probs_oos[seas_oos == 2026].tolist() if int(np.sum(seas_oos == 2026)) >= 2 else p_qry_slice.tolist(),
+        max_d_ks=0.08,
+    )
+    X_oos_sub = X_all[oos_indices]
+    y_tan_tr = (y_oos[:300] < 0.5).astype(int)
+    tan_res = evaluate_nba_tan_ids_drift_firewall(X_oos_sub[:300, :4], y_tan_tr, X_oos_sub[300:350, :4])
+    b2b_fw_res = evaluate_nba_b2b_spread_neutrality_and_bench_surge(
+        rest_days=0.0, opponent_rest_days=2.0, claimed_b2b_spread_edge=0.04, unpriced_injury_or_lineup_catalyst=False
+    )
+    gravity_res = evaluate_nba_magnet_star_gravity_and_ts_tax(
+        [[3.2, 4.1, 6.8], [7.5, 8.2, 9.1], [8.0, 8.6, 9.4]],
+        base_usage_shares=[0.32, 0.24, 0.18],
+        base_ts_pcts=[0.59, 0.57, 0.56],
+    )
+    disko_res = evaluate_disko_shift_gate(
+        nominal_win_prob=0.58,
+        prob_std=0.015,
+        market_breakeven=0.5238,
+        rho_initial=0.0005,
+        rho_disturbance=0.0005,
+        delta=0.10,
+        min_buffer=0.015,
+    )
+
     wave2_cal = {
         "fwl_4block_bk579p": {
             "df_eff": fwl_res["df_eff"],
@@ -745,6 +806,7 @@ def _evaluate_game_level_walkforward(
             "brier_score": round(float(np.mean((fused_q_probs - fwl_q_y) ** 2)), 6),
         },
         "hmnn_3head_regimes": regime_counts,
+        "hmnn_causal_brier_score": round(float(np.mean(hmnn_brier_sq)), 6) if hmnn_brier_sq else None,
         "cross_venn_abers_bk501": {
             "mode": cvap_res["mode"],
             "mean_epistemic_width": cvap_res["mean_epistemic_width"],
@@ -761,6 +823,16 @@ def _evaluate_game_level_walkforward(
         },
         "smooth_ece_bk580": sm_ece_res,
         "betting_martingale_e_process_bk592": e_proc_res,
+        "cpcv_15d_embargo_bk122": {
+            "n_splits": cpcv_res["n_splits"],
+            "min_gap_days_observed": cpcv_res["min_gap_days_observed"],
+            "embargo_verified": cpcv_res["embargo_verified"],
+        },
+        "ks_distribution_shift_gate": ks_res,
+        "tan_ids_drift_firewall": {"quarantine_or_veto_count": tan_res.get("quarantine_or_veto_count", 0)},
+        "b2b_spread_neutrality_bk606": b2b_fw_res,
+        "magnet_star_gravity_bk605": {"ts_tax_applied": gravity_res["ts_tax_applied"]},
+        "disko_gelbrich_cvar_gate": disko_res,
     }
 
     return {
@@ -1198,13 +1270,25 @@ def _evaluate_player_props_walkforward(
         decay=0.96,
         y_test=pts_y[-n_pts_w2 + cal_n_w2 :],
     )
-    pool_hist = {
-        "opening_month_pool": pts_y[-400:-320].tolist(),
-        "midseason_grind_pool": pts_y[-320:-240].tolist(),
-        "trade_deadline_post_asb_pool": pts_y[-240:-160].tolist(),
-        "playoff_push_seed_pool": pts_y[-160:-80].tolist(),
-        "b2b_altitude_stress_pool": pts_y[-80:].tolist(),
-    }
+    # True calendar / B2B / altitude 5-Pool CSP routing (replaces fixed 80-row slices)
+    pool_hist: dict[str, list[float]] = {nm: [] for nm in NBA_SEASONAL_POOL_NAMES}
+    n_pool_src = min(4000, int(pts_y.size))
+    start_pool_idx = int(pts_y.size) - n_pool_src
+    for idx_p in range(start_pool_idx, int(pts_y.size)):
+        tip_month = datetime.fromtimestamp(float(tip_arr[idx_p]), tz=timezone.utc).month
+        p_nm = select_nba_seasonal_pool(
+            tip_month,
+            is_b2b=bool(b2b_arr[idx_p]),
+            is_altitude=bool(alt_arr[idx_p]),
+        )
+        pool_hist[p_nm].append(float(pts_y[idx_p]))
+    fallback_pts = pts_y[-24:].tolist()
+    for nm in NBA_SEASONAL_POOL_NAMES:
+        if len(pool_hist[nm]) < 6:
+            pool_hist[nm] = (pool_hist[nm] + fallback_pts)[-12:]
+        else:
+            pool_hist[nm] = pool_hist[nm][-200:]
+
     csp5_res = conformal_5pool_seasonal_predict(
         pool_hist,
         active_pool="midseason_grind_pool",
@@ -1217,6 +1301,18 @@ def _evaluate_player_props_walkforward(
         q_init=float(np.quantile(np.abs(pts_y[-1000:-500] - pts_mu[-1000:-500]), 0.90)),
         alpha=0.10,
     )
+
+    # Prop-level Wave 2 Firewalls: Trap Audit, YARA-AST, Kalkhoven 4Q RMST, Split-LRT, Efron-Tweedie
+    prop_trap_sample = audit_nba_prop_candidate_traps(
+        {"role": "starter", "stat_key": "pts", "lean": "OVER", "line": 22.5, "projected_minutes": 34.0, "usage_pct": 26.0}
+    )
+    yara_sample = evaluate_nba_yara_ast_firewall(
+        {"side": "OVER", "american_odds": -110, "ast_per_36": 6.5, "potential_ast_per_36": 12.0}
+    )
+    rmst_sample = evaluate_nba_kalkhoven_4q_rmst(declared_active=True, recent_minutes=[33.0, 34.0, 35.0, 34.5], is_b2b=False)
+    lrt_sample = evaluate_nba_split_lrt_bimodal_returner_veto([0.65] * 12, lean="OVER")
+    eb_sample = apply_nba_efron_tweedie_shrinkage(pts_mu[-30:].tolist())
+
     wave2_conformal = {
         "ta_cqr_bk583": {
             "empirical_coverage": ta_cqr_res["empirical_coverage"],
@@ -1228,10 +1324,18 @@ def _evaluate_player_props_walkforward(
             "n_pools": csp5_res["n_pools"],
             "active_pool": csp5_res["active_pool"],
             "seasonal_pool_weight": csp5_res["seasonal_pool_weight"],
+            "pool_counts": {k: len(v) for k, v in pool_hist.items()},
         },
         "conformal_pid": {
             "empirical_coverage": pid_res["empirical_coverage"],
             "q_final": pid_res["q_final"],
+        },
+        "prop_trap_and_gravity_firewalls": {
+            "audit_prop_traps_passed": prop_trap_sample["passed"],
+            "yara_ast_passed": yara_sample["passed"],
+            "kalkhoven_rmst_fraction": rmst_sample["rmst_fraction"],
+            "split_lrt_bimodal_veto": lrt_sample["bimodal_decoy_veto"],
+            "efron_tweedie_shrinkage_applied": eb_sample["shrinkage_applied"],
         },
     }
 

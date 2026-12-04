@@ -816,12 +816,91 @@ def _load_nba_360_spine() -> Any:
     return _nba_spine
 
 
-def _attach_nba_wave3_flex_and_sheaf(edges: List[Dict[str, Any]]) -> None:
-    """Wire V59 exact multinomial Pick'em Flex DP (PUSH_VOID_DOWNGRADE) and CRC Sheaf H^1 check for NBA."""
+def _collect_nba_multi_venue_probs(
+    *,
+    dk_markets: Optional[Sequence[Mapping[str, Any]]] = None,
+    an_splits: Optional[Sequence[Mapping[str, Any]]] = None,
+    kalshi_markets: Optional[Sequence[Mapping[str, Any]]] = None,
+    live_fetch: bool = False,
+) -> Dict[str, Dict[str, float]]:
+    """Build per-team implied probabilities across DK 42648, ActionNetwork, and Kalshi."""
+    spine = _load_nba_360_spine()
+    by_team: Dict[str, Dict[str, float]] = {}
+
+    if live_fetch:
+        if dk_markets is None:
+            try:
+                dk_markets = spine.fetch_dk_nba_42648_360_markets().get("markets") or []
+            except Exception:
+                dk_markets = []
+        if an_splits is None:
+            try:
+                an_splits = spine.fetch_actionnetwork_nba_splits().get("splits") or []
+            except Exception:
+                an_splits = []
+        if kalshi_markets is None:
+            try:
+                kalshi_markets = spine.fetch_kalshi_nba_markets().get("markets") or []
+            except Exception:
+                kalshi_markets = []
+
+    for m in dk_markets or []:
+        if not isinstance(m, Mapping):
+            continue
+        matchup = str(m.get("matchup") or "").upper()
+        fp_a = m.get("fair_prob_a")
+        fp_b = m.get("fair_prob_b")
+        if fp_a is None or fp_b is None:
+            continue
+        for tok in re.split(r"[@\s/]+", matchup):
+            tm = tok.strip().upper()
+            if len(tm) in (2, 3, 4) and tm.isalpha():
+                by_team.setdefault(tm, {}).setdefault("DraftKings_42648", float(fp_a))
+
+    for sp in an_splits or []:
+        if not isinstance(sp, Mapping):
+            continue
+        matchup = str(sp.get("matchup") or "").upper()
+        odds = sp.get("odds")
+        prob_val: Optional[float] = None
+        if odds is not None and float(odds) != 0.0:
+            try:
+                prob_val = float(spine.american_to_implied_prob(float(odds)))
+            except Exception:
+                prob_val = None
+        if prob_val is None and sp.get("public_money_pct") is not None:
+            prob_val = max(0.05, min(0.95, float(sp["public_money_pct"]) / 100.0))
+        if prob_val is None:
+            continue
+        for tok in re.split(r"[@\s/]+", matchup):
+            tm = tok.strip().upper()
+            if len(tm) in (2, 3, 4) and tm.isalpha():
+                by_team.setdefault(tm, {}).setdefault("ActionNetwork", prob_val)
+
+    for km in kalshi_markets or []:
+        if not isinstance(km, Mapping) or not km.get("ok"):
+            continue
+        mid_p = km.get("mid_prob")
+        if mid_p is None:
+            continue
+        title = str(km.get("title") or km.get("ticker") or "").upper()
+        for tok in re.split(r"[^A-Z]+", title):
+            if len(tok) == 3:
+                by_team.setdefault(tok, {}).setdefault("Kalshi", float(mid_p))
+
+    return by_team
+
+
+def _attach_nba_wave3_flex_and_sheaf(
+    edges: List[Dict[str, Any]],
+    nba_venue_probs: Optional[Mapping[str, Mapping[str, float]]] = None,
+) -> None:
+    """Wire V59 exact multinomial Pick'em Flex DP (PUSH_VOID_DOWNGRADE) and >=3-venue CRC Sheaf H^1 check for NBA."""
     nba_edges = [e for e in edges if str(e.get("sport") or "").upper() == "NBA"]
     if not nba_edges:
         return
     spine = _load_nba_360_spine()
+    ext_map = nba_venue_probs or {}
     for e in nba_edges:
         soft_line = float(e.get("soft_line", e.get("line", 0.0)))
         sharp_line = float(e.get("sharp_line", soft_line))
@@ -846,23 +925,35 @@ def _attach_nba_wave3_flex_and_sheaf(edges: List[Dict[str, Any]]) -> None:
 
         venue_probs: Dict[str, float] = {
             str(e.get("compare_book") or "Pinnacle"): fair_prob,
-            str(e.get("book") or "SoftBook"): float(e.get("breakeven_5flex") or BREAKEVEN_5_FLEX),
         }
+        tm_key = str(e.get("team") or "").strip().upper()
+        for vk, vv in (ext_map.get(tm_key) or {}).items():
+            if vv is not None:
+                venue_probs[str(vk)] = float(vv)
         extra_vp = e.get("extra_venue_probs")
         if isinstance(extra_vp, Mapping):
             for vk, vv in extra_vp.items():
                 if vv is not None:
                     venue_probs[str(vk)] = float(vv)
-        sheaf = spine.check_nba_venue_sheaf_consistency(
-            venue_probs,
-            reference_prob=fair_prob,
-            energy_tol=0.05,
-            mismatch_tol=0.05,
-        )
-        e["sheaf_consistency_class"] = sheaf["consistency_class"]
-        e["sheaf_h1_dim"] = sheaf["dim_H1"]
-        e["sheaf_energy"] = sheaf["energy"]
-        e["sheaf_consistent"] = sheaf["passed"]
+
+        e["sheaf_venues_count"] = len(venue_probs)
+        e["sheaf_venues"] = sorted(venue_probs.keys())
+        if len(venue_probs) >= 3:
+            sheaf = spine.check_nba_venue_sheaf_consistency(
+                venue_probs,
+                reference_prob=fair_prob,
+                energy_tol=0.05,
+                mismatch_tol=0.05,
+            )
+            e["sheaf_consistency_class"] = sheaf["consistency_class"]
+            e["sheaf_h1_dim"] = sheaf["dim_H1"]
+            e["sheaf_energy"] = sheaf["energy"]
+            e["sheaf_consistent"] = sheaf["passed"]
+        else:
+            e["sheaf_consistency_class"] = "INSUFFICIENT_VENUES_LT_3"
+            e["sheaf_h1_dim"] = 0
+            e["sheaf_energy"] = None
+            e["sheaf_consistent"] = False
 
 
 def devig_shin_two_way(over_american: float, under_american: float) -> Tuple[float, float]:
@@ -881,6 +972,7 @@ def build_ev_opportunities(
     excluded_players: Optional[Set[str]] = None,
     nba_excluded_players: Optional[Set[str]] = None,
     repo_root: Path = REPO_ROOT,
+    nba_venue_probs: Optional[Mapping[str, Mapping[str, float]]] = None,
 ) -> Dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     now_ts = now.timestamp()
@@ -1156,7 +1248,7 @@ def build_ev_opportunities(
             )
 
     _attach_nba_situational_context(edges, repo_root=repo_root)
-    _attach_nba_wave3_flex_and_sheaf(edges)
+    _attach_nba_wave3_flex_and_sheaf(edges, nba_venue_probs=nba_venue_probs)
     edges.sort(key=lambda e: (-float(e.get("ev_5flex_pct") or 0.0), e["sport"], e["player_name"]))
     correlated_slips = build_correlated_slips(edges)
     return {
@@ -1260,6 +1352,7 @@ def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_d
 
     excluded = load_stage0_excluded_players()
     nba_excluded = load_stage0_nba_excluded_players()
+    nba_venue_probs = _collect_nba_multi_venue_probs(live_fetch=("NBA" in leagues))
     board = build_ev_opportunities(
         pp_all,
         ud_all,
@@ -1270,6 +1363,7 @@ def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_d
         min_ev_5flex_pct=MIN_EV_5FLEX_PCT,
         excluded_players=excluded,
         nba_excluded_players=nba_excluded,
+        nba_venue_probs=nba_venue_probs,
     )
     _enrich_nfl_ev_rows_with_wave_j(board.get("edges") or [])
     board["feed_status"] = feed_status

@@ -99,6 +99,7 @@ NBA_PROP_FAMILIES: Tuple[str, ...] = (
     "1Q_PTS",
     "1Q_REB",
     "1Q_AST",
+    "1H_PTS",
     "FIRST_BASKET",
 )
 
@@ -193,6 +194,13 @@ PROP_FAMILY_QUALIFICATION_TIERS: Dict[str, Dict[str, Any]] = {
         "bettingpros_sample_n": None,
         "default_oos_cleared": False,
         "notes": "First-quarter derivative pending >= 200 OOS settled bets with positive CLV.",
+    },
+    "1H_PTS": {
+        "tier": "KILL_SWITCH_READY",
+        "bettingpros_33661_roi_pct": None,
+        "bettingpros_sample_n": None,
+        "default_oos_cleared": False,
+        "notes": "First-half player points market; kill-switch armed until >= 200 OOS + positive CLV.",
     },
     "STL": {
         "tier": "KILL_SWITCH_READY",
@@ -1559,6 +1567,7 @@ def _extract_player_family_samples(
         "1Q_PTS": optional_arrays["q1_pts"][:, p_idx],
         "1Q_REB": optional_arrays["q1_reb"][:, p_idx],
         "1Q_AST": optional_arrays["q1_ast"][:, p_idx],
+        "1H_PTS": optional_arrays["h1_pts"][:, p_idx],
         "FIRST_BASKET": optional_arrays["first_basket"][:, p_idx],
     }
 

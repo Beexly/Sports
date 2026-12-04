@@ -679,14 +679,6 @@ def _compute_pre_sim_team_priors(
     a_ortg = _safe_float(l03.get("away_ortg_adj"), MODERN_NBA_ORTG)
     a_drtg = _safe_float(l03.get("away_drtg_adj"), MODERN_NBA_ORTG)
 
-    pkt_rtg_mean = 0.25 * (h_ortg + h_drtg + a_ortg + a_drtg)
-    if pkt_rtg_mean < 113.5 and abs(h_ortg - a_ortg) < 15.0:
-        era_shift = MODERN_NBA_ORTG - pkt_rtg_mean
-        h_ortg += era_shift
-        h_drtg += era_shift
-        a_ortg += era_shift
-        a_drtg += era_shift
-
     # Matchup-blended expected efficiency (per 100 possessions)
     h_eff = 0.5 * h_ortg + 0.5 * a_drtg
     a_eff = 0.5 * a_ortg + 0.5 * h_drtg
@@ -735,9 +727,25 @@ def _compute_pre_sim_team_priors(
     a_eff += 4.5 * h_vac
     h_eff += 4.5 * a_vac
 
-    # L25 80-rules firewall adjustment (small shrinkage-safe net adjustment)
-    rules_adj = _clip(_safe_float(l25.get("rules_80_net_firewall_adjustment"), 0.0), -2.0, 2.0)
-    h_eff += 0.5 * rules_adj
+    # L25 80-rules firewall adjustment (two-sided home & away shrinkage-safe net adjustment)
+    if (
+        "home_rules_80_net_firewall_adjustment" in l25
+        or "away_rules_80_net_firewall_adjustment" in l25
+    ):
+        h_rules_adj = _clip(
+            _safe_float(l25.get("home_rules_80_net_firewall_adjustment"), 0.0), -2.0, 2.0
+        )
+        a_rules_adj = _clip(
+            _safe_float(l25.get("away_rules_80_net_firewall_adjustment"), 0.0), -2.0, 2.0
+        )
+        h_eff += 0.5 * h_rules_adj
+        a_eff += 0.5 * a_rules_adj
+    else:
+        rules_adj = _clip(
+            _safe_float(l25.get("rules_80_net_firewall_adjustment"), 0.0), -2.0, 2.0
+        )
+        h_eff += 0.25 * rules_adj
+        a_eff += 0.25 * rules_adj
 
     # Duma (2026) 3-ref crew EB totals/foul/FTA multipliers (Trap-Blocker #12: ZERO side bias)
     fta_mult = _clip(_safe_float(l07.get("fta_per_48_mult"), 1.0), 0.78, 1.25)
@@ -790,6 +798,7 @@ def _compute_pre_sim_team_priors(
         "mu_margin": round(mu_margin, 4),
         "mu_total": round(mu_total, 4),
         "hfa_pts": round(hfa_pts, 4),
+        "home_tip_win_prob": _clip(_safe_float(l01.get("home_tip_win_prob"), 0.50), 0.15, 0.85),
         "home_tov_pct": _clip(_safe_float(l02.get("home_tov_pct"), 0.130), 0.08, 0.20),
         "away_tov_pct": _clip(_safe_float(l02.get("away_tov_pct"), 0.130), 0.08, 0.20),
         "home_oreb_pct": _clip(_safe_float(l02.get("home_oreb_pct"), 0.270), 0.16, 0.38),
@@ -1428,7 +1437,8 @@ def simulate_nba_game_10k_worlds(
     hook_until_a = np.zeros((n, pa), dtype=np.int32)
 
     first_basket_scored = np.zeros(n, dtype=bool)
-    home_wins_tip = rng.random(n) < 0.50
+    tip_prob = _clip(_safe_float(priors.get("home_tip_win_prob"), 0.50), 0.15, 0.85)
+    home_wins_tip = rng.random(n) < tip_prob
 
     team_oob_reb_h = np.zeros(n, dtype=np.float64)
     team_oob_reb_a = np.zeros(n, dtype=np.float64)
@@ -2016,10 +2026,12 @@ def simulate_nba_game_10k_worlds(
         for slot in range(max_k):
             act_h = world_indices[k_poss_h[world_indices] > slot]
             act_a = world_indices[k_poss_a[world_indices] > slot]
-            if (not is_ot) and global_min == 0 and slot == 0:
+            if (not is_ot) and not np.all(first_basket_scored):
                 tip_h = home_wins_tip[act_h]
+                tip_a = home_wins_tip[act_a]
                 _exec_home_slot(act_h[tip_h])
-                _exec_away_slot(act_a)
+                _exec_away_slot(act_a[tip_a])
+                _exec_away_slot(act_a[~tip_a])
                 _exec_home_slot(act_h[~tip_h])
             else:
                 _exec_home_slot(act_h)

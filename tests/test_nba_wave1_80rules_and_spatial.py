@@ -305,3 +305,40 @@ def test_two_side_lebron_dummy_rapm_wp_rapm_darko_voronoi_kron_and_franks() -> N
     assert franks["home_defense_counterpoints"]["conservation_abs_err"] < 1e-6
     assert franks["away_defense_counterpoints"]["conservation_abs_err"] < 1e-6
     assert abs(franks["net_home_def_minus_away_def_saved"] + franks_swap["net_home_def_minus_away_def_saved"]) < 1e-5
+
+
+def test_context_builder_wires_all_7_spatial_kernels_and_nondefault_oof_weights() -> None:
+    from intelligence.nba.reasoning.nba_26_layer_context_builder import build_nba_26_layer_context_packet
+
+    pkt = build_nba_26_layer_context_packet(
+        away_team="DEN",
+        home_team="PHI",
+        tipoff_utc="2026-12-03T00:00:00Z",
+        as_of="2026-12-02T20:00:00Z",
+        game_id="401910077",
+        pure_coach_first=True,
+        validate=True,
+    )
+    layers = pkt["layers"]
+    l03 = layers["L03_nba_net_rating_and_lrapm"]["signals"]
+    l12 = layers["L12_nba_rim_protection_and_glass_geometry"]["signals"]
+    l17 = layers["L17_nba_player_vs_scheme_shot_zones"]["signals"]
+    l18 = layers["L18_nba_lineup_synergy_and_continuity"]["signals"]
+    l21 = layers["L21_nba_playmaking_assist_network_and_tov"]["signals"]
+    l25 = layers["L25_nba_80_rules_interactions_and_treecomp"]["signals"]
+
+    assert "home" in l03["two_side_lebron_0672"] and "away" in l03["two_side_lebron_0672"]
+    assert "home" in l03["two_side_darko_kalman_m098"] and "away" in l03["two_side_darko_kalman_m098"]
+    assert l12["two_side_voronoi_3d_reb_ma389_sp22"]["home_total_reb_prob"] > 0.0
+    assert l12["two_side_voronoi_3d_reb_ma389_sp22"]["away_total_reb_prob"] > 0.0
+    assert "home_defense_counterpoints" in l17["two_side_franks_counterpoints_1503_01898"]
+    assert "away_defense_counterpoints" in l17["two_side_franks_counterpoints_1503_01898"]
+    assert "home" in l18["two_side_dummy_rapm_1805"] and "away" in l18["two_side_dummy_rapm_1805"]
+    assert "home_team_wp_rapm" in l18["two_side_wp_rapm_m101"] and "away_team_wp_rapm" in l18["two_side_wp_rapm_m101"]
+    assert "home" in l21["two_side_spielman_kron_assist_2302_11362"] and "away" in l21["two_side_spielman_kron_assist_2302_11362"]
+
+    assert l25["oof_learned_weights_net_eff_ridge"] > 0.0
+    assert l25["oof_learned_weights_net_eff_lgbm"] > 0.0
+    assert abs(l25["oof_learned_weights_net_eff_ridge"] - l25["oof_learned_weights_net_eff_lgbm"]) > 1e-4
+    if l12["oob_rebound_sink_rate"] > 0.0:
+        assert l25["includes_team_oob_reb_sink"] is False
