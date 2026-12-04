@@ -204,7 +204,7 @@ export function getActiveSlateMeta(now: Date = new Date()): ActiveSlateMeta {
     week: active.week,
     slateLabel: active.slateLabel,
     primetimeLabel: active.primetimeLabel,
-    headerLabel: `Galaxy Sports Edge - ${active.slateLabel} - Live Market +EV & Sniper Desk`,
+    headerLabel: `Galaxy Sports Edge - ${active.slateLabel} - Live Price Gaps & Galaxy Picks`,
     deskEyebrow: `GALAXY SPORTS EDGE - ${active.slateLabel.toUpperCase()} DESK`,
     tnfMatchup: active.tnfMatchup,
     tnfKickoffIso: active.tnfKickoffIso,

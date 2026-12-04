@@ -31,7 +31,7 @@ export function DoctrineBoardView({
             }`}
             data-testid="doctrine-posture"
           >
-            {board.posture === "PLAYS" ? "Zone 1 · Plays live" : "Zone 2 · Pass doctrine"}
+            {board.posture === "PLAYS" ? "Galaxy Picks - Plays live" : "Galaxy Picks - Pass log"}
           </span>
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ion-2">
             {board.zone1.length} plays · {board.zone2.length} passes
@@ -47,7 +47,7 @@ export function DoctrineBoardView({
               href="/ev"
               className="inline-flex min-h-[42px] items-center rounded bg-plasma px-5 py-2 text-xs font-bold uppercase tracking-[0.12em] text-plasma-ink transition hover:bg-plasma-glow"
             >
-              Open Live +EV Scanner -&gt;
+              Open Live Price Gaps -&gt;
             </Link>
             <Link
               href="/matchups"
@@ -69,7 +69,7 @@ export function DoctrineBoardView({
       {board.zone1.length > 0 ? (
         <section className="mt-6" data-testid="zone-1-plays">
           <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-verify">
-            Zone 1 · Official plays
+            Galaxy Picks - Official plays
           </h3>
           <div className="mt-3 grid gap-3">
             {board.zone1.map((row) => (
@@ -102,7 +102,7 @@ export function DoctrineBoardView({
       {board.zone2.length > 0 ? (
         <section className="mt-6" data-testid="zone-2-passes">
           <h3 className="font-mono text-[11px] uppercase tracking-[0.18em] text-ion-1">
-            Zone 2 · Transparent passes
+            Galaxy Picks - Transparent passes
           </h3>
           <div className="mt-3 grid gap-2">
             {/* C-178: the header above prints zone2.length, so the full board

@@ -526,7 +526,7 @@ export async function getStage5GateStatus(
       source: "none",
       checkoutEnabled: false,
       reason:
-        "No official single-slate play cleared the five-stage Sniper gate yet. Passing preserves bankroll; live multi-sport +EV Scanner & Pro Membership remain active.",
+        "No official single-slate play cleared our five-stage Galaxy check yet. Sitting out protects your bankroll while Live Price Gaps and Pro tools stay open.",
       evaluatedAt,
     };
   } catch {
