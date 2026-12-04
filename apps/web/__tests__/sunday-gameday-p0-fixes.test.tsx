@@ -151,7 +151,7 @@ describe("Sunday Game-Day P0/P1 Web, Checkout, Unlock, PostHog, DFS, EV & Bundle
       });
       const unlockedHtml = renderToStaticMarkup(unlockedElement);
       expect(unlockedHtml).toContain("Order Confirmed - Instant Member Access");
-      expect(unlockedHtml).toContain("Official Sniper 5 Card");
+      expect(unlockedHtml).toContain("Official Member Play Card");
       expect(unlockedHtml).toContain("360-Degree Prop Board");
       expect(unlockedHtml).toContain("Active Slate Coach Writeups (11 Games)");
     } finally {

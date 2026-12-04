@@ -225,7 +225,7 @@ describe("the production join — five defects review found, pinned", () => {
       pick({ result: "PENDING", clvLockLine: -3.5, game: { ...pick().game!, odds: [moved] } }),
       { liveCandidate: true, now: NOW },
     )!;
-    expect(row.inputProblems!.join(" ")).toContain("matching handicap");
+    expect(row.inputProblems!.join(" ")).toContain("matching spread");
   });
 
   it("falls back to `line` for a legacy row with no lock snapshot", () => {
@@ -325,7 +325,7 @@ describe("the production join — five defects review found, pinned", () => {
         }),
         { liveCandidate: true, now: NOW },
       )!;
-      expect(row.inputProblems!.join(" ")).toContain("matching handicap");
+      expect(row.inputProblems!.join(" ")).toContain("matching spread");
     });
 
     it("averages only the LATEST batch, not stale rows mixed into the window", () => {
