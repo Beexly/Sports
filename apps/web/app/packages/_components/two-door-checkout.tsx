@@ -124,7 +124,7 @@ export function PassReasoningPanel({ slateLabel }: { slateLabel: string }) {
         <span className={`${eyebrow} text-ion-2`}>Badge of honor, not a hidden state</span>
       </div>
       <p className="mt-4 font-display text-lg leading-snug text-ion-white">
-        No official play cleared our five-step check for {slateLabel} yet - here is why we sit out.
+        No official play cleared our five-stage check for {slateLabel} yet - here&apos;s why we pass.
       </p>
       <ul className="mt-4 space-y-2.5 text-sm leading-6 text-ion-1">
         <li className="flex gap-3">
