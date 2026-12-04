@@ -192,111 +192,120 @@ def _load_causal_game_foul_frame(
     foul-leverage statistics using DuckDB.
     """
     con = duckdb.connect()
-    tb_posix = team_box_path.as_posix()
-    sched_posix = schedule_path.as_posix()
+    try:
+        tb_posix = team_box_path.as_posix()
+        sched_posix = schedule_path.as_posix()
 
-    tb_df = con.execute(
-        f"""
-        SELECT
-            CAST(tb.game_id AS BIGINT) AS game_id,
-            CAST(tb.game_date AS VARCHAR) AS game_date,
-            CAST(tb.season AS INTEGER) AS season,
-            CAST(tb.season_type AS INTEGER) AS season_type,
-            tb.team_abbreviation,
-            tb.opponent_team_abbreviation,
-            tb.team_home_away,
-            CAST(tb.assists AS DOUBLE) AS assists,
-            CAST(tb.blocks AS DOUBLE) AS blocks,
-            CAST(tb.steals AS DOUBLE) AS steals,
-            CAST(tb.fouls AS DOUBLE) AS fouls,
-            CAST(tb.free_throws_attempted AS DOUBLE) AS fta,
-            CAST(tb.field_goals_made AS DOUBLE) AS fgm,
-            CAST(tb.field_goals_attempted AS DOUBLE) AS fga,
-            CAST(tb.three_point_field_goals_made AS DOUBLE) AS fg3m,
-            CAST(tb.three_point_field_goals_attempted AS DOUBLE) AS fg3a,
-            CAST(tb.offensive_rebounds AS DOUBLE) AS oreb,
-            CAST(tb.turnovers AS DOUBLE) AS tov,
-            CAST(tb.team_score AS DOUBLE) AS team_score,
-            COALESCE(s.neutral_site, FALSE) AS neutral_site,
-            COALESCE(s.venue_full_name, '') AS venue_full_name
-        FROM read_parquet('{tb_posix}') tb
-        LEFT JOIN read_parquet('{sched_posix}') s
-            ON CAST(tb.game_id AS BIGINT) = CAST(s.game_id AS BIGINT)
-        WHERE tb.game_date < ?
-          AND tb.season_type IN (2, 3)
-        """,
-        [cutoff_date],
-    ).df()
+        tb_df = con.execute(
+            f"""
+            SELECT
+                CAST(tb.game_id AS BIGINT) AS game_id,
+                CAST(tb.game_date AS VARCHAR) AS game_date,
+                CAST(tb.season AS INTEGER) AS season,
+                CAST(tb.season_type AS INTEGER) AS season_type,
+                tb.team_abbreviation,
+                tb.opponent_team_abbreviation,
+                tb.team_home_away,
+                CAST(tb.assists AS DOUBLE) AS assists,
+                CAST(tb.blocks AS DOUBLE) AS blocks,
+                CAST(tb.steals AS DOUBLE) AS steals,
+                CAST(tb.fouls AS DOUBLE) AS fouls,
+                CAST(tb.free_throws_attempted AS DOUBLE) AS fta,
+                CAST(tb.field_goals_made AS DOUBLE) AS fgm,
+                CAST(tb.field_goals_attempted AS DOUBLE) AS fga,
+                CAST(tb.three_point_field_goals_made AS DOUBLE) AS fg3m,
+                CAST(tb.three_point_field_goals_attempted AS DOUBLE) AS fg3a,
+                CAST(tb.offensive_rebounds AS DOUBLE) AS oreb,
+                CAST(tb.turnovers AS DOUBLE) AS tov,
+                CAST(tb.team_score AS DOUBLE) AS team_score,
+                COALESCE(s.neutral_site, FALSE) AS neutral_site,
+                COALESCE(s.venue_full_name, '') AS venue_full_name
+            FROM read_parquet('{tb_posix}') tb
+            LEFT JOIN read_parquet('{sched_posix}') s
+                ON CAST(tb.game_id AS BIGINT) = CAST(s.game_id AS BIGINT)
+            WHERE CAST(tb.game_date AS VARCHAR) < ?
+              AND tb.season_type IN (2, 3)
+            """,
+            [cutoff_date],
+        ).df()
 
-    if tb_df.empty:
-        return pd.DataFrame(), {
+        if tb_df.empty:
+            return pd.DataFrame(), {
+                "pbp_total_fouls": 0,
+                "pbp_shooting_fouls": 0,
+                "pbp_clutch_fouls": 0,
+                "pbp_games": 0,
+            }
+
+        tb_df["game_date"] = tb_df["game_date"].astype(str).str.slice(0, 10)
+        if (tb_df["game_date"] >= cutoff_date).any():
+            raise CausalityLeakageError(
+                f"Team box query returned row >= slate_date {cutoff_date}"
+            )
+
+        tb_df["team"] = tb_df["team_abbreviation"].map(normalize_nba_team)
+        tb_df["opp"] = tb_df["opponent_team_abbreviation"].map(normalize_nba_team)
+        tb_df = tb_df[
+            tb_df["team"].isin(CANONICAL_NBA_TEAMS)
+            & tb_df["opp"].isin(CANONICAL_NBA_TEAMS)
+        ].copy()
+
+        # Load game-level PBP foul counts and OT period counts strictly < slate_date.
+        pbp_files = sorted(pbp_dir.glob("pbp_*.parquet"))
+        pbp_summary = {
             "pbp_total_fouls": 0,
             "pbp_shooting_fouls": 0,
             "pbp_clutch_fouls": 0,
             "pbp_games": 0,
         }
-
-    tb_df["game_date"] = tb_df["game_date"].astype(str).str.slice(0, 10)
-    if (tb_df["game_date"] >= cutoff_date).any():
-        raise CausalityLeakageError(
-            f"Team box query returned row >= cutoff {cutoff_date}"
+        pbp_game_df = pd.DataFrame(
+            columns=[
+                "game_id",
+                "max_period",
+                "pbp_fouls",
+                "pbp_shooting_fouls",
+                "pbp_clutch_fouls",
+            ]
         )
-
-    tb_df["team"] = tb_df["team_abbreviation"].map(normalize_nba_team)
-    tb_df["opp"] = tb_df["opponent_team_abbreviation"].map(normalize_nba_team)
-    tb_df = tb_df[
-        tb_df["team"].isin(CANONICAL_NBA_TEAMS)
-        & tb_df["opp"].isin(CANONICAL_NBA_TEAMS)
-    ].copy()
-
-    # Load game-level PBP foul counts and OT period counts strictly < cutoff_date.
-    pbp_files = sorted(pbp_dir.glob("pbp_*.parquet"))
-    pbp_summary = {
-        "pbp_total_fouls": 0,
-        "pbp_shooting_fouls": 0,
-        "pbp_clutch_fouls": 0,
-        "pbp_games": 0,
-    }
-    pbp_game_df = pd.DataFrame(
-        columns=[
-            "game_id",
-            "max_period",
-            "pbp_fouls",
-            "pbp_shooting_fouls",
-            "pbp_clutch_fouls",
-        ]
-    )
-    if pbp_files:
-        pbp_glob = (pbp_dir / "pbp_*.parquet").as_posix()
-        pbp_game_df = con.execute(
-            f"""
-            SELECT
-                CAST(game_id AS BIGINT) AS game_id,
-                MAX(CAST(period AS INTEGER)) AS max_period,
-                SUM(CASE WHEN lower(type_text) LIKE '%foul%' THEN 1 ELSE 0 END) AS pbp_fouls,
-                SUM(CASE WHEN lower(type_text) LIKE '%shooting foul%' THEN 1 ELSE 0 END) AS pbp_shooting_fouls,
-                SUM(
-                    CASE
-                        WHEN lower(type_text) LIKE '%foul%'
-                         AND CAST(period AS INTEGER) >= 4
-                         AND CAST(start_game_seconds_remaining AS DOUBLE) <= 120.0
-                         AND ABS(CAST(home_score AS DOUBLE) - CAST(away_score AS DOUBLE)) <= 5.0
-                        THEN 1 ELSE 0
-                    END
-                ) AS pbp_clutch_fouls
-            FROM read_parquet('{pbp_glob}', union_by_name=true)
-            WHERE game_date < ?
-            GROUP BY 1
-            """,
-            [cutoff_date],
-        ).df()
-        if not pbp_game_df.empty:
-            pbp_summary = {
-                "pbp_total_fouls": int(pbp_game_df["pbp_fouls"].sum()),
-                "pbp_shooting_fouls": int(pbp_game_df["pbp_shooting_fouls"].sum()),
-                "pbp_clutch_fouls": int(pbp_game_df["pbp_clutch_fouls"].sum()),
-                "pbp_games": int(len(pbp_game_df)),
-            }
+        if pbp_files:
+            pbp_glob = (pbp_dir / "pbp_*.parquet").as_posix()
+            pbp_game_df = con.execute(
+                f"""
+                SELECT
+                    CAST(game_id AS BIGINT) AS game_id,
+                    MAX(CAST(game_date AS VARCHAR)) AS max_game_date,
+                    MAX(CAST(period AS INTEGER)) AS max_period,
+                    SUM(CASE WHEN lower(type_text) LIKE '%foul%' THEN 1 ELSE 0 END) AS pbp_fouls,
+                    SUM(CASE WHEN lower(type_text) LIKE '%shooting foul%' THEN 1 ELSE 0 END) AS pbp_shooting_fouls,
+                    SUM(
+                        CASE
+                            WHEN lower(type_text) LIKE '%foul%'
+                             AND CAST(period AS INTEGER) >= 4
+                             AND CAST(start_game_seconds_remaining AS DOUBLE) <= 120.0
+                             AND ABS(CAST(home_score AS DOUBLE) - CAST(away_score AS DOUBLE)) <= 5.0
+                            THEN 1 ELSE 0
+                        END
+                    ) AS pbp_clutch_fouls
+                FROM read_parquet('{pbp_glob}', union_by_name=true)
+                WHERE CAST(game_date AS VARCHAR) < ?
+                GROUP BY 1
+                """,
+                [cutoff_date],
+            ).df()
+            if not pbp_game_df.empty:
+                if (pbp_game_df["max_game_date"].astype(str).str.slice(0, 10) >= cutoff_date).any():
+                    raise CausalityLeakageError(
+                        f"PBP query returned row >= slate_date {cutoff_date}"
+                    )
+                pbp_game_df = pbp_game_df.drop(columns=["max_game_date"])
+                pbp_summary = {
+                    "pbp_total_fouls": int(pbp_game_df["pbp_fouls"].sum()),
+                    "pbp_shooting_fouls": int(pbp_game_df["pbp_shooting_fouls"].sum()),
+                    "pbp_clutch_fouls": int(pbp_game_df["pbp_clutch_fouls"].sum()),
+                    "pbp_games": int(len(pbp_game_df)),
+                }
+    finally:
+        con.close()
 
     tb_df["poss_est"] = (
         tb_df["fga"] + 0.44 * tb_df["fta"] - tb_df["oreb"] + tb_df["tov"]
@@ -419,15 +428,16 @@ def _fit_severini_conditioned_residuals(
 def fit_duma_lake_foul_baseline(
     game_date: str | date | datetime,
     *,
+    slate_date: Optional[str | date | datetime] = None,
     team_box_path: Path = TEAM_BOX_PATH,
     schedule_path: Path = SCHEDULE_PATH,
     pbp_dir: Path = PBP_DIR,
 ) -> Dict[str, Any]:
     """
-    Compute strictly causal (< game_date) NBA baseline foul, FTA, pace, and PBP
+    Compute strictly causal (< slate_date) NBA baseline foul, FTA, pace, and PBP
     foul-leverage distributions from the historical lake.
     """
-    cutoff = _normalize_cutoff_date(game_date)
+    cutoff = _normalize_cutoff_date(slate_date if slate_date is not None else game_date)
     paired, pbp_summary = _load_causal_game_foul_frame(
         cutoff,
         team_box_path=team_box_path,
@@ -641,6 +651,7 @@ def _collect_causal_referee_residuals(
 def estimate_duma_referee_crew_eb(
     game_date: str | date | datetime,
     *,
+    slate_date: Optional[str | date | datetime] = None,
     assignments: Optional[Sequence[Mapping[str, Any]]] = None,
     referee_game_history: Optional[Any] = None,
     lake_baseline: Optional[Mapping[str, Any]] = None,
@@ -653,7 +664,7 @@ def estimate_duma_referee_crew_eb(
     """
     Duma (2026) Conditioned Empirical-Bayes 3-Referee Crew Estimator.
 
-    Parameters estimated strictly `< game_date`:
+    Parameters estimated strictly `< slate_date`:
       - fta_per_48_mult
       - pf_per_48_mult
       - pace_drag (possessions/48 slowed down; positive = slower pace)
@@ -663,11 +674,11 @@ def estimate_duma_referee_crew_eb(
       - allowed_targets = ("totals", "foul_hazard", "fta_scorer_props")
       - ref_bias_side_bet_banned = True (Trap-Blocker #12)
     """
-    cutoff = _normalize_cutoff_date(game_date)
+    cutoff = _normalize_cutoff_date(slate_date if slate_date is not None else game_date)
     baseline = (
         dict(lake_baseline)
         if lake_baseline is not None
-        else fit_duma_lake_foul_baseline(cutoff)
+        else fit_duma_lake_foul_baseline(cutoff, slate_date=cutoff)
     )
     if _normalize_cutoff_date(baseline.get("cutoff_game_date", cutoff)) != cutoff:
         raise CausalityLeakageError(
@@ -964,135 +975,137 @@ def _load_causal_scorekeeper_frames(
 ) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """Load strictly causal (< cutoff_date), non-neutral team_box and player_box frames."""
     con = duckdb.connect()
+    try:
+        if team_box_df is None:
+            tb_posix = team_box_path.as_posix()
+            sched_posix = schedule_path.as_posix()
+            tb = con.execute(
+                f"""
+                SELECT
+                    CAST(tb.game_id AS BIGINT) AS game_id,
+                    CAST(tb.season AS INTEGER) AS season,
+                    CAST(tb.season_type AS INTEGER) AS season_type,
+                    CAST(tb.game_date AS VARCHAR) AS game_date,
+                    tb.team_abbreviation,
+                    tb.opponent_team_abbreviation,
+                    tb.team_home_away,
+                    CAST(tb.assists AS DOUBLE) AS assists,
+                    CAST(tb.blocks AS DOUBLE) AS blocks,
+                    CAST(tb.steals AS DOUBLE) AS steals,
+                    CAST(tb.field_goals_made AS DOUBLE) AS fgm,
+                    CAST(tb.field_goals_attempted AS DOUBLE) AS fga,
+                    CAST(tb.three_point_field_goals_attempted AS DOUBLE) AS fg3a,
+                    CAST(tb.free_throws_attempted AS DOUBLE) AS fta,
+                    CAST(tb.offensive_rebounds AS DOUBLE) AS oreb,
+                    CAST(tb.turnovers AS DOUBLE) AS tov,
+                    COALESCE(s.neutral_site, FALSE) AS neutral_site,
+                    COALESCE(s.venue_full_name, '') AS venue_full_name
+                FROM read_parquet('{tb_posix}') tb
+                LEFT JOIN read_parquet('{sched_posix}') s
+                    ON CAST(tb.game_id AS BIGINT) = CAST(s.game_id AS BIGINT)
+                WHERE CAST(tb.game_date AS VARCHAR) < ?
+                  AND tb.season_type IN (2, 3)
+                """,
+                [cutoff_date],
+            ).df()
+        else:
+            tb = team_box_df.copy()
+            if schedule_df is not None and "neutral_site" not in tb.columns:
+                sched_cols = [
+                    c
+                    for c in ("game_id", "neutral_site", "venue_full_name")
+                    if c in schedule_df.columns
+                ]
+                if "game_id" in sched_cols:
+                    tb = tb.merge(schedule_df[sched_cols], on="game_id", how="left")
+            tb["game_date"] = tb["game_date"].astype(str).str.slice(0, 10)
+            tb = tb[tb["game_date"] < cutoff_date].copy()
+            if "season_type" in tb.columns:
+                tb = tb[tb["season_type"].isin([2, 3])].copy()
+            if "field_goals_made" in tb.columns and "fgm" not in tb.columns:
+                tb["fgm"] = tb["field_goals_made"]
+            if "field_goals_attempted" in tb.columns and "fga" not in tb.columns:
+                tb["fga"] = tb["field_goals_attempted"]
+            if "three_point_field_goals_attempted" in tb.columns and "fg3a" not in tb.columns:
+                tb["fg3a"] = tb["three_point_field_goals_attempted"]
+            if "free_throws_attempted" in tb.columns and "fta" not in tb.columns:
+                tb["fta"] = tb["free_throws_attempted"]
+            if "offensive_rebounds" in tb.columns and "oreb" not in tb.columns:
+                tb["oreb"] = tb["offensive_rebounds"]
+            if "turnovers" in tb.columns and "tov" not in tb.columns:
+                tb["tov"] = tb["turnovers"]
 
-    if team_box_df is None:
-        tb_posix = team_box_path.as_posix()
-        sched_posix = schedule_path.as_posix()
-        tb = con.execute(
-            f"""
-            SELECT
-                CAST(tb.game_id AS BIGINT) AS game_id,
-                CAST(tb.season AS INTEGER) AS season,
-                CAST(tb.season_type AS INTEGER) AS season_type,
-                CAST(tb.game_date AS VARCHAR) AS game_date,
-                tb.team_abbreviation,
-                tb.opponent_team_abbreviation,
-                tb.team_home_away,
-                CAST(tb.assists AS DOUBLE) AS assists,
-                CAST(tb.blocks AS DOUBLE) AS blocks,
-                CAST(tb.steals AS DOUBLE) AS steals,
-                CAST(tb.field_goals_made AS DOUBLE) AS fgm,
-                CAST(tb.field_goals_attempted AS DOUBLE) AS fga,
-                CAST(tb.three_point_field_goals_attempted AS DOUBLE) AS fg3a,
-                CAST(tb.free_throws_attempted AS DOUBLE) AS fta,
-                CAST(tb.offensive_rebounds AS DOUBLE) AS oreb,
-                CAST(tb.turnovers AS DOUBLE) AS tov,
-                COALESCE(s.neutral_site, FALSE) AS neutral_site,
-                COALESCE(s.venue_full_name, '') AS venue_full_name
-            FROM read_parquet('{tb_posix}') tb
-            LEFT JOIN read_parquet('{sched_posix}') s
-                ON CAST(tb.game_id AS BIGINT) = CAST(s.game_id AS BIGINT)
-            WHERE tb.game_date < ?
-              AND tb.season_type IN (2, 3)
-            """,
-            [cutoff_date],
-        ).df()
-    else:
-        tb = team_box_df.copy()
-        if schedule_df is not None and "neutral_site" not in tb.columns:
-            sched_cols = [
-                c
-                for c in ("game_id", "neutral_site", "venue_full_name")
-                if c in schedule_df.columns
-            ]
-            if "game_id" in sched_cols:
-                tb = tb.merge(schedule_df[sched_cols], on="game_id", how="left")
-        tb["game_date"] = tb["game_date"].astype(str).str.slice(0, 10)
-        tb = tb[tb["game_date"] < cutoff_date].copy()
-        if "season_type" in tb.columns:
-            tb = tb[tb["season_type"].isin([2, 3])].copy()
-        if "field_goals_made" in tb.columns and "fgm" not in tb.columns:
-            tb["fgm"] = tb["field_goals_made"]
-        if "field_goals_attempted" in tb.columns and "fga" not in tb.columns:
-            tb["fga"] = tb["field_goals_attempted"]
-        if "three_point_field_goals_attempted" in tb.columns and "fg3a" not in tb.columns:
-            tb["fg3a"] = tb["three_point_field_goals_attempted"]
-        if "free_throws_attempted" in tb.columns and "fta" not in tb.columns:
-            tb["fta"] = tb["free_throws_attempted"]
-        if "offensive_rebounds" in tb.columns and "oreb" not in tb.columns:
-            tb["oreb"] = tb["offensive_rebounds"]
-        if "turnovers" in tb.columns and "tov" not in tb.columns:
-            tb["tov"] = tb["turnovers"]
+        if not tb.empty:
+            tb["game_date"] = tb["game_date"].astype(str).str.slice(0, 10)
+            if (tb["game_date"] >= cutoff_date).any():
+                raise CausalityLeakageError(
+                    f"team_box leaked row >= slate_date {cutoff_date}"
+                )
+            if "neutral_site" in tb.columns:
+                tb = tb[~tb["neutral_site"].fillna(False)].copy()
+            if "venue_full_name" in tb.columns:
+                tb = tb[tb["venue_full_name"].fillna("") != BUBBLE_VENUE_NAME].copy()
+            tb["team"] = tb["team_abbreviation"].map(normalize_nba_team)
+            tb["opp"] = tb["opponent_team_abbreviation"].map(normalize_nba_team)
+            tb = tb[
+                tb["team"].isin(CANONICAL_NBA_TEAMS)
+                & tb["opp"].isin(CANONICAL_NBA_TEAMS)
+            ].copy()
 
-    if not tb.empty:
-        tb["game_date"] = tb["game_date"].astype(str).str.slice(0, 10)
-        if (tb["game_date"] >= cutoff_date).any():
-            raise CausalityLeakageError(
-                f"team_box leaked row >= cutoff_date {cutoff_date}"
-            )
-        if "neutral_site" in tb.columns:
-            tb = tb[~tb["neutral_site"].fillna(False)].copy()
-        if "venue_full_name" in tb.columns:
-            tb = tb[tb["venue_full_name"].fillna("") != BUBBLE_VENUE_NAME].copy()
-        tb["team"] = tb["team_abbreviation"].map(normalize_nba_team)
-        tb["opp"] = tb["opponent_team_abbreviation"].map(normalize_nba_team)
-        tb = tb[
-            tb["team"].isin(CANONICAL_NBA_TEAMS)
-            & tb["opp"].isin(CANONICAL_NBA_TEAMS)
-        ].copy()
+        if player_box_df is None:
+            pb_posix = player_box_path.as_posix()
+            pb = con.execute(
+                f"""
+                SELECT
+                    CAST(game_id AS BIGINT) AS game_id,
+                    CAST(season AS INTEGER) AS season,
+                    CAST(game_date AS VARCHAR) AS game_date,
+                    CAST(athlete_id AS VARCHAR) AS athlete_id,
+                    athlete_display_name,
+                    athlete_position_abbreviation AS pos,
+                    team_abbreviation,
+                    opponent_team_abbreviation,
+                    home_away,
+                    CAST(minutes AS DOUBLE) AS minutes,
+                    CAST(assists AS DOUBLE) AS assists,
+                    CAST(blocks AS DOUBLE) AS blocks,
+                    CAST(steals AS DOUBLE) AS steals
+                FROM read_parquet('{pb_posix}')
+                WHERE CAST(game_date AS VARCHAR) < ?
+                  AND season_type IN (2, 3)
+                  AND COALESCE(did_not_play, FALSE) = FALSE
+                  AND CAST(minutes AS DOUBLE) >= 12.0
+                """,
+                [cutoff_date],
+            ).df()
+        else:
+            pb = player_box_df.copy()
+            if not pb.empty:
+                pb["game_date"] = pb["game_date"].astype(str).str.slice(0, 10)
+                pb = pb[pb["game_date"] < cutoff_date].copy()
+                if "season_type" in pb.columns:
+                    pb = pb[pb["season_type"].isin([2, 3])].copy()
+                if "did_not_play" in pb.columns:
+                    pb = pb[~pb["did_not_play"].fillna(False)].copy()
+                if "minutes" in pb.columns:
+                    pb = pb[pb["minutes"].astype(float) >= 12.0].copy()
+                if "athlete_position_abbreviation" in pb.columns and "pos" not in pb.columns:
+                    pb["pos"] = pb["athlete_position_abbreviation"]
 
-    if player_box_df is None:
-        pb_posix = player_box_path.as_posix()
-        pb = con.execute(
-            f"""
-            SELECT
-                CAST(game_id AS BIGINT) AS game_id,
-                CAST(season AS INTEGER) AS season,
-                CAST(game_date AS VARCHAR) AS game_date,
-                CAST(athlete_id AS VARCHAR) AS athlete_id,
-                athlete_display_name,
-                athlete_position_abbreviation AS pos,
-                team_abbreviation,
-                opponent_team_abbreviation,
-                home_away,
-                CAST(minutes AS DOUBLE) AS minutes,
-                CAST(assists AS DOUBLE) AS assists,
-                CAST(blocks AS DOUBLE) AS blocks,
-                CAST(steals AS DOUBLE) AS steals
-            FROM read_parquet('{pb_posix}')
-            WHERE game_date < ?
-              AND season_type IN (2, 3)
-              AND COALESCE(did_not_play, FALSE) = FALSE
-              AND CAST(minutes AS DOUBLE) >= 12.0
-            """,
-            [cutoff_date],
-        ).df()
-    else:
-        pb = player_box_df.copy()
         if not pb.empty:
             pb["game_date"] = pb["game_date"].astype(str).str.slice(0, 10)
-            pb = pb[pb["game_date"] < cutoff_date].copy()
-            if "season_type" in pb.columns:
-                pb = pb[pb["season_type"].isin([2, 3])].copy()
-            if "did_not_play" in pb.columns:
-                pb = pb[~pb["did_not_play"].fillna(False)].copy()
-            if "minutes" in pb.columns:
-                pb = pb[pb["minutes"].astype(float) >= 12.0].copy()
-            if "athlete_position_abbreviation" in pb.columns and "pos" not in pb.columns:
-                pb["pos"] = pb["athlete_position_abbreviation"]
-
-    if not pb.empty:
-        pb["game_date"] = pb["game_date"].astype(str).str.slice(0, 10)
-        if (pb["game_date"] >= cutoff_date).any():
-            raise CausalityLeakageError(
-                f"player_box leaked row >= cutoff_date {cutoff_date}"
-            )
-        pb["team"] = pb["team_abbreviation"].map(normalize_nba_team)
-        pb["opp"] = pb["opponent_team_abbreviation"].map(normalize_nba_team)
-        pb = pb[
-            pb["team"].isin(CANONICAL_NBA_TEAMS)
-            & pb["opp"].isin(CANONICAL_NBA_TEAMS)
-        ].copy()
+            if (pb["game_date"] >= cutoff_date).any():
+                raise CausalityLeakageError(
+                    f"player_box leaked row >= slate_date {cutoff_date}"
+                )
+            pb["team"] = pb["team_abbreviation"].map(normalize_nba_team)
+            pb["opp"] = pb["opponent_team_abbreviation"].map(normalize_nba_team)
+            pb = pb[
+                pb["team"].isin(CANONICAL_NBA_TEAMS)
+                & pb["opp"].isin(CANONICAL_NBA_TEAMS)
+            ].copy()
+    finally:
+        con.close()
 
     return tb, pb
 
@@ -1181,6 +1194,7 @@ def _compute_position_ast_guardrails(pb: pd.DataFrame) -> Dict[str, Any]:
 def fit_causal_arena_scorekeeper_bias(
     game_date: str | date | datetime,
     *,
+    slate_date: Optional[str | date | datetime] = None,
     team_box_df: Optional[pd.DataFrame] = None,
     player_box_df: Optional[pd.DataFrame] = None,
     schedule_df: Optional[pd.DataFrame] = None,
@@ -1192,7 +1206,7 @@ def fit_causal_arena_scorekeeper_bias(
 ) -> Dict[str, Any]:
     """
     Fit van Bommel & Bornn (arXiv:1602.08754v2) causal home-vs-away arena
-    scorekeeper bias (`beta_G`, `beta_B` across AST, BLK, STL) strictly `< game_date`.
+    scorekeeper bias (`beta_G`, `beta_B` across AST, BLK, STL) strictly `< slate_date`.
 
     Model (team-game equation):
       y_{g,s} = b0 + bH*H_{g,s} + tau[team] + omega[opp]
@@ -1203,7 +1217,7 @@ def fit_causal_arena_scorekeeper_bias(
       - total_home_bias = beta_G + beta_B
       - total_away_bias = beta_G
     """
-    cutoff = _normalize_cutoff_date(game_date)
+    cutoff = _normalize_cutoff_date(slate_date if slate_date is not None else game_date)
     tb, pb = _load_causal_scorekeeper_frames(
         cutoff,
         team_box_df=team_box_df,

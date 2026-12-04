@@ -202,6 +202,23 @@ def fit_paired_home_and_home_logistic(
     }
 
 
+def compute_paired_hfa(
+    m_home: float,
+    m_away: float,
+    *,
+    neutral_site: bool = False,
+) -> float:
+    """
+    Paired Home-and-Home HFA estimator:
+      - 0.0 on neutral court (neutral_site=True)
+      - 0.5 * (M_home - M_away) otherwise, where M_home is team's home margin
+        and M_away is team's away margin in the paired home-and-home series.
+    """
+    if neutral_site:
+        return 0.0
+    return round(0.5 * (float(m_home) - float(m_away)), 6)
+
+
 def compute_empirical_bayes_nba_hfa(
     first_game_home_margins: Sequence[float],
     second_game_home_margins: Sequence[float],
@@ -209,6 +226,7 @@ def compute_empirical_bayes_nba_hfa(
     home_teams_game1: Optional[Sequence[str]] = None,
     home_teams_game2: Optional[Sequence[str]] = None,
     prior_team_hfa_sd_pts: float = 0.75,
+    neutral_site: bool = False,
 ) -> Dict[str, Any]:
     """
     Shrinkage-corrected Empirical-Bayes NBA Home-Court Advantage (HFA) estimator.
@@ -216,8 +234,9 @@ def compute_empirical_bayes_nba_hfa(
     so the regression-to-the-mean slope lambda_hat = Cov(M1, -M2) / Var(M1) < 1.0.
     The naive half-breakeven (-a_hat / (2 * b_hat)) inflates true HFA by (1 + lambda_hat) / (2 * lambda_hat).
     True shrinkage-corrected single-venue HFA reconciles two independent estimators:
-      1. Exact team-strength-canceling paired margin mean: 0.5 * mean(M1 + M2) (+/- SE).
+      1. Exact team-strength-canceling paired margin mean: 0.5 * mean(M_home - M_away) (+/- SE).
       2. Regression-to-the-mean shrinkage-corrected Kvam-Sokol HFA: (lambda_hat / (1 + lambda_hat)) * x*.
+    On neutral court (neutral_site=True), HFA is strictly 0.0.
     When team identifiers are supplied, also computes James-Stein / Empirical-Bayes team-specific
     HFA estimates shrunk toward the league-wide paired HFA mean.
     """
@@ -227,7 +246,25 @@ def compute_empirical_bayes_nba_hfa(
     if n_pairs < 5 or len(m2) != n_pairs:
         raise ValueError(f"Mismatched or insufficient pair margins: n1={len(m1)}, n2={len(m2)}")
 
-    paired_half_sum = 0.5 * (m1 + m2)
+    if neutral_site:
+        return {
+            "pair_sample_n": n_pairs,
+            "neutral_site": True,
+            "paired_margin_team_strength_free_hfa_pts": 0.0,
+            "paired_margin_hfa_se_pts": 0.0,
+            "paired_linear_regression_slope_lambda_hat": 0.0,
+            "paired_linear_intercept_alpha_hat": 0.0,
+            "linear_intercept_implied_single_venue_hfa_pts": 0.0,
+            "kvam_sokol_breakeven_margin_pts": 0.0,
+            "naive_unshrunk_half_breakeven_pts": 0.0,
+            "shrinkage_factor_lambda_over_1_plus_lambda": 0.0,
+            "shrinkage_corrected_kvam_sokol_single_venue_hfa_pts": 0.0,
+            "prior_team_hfa_sd_pts": round(float(prior_team_hfa_sd_pts), 4),
+            "team_empirical_bayes_hfa": {},
+        }
+
+    # For Game-1 home team: M_home = m1, M_away = -m2, so 0.5 * (M_home - M_away) = 0.5 * (m1 + m2)
+    paired_half_sum = 0.5 * (m1 - (-m2))
     paired_hfa_mean = float(np.mean(paired_half_sum))
     paired_hfa_se = float(np.std(paired_half_sum, ddof=1) / math.sqrt(n_pairs))
 
@@ -295,13 +332,17 @@ def compute_empirical_bayes_nba_hfa(
     }
 
 
-def build_kvam_sokol_anchor_and_live_paired_hfa(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
+def build_kvam_sokol_anchor_and_live_paired_hfa(
+    repo_root: Path = REPO_ROOT,
+    slate_date: Optional[str] = None,
+) -> Dict[str, Any]:
     """
     Verifies Kvam-Sokol Sec. 6's printed formula (-0.6228 + 0.0292*x -> 21.33 pts / 10.66 single-venue)
     while enforcing Squeeze Overclaim #5: Kvam-Sokol reported NO sample size N, so we quarantine
     10.7 as a fixed import and re-estimate the exact paired home-and-home model on real NBA
     non-neutral paired home-and-home games (`nba_games_and_paired_hfa_2024_2026.parquet`) with
     explicit `pair_sample_n` and Empirical-Bayes / regression-to-the-mean shrinkage correction.
+    Enforces strict bitemporal `< slate_date` cutoff when `slate_date` is supplied.
     """
     ks_b0 = -0.6228
     ks_b1 = 0.0292
@@ -318,19 +359,45 @@ def build_kvam_sokol_anchor_and_live_paired_hfa(repo_root: Path = REPO_ROOT) -> 
     if not nba_pq.is_file():
         raise FileNotFoundError(f"Required NBA paired HFA dataset missing: {nba_pq}")
 
+    slate_cutoff = str(slate_date).strip()[:10] if slate_date else None
+
     con = duckdb.connect()
-    rows = con.execute(
-        f"""
-        SELECT season, season_label, date, home_team, away_team,
-               home_score, away_score, home_margin, neutral_site,
-               pair_id, pair_meeting_order
-        FROM read_parquet('{nba_pq.as_posix()}')
-        WHERE neutral_site = FALSE
-          AND home_score IS NOT NULL
-          AND away_score IS NOT NULL
-        ORDER BY season, date, game_id
-        """
-    ).fetchall()
+    try:
+        if slate_cutoff:
+            rows = con.execute(
+                f"""
+                SELECT season, season_label, date, home_team, away_team,
+                       home_score, away_score, home_margin, neutral_site,
+                       pair_id, pair_meeting_order
+                FROM read_parquet('{nba_pq.as_posix()}')
+                WHERE neutral_site = FALSE
+                  AND home_score IS NOT NULL
+                  AND away_score IS NOT NULL
+                  AND CAST(date AS VARCHAR) < ?
+                ORDER BY season, date, game_id
+                """,
+                [slate_cutoff],
+            ).fetchall()
+        else:
+            rows = con.execute(
+                f"""
+                SELECT season, season_label, date, home_team, away_team,
+                       home_score, away_score, home_margin, neutral_site,
+                       pair_id, pair_meeting_order
+                FROM read_parquet('{nba_pq.as_posix()}')
+                WHERE neutral_site = FALSE
+                  AND home_score IS NOT NULL
+                  AND away_score IS NOT NULL
+                ORDER BY season, date, game_id
+                """
+            ).fetchall()
+    finally:
+        con.close()
+
+    if slate_cutoff:
+        for r in rows:
+            if str(r[2])[:10] >= slate_cutoff:
+                raise ValueError(f"Temporal leakage: paired HFA row date {r[2]} >= slate_date {slate_cutoff}")
 
     # Primary grouping by explicit (pair_id) ordered by pair_meeting_order, with
     # deterministic fallback to same-season home/away venue-flip grouping if pair_id is null.
@@ -574,10 +641,13 @@ def shrink_rosenbaum_apm_estimates(
 # ===========================================================================
 
 
-def build_nba_demand_and_hfa_artifact(repo_root: Path = REPO_ROOT) -> Dict[str, Any]:
+def build_nba_demand_and_hfa_artifact(
+    repo_root: Path = REPO_ROOT,
+    slate_date: Optional[str] = None,
+) -> Dict[str, Any]:
     zarembka = compute_zarembka_box_cox_gate()
     scully = compute_scully_team_price_of_win()
-    paired_hfa = build_kvam_sokol_anchor_and_live_paired_hfa(repo_root=repo_root)
+    paired_hfa = build_kvam_sokol_anchor_and_live_paired_hfa(repo_root=repo_root, slate_date=slate_date)
     cont_2yr = compute_mccloud_2yr_roster_continuity(0.74, 0.68)
     cap_sens = evaluate_capacity_flag_sensitivity([41, 41, 39, 36, 41, 28, 33, 40, 41, 30])
     sage_foc = compute_sage_ch2_win_maximization_winners_curse_shrinkage(

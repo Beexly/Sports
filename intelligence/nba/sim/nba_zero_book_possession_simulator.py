@@ -123,6 +123,11 @@ ZONE_PTS_ARR = np.array([2.0, 2.0, 2.0, 3.0, 3.0], dtype=np.float64)
 ZONE_IS_3_ARR = np.array([False, False, False, True, True], dtype=bool)
 TV_TIMEOUT_MINUTE_BUCKETS = (2, 5, 8)  # 9:00 (540s), 6:00 (360s), 3:00 (180s) marks
 
+MODERN_NBA_PACE = 99.5
+MODERN_NBA_ORTG = 114.8
+MODERN_NBA_TS_PCT = 0.575
+MODERN_NBA_MEAN_TOTAL = 228.5
+
 
 def _to_ascii(value: Any) -> str:
     if value is None:
@@ -658,19 +663,31 @@ def _compute_pre_sim_team_priors(
     l23 = _sig("L23_nba_clutch_foul_up3_and_ot_tail")
     l25 = _sig("L25_nba_80_rules_interactions_and_treecomp")
 
-    # Pace (L02 + L07 Duma pace_delta_poss_per_48)
-    base_pace = _clip(_safe_float(l02.get("expected_game_pace"), 98.5), 88.0, 112.0)
+    # Pace (L02 + L07 Duma pace_delta_poss_per_48), anchored to modern NBA ~99.5
+    raw_pace = _safe_float(l02.get("expected_game_pace"), MODERN_NBA_PACE)
+    if l02.get("league_avg_pace") is not None:
+        lg_pace_in = _safe_float(l02.get("league_avg_pace"), MODERN_NBA_PACE)
+        base_pace = _clip(MODERN_NBA_PACE + (raw_pace - lg_pace_in), 88.0, 112.0)
+    else:
+        base_pace = _clip(raw_pace, 88.0, 112.0)
     ref_pace_delta = _clip(_safe_float(l07.get("pace_delta_poss_per_48"), 0.0), -4.0, 4.0)
     expected_pace = _clip(base_pace + ref_pace_delta, 88.0, 112.0)
 
-    # Zero-bookmaker team offensive & defensive ratings (L03)
-    h_ortg = _safe_float(l03.get("home_ortg_adj"), 112.5)
-    h_drtg = _safe_float(l03.get("home_drtg_adj"), 112.5)
-    a_ortg = _safe_float(l03.get("away_ortg_adj"), 112.5)
-    a_drtg = _safe_float(l03.get("away_drtg_adj"), 112.5)
+    # Zero-bookmaker team offensive & defensive ratings (L03), calibrated to modern NBA ~114.8 ORtg
+    h_ortg = _safe_float(l03.get("home_ortg_adj"), MODERN_NBA_ORTG)
+    h_drtg = _safe_float(l03.get("home_drtg_adj"), MODERN_NBA_ORTG)
+    a_ortg = _safe_float(l03.get("away_ortg_adj"), MODERN_NBA_ORTG)
+    a_drtg = _safe_float(l03.get("away_drtg_adj"), MODERN_NBA_ORTG)
+
+    pkt_rtg_mean = 0.25 * (h_ortg + h_drtg + a_ortg + a_drtg)
+    if pkt_rtg_mean < 113.5 and abs(h_ortg - a_ortg) < 15.0:
+        era_shift = MODERN_NBA_ORTG - pkt_rtg_mean
+        h_ortg += era_shift
+        h_drtg += era_shift
+        a_ortg += era_shift
+        a_drtg += era_shift
 
     # Matchup-blended expected efficiency (per 100 possessions)
-    lg_rtg = 112.5
     h_eff = 0.5 * h_ortg + 0.5 * a_drtg
     a_eff = 0.5 * a_ortg + 0.5 * h_drtg
 
@@ -681,19 +698,19 @@ def _compute_pre_sim_team_priors(
 
     # Schedule, B2B, altitude & fatigue (L01, L06, L08) - Trap-Blocker #9 non-stacking respected
     if bool(l01.get("home_is_b2b", False)):
-        h_eff -= 1.25
-        expected_pace -= 0.35
+        h_eff -= 0.85
+        expected_pace -= 0.20
     elif bool(l01.get("home_is_4_in_6", False)):
-        h_eff -= 0.45
+        h_eff -= 0.35
 
     if bool(l01.get("away_is_b2b", False)):
-        a_eff -= 1.55
-        expected_pace -= 0.35
+        a_eff -= 1.05
+        expected_pace -= 0.20
     elif bool(l01.get("away_is_3_in_4", False)):
-        a_eff -= 0.55
+        a_eff -= 0.40
 
     if bool(l06.get("is_high_altitude_venue", False)):
-        a_eff -= 0.75
+        a_eff -= 0.55
 
     # Lineup Sinkhorn star-absence & Skinner/Sandholtz efficiency drag (L20)
     # Use minute-weighted vacated usage share in [0, 1] so starter absences properly weigh more than bench absences
@@ -702,9 +719,9 @@ def _compute_pre_sim_team_priors(
     h_drag_pts = sum(_safe_float(p.get("delta_ts_pct"), 0.0) * _safe_float(p.get("min_post"), 20.0) for p in home_roster)
     a_drag_pts = sum(_safe_float(p.get("delta_ts_pct"), 0.0) * _safe_float(p.get("min_post"), 20.0) for p in away_roster)
 
-    # Average active roster true-shooting weighted by minutes vs league 0.565 benchmark
+    # Average active roster true-shooting weighted by minutes vs modern NBA benchmark
     def _roster_ts_skill(roster: Sequence[Mapping[str, Any]]) -> float:
-        num = sum(_safe_float(p.get("ts_pct_post"), 0.565) * _safe_float(p.get("min_post"), 15.0) * _safe_float(p.get("usg_post"), 18.0) for p in roster)
+        num = sum(_safe_float(p.get("ts_pct_post"), MODERN_NBA_TS_PCT) * _safe_float(p.get("min_post"), 15.0) * _safe_float(p.get("usg_post"), 18.0) for p in roster)
         den = max(1e-6, sum(_safe_float(p.get("min_post"), 15.0) * _safe_float(p.get("usg_post"), 18.0) for p in roster))
         return num / den
 
@@ -712,11 +729,11 @@ def _compute_pre_sim_team_priors(
     a_ts_bar = _roster_ts_skill(away_roster)
 
     # Vacated star usage penalty on both offense and defense (role-player replacement drag)
-    h_eff -= 8.5 * h_vac - 18.0 * (h_ts_bar - 0.565) - 15.0 * h_drag_pts / 240.0
-    a_eff -= 8.5 * a_vac - 18.0 * (a_ts_bar - 0.565) - 15.0 * a_drag_pts / 240.0
+    h_eff -= 5.0 * h_vac - 12.0 * (h_ts_bar - MODERN_NBA_TS_PCT) - 10.0 * h_drag_pts / 240.0
+    a_eff -= 5.0 * a_vac - 12.0 * (a_ts_bar - MODERN_NBA_TS_PCT) - 10.0 * a_drag_pts / 240.0
     # Missing stars also hurt team defense (opponent gains points per 100)
-    a_eff += 5.5 * h_vac
-    h_eff += 5.5 * a_vac
+    a_eff += 4.5 * h_vac
+    h_eff += 4.5 * a_vac
 
     # L25 80-rules firewall adjustment (small shrinkage-safe net adjustment)
     rules_adj = _clip(_safe_float(l25.get("rules_80_net_firewall_adjustment"), 0.0), -2.0, 2.0)
@@ -731,8 +748,8 @@ def _compute_pre_sim_team_priors(
     h_eff += whistle_tot_bump
     a_eff += whistle_tot_bump
 
-    h_eff = _clip(h_eff, 92.0, 128.0)
-    a_eff = _clip(a_eff, 92.0, 128.0)
+    h_eff = _clip(h_eff, 94.0, 130.0)
+    a_eff = _clip(a_eff, 94.0, 130.0)
 
     mu_home_pts = expected_pace * (h_eff / 100.0)
     mu_away_pts = expected_pace * (a_eff / 100.0)
@@ -1373,6 +1390,13 @@ def simulate_nba_game_10k_worlds(
     p_fta_h = np.zeros((n, ph), dtype=np.float64)
     p_ftm_h = np.zeros((n, ph), dtype=np.float64)
     p_reb_h = np.zeros((n, ph), dtype=np.float64)
+    p_oreb_h = np.zeros((n, ph), dtype=np.float64)
+    p_dreb_h = np.zeros((n, ph), dtype=np.float64)
+    p_1q_pts_h = np.zeros((n, ph), dtype=np.float64)
+    p_1h_pts_h = np.zeros((n, ph), dtype=np.float64)
+    p_1q_reb_h = np.zeros((n, ph), dtype=np.float64)
+    p_1q_ast_h = np.zeros((n, ph), dtype=np.float64)
+    p_fb_h = np.zeros((n, ph), dtype=np.float64)
     p_ast_h = np.zeros((n, ph), dtype=np.float64)
     p_stl_h = np.zeros((n, ph), dtype=np.float64)
     p_blk_h = np.zeros((n, ph), dtype=np.float64)
@@ -1389,12 +1413,22 @@ def simulate_nba_game_10k_worlds(
     p_fta_a = np.zeros((n, pa), dtype=np.float64)
     p_ftm_a = np.zeros((n, pa), dtype=np.float64)
     p_reb_a = np.zeros((n, pa), dtype=np.float64)
+    p_oreb_a = np.zeros((n, pa), dtype=np.float64)
+    p_dreb_a = np.zeros((n, pa), dtype=np.float64)
+    p_1q_pts_a = np.zeros((n, pa), dtype=np.float64)
+    p_1h_pts_a = np.zeros((n, pa), dtype=np.float64)
+    p_1q_reb_a = np.zeros((n, pa), dtype=np.float64)
+    p_1q_ast_a = np.zeros((n, pa), dtype=np.float64)
+    p_fb_a = np.zeros((n, pa), dtype=np.float64)
     p_ast_a = np.zeros((n, pa), dtype=np.float64)
     p_stl_a = np.zeros((n, pa), dtype=np.float64)
     p_blk_a = np.zeros((n, pa), dtype=np.float64)
     p_tov_a = np.zeros((n, pa), dtype=np.float64)
     p_pf_a = np.zeros((n, pa), dtype=np.int32)
     hook_until_a = np.zeros((n, pa), dtype=np.int32)
+
+    first_basket_scored = np.zeros(n, dtype=bool)
+    home_wins_tip = rng.random(n) < 0.50
 
     team_oob_reb_h = np.zeros(n, dtype=np.float64)
     team_oob_reb_a = np.zeros(n, dtype=np.float64)
@@ -1509,6 +1543,16 @@ def simulate_nba_game_10k_worlds(
         *,
         is_putback: bool = False,
         martingale_off: Optional[np.ndarray] = None,
+        p_oreb_off: Optional[np.ndarray] = None,
+        p_dreb_def: Optional[np.ndarray] = None,
+        p_1q_pts_off: Optional[np.ndarray] = None,
+        p_1h_pts_off: Optional[np.ndarray] = None,
+        p_1q_reb_off: Optional[np.ndarray] = None,
+        p_1q_reb_def: Optional[np.ndarray] = None,
+        p_1q_ast_off: Optional[np.ndarray] = None,
+        p_fb_off: Optional[np.ndarray] = None,
+        is_q1: bool = False,
+        is_1h: bool = False,
     ) -> np.ndarray:
         """Execute one vectorized possession across `active_idx` worlds; return ORB worlds mask."""
         m_act = active_idx.size
@@ -1612,6 +1656,10 @@ def simulate_nba_game_10k_worlds(
             np.add.at(p_fta_off, (ft_idx, ft_j), ft_att)
             np.add.at(p_ftm_off, (ft_idx, ft_j), ft_made)
             np.add.at(p_pts_off, (ft_idx, ft_j), ft_made)
+            if is_q1 and p_1q_pts_off is not None:
+                np.add.at(p_1q_pts_off, (ft_idx, ft_j), ft_made)
+            if is_1h and p_1h_pts_off is not None:
+                np.add.at(p_1h_pts_off, (ft_idx, ft_j), ft_made)
             off_pts_tot[ft_idx] += ft_made
             period_pts_off[ft_idx] += ft_made
             # Run tracking
@@ -1649,6 +1697,17 @@ def simulate_nba_game_10k_worlds(
                 if np.any(mk_three):
                     np.add.at(p_fg3m_off, (mk_idx[mk_three], mk_j[mk_three]), 1.0)
                 np.add.at(p_pts_off, (mk_idx, mk_j), fg_pts)
+                if is_q1 and p_1q_pts_off is not None:
+                    np.add.at(p_1q_pts_off, (mk_idx, mk_j), fg_pts)
+                if is_1h and p_1h_pts_off is not None:
+                    np.add.at(p_1h_pts_off, (mk_idx, mk_j), fg_pts)
+                if p_fb_off is not None:
+                    fb_unscored = ~first_basket_scored[mk_idx]
+                    if np.any(fb_unscored):
+                        fb_w = mk_idx[fb_unscored]
+                        fb_j = mk_j[fb_unscored]
+                        first_basket_scored[fb_w] = True
+                        np.add.at(p_fb_off, (fb_w, fb_j), 1.0)
                 off_pts_tot[mk_idx] += fg_pts
                 period_pts_off[mk_idx] += fg_pts
 
@@ -1664,6 +1723,10 @@ def simulate_nba_game_10k_worlds(
                     np.add.at(p_fta_off, (a1_idx, a1_j), 1.0)
                     np.add.at(p_ftm_off, (a1_idx, a1_j), a1_make)
                     np.add.at(p_pts_off, (a1_idx, a1_j), a1_make)
+                    if is_q1 and p_1q_pts_off is not None:
+                        np.add.at(p_1q_pts_off, (a1_idx, a1_j), a1_make)
+                    if is_1h and p_1h_pts_off is not None:
+                        np.add.at(p_1h_pts_off, (a1_idx, a1_j), a1_make)
                     off_pts_tot[a1_idx] += a1_make
                     period_pts_off[a1_idx] += a1_make
                     unanswered_off[a1_idx] += a1_make.astype(np.int32)
@@ -1682,6 +1745,8 @@ def simulate_nba_game_10k_worlds(
                 is_assisted = u_ast[fga_sel][made_fg] < eff_p_ast
                 if np.any(is_assisted):
                     np.add.at(p_ast_off, (mk_idx[is_assisted], passer_j[is_assisted]), 1.0)
+                    if is_q1 and p_1q_ast_off is not None:
+                        np.add.at(p_1q_ast_off, (mk_idx[is_assisted], passer_j[is_assisted]), 1.0)
 
             missed_fg = ~made_fg
             if np.any(missed_fg):
@@ -1728,6 +1793,10 @@ def simulate_nba_game_10k_worlds(
                 rcdf = rcdf / np.maximum(1e-9, rcdf[:, -1:])
                 rj = np.clip(np.sum(rcdf < u_rp[is_orb][:, None], axis=1), 0, arr_off["P"] - 1)
                 np.add.at(p_reb_off, (orb_idx, rj), 1.0)
+                if p_oreb_off is not None:
+                    np.add.at(p_oreb_off, (orb_idx, rj), 1.0)
+                if is_q1 and p_1q_reb_off is not None:
+                    np.add.at(p_1q_reb_off, (orb_idx, rj), 1.0)
                 orb_flags = orb_out[r_sel]
                 orb_flags[is_orb] = True
                 orb_out[r_sel] = orb_flags
@@ -1739,6 +1808,10 @@ def simulate_nba_game_10k_worlds(
                 rcdf = rcdf / np.maximum(1e-9, rcdf[:, -1:])
                 rj = np.clip(np.sum(rcdf < u_rp[is_drb][:, None], axis=1), 0, arr_def["P"] - 1)
                 np.add.at(p_reb_def, (drb_idx, rj), 1.0)
+                if p_dreb_def is not None:
+                    np.add.at(p_dreb_def, (drb_idx, rj), 1.0)
+                if is_q1 and p_1q_reb_def is not None:
+                    np.add.at(p_1q_reb_def, (drb_idx, rj), 1.0)
 
         return orb_out
 
@@ -1850,8 +1923,8 @@ def simulate_nba_game_10k_worlds(
         if not is_ot:
             z_pm_sum[:] += 0.5 * (z_pm_h + z_pm_a)
         poss_mean = lam_poss + clutch_ext
-        k_poss_h = np.clip(np.round(poss_mean + 0.34 * z_pm_h).astype(np.int32), 1, 4)
-        k_poss_a = np.clip(np.round(poss_mean + 0.34 * z_pm_a).astype(np.int32), 1, 4)
+        k_poss_h = np.clip(np.round(poss_mean + 0.015 + 0.34 * z_pm_h).astype(np.int32), 1, 4)
+        k_poss_a = np.clip(np.round(poss_mean + 0.015 + 0.34 * z_pm_a).astype(np.int32), 1, 4)
 
         # Game-level paired efficiency shock + mild score-differential rubber-banding
         rubber_h = np.clip(-0.0038 * s_diff, -0.060, 0.060)
@@ -1859,62 +1932,98 @@ def simulate_nba_game_10k_worlds(
         eff_shock_h = 0.012 * z_eff_tot_game + 0.025 * z_eff_diff_game + rubber_h
         eff_shock_a = 0.012 * z_eff_tot_game - 0.025 * z_eff_diff_game + rubber_a
 
-        # Vectorized possession slots s = 0..3
-        max_k = int(max(np.max(k_poss_h[world_indices]), np.max(k_poss_a[world_indices])))
-        for slot in range(max_k):
-            act_h = world_indices[k_poss_h[world_indices] > slot]
-            if act_h.size > 0:
-                team_poss_h[act_h] += 1.0
-                orb_h = _run_side_possession_slot(
-                    act_h, oc_h, oc_a, arr_h, arr_a,
+        is_q1 = (not is_ot) and (q_num == 1)
+        is_1h = (not is_ot) and (q_num in (1, 2))
+
+        def _exec_home_slot(act_idx: np.ndarray) -> None:
+            if act_idx.size == 0:
+                return
+            team_poss_h[act_idx] += 1.0
+            orb_h = _run_side_possession_slot(
+                act_idx, oc_h, oc_a, arr_h, arr_a,
+                p_pts_h, p_fga_h, p_fgm_h, p_fg3a_h, p_fg3m_h,
+                p_fta_h, p_ftm_h, p_reb_h, p_reb_a, p_ast_h, p_stl_a, p_blk_a, p_tov_h,
+                team_oob_reb_h, team_oob_reb_a, home_pts, away_pts, period_home_pts[period_key],
+                priors["home_tov_pct"], priors["home_ftr"], acc_scale_h,
+                zone_orb_h, zone_oob_h, dwight_h_vs_a_in, a_rim_idx,
+                weimer_mult_h, is_clutch, eff_shock_h, unanswered_h, unanswered_a,
+                is_putback=False,
+                martingale_off=None if is_ot else martingale_h,
+                p_oreb_off=p_oreb_h, p_dreb_def=p_dreb_a,
+                p_1q_pts_off=p_1q_pts_h, p_1h_pts_off=p_1h_pts_h,
+                p_1q_reb_off=p_1q_reb_h, p_1q_reb_def=p_1q_reb_a,
+                p_1q_ast_off=p_1q_ast_h, p_fb_off=p_fb_h,
+                is_q1=is_q1, is_1h=is_1h,
+            )
+            if np.any(orb_h):
+                _run_side_possession_slot(
+                    act_idx[orb_h], oc_h, oc_a, arr_h, arr_a,
                     p_pts_h, p_fga_h, p_fgm_h, p_fg3a_h, p_fg3m_h,
                     p_fta_h, p_ftm_h, p_reb_h, p_reb_a, p_ast_h, p_stl_a, p_blk_a, p_tov_h,
                     team_oob_reb_h, team_oob_reb_a, home_pts, away_pts, period_home_pts[period_key],
                     priors["home_tov_pct"], priors["home_ftr"], acc_scale_h,
                     zone_orb_h, zone_oob_h, dwight_h_vs_a_in, a_rim_idx,
                     weimer_mult_h, is_clutch, eff_shock_h, unanswered_h, unanswered_a,
-                    is_putback=False,
+                    is_putback=True,
                     martingale_off=None if is_ot else martingale_h,
+                    p_oreb_off=p_oreb_h, p_dreb_def=p_dreb_a,
+                    p_1q_pts_off=p_1q_pts_h, p_1h_pts_off=p_1h_pts_h,
+                    p_1q_reb_off=p_1q_reb_h, p_1q_reb_def=p_1q_reb_a,
+                    p_1q_ast_off=p_1q_ast_h, p_fb_off=p_fb_h,
+                    is_q1=is_q1, is_1h=is_1h,
                 )
-                if np.any(orb_h):
-                    _run_side_possession_slot(
-                        act_h[orb_h], oc_h, oc_a, arr_h, arr_a,
-                        p_pts_h, p_fga_h, p_fgm_h, p_fg3a_h, p_fg3m_h,
-                        p_fta_h, p_ftm_h, p_reb_h, p_reb_a, p_ast_h, p_stl_a, p_blk_a, p_tov_h,
-                        team_oob_reb_h, team_oob_reb_a, home_pts, away_pts, period_home_pts[period_key],
-                        priors["home_tov_pct"], priors["home_ftr"], acc_scale_h,
-                        zone_orb_h, zone_oob_h, dwight_h_vs_a_in, a_rim_idx,
-                        weimer_mult_h, is_clutch, eff_shock_h, unanswered_h, unanswered_a,
-                        is_putback=True,
-                        martingale_off=None if is_ot else martingale_h,
-                    )
 
-            act_a = world_indices[k_poss_a[world_indices] > slot]
-            if act_a.size > 0:
-                team_poss_a[act_a] += 1.0
-                orb_a = _run_side_possession_slot(
-                    act_a, oc_a, oc_h, arr_a, arr_h,
+        def _exec_away_slot(act_idx: np.ndarray) -> None:
+            if act_idx.size == 0:
+                return
+            team_poss_a[act_idx] += 1.0
+            orb_a = _run_side_possession_slot(
+                act_idx, oc_a, oc_h, arr_a, arr_h,
+                p_pts_a, p_fga_a, p_fgm_a, p_fg3a_a, p_fg3m_a,
+                p_fta_a, p_ftm_a, p_reb_a, p_reb_h, p_ast_a, p_stl_h, p_blk_h, p_tov_a,
+                team_oob_reb_a, team_oob_reb_h, away_pts, home_pts, period_away_pts[period_key],
+                priors["away_tov_pct"], priors["away_ftr"], acc_scale_a,
+                zone_orb_a, zone_oob_a, dwight_a_vs_h_in, h_rim_idx,
+                weimer_mult_a, is_clutch, eff_shock_a, unanswered_a, unanswered_h,
+                is_putback=False,
+                martingale_off=None if is_ot else martingale_a,
+                p_oreb_off=p_oreb_a, p_dreb_def=p_dreb_h,
+                p_1q_pts_off=p_1q_pts_a, p_1h_pts_off=p_1h_pts_a,
+                p_1q_reb_off=p_1q_reb_a, p_1q_reb_def=p_1q_reb_h,
+                p_1q_ast_off=p_1q_ast_a, p_fb_off=p_fb_a,
+                is_q1=is_q1, is_1h=is_1h,
+            )
+            if np.any(orb_a):
+                _run_side_possession_slot(
+                    act_idx[orb_a], oc_a, oc_h, arr_a, arr_h,
                     p_pts_a, p_fga_a, p_fgm_a, p_fg3a_a, p_fg3m_a,
                     p_fta_a, p_ftm_a, p_reb_a, p_reb_h, p_ast_a, p_stl_h, p_blk_h, p_tov_a,
                     team_oob_reb_a, team_oob_reb_h, away_pts, home_pts, period_away_pts[period_key],
                     priors["away_tov_pct"], priors["away_ftr"], acc_scale_a,
                     zone_orb_a, zone_oob_a, dwight_a_vs_h_in, h_rim_idx,
                     weimer_mult_a, is_clutch, eff_shock_a, unanswered_a, unanswered_h,
-                    is_putback=False,
+                    is_putback=True,
                     martingale_off=None if is_ot else martingale_a,
+                    p_oreb_off=p_oreb_a, p_dreb_def=p_dreb_h,
+                    p_1q_pts_off=p_1q_pts_a, p_1h_pts_off=p_1h_pts_a,
+                    p_1q_reb_off=p_1q_reb_a, p_1q_reb_def=p_1q_reb_h,
+                    p_1q_ast_off=p_1q_ast_a, p_fb_off=p_fb_a,
+                    is_q1=is_q1, is_1h=is_1h,
                 )
-                if np.any(orb_a):
-                    _run_side_possession_slot(
-                        act_a[orb_a], oc_a, oc_h, arr_a, arr_h,
-                        p_pts_a, p_fga_a, p_fgm_a, p_fg3a_a, p_fg3m_a,
-                        p_fta_a, p_ftm_a, p_reb_a, p_reb_h, p_ast_a, p_stl_h, p_blk_h, p_tov_a,
-                        team_oob_reb_a, team_oob_reb_h, away_pts, home_pts, period_away_pts[period_key],
-                        priors["away_tov_pct"], priors["away_ftr"], acc_scale_a,
-                        zone_orb_a, zone_oob_a, dwight_a_vs_h_in, h_rim_idx,
-                        weimer_mult_a, is_clutch, eff_shock_a, unanswered_a, unanswered_h,
-                        is_putback=True,
-                        martingale_off=None if is_ot else martingale_a,
-                    )
+
+        # Vectorized possession slots s = 0..3
+        max_k = int(max(np.max(k_poss_h[world_indices]), np.max(k_poss_a[world_indices])))
+        for slot in range(max_k):
+            act_h = world_indices[k_poss_h[world_indices] > slot]
+            act_a = world_indices[k_poss_a[world_indices] > slot]
+            if (not is_ot) and global_min == 0 and slot == 0:
+                tip_h = home_wins_tip[act_h]
+                _exec_home_slot(act_h[tip_h])
+                _exec_away_slot(act_a)
+                _exec_home_slot(act_h[~tip_h])
+            else:
+                _exec_home_slot(act_h)
+                _exec_away_slot(act_a)
 
         # Chu & Swartz Foul-Trouble Accumulation & Immediate Coach Hook Hazard
         def _step_fouls(
@@ -2010,6 +2119,10 @@ def simulate_nba_game_10k_worlds(
     sum_pts_a = np.sum(p_pts_a, axis=1)
     sum_reb_h = np.sum(p_reb_h, axis=1)
     sum_reb_a = np.sum(p_reb_a, axis=1)
+    sum_oreb_h = np.sum(p_oreb_h, axis=1)
+    sum_oreb_a = np.sum(p_oreb_a, axis=1)
+    sum_dreb_h = np.sum(p_dreb_h, axis=1)
+    sum_dreb_a = np.sum(p_dreb_a, axis=1)
     sum_ast_h = np.sum(p_ast_h, axis=1)
     sum_ast_a = np.sum(p_ast_a, axis=1)
     sum_tov_h = np.sum(p_tov_h, axis=1)
@@ -2028,10 +2141,17 @@ def simulate_nba_game_10k_worlds(
         "away_fga_err": float(np.max(np.abs(np.sum(p_fga_a, axis=1) - sum_fga_a))),
         "home_reb_err": float(np.max(np.abs(np.sum(p_reb_h, axis=1) - sum_reb_h))),
         "away_reb_err": float(np.max(np.abs(np.sum(p_reb_a, axis=1) - sum_reb_a))),
+        "home_oreb_dreb_err": float(np.max(np.abs((p_oreb_h + p_dreb_h) - p_reb_h))),
+        "away_oreb_dreb_err": float(np.max(np.abs((p_oreb_a + p_dreb_a) - p_reb_a))),
+        "home_1q_le_1h_violations": int(np.sum(p_1q_pts_h > p_1h_pts_h + 1e-9)),
+        "away_1q_le_1h_violations": int(np.sum(p_1q_pts_a > p_1h_pts_a + 1e-9)),
+        "home_1h_le_pts_violations": int(np.sum(p_1h_pts_h > p_pts_h + 1e-9)),
+        "away_1h_le_pts_violations": int(np.sum(p_1h_pts_a > p_pts_a + 1e-9)),
         "home_ast_le_fgm_violations": int(np.sum(sum_ast_h > sum_fgm_h + 1e-9)),
         "away_ast_le_fgm_violations": int(np.sum(sum_ast_a > sum_fgm_a + 1e-9)),
         "home_3pm_le_fgm_violations": int(np.sum(p_fg3m_h > p_fgm_h + 1e-9)),
         "away_3pm_le_fgm_violations": int(np.sum(p_fg3m_a > p_fgm_a + 1e-9)),
+        "first_basket_gt1_violations": int(np.sum((np.sum(p_fb_h, axis=1) + np.sum(p_fb_a, axis=1)) > 1.0 + 1e-9)),
         "tied_worlds_count": int(np.sum(np.abs(home_pts - away_pts) < 0.5)),
     }
     conservation_max_abs_err = float(
@@ -2046,10 +2166,17 @@ def simulate_nba_game_10k_worlds(
             conservation_checks["away_fga_err"],
             conservation_checks["home_reb_err"],
             conservation_checks["away_reb_err"],
+            conservation_checks["home_oreb_dreb_err"],
+            conservation_checks["away_oreb_dreb_err"],
+            float(conservation_checks["home_1q_le_1h_violations"]),
+            float(conservation_checks["away_1q_le_1h_violations"]),
+            float(conservation_checks["home_1h_le_pts_violations"]),
+            float(conservation_checks["away_1h_le_pts_violations"]),
             float(conservation_checks["home_ast_le_fgm_violations"]),
             float(conservation_checks["away_ast_le_fgm_violations"]),
             float(conservation_checks["home_3pm_le_fgm_violations"]),
             float(conservation_checks["away_3pm_le_fgm_violations"]),
+            float(conservation_checks["first_basket_gt1_violations"]),
             float(conservation_checks["tied_worlds_count"]),
         )
     )
@@ -2127,6 +2254,12 @@ def simulate_nba_game_10k_worlds(
         "away_ftm": sum_ftm_a,
         "home_reb": sum_reb_h,
         "away_reb": sum_reb_a,
+        "home_oreb": sum_oreb_h,
+        "away_oreb": sum_oreb_a,
+        "home_dreb": sum_dreb_h,
+        "away_dreb": sum_dreb_a,
+        "home_1h_pts": period_home_pts["Q1"] + period_home_pts["Q2"],
+        "away_1h_pts": period_away_pts["Q1"] + period_away_pts["Q2"],
         "home_oob_reb": team_oob_reb_h,
         "away_oob_reb": team_oob_reb_a,
         "home_ast": sum_ast_h,
@@ -2158,6 +2291,13 @@ def simulate_nba_game_10k_worlds(
         p_fta: np.ndarray,
         p_ftm: np.ndarray,
         p_reb: np.ndarray,
+        p_oreb: np.ndarray,
+        p_dreb: np.ndarray,
+        p_1q_pts: np.ndarray,
+        p_1h_pts: np.ndarray,
+        p_1q_reb: np.ndarray,
+        p_1q_ast: np.ndarray,
+        p_fb: np.ndarray,
         p_ast: np.ndarray,
         p_stl: np.ndarray,
         p_blk: np.ndarray,
@@ -2169,22 +2309,69 @@ def simulate_nba_game_10k_worlds(
         for j, pl in enumerate(roster):
             nm = pl["player_name"]
             dq_arr = (p_pf[:, j] >= 6).astype(np.float64)
+            pts_j = p_pts[:, j]
+            reb_j = p_reb[:, j]
+            ast_j = p_ast[:, j]
+            stl_j = p_stl[:, j]
+            blk_j = p_blk[:, j]
+            oreb_j = p_oreb[:, j]
+            dreb_j = p_dreb[:, j]
+            q1_pts_j = p_1q_pts[:, j]
+            h1_pts_j = p_1h_pts[:, j]
+            q1_reb_j = p_1q_reb[:, j]
+            q1_ast_j = p_1q_ast[:, j]
+            fb_j = p_fb[:, j]
+            pra_j = pts_j + reb_j + ast_j
+            pr_j = pts_j + reb_j
+            pa_j = pts_j + ast_j
+            ra_j = reb_j + ast_j
+            stocks_j = stl_j + blk_j
+            cats_ge10 = (
+                (pts_j >= 10.0).astype(np.int32)
+                + (reb_j >= 10.0).astype(np.int32)
+                + (ast_j >= 10.0).astype(np.int32)
+                + (stl_j >= 10.0).astype(np.int32)
+                + (blk_j >= 10.0).astype(np.int32)
+            )
+            dd_j = (cats_ge10 >= 2).astype(np.float64)
+            td_j = (cats_ge10 >= 3).astype(np.float64)
             arrays_out[nm] = {
                 "min": p_min[:, j],
-                "pts": p_pts[:, j],
+                "pts": pts_j,
                 "fga": p_fga[:, j],
                 "fgm": p_fgm[:, j],
                 "fg3a": p_fg3a[:, j],
                 "fg3m": p_fg3m[:, j],
                 "fta": p_fta[:, j],
                 "ftm": p_ftm[:, j],
-                "reb": p_reb[:, j],
-                "ast": p_ast[:, j],
-                "stl": p_stl[:, j],
-                "blk": p_blk[:, j],
+                "reb": reb_j,
+                "oreb": oreb_j,
+                "dreb": dreb_j,
+                "OREB": oreb_j,
+                "DREB": dreb_j,
+                "ast": ast_j,
+                "stl": stl_j,
+                "blk": blk_j,
                 "tov": p_tov[:, j],
                 "pf": p_pf[:, j].astype(np.float64),
                 "fouled_out": dq_arr,
+                "q1_pts": q1_pts_j,
+                "1Q_PTS": q1_pts_j,
+                "h1_pts": h1_pts_j,
+                "1H_PTS": h1_pts_j,
+                "q1_reb": q1_reb_j,
+                "1Q_REB": q1_reb_j,
+                "q1_ast": q1_ast_j,
+                "1Q_AST": q1_ast_j,
+                "PRA": pra_j,
+                "PR": pr_j,
+                "PA": pa_j,
+                "RA": ra_j,
+                "STOCKS": stocks_j,
+                "DD": dd_j,
+                "TD": td_j,
+                "first_basket": fb_j,
+                "FIRST_BASKET": fb_j,
             }
             summary_out.append(
                 {
@@ -2192,12 +2379,12 @@ def simulate_nba_game_10k_worlds(
                     "role_tier": pl["role_tier"],
                     "min_mean": round(float(np.mean(p_min[:, j])), 3),
                     "min_sd": round(float(np.std(p_min[:, j], ddof=1)), 3),
-                    "pts_mean": round(float(np.mean(p_pts[:, j])), 3),
-                    "pts_sd": round(float(np.std(p_pts[:, j], ddof=1)), 3),
-                    "reb_mean": round(float(np.mean(p_reb[:, j])), 3),
-                    "reb_sd": round(float(np.std(p_reb[:, j], ddof=1)), 3),
-                    "ast_mean": round(float(np.mean(p_ast[:, j])), 3),
-                    "ast_sd": round(float(np.std(p_ast[:, j], ddof=1)), 3),
+                    "pts_mean": round(float(np.mean(pts_j)), 3),
+                    "pts_sd": round(float(np.std(pts_j, ddof=1)), 3),
+                    "reb_mean": round(float(np.mean(reb_j)), 3),
+                    "reb_sd": round(float(np.std(reb_j, ddof=1)), 3),
+                    "ast_mean": round(float(np.mean(ast_j)), 3),
+                    "ast_sd": round(float(np.std(ast_j, ddof=1)), 3),
                     "fg3m_mean": round(float(np.mean(p_fg3m[:, j])), 3),
                     "fg3m_sd": round(float(np.std(p_fg3m[:, j], ddof=1)), 3),
                     "fga_mean": round(float(np.mean(p_fga[:, j])), 3),
@@ -2209,11 +2396,15 @@ def simulate_nba_game_10k_worlds(
 
     p_arrays_h, p_summary_h = _build_player_side_outputs(
         home_roster, p_min_h, p_pts_h, p_fga_h, p_fgm_h, p_fg3a_h, p_fg3m_h,
-        p_fta_h, p_ftm_h, p_reb_h, p_ast_h, p_stl_h, p_blk_h, p_tov_h, p_pf_h,
+        p_fta_h, p_ftm_h, p_reb_h, p_oreb_h, p_dreb_h,
+        p_1q_pts_h, p_1h_pts_h, p_1q_reb_h, p_1q_ast_h, p_fb_h,
+        p_ast_h, p_stl_h, p_blk_h, p_tov_h, p_pf_h,
     )
     p_arrays_a, p_summary_a = _build_player_side_outputs(
         away_roster, p_min_a, p_pts_a, p_fga_a, p_fgm_a, p_fg3a_a, p_fg3m_a,
-        p_fta_a, p_ftm_a, p_reb_a, p_ast_a, p_stl_a, p_blk_a, p_tov_a, p_pf_a,
+        p_fta_a, p_ftm_a, p_reb_a, p_oreb_a, p_dreb_a,
+        p_1q_pts_a, p_1h_pts_a, p_1q_reb_a, p_1q_ast_a, p_fb_a,
+        p_ast_a, p_stl_a, p_blk_a, p_tov_a, p_pf_a,
     )
 
     home_win_prob = float(np.mean(home_pts > away_pts))

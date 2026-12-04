@@ -356,10 +356,12 @@ def _normalize_team_side(side_raw: Dict[str, Any], side_label: str, n_worlds: in
     }
     optional_mat: Dict[str, np.ndarray] = {
         "q1_pts": np.zeros((n_worlds, len(players_list)), dtype=np.float64),
+        "h1_pts": np.zeros((n_worlds, len(players_list)), dtype=np.float64),
         "q1_reb": np.zeros((n_worlds, len(players_list)), dtype=np.float64),
         "q1_ast": np.zeros((n_worlds, len(players_list)), dtype=np.float64),
         "first_basket": np.zeros((n_worlds, len(players_list)), dtype=np.float64),
     }
+    missing_q1_pts_cols: List[int] = []
 
     player_meta: List[Dict[str, Any]] = []
     for idx, p in enumerate(players_list):
@@ -381,25 +383,21 @@ def _normalize_team_side(side_raw: Dict[str, Any], side_label: str, n_worlds: in
                 raw_arr, n_worlds, f"{side_label}.{pname}.{key}", fill_zero=fill_zero
             )
 
-        q1_pts_arr = _pick_first_key(p, ("q1_pts", "1q_pts", "Q1_PTS"))
-        q1_reb_arr = _pick_first_key(p, ("q1_reb", "1q_reb", "Q1_REB"))
-        q1_ast_arr = _pick_first_key(p, ("q1_ast", "1q_ast", "Q1_AST"))
-        fb_arr = _pick_first_key(p, ("first_basket", "FIRST_BASKET"))
-        optional_mat["q1_pts"][:, idx] = (
-            _to_1d_float(q1_pts_arr, n_worlds, f"{side_label}.{pname}.q1_pts")
-            if q1_pts_arr is not None
-            else np.round(mat["pts"][:, idx] * 0.255)
-        )
-        optional_mat["q1_reb"][:, idx] = (
-            _to_1d_float(q1_reb_arr, n_worlds, f"{side_label}.{pname}.q1_reb")
-            if q1_reb_arr is not None
-            else np.round(mat["reb"][:, idx] * 0.255)
-        )
-        optional_mat["q1_ast"][:, idx] = (
-            _to_1d_float(q1_ast_arr, n_worlds, f"{side_label}.{pname}.q1_ast")
-            if q1_ast_arr is not None
-            else np.round(mat["ast"][:, idx] * 0.255)
-        )
+        q1_pts_arr = _pick_first_key(p, ("1Q_PTS", "q1_pts", "1q_pts", "Q1_PTS"))
+        h1_pts_arr = _pick_first_key(p, ("1H_PTS", "h1_pts", "1h_pts", "H1_PTS"))
+        q1_reb_arr = _pick_first_key(p, ("1Q_REB", "q1_reb", "1q_reb", "Q1_REB"))
+        q1_ast_arr = _pick_first_key(p, ("1Q_AST", "q1_ast", "1q_ast", "Q1_AST"))
+        fb_arr = _pick_first_key(p, ("FIRST_BASKET", "first_basket"))
+        if q1_pts_arr is not None:
+            optional_mat["q1_pts"][:, idx] = _to_1d_float(q1_pts_arr, n_worlds, f"{side_label}.{pname}.q1_pts")
+        else:
+            missing_q1_pts_cols.append(idx)
+        if h1_pts_arr is not None:
+            optional_mat["h1_pts"][:, idx] = _to_1d_float(h1_pts_arr, n_worlds, f"{side_label}.{pname}.h1_pts")
+        if q1_reb_arr is not None:
+            optional_mat["q1_reb"][:, idx] = _to_1d_float(q1_reb_arr, n_worlds, f"{side_label}.{pname}.q1_reb")
+        if q1_ast_arr is not None:
+            optional_mat["q1_ast"][:, idx] = _to_1d_float(q1_ast_arr, n_worlds, f"{side_label}.{pname}.q1_ast")
         optional_mat["first_basket"][:, idx] = (
             _to_1d_float(fb_arr, n_worlds, f"{side_label}.{pname}.first_basket")
             if fb_arr is not None
@@ -437,7 +435,6 @@ def _normalize_team_side(side_raw: Dict[str, Any], side_label: str, n_worlds: in
         if not np.all(np.isfinite(q_pts)):
             raise NbaConservationError(f"Non-finite values in {side_label}.q_pts")
     else:
-        q_shares = np.array([0.255, 0.250, 0.248, 0.247], dtype=np.float64)
         q_pts = np.empty((n_worlds, 4), dtype=np.float64)
         ot_tmp = _to_1d_float(
             _pick_first_key(side_raw, ("ot_pts", "OT_PTS")),
@@ -446,10 +443,16 @@ def _normalize_team_side(side_raw: Dict[str, Any], side_label: str, n_worlds: in
             fill_zero=True,
         )
         reg_pts = team_pts - ot_tmp
-        q_pts[:, 0] = np.round(reg_pts * q_shares[0])
-        q_pts[:, 1] = np.round(reg_pts * q_shares[1])
-        q_pts[:, 2] = np.round(reg_pts * q_shares[2])
-        q_pts[:, 3] = reg_pts - (q_pts[:, 0] + q_pts[:, 1] + q_pts[:, 2])
+        q_base = np.floor(reg_pts / 4.0)
+        q_pts[:, 0] = q_base
+        q_pts[:, 1] = q_base
+        q_pts[:, 2] = q_base
+        q_pts[:, 3] = reg_pts - 3.0 * q_base
+
+    if missing_q1_pts_cols:
+        apportioned_q1 = _apportion_q1_counts(mat["pts"], q_pts[:, 0])
+        for idx in missing_q1_pts_cols:
+            optional_mat["q1_pts"][:, idx] = apportioned_q1[:, idx]
 
     ot_pts_raw = _pick_first_key(side_raw, ("ot_pts", "OT_PTS"))
     if ot_pts_raw is not None:
@@ -469,7 +472,7 @@ def _normalize_team_side(side_raw: Dict[str, Any], side_label: str, n_worlds: in
         "arrays": mat,
         "optional_arrays": optional_mat,
         "has_explicit_first_basket": any(
-            _pick_first_key(p, ("first_basket", "FIRST_BASKET")) is not None
+            _pick_first_key(p, ("FIRST_BASKET", "first_basket")) is not None
             for p in players_list
         ),
     }
@@ -544,24 +547,37 @@ def _normalize_simulator_side(
     mat["dreb"] = np.empty((n_worlds, n_p), dtype=np.float64)
 
     has_all_oreb_dreb = all(
-        (_pick_first_key(pside[nm], ("oreb", "orb", "OREB", "ORB")) is not None)
-        and (_pick_first_key(pside[nm], ("dreb", "drb", "DREB", "DRB")) is not None)
+        (_pick_first_key(pside[nm], ("OREB", "oreb", "orb", "ORB")) is not None)
+        and (_pick_first_key(pside[nm], ("DREB", "dreb", "drb", "DRB")) is not None)
         for nm in player_names
     )
     has_all_q1 = all(
-        _pick_first_key(pside[nm], ("q1_pts", "1q_pts", "Q1_PTS")) is not None
+        _pick_first_key(pside[nm], ("1Q_PTS", "q1_pts", "1q_pts", "Q1_PTS")) is not None
         for nm in player_names
     )
     has_explicit_fb = any(
-        _pick_first_key(pside[nm], ("first_basket", "FIRST_BASKET")) is not None
+        _pick_first_key(pside[nm], ("FIRST_BASKET", "first_basket")) is not None
         for nm in player_names
     )
 
     player_meta: List[Dict[str, Any]] = []
     q1_pts_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
+    h1_pts_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
     q1_reb_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
     q1_ast_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
+    pra_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
+    pr_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
+    pa_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
+    ra_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
+    stocks_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
+    dd_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
+    td_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
     fb_mat = np.zeros((n_worlds, n_p), dtype=np.float64)
+
+    has_true_combos = all(
+        all(_pick_first_key(pside[nm], (k,)) is not None for k in ("PRA", "PR", "PA", "RA", "STOCKS", "DD", "TD"))
+        for nm in player_names
+    )
 
     for idx, pname in enumerate(player_names):
         p = pside[pname]
@@ -586,42 +602,56 @@ def _normalize_simulator_side(
 
         if has_all_oreb_dreb:
             mat["oreb"][:, idx] = _to_1d_float(
-                _pick_first_key(p, ("oreb", "orb", "OREB", "ORB")),
+                _pick_first_key(p, ("OREB", "oreb", "orb", "ORB")),
                 n_worlds,
                 f"player_world_arrays.{side_key}.{pname}.oreb",
             )
             mat["dreb"][:, idx] = _to_1d_float(
-                _pick_first_key(p, ("dreb", "drb", "DREB", "DRB")),
+                _pick_first_key(p, ("DREB", "dreb", "drb", "DRB")),
                 n_worlds,
                 f"player_world_arrays.{side_key}.{pname}.dreb",
             )
         else:
-            # Exact conserved integer OREB/DREB partition summing to player REB
-            oreb_col = np.floor(mat["reb"][:, idx] * 0.24).astype(np.float64)
-            mat["oreb"][:, idx] = oreb_col
-            mat["dreb"][:, idx] = mat["reb"][:, idx] - oreb_col
+            raise NbaConservationError(
+                f"player_world_arrays.{side_key}.{pname} must provide true simulated OREB and DREB vectors"
+            )
 
         if has_all_q1:
             q1_pts_mat[:, idx] = _to_1d_float(
-                _pick_first_key(p, ("q1_pts", "1q_pts", "Q1_PTS")),
+                _pick_first_key(p, ("1Q_PTS", "q1_pts", "1q_pts", "Q1_PTS")),
                 n_worlds,
                 f"player_world_arrays.{side_key}.{pname}.q1_pts",
             )
-            q1_reb_arr = _pick_first_key(p, ("q1_reb", "1q_reb", "Q1_REB"))
-            q1_ast_arr = _pick_first_key(p, ("q1_ast", "1q_ast", "Q1_AST"))
+            h1_pts_arr = _pick_first_key(p, ("1H_PTS", "h1_pts", "1h_pts", "H1_PTS"))
+            h1_pts_mat[:, idx] = (
+                _to_1d_float(h1_pts_arr, n_worlds, f"{side_key}.{pname}.h1_pts")
+                if h1_pts_arr is not None
+                else q1_pts_mat[:, idx]
+            )
+            q1_reb_arr = _pick_first_key(p, ("1Q_REB", "q1_reb", "1q_reb", "Q1_REB"))
+            q1_ast_arr = _pick_first_key(p, ("1Q_AST", "q1_ast", "1q_ast", "Q1_AST"))
             q1_reb_mat[:, idx] = (
                 _to_1d_float(q1_reb_arr, n_worlds, f"{side_key}.{pname}.q1_reb")
                 if q1_reb_arr is not None
-                else np.minimum(mat["reb"][:, idx], np.floor(mat["reb"][:, idx] * 0.255 + 0.5))
+                else np.zeros(n_worlds, dtype=np.float64)
             )
             q1_ast_mat[:, idx] = (
                 _to_1d_float(q1_ast_arr, n_worlds, f"{side_key}.{pname}.q1_ast")
                 if q1_ast_arr is not None
-                else np.minimum(mat["ast"][:, idx], np.floor(mat["ast"][:, idx] * 0.255 + 0.5))
+                else np.zeros(n_worlds, dtype=np.float64)
             )
 
+        if has_true_combos:
+            pra_mat[:, idx] = _to_1d_float(p["PRA"], n_worlds, f"{side_key}.{pname}.PRA")
+            pr_mat[:, idx] = _to_1d_float(p["PR"], n_worlds, f"{side_key}.{pname}.PR")
+            pa_mat[:, idx] = _to_1d_float(p["PA"], n_worlds, f"{side_key}.{pname}.PA")
+            ra_mat[:, idx] = _to_1d_float(p["RA"], n_worlds, f"{side_key}.{pname}.RA")
+            stocks_mat[:, idx] = _to_1d_float(p["STOCKS"], n_worlds, f"{side_key}.{pname}.STOCKS")
+            dd_mat[:, idx] = _to_1d_float(p["DD"], n_worlds, f"{side_key}.{pname}.DD")
+            td_mat[:, idx] = _to_1d_float(p["TD"], n_worlds, f"{side_key}.{pname}.TD")
+
         if has_explicit_fb:
-            fb_arr = _pick_first_key(p, ("first_basket", "FIRST_BASKET"))
+            fb_arr = _pick_first_key(p, ("FIRST_BASKET", "first_basket"))
             fb_mat[:, idx] = (
                 _to_1d_float(fb_arr, n_worlds, f"{side_key}.{pname}.first_basket")
                 if fb_arr is not None
@@ -650,9 +680,29 @@ def _normalize_simulator_side(
     )
 
     if not has_all_q1:
-        q1_pts_mat = _apportion_q1_counts(mat["pts"], q_pts[:, 0])
-        q1_reb_mat = np.minimum(mat["reb"], np.floor(mat["reb"] * 0.255 + 0.5))
-        q1_ast_mat = np.minimum(mat["ast"], np.floor(mat["ast"] * 0.255 + 0.5))
+        raise NbaConservationError(
+            f"player_world_arrays.{side_key} must provide true simulated 1Q_PTS vectors"
+        )
+
+    opt_out: Dict[str, np.ndarray] = {
+        "q1_pts": q1_pts_mat,
+        "h1_pts": h1_pts_mat,
+        "q1_reb": q1_reb_mat,
+        "q1_ast": q1_ast_mat,
+        "first_basket": fb_mat,
+    }
+    if has_true_combos:
+        opt_out.update(
+            {
+                "pra": pra_mat,
+                "pr": pr_mat,
+                "pa": pa_mat,
+                "ra": ra_mat,
+                "stocks": stocks_mat,
+                "dd": dd_mat,
+                "td": td_mat,
+            }
+        )
 
     return {
         "team_abbr": team_abbr,
@@ -664,12 +714,7 @@ def _normalize_simulator_side(
         "ot_pts": ot_pts,
         "players": player_meta,
         "arrays": mat,
-        "optional_arrays": {
-            "q1_pts": q1_pts_mat,
-            "q1_reb": q1_reb_mat,
-            "q1_ast": q1_ast_mat,
-            "first_basket": fb_mat,
-        },
+        "optional_arrays": opt_out,
         "has_explicit_first_basket": has_explicit_fb,
     }
 
@@ -1501,16 +1546,16 @@ def _extract_player_family_samples(
         "3PM": fg3m,
         "STL": stl,
         "BLK": blk,
-        "STOCKS": stl + blk,
+        "STOCKS": optional_arrays["stocks"][:, p_idx] if "stocks" in optional_arrays else (stl + blk),
         "TOV": tov,
         "OREB": oreb,
         "DREB": dreb,
-        "PRA": pts + reb + ast,
-        "PR": pts + reb,
-        "PA": pts + ast,
-        "RA": reb + ast,
-        "DD": (cats_ge10 >= 2).astype(np.float64),
-        "TD": (cats_ge10 >= 3).astype(np.float64),
+        "PRA": optional_arrays["pra"][:, p_idx] if "pra" in optional_arrays else (pts + reb + ast),
+        "PR": optional_arrays["pr"][:, p_idx] if "pr" in optional_arrays else (pts + reb),
+        "PA": optional_arrays["pa"][:, p_idx] if "pa" in optional_arrays else (pts + ast),
+        "RA": optional_arrays["ra"][:, p_idx] if "ra" in optional_arrays else (reb + ast),
+        "DD": optional_arrays["dd"][:, p_idx] if "dd" in optional_arrays else (cats_ge10 >= 2).astype(np.float64),
+        "TD": optional_arrays["td"][:, p_idx] if "td" in optional_arrays else (cats_ge10 >= 3).astype(np.float64),
         "1Q_PTS": optional_arrays["q1_pts"][:, p_idx],
         "1Q_REB": optional_arrays["q1_reb"][:, p_idx],
         "1Q_AST": optional_arrays["q1_ast"][:, p_idx],
