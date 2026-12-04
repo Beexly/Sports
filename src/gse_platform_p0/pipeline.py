@@ -291,6 +291,8 @@ def assess_distribution_shift(
     min_buffer: float = 0.015,
 ) -> ShiftGateAssessment:
     """Evaluate Gelbrich-Wasserstein CVaR worst-case win probability under distribution shift."""
+    from intelligence.calibration.disko_gelbrich_cvar_gate import evaluate_disko_shift_gate
+
     nom = _require_finite(nominal_win_prob, "nominal_win_prob")
     std = _require_finite(prob_std, "prob_std")
     mkt = _require_finite(market_devig_prob, "market_devig_prob")
@@ -310,18 +312,26 @@ def assess_distribution_shift(
     if buf_f < 0.0 or buf_f >= 1.0:
         raise ValueError(f"min_buffer must lie in [0, 1) (got {buf_f})")
 
-    mean_loss = 1.0 - nom
-    rho_total = rho_0 + rho_d
+    nom_clamped = min(max(nom, 1e-9), 1.0 - 1e-9)
+    mkt_clamped = min(max(mkt, 1e-9), 1.0 - 1e-9)
+    gate = evaluate_disko_shift_gate(
+        nominal_win_prob=nom_clamped,
+        prob_std=std,
+        market_breakeven=mkt_clamped,
+        rho_initial=rho_0,
+        rho_disturbance=rho_d,
+        delta=delta_f,
+        min_buffer=buf_f,
+    )
+    rho_total = float(gate["rho_total"])
+    worst_case_prob_lower = float(gate["worst_case_prob_lower"])
+    required_prob = float(gate["required_prob"])
     cvar_upper_loss = (
-        mean_loss
+        (1.0 - nom)
         + math.sqrt((1.0 - delta_f) / delta_f) * std
         + math.sqrt(rho_total / delta_f)
     )
-    worst_case_prob_lower = max(0.0, 1.0 - cvar_upper_loss)
-    required_prob = mkt + buf_f
-    status: ShiftStatus = (
-        "CLEAR" if worst_case_prob_lower >= required_prob else "QUARANTINED_SHIFT"
-    )
+    status: ShiftStatus = "CLEAR" if gate["status"] == "CLEAR" else "QUARANTINED_SHIFT"
     return ShiftGateAssessment(
         status=status,
         nominal_prob=round(nom, 6),
