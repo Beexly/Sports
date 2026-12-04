@@ -59,11 +59,12 @@ from intelligence.warehouse.gse_canonical_lakehouse import (
 from scripts.ops.run_gse_intelligence_platform_pipeline import _sample_week13_dfs_pool
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LOCAL_RATING_SAMPLE = Path(
-    r"C:\Users\Garrett\.hermes\competitor-intel\raw\propfinder\api_capture\rating_criteria_sample_400.json"
+_HERMES_INTEL_DIR = Path.home() / ".hermes" / "competitor-intel"
+LOCAL_RATING_SAMPLE = (
+    _HERMES_INTEL_DIR / "raw" / "propfinder" / "api_capture" / "rating_criteria_sample_400.json"
 )
-LOCAL_NGS_DIR = Path(r"C:\Users\Garrett\.hermes\competitor-intel\vendors\ngs")
-LOCAL_FFB_DIR = Path(r"C:\Users\Garrett\.hermes\competitor-intel\vendors\fantasyfootballers")
+LOCAL_NGS_DIR = _HERMES_INTEL_DIR / "vendors" / "ngs"
+LOCAL_FFB_DIR = _HERMES_INTEL_DIR / "vendors" / "fantasyfootballers"
 
 
 def test_lakehouse_schema_and_local_parquet_xref() -> None:

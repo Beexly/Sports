@@ -254,7 +254,7 @@ def test_tipoff_anchored_closing_window_rejects_post_tipoff() -> None:
 def test_pinnacle_487_t15_t1_two_sided_capture_and_priority() -> None:
     now = datetime(2026, 12, 3, 23, 50, 0, tzinfo=timezone.utc)
     in_window = (now + timedelta(minutes=7)).isoformat()
-    too_early = (now + timedelta(minutes=30)).isoformat()
+    too_early = (now + timedelta(minutes=60)).isoformat()
     too_late = (now + timedelta(seconds=20)).isoformat()
 
     payload = {
@@ -303,7 +303,7 @@ def test_pinnacle_487_t15_t1_two_sided_capture_and_priority() -> None:
             {
                 "matchup_id": 101,
                 "category": "Player Points",
-                "description": "Outside window T-30m",
+                "description": "Outside window T-60m",
                 "market_type": "total",
                 "cutoff_at": too_early,
                 "side_a": "over",

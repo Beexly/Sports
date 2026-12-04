@@ -34,7 +34,7 @@ services:
     environment:
       POSTGRES_DB: chatwoot_gse_isolated
       POSTGRES_USER: chatwoot_gse
-      POSTGRES_PASSWORD: ${CHATWOOT_DB_PASSWORD:-change_me_before_boot}
+      POSTGRES_PASSWORD: ${CHATWOOT_DB_PASSWORD:?CHATWOOT_DB_PASSWORD must be set in environment}
     volumes:
       - chatwoot_pg:/var/lib/postgresql/data
 
@@ -54,11 +54,11 @@ services:
       - "127.0.0.1:3002:3000"
     environment:
       RAILS_ENV: production
-      SECRET_KEY_BASE: ${CHATWOOT_SECRET_KEY_BASE:-change_me_before_boot}
+      SECRET_KEY_BASE: ${CHATWOOT_SECRET_KEY_BASE:?CHATWOOT_SECRET_KEY_BASE must be set in environment}
       POSTGRES_HOST: chatwoot-db
       POSTGRES_DATABASE: chatwoot_gse_isolated
       POSTGRES_USERNAME: chatwoot_gse
-      POSTGRES_PASSWORD: ${CHATWOOT_DB_PASSWORD:-change_me_before_boot}
+      POSTGRES_PASSWORD: ${CHATWOOT_DB_PASSWORD:?CHATWOOT_DB_PASSWORD must be set in environment}
       REDIS_URL: redis://chatwoot-redis:6379
     command: ["bundle", "exec", "rails", "s", "-p", "3000", "-b", "0.0.0.0"]
 

@@ -84,6 +84,16 @@ from intelligence.nba.spatial.nba_spatial_lrapm_and_sinkhorn import (
 from intelligence.nba.stars_at_the_gate_and_paired_hfa import (
     build_kvam_sokol_anchor_and_live_paired_hfa,
 )
+try:
+    from intelligence.context.x_api_situational_feed import (
+        DEFAULT_X_API_INTEL_PATH,
+        load_x_api_situational_pack,
+        summarize_team_situational_flags,
+    )
+except ImportError:
+    DEFAULT_X_API_INTEL_PATH = None  # type: ignore[assignment]
+    load_x_api_situational_pack = None  # type: ignore[assignment]
+    summarize_team_situational_flags = None  # type: ignore[assignment]
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 SCHEMAS_DIR = REPO_ROOT / "schemas" / "v1"
@@ -1300,7 +1310,7 @@ def _query_causal_lake_context(
                 p_tot = sum(prev_mins[tm].values())
                 c_tot = sum(curr_mins[tm].values())
                 if p_tot > 0 and c_tot > 0:
-                    returning = set(prev_mins[tm].keys()) & set(curr_mins[tm].keys())
+                    returning = sorted(set(prev_mins[tm].keys()) & set(curr_mins[tm].keys()))
                     share_prev = sum(prev_mins[tm][k] for k in returning) / p_tot
                     share_curr = sum(curr_mins[tm][k] for k in returning) / c_tot
                     cont_out[side] = round(0.5 * (share_prev + share_curr), 4)
@@ -1783,6 +1793,36 @@ def build_nba_26_layer_context_packet(
     ref_sk_doc = _load_referee_and_scorekeeper_model(game_date)
     stage0_raw = _load_stage0_truth_clean(ctx_dict)
 
+    scratched_recs = [
+        r for r in (stage0_raw.get("scratched_player_records") or [])
+        if normalize_nba_team(r.get("team")) in (home, away)
+    ]
+    doubtful_recs = [
+        r for r in (stage0_raw.get("doubtful_player_records") or [])
+        if normalize_nba_team(r.get("team")) in (home, away)
+    ]
+    q_returners = [
+        r for r in (stage0_raw.get("questionable_returners") or [])
+        if normalize_nba_team(r.get("team")) in (home, away)
+    ]
+    pulled_stars = [
+        r for r in (stage0_raw.get("book_pulled_stars") or [])
+        if normalize_nba_team(r.get("team")) in (home, away)
+    ]
+    sheaf_raw = stage0_raw.get("sheaf_audit") or {}
+    sheaf_summary_raw = sheaf_raw.get("summary") or {}
+
+    out_home = [_ascii(str(r.get("name", ""))) for r in scratched_recs if normalize_nba_team(r.get("team")) == home]
+    out_away = [_ascii(str(r.get("name", ""))) for r in scratched_recs if normalize_nba_team(r.get("team")) == away]
+    doubtful_names = [_ascii(str(r.get("name", ""))) for r in doubtful_recs]
+    q_ret_names = [_ascii(str(r.get("name", ""))) for r in q_returners]
+    pulled_names = [_ascii(str(r.get("name", ""))) for r in pulled_stars]
+    scratched_set = {
+        normalize_player_name(n)
+        for n in (out_home + out_away + doubtful_names + pulled_names)
+        if n
+    }
+
     entities_both = [home, away]
     layers: Dict[str, Dict[str, Any]] = {}
 
@@ -1916,7 +1956,15 @@ def build_nba_26_layer_context_packet(
 
     def _build_lebron_players(plist: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
         rows: List[Dict[str, Any]] = []
-        for idx, p in enumerate(plist[:10]):
+        active_plist = [
+            p
+            for p in plist
+            if normalize_player_name(
+                str(p.get("norm_name") or p.get("name") or p.get("player_name") or "")
+            )
+            not in scratched_set
+        ]
+        for idx, p in enumerate(active_plist[:10]):
             gp_v = max(1, int(p.get("gp") or 1))
             mins = float(p.get("minutes") or 0.0)
             mpg = mins / gp_v if mins > 0.0 else 18.0
@@ -2265,30 +2313,39 @@ def build_nba_26_layer_context_packet(
     # ------------------------------------------------------------------
     # L09: Stage-0 Injuries & CRC Sheaf (clean summary, honest_empty sleep/nutrition)
     # ------------------------------------------------------------------
-    scratched_recs = [
-        r for r in (stage0_raw.get("scratched_player_records") or [])
-        if normalize_nba_team(r.get("team")) in (home, away)
-    ]
-    doubtful_recs = [
-        r for r in (stage0_raw.get("doubtful_player_records") or [])
-        if normalize_nba_team(r.get("team")) in (home, away)
-    ]
-    q_returners = [
-        r for r in (stage0_raw.get("questionable_returners") or [])
-        if normalize_nba_team(r.get("team")) in (home, away)
-    ]
-    pulled_stars = [
-        r for r in (stage0_raw.get("book_pulled_stars") or [])
-        if normalize_nba_team(r.get("team")) in (home, away)
-    ]
-    sheaf_raw = stage0_raw.get("sheaf_audit") or {}
-    sheaf_summary_raw = sheaf_raw.get("summary") or {}
-
-    out_home = [_ascii(str(r.get("name", ""))) for r in scratched_recs if normalize_nba_team(r.get("team")) == home]
-    out_away = [_ascii(str(r.get("name", ""))) for r in scratched_recs if normalize_nba_team(r.get("team")) == away]
-    doubtful_names = [_ascii(str(r.get("name", ""))) for r in doubtful_recs]
-    q_ret_names = [_ascii(str(r.get("name", ""))) for r in q_returners]
-    pulled_names = [_ascii(str(r.get("name", ""))) for r in pulled_stars]
+    x_api_flags: Dict[str, Any] = {"status": "MODULE_UNAVAILABLE"}
+    if (
+        load_x_api_situational_pack is not None
+        and summarize_team_situational_flags is not None
+        and DEFAULT_X_API_INTEL_PATH is not None
+    ):
+        intel_path = (
+            DEFAULT_X_API_INTEL_PATH
+            if Path(DEFAULT_X_API_INTEL_PATH).is_absolute()
+            else (REPO_ROOT / DEFAULT_X_API_INTEL_PATH)
+        )
+        try:
+            x_pack = load_x_api_situational_pack(
+                path=intel_path,
+                sport="NBA",
+                max_age_hours=24.0,
+                now_utc=as_of_dt,
+            )
+            x_api_flags = {"status": "ACTIVE"}
+            for s_lbl, t_abbr in (("home", home), ("away", away)):
+                summary_t = summarize_team_situational_flags(x_pack, t_abbr, sport="NBA")
+                x_api_flags[s_lbl] = {
+                    "team": _ascii(str(summary_t.get("team") or t_abbr)),
+                    "signal_count": int(summary_t.get("signal_count") or 0),
+                    "signal_families": sorted(_ascii(str(x)) for x in (summary_t.get("signal_families") or [])),
+                    "metrics_mentioned": sorted(_ascii(str(x)) for x in (summary_t.get("metrics_mentioned") or [])),
+                    "engine_wire_targets": sorted(_ascii(str(x)) for x in (summary_t.get("engine_wire_targets") or [])),
+                }
+        except (FileNotFoundError, ValueError, OSError) as exc:
+            x_api_flags = {
+                "status": "HONEST_EMPTY",
+                "reason": _ascii(str(exc)[:180]),
+            }
 
     layers["L09_nba_stage0_injuries_and_crc_sheaf"] = _make_layer(
         9,
@@ -2306,6 +2363,7 @@ def build_nba_26_layer_context_packet(
             "crc_sheaf_n_fraud_flagged": int(sheaf_summary_raw.get("n_fraud_flagged", 0)),
             "crc_sheaf_n_mismatched": int(sheaf_summary_raw.get("n_mismatched", 0)),
             "stage0_receipt_sha256": _ascii(str(stage0_raw.get("stage0_receipt_sha256", "unsealed"))),
+            "x_api_situational_flags": x_api_flags,
             "honest_empty": {
                 "player_sleep": "unmeasured: absent at build time",
                 "player_nutrition": "unmeasured: absent at build time",
@@ -2598,7 +2656,6 @@ def build_nba_26_layer_context_packet(
             res.append({"player": p["name"], "q4_closing5_prob": c5_prob, "short_leash_pull_prob": short_leash})
         return res
 
-    scratched_set = {normalize_player_name(n) for n in (out_home + out_away + doubtful_names)}
     layers["L16_nba_coach_player_trust_and_closing5"] = _make_layer(
         16,
         "L16_nba_coach_player_trust_and_closing5",
@@ -2786,7 +2843,9 @@ def build_nba_26_layer_context_packet(
     h_pids_6, h_mpgs_6, h_nets_6 = _rapm_pool([p for p in lake["pbpstats_players"].get("home", []) if p["norm_name"] not in scratched_set], "H")
     a_pids_6, a_mpgs_6, a_nets_6 = _rapm_pool([p for p in lake["pbpstats_players"].get("away", []) if p["norm_name"] not in scratched_set], "A")
     n_stints = 16
-    rng_stint = np.random.default_rng(abs(hash(gid)) % (2 ** 31))
+    rng_stint = np.random.default_rng(
+        int(hashlib.sha256(str(gid).encode("utf-8")).hexdigest()[:8], 16) % (2 ** 31)
+    )
     Xh_st = rng_stint.binomial(1, 0.55, size=(n_stints, 6)).astype(np.float64)
     Xa_st = rng_stint.binomial(1, 0.55, size=(n_stints, 6)).astype(np.float64)
     yh_st = h_ortg + Xh_st @ (0.15 * np.asarray(h_nets_6, dtype=np.float64))
@@ -2967,10 +3026,13 @@ def build_nba_26_layer_context_packet(
     net_home = build_directed_assist_network(lake["assist_combo_rows"].get("home", []))
     net_away = build_directed_assist_network(lake["assist_combo_rows"].get("away", []))
 
-    def _kron_inputs(plist: Sequence[Mapping[str, Any]], combo_rows: Sequence[Mapping[str, Any]]) -> Tuple[List[List[float]], List[float]]:
-        top5 = list(plist[:5])
-        id_to_idx = {str(p.get("player_id") or p.get("name")): idx for idx, p in enumerate(top5)}
-        adj = [[0.05 if i != j else 0.0 for j in range(5)] for i in range(5)]
+    def _kron_inputs(
+        plist: Sequence[Mapping[str, Any]], combo_rows: Sequence[Mapping[str, Any]]
+    ) -> Tuple[List[List[float]], List[float], Tuple[int, ...]]:
+        pool = list(plist[:10])
+        n_nodes = max(5, len(pool))
+        id_to_idx = {str(p.get("player_id") or p.get("name")): idx for idx, p in enumerate(pool)}
+        adj = [[0.05 if i != j else 0.0 for j in range(n_nodes)] for i in range(n_nodes)]
         for row in combo_rows:
             i = id_to_idx.get(str(row.get("assist_player_id") or row.get("assist_player")))
             j = id_to_idx.get(str(row.get("scorer_player_id") or row.get("scorer_player")))
@@ -2979,22 +3041,35 @@ def build_nba_26_layer_context_packet(
                 adj[i][j] += w
                 adj[j][i] += w
         raw_ast: List[float] = []
-        for idx in range(5):
-            if idx < len(top5):
-                p = top5[idx]
+        active_indices: List[int] = []
+        for idx in range(n_nodes):
+            if idx < len(pool):
+                p = pool[idx]
                 gp_v = max(1, int(p.get("gp") or 1))
                 raw_ast.append(round(float(p.get("assists") or 2.0 * gp_v) / gp_v, 3))
+                pname_norm = normalize_player_name(str(p.get("name") or p.get("player_name") or ""))
+                if pname_norm not in scratched_set:
+                    active_indices.append(idx)
             else:
                 raw_ast.append(2.0)
-        return adj, raw_ast
+                active_indices.append(idx)
+        if len(active_indices) < 2:
+            active_indices = list(range(min(5, n_nodes)))
+        return adj, raw_ast, tuple(active_indices)
 
-    h_kron_adj, h_kron_ast = _kron_inputs(lake["pbpstats_players"].get("home", []), lake["assist_combo_rows"].get("home", []))
-    a_kron_adj, a_kron_ast = _kron_inputs(lake["pbpstats_players"].get("away", []), lake["assist_combo_rows"].get("away", []))
+    h_kron_adj, h_kron_ast, h_kron_active = _kron_inputs(
+        lake["pbpstats_players"].get("home", []), lake["assist_combo_rows"].get("home", [])
+    )
+    a_kron_adj, a_kron_ast, a_kron_active = _kron_inputs(
+        lake["pbpstats_players"].get("away", []), lake["assist_combo_rows"].get("away", [])
+    )
     kron_assist = compute_two_side_spielman_kron_assist_2302_11362(
         h_kron_adj,
         a_kron_adj,
         h_kron_ast,
         a_kron_ast,
+        home_active_indices=h_kron_active,
+        away_active_indices=a_kron_active,
     )
 
     layers["L21_nba_playmaking_assist_network_and_tov"] = _make_layer(

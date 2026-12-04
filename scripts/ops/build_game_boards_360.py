@@ -123,9 +123,19 @@ def _matches_bovada_team(desc_upper: str, abbr: str) -> bool:
 
 
 def _load_pinnacle_360_snapshot() -> dict[str, dict]:
-    p_path = REPO_ROOT / "data" / "engine" / "nov22_sun_mon_pinnacle_360_pricecheck_2026_11_21.json"
-    if not p_path.is_file():
+    engine_dir = REPO_ROOT / "data" / "engine"
+    if not engine_dir.is_dir():
         return {}
+    candidates = [p for p in engine_dir.glob("*_pinnacle_360_pricecheck_*.json") if p.is_file()]
+    if not candidates:
+        return {}
+
+    def _sort_key(p: Path) -> tuple[tuple[int, int, int], float, str]:
+        m = re.search(r"(\d{4})[_-](\d{2})[_-](\d{2})", p.stem)
+        dt_key = (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else (0, 0, 0)
+        return (dt_key, p.stat().st_mtime, p.name)
+
+    p_path = max(candidates, key=_sort_key)
     try:
         raw = json.loads(p_path.read_text(encoding="utf-8"))
         return raw.get("games") if isinstance(raw.get("games"), dict) else {}

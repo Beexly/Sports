@@ -160,6 +160,17 @@ def compute_exact_pickem_multinomial_slip_ev(
     }
 
 
+_SPORT_STAT_DISCRETE_DISPERSION_R: Dict[Tuple[str, str], float] = {
+    ("NHL", "pts"): 3.5,
+    ("NHL", "points"): 3.5,
+    ("NHL", "ast"): 2.8,
+    ("NHL", "assists"): 2.8,
+    ("NHL", "goals"): 4.5,
+    ("NHL", "sog"): 5.8,
+    ("NHL", "saves"): 16.0,
+    ("NHL", "blocked_shots"): 3.2,
+}
+
 _DISCRETE_DISPERSION_R: Dict[str, float] = {
     "receptions": 5.5,
     "pass_tds": 8.0,
@@ -169,9 +180,15 @@ _DISCRETE_DISPERSION_R: Dict[str, float] = {
     "pass_comp": 12.0,
     "threes": 4.2,
     "sog": 5.8,
+    "goals": 4.5,
     "saves": 16.0,
     "reb": 8.5,
     "ast": 6.5,
+    "stl": 2.8,
+    "blk": 2.4,
+    "stocks": 3.4,
+    "tov": 4.5,
+    "fg_made": 5.0,
 }
 
 _CONTINUOUS_SIGMA: Dict[str, float] = {
@@ -198,6 +215,7 @@ def compute_scale_aware_prop_prob_and_push(
     sharp_mean_or_line: float,
     direction: str = "OVER",
     sharp_fair_prob_at_sharp_line: float = 0.50,
+    sport: str = "",
 ) -> Dict[str, float]:
     """BK-524: Sport x Stat Scale-Aware Discrete NegBin / Continuous Logistic-t6
     Line-Gap Probability & Exact Integer `.0` Push Mass Estimator.
@@ -205,11 +223,16 @@ def compute_scale_aware_prop_prob_and_push(
     Fixes the 12x discrete under-pricing & integer-push blindness of flat `0.015 * gap`!
     """
     sk = str(stat_key or "").lower().strip()
+    sp = str(sport or "").upper().strip()
     side = str(direction or "OVER").upper().strip()
     is_integer_line = abs(float(soft_line) - round(float(soft_line))) < 1e-6
 
-    if sk in _DISCRETE_DISPERSION_R:
-        r = _DISCRETE_DISPERSION_R[sk]
+    r_val = _SPORT_STAT_DISCRETE_DISPERSION_R.get((sp, sk)) if sp else None
+    if r_val is None and sk in _DISCRETE_DISPERSION_R:
+        r_val = _DISCRETE_DISPERSION_R[sk]
+
+    if r_val is not None:
+        r = r_val
         p_target = min(0.92, max(0.08, float(sharp_fair_prob_at_sharp_line)))
         s_line = float(sharp_mean_or_line)
         s_is_int = abs(s_line - round(s_line)) < 1e-6

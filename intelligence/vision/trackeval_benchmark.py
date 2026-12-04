@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 _LOCAL_DATA_DIR = pathlib.Path(__file__).resolve().parent / "data"
-DEFAULT_DATA_DIR = _LOCAL_DATA_DIR if _LOCAL_DATA_DIR.exists() else pathlib.Path(r"C:\Users\Garrett\Sports\intelligence\vision\data")
+DEFAULT_DATA_DIR = _LOCAL_DATA_DIR
 SKELETRACK_PATH = pathlib.Path(__file__).resolve().with_name("skeletrack_v2.py")
 
 

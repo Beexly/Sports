@@ -119,7 +119,6 @@ from intelligence.nba.nba_hmnn_venn_abers_and_csp import (  # noqa: E402
     centered_isotonic_regression,
     conformal_5pool_seasonal_predict,
     cross_venn_abers_calibrate,
-    nba_betting_martingale_e_process,
     offset_logit_fuse,
     select_nba_seasonal_pool,
     swap_antisymmetric_beta_calibrate,
@@ -415,8 +414,7 @@ def _load_causal_player_game_logs(
             "baseline_min": float(np.mean(mins_arr)) if mins_arr.size > 0 else 0.0,
         }
         for fam, vals in cols.items():
-            if fam != "min":
-                entry[fam] = np.asarray(vals, dtype=np.float64)
+            entry[fam] = np.asarray(vals, dtype=np.float64)
         out[norm_p] = entry
     return out
 
@@ -638,9 +636,42 @@ def _resolve_lineup_confirmed(
     conf_map = stage0_truth.get("confirmed_starters_by_game")
     if isinstance(conf_map, Mapping):
         entry = conf_map.get(matchup) or conf_map.get(game_id)
+        if entry is None and "@" in matchup:
+            away_raw, home_raw = matchup.split("@", 1)
+            away_norm = normalize_nba_team(away_raw)
+            home_norm = normalize_nba_team(home_raw)
+            for cand_entry in conf_map.values():
+                if isinstance(cand_entry, Mapping) and isinstance(cand_entry.get("teams"), Mapping):
+                    norm_keys = {normalize_nba_team(str(k)) for k in cand_entry["teams"].keys()}
+                    if away_norm and home_norm and away_norm in norm_keys and home_norm in norm_keys:
+                        entry = cand_entry
+                        break
         if isinstance(entry, Mapping):
             if "confirmed" in entry:
                 return bool(entry["confirmed"])
+            teams_map = entry.get("teams")
+            if isinstance(teams_map, Mapping):
+                away_norm = ""
+                home_norm = ""
+                if "@" in matchup:
+                    away_raw, home_raw = matchup.split("@", 1)
+                    away_norm = normalize_nba_team(away_raw)
+                    home_norm = normalize_nba_team(home_raw)
+                norm_teams = {
+                    normalize_nba_team(str(tk)): tdata
+                    for tk, tdata in teams_map.items()
+                    if isinstance(tdata, Mapping)
+                }
+                if away_norm and home_norm:
+                    away_data = norm_teams.get(away_norm) or {}
+                    home_data = norm_teams.get(home_norm) or {}
+                    return (
+                        len(away_data.get("starters") or []) >= 5
+                        and len(home_data.get("starters") or []) >= 5
+                    )
+                if len(norm_teams) >= 2:
+                    return all(len(td.get("starters") or []) >= 5 for td in norm_teams.values())
+                return False
             return bool(entry.get("home") or entry.get("away") or entry.get("starters"))
         if isinstance(entry, (list, tuple, set)):
             return len(entry) > 0
@@ -890,11 +921,12 @@ def evaluate_stage5_offer(
     )
 
     # DiSKO Gelbrich CVaR distribution-shift gate
-    rho_init = max(1e-5, min(0.01, (se_sample * se_sample)))
-    rho_dist = 0.0004 if bool(lineup_confirmed) else 0.0025
+    prob_std_disko = min(0.012, float(se_mc))
+    rho_init = max(1e-6, min(0.00004, 0.5 * (float(se_mc) ** 2)))
+    rho_dist = 0.000016 if bool(lineup_confirmed) else 0.000049
     disko_res = evaluate_disko_shift_gate(
         nominal_win_prob=float(np.clip(sel_p_sim, 1e-4, 1.0 - 1e-4)),
-        prob_std=float(se_mc),
+        prob_std=prob_std_disko,
         market_breakeven=float(np.clip(market_be, 1e-4, 1.0 - 1e-4)),
         rho_initial=rho_init,
         rho_disturbance=rho_dist,
@@ -1191,7 +1223,7 @@ def _price_game_stage5_against_pinnacle(
     b2b_fw = evaluate_nba_b2b_spread_neutrality_and_bench_surge(
         rest_days=h_rest_days if is_h_b2b else a_rest_days,
         opponent_rest_days=a_rest_days if is_h_b2b else h_rest_days,
-        claimed_b2b_spread_edge=0.04 if (is_h_b2b or is_a_b2b) else 0.0,
+        claimed_b2b_spread_edge=0.0,
         unpriced_injury_or_lineup_catalyst=not game_lineup_confirmed,
     )
     gravity_fw = evaluate_nba_magnet_star_gravity_and_ts_tax(
@@ -1274,10 +1306,49 @@ def _price_game_stage5_against_pinnacle(
                 p_ana_h = 0.5 * (1.0 + math.erf((mu_m + h_spread) / (sd_m * math.sqrt(2.0))))
                 p_ana_a = 1.0 - p_ana_h
 
+            real_spread_sel_edge = 0.0
+            if h_odds is not None and a_odds is not None:
+                try:
+                    sp_devig = devig_two_way_american(h_odds, a_odds, method="shin")
+                    non_push_sp = max(1e-9, 1.0 - float(p_push))
+                    p_cond_h_sp = float(np.clip(p_home / non_push_sp, 0.0, 1.0))
+                    p_cond_a_sp = float(np.clip(p_away / non_push_sp, 0.0, 1.0))
+                    sp_fair_h = float(sp_devig["shin_prob_a"])
+                    sp_fair_a = float(sp_devig["shin_prob_b"])
+                    sp_eval_h = float(
+                        offset_logit_fuse(
+                            sp_fair_h,
+                            p_cond_h_sp,
+                            weight=0.25,
+                            lineup_confirmed=game_lineup_confirmed,
+                        )["p_fused"]
+                    )
+                    sp_eval_a = float(
+                        offset_logit_fuse(
+                            sp_fair_a,
+                            p_cond_a_sp,
+                            weight=0.25,
+                            lineup_confirmed=game_lineup_confirmed,
+                        )["p_fused"]
+                    )
+                    real_spread_sel_edge = max(sp_eval_h - sp_fair_h, sp_eval_a - sp_fair_a)
+                except ValueError:
+                    real_spread_sel_edge = 0.0
+
+            spread_b2b_fw = evaluate_nba_b2b_spread_neutrality_and_bench_surge(
+                rest_days=h_rest_days if is_h_b2b else a_rest_days,
+                opponent_rest_days=a_rest_days if is_h_b2b else h_rest_days,
+                claimed_b2b_spread_edge=(
+                    max(0.0, real_spread_sel_edge) if (is_h_b2b or is_a_b2b) else 0.0
+                ),
+                unpriced_injury_or_lineup_catalyst=not game_lineup_confirmed,
+            )
+            if is_full:
+                game_cal_meta["b2b_spread_neutrality"] = spread_b2b_fw
             causal_bias_h = 0.008 * net_diff + 0.005 * rules_adj
             spread_vetoes = (
                 ["B2B_SPREAD_NEUTRALITY_TRIGGERED"]
-                if bool(b2b_fw.get("b2b_spread_neutrality_triggered"))
+                if bool(spread_b2b_fw.get("b2b_spread_neutrality_triggered"))
                 else []
             )
             evaluations.append(
@@ -1447,6 +1518,15 @@ def _price_game_stage5_against_pinnacle(
 
     p_summary_map = sim_result.get("player_summary") or {}
     eff_baselines = player_baselines or {}
+    l20_sig = (layers.get("L20_nba_sinkhorn_vacated_usage_and_aging") or {}).get("signals") or {}
+    l20_usg_post: Dict[str, Dict[str, float]] = {"home": {}, "away": {}}
+    for sk_20 in ("home", "away"):
+        tr_20 = l20_sig.get(f"{sk_20}_sinkhorn_vacated_transport") or {}
+        for pl_20 in tr_20.get("player_allocations") or []:
+            if isinstance(pl_20, Mapping):
+                pn_20 = normalize_player_name(str(pl_20.get("player") or pl_20.get("player_name") or ""))
+                if pn_20 and pl_20.get("usg_post") is not None:
+                    l20_usg_post[sk_20][pn_20] = float(pl_20["usg_post"])
 
     prop_lookup = _extract_pinnacle_prop_lookup(pinnacle_data)
     for side_key in ("home", "away"):
@@ -1486,12 +1566,28 @@ def _price_game_stage5_against_pinnacle(
         }
 
         summary_min_lookup: Dict[str, float] = {}
+        summary_role_lookup: Dict[str, str] = {}
         for row in p_summary_map.get(side_key) or []:
             rn = normalize_player_name(str(row.get("player") or row.get("player_name") or ""))
-            if rn and row.get("min") is not None:
-                summary_min_lookup[rn] = float(row["min"])
+            if not rn:
+                continue
+            row_min = row.get("min_mean") if row.get("min_mean") is not None else row.get("min")
+            if row_min is not None:
+                summary_min_lookup[rn] = float(row_min)
+            if row.get("role_tier"):
+                summary_role_lookup[rn] = str(row["role_tier"])
 
         side_dict = pwa.get(side_key) or {}
+        team_poss_usg = 0.0
+        for ps_team in side_dict.values():
+            if not isinstance(ps_team, Mapping):
+                continue
+            fga_v = float(np.mean(np.asarray(ps_team.get("fga", [0.0]), dtype=np.float64)))
+            fta_v = float(np.mean(np.asarray(ps_team.get("fta", [0.0]), dtype=np.float64)))
+            tov_v = float(np.mean(np.asarray(ps_team.get("tov", [0.0]), dtype=np.float64)))
+            team_poss_usg += fga_v + 0.44 * fta_v + tov_v
+        team_poss_usg = max(1.0, team_poss_usg)
+
         for pname, pstats in side_dict.items():
             norm_p = normalize_player_name(pname)
             if not norm_p:
@@ -1503,10 +1599,36 @@ def _price_game_stage5_against_pinnacle(
             stl_arr = np.asarray(pstats.get("stl", np.zeros_like(pts_arr)), dtype=np.float64)
             blk_arr = np.asarray(pstats.get("blk", np.zeros_like(pts_arr)), dtype=np.float64)
             tov_arr = np.asarray(pstats.get("tov", np.zeros_like(pts_arr)), dtype=np.float64)
+            fga_arr = np.asarray(pstats.get("fga", np.zeros_like(pts_arr)), dtype=np.float64)
+            fta_arr = np.asarray(pstats.get("fta", np.zeros_like(pts_arr)), dtype=np.float64)
+            pf_arr = np.asarray(pstats.get("pf", np.full_like(pts_arr, 2.2)), dtype=np.float64)
             if "min" in pstats and pstats["min"] is not None:
                 expected_min = float(np.mean(np.asarray(pstats["min"], dtype=np.float64)))
             else:
                 expected_min = float(summary_min_lookup.get(norm_p, 24.0))
+
+            if norm_p in l20_usg_post[side_key]:
+                player_usage_pct = float(l20_usg_post[side_key][norm_p])
+            else:
+                player_usg_num = float(np.mean(fga_arr)) + 0.44 * float(np.mean(fta_arr)) + float(np.mean(tov_arr))
+                player_usage_pct = float(
+                    np.clip(
+                        100.0 * player_usg_num * 48.0 / max(1.0, expected_min * team_poss_usg),
+                        5.0,
+                        45.0,
+                    )
+                )
+            foul_rate_p36 = float(np.clip(float(np.mean(pf_arr)) * 36.0 / max(8.0, expected_min), 0.5, 7.5))
+            role_tier_s = summary_role_lookup.get(norm_p, "").upper()
+            if "BENCH_ANCHOR" in role_tier_s:
+                player_role = "sixth_man"
+                is_sixth_man_flag = True
+            elif "BENCH" in role_tier_s or expected_min < 20.0:
+                player_role = "bench"
+                is_sixth_man_flag = False
+            else:
+                player_role = "starter"
+                is_sixth_man_flag = False
 
             hist_rec = eff_baselines.get(norm_p)
             has_hist_min = bool(
@@ -1520,6 +1642,8 @@ def _price_game_stage5_against_pinnacle(
                 else max(8.0, expected_min * 0.96)
             )
             minutes_ratio = float(np.clip(expected_min / max(4.0, baseline_min), 0.35, 1.85))
+            _raw_hist_min = (hist_rec or {}).get("min")
+            hist_mins_arr = np.asarray([] if _raw_hist_min is None else _raw_hist_min, dtype=np.float64)
 
             fam_map = {
                 "PTS": pts_arr,
@@ -1543,10 +1667,16 @@ def _price_game_stage5_against_pinnacle(
                 stage0_truth, game_id=game_id, matchup=matchup, player_name=pname
             )
             side_is_b2b = is_h_b2b if side_key == "home" else is_a_b2b
+            rmst_recent_mins = (
+                [float(x) for x in hist_mins_arr[-3:]] + [expected_min]
+                if hist_mins_arr.size >= 2
+                else [baseline_min, baseline_min, expected_min]
+            )
             rmst_res = evaluate_nba_kalkhoven_4q_rmst(
                 declared_active=True,
-                recent_minutes=[baseline_min, baseline_min, expected_min],
+                recent_minutes=rmst_recent_mins,
                 is_b2b=side_is_b2b,
+                foul_rate_per_36=foul_rate_p36,
             )
 
             for fam, arr in fam_map.items():
@@ -1560,6 +1690,7 @@ def _price_game_stage5_against_pinnacle(
                 if q is None or q.get("points_a") is None:
                     continue
                 line_val = float(q["points_a"])
+                open_line_val = q.get("open_line") if q.get("open_line") is not None else q.get("opening_line")
                 side_a_s = str(q.get("side_a") or "").lower()
                 if side_a_s == "over":
                     o_odds, u_odds = q.get("price_a"), q.get("price_b")
@@ -1605,14 +1736,45 @@ def _price_game_stage5_against_pinnacle(
                 fam_oos = bool(tier_spec.get("default_oos_cleared", False))
 
                 lean_dir = "OVER" if p_over_mc >= p_under_mc else "UNDER"
+                p_lean_mc = p_over_mc if lean_dir == "OVER" else p_under_mc
+                p_lean_cond = float(np.clip(p_lean_mc / max(1e-9, 1.0 - p_push_mc), 0.0, 1.0))
+                raw_conf_score = int(round(p_lean_cond * 100.0))
+
+                recent_logs_list: List[Dict[str, Any]] = []
+                if isinstance(hist_rec, Mapping):
+                    fam_seq = hist_rec.get(fam)
+                    if fam_seq is not None and len(fam_seq) > 0:
+                        tail_n = min(6, len(fam_seq))
+                        fam_tail = fam_seq[-tail_n:]
+                        min_tail = hist_mins_arr[-tail_n:] if hist_mins_arr.size >= tail_n else [baseline_min] * tail_n
+                        stat_k = fam.lower()
+                        for r_i in range(tail_n):
+                            m_entry = float(min_tail[r_i])
+                            v_entry = float(fam_tail[r_i])
+                            recent_logs_list.append(
+                                {
+                                    "min": m_entry,
+                                    "minutes": m_entry,
+                                    stat_k: v_entry,
+                                    "value": v_entry,
+                                }
+                            )
+
+                trap_cand: Dict[str, Any] = {
+                    "stat_key": fam.lower(),
+                    "lean": lean_dir,
+                    "line": line_val,
+                    "projected_minutes": expected_min,
+                    "role": player_role,
+                    "is_sixth_man": is_sixth_man_flag,
+                    "usage_pct": player_usage_pct,
+                    "confidence_score": raw_conf_score,
+                }
+                if open_line_val is not None:
+                    trap_cand["open_line"] = float(open_line_val)
                 trap_res = audit_nba_prop_candidate_traps(
-                    {
-                        "stat_key": fam.lower(),
-                        "lean": lean_dir,
-                        "line": line_val,
-                        "projected_minutes": expected_min,
-                        "role": "bench" if expected_min < 20.0 else "starter",
-                    }
+                    trap_cand,
+                    recent_logs=recent_logs_list,
                 )
                 prop_vetoes: List[str] = list(trap_res.get("traps") or [])
                 if fam in {"AST", "PRA", "PA", "RA"}:
@@ -1621,13 +1783,14 @@ def _price_game_stage5_against_pinnacle(
                             "side": lean_dir,
                             "american_odds": int(o_odds or -110) if lean_dir == "OVER" else int(u_odds or -110),
                             "ast_per_36": float(np.mean(ast_arr)) * 36.0 / max(10.0, expected_min),
+                            "usage_pct": player_usage_pct,
                             "is_questionable": norm_p in q_ret_names,
                         }
                     )
                     if not yara_res["passed"]:
                         prop_vetoes.extend([r["rule_id"] for r in yara_res["matched_rules"]])
-                if norm_p in q_ret_names and len(hist_rec.get("PTS", [])) >= 6:
-                    min_shares = np.clip(np.asarray(pstats.get("min", np.full(12, expected_min)), dtype=np.float64)[:16] / 48.0, 0.02, 0.98)
+                if norm_p in q_ret_names and hist_mins_arr.size >= 6:
+                    min_shares = np.clip(hist_mins_arr[-16:] / 48.0, 0.02, 0.98)
                     lrt_res = evaluate_nba_split_lrt_bimodal_returner_veto(
                         min_shares.tolist(), lean=lean_dir
                     )
@@ -1792,18 +1955,28 @@ def select_slate_paper_plays(
             PortfolioBetCandidate(
                 bet_id=str(p.get("pickId") or f"bet_{i}"),
                 game_id=str(p.get("gameId") or ""),
-                market=str(p.get("market") or ""),
                 win_prob=float(np.clip(float(p.get("p_model") or 0.5), 1e-4, 1.0 - 1e-4)),
                 decimal_odds=1.0 + _american_to_decimal_profit(float(p.get("american_odds") or -110)),
+                market_type=str(p.get("market") or "GAME_LINE"),
             )
             for i, p in enumerate(selected)
         ]
+        n_cands = len(cands)
+        corr_mat = np.eye(n_cands, dtype=np.float64)
+        for idx_i in range(n_cands):
+            gid_i = cands[idx_i].game_id
+            for idx_j in range(idx_i + 1, n_cands):
+                if gid_i and gid_i == cands[idx_j].game_id:
+                    corr_mat[idx_i, idx_j] = 0.35
+                    corr_mat[idx_j, idx_i] = 0.35
         cvar_res = optimize_correlated_cvar_kelly(
             cands,
+            corr_mat,
             config=PortfolioCvarKellyConfig(
-                fractional_kelly=DOTAN_KELLY_MULTIPLIER,
+                kelly_fraction=DOTAN_KELLY_MULTIPLIER,
                 seed=_deterministic_game_seed(slate_date, "slate_portfolio"),
             ),
+            is_corr_matrix=True,
         )
         portfolio_cvar_kelly = cvar_res.to_dict()
 
@@ -2154,19 +2327,38 @@ def run_nba_connected_game_workflow(
         # Both-Teams D-Vine Copula SGP (BK-566, strictly shadow_only=True)
         sgp_legs: List[SgpLeg] = []
         p_sum = sim_result.get("player_summary") or {}
+        pwa_sgp = sim_result.get("player_world_arrays") or {}
         for s_side, s_team in (("away", away), ("home", home)):
+            side_arrays = pwa_sgp.get(s_side) or {}
             for prow in (p_sum.get(s_side) or [])[:2]:
                 nm = str(prow.get("player") or prow.get("player_name") or "").strip()
                 if not nm:
                     continue
+                norm_nm = normalize_player_name(nm)
+                pts_mean_v = float(prow.get("pts_mean") or prow.get("pts") or 12.0)
+                target_line = max(0.5, math.floor(pts_mean_v) + 0.5)
+                arr_obj = None
+                if isinstance(side_arrays, Mapping):
+                    p_obj = side_arrays.get(nm)
+                    if not isinstance(p_obj, Mapping):
+                        for ak, av in side_arrays.items():
+                            if normalize_player_name(str(ak)) == norm_nm:
+                                p_obj = av
+                                break
+                    if isinstance(p_obj, Mapping) and p_obj.get("pts") is not None:
+                        arr_obj = np.asarray(p_obj["pts"], dtype=np.float64)
+                if arr_obj is not None and arr_obj.size > 0:
+                    leg_prob = float(np.clip(np.mean(arr_obj > target_line), 0.05, 0.95))
+                else:
+                    leg_prob = 0.50
                 sgp_legs.append(
                     SgpLeg(
-                        leg_id=f"{s_team}_{normalize_player_name(nm)}_pts",
+                        leg_id=f"{s_team}_{norm_nm}_pts",
                         team=s_team,
-                        player_id=normalize_player_name(nm),
+                        player_id=norm_nm,
                         market="pts",
                         side="over",
-                        prob=0.52,
+                        prob=round(leg_prob, 6),
                     )
                 )
         both_teams_sgp_shadow: Dict[str, Any] = {
@@ -2215,26 +2407,92 @@ def run_nba_connected_game_workflow(
         venue_probs: Dict[str, float] = {}
         for ev_row in stage5_game.get("evaluations") or []:
             if ev_row.get("market") == "FULL_MONEYLINE" and ev_row.get("p_market_fair") is not None:
-                venue_probs["Pinnacle_487"] = float(ev_row["p_market_fair"])
-                break
-        for dk_m in dk_360_res.get("markets") or []:
-            if away in str(dk_m.get("matchup") or "").upper() and home in str(dk_m.get("matchup") or "").upper():
-                if dk_m.get("fair_prob_a") is not None:
-                    venue_probs["DraftKings_42648"] = float(dk_m["fair_prob_a"])
+                sel_u = str(ev_row.get("selection") or "").upper()
+                p_fair = float(ev_row["p_market_fair"])
+                if sel_u.startswith(f"{home} ") or sel_u == home:
+                    venue_probs["Pinnacle_487"] = p_fair
                     break
+                if sel_u.startswith(f"{away} ") or sel_u == away:
+                    venue_probs["Pinnacle_487"] = 1.0 - p_fair
+                    break
+        for dk_m in dk_360_res.get("markets") or []:
+            m_u = str(dk_m.get("matchup") or "").upper()
+            mkt_t = str(dk_m.get("market_type") or "").lower()
+            if (
+                away in m_u
+                and home in m_u
+                and ("moneyline" in mkt_t or mkt_t == "ml")
+                and not any(tag in mkt_t for tag in ("1h", "2h", "1q", "2q", "3q", "4q", "half", "quarter"))
+                and dk_m.get("fair_prob_a") is not None
+            ):
+                sa_u = str(dk_m.get("side_a") or "").upper()
+                sb_u = str(dk_m.get("side_b") or "").upper()
+                pa = float(dk_m["fair_prob_a"])
+                pb = float(dk_m["fair_prob_b"]) if dk_m.get("fair_prob_b") is not None else (1.0 - pa)
+                if sa_u == "HOME" or home in sa_u:
+                    venue_probs["DraftKings_42648"] = pa
+                    break
+                if sb_u == "HOME" or home in sb_u:
+                    venue_probs["DraftKings_42648"] = pb
+                    break
+                if sa_u == "AWAY" or away in sa_u:
+                    venue_probs["DraftKings_42648"] = pb
+                    break
+                if sb_u == "AWAY" or away in sb_u:
+                    venue_probs["DraftKings_42648"] = pa
+                    break
+        an_home_odds: Optional[float] = None
+        an_away_odds: Optional[float] = None
         for an_sp in an_splits_res.get("splits") or []:
-            if away in str(an_sp.get("matchup") or "").upper() and home in str(an_sp.get("matchup") or "").upper():
-                if an_sp.get("odds") is not None:
-                    try:
-                        venue_probs["ActionNetwork"] = float(american_to_implied_prob(float(an_sp["odds"])))
-                        break
-                    except Exception:
-                        pass
+            m_u = str(an_sp.get("matchup") or "").upper()
+            mkt_t = str(an_sp.get("market_type") or "").lower()
+            if (
+                away in m_u
+                and home in m_u
+                and ("moneyline" in mkt_t or mkt_t == "ml")
+                and not any(tag in mkt_t for tag in ("1h", "2h", "1q", "2q", "3q", "4q", "half", "quarter"))
+                and an_sp.get("odds") is not None
+            ):
+                side_s = str(an_sp.get("side") or "").strip().lower()
+                if side_s == "home" or normalize_nba_team(side_s) == home:
+                    an_home_odds = float(an_sp["odds"])
+                elif side_s == "away" or normalize_nba_team(side_s) == away:
+                    an_away_odds = float(an_sp["odds"])
+        try:
+            if an_home_odds is not None and an_away_odds is not None:
+                venue_probs["ActionNetwork"] = float(
+                    devig_two_way_american(an_home_odds, an_away_odds, method="shin")["shin_prob_a"]
+                )
+            elif an_home_odds is not None:
+                venue_probs["ActionNetwork"] = float(american_to_implied_prob(an_home_odds))
+            elif an_away_odds is not None:
+                venue_probs["ActionNetwork"] = 1.0 - float(american_to_implied_prob(an_away_odds))
+        except (KeyError, TypeError, ValueError, ZeroDivisionError) as exc:
+            sys.stderr.write(f"[nba-workflow] ActionNetwork devig skipped: {exc}\n")
+        kalshi_home_prob: Optional[float] = None
+        kalshi_away_fallback: Optional[float] = None
         for km in kalshi_res.get("markets") or []:
-            title_u = str(km.get("title") or km.get("ticker") or "").upper()
-            if (away in title_u or home in title_u) and km.get("mid_prob") is not None:
-                venue_probs["Kalshi"] = float(km["mid_prob"])
-                break
+            tk_u = str(km.get("ticker") or "").upper()
+            st_u = str(km.get("series_ticker") or "").upper()
+            title_u = str(km.get("title") or tk_u).upper()
+            combo_u = f"{tk_u} {title_u}"
+            if (
+                (st_u == "KXNBAGAME" or tk_u.startswith("KXNBAGAME"))
+                and away in combo_u
+                and home in combo_u
+                and km.get("mid_prob") is not None
+            ):
+                mid_p = float(km["mid_prob"])
+                suffix_team = normalize_nba_team(tk_u.rsplit("-", 1)[-1]) if "-" in tk_u else ""
+                if tk_u.endswith(f"-{home}") or suffix_team == home:
+                    kalshi_home_prob = mid_p
+                    break
+                if tk_u.endswith(f"-{away}") or suffix_team == away:
+                    kalshi_away_fallback = 1.0 - mid_p
+        if kalshi_home_prob is not None:
+            venue_probs["Kalshi"] = kalshi_home_prob
+        elif kalshi_away_fallback is not None:
+            venue_probs["Kalshi"] = kalshi_away_fallback
 
         if len(venue_probs) >= 3:
             sheaf_h1 = check_nba_venue_sheaf_consistency(

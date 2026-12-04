@@ -1327,6 +1327,10 @@ def optimize_dk_nba_classic_portfolio(
         stage0_truth=stage0_truth,
         min_expected_minutes=min_expected_minutes,
     )
+    if dk_draftables_verified:
+        verified_clean = [p for p in clean_players if p.get("dk_draftables_verified")]
+        if len(verified_clean) >= 8:
+            clean_players = verified_clean
     if len(clean_players) < 8:
         raise NbaDfsInfeasiblePortfolioError(
             f"Only {len(clean_players)} clean players remain after Stage-0 sanitization (< 8)."
@@ -1700,6 +1704,10 @@ def optimize_dk_nba_showdown_portfolio(
         stage0_truth=stage0_truth,
         min_expected_minutes=min_expected_minutes,
     )
+    if dk_draftables_verified:
+        verified_clean = [p for p in clean_players if p.get("dk_draftables_verified")]
+        if len(verified_clean) >= 6 and len({str(p["team"]) for p in verified_clean}) >= 2:
+            clean_players = verified_clean
     if len(clean_players) < 6:
         raise NbaDfsInfeasiblePortfolioError(
             f"Only {len(clean_players)} clean players remain for Showdown (< 6)."
@@ -1956,6 +1964,7 @@ def apply_dk_late_swap(
     apply_tweedie_shrinkage: bool = True,
     n_worlds: int = 2000,
     seed: int = 20261202,
+    dk_draftables_payload: Optional[Mapping[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
     Late-swap helper: locks started players in their exact original roster slots and
@@ -2011,6 +2020,7 @@ def apply_dk_late_swap(
             seed=seed,
             locked_cpt=lock_cpt_name,
             locked_utils=lock_util_names,
+            dk_draftables_payload=dk_draftables_payload,
         )
         new_lu = res["lineups"][0]
         new_players_all = [new_lu["cpt"]["player"], *(u["player"] for u in new_lu["utils"])]
@@ -2049,6 +2059,7 @@ def apply_dk_late_swap(
         n_field_lineups=100,
         seed=seed,
         locked_assignments=locked_slots,
+        dk_draftables_payload=dk_draftables_payload,
     )
     new_lu = res["lineups"][0]
     new_players_all = new_lu["players"]
@@ -2210,16 +2221,35 @@ def build_nba_dk_dfs_verification_receipt(
     dk_lobby = fetch_dk_nba_contests(use_cache=use_cache)
     scoreboard = fetch_espn_scoreboard(use_cache=use_cache)
 
+    def _dg_contest_type_id(dg: Mapping[str, Any]) -> int:
+        raw = dg.get("contest_type_id")
+        if raw is None:
+            raw = dg.get("contestTypeId")
+        try:
+            return int(raw) if raw is not None else 0
+        except (TypeError, ValueError):
+            return 0
+
+    skip_contest_type_ids = {188, 73, 343}
     draft_groups_raw = dk_lobby.get("draft_groups", []) or []
-    classic_dgs_raw = [dg for dg in draft_groups_raw if int(dg.get("game_count") or 0) >= 2]
-    showdown_dgs_raw = [dg for dg in draft_groups_raw if int(dg.get("game_count") or 0) == 1]
-    resolved_classic_draftables = dk_draftables_payload
-    if resolved_classic_draftables is None and not use_cache and classic_dgs_raw:
-        dg_id = classic_dgs_raw[0].get("draft_group_id") or classic_dgs_raw[0].get("draftGroupId")
-        if dg_id is not None:
-            fetched_dg = fetch_dk_nba_draftables(int(dg_id), mode="classic")
-            if fetched_dg.get("dk_draftables_verified"):
-                resolved_classic_draftables = fetched_dg
+    classic_dgs_raw = [
+        dg
+        for dg in draft_groups_raw
+        if int(dg.get("game_count") or 0) >= 2
+        and _dg_contest_type_id(dg) not in skip_contest_type_ids
+    ]
+    classic_dgs_raw.sort(
+        key=lambda dg: 0 if _dg_contest_type_id(dg) == 70 else (1 if _dg_contest_type_id(dg) == 21 else 2)
+    )
+    showdown_dgs_raw = [
+        dg
+        for dg in draft_groups_raw
+        if int(dg.get("game_count") or 0) == 1
+        and _dg_contest_type_id(dg) not in skip_contest_type_ids
+    ]
+    showdown_dgs_raw.sort(
+        key=lambda dg: 0 if _dg_contest_type_id(dg) == 81 else 1
+    )
 
     stage0_truth: Dict[str, Any] = {}
     if DEFAULT_STAGE0_TRUTH_PATH.exists():
@@ -2230,6 +2260,30 @@ def build_nba_dk_dfs_verification_receipt(
 
     events = scoreboard.get("events", []) if isinstance(scoreboard, Mapping) else []
     pool = _build_slate_pool_from_lake(events, hist_box_df, stage0_truth)
+    pool_teams = {str(p.get("team", "")).upper() for p in pool if p.get("team")}
+
+    resolved_classic_draftables = dk_draftables_payload
+    if resolved_classic_draftables is None and not use_cache and classic_dgs_raw:
+        first_verified_classic: Optional[Dict[str, Any]] = None
+        for c_dg in classic_dgs_raw[:8]:
+            dg_id = c_dg.get("draft_group_id") or c_dg.get("draftGroupId")
+            if dg_id is None:
+                continue
+            fetched_dg = fetch_dk_nba_draftables(int(dg_id), mode="classic")
+            if not fetched_dg.get("dk_draftables_verified"):
+                continue
+            if first_verified_classic is None:
+                first_verified_classic = fetched_dg
+            fetched_teams = {
+                str(dp.get("team", "")).upper()
+                for dp in fetched_dg.get("players", [])
+                if dp.get("team")
+            }
+            if not pool_teams or len(pool_teams & fetched_teams) >= 2:
+                resolved_classic_draftables = fetched_dg
+                break
+        if resolved_classic_draftables is None and first_verified_classic is not None:
+            resolved_classic_draftables = first_verified_classic
 
     # Classic portfolio across tonight's slate
     classic_res = optimize_dk_nba_classic_portfolio(
@@ -2269,7 +2323,7 @@ def build_nba_dk_dfs_verification_receipt(
                 for dp in fetched_sd.get("players", [])
                 if dp.get("team")
             }
-            if len(sd_teams & fetched_teams) >= 2:
+            if not sd_teams or len(sd_teams & fetched_teams) >= 2:
                 resolved_showdown_draftables = fetched_sd
                 break
         if resolved_showdown_draftables is None and first_verified_sd is not None:
@@ -2303,6 +2357,7 @@ def build_nba_dk_dfs_verification_receipt(
         locked_players=locked_slots_list,
         stage0_truth=stage0_truth,
         n_worlds=2000,
+        dk_draftables_payload=resolved_classic_draftables,
     )
 
     # Summarize live DK Lobby Classic vs Showdown draft groups

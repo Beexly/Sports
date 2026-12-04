@@ -467,6 +467,8 @@ def parse_dk_nba_draftables(
                 existing["cpt_salary"] = salary
             else:
                 existing["salary"] = salary
+                if pos and pos not in ("CPT", "FLEX", "UTIL") and existing.get("position") in ("", "CPT", "FLEX", "UTIL", None):
+                    existing["position"] = pos
                 if existing.get("cpt_salary", 0) <= 0:
                     existing["cpt_salary"] = int(round(salary * 1.5))
 
@@ -523,6 +525,9 @@ def merge_dk_draftables_into_pool(
         if match is not None and int(match.get("salary", 0)) > 0:
             pc["salary"] = int(match["salary"])
             pc["cpt_salary"] = int(match.get("cpt_salary") or round(int(match["salary"]) * 1.5))
+            dk_pos = _to_ascii(match.get("position") or "").upper()
+            if dk_pos and dk_pos not in ("CPT", "FLEX", "UTIL"):
+                pc["position"] = dk_pos
             pc["dk_draftable_id"] = match.get("draftable_id")
             pc["dk_draftables_verified"] = True
             matched_count += 1
