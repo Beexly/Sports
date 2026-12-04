@@ -3972,21 +3972,25 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
  */
 export function getActiveUpcomingWriteups(now: Date = new Date()): CoachGameWriteup[] {
   const cutoffMs = now.getTime() - 3.5 * 60 * 60 * 1000;
-  const candidateWriteups = [
-    ...WEEK13_SUNDAY_COACH_WRITEUPS,
-    ...WEEK12_SUNDAY_COACH_WRITEUPS,
-    ...LIVE_SLATE_COACH_WRITEUPS,
-  ];
-  const filtered = candidateWriteups.filter((w) => {
+  const isUpcoming = (w: CoachGameWriteup) => {
     const kMs = Date.parse(w.kickoff);
     return Number.isNaN(kMs) || kMs >= cutoffMs;
-  });
+  };
+  const activeWeek12 = WEEK12_SUNDAY_COACH_WRITEUPS.filter(isUpcoming);
+  if (activeWeek12.length > 0) {
+    return activeWeek12;
+  }
+  const activeWeek13 = WEEK13_SUNDAY_COACH_WRITEUPS.filter(isUpcoming);
+  if (activeWeek13.length > 0) {
+    return activeWeek13;
+  }
+  const activeLegacy = LIVE_SLATE_COACH_WRITEUPS.filter(isUpcoming);
+  if (activeLegacy.length > 0) {
+    return activeLegacy;
+  }
   // Fall back to the active Week 13 Sunday/SNF/MNF slate when all games have kicked off,
   // ensuring the live storefront never wipes to 0 or regresses to older weeks.
-  if (filtered.length === 0) {
-    return [...WEEK13_SUNDAY_COACH_WRITEUPS];
-  }
-  return filtered;
+  return [...WEEK13_SUNDAY_COACH_WRITEUPS];
 }
 
 export function filterWriteupsForWindowSlot(
