@@ -42,7 +42,7 @@ dev = [
 gse = "gse_engine.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/gse_engine"]
+packages = ["src/gse_engine", "src/gse_platform_p0"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]
