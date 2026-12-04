@@ -2467,8 +2467,8 @@ def run_nba_connected_game_workflow(
                 venue_probs["ActionNetwork"] = float(american_to_implied_prob(an_home_odds))
             elif an_away_odds is not None:
                 venue_probs["ActionNetwork"] = 1.0 - float(american_to_implied_prob(an_away_odds))
-        except Exception:
-            pass
+        except (KeyError, TypeError, ValueError, ZeroDivisionError) as exc:
+            sys.stderr.write(f"[nba-workflow] ActionNetwork devig skipped: {exc}\n")
         kalshi_home_prob: Optional[float] = None
         kalshi_away_fallback: Optional[float] = None
         for km in kalshi_res.get("markets") or []:
