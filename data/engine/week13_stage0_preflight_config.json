@@ -1,9 +1,9 @@
 {
   "week": 13,
-  "as_of": "2026-12-05T05:22:09.718209+00:00",
+  "as_of": "2026-12-05T06:29:20.449560+00:00",
   "source": {
     "qb1": "gse-unified-stage0-truth-v2 (authoritative single truth)",
-    "injuries": "nflverse injuries_2026.csv (week 13 4-source consensus)",
+    "injuries": "nflverse injuries_2026.csv + ESPN live league injuries + ESPN event summaries + verified exclusions (week 13, status=complete)",
     "banned": "4-source consensus IR state machine"
   },
   "confirmed_qb1": {
@@ -45,7 +45,6 @@
     "Carson Beck",
     "Cody Simon",
     "Jeremiyah Love",
-    "Zachary Carter",
     "Billy Bowman Jr.",
     "Delarrin Turner-Yell",
     "Divine Deablo",

@@ -75,6 +75,41 @@ def _has_role_expansion_cue(comment: str | None) -> bool:
     return any(cue in low for cue in ROLE_EXPANSION_CUES)
 
 
+_FIRST_NAME_ALIAS_GROUPS: tuple[frozenset[str], ...] = (
+    frozenset({"joshua", "josh"}),
+    frozenset({"kenneth", "ken"}),
+    frozenset({"michael", "mike"}),
+    frozenset({"christopher", "chris"}),
+    frozenset({"william", "will"}),
+    frozenset({"gabriel", "gabe"}),
+    frozenset({"cameron", "cam"}),
+    frozenset({"chigoziem", "chig"}),
+    frozenset({"anthony", "tony"}),
+    frozenset({"benjamin", "ben"}),
+    frozenset({"jonathan", "jon"}),
+    frozenset({"matthew", "matt"}),
+    frozenset({"nicholas", "nick"}),
+    frozenset({"robert", "rob"}),
+    frozenset({"samuel", "sam"}),
+    frozenset({"zachary", "zach"}),
+    frozenset({"alexander", "alex"}),
+)
+
+_FIRST_NAME_ALIASES: dict[str, frozenset[str]] = {
+    name: group for group in _FIRST_NAME_ALIAS_GROUPS for name in group
+}
+
+
+def _expand_team_name_aliases(team: str, nn: str) -> set[tuple[str, str]]:
+    """Expand common first-name variants (e.g. Joshua/Josh Palmer) under the same team."""
+    keys = {(team, nn)}
+    parts = nn.split(" ", 1)
+    if len(parts) == 2 and parts[0] in _FIRST_NAME_ALIASES:
+        for alt_first in _FIRST_NAME_ALIASES[parts[0]]:
+            keys.add((team, f"{alt_first} {parts[1]}"))
+    return keys
+
+
 def _extract_injury_and_role_context(
     stage0: dict[str, Any],
 ) -> tuple[set[tuple[str, str]], dict[tuple[str, str], dict[str, str]], dict[tuple[str, str], str]]:
@@ -89,13 +124,15 @@ def _extract_injury_and_role_context(
         nn = norm_name(nm)
         if not tm or not nn:
             continue
-        blocked_set.add((tm, nn))
-        blocked_info[(tm, nn)] = {
+        info_rec = {
             "player": nm,
             "pos": str(e.get("position") or "UNK").strip().upper(),
             "status": str(e.get("status") or "Out").strip(),
             "injury": str(e.get("reason") or "").strip(),
         }
+        for alias_key in _expand_team_name_aliases(tm, nn):
+            blocked_set.add(alias_key)
+            blocked_info[alias_key] = info_rec
 
     for q in stage0.get("espn_live_injuries", []) or []:
         tm = norm_team(q.get("team"))
@@ -106,17 +143,20 @@ def _extract_injury_and_role_context(
             continue
         comment = str(q.get("short_comment") or q.get("shortComment") or "").strip()
         if _is_blocked_status(st):
-            blocked_set.add((tm, nn))
             prev = blocked_info.get((tm, nn), {})
             inj_text = str(q.get("injury") or prev.get("injury") or "").strip()
-            blocked_info[(tm, nn)] = {
+            info_rec = {
                 "player": nm,
                 "pos": str(q.get("position") or prev.get("pos") or "UNK").strip().upper(),
                 "status": st,
                 "injury": inj_text,
             }
+            for alias_key in _expand_team_name_aliases(tm, nn):
+                blocked_set.add(alias_key)
+                blocked_info[alias_key] = info_rec
         elif comment and _has_role_expansion_cue(comment):
-            role_notes[(tm, nn)] = comment
+            for alias_key in _expand_team_name_aliases(tm, nn):
+                role_notes[alias_key] = comment
 
     for rn in stage0.get("espn_role_notes", []) or []:
         tm = norm_team(rn.get("team"))
@@ -124,7 +164,8 @@ def _extract_injury_and_role_context(
         nn = norm_name(nm)
         comment = str(rn.get("short_comment") or rn.get("shortComment") or "").strip()
         if tm and nn and comment and _has_role_expansion_cue(comment):
-            role_notes[(tm, nn)] = comment
+            for alias_key in _expand_team_name_aliases(tm, nn):
+                role_notes[alias_key] = comment
 
     return blocked_set, blocked_info, role_notes
 
@@ -173,24 +214,33 @@ def _build_snap_context(
 
 
 def _compute_team_vacated_volume(
-    player_logs: dict[str, dict[str, Any]],
+    player_logs_by_key: dict[tuple[str, str], dict[str, Any]],
     blocked_set: set[tuple[str, str]],
     blocked_info: dict[tuple[str, str], dict[str, str]],
     team_last_week: dict[str, int],
     snap_ctx: dict[tuple[str, str], dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
     """Compute per-team OUT skill weapons, splitting already-missing vs newly-OUT volume."""
-    logs_by_team_name: dict[tuple[str, str], dict[str, Any]] = {
-        (str(v["team"]), nn): v for nn, v in player_logs.items()
-    }
+    team_log_last_week: dict[str, int] = {}
+    for (tm_k, _nn_k), p_rec in player_logs_by_key.items():
+        for r in p_rec.get("logs") or []:
+            wk = int(r.get("week") or 0)
+            if wk > team_log_last_week.get(tm_k, 0):
+                team_log_last_week[tm_k] = wk
+
     team_vac: dict[str, dict[str, Any]] = {}
+    seen_player_ids: set[tuple[str, str]] = set()
     for tm, nn in sorted(blocked_set):
-        plog = logs_by_team_name.get((tm, nn))
+        plog = player_logs_by_key.get((tm, nn))
         info = blocked_info.get((tm, nn), {})
         pos = (plog["pos"] if plog else info.get("pos", "UNK")).upper()
         if pos not in ("RB", "WR", "TE"):
             continue
         disp = plog["name"] if plog else info.get("player", nn)
+        pid_key = (tm, str(plog["playerId"]) if plog else norm_name(disp))
+        if pid_key in seen_player_ids:
+            continue
+        seen_player_ids.add(pid_key)
         logs = plog["logs"] if plog else []
         if not logs:
             continue
@@ -201,7 +251,7 @@ def _compute_team_vacated_volume(
         avg_rush_yds = sum(float(r.get("rushing_yards") or 0.0) for r in logs) / n_g
 
         last_wk_stat = max(int(r.get("week") or 0) for r in logs)
-        tm_max_wk = team_last_week.get(tm, last_wk_stat)
+        tm_max_wk = team_last_week.get(tm, team_log_last_week.get(tm, 0))
         s_info = snap_ctx.get((tm, nn))
         if s_info is not None:
             was_out_last_week = tm_max_wk not in s_info["weeks_played"]
@@ -862,12 +912,15 @@ def build_td_report(
 ) -> dict[str, Any]:
     """Build dedicated TD Report snapshot from 2026 PBP, stats, and Vegas totals."""
     excluded_set, _, _ = _extract_injury_and_role_context(stage0)
-    injury_map = {
-        (norm_team(q.get("team")), norm_name(q.get("full_name") or q.get("name"))): str(
-            q.get("status") or q.get("report_status") or "Questionable"
-        )
-        for q in stage0.get("espn_live_injuries", [])
-    }
+    injury_map: dict[tuple[str, str], str] = {}
+    for q in stage0.get("espn_live_injuries", []) or []:
+        tm_q = norm_team(q.get("team"))
+        nn_q = norm_name(q.get("full_name") or q.get("name"))
+        if not tm_q or not nn_q:
+            continue
+        st_q = str(q.get("status") or q.get("report_status") or "Questionable")
+        for alias_k in _expand_team_name_aliases(tm_q, nn_q):
+            injury_map[alias_k] = st_q
 
     espn_td_index: dict[str, dict[str, Any]] = {}
     for g in games_by_matchup.values():
@@ -1097,8 +1150,9 @@ def build_props_hit_rates(
     blocked_set, blocked_info, role_notes = _extract_injury_and_role_context(stage0 or {})
     x_ctx = _extract_x_api_situational_context(x_pack)
     for k_ir, v_ir in x_ctx["x_ir_blocked"].items():
-        blocked_set.add(k_ir)
-        blocked_info.setdefault(k_ir, v_ir)
+        for alias_key in _expand_team_name_aliases(k_ir[0], k_ir[1]):
+            blocked_set.add(alias_key)
+            blocked_info.setdefault(alias_key, v_ir)
     weather_alerts = x_ctx["weather_alerts"]
     x_player_notes = x_ctx["player_notes"]
     team_last_week, snap_ctx = _build_snap_context(snaps)
@@ -1114,8 +1168,8 @@ def build_props_hit_rates(
         .sort(["player_id", "week"])
     )
 
-    player_logs: dict[str, dict[str, Any]] = {}
     player_logs_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+    logs_by_name_candidates: dict[str, list[dict[str, Any]]] = {}
     team_pass_yds_avg: dict[str, float] = {}
     for pid, grp in off.group_by("player_id", maintain_order=True):
         dicts = grp.to_dicts()
@@ -1131,8 +1185,8 @@ def build_props_hit_rates(
             "pos": last["position"],
             "logs": dicts,
         }
-        player_logs[nn] = entry
         player_logs_by_key[(tm_n, nn)] = entry
+        logs_by_name_candidates.setdefault(nn, []).append(entry)
         if str(last["position"]) == "QB":
             qb_pass = [float(r.get("passing_yards") or 0.0) for r in dicts]
             if qb_pass:
@@ -1141,7 +1195,7 @@ def build_props_hit_rates(
                 )
 
     team_vacated = _compute_team_vacated_volume(
-        player_logs, blocked_set, blocked_info, team_last_week, snap_ctx
+        player_logs_by_key, blocked_set, blocked_info, team_last_week, snap_ctx
     )
 
     # Precompute active teammate snap weights per team for proportional newly-OUT redistribution
@@ -1157,8 +1211,10 @@ def build_props_hit_rates(
         if p_pos == "RB":
             team_rb_snap_sum[tm_k] = team_rb_snap_sum.get(tm_k, 0.0) + max(0.10, s_pct)
 
-    seen_props: dict[tuple[str, str], dict[str, Any]] = {}
+    seen_props: dict[tuple[str, str, str], dict[str, Any]] = {}
     for g in games_by_matchup.values():
+        g_teams = {norm_team(g.get("awayTeam")), norm_team(g.get("homeTeam"))}
+        g_teams.discard("")
         for p in g.get("prop_bets", []):
             tn = str(p.get("typeName") or "")
             if tn not in PROP_TYPE_MAP:
@@ -1168,17 +1224,25 @@ def build_props_hit_rates(
                 continue
             aname = str(p.get("athleteName") or "")
             nn = norm_name(aname)
-            if not nn or nn not in player_logs:
+            if not nn:
                 continue
-            plog_chk = player_logs[nn]
+            team_matches = [player_logs_by_key[(gt, nn)] for gt in sorted(g_teams) if (gt, nn) in player_logs_by_key]
+            if len(team_matches) == 1:
+                plog_chk = team_matches[0]
+            else:
+                cands = logs_by_name_candidates.get(nn, [])
+                if len(cands) != 1:
+                    continue
+                plog_chk = cands[0]
             if (plog_chk["team"], nn) in blocked_set:
                 continue
             open_t = ((p.get("open") or {}).get("target") or {}).get("value")
             prop_label, col_name = PROP_TYPE_MAP[tn]
-            key = (nn, prop_label)
+            key = (plog_chk["team"], nn, prop_label)
             prev = seen_props.get(key)
             if prev is None or str(p.get("lastUpdated") or "") >= prev["lastUpdated"]:
                 seen_props[key] = {
+                    "team": plog_chk["team"],
                     "nn": nn,
                     "propType": prop_label,
                     "col": col_name,
@@ -1190,9 +1254,9 @@ def build_props_hit_rates(
     rows_out: list[dict[str, Any]] = []
     for item in seen_props.values():
         nn = item["nn"]
-        plog = player_logs[nn]
-        team = plog["team"]
-        if team not in team_ctx or (team, nn) in blocked_set:
+        team = item["team"]
+        plog = player_logs_by_key.get((team, nn))
+        if plog is None or team not in team_ctx or (team, nn) in blocked_set:
             continue
         ctx = team_ctx[team]
         pos = plog["pos"]
@@ -1210,8 +1274,8 @@ def build_props_hit_rates(
         last_val = vals[-1]
 
         s_info = snap_ctx.get((team, nn))
-        last_snap = s_info["last_snap_pct"] if s_info else 0.50
-        l4_snap = s_info["l4_snap_pct"] if s_info else 0.50
+        last_snap = s_info["last_snap_pct"] if s_info else 0.35
+        l4_snap = s_info["l4_snap_pct"] if s_info else 0.35
         snap_delta = s_info["snap_delta"] if s_info else 0.0
         beat_note = role_notes.get((team, nn), "")
         vac = team_vacated.get(team, {})
@@ -1247,9 +1311,9 @@ def build_props_hit_rates(
             vacated_boost = min(max(base_val * 0.35, 3.0 if col == "carries" else 18.0), new_pool * snap_share * 0.70)
 
         qb_drag = 0.0
-        if pos == "QB" and col in ("passing_yards", "passing_tds", "attempts") and vac.get("all_rec_yds", 0.0) > 0:
+        if pos == "QB" and col in ("passing_yards", "passing_tds", "attempts") and vac.get("new_rec_yds", 0.0) > 0:
             team_py = max(180.0, team_pass_yds_avg.get(team, 220.0))
-            qb_drag = min(0.15, (vac["all_rec_yds"] / team_py) * 0.32)
+            qb_drag = min(0.15, (vac["new_rec_yds"] / team_py) * 0.32)
 
         model_proj = (base_val * (1.0 - qb_drag) + vacated_boost) * (
             0.5 + 0.3 * dvp_adj + 0.2 * vegas_adj
@@ -1308,7 +1372,7 @@ def build_props_hit_rates(
             role_shift_badge = "ROLE_EXPANDED"
             parts = []
             if s_info:
-                parts.append(f"Snaps rose to {round(last_snap * 100)}% ({round(snap_delta * 100):+d}%).")
+                parts.append(f"Snap share: {round(last_snap * 100)}% ({round(snap_delta * 100):+d} percentage points).")
             if weapons_out:
                 parts.append(f"Missing teammates: {', '.join(weapons_out[:3])}.")
             situational_note = " ".join(parts) or "Expanded offensive role blocks UNDER edge."
@@ -1321,7 +1385,7 @@ def build_props_hit_rates(
             role_shift_badge = "ROLE_EXPANDED"
             parts = []
             if s_info:
-                parts.append(f"Snaps rose to {round(last_snap * 100)}% ({round(snap_delta * 100):+d}%).")
+                parts.append(f"Snap share: {round(last_snap * 100)}% ({round(snap_delta * 100):+d} percentage points).")
             if weapons_out:
                 parts.append(f"Out teammates: {', '.join(weapons_out[:3])}.")
             situational_note = " ".join(parts) or "Role expansion factored from live depth and injury notes."
@@ -1401,7 +1465,7 @@ def build_props_hit_rates(
 
     for td in td_rows[:45]:
         nn = norm_name(td["name"])
-        plog = player_logs.get(nn)
+        plog = player_logs_by_key.get((td["team"], nn))
         if not plog:
             continue
         logs = plog["logs"]
@@ -1854,15 +1918,24 @@ def build_starting_lineups(
 
     def build_team_out_players(team: str) -> list[dict[str, str]]:
         out_rows: list[dict[str, str]] = []
-        for (tm_k, _nn), info in sorted(blocked_info.items(), key=lambda kv: (kv[0][0], kv[1].get("player", ""))):
+        seen_out: set[str] = set()
+        for (tm_k, _nn), info in sorted(
+            blocked_info.items(),
+            key=lambda kv: (kv[0][0], kv[1].get("player", "")),
+        ):
             if tm_k != team:
                 continue
             pos_u = str(info.get("pos") or "UNK").upper()
             if pos_u not in OFFENSE_POSITIONS:
                 continue
+            p_disp = str(info.get("player") or "").strip()
+            p_key = norm_name(p_disp)
+            if not p_key or p_key in seen_out:
+                continue
+            seen_out.add(p_key)
             out_rows.append(
                 {
-                    "player": str(info.get("player") or ""),
+                    "player": p_disp,
                     "pos": pos_u,
                     "status": str(info.get("status") or "Out"),
                     "injury": str(info.get("injury") or ""),

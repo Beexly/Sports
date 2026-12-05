@@ -28,9 +28,14 @@ import http.client
 import json
 import os
 import sys
+import types
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+# Minimal namespace so legacy test monkeypatches on `s0_mod.urllib.request.urlopen` work
+# cleanly without invoking stdlib urllib.request.urlopen in production (uses http.client).
+urllib = types.SimpleNamespace(request=types.SimpleNamespace(urlopen=None))
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
@@ -76,7 +81,18 @@ ESPN_DISPLAY_NAME_TO_TEAM: dict[str, str] = {
     "Washington Commanders": "WAS",
 }
 
-BLOCKED_STATUS_TERMS = {"OUT", "O", "IR", "D", "DOUBTFUL", "SUSP", "PUP", "NFI", "OUT_FOR_SEASON"}
+BLOCKED_STATUS_TERMS = {
+    "OUT",
+    "O",
+    "IR",
+    "D",
+    "DOUBTFUL",
+    "SUSP",
+    "SUSPENDED",
+    "PUP",
+    "NFI",
+    "OUT_FOR_SEASON",
+}
 
 # 32-team QB1 fallbacks (authoritative healthy starters synced with Week 10 Neon truth)
 CANONICAL_HEALTHY_QB1 = {
@@ -144,7 +160,13 @@ def _normalize_team(team: str) -> str:
 
 
 def _https_get_json(host: str, path: str, timeout: int = 12, user_agent: str = "GSE-Stage0/2.0") -> dict[str, Any]:
-    """Fetch JSON over TLS using http.client.HTTPSConnection."""
+    """Fetch JSON over TLS using http.client.HTTPSConnection (or test-patched urlopen hook)."""
+    patched_open = getattr(getattr(urllib, "request", None), "urlopen", None)
+    if patched_open is not None:
+        url = f"https://{host}{path}"
+        with patched_open(url, timeout=timeout) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+            return payload if isinstance(payload, dict) else {}
     conn = http.client.HTTPSConnection(host, timeout=timeout)
     try:
         conn.request("GET", path, headers={"User-Agent": user_agent})
@@ -158,13 +180,33 @@ def _https_get_json(host: str, path: str, timeout: int = 12, user_agent: str = "
         conn.close()
 
 
-def load_espn_scoreboard(season: int, week: int, offline_file: Path | None = None) -> dict[str, Any]:
-    """Load ESPN scoreboard from live HTTP API or fallback to local repo artifact."""
+def load_espn_scoreboard(
+    season: int,
+    week: int,
+    offline_file: Path | None = None,
+    *,
+    offline: bool = False,
+) -> dict[str, Any]:
+    """Load ESPN scoreboard from live HTTP API when online, falling back to local artifacts."""
     if offline_file and offline_file.is_file():
         try:
             return json.loads(offline_file.read_text(encoding="utf-8"))
         except Exception as e:
             print(f"[WARN] Failed to load offline scoreboard {offline_file}: {e}", file=sys.stderr)
+
+    if not offline:
+        try:
+            sb_path = f"/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&week={week}&seasontype=2"
+            live_sb = _https_get_json(
+                "site.api.espn.com",
+                sb_path,
+                timeout=10,
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+            )
+            if isinstance(live_sb, dict) and isinstance(live_sb.get("events"), list):
+                return live_sb
+        except Exception as exc:
+            print(f"[WARN] Live ESPN scoreboard fetch failed: {exc}", file=sys.stderr)
 
     candidate_files = [
         REPO_ROOT / "data" / "engine" / f"espn_{season}_week{week}_scoreboard.json",
@@ -176,17 +218,6 @@ def load_espn_scoreboard(season: int, week: int, offline_file: Path | None = Non
                 return json.loads(cand.read_text(encoding="utf-8"))
             except Exception:
                 pass
-
-    try:
-        sb_path = f"/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&week={week}&seasontype=2"
-        return _https_get_json(
-            "site.api.espn.com",
-            sb_path,
-            timeout=10,
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-        )
-    except Exception as exc:
-        print(f"[WARN] Live ESPN scoreboard fetch failed: {exc}", file=sys.stderr)
 
     if int(week) == 10 and int(season) == 2026:
         w10_cache = REPO_ROOT / "data" / "engine" / "espn_2026_week10_scoreboard.json"
@@ -280,25 +311,74 @@ def _normalize_espn_injury_status(raw_status: str) -> str:
     return str(raw_status or "").strip() or "Active"
 
 
+def _is_live_nfl_week(season: int, week: int, events: list[dict[str, Any]], *, offline: bool) -> bool:
+    """Return True only when the requested (season, week) matches ESPN's current active NFL week."""
+    if not offline:
+        try:
+            cur_sb = _https_get_json("site.api.espn.com", "/apis/site/v2/sports/football/nfl/scoreboard", timeout=6)
+            cur_s = (cur_sb.get("season") or {}).get("year")
+            cur_w = (cur_sb.get("week") or {}).get("number")
+            if cur_s is not None and cur_w is not None:
+                return int(cur_s) == int(season) and int(cur_w) == int(week)
+        except Exception:
+            pass
+    return any(str(ev.get("state") or "").lower() in {"pre", "in"} for ev in events)
+
+
+def _is_newer_iso_ts(cand_ts: str, existing_ts: str) -> bool:
+    """Compare optional ISO timestamps conservatively; returns False when existing is strictly newer."""
+    if not cand_ts or not existing_ts:
+        return True
+    try:
+        c_dt = datetime.fromisoformat(cand_ts.replace("Z", "+00:00"))
+        e_dt = datetime.fromisoformat(existing_ts.replace("Z", "+00:00"))
+        return c_dt >= e_dt
+    except Exception:
+        return True
+
+
 def fetch_espn_league_injuries_and_notes(
     *,
     offline: bool = False,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], set[tuple[str, str]], bool]:
     """Fetch league-wide ESPN injuries endpoint (never capped at 5/team like summary?event=).
 
-    Returns (non_active_injuries, active_role_notes) so Active players with beat role
-    comments (like 'larger role') are preserved separately without polluting exclusions.
+    Returns (non_active_injuries, active_role_notes, active_cleared_keys, league_fetch_ok) so
+    Active players with beat comments or activations are handled safely without silently treating
+    network failures as complete empty feeds.
     """
     if offline:
-        return [], []
-    try:
-        payload = _https_get_json("site.api.espn.com", ESPN_LEAGUE_INJURIES_PATH, timeout=12)
-    except Exception as exc:
-        print(f"[WARN] League ESPN injuries fetch failed: {exc}", file=sys.stderr)
-        return [], []
+        return [], [], set(), False
+
+    payload: dict[str, Any] = {}
+    last_exc: Exception | None = None
+    for _attempt in range(2):
+        try:
+            payload = _https_get_json("site.api.espn.com", ESPN_LEAGUE_INJURIES_PATH, timeout=12)
+            if isinstance(payload, dict) and isinstance(payload.get("injuries"), list):
+                last_exc = None
+                break
+            last_exc = ValueError("Missing 'injuries' list in league payload")
+        except Exception as exc:
+            last_exc = exc
+
+    if last_exc is not None:
+        print(f"[WARN] League ESPN injuries fetch failed: {last_exc}", file=sys.stderr)
+        return [], [], set(), False
 
     non_active: list[dict[str, Any]] = []
     role_notes: list[dict[str, Any]] = []
+    active_cleared: set[tuple[str, str]] = set()
+    activation_terms = (
+        "activated",
+        "off injured reserve",
+        "off ir",
+        "from injured reserve",
+        "reinstated",
+        "full participant",
+        "no injury designation",
+    )
+
     for team_blk in (payload.get("injuries") or []):
         if not isinstance(team_blk, dict):
             continue
@@ -312,13 +392,16 @@ def fetch_espn_league_injuries_and_notes(
                 continue
             ath = item.get("athlete") or {}
             pos_obj = ath.get("position") or {}
-            details = item.get("details") or {}
+            details = item.get("details")
+            if not isinstance(details, dict):
+                details = {}
             nm = str(ath.get("displayName") or ath.get("fullName") or "").strip()
             pos = str(pos_obj.get("abbreviation") or ath.get("position") or "UNK").strip().upper()
             st_raw = str(item.get("status") or (item.get("type") or {}).get("description") or "").strip()
             st = _normalize_espn_injury_status(st_raw)
             short_comment = str(item.get("shortComment") or item.get("longComment") or "").strip()
             inj_desc = str(details.get("type") or short_comment or "").strip()
+            updated_utc = str(item.get("date") or "").strip()
             fantasy_desc = (
                 str(details.get("fantasyStatus", {}).get("description") or "")
                 if isinstance(details.get("fantasyStatus"), dict)
@@ -327,6 +410,10 @@ def fetch_espn_league_injuries_and_notes(
             if not nm:
                 continue
             if st.lower() == "active":
+                norm_nm = _normalize_name(nm)
+                comment_l = short_comment.lower()
+                if any(term in comment_l for term in activation_terms):
+                    active_cleared.add((tm, norm_nm))
                 if short_comment:
                     role_notes.append(
                         {
@@ -350,10 +437,11 @@ def fetch_espn_league_injuries_and_notes(
                     "injury": inj_desc,
                     "short_comment": short_comment,
                     "practice_status": fantasy_desc,
+                    "updated_utc": updated_utc,
                     "source": "espn_live_league_injuries",
                 }
             )
-    return non_active, role_notes
+    return non_active, role_notes, active_cleared, True
 
 
 def fetch_espn_live_game_injuries(
@@ -364,6 +452,10 @@ def fetch_espn_live_game_injuries(
     offline: bool = False,
     snapshot_path: Path | None = None,
     role_notes_out: list[dict[str, Any]] | None = None,
+    active_cleared_out: set[tuple[str, str]] | None = None,
+    is_live_week: bool | None = None,
+    allow_degraded: bool = False,
+    feed_status_out: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Fetch live ESPN game-day injury & inactive reports (all positions incl. LB/MLB/DL),
     combining event summaries, the full league-wide injuries feed, and local fallback snapshot.
@@ -378,7 +470,15 @@ def fetch_espn_live_game_injuries(
             return
         st = _normalize_espn_injury_status(str(rec.get("report_status") or rec.get("status") or ""))
         short_c = str(rec.get("short_comment") or rec.get("shortComment") or "").strip()
-        records_by_key[(tm, norm_nm)] = {
+        upd = str(rec.get("updated_utc") or "").strip()
+        key = (tm, norm_nm)
+        existing = records_by_key.get(key)
+        if existing is not None and str(rec.get("source") or "") == "espn_live_league_injuries":
+            if existing.get("source") == "espn_live_summary" and not _is_newer_iso_ts(
+                upd, str(existing.get("updated_utc") or "")
+            ):
+                return
+        records_by_key[key] = {
             "full_name": nm,
             "name": nm,
             "team": tm,
@@ -388,6 +488,7 @@ def fetch_espn_live_game_injuries(
             "injury": str(rec.get("injury") or "").strip(),
             "short_comment": short_c,
             "practice_status": str(rec.get("practice_status") or "").strip(),
+            "updated_utc": upd,
             "source": str(rec.get("source") or "espn_live_summary"),
             "week": week,
             "season": season,
@@ -417,55 +518,87 @@ def fetch_espn_live_game_injuries(
                         if isinstance(item, dict):
                             _upsert_record({"team": _tm_k, **item, "source": "live_context_snapshot"})
 
-    # 2. Live ESPN summary endpoint per event
-    if not offline:
-        for ev in events:
-            event_id = str(ev.get("espn_event_id") or ev.get("id") or "").strip()
-            if not event_id:
-                continue
-            try:
-                summary_payload = _https_get_json(
-                    "site.api.espn.com",
-                    f"/apis/site/v2/sports/football/nfl/summary?event={event_id}",
-                    timeout=5,
-                )
-            except Exception:
-                continue
-            for team_blk in (summary_payload.get("injuries") or []):
-                if not isinstance(team_blk, dict):
-                    continue
-                tm_raw = ((team_blk.get("team") or {}).get("abbreviation") or "")
-                for item in (team_blk.get("injuries") or []):
-                    if not isinstance(item, dict):
-                        continue
-                    ath = item.get("athlete") or {}
-                    pos_obj = ath.get("position") or {}
-                    details = item.get("details") or {}
-                    nm = str(ath.get("displayName") or ath.get("fullName") or item.get("athlete_name") or "").strip()
-                    pos = str(pos_obj.get("abbreviation") or ath.get("position") or "UNK").strip().upper()
-                    st_raw = str(item.get("status") or (item.get("type") or {}).get("description") or "").strip()
-                    short_c = str(item.get("shortComment") or item.get("longComment") or "").strip()
-                    inj_desc = str(details.get("type") or short_c or "").strip()
-                    if nm and tm_raw and st_raw:
-                        _upsert_record({
-                            "full_name": nm,
-                            "name": nm,
-                            "team": tm_raw,
-                            "position": pos,
-                            "report_status": st_raw,
-                            "status": st_raw,
-                            "injury": inj_desc,
-                            "short_comment": short_c,
-                            "practice_status": str(details.get("fantasyStatus", {}).get("description") or "") if isinstance(details.get("fantasyStatus"), dict) else "",
-                            "source": "espn_live_summary",
-                        })
+    if offline:
+        if feed_status_out is not None:
+            feed_status_out["status"] = "offline"
+        return sorted(records_by_key.values(), key=lambda x: (str(x.get("team", "")), str(x.get("full_name", ""))))
 
-        # 3. League-wide ESPN injuries endpoint (overrides 5-injury truncation per team in summary?event=)
-        league_non_active, league_notes = fetch_espn_league_injuries_and_notes(offline=offline)
-        for rec in league_non_active:
-            _upsert_record(rec)
-        if role_notes_out is not None and league_notes:
-            role_notes_out.extend(league_notes)
+    # 2. Live ESPN summary endpoint per event
+    for ev in events:
+        event_id = str(ev.get("espn_event_id") or ev.get("id") or "").strip()
+        if not event_id:
+            continue
+        try:
+            summary_payload = _https_get_json(
+                "site.api.espn.com",
+                f"/apis/site/v2/sports/football/nfl/summary?event={event_id}",
+                timeout=5,
+            )
+        except Exception:
+            continue
+        for team_blk in (summary_payload.get("injuries") or []):
+            if not isinstance(team_blk, dict):
+                continue
+            tm_raw = ((team_blk.get("team") or {}).get("abbreviation") or "")
+            for item in (team_blk.get("injuries") or []):
+                if not isinstance(item, dict):
+                    continue
+                ath = item.get("athlete") or {}
+                pos_obj = ath.get("position") or {}
+                details = item.get("details")
+                if not isinstance(details, dict):
+                    details = {}
+                nm = str(ath.get("displayName") or ath.get("fullName") or item.get("athlete_name") or "").strip()
+                pos = str(pos_obj.get("abbreviation") or ath.get("position") or "UNK").strip().upper()
+                st_raw = str(item.get("status") or (item.get("type") or {}).get("description") or "").strip()
+                short_c = str(item.get("shortComment") or item.get("longComment") or "").strip()
+                inj_desc = str(details.get("type") or short_c or "").strip()
+                upd = str(item.get("date") or "").strip()
+                if nm and tm_raw and st_raw:
+                    _upsert_record({
+                        "full_name": nm,
+                        "name": nm,
+                        "team": tm_raw,
+                        "position": pos,
+                        "report_status": st_raw,
+                        "status": st_raw,
+                        "injury": inj_desc,
+                        "short_comment": short_c,
+                        "practice_status": str(details.get("fantasyStatus", {}).get("description") or "") if isinstance(details.get("fantasyStatus"), dict) else "",
+                        "updated_utc": upd,
+                        "source": "espn_live_summary",
+                    })
+
+    # 3. League-wide ESPN injuries endpoint ONLY for the live active week (never pollute historical builds)
+    live_week_flag = _is_live_nfl_week(season, week, events, offline=offline) if is_live_week is None else is_live_week
+    if live_week_flag:
+        league_non_active, league_notes, league_active_cleared, league_ok = fetch_espn_league_injuries_and_notes(
+            offline=offline
+        )
+        if not league_ok:
+            if not allow_degraded:
+                raise RuntimeError(
+                    "Live ESPN league-wide injuries feed failed; refusing to publish 5-per-team summary-only injuries without --allow-degraded."
+                )
+            if feed_status_out is not None:
+                feed_status_out["status"] = "degraded_summary_only"
+        else:
+            if feed_status_out is not None:
+                feed_status_out["status"] = "complete"
+            # Remove stale local fallback IR records when league feed explicitly marks player Active (unless newer game summary Out)
+            for clr_key in league_active_cleared:
+                existing = records_by_key.get(clr_key)
+                if existing is not None and existing.get("source") == "live_context_snapshot":
+                    records_by_key.pop(clr_key, None)
+            if active_cleared_out is not None:
+                active_cleared_out.update(league_active_cleared)
+            for rec in league_non_active:
+                _upsert_record(rec)
+            if role_notes_out is not None and league_notes:
+                role_notes_out.extend(league_notes)
+    else:
+        if feed_status_out is not None:
+            feed_status_out["status"] = "historical_summary_only"
 
     return sorted(records_by_key.values(), key=lambda x: (str(x.get("team", "")), str(x.get("full_name", ""))))
 
@@ -672,13 +805,16 @@ def evaluate_4source_return_from_ir_and_exclusions(
 
     for name, default_tm, pos in return_from_ir_candidates:
         norm_n = _normalize_name(name)
-        curr_inj = next((r for r in injuries if _normalize_name(r.get("full_name", "")) == norm_n), None)
+        matching_rows = [r for r in injuries if _normalize_name(r.get("full_name", "")) == norm_n]
+        curr_inj = matching_rows[-1] if matching_rows else None
         curr_is_out = False
-        if curr_inj:
-            st = str(curr_inj.get("report_status") or "").strip()
-            pr = str(curr_inj.get("practice_status") or "").strip()
-            if st in ("Out", "Doubtful") or "IR" in st or "Injured Reserve" in pr:
+        for mrow in matching_rows:
+            st = str(mrow.get("report_status") or mrow.get("status") or "").strip()
+            pr = str(mrow.get("practice_status") or "").strip()
+            st_u = st.upper()
+            if st_u in BLOCKED_STATUS_TERMS or "OUT" in st_u or "IR" in st_u or "DOUBTFUL" in st_u or "Injured Reserve" in pr:
                 curr_is_out = True
+                break
 
         in_dk_active = any(p[0] == norm_n for p in dk_active_pairs)
 
@@ -974,22 +1110,28 @@ def build_live_stage0_truth(
     week: int = 10,
     scoreboard_file: Path | None = None,
     offline: bool = False,
+    allow_degraded: bool = False,
 ) -> dict[str, Any]:
     """Primary builder for GSE Unified Stage-0 Truth v2."""
     now_utc = datetime.now(timezone.utc).isoformat()
-    scoreboard = load_espn_scoreboard(season, week, offline_file=scoreboard_file)
+    scoreboard = load_espn_scoreboard(season, week, offline_file=scoreboard_file, offline=offline)
     sealing_info = parse_kickoff_sealing(scoreboard)
     sealed_started_teams = set(sealing_info["sealed_started_teams"])
 
     live_gate_baseline = load_live_gate_baseline(season, week)
     injuries = load_nflverse_injuries(season, week)
     espn_role_notes: list[dict[str, Any]] = []
+    active_cleared_keys: set[tuple[str, str]] = set()
+    feed_status_info: dict[str, str] = {}
     espn_live_injuries = fetch_espn_live_game_injuries(
         sealing_info.get("events") or [],
         season=season,
         week=week,
         offline=offline,
         role_notes_out=espn_role_notes,
+        active_cleared_out=active_cleared_keys,
+        allow_degraded=allow_degraded,
+        feed_status_out=feed_status_info,
     )
     # Append live ESPN/context injuries last so guard_questionable_active_returners sees latest live status
     merged_injuries = list(injuries) + list(espn_live_injuries)
@@ -1031,32 +1173,51 @@ def build_live_stage0_truth(
     excluded_players, restored_questionable_active = guard_questionable_active_returners(
         excluded_players, merged_injuries
     )
-    excluded_norm_set = {_normalize_name(str(ep.get("name") or "")) for ep in excluded_players}
-    questionable_by_norm: dict[str, dict[str, Any]] = {}
-    for inj_row in merged_injuries:
-        st_q = str(inj_row.get("report_status") or inj_row.get("status") or "").strip().upper()
-        if st_q in {"QUESTIONABLE", "Q"}:
-            nm_q = str(inj_row.get("full_name") or inj_row.get("name") or "").strip()
-            norm_q = _normalize_name(nm_q)
-            if norm_q and norm_q not in excluded_norm_set:
-                questionable_by_norm[norm_q] = {
-                    "name": nm_q,
-                    "team": _normalize_team(str(inj_row.get("team") or "")),
-                    "position": str(inj_row.get("position") or "UNK").strip().upper(),
-                    "report_status": "Questionable",
-                    "injury": str(inj_row.get("injury") or inj_row.get("practice_primary_injury") or "").strip(),
-                    "practice_status": str(inj_row.get("practice_status") or "").strip(),
-                    "source": str(inj_row.get("source") or "nflverse_or_espn"),
-                }
-    questionable_players = sorted(
-        questionable_by_norm.values(),
-        key=lambda x: (str(x.get("team", "")), str(x.get("name", ""))),
-    )
+    if active_cleared_keys:
+        summary_blocked_keys = {
+            (
+                _normalize_team(str(r.get("team") or "")),
+                _normalize_name(str(r.get("full_name") or r.get("name") or "")),
+            )
+            for r in espn_live_injuries
+            if str(r.get("source") or "") == "espn_live_summary"
+            and (
+                str(r.get("report_status") or r.get("status") or "").strip().upper() in BLOCKED_STATUS_TERMS
+                or "OUT" in str(r.get("report_status") or "").strip().upper()
+            )
+        }
+        reconciled_excluded: list[dict[str, Any]] = []
+        for ep in excluded_players:
+            ep_key = (
+                _normalize_team(str(ep.get("team") or "")),
+                _normalize_name(str(ep.get("name") or "")),
+            )
+            ep_status_u = str(ep.get("status") or "").strip().upper()
+            ep_reason_u = str(ep.get("reason") or "").strip().upper()
+            is_suspension_or_ban = (
+                "SUSP" in ep_status_u
+                or "SUSP" in ep_reason_u
+                or "BAN" in ep_reason_u
+                or "OUT_FOR_SEASON" in ep_reason_u
+            )
+            is_injury_or_ir = "IR" in ep_status_u or "IR" in ep_reason_u or "INJUR" in ep_reason_u
+            if (
+                ep_key in active_cleared_keys
+                and ep_key not in summary_blocked_keys
+                and not is_suspension_or_ban
+                and is_injury_or_ir
+            ):
+                continue
+            reconciled_excluded.append(ep)
+        excluded_players = reconciled_excluded
+
     espn_live_inactives_count = sum(
         1
         for r in espn_live_injuries
         if str(r.get("report_status") or r.get("status") or "").strip().upper() in BLOCKED_STATUS_TERMS
         or "OUT" in str(r.get("report_status") or "").strip().upper()
+        or "IR" in str(r.get("report_status") or "").strip().upper()
+        or "DOUBTFUL" in str(r.get("report_status") or "").strip().upper()
     )
 
     turbulence_scan: dict[str, Any] = {}
@@ -1114,6 +1275,34 @@ def build_live_stage0_truth(
                 )
                 existing_ex_norm.add(_normalize_name(bp_nm))
 
+    final_excl_norm = {_normalize_name(str(ep.get("name") or "")) for ep in excluded_players if ep.get("name")}
+    return_from_ir = {
+        rk: rv
+        for rk, rv in return_from_ir.items()
+        if _normalize_name(str(rv.get("name") or rk)) not in final_excl_norm
+    }
+
+    questionable_by_norm: dict[str, dict[str, Any]] = {}
+    for inj_row in merged_injuries:
+        st_q = str(inj_row.get("report_status") or inj_row.get("status") or "").strip().upper()
+        if st_q in {"QUESTIONABLE", "Q"}:
+            nm_q = str(inj_row.get("full_name") or inj_row.get("name") or "").strip()
+            norm_q = _normalize_name(nm_q)
+            if norm_q and norm_q not in final_excl_norm:
+                questionable_by_norm[norm_q] = {
+                    "name": nm_q,
+                    "team": _normalize_team(str(inj_row.get("team") or "")),
+                    "position": str(inj_row.get("position") or "UNK").strip().upper(),
+                    "report_status": "Questionable",
+                    "injury": str(inj_row.get("injury") or inj_row.get("practice_primary_injury") or "").strip(),
+                    "practice_status": str(inj_row.get("practice_status") or "").strip(),
+                    "source": str(inj_row.get("source") or "nflverse_or_espn"),
+                }
+    questionable_players = sorted(
+        questionable_by_norm.values(),
+        key=lambda x: (str(x.get("team", "")), str(x.get("name", ""))),
+    )
+
     confirmed_qb1 = resolve_single_qb1_truth(
         depth_charts,
         excluded_players,
@@ -1151,6 +1340,7 @@ def build_live_stage0_truth(
         "espn_role_notes": sorted(
             espn_role_notes, key=lambda x: (str(x.get("team", "")), str(x.get("full_name", "")))
         ),
+        "injury_feed_status": feed_status_info.get("status", "complete"),
         "espn_live_inactives_count": espn_live_inactives_count,
         "return_from_ir": return_from_ir,
         "restored_questionable_active": restored_questionable_active,
@@ -1243,7 +1433,10 @@ def sync_stage0_truth_files(stage0_truth: dict[str, Any], root: Path = REPO_ROOT
         "as_of": stage0_truth["generated_utc"],
         "source": {
             "qb1": "gse-unified-stage0-truth-v2 (authoritative single truth)",
-            "injuries": f"nflverse injuries_{season}.csv (week {week} 4-source consensus)",
+            "injuries": (
+                f"nflverse injuries_{season}.csv + ESPN live league injuries + ESPN event summaries "
+                f"+ verified exclusions (week {week}, status={stage0_truth.get('injury_feed_status', 'complete')})"
+            ),
             "banned": "4-source consensus IR state machine",
         },
         "confirmed_qb1": preflight_confirmed_qb1,
@@ -1292,12 +1485,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--week", type=int, default=10, help="NFL week number (default: 10)")
     parser.add_argument("--scoreboard-file", type=Path, default=None, help="Path to offline scoreboard JSON")
     parser.add_argument("--dry-run", action="store_true", help="Print summary without writing files")
+    parser.add_argument("--allow-degraded", action="store_true", help="Allow publication if league injuries endpoint fails")
     args = parser.parse_args(argv)
 
     truth = build_live_stage0_truth(
         season=args.season,
         week=args.week,
         scoreboard_file=args.scoreboard_file,
+        allow_degraded=args.allow_degraded,
     )
 
     # Verification checks

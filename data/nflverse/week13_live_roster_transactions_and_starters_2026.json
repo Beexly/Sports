@@ -2,20 +2,21 @@
   "schema": "gse.preflight_roster_gate.v1",
   "week": 13,
   "as_of": "2026-12-05",
-  "generated_utc": "2026-12-05T05:22:09.718209+00:00",
+  "generated_utc": "2026-12-05T06:29:20.449560+00:00",
   "verified_by": "build_live_stage0_truth (ADR-0007 / ADR-0008 unified truth v2)",
   "note": "Synced from gse-unified-stage0-truth-v2",
   "max_age_days": 3,
   "blocked_statuses": [
-    "D",
     "SUSP",
     "DOUBTFUL",
-    "PUP",
-    "OUT",
-    "OUT_FOR_SEASON",
-    "IR",
+    "D",
     "NFI",
-    "O"
+    "IR",
+    "OUT",
+    "SUSPENDED",
+    "OUT_FOR_SEASON",
+    "O",
+    "PUP"
   ],
   "excluded_players": [
     {
@@ -45,12 +46,6 @@
       "position": "RB",
       "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle",
       "status": "IR"
-    },
-    {
-      "name": "Zachary Carter",
-      "team": "ARI",
-      "position": "DT",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee"
     },
     {
       "name": "Billy Bowman Jr.",
@@ -2245,7 +2240,10 @@
     }
   },
   "effective_role_snap_share": {},
-  "sealed_started_teams": [],
+  "sealed_started_teams": [
+    "KC",
+    "LAR"
+  ],
   "unstarted_pre_teams": [
     "ARI",
     "ATL",
@@ -2260,9 +2258,7 @@
     "GB",
     "HOU",
     "JAX",
-    "KC",
     "LAC",
-    "LAR",
     "MIA",
     "MIN",
     "NE",

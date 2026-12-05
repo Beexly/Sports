@@ -26,11 +26,23 @@ export interface DfsPreviewEntry<T extends DfsPreviewCandidate = DfsPreviewCandi
 }
 
 const PREVIEW_POSITIONS: readonly PreviewPosition[] = ["QB", "RB", "WR", "TE"];
-const INACTIVE_STATUSES = new Set(["O", "OUT", "IR", "D", "DOUBTFUL", "BYE", "SUSP", "PUP"]);
+const EXCLUDED_PREVIEW_STATUSES = new Set([
+  "O",
+  "OUT",
+  "IR",
+  "D",
+  "DOUBTFUL",
+  "Q",
+  "QUESTIONABLE",
+  "BYE",
+  "SUSP",
+  "SUSPENDED",
+  "PUP",
+]);
 
 function isHealthyPreviewCandidate(player: DfsPreviewCandidate): boolean {
   const st = (player.status || "").trim().toUpperCase();
-  if (INACTIVE_STATUSES.has(st)) return false;
+  if (EXCLUDED_PREVIEW_STATUSES.has(st)) return false;
   return player.salary > 0 && player.proj > 0;
 }
 

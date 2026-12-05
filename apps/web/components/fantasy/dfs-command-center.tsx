@@ -2,10 +2,9 @@
 
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
+import type { DfsPreviewCandidate, DfsPreviewEntry } from "@/lib/fantasy/dfs-preview";
 import { parseDkCsv } from "@/lib/fantasy/dk-import";
 import { buildDkUploadCsv } from "@/lib/fantasy/dk-csv-export";
-import { selectDfsMidTierPreview } from "@/lib/fantasy/dfs-preview";
 import { EntityResolver } from "@/lib/fantasy/entity-resolver";
 import { SALARY_CAP } from "@/lib/fantasy/dfs-slate";
 import { getPositionBadgeClass } from "@/lib/ui/position-colors";
@@ -20,13 +19,13 @@ import {
 } from "@/components/fantasy/dfs-sim-optimizer-drawer";
 import { LineupDoctorPanel } from "@/components/fantasy/lineup-doctor-panel";
 
-interface SlateCompetition {
+export interface SlateCompetition {
   readonly competitionId: number;
   readonly name: string;
   readonly startTime: string;
 }
 
-interface SlateMeta {
+export interface SlateMeta {
   readonly draftGroupId: number;
   readonly slateLabel: string;
   readonly gameType: string;
@@ -37,7 +36,7 @@ interface SlateMeta {
   readonly competitions: readonly SlateCompetition[];
 }
 
-interface GameOddsMeta {
+export interface GameOddsMeta {
   readonly matchup: string;
   readonly homeTeam: string;
   readonly awayTeam: string;
@@ -50,6 +49,17 @@ interface GameOddsMeta {
   readonly isIndoor: boolean;
   readonly venue: string;
 }
+
+const EMPTY_SLATE_META: SlateMeta = {
+  draftGroupId: 157298,
+  slateLabel: "(Main Classic)",
+  gameType: "Classic",
+  gameCount: 0,
+  startDateEst: "",
+  contestCount: 0,
+  uniquePlayersCount: 0,
+  competitions: [],
+};
 
 type SlateFilterTab = "all" | "classic" | "showdown" | "afternoon" | "primetime";
 
@@ -105,16 +115,33 @@ function isSlotEligible(slotName: string, player: DfsCommandPlayer): boolean {
 
 export function DfsCommandCenter({
   canUseFullPortfolio,
+  season = 2026,
+  week = 13,
+  generatedUtc = "",
+  slates = [],
+  games = [],
+  midTierPreview = [],
+  fullPoolPlayers = [],
 }: {
   readonly canUseFullPortfolio: boolean;
+  readonly season?: number;
+  readonly week?: number;
+  readonly generatedUtc?: string;
+  readonly slates?: readonly SlateMeta[];
+  readonly games?: readonly GameOddsMeta[];
+  readonly midTierPreview?: readonly DfsPreviewEntry<DfsPreviewCandidate>[];
+  readonly fullPoolPlayers?: readonly DfsCommandPlayer[];
 }) {
-  const slates = activeDkPoolData.slates as unknown as readonly SlateMeta[];
-  const games = activeDkPoolData.games as unknown as readonly GameOddsMeta[];
-  const basePlayers = activeDkPoolData.players as unknown as readonly DfsCommandPlayer[];
+  const basePlayers = useMemo(
+    () => (canUseFullPortfolio ? fullPoolPlayers : []),
+    [canUseFullPortfolio, fullPoolPlayers],
+  );
 
   const [siteSource, setSiteSource] = useState<"dk" | "csv">("dk");
   const [slateTab, setSlateTab] = useState<SlateFilterTab>("all");
-  const [activeDgId, setActiveDgId] = useState<number>(157298);
+  const [activeDgId, setActiveDgId] = useState<number>(
+    () => slates.find((s) => s.draftGroupId === 157298)?.draftGroupId ?? slates[0]?.draftGroupId ?? 157298,
+  );
   const [selectedGameTeam, setSelectedGameTeam] = useState<string | null>(null);
   const [activeSlotFilter, setActiveSlotFilter] = useState<string | null>(null);
   const [selectedSlotIdx, setSelectedSlotIdx] = useState<number | null>(null);
@@ -133,7 +160,7 @@ export function DfsCommandCenter({
   const [adjustments, setAdjustments] = useState<Record<string, PlayerAdjustment>>({});
 
   const activeSlateMeta = useMemo(
-    () => slates.find((s) => s.draftGroupId === activeDgId) ?? slates[0]!,
+    () => slates.find((s) => s.draftGroupId === activeDgId) ?? slates[0] ?? EMPTY_SLATE_META,
     [slates, activeDgId],
   );
 
@@ -165,11 +192,6 @@ export function DfsCommandCenter({
       (p) => p.slateIds.includes(activeDgId) || (p.pos === "DST" && p.slateIds.length === 0),
     );
   }, [siteSource, customPlayers, basePlayers, activeDgId]);
-
-  const midTierPreview = useMemo(
-    () => selectDfsMidTierPreview(activePool, 4),
-    [activePool],
-  );
 
   const gameOddsByMatchup = useMemo(() => {
     const map = new Map<string, GameOddsMeta>();
@@ -465,17 +487,17 @@ export function DfsCommandCenter({
               </button>
             )}
             <span className="ml-1 rounded border border-mineral bg-carbon px-2.5 py-1 font-mono text-[11px] text-ion-white">
-              Season {activeDkPoolData.season} · Week {activeDkPoolData.week}
+              Season {season} · Week {week}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded border border-signal/40 bg-signal/10 px-2.5 py-1 font-mono text-[11px] text-signal-soft">
               <span className="h-2 w-2 rounded-full bg-signal" />
-              {formatFreshness(activeDkPoolData.generatedUtc)}
+              {formatFreshness(generatedUtc)}
             </span>
             <span className="rounded border border-mineral bg-carbon px-2.5 py-1 font-mono text-[11px] text-ion-2">
-              {activePool.length} Slate Players
+              {canUseFullPortfolio ? `${activePool.length} Slate Players` : `${midTierPreview.length} Preview Starters`}
             </span>
           </div>
         </div>
@@ -678,7 +700,7 @@ export function DfsCommandCenter({
                     <div>
                       <span className="block text-[9px] text-ion-2">PROJ OWN</span>
                       <span className="text-ion-white">
-                        {(entry.player.projOwn ?? 0).toFixed(1)}%
+                        {((entry.player.projOwn ?? 0) * 100).toFixed(1)}%
                       </span>
                     </div>
                   </div>
@@ -741,7 +763,7 @@ export function DfsCommandCenter({
                   Step 3: Export Winning Lineups
                 </div>
                 <p className="mt-1 text-xs text-ion-1">
-                  Simulate up to 150 lineups with clear Upside, Total Own, Win Rate, and Est ROI metrics.
+                  Simulate up to 150 lineups with clear Upside, Total Own, Top-Finish Equity, and Est ROI metrics.
                 </p>
               </div>
             </div>

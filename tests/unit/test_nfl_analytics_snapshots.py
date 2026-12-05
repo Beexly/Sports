@@ -60,6 +60,8 @@ def test_td_report_snapshot_integrity() -> None:
     data = _load("td-report-snapshot.json")
     rows = data["rows"]
     assert len(rows) >= 100
+    td_names = {r["name"] for r in rows}
+    assert "Josh Palmer" not in td_names
     assert any(r["rzCarries"] > 0 for r in rows)
     assert any(r["rzTargets"] > 0 for r in rows)
     assert any(r["inside5"] > 0 for r in rows)
@@ -192,7 +194,7 @@ def test_props_builder_unit_trend_usage_and_no_double_counting() -> None:
 
     ps_rows = []
     snap_rows = []
-    for wk in (9, 10, 11, 12):
+    for wk in (7, 8, 9, 10, 11, 12):
         rec_c = 1 if wk < 12 else 5
         yds_c = 10 if wk < 12 else 58
         ps_rows.append(
@@ -260,15 +262,15 @@ def test_props_builder_unit_trend_usage_and_no_double_counting() -> None:
                 }
             )
 
-    # Synthetic high UNDER line to trigger UNDER path and verify trend/snap usage/firewall
+    # Synthetic high UNDER line to force UNDER path and verify trend/snap usage/firewall
     games = {
         "JAX@CHI": {
             "prop_bets": [
                 {
                     "typeName": "Total Receptions (incl. overtime)",
                     "athleteName": "Josh Cameron",
-                    "current": {"target": {"value": 3.5}},
-                    "open": {"target": {"value": 3.5}},
+                    "current": {"target": {"value": 8.5}},
+                    "open": {"target": {"value": 8.5}},
                     "lastUpdated": "2026-12-04T00:00Z",
                 }
             ]
@@ -301,11 +303,11 @@ def test_props_builder_unit_trend_usage_and_no_double_counting() -> None:
         stage0=stage0,
     )
     row = out["rows"][0]
-    assert row["factorBreakdown"]["usage"] > 0.40
-    assert row["factorBreakdown"]["usage"] != round(4 / 12.0, 3)
-    assert row["modelProjection"] < 5.0  # No double-counting full Parker Washington volume
-    if row["recommendedSide"] == "UNDER":
-        assert row["evPct"] <= 0.0
-        assert row["confidence"] <= 54
-        assert row["factorBreakdown"]["trend"] <= 0.50
+    expected_usage = round(0.5 * 0.68 + 0.5 * ((0.35 * 3 + 0.68) / 4.0), 3)
+    assert abs(row["factorBreakdown"]["usage"] - expected_usage) <= 0.01
+    assert 2.0 <= row["modelProjection"] < 5.0  # Meaningful projection without double-counting
+    assert row["recommendedSide"] == "UNDER"
+    assert row["evPct"] <= 0.0
+    assert row["confidence"] <= 54
+    assert row["factorBreakdown"]["trend"] < 0.50
     assert row["roleShiftBadge"] == "ROLE_EXPANDED"

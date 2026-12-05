@@ -39,11 +39,11 @@ export function getPositionBadgeClass(posOrSlot: string): string {
   const key = normalizePositionKey(posOrSlot);
   return (
     POSITION_BADGE_MAP[key] ??
-    "border-carbon-border bg-carbon-100 text-bone-1"
+    "border-mineral bg-carbon text-ion-white"
   );
 }
 
 export function getPositionTextClass(posOrSlot: string): string {
   const key = normalizePositionKey(posOrSlot);
-  return POSITION_TEXT_MAP[key] ?? "text-bone-1";
+  return POSITION_TEXT_MAP[key] ?? "text-ion-white";
 }

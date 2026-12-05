@@ -502,7 +502,7 @@ export function DfsSimOptimizerDrawer({
                       <span className="text-ion-1">{lu.ownSumPct.toFixed(1)}%</span>
                     </div>
                     <div>
-                      <span className="block text-[9px] text-ion-2">WIN RATE</span>
+                      <span className="block text-[9px] text-ion-2">TOP-FINISH EQUITY</span>
                       <span className="text-verify">{lu.top1PctEquity.toFixed(2)}%</span>
                     </div>
                     <div>
@@ -612,7 +612,7 @@ export function DfsSimOptimizerDrawer({
                   })}
                 </svg>
                 <p className="mt-2 font-mono text-[10px] text-ion-2">
-                  Top Lineup Sim Mean: {result.lineups[0]?.simMean.toFixed(1)} · P90: {result.lineups[0]?.simP90.toFixed(1)} · Top-Finish Win Rate: {result.lineups[0]?.top1PctEquity.toFixed(2)}%
+                  Top Lineup Sim Mean: {result.lineups[0]?.simMean.toFixed(1)} · P90: {result.lineups[0]?.simP90.toFixed(1)} · Top-Finish Equity: {result.lineups[0]?.top1PctEquity.toFixed(2)}%
                 </p>
               </div>
 

@@ -3,7 +3,7 @@
   "season": 2026,
   "week": 13,
   "season_type": "REG",
-  "generated_utc": "2026-12-05T05:22:09.718209+00:00",
+  "generated_utc": "2026-12-05T06:29:20.449560+00:00",
   "mode": "live-consensus",
   "scoreboard_source": "espn_api_and_repo_artifacts",
   "events_count": 14,
@@ -12,8 +12,8 @@
       "matchup": "KC@LAR",
       "espn_event_id": "401873096",
       "kickoff_utc": "2026-12-04T01:15Z",
-      "status": "STATUS_SCHEDULED",
-      "state": "pre",
+      "status": "STATUS_FINAL",
+      "state": "post",
       "venue": "SoFi Stadium",
       "city": "Inglewood",
       "state_loc": "CA",
@@ -247,7 +247,10 @@
       ]
     }
   ],
-  "sealed_started_teams": [],
+  "sealed_started_teams": [
+    "KC",
+    "LAR"
+  ],
   "unstarted_pre_teams": [
     "ARI",
     "ATL",
@@ -262,9 +265,7 @@
     "GB",
     "HOU",
     "JAX",
-    "KC",
     "LAC",
-    "LAR",
     "MIA",
     "MIN",
     "NE",
@@ -408,12 +409,6 @@
       "position": "RB",
       "reason": "ESPN_LIVE_GAME_STATUS_IR: Ankle",
       "status": "IR"
-    },
-    {
-      "name": "Zachary Carter",
-      "team": "ARI",
-      "position": "DT",
-      "reason": "ESPN_LIVE_GAME_STATUS_IR: Knee"
     },
     {
       "name": "Billy Bowman Jr.",
@@ -1469,7 +1464,6 @@
     "Carson Beck",
     "Cody Simon",
     "Jeremiyah Love",
-    "Zachary Carter",
     "Billy Bowman Jr.",
     "Delarrin Turner-Yell",
     "Divine Deablo",
@@ -2536,6 +2530,7 @@
       "injury": "Back",
       "short_comment": "Knight (back) has been ruled out for Sunday's game against Philadelphia, leaving Tyler Allgeier, Evan Hull and Jerome Ford as Arizona's healthy running backs, Darren Urban of the Cardinals' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T18:11Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2550,6 +2545,7 @@
       "injury": "Back",
       "short_comment": "Beck (back) is ruled out for Sunday's game against Philadelphia, but he'll do some throwing Friday and is expected back after a Week 14 bye, Darren Urban of the Cardinals' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T17:43Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2564,6 +2560,7 @@
       "injury": "Shoulder",
       "short_comment": "Simon (shoulder) has been ruled out ahead of Sunday's game against the Eagles, Dani Sureck of the Cardinals' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-01T01:32Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2578,6 +2575,7 @@
       "injury": "Ribs",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-02T23:31Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2592,6 +2590,7 @@
       "injury": "Ankle",
       "short_comment": "Head coach Mike LaFleur said Friday that Love \"looked good\" in his return to practice this week, Josh Weinfuss of ESPN.com reports.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-05T00:46Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2606,6 +2605,7 @@
       "injury": "Ankle",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:33Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2620,6 +2620,7 @@
       "injury": "Foot",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-03T22:50Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2634,6 +2635,7 @@
       "injury": "Hip",
       "short_comment": "Collins (hip) is officially listed as questionable for Sunday's game versus Philadelphia, Zach Gershman of the Cardinals' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:21Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2648,6 +2650,7 @@
       "injury": "Hamstring",
       "short_comment": "Bowman (hamstring) has been ruled out for Sunday's game against the Lions, Tori McElhaney of the Falcons' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T23:48Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2662,6 +2665,7 @@
       "injury": "Groin",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-03T20:34Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2676,6 +2680,7 @@
       "injury": "Foot",
       "short_comment": "Hellams (foot) is questionable for Sunday's game against the Lions, Tori McElhaney of the Falcons' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T23:51Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2690,6 +2695,7 @@
       "injury": "Wrist",
       "short_comment": "The Falcons placed Turner-Yell (wrist) on injured reserve Monday, Marc Raimondi of ESPN.com reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T01:27Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2704,6 +2710,7 @@
       "injury": "Hamstring",
       "short_comment": "Deablo (hamstring) is listed as doubtful for Sunday's game against the Lions, Tori McElhaney of the Falcons' official site reports.",
       "practice_status": "DOUBTFUL",
+      "updated_utc": "2026-12-04T23:45Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2718,6 +2725,7 @@
       "injury": "Hamstring",
       "short_comment": "Dotson (hamstring) has been ruled out for Sunday's game against the Lions.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T20:44Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2732,6 +2740,7 @@
       "injury": "Back",
       "short_comment": "Bergeron (back) is questionable for Sunday's game against the Lions.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:58Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2746,6 +2755,7 @@
       "injury": "Back",
       "short_comment": "Head coach Kevin Stefanski said Friday that Penix is questionable for Sunday's game against the Lions due to a back injury, Marc Raimondi of ESPN.com reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T18:43Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2760,6 +2770,7 @@
       "injury": "Hamstring",
       "short_comment": "Branch (hamstring) is listed as questionable for Sunday's game against the Lions.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T21:01Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2774,6 +2785,7 @@
       "injury": "Knee",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:34Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2788,6 +2800,7 @@
       "injury": "Thumb",
       "short_comment": "GM Eric DeCosta said Monday that Jackson is in the \"early stages\" of his rehab process following right thumb surgery, and that the Ravens will evaluate the QB's chances of returning this season over the next three weeks, Ryan Mink of the team's official site reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-11-30T20:50Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2802,6 +2815,7 @@
       "injury": "Hamstring",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:35Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2816,6 +2830,7 @@
       "injury": "Hand",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:35Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2830,6 +2845,7 @@
       "injury": "Groin",
       "short_comment": "Head coach Jesse Minter told reporters Monday that the Ravens will make a decision after the Week 13 bye on whether to activate Loop (groin) from injured reserve, Jamison Hensley of ESPN.com reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T00:28Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2844,6 +2860,7 @@
       "injury": "Back",
       "short_comment": "",
       "practice_status": "IR",
+      "updated_utc": "2026-11-18T01:37Z",
       "source": "espn_live_summary",
       "week": 13,
       "season": 2026
@@ -2858,6 +2875,7 @@
       "injury": "Groin",
       "short_comment": "Benford (groin) is listed as questionable for Sunday's game against the Patriots, Katherine Fitzgerald of The Buffalo News reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T23:14Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2872,6 +2890,7 @@
       "injury": "Neck",
       "short_comment": "",
       "practice_status": "NFI-R",
+      "updated_utc": "2026-09-08T20:42Z",
       "source": "espn_live_summary",
       "week": 13,
       "season": 2026
@@ -2886,6 +2905,7 @@
       "injury": "Hamstring",
       "short_comment": "Bills coach Joe Brady said Wednesday that Palmer (hamstring) will not practice this week and remains on injured reserve, Chris Brown of the Bills Radio Network reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-02T19:21Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2900,6 +2920,7 @@
       "injury": "Shoulder",
       "short_comment": "Sanders (shoulder) is questionable for Sunday's game against the Bills, Katherine Fitzgerald of The Buffalo News reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T23:17Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2914,6 +2935,7 @@
       "injury": "Foot",
       "short_comment": "Okereke (foot) is questionable for Sunday's game against the Vikings.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T23:06Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2928,6 +2950,7 @@
       "injury": "Wrist",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T17:52Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2942,6 +2965,7 @@
       "injury": "Quadriceps",
       "short_comment": "Panthers head coach Dave Canales said Tuesday that he is hopeful that Horn (quadriceps) can return to practice soon, Alex Zietlow of The Charlotte Observer reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T20:12Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2956,6 +2980,7 @@
       "injury": "Knee",
       "short_comment": "Freeling (knee) is questionable for Sunday's game against the Vikings.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:48Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2970,6 +2995,7 @@
       "injury": "Groin",
       "short_comment": "Walker (groin) is questionable for Sunday's game against the Vikings.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:50Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2984,6 +3010,7 @@
       "injury": "Knee",
       "short_comment": "The Panthers placed Legette on injured reserve Wednesday due to a knee issue, Darin Gantt of the team's official site reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-02T19:59Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -2998,6 +3025,7 @@
       "injury": "Knee",
       "short_comment": "Bears coach Ben Johnson said Tuesday that Bryant (knee) isn't ready to practice yet but still could return before the end of the season, Adam Hoge of AllCHGO.com reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T18:51Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3012,6 +3040,7 @@
       "injury": "Knee",
       "short_comment": "Coach Ben Johnson said Monday that Loveland (knee) should be able to return to action at some point this season, Courtney Cronin of ESPN.com reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-11-30T18:01Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3026,6 +3055,7 @@
       "injury": "Calf",
       "short_comment": "Wright (calf) is questionable for Sunday's game against the Jaguars.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:10Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3040,6 +3070,7 @@
       "injury": "Abdomen",
       "short_comment": "Large (abdomen) was a full participant in Wednesday's walkthrough practice.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-03T00:46Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3054,6 +3085,7 @@
       "injury": "Shoulder",
       "short_comment": "Gordon (shoulder) is questionable for Sunday's game against the Jaguars.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:22Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3068,6 +3100,7 @@
       "injury": "Wrist",
       "short_comment": "",
       "practice_status": "IR",
+      "updated_utc": "2026-11-04T01:35Z",
       "source": "espn_live_summary",
       "week": 13,
       "season": 2026
@@ -3082,6 +3115,7 @@
       "injury": "Knee",
       "short_comment": "Knight (knee) is listed as questionable for Sunday's game against the Browns, Charlie Goldsmith of Fox 19 Now Cincinnati reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:25Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3096,6 +3130,7 @@
       "injury": "Ankle",
       "short_comment": "Burrow (ankle) is expected to play Sunday against the Browns, Geoff Hobson of the Bengals' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T17:34Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3110,6 +3145,7 @@
       "injury": "Groin",
       "short_comment": "",
       "practice_status": "IR",
+      "updated_utc": "2026-11-21T19:53Z",
       "source": "espn_live_summary",
       "week": 13,
       "season": 2026
@@ -3124,6 +3160,7 @@
       "injury": "Hamstring",
       "short_comment": "Higgins (hamstring) is listed as questionable for Sunday's game against the Browns after upgrading to full practice participation Friday.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T20:10Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3138,6 +3175,7 @@
       "injury": "Quadriceps",
       "short_comment": "Boston (quadriceps) remained a non-participant at Friday's practice, Daniel Oyefusi of ESPN.com reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T17:17Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3152,6 +3190,7 @@
       "injury": "Hamstring",
       "short_comment": "Barnett (hamstring) has been ruled out for Sunday's game against the Bengals, Scott Petrak of the Elyria Chronicle-Telegram reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T23:35Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3166,6 +3205,7 @@
       "injury": "Knee - ACL",
       "short_comment": "The Browns placed Watson (knee) on injured reserve Tuesday.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T20:57Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3180,6 +3220,7 @@
       "injury": "Concussion",
       "short_comment": "Fannin (concussion) is listed as questionable for Sunday's contest against the Bengals, Kelsey Russo of The Athletic reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T18:36Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3194,6 +3235,7 @@
       "injury": "Quadriceps",
       "short_comment": "Corley (quadriceps) has been ruled out for Sunday's game against the Bengals, Scott Petrak of the Elyria Chronicle-Telegram reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T00:33Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3208,6 +3250,7 @@
       "injury": "Illness",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T22:06Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3222,6 +3265,7 @@
       "injury": "Knee",
       "short_comment": "Ferguson (knee/ankle) didn't take part in Friday's practice, Tommy Yarrish of the Cowboys' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T21:44Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3236,6 +3280,7 @@
       "injury": "Ankle",
       "short_comment": "Mingo (ankle) did not participate at the Cowboys' practice Thursday, Jon Machota of The Athletic reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T00:37Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3250,6 +3295,7 @@
       "injury": "Toe",
       "short_comment": "Turpin (toe) has been ruled out for Monday's game against the Seahawks, Calvin Watkins of The Dallas Morning News reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T23:55Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3264,6 +3310,7 @@
       "injury": "Shoulder",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-03T22:00Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3278,6 +3325,7 @@
       "injury": "Ankle",
       "short_comment": "Lawrence (ankle) was a limited participant at the Cowboys' practice Thursday, Jon Machota of The Athletic reports.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-04T00:33Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3292,6 +3340,7 @@
       "injury": "Hip",
       "short_comment": "Davis is progressing in his recovery from the season-ending non-contact hip injury he suffered during practice back in September, Patrik Walker of the Cowboys' official site reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-05T00:34Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3306,6 +3355,7 @@
       "injury": "Concussion",
       "short_comment": "Locke (concussion) was a full participant in Thursday's practice, Jon Machota of The Athletic reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T01:15Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3320,6 +3370,7 @@
       "injury": "Ribs",
       "short_comment": "Williams (oblique) was a limited participant at the Cowboys' practice Thursday, Jon Machota of The Athletic reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T00:42Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3334,6 +3385,7 @@
       "injury": "Knee",
       "short_comment": "Bass will undergo arthroscopic surgery on his left knee Thursday and is likely to miss the rest of the regular season, Todd Archer of ESPN.com reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-03T02:33Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3348,6 +3400,7 @@
       "injury": "Ankle",
       "short_comment": "Booker (ankle) was a limited participant in Thursday's practice, Jon Machota of The Athletic reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T01:19Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3362,6 +3415,7 @@
       "injury": "Foot",
       "short_comment": "Lohner (foot) has been ruled out ahead of Sunday's game against the Dolphins, Aric DiLalla of the Broncos' official site reports.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-05T01:01Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3376,6 +3430,7 @@
       "injury": "Shoulder",
       "short_comment": "",
       "practice_status": "IR",
+      "updated_utc": "2026-11-08T03:38Z",
       "source": "espn_live_summary",
       "week": 13,
       "season": 2026
@@ -3390,6 +3445,7 @@
       "injury": "Ankle",
       "short_comment": "",
       "practice_status": "IR",
+      "updated_utc": "2026-11-25T00:37Z",
       "source": "espn_live_summary",
       "week": 13,
       "season": 2026
@@ -3404,6 +3460,7 @@
       "injury": "Knee",
       "short_comment": "Harvey (knee), who was a full participant in Friday's practice, is listed as questionable for Sunday's game against the Dolphins.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-04T21:55Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3418,6 +3475,7 @@
       "injury": "Hamstring",
       "short_comment": "The Broncos placed Jones (hamstring) on injured reserve Thursday.",
       "practice_status": "IR",
+      "updated_utc": "2026-11-27T02:24Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3432,6 +3490,7 @@
       "injury": "Shoulder",
       "short_comment": "Branch (shoulder) is listed as questionable for Sunday's game against the Falcons.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:34Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3446,6 +3505,7 @@
       "injury": "Back",
       "short_comment": "Wonnum (back) is listed as questionable for Sunday's game against the Panthers.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:43Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3460,6 +3520,7 @@
       "injury": "Ankle",
       "short_comment": "Moore (ankle) is listed as questionable for Sunday's game against the Panthers.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:53Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3474,6 +3535,7 @@
       "injury": "Shoulder",
       "short_comment": "Rakestraw (shoulder) has been ruled out for Sunday's game against the Falcons.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T02:13Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3488,6 +3550,7 @@
       "injury": "Back",
       "short_comment": "Pacheco (back) is listed as questionable for Sunday's game in Atlanta.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-04T20:48Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3502,6 +3565,7 @@
       "injury": "Neck",
       "short_comment": "Campbell (neck) continues to improve, but there is no set timetable for his return, Eric Woodyard of ESPN.com reported Monday.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T00:33Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3516,6 +3580,7 @@
       "injury": "Ankle",
       "short_comment": "Rodriguez (ankle) has been ruled out ahead of Sunday's game against the Panthers.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T00:37Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3530,6 +3595,7 @@
       "injury": "Knee",
       "short_comment": "The Lions placed Gill-Howard (knee) on injured reserve Wednesday.",
       "practice_status": "IR",
+      "updated_utc": "2026-11-26T03:23Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3544,6 +3610,7 @@
       "injury": "Knee",
       "short_comment": "Ratledge (knee) is questionable for Sunday's game against the Falcons.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:14Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3558,6 +3625,7 @@
       "injury": "Concussion",
       "short_comment": "Watson (concussion/rib) is practicing Friday and appears on track to clear the protocol for head injuries before Sunday's game at New Orleans, Rob Demovsky of ESPN.com reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T17:55Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3572,6 +3640,7 @@
       "injury": "Neck",
       "short_comment": "Bullard (neck) is questionable for Sunday's game against the Saints.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:34Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3586,6 +3655,7 @@
       "injury": "Calf",
       "short_comment": "The Packers designated Ford (calf) to return from injured reserve Wednesday.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-03T01:12Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3600,6 +3670,7 @@
       "injury": "Hip",
       "short_comment": "Smith (glute) is questionable for Sunday's game against the Saints.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:19Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3614,6 +3685,7 @@
       "injury": "Finger",
       "short_comment": "Jacobs (finger) is listed as questionable for Sunday's game in New Orleans.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T21:24Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3628,6 +3700,7 @@
       "injury": "Foot",
       "short_comment": "Nixon (foot) is questionable for Sunday's game against the Saints.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:39Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3642,6 +3715,7 @@
       "injury": "Back",
       "short_comment": "Zeitler (back) is listed as questionable for Sunday's game against the Saints, Wes Hodkiewicz of the Packers' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:33Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3656,6 +3730,7 @@
       "injury": "Toe",
       "short_comment": "Van Ness (toe) is questionable for Sunday's game against the Saints.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:42Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3670,6 +3745,7 @@
       "injury": "Ankle",
       "short_comment": "Golden (ankle) is listed as questionable for Sunday's contest in New Orleans, Wes Hodkiewicz of the Packers' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T21:30Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3684,6 +3760,7 @@
       "injury": "Shin",
       "short_comment": "Franklin (shin) is questionable for Sunday's game against the Saints.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:31Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3698,6 +3775,7 @@
       "injury": "Groin",
       "short_comment": "Al-Shaair underwent surgery Monday to repair a groin injury and will be sidelined for the rest of the regular season, Aaron Wilson of KPRC 2 Houston reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T00:22Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3712,6 +3790,7 @@
       "injury": "Hamstring",
       "short_comment": "Hunter (hamstring) is officially listed as out for Sunday's game at Pittsburgh.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T01:15Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3726,6 +3805,7 @@
       "injury": "Back",
       "short_comment": "Hansen (back) has been ruled out for Sunday's game against the Steelers.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T02:47Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3740,6 +3820,7 @@
       "injury": "Abdomen",
       "short_comment": "Hummel (abdomen) is out for Sunday night's game against the Steelers.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T02:42Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3754,6 +3835,7 @@
       "injury": "Hip",
       "short_comment": "Boutte (hip) has been ruled out for Sunday night's game against the Steelers.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T22:28Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3768,6 +3850,7 @@
       "injury": "Hamstring",
       "short_comment": "Harrison (hamstring) is listed as questionable for Sunday night's game against the Steelers.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T21:12Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3782,6 +3865,7 @@
       "injury": "Concussion",
       "short_comment": "Remigio (concussion) has been ruled out for Sunday's game against the Steelers.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T01:18Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3796,6 +3880,7 @@
       "injury": "Shoulder",
       "short_comment": "Dell (shoulder) was added to Houston's injury report Friday, as he's listed as questionable for Sunday's game at Pittsburgh after logging a limited practice.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T22:28Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3810,6 +3895,7 @@
       "injury": "Heel",
       "short_comment": "When addressing the press Wednesday, Pierce (heel) noted that the offseason procedure he underwent this past March was done because he was dealing with heel pain that impacted his Achilles, Kevin Bowen of 107.5 The Fan Indianapolis reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-11-25T18:36Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3824,6 +3910,7 @@
       "injury": "Calf",
       "short_comment": "Key (calf) is questionable to return to Sunday's game against the Giants.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-11-29T20:39Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3838,6 +3925,7 @@
       "injury": "Wrist",
       "short_comment": "Curry underwent surgery to repair a ligament tear in his wrist earlier this week and will be sidelined for the rest of the 2026 season, Jake Arthur of Roundtable.io reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-11-26T02:48Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3852,6 +3940,7 @@
       "injury": "Knee",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:40Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3866,6 +3955,7 @@
       "injury": "Knee",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:40Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3880,6 +3970,7 @@
       "injury": "Calf",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:40Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3894,6 +3985,7 @@
       "injury": "Hamstring",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:37Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3908,6 +4000,7 @@
       "injury": "Hamstring",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:37Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3922,6 +4015,7 @@
       "injury": "Forearm",
       "short_comment": "Green (forearm) reverted to the Jaguars' injured reserve Wednesday.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-03T02:29Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3936,6 +4030,7 @@
       "injury": "Ankle",
       "short_comment": "Tuten (ankle) wasn't spotted at Friday's practice, Ryan O'Halloran of The Florida Times-Union reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T17:33Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3950,6 +4045,7 @@
       "injury": "Concussion",
       "short_comment": "Strange (concussion) has been ruled out for Sunday's game against the Bears, SI.com's John Shipley reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T21:19Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3964,6 +4060,7 @@
       "injury": "Knee",
       "short_comment": "The Jaguars activated Ransaw (knee) from injured reserve Friday, John Shipley of SI.com reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:23Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3978,6 +4075,7 @@
       "injury": "Knee - ACL",
       "short_comment": "The Jaguars placed Jones on injured reserve Friday.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-05T02:38Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -3992,6 +4090,7 @@
       "injury": "Foot",
       "short_comment": "Merriweather (foot) is listed as questionable for Sunday's game against the Bears.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:28Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4006,6 +4105,7 @@
       "injury": "Shoulder",
       "short_comment": "Washington (shoulder) wasn't spotted at practice Friday, Ryan O'Halloran of the Florida Times-Union reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T17:28Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4020,6 +4120,7 @@
       "injury": "Back",
       "short_comment": "The Jaguars activated Mekari (back) from injured reserve Friday, John Shipley of SI.com reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:19Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4034,6 +4135,7 @@
       "injury": "Knee",
       "short_comment": "The Jaguars placed Little (knee) on injured reserve Friday.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-05T02:42Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4048,6 +4150,7 @@
       "injury": "Concussion",
       "short_comment": "Milum (concussion) is out for Sunday's game against the Bears.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T02:30Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4062,6 +4165,7 @@
       "injury": "Coach's Decision",
       "short_comment": "inactive",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-03T23:56Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4076,6 +4180,7 @@
       "injury": "Coach's Decision",
       "short_comment": "Butker (coach's decision) is inactive for Thursday's matchup against the Rams.",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-04T00:18Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4090,6 +4195,7 @@
       "injury": "Ankle",
       "short_comment": "The Chiefs placed Royals (ankle) on injured reserve Wednesday.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-03T01:23Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4104,6 +4210,7 @@
       "injury": "Ankle",
       "short_comment": "Moore (ankle) has been ruled out for Thursday night's matchup with the Rams.",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-03T02:45Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4118,6 +4225,7 @@
       "injury": "Foot",
       "short_comment": "Ezeudu (foot) is officially listed as inactive for Thursday's game against the Rams.",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-04T00:20Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4132,6 +4240,7 @@
       "injury": "Knee",
       "short_comment": "Norman-Lott (knee) has been ruled out for Thursday night's matchup with the Rams.",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-03T02:40Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4146,6 +4255,7 @@
       "injury": "Ankle",
       "short_comment": "Woods (ankle) is inactive for Thursday night's matchup with the Rams.",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-04T00:16Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4160,6 +4270,7 @@
       "injury": "Ankle",
       "short_comment": "Thomas (ankle) has been ruled out for the remainder of Thursday night's contest against the Rams.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T03:04Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4174,6 +4285,7 @@
       "injury": "Ankle",
       "short_comment": "Smith (ankle) has been ruled out ahead of Thursday night's game against the Rams.",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-03T02:40Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4188,6 +4300,7 @@
       "injury": "Hamstring",
       "short_comment": "Thompson (hamstring) has been ruled out for Sunday's game against the Bucs, Noah Furtado of The Athletic reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T00:20Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4202,6 +4315,7 @@
       "injury": "Illness",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-02T23:59Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4216,6 +4330,7 @@
       "injury": "Knee",
       "short_comment": "Henley (knee) has been ruled out for Sunday's game against the Bucs, Noah Furtado of The Athletic reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T00:18Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4230,6 +4345,7 @@
       "injury": "Shoulder",
       "short_comment": "Njoku (shoulder)  is listed as questionable for Sunday's game at Tampa Bay.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T21:51Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4244,6 +4360,7 @@
       "injury": "Concussion",
       "short_comment": "Davis (concussion) has been ruled out for Sunday's game against the Bucs, Noah Furtado of The Athletic reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T00:15Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4258,6 +4375,7 @@
       "injury": "Hamstring",
       "short_comment": "Head coach Jim Harbaugh told reporters Monday that James (hamstring) will not be designated to return from injured reserve during Week 13 prep, Alex Insdorf of BoltBeat.com reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T00:55Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4272,6 +4390,7 @@
       "injury": "Personal",
       "short_comment": "The Chargers placed Waxter (personal) on the reserve/suspended list Monday.",
       "practice_status": "RESERVE-SUS",
+      "updated_utc": "2026-12-01T01:40Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4286,6 +4405,7 @@
       "injury": "Concussion",
       "short_comment": "Herbert (concussion) was a full participant in Friday's practice and is listed as questionable for Sunday's game against the Buccaneers, Noah Furtado of The Athletic reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T19:31Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4300,6 +4420,7 @@
       "injury": "Knee - MCL",
       "short_comment": "Vidal (knee) has been ruled out for Sunday's game at Tampa Bay.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T21:48Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4314,6 +4435,7 @@
       "injury": "Concussion",
       "short_comment": "Taylor (concussion) is out for Sunday's game at Tampa Bay, Noah Furtado of The Athletic reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T01:59Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4328,6 +4450,7 @@
       "injury": "Ankle",
       "short_comment": "Coach Jim Harbaugh said Monday that he does not expect the Chargers to activate anyone off injured reserve for Week 13, but he did not rule out Slater (ankle) returning later in the season, Alex Insdorf of BoltBeat.com reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T01:45Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4342,6 +4465,7 @@
       "injury": "Ankle",
       "short_comment": "Still (ankle) is questionable for Sunday's game against the Bucs, Noah Furtado of The Athletic reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:13Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4356,6 +4480,7 @@
       "injury": "Shoulder",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-03T00:00Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4370,6 +4495,7 @@
       "injury": "Back",
       "short_comment": "Harris (back) is listed as questionable for Sunday's game at Tampa Bay.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T21:50Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4384,6 +4510,7 @@
       "injury": "Achilles",
       "short_comment": "The Rams placed Murray (Achilles) on injured reserve Saturday.",
       "practice_status": "IR",
+      "updated_utc": "2026-11-29T01:39Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4398,6 +4525,7 @@
       "injury": "Hamstring",
       "short_comment": "inactive",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-03T23:54Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4412,6 +4540,7 @@
       "injury": "Coach's Decision",
       "short_comment": "inactive",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-03T23:54Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4426,6 +4555,7 @@
       "injury": "Coach's Decision",
       "short_comment": "inactive",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-03T23:54Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4440,6 +4570,7 @@
       "injury": "Knee",
       "short_comment": "Evans suffered a knee sprain during Thursday's loss versus the Chiefs, Zach Edwards of the Rams' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:37Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4454,6 +4585,7 @@
       "injury": "Coach's Decision",
       "short_comment": "inactive",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-03T23:54Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4468,6 +4600,7 @@
       "injury": "Shoulder",
       "short_comment": "Stafford did not undergo any tests or evaluations on his right shoulder after Thursday's loss to the Chiefs, Sarah Barshop of ESPN.com reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T21:45Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4482,6 +4615,7 @@
       "injury": "Hamstring",
       "short_comment": "Garrett (hamstring) has a hamstring strain and is week-to-week, Sarah Barshop of ESPN.com reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T21:56Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4496,6 +4630,7 @@
       "injury": "Coach's Decision",
       "short_comment": "Simpson (coach's decision) is inactive and serving as the Rams' emergency third quarterback Thursday versus the Chiefs, Sarah Barshop of ESPN.com reports.",
       "practice_status": "INACTIVE",
+      "updated_utc": "2026-12-04T00:09Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4510,6 +4645,7 @@
       "injury": "Concussion",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:35Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4524,6 +4660,7 @@
       "injury": "Ankle",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:34Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4538,6 +4675,7 @@
       "injury": "Knee",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:35Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4552,6 +4690,7 @@
       "injury": "Ankle",
       "short_comment": "Thomas (ankle) is questionable to return to Sunday's game against Cleveland.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-11-30T02:53Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4566,6 +4705,7 @@
       "injury": "Elbow",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:35Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4580,6 +4720,7 @@
       "injury": "Achilles",
       "short_comment": "Powers-Johnson suffered a ruptured Achilles at practice Friday and will miss the rest of the season, Sam Warren of The Athletic reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T01:51Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4594,6 +4735,7 @@
       "injury": "Knee",
       "short_comment": "McCoy didn't play a single snap during Sunday's 16-13 win over the Browns after experiencing discomfort in his knee just before kickoff, Adam Hill of the Las Vegas Review-Journal reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T00:13Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4608,6 +4750,7 @@
       "injury": "Knee",
       "short_comment": "The Raiders placed Keenan (knee) on injured reserve Saturday.",
       "practice_status": "IR",
+      "updated_utc": "2026-11-29T01:46Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4622,6 +4765,7 @@
       "injury": "Upper Body",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:35Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4636,6 +4780,7 @@
       "injury": "Shoulder",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-02T23:28Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4650,6 +4795,7 @@
       "injury": "Elbow",
       "short_comment": "Jackson (elbow/knee) is out for Sunday's game at Denver, Barry Jackson of the Miami Herald reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T01:33Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4664,6 +4810,7 @@
       "injury": "Groin",
       "short_comment": "Pinion (groin) is out for Sunday's game against the Broncos, Barry Jackson of the Miami Herald reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T01:36Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4678,6 +4825,7 @@
       "injury": "Quadriceps",
       "short_comment": "Wayne (quadriceps) has been ruled out for Sunday's game against the Broncos, Barry Jackson of the Miami Herald reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T23:03Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4692,6 +4840,7 @@
       "injury": "Neck",
       "short_comment": "Brents (neck/shoulder) is questionable for Sunday's game against the Broncos, David Furones of the South Florida Sun Sentinel reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:48Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4706,6 +4855,7 @@
       "injury": "Knee - ACL",
       "short_comment": "The Dolphins placed Washington (knee) on injured reserve Tuesday.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T21:10Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4720,6 +4870,7 @@
       "injury": "Abdomen",
       "short_comment": "Head coach Jeff Hafley said Friday that Willis (groin/core) has had a good week, including a good day Thursday, but the Dolphins are still employing a wait-and-see approach with regard to the QB's chances of returning from IR when he's eligible to do so after Week 13, Travis Wingfield of the Dolphins' official site reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-04T16:34Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4734,6 +4885,7 @@
       "injury": "Wrist",
       "short_comment": "The Dolphins placed Harrison (wrist) on injured reserve Tuesday.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T21:38Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4748,6 +4900,7 @@
       "injury": "Neck",
       "short_comment": "Gay (neck) is officially listed as questionable for Sunday's game against the Broncos, David Furones of the South Florida Sun Sentinel reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:50Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4762,6 +4915,7 @@
       "injury": "Neck",
       "short_comment": "Anderson (neck) is questionable for Sunday's game against Denver, David Furones of the South Florida Sun Sentinel reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:44Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4776,6 +4930,7 @@
       "injury": "Back",
       "short_comment": "Cashman (back) has been ruled out ahead of Sunday's game against the Panthers, Craig Peters of the Vikings' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T00:20Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4790,6 +4945,7 @@
       "injury": "Shoulder",
       "short_comment": "Darrisaw (shoulder) is listed as questionable for Sunday's game against the Panthers, Craig Peters of the Vikings' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:03Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4804,6 +4960,7 @@
       "injury": "Thigh",
       "short_comment": "Rodgers (thigh) has been ruled out ahead of Sunday's game against the Panthers, Craig Peters of the Vikings' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T00:26Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4818,6 +4975,7 @@
       "injury": "Thumb",
       "short_comment": "Addison (thumb) is listed as questionable for Sunday's game against the Panthers.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T19:16Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4832,6 +4990,7 @@
       "injury": "Groin",
       "short_comment": "Price (groin) is listed as questionable for Sunday's game against the Panthers, Craig Peters of the Vikings' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:15Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4846,6 +5005,7 @@
       "injury": "Hamstring",
       "short_comment": "Patriots head coach Mike Vrabel was non-committal Wednesday when asked if Brown (hamstring) will return from injured reserve this season. \"We'll have to make decisions on that and see where he is and weigh who we feel can help us here down the stretch,\" Vrabel said.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-03T15:32Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4860,6 +5020,7 @@
       "injury": "Hamstring",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-02T22:09Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4874,6 +5035,7 @@
       "injury": "Knee",
       "short_comment": "Davis (knee) has been ruled out for Sunday's game against the Bills, Evan Lazar of the Patriots' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T23:22Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4888,6 +5050,7 @@
       "injury": "Ankle",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T20:04Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4902,6 +5065,7 @@
       "injury": "Knee",
       "short_comment": "Barmore (knee) has been ruled out for Sunday's game against the Bills, Evan Lazar of the Patriots' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T23:25Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4916,6 +5080,7 @@
       "injury": "Foot",
       "short_comment": "Elliss (foot) is listed as questionable for Sunday's game against the Bills, Evan Lazar of the Patriots' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T23:19Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4930,6 +5095,7 @@
       "injury": "Lower Leg",
       "short_comment": "out",
       "practice_status": "OUT",
+      "updated_utc": "2026-11-30T16:30Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4944,6 +5110,7 @@
       "injury": "Elbow",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-03T22:16Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4958,6 +5125,7 @@
       "injury": "Shoulder",
       "short_comment": "Doubs (shoulder), who is listed as questionable for Sunday's game against the Bills, per Evan Lazar of the Patriots' official site, upgraded to full practice participation Friday.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-04T22:12Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4972,6 +5140,7 @@
       "injury": "Illness",
       "short_comment": "Patriots head coach Mike Vrabel said Wednesday that Henderson (illness) is \"doing good\" and has been in the Patriots facility attending meetings and working out, Mark Daniels of MassLive.com reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-02T18:44Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -4986,6 +5155,7 @@
       "injury": "Ankle",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-02T22:07Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5000,6 +5170,7 @@
       "injury": "Knee",
       "short_comment": "",
       "practice_status": "IR",
+      "updated_utc": "2026-11-15T01:04Z",
       "source": "espn_live_summary",
       "week": 13,
       "season": 2026
@@ -5014,6 +5185,7 @@
       "injury": "Knee - ACL",
       "short_comment": "",
       "practice_status": "IR",
+      "updated_utc": "2026-09-08T20:42Z",
       "source": "espn_live_summary",
       "week": 13,
       "season": 2026
@@ -5028,6 +5200,7 @@
       "injury": "Shin",
       "short_comment": "Emerson (shin) is questionable for Sunday's game against the Packers.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:30Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5042,6 +5215,7 @@
       "injury": "Back",
       "short_comment": "Riley (back) is questionable for Sunday's game against the Packers.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:14Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5056,6 +5230,7 @@
       "injury": "Shoulder - AC Joint",
       "short_comment": "Saints coach Kellen Moore said Wednesday that Shough (shoulder) is uncertain to return this season but won't be placed on injured reserve for now, Nick Underhill of NewOrleans.football reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-02T21:37Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5070,6 +5245,7 @@
       "injury": "Neck",
       "short_comment": "Carter (neck) is listed as questionable for Sunday's game against the 49ers.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:19Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5084,6 +5260,7 @@
       "injury": "Calf",
       "short_comment": "Skattebo (calf) isn't practicing Friday for the third straight day, Jordan Raanan of ESPN.com reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T17:10Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5098,6 +5275,7 @@
       "injury": "Hamstring",
       "short_comment": "Banks (hamstring) is listed as questionable for Sunday's game against the 49ers.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:24Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5112,6 +5290,7 @@
       "injury": "Neck",
       "short_comment": "Mauigoa (neck) is listed as questionable for Sunday's game against the 49ers.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:33Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5126,6 +5305,7 @@
       "injury": "Knee - Meniscus",
       "short_comment": "Quarterbacks coach Brian Callahan said Friday that Dart is \"getting better\" in his recovery from MCL surgery on his left knee that he underwent in late September, Jordan Raanan of ESPN.com reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-05T00:19Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5140,6 +5320,7 @@
       "injury": "Groin",
       "short_comment": "Black (groin) was a full participant in Thursday's practice, Matt Citak of the Giants' official site reports.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-04T01:05Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5154,6 +5335,7 @@
       "injury": "Heel",
       "short_comment": "Nabers (heel) isn't doing much at Friday's practice but may still play Sunday against the 49ers, according to Art Stapleton of Newsday.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T17:22Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5168,6 +5350,7 @@
       "injury": "Hamstring",
       "short_comment": "Thomas (hamstring) does not carry an injury designation into Sunday's game against the Giants.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T02:29Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5182,6 +5365,7 @@
       "injury": "Hamstring",
       "short_comment": "Tracy (hamstring) is listed as doubtful for Sunday's game against the 49ers.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-04T22:13Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5196,6 +5380,7 @@
       "injury": "Knee",
       "short_comment": "Bailey's MRI on his injured knee came back clean Monday, and he's not expected to miss any time, Adam Schefter of ESPN reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T00:14Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5210,6 +5395,7 @@
       "injury": "Abdomen",
       "short_comment": "Onyemata (abdomen, IR) has been downgraded to out for for Sunday's Week 12 battle against the Broncos.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-11-29T00:43Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5224,6 +5410,7 @@
       "injury": "Ankle",
       "short_comment": "out",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:34Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5238,6 +5425,7 @@
       "injury": "Shoulder",
       "short_comment": "Goedert (shoulder) has been ruled out for Sunday's contest in Arizona.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T21:37Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5252,6 +5440,7 @@
       "injury": "Smith (glute/elbow) is listed as questionable for Sunday's contest at Arizona.",
       "short_comment": "Smith (glute/elbow) is listed as questionable for Sunday's contest at Arizona.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T21:15Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5266,6 +5455,7 @@
       "injury": "Calf",
       "short_comment": "The NFL and NFLPA have launched an independent review of how the Eagles handled Hurts' blood clot diagnosis, Brooks Kubena, Jonathan Jones and Zach Berman of The Athletic report.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-05T00:32Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5280,6 +5470,7 @@
       "injury": "Ankle",
       "short_comment": "Jones (ankle) is out for Sunday's game against the Cardinals.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T02:22Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5294,6 +5485,7 @@
       "injury": "Foot",
       "short_comment": "Epps (foot) has been ruled out for Sunday's game against the Cardinals.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T01:09Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5308,6 +5500,7 @@
       "injury": "Abdomen",
       "short_comment": "Bigsby (abdomen) is listed as doubtful for Sunday's game at Arizona.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-04T22:05Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5322,6 +5515,7 @@
       "injury": "Quadriceps",
       "short_comment": "Echols (quadriceps) has been ruled out ahead of Sunday's game against the Texans, Teresa Varley of the Steelers' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T02:08Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5336,6 +5530,7 @@
       "injury": "Knee",
       "short_comment": "The Steelers placed Elliott (knee) on injured reserve Thursday.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-03T19:46Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5350,6 +5545,7 @@
       "injury": "Foot",
       "short_comment": "The Steelers placed Harmon (foot) on injured reserve Tuesday, Teresa Varley of the team's official site reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-01T17:40Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5364,6 +5560,7 @@
       "injury": "Knee",
       "short_comment": "Sawyer (knee) has been ruled out ahead of Sunday's game against the Texans, Teresa Varley of the Steelers' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T02:13Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5378,6 +5575,7 @@
       "injury": "Foot",
       "short_comment": "Pittman (foot) practiced fully Friday, but he is listed as questionable for Sunday night's game against the Texans.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T20:49Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5392,6 +5590,7 @@
       "injury": "Illness",
       "short_comment": "Freiermuth (illness) practiced fully Friday, but he is listed as questionable for Sunday night's game against the Texans.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T20:39Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5406,6 +5605,7 @@
       "injury": "Ankle",
       "short_comment": "Lucas (ankle) did not practice Friday, John Boyle of the Seahawks' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:40Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5420,6 +5620,7 @@
       "injury": "Knee",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-03T23:37Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5434,6 +5635,7 @@
       "injury": "Neck",
       "short_comment": "The Seahawks placed Stoll (neck) on injured reserve Thursday, John Boyle of the Seahawks' official site reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-03T20:22Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5448,6 +5650,7 @@
       "injury": "Hip",
       "short_comment": "Kupp (hip) did not participate in Friday's practice, John Boyle of the Seahawks' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:21Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5462,6 +5665,7 @@
       "injury": "Shoulder",
       "short_comment": "Lawrence (shoulder) was a limited participant at practice Thursday, Gregg Bell of Sports Radio 93.3 KJR Seattle reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T01:03Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5476,6 +5680,7 @@
       "injury": "Elbow",
       "short_comment": "Lock is scheduled to have season-ending surgery on his right throwing elbow next week, Adam Schefter of ESPN reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-04T19:38Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5490,6 +5695,7 @@
       "injury": "Knee",
       "short_comment": "Jones (knee) was a limited participant at the Seahawks' practice Thursday, Gregg Bell of Sports Radio 93.3 KJR Seattle reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T00:59Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5504,6 +5710,7 @@
       "injury": "Knee",
       "short_comment": "Price (knee) didn't participate in Friday's practice, John Boyle of the Seahawks' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:17Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5518,6 +5725,7 @@
       "injury": "Toe",
       "short_comment": "Reed (toe) did not participate at practice Thursday, Gregg Bell of Sports Radio 93.3 KJR Seattle reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T00:59Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5532,6 +5740,7 @@
       "injury": "Upper Body",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-03T23:39Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5546,6 +5755,7 @@
       "injury": "Ankle",
       "short_comment": "Nwosu (ankle) was a limited participant at the Seahawks' practice Thursday, Gregg Bell of Sports Radio 93.3 KJR Seattle reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T01:04Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5560,6 +5770,7 @@
       "injury": "Personal",
       "short_comment": "Head coach Kyle Shanahan said Friday that Purdy (ankle) will start Sunday's game at the Giants, Matt Barrows of The Athletic reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T20:55Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5574,6 +5785,7 @@
       "injury": "Ankle",
       "short_comment": "The 49ers are targeting Week 16 against the Chiefs as a return date for Stribling (ankle) from injured reserve, Harrison Rich of the San Francisco Chronicle reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-02T19:36Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5588,6 +5800,7 @@
       "injury": "Neck",
       "short_comment": "Buckner (neck) is listed as questionable for Sunday's game against the Giants, Matt Barrows of The Athletic reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:41Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5602,6 +5815,7 @@
       "injury": "Shoulder",
       "short_comment": "Samuel (shoulder) has been ruled out for Sunday's game against the Giants, Adam Schefter of ESPN reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T21:12Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5616,6 +5830,7 @@
       "injury": "Knee",
       "short_comment": "Puni (knee) is listed as questionable for Sunday's game against the Giants, Matt Barrows of The Athletic reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:39Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5630,6 +5845,7 @@
       "injury": "Ankle",
       "short_comment": "Brock Purdy won't travel with the 49ers ahead of Sunday's game against the Giants for personal reasons, Matt Barrows of The Athletic reports, leaving the team's quarterback situation unclear.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T01:54Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5644,6 +5860,7 @@
       "injury": "Achilles",
       "short_comment": "Evans (Achilles) is listed as questionable for Sunday's game against the Giants, Matt Maiocco of NBC Sports Bay Area reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T20:59Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5658,6 +5875,7 @@
       "injury": "Ankle",
       "short_comment": "Winfield (ankle) has been ruled out for Sunday's game against the Chargers.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T00:23Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5672,6 +5890,7 @@
       "injury": "Hamstring",
       "short_comment": "The Buccaneers placed Morrison (hamstring) on injured reserve Saturday.",
       "practice_status": "IR",
+      "updated_utc": "2026-11-29T00:07Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5686,6 +5905,7 @@
       "injury": "Knee - PCL",
       "short_comment": "McMillan (knee/calf) is listed as questionable for Sunday's game versus the Chargers.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-04T20:38Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5700,6 +5920,7 @@
       "injury": "Knee",
       "short_comment": "Hayes (knee) will not return from injured reserve for Sunday's game against the Chargers, Scott Smith of the Buccaneers' official site reports.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-05T01:46Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5714,6 +5935,7 @@
       "injury": "Shoulder",
       "short_comment": "Gainwell (shoulder) was placed on injured reserve by the Buccaneers on Thursday, Greg Auman of Fox Sports reports.",
       "practice_status": "IR",
+      "updated_utc": "2026-12-02T21:06Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5728,6 +5950,7 @@
       "injury": "Neck",
       "short_comment": "Taylor (neck) is listed as questionable for Sunday's game against the Commanders, Jim Wyatt of the Titans' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:40Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5742,6 +5965,7 @@
       "injury": "Shoulder",
       "short_comment": "Tate (shoulder/neck) is listed as questionable for Sunday's game against the Commanders after returning to a full practice Friday.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-04T21:03Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5756,6 +5980,7 @@
       "injury": "Hamstring",
       "short_comment": "Zavala (hamstring) is out for Sunday's game against the Commanders.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T01:53Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5770,6 +5995,7 @@
       "injury": "Shoulder",
       "short_comment": "Dike is slated to be placed on injured reserve due to a shoulder injury, Turron Davenport of ESPN.com reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T16:44Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5784,6 +6010,7 @@
       "injury": "Biceps",
       "short_comment": "Moore (biceps) has been ruled out ahead of Sunday's game against the Commanders, Jim Wyatt of the Titans' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T01:57Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5798,6 +6025,7 @@
       "injury": "Ankle",
       "short_comment": "Carmona (ankle) has been downgraded to out for Sunday's game against the Jaguars, Jim Wyatt of the Titans' official site reports.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-11-29T01:56Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5812,6 +6040,7 @@
       "injury": "Foot",
       "short_comment": "Slater (foot) is officially listed as out for Sunday's game versus the Commanders, Jim Wyatt of the Titans' official site reports.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-05T02:15Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5826,6 +6055,7 @@
       "injury": "Back",
       "short_comment": "Franklin-Myers (back) is officially listed as questionable for Sunday's game versus the Commanders, Jim Wyatt of the Titans' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T00:40Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5840,6 +6070,7 @@
       "injury": "Knee",
       "short_comment": "questionable",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-01T12:33Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5854,6 +6085,7 @@
       "injury": "Hamstring",
       "short_comment": "Kaho (hamstring) has been ruled out ahead of Sunday's game against the Titans, John Keim of ESPN.com reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T01:51Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5868,6 +6100,7 @@
       "injury": "Ankle",
       "short_comment": "Robertson (ankle) has been ruled out for Sunday's game against the Titans, Nicki Jhabvala of The Athletic reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-04T23:07Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5882,6 +6115,7 @@
       "injury": "Knee - Meniscus",
       "short_comment": "Williams (knee) underwent meniscus surgery Tuesday, Nicki Jhabvala of The Athletic reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-02T17:42Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5896,6 +6130,7 @@
       "injury": "Calf",
       "short_comment": "Brown (calf) is listed as questionable for Sunday's matchup with Tennessee.",
       "practice_status": "IR-R",
+      "updated_utc": "2026-12-04T22:11Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5910,6 +6145,7 @@
       "injury": "Back",
       "short_comment": "Patrick (back) is officially listed as questionable for Sunday's game at Tennessee, Zach Selby of the Commanders' official site reports.",
       "practice_status": "QUESTIONABLE",
+      "updated_utc": "2026-12-05T02:24Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -5924,6 +6160,7 @@
       "injury": "Neck",
       "short_comment": "McCaffrey (neck) has been ruled out ahead of Sunday's game against the Titans, Zach Selby of the Commanders' official site reports.",
       "practice_status": "OUT",
+      "updated_utc": "2026-12-05T01:09Z",
       "source": "espn_live_league_injuries",
       "week": 13,
       "season": 2026
@@ -7704,7 +7941,7 @@
       "team": "KC",
       "position": "RB",
       "status": "Active",
-      "short_comment": "Ott played three snaps on special teams and didn't show up on the box score otherwise during the Chiefs' 17-10 win over the Rams on Thursday."
+      "short_comment": "Ott played three snaps on special teams and didn't show up in the box score otherwise during the Chiefs' 17-10 win over the Rams on Thursday."
     },
     {
       "full_name": "John FitzPatrick",
@@ -9539,7 +9776,8 @@
       "short_comment": "Jefferson played 27 snaps (23 on offense, four on special teams) but did not show up in the box score otherwise during the Commanders' 27-17 win over the Cardinals on Sunday."
     }
   ],
-  "espn_live_inactives_count": 141,
+  "injury_feed_status": "complete",
+  "espn_live_inactives_count": 142,
   "return_from_ir": {
     "Tank Dell": {
       "name": "Tank Dell",
@@ -9849,8 +10087,8 @@
       "matchup": "KC@LAR",
       "espn_event_id": "401873096",
       "kickoff_utc": "2026-12-04T01:15Z",
-      "status": "STATUS_SCHEDULED",
-      "state": "pre",
+      "status": "STATUS_FINAL",
+      "state": "post",
       "venue": "SoFi Stadium",
       "city": "Inglewood",
       "state_loc": "CA",
