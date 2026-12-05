@@ -22,6 +22,6 @@ Both tracks scheduled for December 5, 2026 completed cleanly:
 
 ## Operational Notes
 
-- Raw historical `nflverse` injury CSVs (`data/nflverse/injuries_2018.csv` through `injuries_2023.csv`) and `pbp_2018.csv.gz` are intentionally ignored via `data/nflverse/.gitignore` so multi-megabyte data artifacts stay off git remotes.
+- Raw historical `nflverse` injury CSVs (`data/nflverse/injuries_2018.csv` through `injuries_2023.csv`) are intentionally ignored via `data/nflverse/.gitignore`, while `pbp_2018.csv.gz` resides in local `C:/workspace/gse-lab-20260919/data/` so multi-megabyte data artifacts stay off git remotes.
 - Weather store cloud pins live in `intelligence/weather/requirements-weather.txt`: `icechunk==2.4.1`, `obstore==0.12.1`, `zarr==3.4.2`, `pyproj==3.8.0`, `xarray==2026.7.0`.
 - On Windows hosts where Rust `reqwest`/`rustls` inside `obstore.GCSStore` encounters an `UnknownIssuer` connect error against `storage.googleapis.com`, never disable TLS verification (`allow_invalid_certificates=True` is prohibited); use standard OS-verified TLS (`ssl.create_default_context()`) for metadata verification as documented in `scripts/smoke_test_weather_stores.py`.

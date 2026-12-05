@@ -26,7 +26,7 @@ Evaluation compares pre-backfill runs (`injury_csv_seasons_present = [2024, 2025
 
 - **Out-of-Sample Model Selection:** Gaussian copula wins joint log-score (`0.1011` vs vine `0.1002` vs Student-t `0.0947`) and remains primary.
 - **Tail Dependence & Stack Laws:** Mandatory `1.13x` GPP upper-tail uplift remains enforced (fail-closed unless explicitly opted out via `allowUnupliftedGpp`), alongside flat `0.513` QB-WR1 correlation scaling.
-- **Updated 8x8 Residual Matrix (`scripts/research/expC_copula.py`):** Excluding opponent non-offensive TDs before calculating DK DST PA bonuses (`n_team_games=3790`) yields `min_eig_spd=0.547345` across `QB, RB1, RB2, WR1, WR2, WR3, TE1, DST`, synced into `packages/prediction-engine/src/dfs/stack-copula.ts` with 9-unique-slot `FLEX`-aware lineup generation.
+- **Updated 8x8 Residual Matrix (`scripts/research/expC_copula.py`):** Excluding opponent non-offensive TDs before calculating DK DST PA bonuses (`n_team_games=3790`) yields `min_eig_spd=0.547345` across `QB, WR1, WR2, TE1, RB1, OppWR1, DST, OppDST`, synced into `packages/prediction-engine/src/dfs/stack-copula.ts` with 9-unique-slot `FLEX`-aware lineup generation.
 
 ## 4. Phase 4 Live Cloud Weather Verification (`scripts/smoke_test_weather_stores.py`)
 

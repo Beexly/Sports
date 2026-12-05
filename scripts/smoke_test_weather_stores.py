@@ -8,15 +8,16 @@ public PARDIG-NRT Zarr v3 metadata over verified TLS.
 
 from __future__ import annotations
 
+import http.client
 import json
 import math
 import ssl
 import sys
 import time
-import urllib.request
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import numpy as np
 import pyproj
@@ -165,11 +166,20 @@ def _check_pardig_guard_and_probe() -> dict[str, Any]:
         gcs_detail = str(exc).splitlines()[0]
     gcs_s = round(time.perf_counter() - t0, 3)
 
+    parsed = urlparse(PARDIG_HTTPS_ZARR_JSON)
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise AssertionError(f"Expected https PARDIG URL, got {PARDIG_HTTPS_ZARR_JSON!r}")
+
     t1 = time.perf_counter()
     ctx = ssl.create_default_context()
-    with urllib.request.urlopen(PARDIG_HTTPS_ZARR_JSON, timeout=20, context=ctx) as resp:
+    conn = http.client.HTTPSConnection(parsed.netloc, timeout=20, context=ctx)
+    try:
+        conn.request("GET", parsed.path)
+        resp = conn.getresponse()
         http_status = int(resp.status)
         payload = json.loads(resp.read().decode("utf-8"))
+    finally:
+        conn.close()
     https_s = round(time.perf_counter() - t1, 3)
 
     if http_status != 200 or payload.get("zarr_format") != 3:

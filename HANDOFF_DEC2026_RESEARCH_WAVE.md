@@ -110,8 +110,7 @@ gh pr create --base main --head feat/dec2026-research-sweep-implementation \
   - Added `scripts/smoke_test_weather_stores.py` verifying live AWS Dynamical Icechunk 2.0 reads at Paycor Stadium (`CIN`): HRRR (`2.565s` open / `1.738s` slice, `lcc_diff_m=6.38e-10`), GEFS 35-day 31-member ensemble (`1.98s` open / `1.058s` slice, ordered `p10-p90` wind bands `2.438..4.702` mph), `PardigLeakageError` enforcement, and public PARDIG-NRT Zarr v3 metadata (`HTTP 200`, `zarr_format=3`) over verified TLS.
 - **Full Wave 1 Gate Matrix (All Exit Code 0):**
   - `python scripts/smoke_test_weather_stores.py` -> PASS
-  - `ruff check` (Wave 1 Python modules + `build_nfl_analytics_snapshots.py --ignore E501`) -> PASS
-  - `pytest` (22 passed in `0.64s`) -> PASS
-  - `vitest` (`packages/prediction-engine` 4 files / 13 tests) -> PASS
-  - `tsc --noEmit -p packages/prediction-engine/tsconfig.json` -> PASS
-  - `node scripts/trust-gate.mjs` (`5039` files scanned), `node apps/mobile/scripts/lint-rules.js` (`48` files, `0` violations), `python scripts/guardrails/connected-workflow-dossier-guard.py` -> PASS
+  - `ruff check` (all Wave 1 Python modules, `scripts/ops/build_nfl_analytics_snapshots.py`, `offline_replay`, WS2-WS5 + snapshot tests) -> PASS
+  - `pytest` (`28 passed in ~1.6s`: WS1 streaming hash gate + WS2 weather + WS3 pooled GCACI/Kelly + WS4 GRAPA/resolution + WS5 `non_off_tds` copula + Week 13 snapshots) -> PASS
+  - `vitest` (`20 files / 93 tests`: `packages/prediction-engine/src/weather`, `packages/prediction-engine/src/dfs`, `edge-lab/features`, `kelly-aci-wall`, `stadium-registry`) + `tsc --noEmit -p packages/prediction-engine/tsconfig.json` -> PASS
+  - `node scripts/trust-gate.mjs`, `node apps/mobile/scripts/lint-rules.js` (`48` files, `0` violations), `python scripts/guardrails/connected-workflow-dossier-guard.py` -> PASS

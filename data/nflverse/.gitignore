@@ -18,6 +18,7 @@
 # "never modify", and a directory-scoped file is the narrower, safer mechanism.
 # One commit, reversible, affects nothing else in the tree.
 pbp/
+# Gitignore verified local historical nflverse injury CSVs (downloaded via curl/Invoke-WebRequest)
 injuries_2018.csv
 injuries_2019.csv
 injuries_2020.csv

@@ -1001,6 +1001,9 @@ def main() -> None:
             ),
             "e_process_vs_expB": e_val_1136,
             "e_process_post_recal_vs_pre": e_val_recal_1136,
+            "recalibration_gate_verdict": recalibration_promotion_verdict(
+                decomp_1136["raw_brier"], recal_1136["raw_brier"], e_val_recal_1136
+            ),
         },
         "parity_audit_notes": {
             "is_pre_recalibration": True,

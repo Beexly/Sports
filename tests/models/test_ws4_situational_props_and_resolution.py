@@ -204,3 +204,31 @@ def test_zero_market_wall_injury_delta_ridge_kalman_and_eval_artifact() -> None:
     assert (
         eval_data["metrics_2022_2025_all_non_tie_1136"]["pre_recalibration"]["raw_brier"] < 0.23986
     )
+    assert eval_data["metrics_2022_2025_reg_exact_1087"]["recalibration_gate_verdict"] in {
+        "BYPASSED",
+        "PROMOTED",
+    }
+    assert eval_data["metrics_2022_2025_all_non_tie_1136"]["recalibration_gate_verdict"] in {
+        "BYPASSED",
+        "PROMOTED",
+    }
+
+
+def test_grapa_lambda_and_online_recal_eval_guards() -> None:
+    """Verify causal GRAPA e-process betting fraction bounds and online recalibration gate."""
+    from scripts.ops.run_ws4_walkforward_eval import _apply_online_recal_eval, _grapa_lambda
+
+    assert math.isclose(_grapa_lambda([0.02] * 24), 0.85)
+    assert math.isclose(_grapa_lambda([-0.05] * 30), 0.0)
+    assert math.isclose(_grapa_lambda([0.05] * 30), 0.90)
+    lam_mid = _grapa_lambda([0.02, 0.06] * 15)
+    assert 0.0 < lam_mid <= 0.90
+
+    records = [
+        {"p_home": 0.65 if i % 2 == 0 else 0.35, "h_win_binary": 1 if i % 2 == 0 else 0}
+        for i in range(40)
+    ]
+    recal, e_vs_base, e_recal = _apply_online_recal_eval(records)
+    assert recal["n"] == 40
+    assert e_vs_base > 1.0
+    assert e_recal >= 1e-6
