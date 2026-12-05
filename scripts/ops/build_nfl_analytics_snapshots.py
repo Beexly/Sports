@@ -24,6 +24,15 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from intelligence.context.x_api_situational_feed import load_x_api_situational_pack  # noqa: E402
+from intelligence.models.dec2026_situational_props import (  # noqa: E402
+    compute_qb_missing_weapons_drag,
+    conjugate_beta_binomial_bocpd,
+    eb_shrink_tprr,
+    load_walkforward_params,
+    rb_rush_propensity_softmax,
+    residual_injury_debias,
+    sinkhorn_target_allocation,
+)
 
 TEAM_ALIAS: dict[str, str] = {
     "LA": "LAR",
@@ -112,8 +121,12 @@ def _expand_team_name_aliases(team: str, nn: str) -> set[tuple[str, str]]:
 
 def _extract_injury_and_role_context(
     stage0: dict[str, Any],
-) -> tuple[set[tuple[str, str]], dict[tuple[str, str], dict[str, str]], dict[tuple[str, str], str]]:
-    """Extract blocked OUT/IR/Doubtful player set, metadata, and active role-expansion beat notes."""
+) -> tuple[
+    set[tuple[str, str]],
+    dict[tuple[str, str], dict[str, str]],
+    dict[tuple[str, str], str],
+]:
+    """Extract blocked OUT/IR/Doubtful player set, metadata, and role beat notes."""
     blocked_set: set[tuple[str, str]] = set()
     blocked_info: dict[tuple[str, str], dict[str, str]] = {}
     role_notes: dict[tuple[str, str], str] = {}
@@ -201,13 +214,18 @@ def _build_snap_context(
         last_pct = pcts[-1]
         prior_pct = sum(pcts[:-1]) / len(pcts[:-1]) if len(pcts) > 1 else last_pct
         l4_pct = sum(pcts[-4:]) / len(pcts[-4:])
-        wks_played = {int(d.get("week") or 0) for d in dicts if float(d.get("offense_snaps") or 0) > 0}
+        wks_played = {
+            int(d.get("week") or 0)
+            for d in dicts
+            if float(d.get("offense_snaps") or 0) > 0
+        }
         player_snaps[(tm_norm, nn)] = {
             "last_week": last_wk,
             "last_snap_pct": round(last_pct, 4),
             "prev_snap_pct": round(prior_pct, 4),
             "l4_snap_pct": round(l4_pct, 4),
             "snap_delta": round(last_pct - prior_pct, 4),
+            "weekly_pcts": [round(p, 4) for p in pcts],
             "weeks_played": wks_played,
         }
     return team_last_week, player_snaps
@@ -319,15 +337,17 @@ def _extract_x_api_situational_context(
         low = raw_txt.lower()
         teams = [norm_team(t) for t in (sig.get("teams_mentioned") or []) if norm_team(t)]
 
-        # 1. Verified adverse X weather/wind updates (require real adverse condition, never dry/calm text)
+        # 1. Verified adverse X weather/wind updates (require real condition, never dry)
         is_dry_calm = ("dry" in low or "light wind" in low or "calm" in low) and not any(
             k in low for k in ("rain", "storm", "snow", "wet", "slick", "gust")
         )
         has_adverse_wx = any(
-            k in low for k in ("rain", "storm", "snow", "wet", "slick", "gust", "15+", "15-20", "20 mph")
+            k in low
+            for k in ("rain", "storm", "snow", "wet", "slick", "gust", "15+", "15-20", "20 mph")
         )
         if has_adverse_wx and not is_dry_calm:
-            if "chicago" in low or "jaguars" in low or ("jax" in [t.lower() for t in teams] and "chi" in [t.lower() for t in teams]):
+            tm_low = [t.lower() for t in teams]
+            if "chicago" in low or "jaguars" in low or ("jax" in tm_low and "chi" in tm_low):
                 msg = "91-99% rain forecast with 13-20 mph winds (25 mph gusts) in Chicago"
                 weather_alerts["JAX"] = msg
                 weather_alerts["CHI"] = msg
@@ -383,25 +403,40 @@ def _extract_x_api_situational_context(
         if "bills defense" in low and "bye" in low:
             _add_team_note(
                 "BUF",
-                "BUF post-bye defensive efficiency faced thinned QBs and rain; avoid overfitting raw EPA.",
+                "BUF post-bye D faced thinned QBs and rain; avoid overfitting raw EPA.",
             )
         if "bobby wagner" in low and "lions" in low:
-            _add_team_note("DET", "DET signed LB Bobby Wagner to PS and opened Isiah Pacheco practice window.")
+            _add_team_note(
+                "DET",
+                "DET signed LB Bobby Wagner to PS and opened Isiah Pacheco practice window.",
+            )
         if "tuten" in low and "parker washington" in low and "brenton strange" in low:
             _add_team_note(
                 "JAX",
-                "Beat reports confirm Bhayshul Tuten, Parker Washington, and Brenton Strange all Out.",
+                "Beat reports: Bhayshul Tuten, Parker Washington, and Brenton Strange Out.",
             )
         if "abdul carter" in low and "malik nabers" in low:
-            _add_team_note("NYG", "DNP watch for NYG: Abdul Carter, Malik Nabers, and Cam Skattebo.")
+            _add_team_note(
+                "NYG",
+                "DNP watch for NYG: Abdul Carter, Malik Nabers, and Cam Skattebo.",
+            )
         if "tyler shough" in low and "few weeks" in low:
-            _add_team_note("NO", "Tyler Shough AC joint sprain expected to sideline him multiple weeks.")
+            _add_team_note(
+                "NO",
+                "Tyler Shough AC joint sprain expected to sideline him multiple weeks.",
+            )
         if "rj harvey" in low and "ir" in low:
             _add_team_note("DEN", "Broncos designated RB RJ Harvey to return from IR.")
         if "jeremiyah love" in low and "ir" in low:
-            _add_team_note("ARI", "Cardinals opened RB Jeremiyah Love return-from-IR practice window.")
+            _add_team_note(
+                "ARI",
+                "Cardinals opened RB Jeremiyah Love return-from-IR practice window.",
+            )
         if "sam darnold" in low and "starter" in low:
-            _add_team_note("SEA", "Seattle backup QB moved to IR; Nick Mullens signed off JAX PS, Sam Darnold QB1.")
+            _add_team_note(
+                "SEA",
+                "SEA backup QB on IR; Nick Mullens signed off JAX PS, Sam Darnold QB1.",
+            )
 
     return out
 
@@ -1203,19 +1238,86 @@ def build_props_hit_rates(
     team_vacated = _compute_team_vacated_volume(
         player_logs_by_key, blocked_set, blocked_info, team_last_week, snap_ctx
     )
+    team_ol_out: dict[str, list[dict[str, Any]]] = {}
+    seen_ol_names: set[tuple[str, str]] = set()
+    for (b_tm, b_nn), b_info in blocked_info.items():
+        b_pos = str(b_info.get("pos") or "").strip().upper()
+        canon_nm = norm_name(str(b_info.get("player") or b_nn))
+        if (
+            b_pos in {"T", "OT", "LT", "RT", "G", "LG", "RG", "C", "OL"}
+            and (b_tm, canon_nm) not in seen_ol_names
+        ):
+            seen_ol_names.add((b_tm, canon_nm))
+            st_l = str(b_info.get("status") or "").lower()
+            p_miss = 0.95 if "doubt" in st_l else (0.54 if "q" in st_l else 1.0)
+            team_ol_out.setdefault(b_tm, []).append({"slot": b_pos, "p_miss": p_miss})
 
-    # Precompute active teammate snap weights per team for proportional newly-OUT redistribution
-    team_rec_snap_sum: dict[str, float] = {}
-    team_rb_snap_sum: dict[str, float] = {}
+    # Stage B EB-shrunk TPRR Sinkhorn weights & RB rush softmax per team (zero market inputs)
+    ws4_params = load_walkforward_params()
+    bocpd_cfg = ws4_params["bocpd"]
+    k_0_tprr = float(ws4_params["tprr_eb"]["k_0"])
+    qb_drag_cfg = ws4_params["qb_missing_weapons_drag"]
+    lambda_sat_fit = float(qb_drag_cfg["lambda_sat"])
+    ol_slope_val = qb_drag_cfg.get("ol_delta_p_press_slope")
+    ol_slope_fit = float(ol_slope_val) if isinstance(ol_slope_val, (int, float)) else None
+
+    team_rec_alloc: dict[tuple[str, str], float] = {}
+    team_rb_rush_share: dict[tuple[str, str], float] = {}
+    team_bocpd_snap: dict[tuple[str, str], tuple[float, list[float]]] = {}
+
+    players_by_team: dict[str, list[dict[str, Any]]] = {}
     for (tm_k, nn_k), plog in player_logs_by_key.items():
         if (tm_k, nn_k) in blocked_set:
             continue
-        p_pos = plog["pos"]
-        s_pct = (snap_ctx.get((tm_k, nn_k)) or {}).get("last_snap_pct", 0.35)
-        if p_pos in ("WR", "TE", "RB"):
-            team_rec_snap_sum[tm_k] = team_rec_snap_sum.get(tm_k, 0.0) + max(0.10, s_pct)
-        if p_pos == "RB":
-            team_rb_snap_sum[tm_k] = team_rb_snap_sum.get(tm_k, 0.0) + max(0.10, s_pct)
+        players_by_team.setdefault(tm_k, []).append({"nn": nn_k, **plog})
+
+    for tm_k, plist in players_by_team.items():
+        rec_cands = [p for p in plist if p["pos"] in ("WR", "TE", "RB")]
+        if rec_cands:
+            caps: list[float] = []
+            tprrs: list[float] = []
+            for p in rec_cands:
+                nn_k = p["nn"]
+                s_entry = snap_ctx.get((tm_k, nn_k)) or {}
+                s_hist = [float(x) for x in (s_entry.get("weekly_pcts") or []) if x is not None]
+                if not s_hist:
+                    s_hist = [float(s_entry.get("last_snap_pct", 0.35))]
+                vac_hit = 1 if team_vacated.get(tm_k, {}).get("new_rec_yds", 0.0) > 0 else 0
+                inj_flags = [0] * max(0, len(s_hist) - 1) + [vac_hit]
+                b_snap, b_weights = conjugate_beta_binomial_bocpd(
+                    s_hist,
+                    inj_flags,
+                    beta_0=float(bocpd_cfg["beta_0"]),
+                    beta_1=float(bocpd_cfg["beta_1"]),
+                    beta_2=float(bocpd_cfg["beta_2"]),
+                )
+                team_bocpd_snap[(tm_k, nn_k)] = (b_snap, b_weights)
+                t_sum = sum(
+                    float(r.get("targets") or r.get("receptions") or 0.0)
+                    for r in p["logs"]
+                )
+                r_est = max(10.0, len(p["logs"]) * 28.0 * max(0.10, b_snap))
+                caps.append(max(0.08, b_snap))
+                tprrs.append(eb_shrink_tprr(t_sum, r_est, p["pos"], k_0=k_0_tprr))
+            alloc_shares = sinkhorn_target_allocation(caps, tprrs, 1.0)
+            for p, sh in zip(rec_cands, alloc_shares, strict=False):
+                team_rec_alloc[(tm_k, p["nn"])] = sh
+
+        rb_cands = [p for p in plist if p["pos"] == "RB"]
+        if rb_cands:
+            ed_scores: list[float] = []
+            gl_scores: list[float] = []
+            for p in rb_cands:
+                car_sum = sum(float(r.get("carries") or 0.0) for r in p["logs"])
+                td_sum = sum(float(r.get("rushing_tds") or 0.0) for r in p["logs"])
+                n_logs = max(1, len(p["logs"]))
+                car_avg = car_sum / n_logs
+                td_avg = td_sum / n_logs
+                ed_scores.append(math.log1p(max(0.0, car_avg)))
+                gl_scores.append(math.log1p(max(0.0, td_avg * 6.0)))
+            rb_shares = rb_rush_propensity_softmax(ed_scores, gl_scores)
+            for p, sh in zip(rb_cands, rb_shares, strict=False):
+                team_rb_rush_share[(tm_k, p["nn"])] = sh
 
     seen_props: dict[tuple[str, str, str], dict[str, Any]] = {}
     for g in games_by_matchup.values():
@@ -1232,7 +1334,11 @@ def build_props_hit_rates(
             nn = norm_name(aname)
             if not nn:
                 continue
-            team_matches = [player_logs_by_key[(gt, nn)] for gt in sorted(g_teams) if (gt, nn) in player_logs_by_key]
+            team_matches = [
+                player_logs_by_key[(gt, nn)]
+                for gt in sorted(g_teams)
+                if (gt, nn) in player_logs_by_key
+            ]
             if len(team_matches) == 1:
                 plog_chk = team_matches[0]
             else:
@@ -1295,35 +1401,62 @@ def build_props_hit_rates(
 
         td_rk = pos_td_ranks.get((ctx["opp"], pos), {"season": 16})["season"]
         dvp_adj = 1.0 + ((td_rk - 16.5) / 15.5) * 0.08
-        vegas_adj = (float(ctx["impliedTotal"]) / 22.5) if ctx["impliedTotal"] else 1.0
 
-        # Capture already-missing teammates via W12 breakout recency weighting (no double-counting);
-        # add incremental newly-OUT teammate vacated share proportionally by active snap share.
-        if pos in ("WR", "TE", "RB") and (role_expanded or vac.get("old_weapons_names")) and last_val > l5_avg:
+        # Residual Injury Debiasing: prior-out volume stays baked into recent logs,
+        # while newly-OUT teammate volume redistributes via Stage B Sinkhorn / RB softmax.
+        if (
+            pos in ("WR", "TE", "RB")
+            and (role_expanded or vac.get("old_weapons_names"))
+            and last_val > l5_avg
+        ):
             base_val = 0.20 * season_avg + 0.35 * l5_avg + 0.45 * last_val
         else:
             base_val = 0.45 * season_avg + 0.55 * l5_avg
 
         vacated_boost = 0.0
         if col in ("receptions", "receiving_yards") and pos in ("WR", "TE", "RB"):
-            denom = max(0.35, team_rec_snap_sum.get(team, 1.0))
-            snap_share = max(0.10, last_snap) / denom
-            new_pool = vac.get("new_receptions", 0.0) if col == "receptions" else vac.get("new_rec_yds", 0.0)
-            vacated_boost = min(max(base_val * 0.35, 1.2 if col == "receptions" else 12.0), new_pool * snap_share * 0.70)
+            sinkhorn_share = team_rec_alloc.get((team, nn), 0.15)
+            is_rec = col == "receptions"
+            new_pool = vac.get("new_receptions", 0.0) if is_rec else vac.get("new_rec_yds", 0.0)
+            old_pool = vac.get("old_receptions", 0.0) if is_rec else vac.get("old_rec_yds", 0.0)
+            _, b_weights = team_bocpd_snap.get((team, nn), (last_snap, [0.6, 0.25, 0.15]))
+            inc_delta = new_pool * sinkhorn_share * 0.75
+            old_delta = old_pool * sinkhorn_share * 0.50
+            debiased = residual_injury_debias(
+                vals[-min(len(vals), 3) :],
+                [old_delta] * min(len(vals), 3),
+                b_weights,
+                old_delta + inc_delta,
+            )
+            cap = max(base_val * 0.35, 1.2 if is_rec else 12.0)
+            raw_boost = debiased - base_val if debiased > base_val else inc_delta
+            vacated_boost = max(0.0, min(cap, raw_boost))
         elif col in ("rushing_yards", "carries") and pos == "RB":
-            denom = max(0.35, team_rb_snap_sum.get(team, 1.0))
-            snap_share = max(0.10, last_snap) / denom
-            new_pool = vac.get("new_carries", 0.0) if col == "carries" else vac.get("new_rush_yds", 0.0)
-            vacated_boost = min(max(base_val * 0.35, 3.0 if col == "carries" else 18.0), new_pool * snap_share * 0.70)
+            rush_share = team_rb_rush_share.get((team, nn), 0.45)
+            is_car = col == "carries"
+            new_pool = vac.get("new_carries", 0.0) if is_car else vac.get("new_rush_yds", 0.0)
+            cap = max(base_val * 0.35, 3.0 if is_car else 18.0)
+            vacated_boost = min(cap, new_pool * rush_share * 0.70)
 
         qb_drag = 0.0
-        if pos == "QB" and col in ("passing_yards", "passing_tds", "attempts") and vac.get("new_rec_yds", 0.0) > 0:
+        ol_out = team_ol_out.get(team, [])
+        if pos == "QB" and col in ("passing_yards", "passing_tds", "attempts") and (
+            vac.get("new_rec_yds", 0.0) > 0 or ol_out
+        ):
             team_py = max(180.0, team_pass_yds_avg.get(team, 220.0))
-            qb_drag = min(0.15, (vac["new_rec_yds"] / team_py) * 0.32)
+            w_vac_skill = min(0.85, vac.get("new_rec_yds", 0.0) / team_py)
+            qb_drag = float(
+                compute_qb_missing_weapons_drag(
+                    vacated_skill_share=w_vac_skill,
+                    lambda_sat=lambda_sat_fit,
+                    ol_out_slots=ol_out,
+                    ol_delta_p_press_slope=ol_slope_fit,
+                    allow_unverified_ol_zero=True,
+                )["pass_yds_drag_frac"]
+            )
 
-        model_proj = (base_val * (1.0 - qb_drag) + vacated_boost) * (
-            0.5 + 0.3 * dvp_adj + 0.2 * vegas_adj
-        )
+        # Pure football model projection: ZERO sportsbook/market impliedTotal inputs
+        model_proj = (base_val * (1.0 - qb_drag) + vacated_boost) * (0.55 + 0.45 * dvp_adj)
 
         diff_pct = ((model_proj - line) / max(line, 1.0)) * 100.0
         side = "OVER" if diff_pct >= 0 else "UNDER"
@@ -1374,7 +1507,10 @@ def build_props_hit_rates(
 
         has_role_expansion_evidence = role_expanded or (
             vacated_boost > 0.0
-            and (snap_delta >= 0.08 or (last_snap >= 0.35 and (bool(weapons_out) or last_val > season_avg)))
+            and (
+                snap_delta >= 0.08
+                or (last_snap >= 0.35 and (bool(weapons_out) or last_val > season_avg))
+            )
         )
         if side == "UNDER" and has_role_expansion_evidence:
             ev_pct = min(ev_pct, 0.0)
@@ -1382,7 +1518,9 @@ def build_props_hit_rates(
             role_shift_badge = "ROLE_EXPANDED"
             parts = []
             if s_info:
-                parts.append(f"Snap share: {round(last_snap * 100)}% ({round(snap_delta * 100):+d} percentage points).")
+                snap_pt = round(last_snap * 100)
+                delta_pt = round(snap_delta * 100)
+                parts.append(f"Snap share: {snap_pt}% ({delta_pt:+d} percentage points).")
             if weapons_out:
                 parts.append(f"Missing teammates: {', '.join(weapons_out[:3])}.")
             situational_note = " ".join(parts) or "Expanded offensive role blocks UNDER edge."
@@ -1390,15 +1528,21 @@ def build_props_hit_rates(
             ev_pct = min(ev_pct, 0.0)
             conf = min(conf, 54)
             role_shift_badge = "STALE_UNDER_TRAP"
-            situational_note = f"Cleared {line:g} last week ({last_val:g}); season avg UNDER capped."
+            situational_note = (
+                f"Cleared {line:g} last week ({last_val:g}); season avg UNDER capped."
+            )
         elif role_expanded and pos in ("WR", "TE", "RB"):
             role_shift_badge = "ROLE_EXPANDED"
             parts = []
             if s_info:
-                parts.append(f"Snap share: {round(last_snap * 100)}% ({round(snap_delta * 100):+d} percentage points).")
+                snap_pt = round(last_snap * 100)
+                delta_pt = round(snap_delta * 100)
+                parts.append(f"Snap share: {snap_pt}% ({delta_pt:+d} percentage points).")
             if weapons_out:
                 parts.append(f"Out teammates: {', '.join(weapons_out[:3])}.")
-            situational_note = " ".join(parts) or "Role expansion factored from live depth and injury notes."
+            situational_note = (
+                " ".join(parts) or "Role expansion factored from live depth and injury notes."
+            )
         elif pos == "QB" and col in ("passing_yards", "passing_tds", "attempts") and (
             len(weapons_out) >= 2 or qb_drag >= 0.08
         ):
@@ -1407,14 +1551,23 @@ def build_props_hit_rates(
                 ev_pct = min(ev_pct, 0.0)
                 conf = min(conf, 54)
                 extra_wx = f" {wx_alert}." if wx_alert else ""
+                w_str = ", ".join(weapons_out[:3])
                 situational_note = (
-                    f"Missing {', '.join(weapons_out[:3])}; market dropped {abs(line_move):.1f} yds.{extra_wx}"
+                    f"Missing {w_str}; market dropped {abs(line_move):.1f} yds.{extra_wx}"
                 )
             else:
+                w_str = ", ".join(weapons_out[:3])
+                drag_pt = round(qb_drag * 100)
                 situational_note = (
-                    f"Missing {', '.join(weapons_out[:3])}; -{round(qb_drag * 100)}% pass-catchers drag applied."
+                    f"Missing {w_str}; -{drag_pt}% pass-catchers drag applied."
                 )
-        elif wx_alert and pos == "QB" and col == "passing_yards" and side == "OVER" and line_move <= -10.0:
+        elif (
+            wx_alert
+            and pos == "QB"
+            and col == "passing_yards"
+            and side == "OVER"
+            and line_move <= -10.0
+        ):
             ev_pct = min(ev_pct, 0.0)
             conf = min(conf, 54)
             role_shift_badge = "WEATHER_WIND_SHOCK"
