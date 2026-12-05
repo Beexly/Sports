@@ -58,6 +58,9 @@ describe("Wave 3 NFL Analytics 6-Tab Ecosystem", () => {
     const board = screen.getByTestId("props-hit-rate-board");
     expect(board).toBeTruthy();
     expect(board.querySelectorAll("svg").length).toBeGreaterThan(0);
+    const propSlots = board.querySelectorAll('[data-affiliate-slot="prop-odds-pill"]');
+    expect(propSlots.length).toBeGreaterThan(10);
+    expect(board.querySelectorAll('a[href^="/go/"]').length).toBe(0);
     const rows = screen.getAllByTestId("props-hit-rate-row");
     expect(rows.length).toBeGreaterThan(10);
 

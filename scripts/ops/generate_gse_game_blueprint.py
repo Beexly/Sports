@@ -9,6 +9,7 @@ import html
 import io
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -16,6 +17,7 @@ import urllib.error
 import urllib.request
 import zipfile
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -24,14 +26,73 @@ import nflreadpy as nrp
 import numpy as np
 import polars as pl
 
-ML_SERVICE = Path(r"C:\Users\Garrett\gse-ml-service")
-if str(ML_SERVICE) not in sys.path:
+WT = Path(__file__).resolve().parents[2]
+ARCHIVE2_ZIP = (
+    Path(os.environ["GSE_ARCHIVE2_ZIP"])
+    if os.environ.get("GSE_ARCHIVE2_ZIP")
+    else Path.home() / "Downloads" / "archive (2).zip"
+)
+ML_SERVICE = Path(os.environ.get("GSE_ML_SERVICE_DIR", str(WT.parent / "gse-ml-service")))
+if ML_SERVICE.is_dir() and str(ML_SERVICE) not in sys.path:
     sys.path.insert(0, str(ML_SERVICE))
 
-from app.weather.open_meteo_stadium_ensemble import NFL_STADIUMS
 
-WT = Path(r"C:\Users\Garrett\Sports-worktrees\antigravity-full-rollout-2026-12-01")
-ARCHIVE2_ZIP = Path(r"C:\Users\Garrett\Downloads\archive (2).zip")
+@dataclass(frozen=True)
+class _FallbackStadiumSpec:
+    team: str
+    stadium: str
+    lat: float
+    lon: float
+    roof: str
+
+    @property
+    def is_dome(self) -> bool:
+        return self.roof == "dome"
+
+
+def _build_fallback_stadiums() -> dict[str, _FallbackStadiumSpec]:
+    rows: tuple[tuple[str, str, float, float, str], ...] = (
+        ("ARI", "State Farm Stadium", 33.5276, -112.2626, "retractable"),
+        ("ATL", "Mercedes-Benz Stadium", 33.7554, -84.4008, "retractable"),
+        ("BAL", "M&T Bank Stadium", 39.2780, -76.6227, "outdoors"),
+        ("BUF", "Highmark Stadium", 42.7738, -78.7870, "outdoors"),
+        ("CAR", "Bank of America Stadium", 35.2258, -80.8528, "outdoors"),
+        ("CHI", "Soldier Field", 41.8623, -87.6167, "outdoors"),
+        ("CIN", "Paycor Stadium", 39.0954, -84.5160, "outdoors"),
+        ("CLE", "Huntington Bank Field", 41.5061, -81.6995, "outdoors"),
+        ("DAL", "AT&T Stadium", 32.7473, -97.0945, "retractable"),
+        ("DEN", "Empower Field", 39.7439, -105.0200, "outdoors"),
+        ("DET", "Ford Field", 42.3400, -83.0456, "dome"),
+        ("GB", "Lambeau Field", 44.5013, -88.0622, "outdoors"),
+        ("HOU", "NRG Stadium", 29.6847, -95.4107, "retractable"),
+        ("IND", "Lucas Oil Stadium", 39.7601, -86.1639, "retractable"),
+        ("JAX", "EverBank Stadium", 30.3239, -81.6373, "outdoors"),
+        ("KC", "Arrowhead Stadium", 39.0489, -94.4839, "outdoors"),
+        ("LA", "SoFi Stadium", 33.9535, -118.3392, "dome"),
+        ("LAR", "SoFi Stadium", 33.9535, -118.3392, "dome"),
+        ("LAC", "SoFi Stadium", 33.9535, -118.3392, "dome"),
+        ("LV", "Allegiant Stadium", 36.0909, -115.1833, "dome"),
+        ("MIA", "Hard Rock Stadium", 25.9580, -80.2389, "outdoors"),
+        ("MIN", "U.S. Bank Stadium", 44.9736, -93.2575, "dome"),
+        ("NE", "Gillette Stadium", 42.0909, -71.2643, "outdoors"),
+        ("NO", "Caesars Superdome", 29.9511, -90.0812, "dome"),
+        ("NYG", "MetLife Stadium", 40.8135, -74.0745, "outdoors"),
+        ("NYJ", "MetLife Stadium", 40.8135, -74.0745, "outdoors"),
+        ("PHI", "Lincoln Financial Field", 39.9008, -75.1675, "outdoors"),
+        ("PIT", "Acrisure Stadium", 40.4468, -80.0158, "outdoors"),
+        ("SEA", "Lumen Field", 47.5952, -122.3316, "outdoors"),
+        ("SF", "Levi's Stadium", 37.4033, -121.9694, "outdoors"),
+        ("TB", "Raymond James Stadium", 27.9759, -82.5033, "outdoors"),
+        ("TEN", "Nissan Stadium", 36.1665, -86.7713, "outdoors"),
+        ("WAS", "Northwest Stadium", 38.9077, -76.8645, "outdoors"),
+    )
+    return {t: _FallbackStadiumSpec(t, s, lat, lon, roof) for t, s, lat, lon, roof in rows}
+
+
+try:
+    from app.weather.open_meteo_stadium_ensemble import NFL_STADIUMS
+except ImportError:
+    NFL_STADIUMS = _build_fallback_stadiums()
 
 CLINICAL_BAN_RE = re.compile(
     r"\b(?:concussion|subconcussive|head impact|tbi|traumatic brain|cte|fda 21 cfr|866\.5830|sepsis|hospital|clinical)\b",

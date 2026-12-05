@@ -467,7 +467,7 @@ export const WEEK13_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "Miami Dolphins (45/100 offense) at Denver Broncos (63/100 offense) under Outdoor conditions (34.5F, 4.0 mph wind)."
     },
     "schemeMatchup": {
-      "coverageShell": "Expected QB pairing: Tua Tagovailoa at Bo Nix. Venue weather: Outdoor conditions (34.5F, 4.0 mph wind).",
+      "coverageShell": "Expected QB pairing: Kyle McCord at Bo Nix. Venue weather: Outdoor conditions (34.5F, 4.0 mph wind).",
       "blitzRateVsPressureToSack": "Defense grades: MIA 52/100 vs DEN 71/100 with 18 MIA and 18 DEN roster designations monitored.",
       "personnelTendencies": "Active skill availability and trench health tracked live ahead of Sunday kickoff.",
       "coachingEdge": "Tempo profile: grind pace. All pregame checks prioritize verified healthy depth.",
@@ -531,7 +531,7 @@ export const WEEK13_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "Philadelphia Eagles (47/100 offense) at Arizona Cardinals (52/100 offense) under Outdoor conditions (62.7F, 2.8 mph wind)."
     },
     "schemeMatchup": {
-      "coverageShell": "Expected QB pairing: Tanner McKee at Kyler Murray. Venue weather: Outdoor conditions (62.7F, 2.8 mph wind).",
+      "coverageShell": "Expected QB pairing: Joe Milton III at Kedon Slovis. Venue weather: Outdoor conditions (62.7F, 2.8 mph wind).",
       "blitzRateVsPressureToSack": "Defense grades: PHI 49/100 vs ARI 45/100 with 18 PHI and 18 ARI roster designations monitored.",
       "personnelTendencies": "Active skill availability and trench health tracked live ahead of Sunday kickoff.",
       "coachingEdge": "Tempo profile: balanced pace. All pregame checks prioritize verified healthy depth.",
@@ -659,7 +659,7 @@ export const WEEK13_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "Carolina Panthers (81/100 offense) at Minnesota Vikings (49/100 offense) under Indoor climate-controlled venue (70F, calm)."
     },
     "schemeMatchup": {
-      "coverageShell": "Expected QB pairing: Bryce Young at Sam Darnold. Venue weather: Indoor climate-controlled venue (70F, calm).",
+      "coverageShell": "Expected QB pairing: Bryce Young at Kirk Cousins. Venue weather: Indoor climate-controlled venue (70F, calm).",
       "blitzRateVsPressureToSack": "Defense grades: CAR 66/100 vs MIN 90/100 with 18 CAR and 18 MIN roster designations monitored.",
       "personnelTendencies": "Active skill availability and trench health tracked live ahead of Sunday kickoff.",
       "coachingEdge": "Tempo profile: balanced pace. All pregame checks prioritize verified healthy depth.",
@@ -723,7 +723,7 @@ export const WEEK13_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "Houston Texans (80/100 offense) at Pittsburgh Steelers (61/100 offense) under Outdoor conditions (61.1F, 12.9 mph wind)."
     },
     "schemeMatchup": {
-      "coverageShell": "Expected QB pairing: C.J. Stroud at Aaron Rodgers. Venue weather: Outdoor conditions (61.1F, 12.9 mph wind).",
+      "coverageShell": "Expected QB pairing: C.J. Stroud at Mason Rudolph. Venue weather: Outdoor conditions (61.1F, 12.9 mph wind).",
       "blitzRateVsPressureToSack": "Defense grades: HOU 73/100 vs PIT 86/100 with 18 HOU and 18 PIT roster designations monitored.",
       "personnelTendencies": "Active skill availability and trench health tracked live ahead of Sunday kickoff.",
       "coachingEdge": "Tempo profile: grind pace. All pregame checks prioritize verified healthy depth.",
@@ -787,7 +787,7 @@ export const WEEK13_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "notes": "Dallas Cowboys (90/100 offense) at Seattle Seahawks (64/100 offense) under Outdoor conditions (47.7F, 6.9 mph wind)."
     },
     "schemeMatchup": {
-      "coverageShell": "Expected QB pairing: Dak Prescott at Geno Smith. Venue weather: Outdoor conditions (47.7F, 6.9 mph wind).",
+      "coverageShell": "Expected QB pairing: Dak Prescott at Sam Darnold. Venue weather: Outdoor conditions (47.7F, 6.9 mph wind).",
       "blitzRateVsPressureToSack": "Defense grades: DAL 44/100 vs SEA 88/100 with 18 DAL and 18 SEA roster designations monitored.",
       "personnelTendencies": "Active skill availability and trench health tracked live ahead of Monday kickoff.",
       "coachingEdge": "Tempo profile: grind pace. All pregame checks prioritize verified healthy depth.",

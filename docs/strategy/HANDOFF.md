@@ -14,12 +14,12 @@ next role must do.
 
 ---
 
-## 2026-12-05 (UTC) -- Matchup Hubs CI Remediation & Wave 4 Follow-on Queued
+## 2026-12-05 (UTC) -- Matchup Hubs CI Remediation & Track E Affiliate/QB/Blueprint Fixes
 
-- **What changed**: Cleared Codacy `dangerouslySetInnerHTML`, helpline literal, hardcoded percentage copy, and CodeRabbit findings on PR #1365 (`apps/web/app/nfl/matchups/[slug]/page.tsx`, `popular-bonuses-card.tsx`, `matchup-trends-accordion.tsx`, `scripts/ops/build_matchup_hubs.py`). Queued Wave 4 QB Stage-0 parity, blueprint cross-platform fixes, and Confidence-Tier Calibration Lock PRs alongside open PR #1359 for Motif review.
-- **Proven**: `pytest tests/unit/test_build_matchup_hubs.py` (`7 passed`), `ruff check` (`0`), `vitest` (`6 files / 462 tests`), `eslint --max-warnings=0`, `next build`, `tsc --noEmit`, and `trust-gate.mjs` (`5020` files) all passed locally; NBA `nba_daily_2026-12-04_v1` DK salary packet persisted to Neon before tipoff; PRs #1364, #1362, and #1365 merged to `origin/main`.
-- **Not proven / gaps**: PR #1359 Motif review, Track E (#1367), and Confidence-Tier Calibration Lock PR integration still pending.
-- **Next role**: Complete remote CI merges for PR #1366, Track E (#1367), and Confidence-Tier Calibration Lock; leave PR #1359 open for Motif review.
+- **What changed**: Cleared Codacy `dangerouslySetInnerHTML`, helpline literal, hardcoded percentage copy, and CodeRabbit findings on PR #1365 (`apps/web/app/nfl/matchups/[slug]/page.tsx`, `popular-bonuses-card.tsx`, `matchup-trends-accordion.tsx`, `scripts/ops/build_matchup_hubs.py`). Shipped Track E (`feat/affiliate-slots-and-w13-qb-blueprint-fixes-2026-12-04`): wired dark `<AffiliateOddsButton isPartnerActive={false} ... />` onto `TdBoard` (`td-odds-pill`) and `PropsHitRateBoard` (`prop-odds-pill`), synced all 13 `WEEK13_SUNDAY_COACH_WRITEUPS` QB pairings to `data/nflverse/stage0_truth_s2026_w13.json` `confirmed_qb1` (+ `week13-writeups-stage0-qb-parity.test.ts`), and made `scripts/ops/generate_gse_game_blueprint.py` cross-platform Linux CI safe (`WT` via `__file__`, env overrides, `ImportError` stadium fallback + `test_generate_gse_game_blueprint_portability.py`). Queued Track D Confidence-Tier Calibration Lock PR alongside open PR #1359 for Motif review.
+- **Proven**: Track E verified with `pytest tests/unit/test_generate_gse_game_blueprint_portability.py` (`2 passed`), `ruff check` (`0`), `vitest` (`8 files / 469 tests`), `eslint --max-warnings=0`, `next build`, `tsc --noEmit`, `trust-gate.mjs` (`5021` files), and `connected-workflow-dossier-guard.py` (`PASS`). NBA `nba_daily_2026-12-04_v1` DK salary packet persisted to Neon before tipoff; PRs #1364, #1362, #1365, and #1366 merged to `origin/main`.
+- **Not proven / gaps**: PR #1367 rebased CI re-run, Track D Confidence-Tier Calibration Lock PR integration, and PR #1359 Motif review still pending.
+- **Next role**: Merge PR #1367 on CI green, ship Track D keeping `/record` and `/calibration` unmounted publicly for 360 use only, run Track F live verification, and leave PR #1359 open for Motif review.
 
 ---
 

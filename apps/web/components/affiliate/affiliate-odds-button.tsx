@@ -15,6 +15,11 @@ export interface AffiliateOddsButtonProps {
   readonly bonusText?: string | null;
   readonly gameSlug?: string;
   readonly className?: string;
+  readonly affiliateSlot?: string;
+  readonly affiliateMarket?: string;
+  readonly affiliatePlayer?: string;
+  readonly affiliateOdds?: string | number;
+  readonly title?: string;
 }
 
 export function AffiliateOddsButton({
@@ -29,6 +34,11 @@ export function AffiliateOddsButton({
   bonusText = null,
   gameSlug,
   className = "",
+  affiliateSlot,
+  affiliateMarket,
+  affiliatePlayer,
+  affiliateOdds,
+  title,
 }: AffiliateOddsButtonProps): JSX.Element {
   const disclosureId = useId();
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -51,14 +61,23 @@ export function AffiliateOddsButton({
     .filter(Boolean)
     .join(" ");
 
+  const dataAttrs = {
+    ...(affiliateSlot ? { "data-affiliate-slot": affiliateSlot } : {}),
+    ...(affiliateMarket !== undefined ? { "data-affiliate-market": affiliateMarket } : {}),
+    ...(affiliatePlayer !== undefined ? { "data-affiliate-player": affiliatePlayer } : {}),
+    ...(affiliateOdds !== undefined ? { "data-affiliate-odds": String(affiliateOdds) } : {}),
+  };
+
   if (!isPartnerActive) {
     return (
       <button
         type="button"
         onClick={() => onSelect?.()}
         aria-pressed={isSelected}
+        title={title}
         className={baseClass}
         data-testid={`odds-pill-${bookSlug}-${marketType.toLowerCase().replace(/\s+/g, "-")}`}
+        {...dataAttrs}
       >
         <span className="text-[11px] text-ion-2">{bookName}</span>
         <span className="font-semibold tabular-nums text-ion-white">{label}</span>
@@ -93,7 +112,9 @@ export function AffiliateOddsButton({
           type="button"
           onClick={() => onSelect?.()}
           aria-pressed={isSelected}
+          title={title}
           className={baseClass}
+          {...dataAttrs}
         >
           <span className="text-[11px] text-ion-2">{bookName}</span>
           <span className="font-semibold tabular-nums text-ion-white">{label}</span>
