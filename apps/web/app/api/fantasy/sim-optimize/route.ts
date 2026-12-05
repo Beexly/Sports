@@ -7,11 +7,11 @@
  * or user-uploaded custom CSV slates. Zero DB wakeups (Neon sleep-window safe).
  */
 
-import { NextResponse } from "next/server";
+import type { NextResponse } from "next/server";
 import { z } from "zod";
 import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
-import { clientIp, consumeRateLimit } from "@/lib/api/rate-limit";
-import { getViewerEntitlements } from "@/lib/pricing/tier-access";
+import { requireFantasyApiRateLimited } from "@/lib/api-entitlement";
+import { jsonNoStore } from "@/lib/api/no-store";
 import { SALARY_CAP, type DfsPlayer, type DfsPos } from "@/lib/fantasy/dfs-slate";
 import { optimizeExact } from "@/lib/fantasy/dfs-exact";
 import { mulberry32, simulateLineups } from "@/lib/fantasy/dfs-correlation";
@@ -176,8 +176,11 @@ function buildStackSummary(slots: readonly SimOptimizedSlot[]): string {
   const bringBacks = slots.filter(
     (s) => s.team === qb.opp && (s.pos === "RB" || s.pos === "WR" || s.pos === "TE"),
   );
-  const matePart = mates.length > 0 ? mates.map((m) => m.name.split(" ").pop()).join("+") : "naked";
+  const matePart = mates.map((m) => m.name.split(" ").pop()).join("+");
   const bbPart = bringBacks.length > 0 ? ` <- ${bringBacks[0]!.name.split(" ").pop()}` : "";
+  if (mates.length === 0) {
+    return `${qb.name} (${qb.team}) | Solo QB${bbPart}`;
+  }
   return `${qb.name} (${qb.team}) + ${matePart}${bbPart}`;
 }
 
@@ -365,11 +368,22 @@ function buildClassicCandidate(
 }
 
 export async function POST(request: Request): Promise<NextResponse> {
-  const rl = consumeRateLimit("fantasy-sim-optimize", clientIp(request), 30, 60_000);
-  if (!rl.ok) {
-    return NextResponse.json(
-      { error: "Rate limit exceeded. Retry shortly." },
-      { status: 429, headers: { "retry-after": String(rl.retryAfterSec) } },
+  const denied = await requireFantasyApiRateLimited("fantasy/sim-optimize");
+  if (denied) {
+    const deniedBody = await denied.json().catch(() => ({
+      error: "Members-only DFS optimizer. Sign in or upgrade to build lineups.",
+    }));
+    const retryAfter = denied.headers.get("Retry-After");
+    return jsonNoStore(
+      {
+        ...deniedBody,
+        ok: false,
+        upgradeUrl: "/packages",
+      },
+      {
+        status: denied.status,
+        headers: retryAfter ? { "Retry-After": retryAfter } : undefined,
+      },
     );
   }
 
@@ -377,20 +391,19 @@ export async function POST(request: Request): Promise<NextResponse> {
   try {
     bodyRaw = await request.json();
   } catch {
-    return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
+    return jsonNoStore({ error: "Invalid JSON payload" }, { status: 400 });
   }
 
   const parsed = RequestSchema.safeParse(bodyRaw);
   if (!parsed.success) {
-    return NextResponse.json(
+    return jsonNoStore(
       { error: "Invalid optimizer configuration", details: parsed.error.flatten() },
       { status: 400 },
     );
   }
 
   const req = parsed.data;
-  const viewer = await getViewerEntitlements();
-  const maxAllowed = viewer.canUseFantasyFull ? 150 : 20;
+  const maxAllowed = 150;
   const targetCount = Math.min(req.numLineups, maxAllowed);
 
   const slateMeta = activeDkPoolData.slates.find((s) => s.draftGroupId === req.draftGroupId);
@@ -484,7 +497,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   if (activePool.length < (inferredMode === "showdown" ? 6 : 9)) {
-    return NextResponse.json(
+    return jsonNoStore(
       { error: "Not enough active eligible players in the selected slate." },
       { status: 422 },
     );
@@ -503,7 +516,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     }));
     const sdRes = bestShowdownLineups(sdPlayers, Math.min(targetCount, 25));
     if (sdRes.lineups.length === 0) {
-      return NextResponse.json(
+      return jsonNoStore(
         { error: sdRes.reason ?? "No feasible Showdown lineups found." },
         { status: 422 },
       );
@@ -584,11 +597,11 @@ export async function POST(request: Request): Promise<NextResponse> {
       }
     }
 
-    return NextResponse.json({
+    return jsonNoStore({
       ok: true,
       mode: "showdown",
       draftGroupId: req.draftGroupId,
-      entitled: viewer.canUseFantasyFull,
+      entitled: true,
       maxAllowed,
       requested: req.numLineups,
       generated: outLineups.length,
@@ -710,7 +723,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   if (rawLineups.length === 0) {
-    return NextResponse.json(
+    return jsonNoStore(
       { error: "No feasible Classic lineups satisfy the current pins, exclusions, and cap filters." },
       { status: 422 },
     );
@@ -798,11 +811,11 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
   }
 
-  return NextResponse.json({
+  return jsonNoStore({
     ok: true,
     mode: "classic",
     draftGroupId: req.draftGroupId,
-    entitled: viewer.canUseFantasyFull,
+    entitled: true,
     maxAllowed,
     requested: req.numLineups,
     generated: renumbered.length,

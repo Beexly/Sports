@@ -5,6 +5,7 @@ import { buildDkUploadCsv } from "@/lib/fantasy/dk-csv-export";
 import type { DfsCommandPlayer, PlayerAdjustment } from "@/components/fantasy/dfs-pool-grid";
 import { SALARY_CAP, type DfsPos } from "@/lib/fantasy/dfs-slate";
 import { optimizeDfsV2Portfolio } from "@/lib/fantasy/dfs-v2-client";
+import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 
 export interface SimDrawerSlot {
   readonly slot: string;
@@ -448,7 +449,7 @@ export function DfsSimOptimizerDrawer({
                   onClick={() => setActiveTab(tab.id)}
                   className={`rounded border px-3 py-1.5 font-mono text-xs font-semibold ${
                     activeTab === tab.id
-                      ? "border-orbital-cyan bg-orbital-cyan text-obsidian"
+                      ? "border-signal bg-signal text-signal-ink"
                       : "border-mineral bg-carbon text-ion-1 hover:text-ion-white"
                   }`}
                 >
@@ -493,19 +494,19 @@ export function DfsSimOptimizerDrawer({
                       <span className="text-ion-white">{lu.totalProj.toFixed(1)}</span>
                     </div>
                     <div>
-                      <span className="block text-[9px] text-ion-2">CEIL EV</span>
-                      <span className="text-orbital-cyan">{lu.ceilEV.toFixed(1)}</span>
+                      <span className="block text-[9px] text-ion-2">UPSIDE</span>
+                      <span className="text-signal-soft">{lu.ceilEV.toFixed(1)}</span>
                     </div>
                     <div>
-                      <span className="block text-[9px] text-ion-2">OWN SUM</span>
+                      <span className="block text-[9px] text-ion-2">TOTAL OWN</span>
                       <span className="text-ion-1">{lu.ownSumPct.toFixed(1)}%</span>
                     </div>
                     <div>
-                      <span className="block text-[9px] text-ion-2">TOP 1% EQ</span>
+                      <span className="block text-[9px] text-ion-2">TOP-FINISH EQUITY</span>
                       <span className="text-verify">{lu.top1PctEquity.toFixed(2)}%</span>
                     </div>
                     <div>
-                      <span className="block text-[9px] text-ion-2">SIM ROI</span>
+                      <span className="block text-[9px] text-ion-2">EST ROI</span>
                       <span className={lu.simRoiPct >= 0 ? "text-verify" : "text-caution"}>
                         {lu.simRoiPct >= 0 ? "+" : ""}
                         {lu.simRoiPct.toFixed(1)}%
@@ -520,7 +521,11 @@ export function DfsSimOptimizerDrawer({
                         className="flex items-center justify-between border-t border-mineral/40 pt-1 font-mono text-[11px]"
                       >
                         <div className="flex items-center gap-2">
-                          <span className="w-9 text-[10px] font-bold text-plasma">{s.slot}</span>
+                          <span
+                            className={`inline-block w-11 rounded border px-1 py-0.5 text-center text-[10px] font-bold ${getPositionBadgeClass(s.slot)}`}
+                          >
+                            {s.slot}
+                          </span>
                           <span className="text-ion-white">{s.name}</span>
                           <span className="text-[10px] text-ion-2">
                             {s.team} vs {s.opp || "BYE"}
@@ -528,7 +533,7 @@ export function DfsSimOptimizerDrawer({
                         </div>
                         <div className="flex items-center gap-3 text-ion-1">
                           <span>${s.salary.toLocaleString("en-US")}</span>
-                          <span className="w-10 text-right text-orbital-cyan">{s.proj.toFixed(1)}</span>
+                          <span className="w-10 text-right text-signal-soft">{s.proj.toFixed(1)}</span>
                         </div>
                       </div>
                     ))}
@@ -547,8 +552,8 @@ export function DfsSimOptimizerDrawer({
                     <th className="py-2 pr-4">Team</th>
                     <th className="py-2 pr-4">Lineups</th>
                     <th className="py-2 pr-4">Exposure</th>
-                    <th className="py-2 pr-4 text-right">Avg Ceil EV</th>
-                    <th className="py-2 text-right">Avg Sim ROI</th>
+                    <th className="py-2 pr-4 text-right">Avg Upside</th>
+                    <th className="py-2 text-right">Avg Est ROI</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-mineral/50 text-ion-1">
@@ -607,13 +612,13 @@ export function DfsSimOptimizerDrawer({
                   })}
                 </svg>
                 <p className="mt-2 font-mono text-[10px] text-ion-2">
-                  Top Lineup Sim Mean: {result.lineups[0]?.simMean.toFixed(1)} · P90: {result.lineups[0]?.simP90.toFixed(1)} · Top-1% Equity: {result.lineups[0]?.top1PctEquity.toFixed(2)}%
+                  Top Lineup Sim Mean: {result.lineups[0]?.simMean.toFixed(1)} · P90: {result.lineups[0]?.simP90.toFixed(1)} · Top-Finish Equity: {result.lineups[0]?.top1PctEquity.toFixed(2)}%
                 </p>
               </div>
 
               {/* Exposure vs Modeled Field Ownership */}
               <div className="max-h-72 overflow-auto border border-mineral bg-carbon p-4">
-                <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-orbital-cyan">
+                <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-signal-soft">
                   Portfolio Exposure vs Modeled Field Ownership
                 </p>
                 <table className="w-full text-left font-mono text-[11px]">
@@ -631,7 +636,12 @@ export function DfsSimOptimizerDrawer({
                       return (
                         <tr key={ex.id}>
                           <td className="py-1.5 text-ion-white">
-                            {ex.pos} · {ex.name}
+                            <span
+                              className={`mr-1.5 inline-block rounded border px-1 py-0.5 text-[9px] font-semibold ${getPositionBadgeClass(ex.pos)}`}
+                            >
+                              {ex.pos}
+                            </span>
+                            {ex.name}
                           </td>
                           <td className="py-1.5 text-right">{ex.pct}%</td>
                           <td className="py-1.5 text-right text-ion-2">{ex.projOwnPct}%</td>

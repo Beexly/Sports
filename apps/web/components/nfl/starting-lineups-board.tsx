@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import rawSnapshot from "@/lib/nfl-analytics/starting-lineups-snapshot.json";
+import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 import type {
   LineupStarter,
   LineupTeamBlock,
@@ -77,7 +78,9 @@ function TeamStartersColumn({
             className="flex items-center justify-between gap-2 py-2 text-xs"
           >
             <div className="flex min-w-0 items-center gap-2">
-              <span className="w-8 shrink-0 font-mono text-[11px] font-semibold text-[#FF4D2E]">
+              <span
+                className={`inline-block w-10 shrink-0 rounded border px-1.5 py-0.5 text-center font-mono text-[10px] font-semibold ${getPositionBadgeClass(st.pos)}`}
+              >
                 {st.slotLabel}
               </span>
               <div className="min-w-0">
@@ -106,6 +109,45 @@ function TeamStartersColumn({
           </div>
         ))}
       </div>
+
+      {block.outPlayers && block.outPlayers.length > 0 && (
+        <div
+          data-testid={`out-players-${block.team}`}
+          className="mt-3 rounded-lg border border-alert/35 bg-alert/10 px-3 py-2"
+        >
+          <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-alert">
+            Out / Inactive
+          </div>
+          <div className="mt-1 flex flex-wrap gap-1.5">
+            {block.outPlayers.map((op) => (
+              <span
+                key={`${block.team}-out-${op.player}`}
+                className="inline-flex items-center gap-1 rounded border border-alert/30 bg-[#08090C] px-2 py-0.5 font-mono text-[10px] text-[#EDE8E0]"
+              >
+                <span className="font-semibold text-alert">{op.pos}</span>
+                <span>{op.player}</span>
+                <span className="text-[#8F8A82]">({op.status})</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {block.xIntelNotes && block.xIntelNotes.length > 0 && (
+        <div
+          data-testid={`x-intel-notes-${block.team}`}
+          className="mt-2.5 rounded-lg border border-signal/35 bg-signal/10 px-3 py-2"
+        >
+          <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-signal-soft">
+            Live Beat &amp; Weather Intel
+          </div>
+          <ul className="mt-1 space-y-1 text-[11px] leading-snug text-[#EDE8E0]">
+            {block.xIntelNotes.map((note) => (
+              <li key={`${block.team}-xnote-${note}`}>{note}</li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

@@ -79,6 +79,12 @@ export interface PropFactorBreakdown {
   lineMove: number;
 }
 
+export type RoleShiftBadge =
+  | "ROLE_EXPANDED"
+  | "STALE_UNDER_TRAP"
+  | "WEAPONS_DEPLETED"
+  | "WEATHER_WIND_SHOCK";
+
 export interface PropHitRateRow {
   id: string;
   playerId: string;
@@ -109,6 +115,11 @@ export interface PropHitRateRow {
   evPct: number;
   edgePct: number;
   factorBreakdown: PropFactorBreakdown;
+  roleShiftBadge?: RoleShiftBadge;
+  situationalNote?: string;
+  vacatedTeammates?: string[];
+  lastSnapPct?: number;
+  snapDeltaPct?: number;
 }
 
 export interface PropsHitRatesSnapshot {
@@ -219,6 +230,13 @@ export interface LineupStarter {
   projection: number | null;
 }
 
+export interface OutLineupPlayer {
+  player: string;
+  pos: string;
+  status: string;
+  injury: string;
+}
+
 export interface LineupTeamBlock {
   team: string;
   displayName: string;
@@ -227,6 +245,8 @@ export interface LineupTeamBlock {
   impliedTotal: number | null;
   lineBadge: string;
   starters: LineupStarter[];
+  outPlayers?: OutLineupPlayer[];
+  xIntelNotes?: string[];
 }
 
 export interface StartingLineupGame {

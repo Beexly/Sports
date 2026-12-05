@@ -430,7 +430,8 @@ class IntakeChangeHashGate:
             LOGGER.warning("Failed to load JSON cursor file %s: %s", self.cursor_path, exc)
 
     def _save_json_store(self) -> None:
-        assert self.cursor_path is not None
+        if self.cursor_path is None:
+            raise ValueError("cursor_path is required for json mode")
         self.cursor_path.parent.mkdir(parents=True, exist_ok=True)
         payload = {f"{src}::{ent}": val for (src, ent), val in self._memory_store.items()}
         tmp = self.cursor_path.with_suffix(".json.tmp")
@@ -439,7 +440,8 @@ class IntakeChangeHashGate:
 
     def get_cursor(self, source: str, entity_id: str) -> Optional[Dict[str, Any]]:
         if self._mode == "sqlite":
-            assert self.cursor_path is not None
+            if self.cursor_path is None:
+                raise ValueError("cursor_path is required for sqlite mode")
             with sqlite3.connect(str(self.cursor_path)) as conn:
                 row = conn.execute(
                     """
@@ -471,7 +473,8 @@ class IntakeChangeHashGate:
 
     def set_cursor(self, record: Dict[str, Any]) -> None:
         if self._mode == "sqlite":
-            assert self.cursor_path is not None
+            if self.cursor_path is None:
+                raise ValueError("cursor_path is required for sqlite mode")
             with sqlite3.connect(str(self.cursor_path)) as conn:
                 conn.execute(
                     """

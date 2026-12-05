@@ -113,7 +113,8 @@ export default async function PackagesPage({
       <main id="main-content" className="mx-auto w-full max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
         <header className="scroll-mt-32 border-b border-mineral pb-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-caution sm:text-sm">
+            <p className="inline-flex items-center gap-2 rounded-full border border-signal/35 bg-signal/10 px-3.5 py-1 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-signal-soft sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-signal" />
               {activeSlate.headerLabel}
             </p>
             <TrackedCheckoutLink

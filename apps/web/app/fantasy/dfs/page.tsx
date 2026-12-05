@@ -2,7 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
 import { FantasyShell } from "@/components/fantasy/fantasy-shell";
-import { DfsCommandCenter } from "@/components/fantasy/dfs-command-center";
+import {
+  DfsCommandCenter,
+  type GameOddsMeta,
+  type SlateMeta,
+} from "@/components/fantasy/dfs-command-center";
+import type { DfsCommandPlayer } from "@/components/fantasy/dfs-pool-grid";
+import {
+  selectDfsMidTierPreview,
+  type DfsPreviewCandidate,
+  type DfsPreviewEntry,
+} from "@/lib/fantasy/dfs-preview";
 import { NflAnalyticsTabs } from "@/components/nfl/nfl-analytics-tabs";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 import { LIVE_PACKAGE_CATALOG, getPackageBySlug } from "@/lib/packages/catalog";
@@ -17,7 +27,7 @@ import { upcomingOnly } from "@/components/packages/storefront-order";
 import { PaywallRevealCard } from "@/components/packages/paywall-reveal-card";
 import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: { absolute: "DFS Command Center & Sim Lineup Builder | Galaxy Sports Edge" },
@@ -41,11 +51,39 @@ export default async function DfsSuitePage() {
   }));
 
   const week = activeDkPoolData.week ?? 13;
+  const season = activeDkPoolData.season ?? 2026;
   const mainSlate = activeDkPoolData.slates.find((s) => s.draftGroupId === 157298);
   const slateGamesCount = mainSlate?.gameCount ?? activeDkPoolData.games.length;
-  const activePoolCount = activeDkPoolData.players.filter(
+  const allPoolPlayers = activeDkPoolData.players as unknown as readonly DfsCommandPlayer[];
+  const activePoolCount = allPoolPlayers.filter(
     (p) => p.salary > 0 && ["S", "Q"].includes(p.status),
   ).length;
+  const mainClassicCandidates: DfsPreviewCandidate[] = allPoolPlayers
+    .filter((p) => p.slateIds.includes(157298))
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      pos: p.pos,
+      team: p.team,
+      opp: p.opp,
+      salary: p.draftableByDg?.["157298"]?.salary ?? p.salary,
+      proj: p.proj,
+      status: p.status,
+      floor: p.floor,
+      ceiling: p.ceiling,
+      projOwn: p.projOwn,
+    }));
+  const midTierPreview: DfsPreviewEntry<DfsPreviewCandidate>[] = selectDfsMidTierPreview(
+    mainClassicCandidates,
+    4,
+  );
+  const slatesForViewer = viewer.canUseFantasyFull
+    ? (activeDkPoolData.slates as unknown as readonly SlateMeta[])
+    : [];
+  const gamesForViewer = viewer.canUseFantasyFull
+    ? (activeDkPoolData.games as unknown as readonly GameOddsMeta[])
+    : [];
+  const fullPoolForViewer = viewer.canUseFantasyFull ? allPoolPlayers : [];
 
   const slateLabel = `NFL Week ${week} | ${slateGamesCount} Main Classic games | ${activeDkPoolData.slates.length} DraftKings slates`;
   const note = `${slateLabel}. DraftKings (Live) salaries and Custom CSV Import run from bundled Week ${week} snapshots with zero overnight database wakeups. Modeled field ownership uses calibrated salary/value bands.`;
@@ -112,7 +150,16 @@ export default async function DfsSuitePage() {
       </div>
 
       {/* -- PRIMARY SURFACE: INTERACTIVE DFS COMMAND CENTER & SIM WORKBENCH -- */}
-      <DfsCommandCenter canUseFullPortfolio={viewer.canUseFantasyFull} />
+      <DfsCommandCenter
+        canUseFullPortfolio={viewer.canUseFantasyFull}
+        season={season}
+        week={week}
+        generatedUtc={activeDkPoolData.generatedUtc}
+        slates={slatesForViewer}
+        games={gamesForViewer}
+        midTierPreview={midTierPreview}
+        fullPoolPlayers={fullPoolForViewer}
+      />
 
       {/* -- SECTION 1: HOW WE BUILD DFS LINEUPS -- */}
       <section

@@ -3,13 +3,40 @@
 import { useMemo, useState } from "react";
 import { AffiliateOddsButton } from "@/components/affiliate/affiliate-odds-button";
 import rawSnapshot from "@/lib/nfl-analytics/props-hit-rates-snapshot.json";
+import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 import type {
   PropHitRateRow,
   PropMarketType,
   PropsHitRatesSnapshot,
+  RoleShiftBadge,
 } from "@/lib/nfl-analytics/types";
 
 const SNAPSHOT = rawSnapshot as PropsHitRatesSnapshot;
+
+function roleShiftBadgeClass(badge: RoleShiftBadge): string {
+  switch (badge) {
+    case "ROLE_EXPANDED":
+      return "border-signal/40 bg-signal/15 text-signal-soft";
+    case "WEAPONS_DEPLETED":
+    case "WEATHER_WIND_SHOCK":
+      return "border-caution/40 bg-caution/15 text-caution";
+    default:
+      return "border-alert/40 bg-alert/15 text-alert";
+  }
+}
+
+function roleShiftBadgeLabel(badge: RoleShiftBadge): string {
+  switch (badge) {
+    case "ROLE_EXPANDED":
+      return "Role Expanded";
+    case "WEAPONS_DEPLETED":
+      return "Weapons Depleted";
+    case "WEATHER_WIND_SHOCK":
+      return "Weather / Wind";
+    default:
+      return "Stale Under Trap";
+  }
+}
 
 type SideFilter = "BOTH" | "OVER" | "UNDER";
 type SortKey = "ev" | "l5" | "season" | "edge";
@@ -115,7 +142,7 @@ export function PropsHitRateBoard({
             opening-to-current movement.
           </p>
         </div>
-        <span className="rounded-full border border-[#23262E] bg-[#08090C] px-3 py-1 font-mono text-[11px] text-[#C4BFB6]">
+        <span className="rounded-full border border-signal/35 bg-signal/10 px-3 py-1 font-mono text-[11px] font-semibold text-signal-soft">
           {filtered.length} Props Ranked
         </span>
       </div>
@@ -247,13 +274,28 @@ export function PropsHitRateBoard({
                 <td className="px-3 py-3">
                   <div className="font-semibold text-[#EDE8E0]">{row.name}</div>
                   <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded border border-[#23262E] bg-[#12141A] px-1.5 py-0.5 font-mono text-[10px] text-[#C4BFB6]">
+                    <span
+                      className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${getPositionBadgeClass(row.pos)}`}
+                    >
                       {row.pos}
                     </span>
                     <span className="rounded border border-[#23262E] bg-[#12141A] px-1.5 py-0.5 font-mono text-[10px] text-[#8F8A82]">
                       {row.matchup}
                     </span>
+                    {row.roleShiftBadge && (
+                      <span
+                        data-testid="props-situational-badge"
+                        className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${roleShiftBadgeClass(row.roleShiftBadge)}`}
+                      >
+                        {roleShiftBadgeLabel(row.roleShiftBadge)}
+                      </span>
+                    )}
                   </div>
+                  {row.situationalNote && (
+                    <div className="mt-1 max-w-xs text-[10px] leading-snug text-[#C4BFB6]">
+                      {row.situationalNote}
+                    </div>
+                  )}
                 </td>
                 <td className="px-3 py-3">
                   <div className="font-semibold text-[#EDE8E0]">{row.propType}</div>
@@ -297,7 +339,7 @@ export function PropsHitRateBoard({
                 <td className="px-3 py-3 text-right font-mono text-[#C4BFB6]">
                   {row.lastGameVal !== null ? row.lastGameVal : "-"}
                 </td>
-                <td className="px-3 py-3 text-right font-mono font-semibold text-[#EDE8E0]">
+                <td className="px-3 py-3 text-right font-mono font-semibold text-signal-soft">
                   {row.propType === "Anytime TD"
                     ? `${(row.modelProjection * 100).toFixed(1)}%`
                     : row.modelProjection.toFixed(1)}

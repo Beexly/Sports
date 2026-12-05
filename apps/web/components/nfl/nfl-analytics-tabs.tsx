@@ -36,22 +36,22 @@ export function NflAnalyticsTabs({ activeHref }: { activeHref?: string }) {
             key={tab.href}
             href={tab.href}
             aria-current={isActive ? "page" : undefined}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-colors ${
-              isActive
-                ? "border-[#FF4D2E] bg-[#FF4D2E] text-white"
-                : "border-[#23262E] bg-[#08090C] text-[#C4BFB6] hover:border-[#FF4D2E]/70 hover:text-[#EDE8E0]"
-            }`}
-          >
-            <span>{tab.label}</span>
-            {tab.badge && (
-              <span
-                className={`rounded px-1.5 py-0.5 text-[10px] ${
-                  isActive ? "bg-black/25 text-white" : "bg-[#191C23] text-[#FF4D2E]"
-                }`}
-              >
-                {tab.badge}
-              </span>
-            )}
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-colors ${
+                isActive
+                  ? "border-signal bg-signal text-signal-ink"
+                  : "border-[#23262E] bg-[#08090C] text-[#C4BFB6] hover:border-signal/60 hover:text-[#EDE8E0]"
+              }`}
+            >
+              <span>{tab.label}</span>
+              {tab.badge && (
+                <span
+                  className={`rounded px-1.5 py-0.5 text-[10px] ${
+                    isActive ? "bg-signal-ink/15 text-signal-ink" : "bg-[#191C23] text-signal"
+                  }`}
+                >
+                  {tab.badge}
+                </span>
+              )}
           </Link>
         );
       })}

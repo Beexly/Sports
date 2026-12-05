@@ -100,6 +100,25 @@ const config: Config = {
           text: "#FF9A7A",
         },
 
+        // ── SIGNAL TEAL — secondary contrast & active telemetry ─
+        signal: {
+          DEFAULT: "#2DD4BF",
+          soft: "#5EEAD4",
+          deep: "#0F766E",
+          ink: "#041A18",
+        },
+
+        // ── POSITION CODING — scannable NFL/DFS role badges ───
+        pos: {
+          qb: "#FF5E3A",
+          rb: "#2DD4BF",
+          wr: "#38BDF8",
+          te: "#FBBF24",
+          flex: "#C084FC",
+          dst: "#94A3B8",
+          cpt: "#FF9A7A",
+        },
+
         // ── IRIS — RETIRED periwinkle → fog (matches design-tokens --iris) ──
         // No purple in FIELD. Names kept so `text-iris` / `border-iris` call
         // sites keep compiling; every step reads as fog/bone.
