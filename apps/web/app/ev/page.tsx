@@ -10,6 +10,7 @@ import { OfferEmailCaptureBar } from "@/components/conversion/offer-email-captur
 import { loadEvBoard } from "@/app/api/ev/route";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
+import { getSportBadgeClass, getSportDotClass, getSportTabClass } from "@/lib/ui/sport-colors";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -77,8 +78,8 @@ export default async function EvScannerPage({
   return (
     <div className="min-h-screen bg-[#08090C] text-[#EDE8E0]">
       <Nav />
-      <main id="main-content" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <header className="border-b border-[#252833] pb-8">
+      <main id="main-content" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <header className="border-b border-[#252833] pb-6">
           <p className="font-mono text-[13px] uppercase tracking-[0.18em] text-[#FF4D2E]">
             Galaxy Sports Edge - Live Price Gaps
           </p>
@@ -94,19 +95,27 @@ export default async function EvScannerPage({
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[13px]">
-            {(["ALL", "NFL", "NBA", "NHL", "CFB"] as const).map((sp) => (
-              <Link
-                key={sp}
-                href={sp === "ALL" ? "/ev" : `/ev?sport=${sp}`}
-                className={`inline-flex min-h-[44px] items-center rounded-md border px-4 text-[13px] font-semibold uppercase tracking-wider transition-[background-color,border-color,color] duration-150 ${
-                  sportFilter === sp
-                    ? "border-[#FF4D2E] bg-[#FF4D2E] text-[#1A0703]"
-                    : "border-[#252833] bg-[#0E1015] text-[#C4BFB6] hover:border-[#FF4D2E] hover:text-white"
-                }`}
-              >
-                {sp} {sp !== "ALL" ? `(${board.counts?.by_sport?.[sp] ?? 0})` : `(${board.counts?.total_edges ?? matching.length})`}
-              </Link>
-            ))}
+            {(["ALL", "NFL", "NBA", "NHL", "CFB"] as const).map((sp) => {
+              const isActive = sportFilter === sp;
+              return (
+                <Link
+                  key={sp}
+                  href={sp === "ALL" ? "/ev" : `/ev?sport=${sp}`}
+                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-md border px-4 text-[13px] font-semibold uppercase tracking-wider transition-[background-color,border-color,color] duration-150 ${getSportTabClass(sp, isActive)}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 w-2 rounded-full ${getSportDotClass(sp, isActive)}`}
+                  />
+                  <span>
+                    {sp}{" "}
+                    {sp !== "ALL"
+                      ? `(${board.counts?.by_sport?.[sp] ?? 0})`
+                      : `(${board.counts?.total_edges ?? matching.length})`}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
           <div className="mt-5">
             <NflAnalyticsTabs activeHref="/ev" />
@@ -137,7 +146,13 @@ export default async function EvScannerPage({
                     const ev5 = Number(row.ev_5flex_pct ?? 0);
                     return (
                       <tr key={row.id} className="hover:bg-[#12141C]/60">
-                        <td className="px-4 py-3 font-mono font-semibold text-[#FF4D2E]">{row.sport}</td>
+                        <td className="px-4 py-3">
+                          <span
+                            className={`inline-flex items-center rounded border px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider ${getSportBadgeClass(row.sport)}`}
+                          >
+                            {row.sport}
+                          </span>
+                        </td>
                         <td className="px-4 py-3">
                           <div className="font-semibold text-white">{row.player_name}</div>
                           <div className="text-[11px] text-[#8F8A82]">{row.team || "-"}</div>
@@ -273,8 +288,15 @@ export default async function EvScannerPage({
                     className="border border-[#252833] bg-[#0E1015] p-5"
                   >
                     <div className="flex items-center justify-between font-mono text-xs">
-                      <span className="font-semibold text-[#FF4D2E]">
-                        {slip.sport} | {slip.team} | {slip.book}
+                      <span className="inline-flex items-center gap-2 font-semibold text-ion-white">
+                        <span
+                          className={`inline-flex items-center rounded border px-2 py-0.5 text-[11px] uppercase tracking-wider ${getSportBadgeClass(slip.sport)}`}
+                        >
+                          {slip.sport}
+                        </span>
+                        <span>
+                          {slip.team} | {slip.book}
+                        </span>
                       </span>
                       <span className="text-verify">
                         Synergy +{slip.correlation_rho.toFixed(2)} | Score {slip.combined_ev_score.toFixed(2)}

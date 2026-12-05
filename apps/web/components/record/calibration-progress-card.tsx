@@ -92,6 +92,12 @@ export function CalibrationProgressCard({ ledger }: CalibrationProgressCardProps
           >
             {settled.toLocaleString("en-US")}/{target.toLocaleString("en-US")} Official Plays Settled
           </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ion-1">
+            Official published member card releases only (strictly capped at 3-8 plays per week).
+            Separate from our {ledger.pipeline.wlp.settled.toLocaleString("en-US")}-play multi-sport
+            model &amp; prop grading pool (
+            {ledger.commitments.fullyVerified.toLocaleString("en-US")} pre-kickoff receipts).
+          </p>
         </div>
         <div className="rounded-xl border border-mineral bg-obsidian/80 px-4 py-2.5 text-right">
           <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ion-2">

@@ -74,9 +74,10 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
           <a
             href="/fantasy/nba"
             title="NBA DraftKings DFS slate and player projections"
-            className="hidden min-h-[44px] shrink-0 items-center border-l border-mineral/70 pl-4 text-[13px] font-semibold uppercase tracking-[0.06em] text-ion-1 underline-offset-4 transition-colors hover:text-ion-white hover:underline focus-visible:text-ion-white focus-visible:underline sm:inline-flex"
+            className="hidden min-h-[44px] shrink-0 items-center gap-1.5 border-l border-mineral/70 pl-4 text-[13px] font-semibold uppercase tracking-[0.06em] text-caution underline-offset-4 transition-colors hover:text-ion-white hover:underline focus-visible:text-ion-white focus-visible:underline sm:inline-flex"
           >
-            NBA DFS
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-caution" />
+            <span>NBA DFS</span>
           </a>
         </div>
       </div>

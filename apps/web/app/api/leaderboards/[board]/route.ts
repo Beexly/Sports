@@ -13,6 +13,7 @@ import {
   type SortedLeaderboardInputEntry,
 } from "@/lib/cache/sorted-set-leaderboard";
 import { isNeonSleepWindow } from "@/lib/cron/neon-sleep-window";
+import { isUpcomingNflMatchup } from "@/lib/nfl-analytics/live-game-filter";
 import type { MatchupHubSnapshot } from "@/lib/matchups/matchup-hubs-types";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 
@@ -136,6 +137,7 @@ async function hydrateBoardEntries(
       ]);
       for (const row of nflSnap?.rows ?? []) {
         if (!row.id) continue;
+        if (!isUpcomingNflMatchup(row.matchup, row.team)) continue;
         const ev = typeof row.evPct === "number" ? row.evPct : 0;
         const conf = typeof row.confidence === "number" ? row.confidence : 0;
         const edge = typeof row.edgePct === "number" ? row.edgePct : 0;

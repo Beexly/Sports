@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { AffiliateOddsButton } from "@/components/affiliate/affiliate-odds-button";
+import { ColumnHeaderTooltip } from "@/components/ui/column-header-tooltip";
+import { filterUpcomingNflRows, isUpcomingNflMatchup } from "@/lib/nfl-analytics/live-game-filter";
 import rawSnapshot from "@/lib/nfl-analytics/td-report-snapshot.json";
 import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 import type { TdReportSnapshot } from "@/lib/nfl-analytics/types";
@@ -156,9 +158,15 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
   const [market, setMarket] = useState<TdMarketKey>("anytime");
   const [search, setSearch] = useState<string>("");
 
+  const liveRows = useMemo(() => filterUpcomingNflRows(snapshot.rows), [snapshot.rows]);
+  const liveTeams = useMemo(
+    () => snapshot.teams.filter((t) => isUpcomingNflMatchup(undefined, t)),
+    [snapshot.teams],
+  );
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return snapshot.rows
+    return liveRows
       .filter((r) => {
         if (slateFilter !== "ALL" && !r.slates.includes(slateFilter)) return false;
         if (posFilter !== "ALL" && r.pos !== posFilter) return false;
@@ -183,7 +191,7 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
               : b.anytimeTdProb;
         return pb - pa;
       });
-  }, [snapshot.rows, slateFilter, posFilter, teamFilter, market, search]);
+  }, [liveRows, slateFilter, posFilter, teamFilter, market, search]);
 
   const topCandidates = filtered.slice(0, 6);
   const quotedCount = filtered.filter((r) =>
@@ -305,7 +313,7 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
               className="mt-1 w-full rounded-lg border border-[#23262E] bg-[#08090C] px-3 py-2 font-mono text-xs text-[#EDE8E0] focus:border-[#FF4D2E] focus:outline-none"
             >
               <option value="ALL">All Teams</option>
-              {snapshot.teams.map((t) => (
+              {liveTeams.map((t) => (
                 <option key={t} value={t}>
                   {t}
                 </option>
@@ -378,12 +386,16 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
             Multi-Factor TD Heatmap ({filtered.length} Active Players)
           </span>
           <span className="font-mono text-[11px] text-[#8F8A82]">
-            Def Rank: 1 = Toughest (Rose) | 32 = Softest (Emerald)
+            Hover any column header for explanation · Def Rank: 1 = Toughest | 32 = Easiest
           </span>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[1160px] border-collapse text-left text-xs">
+      <div className="min-w-0">
+        <div className="mb-1 text-[11px] text-[#8F8A82] xl:hidden">
+          Scroll table sideways to view all matchup &amp; defense columns -&gt;
+        </div>
+        <div className="overflow-x-auto pb-2">
+          <table className="w-full min-w-[900px] border-collapse text-left text-[11px]">
             <thead>
               <tr className="border-b border-[#23262E] bg-[#08090C] font-mono text-[10px] uppercase tracking-wider text-[#8F8A82]">
                 <th colSpan={4} className="border-r border-[#23262E] px-3 py-2 text-[#EDE8E0]">
@@ -406,35 +418,35 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
                 </th>
               </tr>
               <tr className="border-b border-[#23262E] bg-[#191C23] font-mono text-[10px] uppercase text-[#C4BFB6]">
-                <th className="px-3 py-2">Player</th>
-                <th className="px-2 py-2">Pos</th>
-                <th className="px-2 py-2">Matchup</th>
-                <th className="border-r border-[#23262E] px-2 py-2 text-right">DK Sal</th>
+                <ColumnHeaderTooltip label="Player" tip="Player name and current injury note if listed." tooltipAlign="left" className="px-2.5 py-2" />
+                <ColumnHeaderTooltip label="Pos" tip="Offensive position (QB, RB, WR, TE)." tooltipAlign="left" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="Matchup" tip="Player team and opposing defense for this week." tooltipAlign="left" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="DK Sal" tip="DraftKings salary for this player." align="right" className="border-r border-[#23262E] px-1.5 py-2" />
 
-                <th className="px-2 py-2 text-right">Book</th>
-                <th className="px-2 py-2 text-right">Model %</th>
-                <th className="px-2 py-2 text-right">Edge</th>
-                <th className="border-r border-[#23262E] px-2 py-2 text-right">Score</th>
+                <ColumnHeaderTooltip label="Book" tip="Sportsbook quoted touchdown odds, or No Quote when public odds are not posted." align="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="Model %" tip="Galaxy estimated chance of scoring this touchdown market." align="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="Edge" tip="Difference between our Model % and the sportsbook implied probability." align="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="Score" tip="Overall conviction score out of 100 based on red-zone role and matchup." align="right" className="border-r border-[#23262E] px-1.5 py-2" />
 
-                <th className="px-2 py-2 text-right">RZ Car</th>
-                <th className="px-2 py-2 text-right">RZ Tgt</th>
-                <th className="px-2 py-2 text-right">In-5</th>
-                <th className="px-2 py-2 text-right">RZ TD</th>
-                <th className="border-r border-[#23262E] px-2 py-2 text-right">L2/L4/L8</th>
+                <ColumnHeaderTooltip label="RZ Car" tip="Red-zone rushing attempts (inside the opponent 20-yard line) this season." align="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="RZ Tgt" tip="Red-zone pass targets (inside the opponent 20-yard line) this season." align="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="In-5" tip="Goal-line carries plus targets inside the 5-yard line." align="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="RZ TD" tip="Total touchdowns scored from inside the red zone this season." align="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="L2/L4/L8" tip="Red-zone touches over the last 2, 4, and 8 games to spot recent role changes." align="right" className="border-r border-[#23262E] px-1.5 py-2" />
 
-                <th className="px-2 py-2 text-center">H/A</th>
-                <th className="px-2 py-2 text-center">Env</th>
-                <th className="px-2 py-2 text-right">Imp Tot</th>
-                <th className="border-r border-[#23262E] px-2 py-2 text-right">Imp Diff</th>
+                <ColumnHeaderTooltip label="H/A" tip="Playing at Home or Away this week." align="center" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="Env" tip="Stadium environment (Dome or Outdoor weather)." align="center" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="Imp Tot" tip="Vegas implied team points expected by sportsbooks." align="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="Imp Diff" tip="How much higher or lower this team implied total is vs. season average." align="right" className="border-r border-[#23262E] px-1.5 py-2" />
 
-                <th className="px-2 py-2 text-right">L4</th>
-                <th className="px-2 py-2 text-right">L8</th>
-                <th className="px-2 py-2 text-right">L16</th>
-                <th className="border-r border-[#23262E] px-2 py-2 text-right">Sea</th>
+                <ColumnHeaderTooltip label="L4" tip="Average touchdowns per game over the last 4 games." align="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="L8" tip="Average touchdowns per game over the last 8 games." align="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="L16" tip="Average touchdowns per game over the last 16 games." align="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="Sea" tip="Season average touchdowns per game." align="right" className="border-r border-[#23262E] px-1.5 py-2" />
 
-                <th className="px-2 py-2 text-right">L2</th>
-                <th className="px-2 py-2 text-right">L4</th>
-                <th className="px-2 py-2 text-right">Sea</th>
+                <ColumnHeaderTooltip label="L2" tip="Opponent defense touchdown rank vs. this position over their last 2 games (#32 = easiest)." align="right" tooltipAlign="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="L4" tip="Opponent defense touchdown rank vs. this position over their last 4 games (#32 = easiest)." align="right" tooltipAlign="right" className="px-1.5 py-2" />
+                <ColumnHeaderTooltip label="Sea" tip="Full-season defense touchdown rank vs. this position (#32 = easiest)." align="right" tooltipAlign="right" className="px-2 py-2" />
               </tr>
             </thead>
             <tbody className="divide-y divide-[#23262E]">
@@ -472,21 +484,21 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
                         </span>
                       )}
                     </td>
-                    <td className="px-2 py-2.5">
+                    <td className="px-1.5 py-2.5">
                       <span
                         className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${getPositionBadgeClass(row.pos)}`}
                       >
                         {row.pos}
                       </span>
                     </td>
-                    <td className="px-2 py-2.5 font-mono text-[11px] text-[#C4BFB6]">
+                    <td className="px-1.5 py-2.5 font-mono text-[11px] text-[#C4BFB6]">
                       <span className="font-semibold text-[#EDE8E0]">{row.team}</span> vs {row.opp}
                     </td>
-                    <td className="border-r border-[#23262E] px-2 py-2.5 text-right font-mono text-[#C4BFB6]">
+                    <td className="border-r border-[#23262E] px-1.5 py-2.5 text-right font-mono text-[#C4BFB6]">
                       {row.dkSalary ? `$${row.dkSalary.toLocaleString("en-US")}` : UNPRICED_DASH}
                     </td>
 
-                    <td className="px-2 py-2.5 text-right">
+                    <td className="px-1.5 py-2.5 text-right">
                       <AffiliateOddsButton
                         bookSlug="draftkings"
                         bookName={bookOdds !== null ? "DK" : "Feed"}
@@ -511,13 +523,13 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
                       />
                     </td>
                     <td
-                      className={`px-2 py-2.5 text-right font-mono font-semibold ${heatCell(prob, 0.55, 0.12)}`}
+                      className={`px-1.5 py-2.5 text-right font-mono font-semibold ${heatCell(prob, 0.55, 0.12)}`}
                     >
                       {formatPct(prob)}
                     </td>
                     <td
                       data-testid="td-board-edge"
-                      className={`px-2 py-2.5 text-right font-mono ${
+                      className={`px-1.5 py-2.5 text-right font-mono ${
                         edge === null
                           ? "text-[#8F8A82]"
                           : edge >= 0
@@ -527,65 +539,65 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
                     >
                       {edge === null ? UNPRICED_DASH : `${edge >= 0 ? "+" : ""}${edge.toFixed(1)}%`}
                     </td>
-                    <td className="border-r border-[#23262E] px-2 py-2.5 text-right font-mono font-semibold text-[#EDE8E0]">
+                    <td className="border-r border-[#23262E] px-1.5 py-2.5 text-right font-mono font-semibold text-[#EDE8E0]">
                       {row.confidence}/100
                     </td>
 
-                    <td className={`px-2 py-2.5 text-right font-mono ${heatCell(row.rzCarries, 20, 1)}`}>
+                    <td className={`px-1.5 py-2.5 text-right font-mono ${heatCell(row.rzCarries, 20, 1)}`}>
                       {row.rzCarries}
                     </td>
-                    <td className={`px-2 py-2.5 text-right font-mono ${heatCell(row.rzTargets, 14, 1)}`}>
+                    <td className={`px-1.5 py-2.5 text-right font-mono ${heatCell(row.rzTargets, 14, 1)}`}>
                       {row.rzTargets}
                     </td>
-                    <td className={`px-2 py-2.5 text-right font-mono font-semibold ${heatCell(row.inside5, 10, 0)}`}>
+                    <td className={`px-1.5 py-2.5 text-right font-mono font-semibold ${heatCell(row.inside5, 10, 0)}`}>
                       {row.inside5}
                     </td>
-                    <td className="px-2 py-2.5 text-right font-mono text-[#EDE8E0]">
+                    <td className="px-1.5 py-2.5 text-right font-mono text-[#EDE8E0]">
                       {row.rzTds}
                     </td>
-                    <td className="border-r border-[#23262E] px-2 py-2.5 text-right font-mono text-[#C4BFB6]">
+                    <td className="border-r border-[#23262E] px-1.5 py-2.5 text-right font-mono text-[#C4BFB6]">
                       {row.rzTouchesL2}/{row.rzTouchesL4}/{row.rzTouchesL8}
                     </td>
 
-                    <td className="px-2 py-2.5 text-center font-mono text-[#C4BFB6]">
+                    <td className="px-1.5 py-2.5 text-center font-mono text-[#C4BFB6]">
                       {row.homeAway}
                     </td>
-                    <td className="px-2 py-2.5 text-center font-mono text-[#C4BFB6]">
+                    <td className="px-1.5 py-2.5 text-center font-mono text-[#C4BFB6]">
                       {row.env}
                     </td>
                     <td
-                      className={`px-2 py-2.5 text-right font-mono ${heatCell(row.impliedTeamTotal ?? 21, 27, 17)}`}
+                      className={`px-1.5 py-2.5 text-right font-mono ${heatCell(row.impliedTeamTotal ?? 21, 27, 17)}`}
                     >
                       {row.impliedTeamTotal !== null ? row.impliedTeamTotal.toFixed(1) : UNPRICED_DASH}
                     </td>
                     <td
-                      className={`border-r border-[#23262E] px-2 py-2.5 text-right font-mono ${heatCell(row.impDiff ?? 0, 6, -6)}`}
+                      className={`border-r border-[#23262E] px-1.5 py-2.5 text-right font-mono ${heatCell(row.impDiff ?? 0, 6, -6)}`}
                     >
                       {row.impDiff !== null
                         ? `${row.impDiff > 0 ? "+" : ""}${row.impDiff.toFixed(1)}`
                         : UNPRICED_DASH}
                     </td>
 
-                    <td className={`px-2 py-2.5 text-right font-mono ${heatCell(row.tdsPerGameL4, 1.0, 0.1)}`}>
+                    <td className={`px-1.5 py-2.5 text-right font-mono ${heatCell(row.tdsPerGameL4, 1.0, 0.1)}`}>
                       {row.tdsPerGameL4.toFixed(2)}
                     </td>
-                    <td className="px-2 py-2.5 text-right font-mono text-[#C4BFB6]">
+                    <td className="px-1.5 py-2.5 text-right font-mono text-[#C4BFB6]">
                       {row.tdsPerGameL8.toFixed(2)}
                     </td>
-                    <td className="px-2 py-2.5 text-right font-mono text-[#C4BFB6]">
+                    <td className="px-1.5 py-2.5 text-right font-mono text-[#C4BFB6]">
                       {row.tdsPerGameL16.toFixed(2)}
                     </td>
-                    <td className={`border-r border-[#23262E] px-2 py-2.5 text-right font-mono ${heatCell(row.tdsPerGameSeason, 0.9, 0.1)}`}>
+                    <td className={`border-r border-[#23262E] px-1.5 py-2.5 text-right font-mono ${heatCell(row.tdsPerGameSeason, 0.9, 0.1)}`}>
                       {row.tdsPerGameSeason.toFixed(2)}
                     </td>
 
-                    <td className={`px-2 py-2.5 text-right font-mono ${heatCell(row.defTdRankL2, 28, 5)}`}>
+                    <td className={`px-1.5 py-2.5 text-right font-mono ${heatCell(row.defTdRankL2, 28, 5)}`}>
                       {row.defTdRankL2}
                     </td>
-                    <td className={`px-2 py-2.5 text-right font-mono ${heatCell(row.defTdRankL4, 28, 5)}`}>
+                    <td className={`px-1.5 py-2.5 text-right font-mono ${heatCell(row.defTdRankL4, 28, 5)}`}>
                       {row.defTdRankL4}
                     </td>
-                    <td className={`px-2 py-2.5 text-right font-mono font-semibold ${heatCell(row.defTdRankSeason, 28, 5)}`}>
+                    <td className={`px-1.5 py-2.5 text-right font-mono font-semibold ${heatCell(row.defTdRankSeason, 28, 5)}`}>
                       {row.defTdRankSeason}
                     </td>
                   </tr>
@@ -593,6 +605,7 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
               })}
             </tbody>
           </table>
+        </div>
         </div>
 
         <p className="border-t border-[#23262E] px-5 py-3 text-[11px] text-[#8F8A82]">

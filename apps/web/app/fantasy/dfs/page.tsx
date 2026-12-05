@@ -25,7 +25,6 @@ import {
 } from "@/lib/writeups/coach-writeup-engine";
 import { upcomingOnly } from "@/components/packages/storefront-order";
 import { PaywallRevealCard } from "@/components/packages/paywall-reveal-card";
-import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 
 export const dynamic = "force-dynamic";
 
@@ -55,9 +54,6 @@ export default async function DfsSuitePage() {
   const mainSlate = activeDkPoolData.slates.find((s) => s.draftGroupId === 157298);
   const slateGamesCount = mainSlate?.gameCount ?? activeDkPoolData.games.length;
   const allPoolPlayers = activeDkPoolData.players as unknown as readonly DfsCommandPlayer[];
-  const activePoolCount = allPoolPlayers.filter(
-    (p) => p.salary > 0 && ["S", "Q"].includes(p.status),
-  ).length;
   const mainClassicCandidates: DfsPreviewCandidate[] = allPoolPlayers
     .filter((p) => p.slateIds.includes(157298))
     .map((p) => ({
@@ -116,30 +112,8 @@ export default async function DfsSuitePage() {
       note={note}
       wide
     >
-      <div className="mb-6">
+      <div className="mb-5">
         <NflAnalyticsTabs activeHref="/fantasy/dfs" />
-      </div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-mineral bg-eclipse px-5 py-4">
-        <div>
-          <p className="font-mono text-[13px] uppercase tracking-[0.14em] text-plasma">
-            Member Slate Packs · {activePoolCount} Active Priced Players
-          </p>
-          <p className="mt-1 text-sm font-semibold text-ion-white">
-            Ready for the full Week {week} member card and 150-lineup sim portfolios?
-          </p>
-        </div>
-        <TrackedCheckoutLink
-          href="/packages?utm_source=site-dfs&utm_medium=internal&utm_campaign=sticky-upsell"
-          surface="dfs_sticky_banner"
-          packageSlug="sunday-full-slate-pack"
-          packageName="Sunday Credit-Back Slate"
-          plan="credit-back"
-          price={39}
-          ctaLabel="dfs_sticky_packages_cta"
-          className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-plasma px-5 py-2.5 font-numerals text-[13px] font-semibold uppercase tracking-[0.12em] text-plasma-ink transition-[background-color,opacity] duration-150 hover:bg-plasma-glow"
-        >
-          Explore Member Packs -&gt;
-        </TrackedCheckoutLink>
       </div>
 
       {/* -- PRIMARY SURFACE: INTERACTIVE DFS COMMAND CENTER & SIM WORKBENCH -- */}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
+import { ColumnHeaderTooltip } from "@/components/ui/column-header-tooltip";
 import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 
 export type PoolSortKey = "value" | "proj" | "ceiling" | "own" | "leverage" | "salary";
@@ -155,7 +156,7 @@ export function DfsPoolGrid({
   const [showTeamChips, setShowTeamChips] = useState(false);
   const [salaryTier, setSalaryTier] = useState<"all" | "value" | "mid" | "stud">("all");
   const [sortBy, setSortBy] = useState<PoolSortKey>("proj");
-  const [preset, setPreset] = useState<ColumnPreset>("full");
+  const [preset, setPreset] = useState<ColumnPreset>("compact");
   const [hideInactive, setHideInactive] = useState(false);
 
   const effectivePos = activeSlotFilter ?? posTab;
@@ -326,9 +327,9 @@ export function DfsPoolGrid({
             aria-label="Columns preset"
             className="rounded border border-mineral bg-obsidian px-2 py-1 font-mono text-[11px] text-ion-1 focus:border-plasma focus:outline-none"
           >
-            <option value="full">Cols: Full Sim</option>
-            <option value="matchup">Cols: Matchup</option>
-            <option value="compact">Cols: Compact</option>
+            <option value="compact">View: Simple (Recommended)</option>
+            <option value="matchup">View: Matchup Details</option>
+            <option value="full">View: All 15 Columns (Pro)</option>
           </select>
           <button
             type="button"
@@ -385,37 +386,118 @@ export function DfsPoolGrid({
         </div>
       )}
 
+      {/* Plain-English column hint bar */}
+      <div className="border-b border-mineral/60 bg-obsidian/60 px-4 py-2 text-[11px] text-ion-2">
+        Hover or focus any underlined column header for a plain-English explanation. Switch to{" "}
+        <span className="text-ion-white">All 15 Columns</span> above for Min/Max exposure controls.
+      </div>
+
       {/* High-Signal Grid Table */}
-      <div className="max-h-[560px] overflow-auto">
-        <table className="w-full min-w-[860px] border-collapse text-left text-xs">
-          <thead className="sticky top-0 z-10 border-b border-mineral bg-carbon font-mono text-[10px] uppercase tracking-wider text-ion-2">
+      <div className="max-h-[560px] min-h-[240px] overflow-auto">
+        <table className={`w-full border-collapse text-left text-xs ${preset === "compact" ? "min-w-[680px]" : "min-w-[860px]"}`}>
+          <thead className="sticky top-0 z-20 border-b border-mineral bg-carbon font-mono text-[10px] uppercase tracking-wider text-ion-2">
             <tr>
-              <th className="px-2.5 py-2">Act</th>
-              <th className="px-2.5 py-2">Rules</th>
-              <th className="px-2.5 py-2">Player</th>
-              <th className="px-2 py-2">Opp</th>
-              <th className="px-2 py-2 text-right">Salary</th>
-              <th className="px-2 py-2 text-right">FPTS</th>
-              <th className="px-2 py-2 text-right">Val</th>
-              {preset !== "compact" && <th className="px-2.5 py-2">Floor - Ceil</th>}
-              <th
-                className="px-2 py-2 text-right"
-                title="Modeled field ownership (QRE band calibration)"
-              >
-                Own%
-              </th>
-              <th className="px-2 py-2 text-right">Lev</th>
+              <ColumnHeaderTooltip
+                label="Act"
+                tip="Add (+) or remove (-) this player in your lineup builder."
+                tooltipAlign="left"
+                className="px-2.5 py-2"
+              />
+              <ColumnHeaderTooltip
+                label="Rules"
+                tip="Pin a player to include them in every lineup, or Exclude them so they stay out of your builds."
+                tooltipAlign="left"
+                className="px-2.5 py-2"
+              />
+              <ColumnHeaderTooltip
+                label="Player"
+                tip="Player name, position, team, and injury status (QUE = Questionable)."
+                tooltipAlign="left"
+                className="px-2.5 py-2"
+              />
+              <ColumnHeaderTooltip
+                label="Opp"
+                tip="Opponent this week. An @ sign means the player is on the road."
+                className="px-2 py-2"
+              />
+              <ColumnHeaderTooltip
+                label="Salary"
+                tip="DraftKings salary cap cost out of $50,000. Click any salary number to edit it."
+                align="right"
+                className="px-2 py-2"
+              />
+              <ColumnHeaderTooltip
+                label="FPTS"
+                tip="Projected DraftKings fantasy points for this week. Click any projection to enter your own number."
+                align="right"
+                className="px-2 py-2"
+              />
+              <ColumnHeaderTooltip
+                label="Val"
+                tip="Value (fantasy points per $1,000 of salary). Above 3.0x is strong salary-cap value."
+                align="right"
+                className="px-2 py-2"
+              />
+              {preset !== "compact" && (
+                <ColumnHeaderTooltip
+                  label="Floor - Ceil"
+                  tip="Safe low-end score (Floor) vs. breakout upside score (Ceiling) across simulated games."
+                  className="px-2.5 py-2"
+                />
+              )}
+              <ColumnHeaderTooltip
+                label="Own%"
+                tip="Projected Ownership: estimated % of contest lineups picking this player. Lower Own% means less competition if they go off."
+                align="right"
+                tooltipAlign={preset === "compact" ? "right" : "center"}
+                className="px-2 py-2"
+              />
+              <ColumnHeaderTooltip
+                label="Lev"
+                tip="Leverage: breakout upside compared to popularity. Positive green means strong upside at lower ownership."
+                align="right"
+                tooltipAlign={preset === "compact" ? "right" : "center"}
+                className="px-2 py-2"
+              />
               {preset !== "compact" && (
                 <>
-                  <th className="px-2 py-2 text-right">Imp</th>
-                  <th className="px-2 py-2 text-center">vsPos</th>
-                  <th className="px-2.5 py-2">Matchup</th>
+                  <ColumnHeaderTooltip
+                    label="Imp"
+                    tip="Implied Team Total: points sportsbooks expect this team to score. Higher totals mean more touchdown chances."
+                    align="right"
+                    className="px-2 py-2"
+                  />
+                  <ColumnHeaderTooltip
+                    label="vsPos"
+                    tip="Defense vs. Position rank: #1 is the toughest matchup, #32 is the easiest defense to score against."
+                    align="center"
+                    tooltipAlign={preset === "matchup" ? "right" : "center"}
+                    className="px-2 py-2"
+                  />
+                  <ColumnHeaderTooltip
+                    label="Matchup"
+                    tip="Quick game-environment tags like shootout pace, high team total, or strong salary value."
+                    tooltipAlign={preset === "matchup" ? "right" : "center"}
+                    className="px-2.5 py-2"
+                  />
                 </>
               )}
               {preset === "full" && (
                 <>
-                  <th className="px-2 py-2 text-right">Min%</th>
-                  <th className="px-2 py-2 text-right">Max%</th>
+                  <ColumnHeaderTooltip
+                    label="Min%"
+                    tip="Minimum Exposure: lowest % of your multi-entry lineups this player must appear in."
+                    align="right"
+                    tooltipAlign="right"
+                    className="px-2 py-2"
+                  />
+                  <ColumnHeaderTooltip
+                    label="Max%"
+                    tip="Maximum Exposure: highest % of your multi-entry lineups this player is allowed to appear in."
+                    align="right"
+                    tooltipAlign="right"
+                    className="px-2 py-2"
+                  />
                 </>
               )}
             </tr>

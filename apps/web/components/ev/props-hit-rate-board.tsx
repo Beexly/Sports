@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { AffiliateOddsButton } from "@/components/affiliate/affiliate-odds-button";
+import { ColumnHeaderTooltip } from "@/components/ui/column-header-tooltip";
+import { filterUpcomingNflRows, isUpcomingNflMatchup } from "@/lib/nfl-analytics/live-game-filter";
 import rawSnapshot from "@/lib/nfl-analytics/props-hit-rates-snapshot.json";
 import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 import type {
@@ -102,9 +104,15 @@ export function PropsHitRateBoard({
   const [sortBy, setSortBy] = useState<SortKey>("ev");
   const [search, setSearch] = useState<string>("");
 
+  const liveRows = useMemo(() => filterUpcomingNflRows(snapshot.rows), [snapshot.rows]);
+  const liveTeams = useMemo(
+    () => snapshot.teams.filter((t) => isUpcomingNflMatchup(undefined, t)),
+    [snapshot.teams],
+  );
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return snapshot.rows
+    return liveRows
       .filter((r) => {
         if (propFilter !== "ALL" && r.propType !== propFilter) return false;
         if (bookFilter !== "ALL" && r.book !== bookFilter) return false;
@@ -121,7 +129,7 @@ export function PropsHitRateBoard({
         if (sortBy === "edge") return b.edgePct - a.edgePct || b.evPct - a.evPct;
         return b.evPct - a.evPct || b.l5Rate - a.l5Rate;
       });
-  }, [snapshot.rows, propFilter, bookFilter, sideFilter, teamFilter, sortBy, search]);
+  }, [liveRows, propFilter, bookFilter, sideFilter, teamFilter, sortBy, search]);
 
   return (
     <section
@@ -134,12 +142,11 @@ export function PropsHitRateBoard({
             NFL Week {snapshot.meta.week} Props &amp; Hit-Rate Analyzer
           </p>
           <h2 className="mt-1 font-display text-2xl font-semibold text-[#EDE8E0]">
-            6-Factor NFL Player Props +EV Board
+            NFL Week {snapshot.meta.week} Player Props Board
           </h2>
           <p className="mt-1 max-w-3xl text-xs text-[#C4BFB6]">
-            L5, L10, and Season clearing rates from 2026 game logs joined with live Week{" "}
-            {snapshot.meta.week} market lines, matchup defense rank, usage, environment, and
-            opening-to-current movement.
+            Upcoming Week {snapshot.meta.week} games only (finished games are hidden automatically).
+            Hover any underlined column header for a plain-English explanation.
           </p>
         </div>
         <span className="rounded-full border border-signal/35 bg-signal/10 px-3 py-1 font-mono text-[11px] font-semibold text-signal-soft">
@@ -158,7 +165,7 @@ export function PropsHitRateBoard({
             onChange={(e) => setPropFilter(e.target.value as "ALL" | PropMarketType)}
             className="mt-1 w-full rounded-lg border border-[#23262E] bg-[#08090C] px-2.5 py-2 font-mono text-xs text-[#EDE8E0] focus:border-[#FF4D2E] focus:outline-none"
           >
-            <option value="ALL">All Props ({snapshot.rows.length})</option>
+            <option value="ALL">All Props ({liveRows.length})</option>
             {snapshot.propTypes.map((pt) => (
               <option key={pt} value={pt}>
                 {pt}
@@ -213,7 +220,7 @@ export function PropsHitRateBoard({
             className="mt-1 w-full rounded-lg border border-[#23262E] bg-[#08090C] px-2.5 py-2 font-mono text-xs text-[#EDE8E0] focus:border-[#FF4D2E] focus:outline-none"
           >
             <option value="ALL">All Teams</option>
-            {snapshot.teams.map((t) => (
+            {liveTeams.map((t) => (
               <option key={t} value={t}>
                 {t}
               </option>
@@ -256,16 +263,66 @@ export function PropsHitRateBoard({
         <table className="w-full min-w-[980px] border-collapse text-left text-xs">
           <thead className="border-b border-[#23262E] bg-[#191C23] font-mono text-[10px] uppercase tracking-wider text-[#8F8A82]">
             <tr>
-              <th className="px-3 py-2.5">Player / Matchup</th>
-              <th className="px-3 py-2.5">Market &amp; Line</th>
-              <th className="px-3 py-2.5">Last 5</th>
-              <th className="px-3 py-2.5">Last 10</th>
-              <th className="px-3 py-2.5">Season %</th>
-              <th className="px-3 py-2.5 text-right">Last Game</th>
-              <th className="px-3 py-2.5 text-right">Model Proj</th>
-              <th className="px-3 py-2.5 text-right">Score</th>
-              <th className="px-3 py-2.5 text-right">Edge %</th>
-              <th className="px-3 py-2.5 text-right">+EV %</th>
+              <ColumnHeaderTooltip
+                label="Player / Matchup"
+                tip="Player name, position, upcoming matchup, and any recent role or injury context."
+                tooltipAlign="left"
+                className="px-3 py-2.5"
+              />
+              <ColumnHeaderTooltip
+                label="Market & Line"
+                tip="Stat category, recommended Over/Under side, line, and best quoted odds."
+                tooltipAlign="left"
+                className="px-3 py-2.5"
+              />
+              <ColumnHeaderTooltip
+                label="Last 5"
+                tip="How many of the last 5 games this player cleared this prop line."
+                className="px-3 py-2.5"
+              />
+              <ColumnHeaderTooltip
+                label="Last 10"
+                tip="How many of the last 10 games this player cleared this prop line."
+                className="px-3 py-2.5"
+              />
+              <ColumnHeaderTooltip
+                label="Season %"
+                tip="Full 2026 season clearing percentage for this line."
+                className="px-3 py-2.5"
+              />
+              <ColumnHeaderTooltip
+                label="Last Game"
+                tip="Actual stat total this player recorded in their most recent game."
+                align="right"
+                className="px-3 py-2.5"
+              />
+              <ColumnHeaderTooltip
+                label="Model Proj"
+                tip="Galaxy projection for this stat based on matchup, pace, and recent usage."
+                align="right"
+                className="px-3 py-2.5"
+              />
+              <ColumnHeaderTooltip
+                label="Score"
+                tip="Overall conviction rating out of 100. Higher means cleaner evidence across hit rate and matchup."
+                align="right"
+                tooltipAlign="right"
+                className="px-3 py-2.5"
+              />
+              <ColumnHeaderTooltip
+                label="Edge %"
+                tip="Probability gap between our projection and what the sportsbook price implies."
+                align="right"
+                tooltipAlign="right"
+                className="px-3 py-2.5"
+              />
+              <ColumnHeaderTooltip
+                label="+EV %"
+                tip="Expected return percentage on this price over time. Positive green means favorable value."
+                align="right"
+                tooltipAlign="right"
+                className="px-3 py-2.5"
+              />
             </tr>
           </thead>
           <tbody className="divide-y divide-[#23262E]">
