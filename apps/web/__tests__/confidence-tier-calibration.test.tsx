@@ -16,6 +16,7 @@ import {
 } from "@/lib/ledger/verified-ledger-view";
 import {
   confidenceTierBreakdown,
+  summarizeConfidenceTierCalibrationArtifact,
   type ConfidenceTierPickInput,
 } from "@/lib/ledger/verify-math";
 
@@ -153,6 +154,41 @@ describe("confidence-tier-lock-view loader, JSDoc header, and jargon scrubbing",
       expect(scrubbed).not.toContain(term);
     }
     expect(scrubbed).not.toMatch(/\block\b/i);
+  });
+
+  it("keeps pooled high-tier rows capped unless every active market certifies 80+", () => {
+    const partialCert = summarizeConfidenceTierCalibrationArtifact({
+      schema: "gse.confidence_tier_calibration_lock.v1",
+      config: { min_bucket_n: 30 },
+      population: { decided: 120 },
+      markets: {
+        MONEYLINE: { settled: 60, max_certified_tier_int: 85, certified_80_plus_any: true },
+        SPREAD: { settled: 60, max_certified_tier_int: 79, certified_80_plus_any: false },
+        TOTAL: { settled: 0, max_certified_tier_int: 79, certified_80_plus_any: false },
+        PLAYER_PROP: { settled: 0, max_certified_tier_int: 79, certified_80_plus_any: false },
+      },
+    });
+    expect(partialCert.highTierCappedBelow80).toBe(true);
+
+    const unlockedLedger: VerifiedLedger = {
+      ...verifiedLedger,
+      official: {
+        ...verifiedLedger.official,
+        gate: { clvBackedSettled: 210, target: 200, unlocked: true, winRate: 0.6 },
+      },
+    };
+    const tierRecords = confidenceTierBreakdown(
+      Array.from({ length: 20 }, () => makePick({ confidence: 84, result: "WIN" })),
+      true,
+    );
+    const html = renderToStaticMarkup(
+      createElement(ConfidenceTierBreakdownCard, {
+        ledger: unlockedLedger,
+        tierRecords,
+        auditSummary: partialCert,
+      }),
+    );
+    expect(html).toContain("High tiers earned by market sample");
   });
 });
 

@@ -5,9 +5,10 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import http.client
 import json
 import re
-import urllib.request
+import sys
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
@@ -116,9 +117,8 @@ def clean_ascii(text: Any) -> str:
     return s.encode("ascii", "ignore").decode("ascii").strip()
 
 
-def normalize_market_family(raw_market: str, selection: str = "") -> str:
-    """Map heterogeneous market labels to clean canonical market families."""
-    low = f"{raw_market} {selection}".lower()
+def _classify_market_text(low: str) -> str | None:
+    """Classify normalized lowercase market or primary selection text."""
     if "sgp" in low:
         return "sgp"
     if "parlay" in low or "orthogonal" in low:
@@ -129,6 +129,10 @@ def normalize_market_family(raw_market: str, selection: str = "") -> str:
         return "period_1h"
     if "anytime" in low or "1st td" in low or "2+ td" in low or "anytime_td" in low:
         return "anytime_td"
+    if "rush+rec" in low or "rush_rec" in low or "rushing + receiving" in low:
+        return "rush_rec_yds"
+    if "pass+rush" in low or "pass_rush" in low or "passing + rushing" in low:
+        return "pass_rush_yds"
     if "pass_td" in low or "pass td" in low or "passing td" in low:
         return "pass_tds"
     if "pass_comp" in low or "pass comp" in low or "completions" in low:
@@ -157,7 +161,23 @@ def normalize_market_family(raw_market: str, selection: str = "") -> str:
         return "spread"
     if "total" in low or "over " in low or "under " in low:
         return "total"
-    cleaned = re.sub(r"[^a-z0-9_]+", "_", raw_market.lower()).strip("_")
+    return None
+
+
+def normalize_market_family(raw_market: str, selection: str = "") -> str:
+    """Map heterogeneous market labels to clean canonical market families."""
+    raw_low = str(raw_market or "").lower().strip()
+    primary_match = _classify_market_text(raw_low)
+    if primary_match is not None:
+        return primary_match
+
+    # Strip parenthetical alternative-pick notes before classifying selection text.
+    sel_clean = re.sub(r"\([^)]*\)", "", str(selection or "")).lower().strip()
+    sel_match = _classify_market_text(sel_clean)
+    if sel_match is not None:
+        return sel_match
+
+    cleaned = re.sub(r"[^a-z0-9_]+", "_", raw_low).strip("_")
     return cleaned or "other"
 
 
@@ -177,7 +197,9 @@ def make_dedupe_key(
     norm_sel = re.sub(r"\([^)]*\)", "", clean_ascii(selection)).lower()
     norm_sel = re.sub(r"[^a-z0-9.+\-]+", " ", norm_sel).strip()
     norm_ent = norm_player(entity) or "game"
-    return f"w{week}|{norm_matchup(matchup)}|{market_family}|{norm_ent}|{norm_sel}"
+    ou_m = re.search(r"\b(over|under)\s+([0-9]+(?:\.[0-9]+)?)\b", norm_sel)
+    structured_sel = f"{ou_m.group(1)} {float(ou_m.group(2)):g}" if ou_m else norm_sel
+    return f"w{week}|{norm_matchup(matchup)}|{market_family}|{norm_ent}|{structured_sel}"
 
 
 @dataclass(frozen=True)
@@ -217,20 +239,37 @@ class GradedRecord:
         }
 
 
+def _espn_get_json(path: str, timeout: int = 20) -> dict[str, Any]:
+    """Fetch JSON over HTTPS from ESPN site API with strict host/path validation."""
+    if not path.startswith("/apis/site/v2/sports/football/nfl/"):
+        raise ValueError(f"Unexpected ESPN API path: {path}")
+    conn = http.client.HTTPSConnection("site.api.espn.com", timeout=timeout)
+    try:
+        conn.request("GET", path, headers=ESPN_HEADERS)
+        resp = conn.getresponse()
+        body = resp.read().decode("utf-8")
+        if resp.status != 200:
+            raise RuntimeError(f"ESPN API {path} returned HTTP {resp.status}")
+        return json.loads(body)
+    finally:
+        conn.close()
+
+
 def fetch_espn_week_boxscores(season: int, week: int) -> dict[str, dict[str, Any]]:
     """Fetch official ESPN final game scores and per-player boxscore stats for an NFL week."""
-    sb_url = (
-        f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
-        f"?seasontype=2&week={week}&dates={season}"
+    sb_path = (
+        f"/apis/site/v2/sports/football/nfl/scoreboard"
+        f"?seasontype=2&week={int(week)}&dates={int(season)}"
     )
-    req = urllib.request.Request(sb_url, headers=ESPN_HEADERS)
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        sb = json.loads(resp.read().decode("utf-8"))
+    sb = _espn_get_json(sb_path, timeout=20)
 
     games: dict[str, dict[str, Any]] = {}
     for ev in sb.get("events", []):
         comp = (ev.get("competitions") or [{}])[0]
         if comp.get("status", {}).get("type", {}).get("name") != "STATUS_FINAL":
+            continue
+        ev_id = str(ev.get("id") or "").strip()
+        if not re.fullmatch(r"\d+", ev_id):
             continue
         teams_map: dict[str, dict[str, Any]] = {}
         away_abbr = ""
@@ -245,13 +284,8 @@ def fetch_espn_week_boxscores(season: int, week: int) -> dict[str, dict[str, Any
             else:
                 home_abbr = abbr
 
-        sum_url = (
-            f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary"
-            f"?event={ev['id']}"
-        )
-        sreq = urllib.request.Request(sum_url, headers=ESPN_HEADERS)
-        with urllib.request.urlopen(sreq, timeout=20) as sresp:
-            summary = json.loads(sresp.read().decode("utf-8"))
+        sum_path = f"/apis/site/v2/sports/football/nfl/summary?event={ev_id}"
+        summary = _espn_get_json(sum_path, timeout=20)
 
         players_stats: dict[str, dict[str, float]] = {}
         for tblock in summary.get("boxscore", {}).get("players", []):
@@ -272,8 +306,8 @@ def fetch_espn_week_boxscores(season: int, week: int) -> dict[str, dict[str, Any
                         raw_v = str(vals[idx]).strip()
                         if cname == "passing" and lb == "C/ATT" and "/" in raw_v:
                             c_part, a_part = raw_v.split("/", 1)
-                            pdict["pass_comp"] = float(c_part)
-                            pdict["pass_att"] = float(a_part)
+                            pdict["qb_comp"] = float(c_part)
+                            pdict["qb_att"] = float(a_part)
                         elif cname == "kicking" and lb in {"FG", "XP"} and "/" in raw_v:
                             m_part, _ = raw_v.split("/", 1)
                             key_name = "fg_made" if lb == "FG" else "pat_made"
@@ -285,11 +319,11 @@ def fetch_espn_week_boxscores(season: int, week: int) -> dict[str, dict[str, Any
                                 continue
                             if cname == "passing":
                                 if lb == "YDS":
-                                    pdict["pass_yds"] = num
+                                    pdict["qb_yds"] = num
                                 elif lb == "TD":
-                                    pdict["pass_tds"] = num
+                                    pdict["qb_tds"] = num
                                 elif lb == "INT":
-                                    pdict["pass_ints"] = num
+                                    pdict["qb_ints"] = num
                             elif cname == "rushing":
                                 if lb == "CAR":
                                     pdict["rush_att"] = num
@@ -414,6 +448,39 @@ def grade_game_line(market: str, play_text: str, game: dict[str, Any]) -> str | 
     return None
 
 
+def _resolve_boxscore_field(canon_stat: str, raw_stat_key: str) -> str | None:
+    """Resolve canonical prop market family to ESPN boxscore stat dictionary key."""
+    if canon_stat == "pass_tds":
+        return "qb_tds"
+    if canon_stat == "pass_comp":
+        return "qb_comp"
+    if canon_stat == "pass_att":
+        return "qb_att"
+    if canon_stat == "pass_yds":
+        return "qb_yds"
+    if canon_stat == "pass_ints":
+        return "qb_ints"
+    if canon_stat in {"rush_att", "rush_yds", "rec_yds", "receptions"}:
+        return canon_stat
+    if canon_stat == "kicking":
+        low = raw_stat_key.lower()
+        if "fg" in low:
+            return "fg_made"
+        if "pat" in low:
+            return "pat_made"
+        return "kicking_pts"
+    if canon_stat == "idp_def":
+        low = raw_stat_key.lower()
+        if "assist" in low:
+            return "assists"
+        if "solo" in low:
+            return "tackles_solo"
+        if "sack" in low:
+            return "sacks"
+        return "tackles_total"
+    return None
+
+
 def grade_player_prop(
     player_name: str,
     direction: str,
@@ -429,29 +496,26 @@ def grade_player_prop(
         return None, None
 
     canon_stat = normalize_market_family(stat_key)
-    stat_lookup = {
-        "pass_tds": "pass_tds",
-        "pass_comp": "pass_comp",
-        "pass_att": "pass_att",
-        "pass_yds": "pass_yds",
-        "pass_ints": "pass_ints",
-        "rush_att": "rush_att",
-        "rush_yds": "rush_yds",
-        "rec_yds": "rec_yds",
-        "receptions": "receptions",
-        "kicking": (
-            "fg_made"
-            if "fg" in stat_key.lower()
-            else ("pat_made" if "pat" in stat_key.lower() else "kicking_pts")
-        ),
-        "idp_def": (
-            "assists"
-            if "assist" in stat_key.lower()
-            else ("tackles_solo" if "solo" in stat_key.lower() else "tackles_total")
-        ),
-    }
-    field = stat_lookup.get(canon_stat, canon_stat)
-    actual = float(pstats.get(field, 0.0))
+    field = _resolve_boxscore_field(canon_stat, stat_key)
+    if field is None:
+        return None, None
+    if field in pstats:
+        actual = float(pstats[field])
+    elif pstats.get("_appeared") == 1.0 and field in {
+        "rush_att",
+        "rush_yds",
+        "rec_yds",
+        "receptions",
+        "qb_tds",
+        "qb_comp",
+        "qb_att",
+        "qb_yds",
+        "qb_ints",
+    }:
+        actual = 0.0
+    else:
+        return None, None
+
     if actual == line:
         return "PUSH", actual
     dir_up = direction.strip().upper()
@@ -878,7 +942,7 @@ def grade_week12_personal_card(
                 units_staked=pr["units"],
                 outcome=res,
                 unit_pnl=american_pnl(res, pr["odds"], pr["units"]),
-                is_official_staked=True,
+                is_official_staked=False,
                 source_file=rel,
             )
         )
@@ -892,15 +956,20 @@ def grade_week12_personal_card(
         game = espn_w12.get(mkey)
         if not game:
             continue
+        legs_clean = re.sub(r"\([^)]*\)", "", sgp["legs_raw"])
+        expected_legs = len([seg for seg in legs_clean.split("+") if seg.strip()])
+        matched_legs = leg_rx.findall(sgp["legs_raw"])
+        if expected_legs < 2 or len(matched_legs) != expected_legs:
+            continue
         leg_outcomes: list[str] = []
-        for pname, ou_ch, line_str, skey in leg_rx.findall(sgp["legs_raw"]):
+        for pname, ou_ch, line_str, skey in matched_legs:
             direction = "OVER" if ou_ch.upper() == "O" else "UNDER"
             res, _ = grade_player_prop(pname.strip(), direction, float(line_str), skey, game)
             if res is None:
                 leg_outcomes = []
                 break
             leg_outcomes.append(res)
-        if not leg_outcomes:
+        if len(leg_outcomes) != expected_legs:
             continue
         sgp_res = (
             "LOSS"
@@ -920,7 +989,7 @@ def grade_week12_personal_card(
                 units_staked=sgp["units"],
                 outcome=sgp_res,
                 unit_pnl=american_pnl(sgp_res, sgp["odds"], sgp["units"]),
-                is_official_staked=True,
+                is_official_staked=False,
                 source_file=rel,
             )
         )
@@ -930,8 +999,13 @@ def grade_week12_personal_card(
         re.I,
     )
     for par in parsed["parlays"]:
+        legs_clean = re.sub(r"\([^)]*\)", "", par["legs_raw"])
+        expected_legs = len([seg for seg in legs_clean.split("+") if seg.strip()])
+        matched_legs = ortho_rx.findall(par["legs_raw"])
+        if expected_legs < 2 or len(matched_legs) != expected_legs:
+            continue
         leg_outcomes = []
-        for raw_m, pname, ou_ch, line_str, skey in ortho_rx.findall(par["legs_raw"]):
+        for raw_m, pname, ou_ch, line_str, skey in matched_legs:
             game = espn_w12.get(norm_matchup(raw_m))
             if not game:
                 leg_outcomes = []
@@ -942,7 +1016,7 @@ def grade_week12_personal_card(
                 leg_outcomes = []
                 break
             leg_outcomes.append(res)
-        if not leg_outcomes:
+        if len(leg_outcomes) != expected_legs:
             continue
         par_res = (
             "LOSS"
@@ -962,7 +1036,7 @@ def grade_week12_personal_card(
                 units_staked=par["units"],
                 outcome=par_res,
                 unit_pnl=american_pnl(par_res, par["odds"], par["units"]),
-                is_official_staked=True,
+                is_official_staked=False,
                 source_file=rel,
             )
         )
@@ -983,13 +1057,22 @@ def grade_week13_tnf_card(root: Path, espn_w13: dict[str, dict[str, Any]]) -> li
         return records
 
     in_sec3 = False
+    is_tier1 = True
     for line in fp.read_text(encoding="utf-8", errors="ignore").splitlines():
         if line.startswith("## 3."):
             in_sec3 = True
             continue
         if line.startswith("## 4."):
             break
-        if not in_sec3 or not line.startswith("|"):
+        if not in_sec3:
+            continue
+        if line.startswith("### Tier 1"):
+            is_tier1 = True
+            continue
+        if line.startswith("### Tier 2"):
+            is_tier1 = False
+            continue
+        if not line.startswith("|"):
             continue
         cells = [c.strip() for c in line.strip("|").split("|")]
         if len(cells) < 8 or not cells[0].isdigit():
@@ -1043,7 +1126,7 @@ def grade_week13_tnf_card(root: Path, espn_w13: dict[str, dict[str, Any]]) -> li
                 units_staked=units,
                 outcome=res,
                 unit_pnl=american_pnl(res, odds, units),
-                is_official_staked=True,
+                is_official_staked=is_tier1,
                 source_file=rel,
             )
         )
@@ -1154,8 +1237,14 @@ def reconcile_all(
     if grade_espn:
         espn_w12 = fetch_espn_week_boxscores(2026, 12)
         espn_w13 = fetch_espn_week_boxscores(2026, 13)
-        candidates.extend(grade_week12_personal_card(root, espn_w12))
-        candidates.extend(grade_week13_tnf_card(root, espn_w13))
+        w12_recs = grade_week12_personal_card(root, espn_w12)
+        w13_recs = grade_week13_tnf_card(root, espn_w13)
+        if not w12_recs or not w13_recs:
+            raise RuntimeError(
+                f"Incomplete ESPN live grading coverage: w12={len(w12_recs)}, w13={len(w13_recs)}"
+            )
+        candidates.extend(w12_recs)
+        candidates.extend(w13_recs)
 
     deduped: list[GradedRecord] = []
     seen: set[str] = set()
@@ -1208,6 +1297,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Output JSON path.")
     args = parser.parse_args(argv)
+
+    if not args.grade_espn and args.out.resolve() == DEFAULT_OUT.resolve():
+        print(
+            "Refusing to overwrite committed ledger in offline mode; "
+            "pass --grade-espn or an explicit --out path.",
+            file=sys.stderr,
+        )
+        return 2
 
     ledger = reconcile_all(REPO_ROOT, grade_espn=args.grade_espn)
     args.out.parent.mkdir(parents=True, exist_ok=True)

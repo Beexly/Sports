@@ -468,7 +468,8 @@ export function summarizeConfidenceTierCalibrationArtifact(
     activeMarkets.length > 0
       ? Math.max(...activeMarkets.map((m) => m.maxCertifiedTierInt))
       : 79;
-  const highTierCappedBelow80 = !markets.some((m) => m.certified80Plus);
+  const highTierCappedBelow80 =
+    activeMarkets.length === 0 || !activeMarkets.every((m) => m.certified80Plus);
 
   const rawHeadline = highTierCappedBelow80
     ? `Market cap active · Highest open tier ${overallMaxTierCapInt}/100`

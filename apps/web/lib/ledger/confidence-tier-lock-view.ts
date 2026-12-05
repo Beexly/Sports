@@ -19,17 +19,54 @@ import {
 export type { ConfidenceTierAuditMarketRow, ConfidenceTierAuditSummary };
 export { summarizeConfidenceTierCalibrationArtifact };
 
-const POSITIONING_RE = new RegExp(buildPositioningRegex(FORBIDDEN_PHRASES).source, "gi");
+const POSITIONING_RE = buildPositioningRegex(FORBIDDEN_PHRASES);
+
+function isWordChar(ch: string | undefined): boolean {
+  return ch !== undefined && /[A-Za-z0-9_]/.test(ch);
+}
+
+function replacePhraseLiteral(
+  text: string,
+  phrase: string,
+  replacement: string,
+  requireWordBoundary: boolean,
+): string {
+  if (!phrase) return text;
+  const lowerPhrase = phrase.toLowerCase();
+  const lowerText = text.toLowerCase();
+  const len = lowerPhrase.length;
+  let result = "";
+  let cursor = 0;
+
+  while (cursor < text.length) {
+    const idx = lowerText.indexOf(lowerPhrase, cursor);
+    if (idx === -1) {
+      result += text.slice(cursor);
+      break;
+    }
+    const before = idx > 0 ? text[idx - 1] : undefined;
+    const after = idx + len < text.length ? text[idx + len] : undefined;
+    const boundaryOk = !requireWordBoundary || (!isWordChar(before) && !isWordChar(after));
+    if (boundaryOk) {
+      result += text.slice(cursor, idx) + replacement;
+      cursor = idx + len;
+    } else {
+      result += text.slice(cursor, idx + 1);
+      cursor = idx + 1;
+    }
+  }
+  return result;
+}
 
 /** Scrub internal modeling jargon and prohibited positioning/hype phrases. */
 export function sanitizeTierAuditCopy(text: string): string {
-  let clean = sanitizeMathJargonCopy(text).replace(POSITIONING_RE, "statistical checks");
+  let clean = sanitizeMathJargonCopy(text);
+  for (let i = 0; i < 64 && POSITIONING_RE.test(clean); i += 1) {
+    clean = clean.replace(POSITIONING_RE, "statistical checks");
+  }
   for (const phrase of getBannedPhraseList()) {
-    const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const pat = !phrase.includes(" ") && phrase.length <= 6
-      ? new RegExp(`\\b${escaped}\\b`, "gi")
-      : new RegExp(escaped, "gi");
-    clean = clean.replace(pat, "statistical checks");
+    const requireWordBoundary = !phrase.includes(" ") && phrase.length <= 6;
+    clean = replacePhraseLiteral(clean, phrase, "statistical checks", requireWordBoundary);
   }
   return clean.replace(/\s+/g, " ").trim();
 }

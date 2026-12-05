@@ -16,16 +16,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import contextlib
 import csv
 import hashlib
 import json
 import math
 import os
-import shutil
-import subprocess
 import sys
-import tempfile
 from collections import defaultdict
 from collections.abc import Sequence
 from datetime import datetime
@@ -326,28 +322,26 @@ def _neon_sleep_window_active() -> bool:
     return (2 * 60 + 30) <= hhmm <= (6 * 60 + 30)
 
 
-def _neon_argv() -> list[str]:
-    found = shutil.which("neon") or shutil.which("neonctl")
-    if not found:
-        raise RuntimeError("neon CLI not found on PATH")
-    if found.lower().endswith((".cmd", ".bat")):
-        return ["cmd.exe", "/c", found]
-    return [found]
-
-
 def load_neon_rows(
     project_id: str = NEON_PROJECT_ID,
     role_name: str = NEON_ROLE,
     branch: str = NEON_BRANCH,
 ) -> list[dict[str, Any]]:
-    """Query settled picks read-only via neon CLI (never prints connection strings)."""
+    """Query settled official picks read-only via psycopg2 (never prints connection strings)."""
     if _neon_sleep_window_active():
         raise RuntimeError(
             "Refusing --live-neon query during Neon sleep window (02:30-06:30 America/Chicago)."
         )
 
+    db_url = os.environ.get("NEON_RO_DATABASE_URL") or os.environ.get("DATABASE_URL")
+    if not db_url:
+        raise RuntimeError(
+            f"Missing NEON_RO_DATABASE_URL or DATABASE_URL for {project_id}/{branch} ({role_name})."
+        )
+
+    import psycopg2  # noqa: PLC0415
+
     sql = (
-        "COPY ("
         "SELECT p.id, p.\"pickType\"::text AS pick_type, "
         "(p.confidence / 100.0)::float AS p, "
         "p.result::text AS result, "
@@ -357,47 +351,16 @@ def load_neon_rows(
         "FROM picks p "
         "JOIN pick_settlement_events e ON e.\"pickId\" = p.id "
         "WHERE p.\"isPublished\" = true "
+        "AND p.tier = 'PREMIUM' "
+        "AND p.\"pickGrade\" IN ('STRONG_PLAY', 'ELITE_PLAY') "
         "AND p.result IN ('WIN', 'LOSS', 'PUSH') "
         "AND p.confidence IS NOT NULL "
-        "ORDER BY p.\"settledAt\" ASC NULLS LAST, p.id ASC"
-        ") TO STDOUT WITH (FORMAT csv, HEADER);"
+        "ORDER BY p.\"settledAt\" ASC NULLS LAST, p.id ASC;"
     )
-    argv = _neon_argv()
-    fd, tmp_path = tempfile.mkstemp(suffix=".sql", text=True)
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            fh.write(sql + "\n")
-        proc = subprocess.run(
-            [
-                *argv,
-                "psql",
-                branch,
-                "--project-id",
-                project_id,
-                "--role-name",
-                role_name,
-                "--",
-                "-f",
-                tmp_path,
-            ],
-            capture_output=True,
-            text=True,
-            timeout=180,
-            check=False,
-        )
-    finally:
-        with contextlib.suppress(OSError):
-            os.unlink(tmp_path)
-
-    if proc.returncode != 0:
-        raise RuntimeError(f"neon psql query failed with exit code {proc.returncode}")
-
-    lines = [
-        line for line in proc.stdout.splitlines() if line.strip() and not line.startswith("INFO:")
-    ]
-    if not lines:
-        return []
-    raw_rows = list(csv.DictReader(lines))
+    with psycopg2.connect(db_url) as conn, conn.cursor() as cur:
+        cur.execute(sql)
+        cols = [desc[0] for desc in cur.description]
+        raw_rows = [dict(zip(cols, row, strict=True)) for row in cur.fetchall()]
     return normalize_rows(raw_rows)
 
 
@@ -1104,6 +1067,15 @@ def compute_before_after_metrics(
     }
 
 
+def _attach_artifact_sha256(artifact: dict[str, Any]) -> None:
+    """Compute canonical SHA-256 over the complete artifact excluding artifact_sha256."""
+    artifact.pop("artifact_sha256", None)
+    canonical = json.dumps(
+        artifact, sort_keys=True, ensure_ascii=True, separators=(",", ":")
+    ).encode("ascii")
+    artifact["artifact_sha256"] = hashlib.sha256(canonical).hexdigest()
+
+
 def build_lock_artifact(
     rows: Sequence[dict[str, Any]],
     min_bucket_n: int = 30,
@@ -1117,11 +1089,7 @@ def build_lock_artifact(
     before_after = compute_before_after_metrics(rows, artifact)
     artifact["before_after"] = before_after
     artifact["source"] = source_meta or {"transport": "in-memory"}
-
-    canonical = json.dumps(
-        artifact, sort_keys=True, ensure_ascii=True, separators=(",", ":")
-    ).encode("ascii")
-    artifact["artifact_sha256"] = hashlib.sha256(canonical).hexdigest()
+    _attach_artifact_sha256(artifact)
     return artifact
 
 
@@ -1172,8 +1140,37 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Missing extra JSON input: {args.extra_json}", file=sys.stderr)
             return 2
         extra_rows = load_extra_json_rows(args.extra_json)
-        rows.extend(extra_rows)
-        sources.append(f"json:{args.extra_json.name}({len(extra_rows)})")
+        if (
+            rows
+            and extra_rows
+            and (
+                not all(r.get("_ts") is not None for r in rows)
+                or not all(r.get("_ts") is not None for r in extra_rows)
+            )
+        ):
+            print(
+                "Mixed calibration inputs require timestamps on every row to verify chronology.",
+                file=sys.stderr,
+            )
+            return 2
+        seen_by_id: dict[str, dict[str, Any]] = {str(r["id"]): r for r in rows}
+        added_extra = 0
+        for er in extra_rows:
+            rid = str(er["id"])
+            existing = seen_by_id.get(rid)
+            if existing is not None:
+                if existing["result"] != er["result"]:
+                    print(
+                        f"Conflicting duplicate pick id {rid}: "
+                        f"{existing['result']} vs {er['result']}",
+                        file=sys.stderr,
+                    )
+                    return 2
+                continue
+            seen_by_id[rid] = er
+            rows.append(er)
+            added_extra += 1
+        sources.append(f"json:{args.extra_json.name}({added_extra})")
 
     if not rows:
         print("No usable settled rows loaded.", file=sys.stderr)
@@ -1206,6 +1203,7 @@ def main(argv: list[str] | None = None) -> int:
             ).get("summary"),
             "artifact_sha256": cli_payload.get("artifact_sha256"),
         }
+        _attach_artifact_sha256(artifact)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     rendered = json.dumps(artifact, indent=2, ensure_ascii=True) + "\n"
