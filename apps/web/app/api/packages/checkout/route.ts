@@ -191,7 +191,11 @@ export async function GET(req: Request) {
   const plan = rawPlan && rawPlan.trim() ? rawPlan.trim() : undefined;
   const origin = resolveSafeOrigin(req);
 
-  if (normalizedSlug === "open-field-pass" || normalizedSlug === "free-proof-room") {
+  if (
+    normalizedSlug === "open-field-pass" ||
+    normalizedSlug === "free-proof-room" ||
+    normalizedSlug === "free-war-room"
+  ) {
     const freeProofUrl =
       resolveWhopCheckoutUrl("WHOP_CHECKOUT_FREE_PROOF_ROOM") ??
       "https://whop.com/checkout/plan_vrJX4trKVp9Qs";

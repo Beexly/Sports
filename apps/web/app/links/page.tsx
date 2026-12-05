@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
+import { OfferEmailCaptureBar } from "@/components/conversion/offer-email-capture-bar";
 import { buildUtmUrl } from "@/lib/analytics/utm-attribution";
 import {
   ACTIVE_PRE_KICKOFF_PROMO_CODE,
@@ -74,6 +75,14 @@ export default async function LinksPage({
     ...utmParams,
     content: "free_war_room",
   });
+  const proMonthlyCheckoutUrl = buildUtmUrl(
+    "/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly",
+    { ...utmParams, content: "pro_monthly_39" },
+  );
+  const rosCheckoutUrl = buildUtmUrl(
+    "/api/packages/checkout?packageSlug=season-membership&plan=rest-of-season",
+    { ...utmParams, content: "rest_of_season_149" },
+  );
   const sundayCreditBackCheckoutUrl = buildUtmUrl(
     "/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true",
     { ...utmParams, content: "sunday_credit_back_39" },
@@ -98,7 +107,7 @@ export default async function LinksPage({
             <span className="border border-mineral bg-eclipse px-3 py-1 font-numerals">
               {gate.checkoutEnabled
                 ? "Active Slate Checkout Open"
-                : "Discipline Gate: Open Free Tools"}
+                : "GSE Pro + Live Tools Open"}
             </span>
             <span className="border border-plasma/50 bg-plasma/10 px-3 py-1 font-numerals text-plasma">
               Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} on Standard &amp; Pro
@@ -130,45 +139,76 @@ export default async function LinksPage({
             </span>
           </TrackedCheckoutLink>
 
-          <Link
-            href={packagesUrl}
-            className="flex min-h-[56px] items-center justify-between gap-4 border border-plasma/60 bg-eclipse px-5 py-4 transition-colors hover:border-plasma"
+          <TrackedCheckoutLink
+            href={proMonthlyCheckoutUrl}
+            surface="links_bio_hub"
+            packageSlug="season-membership"
+            packageName="GSE Pro Founding Monthly"
+            plan="founding-monthly"
+            price={39}
+            ctaLabel="links_pro_monthly_39"
+            className="flex min-h-[56px] items-center justify-between gap-4 border border-plasma/80 bg-eclipse px-5 py-4 transition-colors hover:border-plasma"
           >
             <div>
               <p className="font-numerals text-[11px] uppercase tracking-[0.18em] text-plasma">
-                All Passes &amp; Plans
+                Direct 1-Click Access | $39/mo (Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} 20% Off)
               </p>
               <p className="mt-0.5 text-base font-semibold text-ion-white">
-                View Active Slate Packs &amp; Pro Membership
+                Unlock GSE Pro: Full +EV Scanner, NBA Props, {activeSlate.slateLabel} DFS &amp; Sunday Slate
               </p>
             </div>
             <span className="font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-plasma">
-              Browse -&gt;
-            </span>
-          </Link>
-
-          <TrackedCheckoutLink
-            href={sundayCreditBackCheckoutUrl}
-            surface="links_bio_hub"
-            packageSlug="sunday-full-slate-pack"
-            packageName="Sunday Credit-Back Slate"
-            plan="credit-back"
-            price={39}
-            ctaLabel="links_sunday_credit_back_39"
-            className="flex min-h-[56px] items-center justify-between gap-4 border border-mineral bg-eclipse px-5 py-4 transition-colors hover:border-plasma"
-          >
-            <div>
-              <p className="font-numerals text-[11px] uppercase tracking-[0.18em] text-ion-2">
-                Featured Single Slate | $39 Credit-Back
-              </p>
-              <p className="mt-0.5 text-base font-semibold text-ion-white">
-                Unlock Sunday Main Slate ($39 Credits Toward Rest-of-Season)
-              </p>
-            </div>
-            <span className="font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-ion-white">
-              Unlock -&gt;
+              Join Pro -&gt;
             </span>
           </TrackedCheckoutLink>
+
+          {gate.checkoutEnabled ? (
+            <TrackedCheckoutLink
+              href={sundayCreditBackCheckoutUrl}
+              surface="links_bio_hub"
+              packageSlug="sunday-full-slate-pack"
+              packageName="Sunday Credit-Back Slate"
+              plan="credit-back"
+              price={39}
+              ctaLabel="links_sunday_credit_back_39"
+              className="flex min-h-[56px] items-center justify-between gap-4 border border-mineral bg-eclipse px-5 py-4 transition-colors hover:border-plasma"
+            >
+              <div>
+                <p className="font-numerals text-[11px] uppercase tracking-[0.18em] text-ion-2">
+                  Featured Single Slate | $39 Credit-Back
+                </p>
+                <p className="mt-0.5 text-base font-semibold text-ion-white">
+                  Unlock Sunday Main Slate ($39 - 7-Day Free Replacement)
+                </p>
+              </div>
+              <span className="font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-ion-white">
+                Unlock -&gt;
+              </span>
+            </TrackedCheckoutLink>
+          ) : (
+            <TrackedCheckoutLink
+              href={rosCheckoutUrl}
+              surface="links_bio_hub"
+              packageSlug="season-membership"
+              packageName="GSE Pro Rest-of-Season All-Access"
+              plan="rest-of-season"
+              price={149}
+              ctaLabel="links_rest_of_season_149"
+              className="flex min-h-[56px] items-center justify-between gap-4 border border-mineral bg-eclipse px-5 py-4 transition-colors hover:border-plasma"
+            >
+              <div>
+                <p className="font-numerals text-[11px] uppercase tracking-[0.18em] text-ion-2">
+                  All-Access Season Pass | $149 One-Time
+                </p>
+                <p className="mt-0.5 text-base font-semibold text-ion-white">
+                  Unlock Rest-of-Season All-Access (NFL + NBA + +EV Scanner + DFS)
+                </p>
+              </div>
+              <span className="font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-ion-white">
+                Unlock -&gt;
+              </span>
+            </TrackedCheckoutLink>
+          )}
 
           <Link
             href={evUrl}
@@ -184,6 +224,23 @@ export default async function LinksPage({
             </div>
             <span className="font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-ion-1">
               Scan -&gt;
+            </span>
+          </Link>
+
+          <Link
+            href={packagesUrl}
+            className="flex min-h-[56px] items-center justify-between gap-4 border border-plasma/60 bg-eclipse px-5 py-4 transition-colors hover:border-plasma"
+          >
+            <div>
+              <p className="font-numerals text-[11px] uppercase tracking-[0.18em] text-plasma">
+                All Passes &amp; Plans
+              </p>
+              <p className="mt-0.5 text-base font-semibold text-ion-white">
+                View Active Slate Packs &amp; Pro Membership
+              </p>
+            </div>
+            <span className="font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-plasma">
+              Browse -&gt;
             </span>
           </Link>
 
@@ -204,6 +261,8 @@ export default async function LinksPage({
             </span>
           </Link>
         </section>
+
+        <OfferEmailCaptureBar surface="links_bio_hub" className="mt-8" />
 
         <p className="mt-8 text-center text-xs leading-5 text-ion-2">
           Sports analytics and statistical research only. Not a sportsbook; no wagers accepted.
