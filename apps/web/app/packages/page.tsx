@@ -112,7 +112,7 @@ export default async function PackagesPage(): Promise<JSX.Element> {
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <span className="rounded border border-caution/50 bg-caution/10 px-2.5 py-1 font-mono text-xs font-semibold text-caution">
-                Code {ACTIVE_PRE_KICKOFF_PROMO_CODE}: 20% off first payment ($29 -&gt; $23.20)
+                Code {ACTIVE_PRE_KICKOFF_PROMO_CODE}: $5.80 off first payment ($29 -&gt; $23.20)
               </span>
               <TrackedCheckoutLink
                 href={FREE_WAR_ROOM_WHOP_URL}
