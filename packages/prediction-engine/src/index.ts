@@ -6506,6 +6506,7 @@ export * as redlineEchartsSpecs from "./nfl/redline-echarts-specs.js";
 export * as plainEnglishGlossary from "./nfl/plain-english-glossary.js";
 export * as expressionDisplayAndMcPlayoff from "./nfl/expression-display-and-mc-playoff.js";
 export * as wave2EdgeFalsify from "./edge-lab/falsify.js";
+export * from "./weather/weather-adjust.js";
 
 
 

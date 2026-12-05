@@ -1,0 +1,34 @@
+venue_id,team_abbr,stadium_name,aliases,seasons_active,roof_type,lat,lon,axis_deg,azimuth_status,crosswind_enabled,notes
+ARI,ARI,State Farm Stadium,,2006+,retractable,33.5270393,-112.2617088,143.7,VERIFIED,true,Crosswind decomposition active ONLY when roofOpen=true
+ATL,ATL,Mercedes-Benz Stadium,,2017+,retractable,33.7554123,-84.4008493,90.0,UNVERIFIED,false,Overwrote invalid 20.0 deg with E-W truss/seating axis ~90.0 deg; crosswind gated OFF
+BAL,BAL,M&T Bank Stadium,,1998+,open-air,39.2779734,-76.6226651,,PARTIAL,false,Conflicting azimuth sources (+/-10 deg conflict); crosswind gated OFF
+BUF_1973,BUF,Highmark Stadium (1973),,2018-2025,open-air,42.7730293,-78.7921925,77.0,PARTIAL,false,Legacy Orchard Park stadium for 2018-2025 historical backtests; crosswind gated OFF
+BUF_2026,BUF,New Highmark Stadium,,2026+,open-air,42.7730293,-78.7921925,,PARTIAL,false,Open air + 65% seat canopy; 0.6 deg OUW vs 168.0 deg Erie County Lease conflict; crosswind gated OFF pending 2026 satellite endzone verification
+CAR,CAR,Bank of America Stadium,,1996+,open-air,35.225774,-80.8528276,,PARTIAL,false,Conflicting azimuth sources (+/-10 deg conflict); crosswind gated OFF
+CHI,CHI,Soldier Field,,1971+,open-air,41.8624515,-87.6167151,,PARTIAL,false,Single-source partial; crosswind gated OFF pending multi-source endzone verification
+CIN,CIN,Paycor Stadium,Paul Brown Stadium,2000+,open-air,39.0954645,-84.5160488,146.3,VERIFIED,true,Multi-source verified [0-180) axis
+CLE,CLE,Huntington Bank Field,Cleveland Browns Stadium,1999+,open-air,41.5060559,-81.6997118,50.7,VERIFIED,true,Multi-source verified [0-180) axis
+DAL,DAL,AT&T Stadium,,2009+,retractable,32.7478503,-97.0928337,,UNVERIFIED,false,Azimuth unverified; crosswind gated OFF
+DEN,DEN,Empower Field at Mile High,,2001+,open-air,39.743952,-105.0192228,,PARTIAL,false,Single-source partial; crosswind gated OFF pending multi-source endzone verification
+DET,DET,Ford Field,,2002+,fixed-dome,42.3399568,-83.0456166,,DOME_INACTIVE,false,Fixed dome (wind=0)
+GB,GB,Lambeau Field,,1957+,open-air,44.5009705,-88.0619681,,PARTIAL,false,Single-source partial; crosswind gated OFF pending multi-source endzone verification
+HOU,HOU,Reliant Stadium,NRG Stadium,2002+,retractable,29.68486,-95.41080,,UNVERIFIED,false,Reverted Aug 2026 alias Reliant Stadium / NRG Stadium; azimuth unverified; crosswind gated OFF
+IND,IND,Lucas Oil Stadium,,2008+,retractable,39.7590621,-86.1638376,,UNVERIFIED,false,Azimuth unverified; crosswind gated OFF
+JAX,JAX,EverBank Stadium,TIAA Bank Field,1995+,open-air,30.3239811,-81.6373046,15.3,VERIFIED,true,Multi-source verified [0-180) axis
+KC,KC,Arrowhead Stadium,GEHA Field at Arrowhead Stadium,1972+,open-air,39.0489358,-94.4839993,142.5,VERIFIED,true,Multi-source verified [0-180) axis
+LAC,LAC,SoFi Stadium,,2020+,fixed-dome,33.9534074,-118.3390098,,UNVERIFIED,false,Canopy open-sides dome hybrid; azimuth unverified; crosswind gated OFF
+LAR,LAR,SoFi Stadium,,2020+,fixed-dome,33.9534074,-118.3390098,,UNVERIFIED,false,Canopy open-sides dome hybrid; azimuth unverified; crosswind gated OFF
+LV,LV,Allegiant Stadium,,2020+,fixed-dome,36.0907359,-115.1833303,,DOME_INACTIVE,false,Fixed dome (wind=0)
+MIA,MIA,Hard Rock Stadium,,1987+,open-air,25.9579032,-80.2388497,126.9,VERIFIED,true,Multi-source verified [0-180) axis
+MIN,MIN,U.S. Bank Stadium,,2016+,fixed-dome,44.9749861,-93.2598737,,DOME_INACTIVE,false,Fixed dome (wind=0)
+NE,NE,Gillette Stadium,,2002+,open-air,42.0908879,-71.2641731,,PARTIAL,false,Conflicting azimuth sources (+/-10 deg conflict); crosswind gated OFF
+NO,NO,Caesars Superdome,Mercedes-Benz Superdome,1975+,fixed-dome,29.9510489,-90.0812,,DOME_INACTIVE,false,Fixed dome (wind=0); verified Superdome longitude -90.0812 (not -90.811111 typo)
+NYG,NYG,MetLife Stadium,,2010+,open-air,40.8135071,-74.0743442,,PARTIAL,false,Single-source partial; crosswind gated OFF pending multi-source endzone verification
+NYJ,NYJ,MetLife Stadium,,2010+,open-air,40.8135071,-74.0743442,,PARTIAL,false,Single-source partial; crosswind gated OFF pending multi-source endzone verification
+PHI,PHI,Lincoln Financial Field,,2003+,open-air,39.9009099,-75.1674892,167.0,VERIFIED,true,Multi-source verified [0-180) axis
+PIT,PIT,Acrisure Stadium,Heinz Field,2001+,open-air,40.4467166,-80.0157199,,PARTIAL,false,Conflicting azimuth sources (+/-10 deg conflict); crosswind gated OFF
+SEA,SEA,Lumen Field,CenturyLink Field,2002+,open-air,47.5953459,-122.3316443,,PARTIAL,false,Conflicting azimuth sources (+/-10 deg conflict); crosswind gated OFF
+SF,SF,Levi's Stadium,,2014+,open-air,37.4029867,-121.9696489,141.7,VERIFIED,true,Multi-source verified [0-180) axis
+TB,TB,Raymond James Stadium,,1998+,open-air,27.9759793,-82.5033545,,PARTIAL,false,Single-source partial; crosswind gated OFF pending multi-source endzone verification
+TEN,TEN,Nissan Stadium,,1999+,open-air,36.1665236,-86.7713148,160.8,VERIFIED,true,Multi-source verified [0-180) axis
+WAS,WAS,Northwest Stadium,FedExField,1997+,open-air,38.9076694,-76.864533,124.2,VERIFIED,true,Multi-source verified [0-180) axis
