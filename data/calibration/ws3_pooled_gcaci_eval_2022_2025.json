@@ -1,0 +1,298 @@
+{
+  "schema_version": "dec2026_ws3_conformal_v1",
+  "zero_market_inputs": true,
+  "selection_seasons": [
+    2019,
+    2020,
+    2021
+  ],
+  "eval_seasons": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "selection_games": 821,
+  "eval_games": 1139,
+  "selected_params": {
+    "sarc_best_kappa": 50,
+    "gcaci_best_gamma": 0.03,
+    "hg_crc_n_min": 30
+  },
+  "selection_2019_2021": {
+    "sarc_grid": {
+      "25": {
+        "global": {
+          "n": 821,
+          "coverage": 0.9086,
+          "mean_half_width": 24.594,
+          "coverage_err": 0.0086
+        },
+        "outdoor": {
+          "n": 584,
+          "coverage": 0.9075,
+          "mean_half_width": 24.905,
+          "coverage_err": 0.0075
+        },
+        "wind_10_14": {
+          "n": 137,
+          "coverage": 0.927,
+          "mean_half_width": 26.074,
+          "coverage_err": 0.027
+        },
+        "wind_15+": {
+          "n": 79,
+          "coverage": 0.8987,
+          "mean_half_width": 24.426,
+          "coverage_err": 0.0013
+        }
+      },
+      "50": {
+        "global": {
+          "n": 821,
+          "coverage": 0.9074,
+          "mean_half_width": 24.542,
+          "coverage_err": 0.0074
+        },
+        "outdoor": {
+          "n": 584,
+          "coverage": 0.9058,
+          "mean_half_width": 24.832,
+          "coverage_err": 0.0058
+        },
+        "wind_10_14": {
+          "n": 137,
+          "coverage": 0.9197,
+          "mean_half_width": 25.827,
+          "coverage_err": 0.0197
+        },
+        "wind_15+": {
+          "n": 79,
+          "coverage": 0.8987,
+          "mean_half_width": 24.315,
+          "coverage_err": 0.0013
+        }
+      },
+      "70": {
+        "global": {
+          "n": 821,
+          "coverage": 0.905,
+          "mean_half_width": 24.518,
+          "coverage_err": 0.005
+        },
+        "outdoor": {
+          "n": 584,
+          "coverage": 0.9024,
+          "mean_half_width": 24.798,
+          "coverage_err": 0.0024
+        },
+        "wind_10_14": {
+          "n": 137,
+          "coverage": 0.9197,
+          "mean_half_width": 25.702,
+          "coverage_err": 0.0197
+        },
+        "wind_15+": {
+          "n": 79,
+          "coverage": 0.8734,
+          "mean_half_width": 24.28,
+          "coverage_err": 0.0266
+        }
+      },
+      "100": {
+        "global": {
+          "n": 821,
+          "coverage": 0.905,
+          "mean_half_width": 24.495,
+          "coverage_err": 0.005
+        },
+        "outdoor": {
+          "n": 584,
+          "coverage": 0.9024,
+          "mean_half_width": 24.765,
+          "coverage_err": 0.0024
+        },
+        "wind_10_14": {
+          "n": 137,
+          "coverage": 0.9197,
+          "mean_half_width": 25.576,
+          "coverage_err": 0.0197
+        },
+        "wind_15+": {
+          "n": 79,
+          "coverage": 0.8734,
+          "mean_half_width": 24.256,
+          "coverage_err": 0.0266
+        }
+      }
+    },
+    "pooled_gcaci_grid": {
+      "0.03": {
+        "global": {
+          "n": 821,
+          "coverage": 0.9001,
+          "mean_half_width": 22.989,
+          "coverage_err": 0.0001
+        },
+        "outdoor": {
+          "n": 584,
+          "coverage": 0.8921,
+          "mean_half_width": 23.149,
+          "coverage_err": 0.0079
+        },
+        "wind_10_14": {
+          "n": 137,
+          "coverage": 0.8905,
+          "mean_half_width": 23.104,
+          "coverage_err": 0.0095
+        },
+        "wind_15+": {
+          "n": 79,
+          "coverage": 0.8861,
+          "mean_half_width": 22.891,
+          "coverage_err": 0.0139
+        },
+        "pruned_windy_games_routed_to_outdoor": 60
+      },
+      "0.05": {
+        "global": {
+          "n": 821,
+          "coverage": 0.9013,
+          "mean_half_width": 23.145,
+          "coverage_err": 0.0013
+        },
+        "outdoor": {
+          "n": 584,
+          "coverage": 0.8938,
+          "mean_half_width": 23.404,
+          "coverage_err": 0.0062
+        },
+        "wind_10_14": {
+          "n": 137,
+          "coverage": 0.8978,
+          "mean_half_width": 23.342,
+          "coverage_err": 0.0022
+        },
+        "wind_15+": {
+          "n": 79,
+          "coverage": 0.8734,
+          "mean_half_width": 23.298,
+          "coverage_err": 0.0266
+        },
+        "pruned_windy_games_routed_to_outdoor": 60
+      },
+      "0.08": {
+        "global": {
+          "n": 821,
+          "coverage": 0.9026,
+          "mean_half_width": 22.977,
+          "coverage_err": 0.0026
+        },
+        "outdoor": {
+          "n": 584,
+          "coverage": 0.8955,
+          "mean_half_width": 23.343,
+          "coverage_err": 0.0045
+        },
+        "wind_10_14": {
+          "n": 137,
+          "coverage": 0.9051,
+          "mean_half_width": 23.116,
+          "coverage_err": 0.0051
+        },
+        "wind_15+": {
+          "n": 79,
+          "coverage": 0.8734,
+          "mean_half_width": 23.452,
+          "coverage_err": 0.0266
+        },
+        "pruned_windy_games_routed_to_outdoor": 60
+      }
+    }
+  },
+  "disjoint_eval_2022_2025": {
+    "legacy_sarc_kappa_200": {
+      "global": {
+        "n": 1139,
+        "coverage": 0.9034,
+        "mean_half_width": 22.992,
+        "coverage_err": 0.0034
+      },
+      "outdoor": {
+        "n": 777,
+        "coverage": 0.9048,
+        "mean_half_width": 22.945,
+        "coverage_err": 0.0048
+      },
+      "wind_10_14": {
+        "n": 145,
+        "coverage": 0.9103,
+        "mean_half_width": 22.807,
+        "coverage_err": 0.0103
+      },
+      "wind_15+": {
+        "n": 65,
+        "coverage": 0.9538,
+        "mean_half_width": 22.553,
+        "coverage_err": 0.0538
+      }
+    },
+    "sarc_tuned": {
+      "global": {
+        "n": 1139,
+        "coverage": 0.9034,
+        "mean_half_width": 22.978,
+        "coverage_err": 0.0034
+      },
+      "outdoor": {
+        "n": 777,
+        "coverage": 0.9048,
+        "mean_half_width": 22.924,
+        "coverage_err": 0.0048
+      },
+      "wind_10_14": {
+        "n": 145,
+        "coverage": 0.9103,
+        "mean_half_width": 22.793,
+        "coverage_err": 0.0103
+      },
+      "wind_15+": {
+        "n": 65,
+        "coverage": 0.9538,
+        "mean_half_width": 22.335,
+        "coverage_err": 0.0538
+      }
+    },
+    "pooled_normalized_gcaci": {
+      "global": {
+        "n": 1139,
+        "coverage": 0.8973,
+        "mean_half_width": 22.763,
+        "coverage_err": 0.0027
+      },
+      "outdoor": {
+        "n": 777,
+        "coverage": 0.8983,
+        "mean_half_width": 22.997,
+        "coverage_err": 0.0017
+      },
+      "wind_10_14": {
+        "n": 145,
+        "coverage": 0.9034,
+        "mean_half_width": 22.828,
+        "coverage_err": 0.0034
+      },
+      "wind_15+": {
+        "n": 65,
+        "coverage": 0.9385,
+        "mean_half_width": 22.532,
+        "coverage_err": 0.0385
+      },
+      "pruned_windy_games_routed_to_outdoor": 0
+    }
+  },
+  "e_process_gate_checks": {
+    "pass_at_E24_dBrier_m00136": true,
+    "reject_at_E24_dBrier_m00026": false
+  }
+}
