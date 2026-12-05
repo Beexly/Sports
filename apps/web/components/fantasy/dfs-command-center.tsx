@@ -533,7 +533,7 @@ export function DfsCommandCenter({
                       });
                       if (first) switchSlate(first.draftGroupId);
                     }}
-                    className={`rounded border px-2.5 py-1 font-mono text-[11px] font-semibold ${
+                    className={`min-h-[44px] rounded-md border px-3.5 py-1.5 font-mono text-[13px] font-semibold transition-colors ${
                       slateTab === t.id
                         ? "border-signal bg-signal text-signal-ink"
                         : "border-mineral bg-obsidian text-ion-1 hover:text-ion-white"
@@ -544,18 +544,24 @@ export function DfsCommandCenter({
                 ))}
               </div>
 
-              <select
-                value={activeDgId}
-                onChange={(e) => switchSlate(Number(e.target.value))}
-                aria-label="Select Week 13 DraftKings slate"
-                className="min-w-[260px] rounded border border-mineral bg-obsidian px-3 py-1.5 font-mono text-xs text-ion-white focus:border-plasma focus:outline-none"
-              >
-                {filteredSlates.map((s) => (
-                  <option key={s.draftGroupId} value={s.draftGroupId}>
-                    DG {s.draftGroupId} · {s.slateLabel} ({s.gameCount}g · {s.uniquePlayersCount}p)
-                  </option>
-                ))}
-              </select>
+              {filteredSlates.length > 0 ? (
+                <select
+                  value={activeDgId}
+                  onChange={(e) => switchSlate(Number(e.target.value))}
+                  aria-label="Select Week 13 DraftKings slate"
+                  className="min-h-[44px] min-w-[260px] rounded-md border border-mineral bg-obsidian px-3 py-1.5 font-mono text-[13px] text-ion-white focus:border-plasma focus:outline-none"
+                >
+                  {filteredSlates.map((s) => (
+                    <option key={s.draftGroupId} value={s.draftGroupId}>
+                      DG {s.draftGroupId} · {s.slateLabel} ({s.gameCount}g · {s.uniquePlayersCount}p)
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <span className="inline-flex min-h-[44px] items-center rounded-md border border-mineral bg-obsidian px-3.5 font-mono text-[13px] text-ion-1">
+                  Week {week} Preview · Go Pro to switch all 19 slates
+                </span>
+              )}
             </div>
 
             {/* Clickable Game Environment Cards */}

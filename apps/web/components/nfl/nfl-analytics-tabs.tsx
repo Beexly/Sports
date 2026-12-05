@@ -36,7 +36,7 @@ export function NflAnalyticsTabs({ activeHref }: { activeHref?: string }) {
             key={tab.href}
             href={tab.href}
             aria-current={isActive ? "page" : undefined}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-colors ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-4 py-2 font-mono text-[13px] font-semibold uppercase tracking-wider transition-[background-color,border-color,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${
                 isActive
                   ? "border-signal bg-signal text-signal-ink"
                   : "border-[#23262E] bg-[#08090C] text-[#C4BFB6] hover:border-signal/60 hover:text-[#EDE8E0]"
@@ -45,7 +45,7 @@ export function NflAnalyticsTabs({ activeHref }: { activeHref?: string }) {
               <span>{tab.label}</span>
               {tab.badge && (
                 <span
-                  className={`rounded px-1.5 py-0.5 text-[10px] ${
+                  className={`rounded px-1.5 py-0.5 text-xs ${
                     isActive ? "bg-signal-ink/15 text-signal-ink" : "bg-[#191C23] text-signal"
                   }`}
                 >

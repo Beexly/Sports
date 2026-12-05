@@ -72,7 +72,7 @@ export default async function EvScannerPage({
       <Nav />
       <main id="main-content" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <header className="border-b border-[#252833] pb-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#FF4D2E]">
+          <p className="font-mono text-[13px] uppercase tracking-[0.18em] text-[#FF4D2E]">
             Galaxy Sports Edge - Live Price Gaps
           </p>
           <h1 className="mt-3 font-display text-4xl uppercase tracking-tight text-white sm:text-5xl">
@@ -86,15 +86,15 @@ export default async function EvScannerPage({
             live gaps and connected 2-pick pairings.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-xs">
+          <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[13px]">
             {(["ALL", "NFL", "NBA", "NHL", "CFB"] as const).map((sp) => (
               <Link
                 key={sp}
                 href={sp === "ALL" ? "/ev" : `/ev?sport=${sp}`}
-                className={`border px-3 py-1.5 uppercase tracking-wider transition-colors ${
+                className={`inline-flex min-h-[44px] items-center rounded-md border px-4 text-[13px] font-semibold uppercase tracking-wider transition-[background-color,border-color,color] duration-150 ${
                   sportFilter === sp
-                    ? "border-[#FF4D2E] bg-[#FF4D2E] text-white"
-                    : "border-[#252833] bg-[#0E1015] text-[#C4BFB6] hover:border-[#FF4D2E]"
+                    ? "border-[#FF4D2E] bg-[#FF4D2E] text-[#1A0703]"
+                    : "border-[#252833] bg-[#0E1015] text-[#C4BFB6] hover:border-[#FF4D2E] hover:text-white"
                 }`}
               >
                 {sp} {sp !== "ALL" ? `(${board.counts?.by_sport?.[sp] ?? 0})` : `(${board.counts?.total_edges ?? matching.length})`}
@@ -167,35 +167,35 @@ export default async function EvScannerPage({
           {!isPro && hiddenCount > 0 && (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border border-[#FF4D2E]/60 bg-[#12141C] p-6">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF4D2E]">
+                <p className="font-mono text-[13px] uppercase tracking-[0.16em] text-[#FF4D2E]">
                   {hiddenCount} more live +EV edges waiting
                 </p>
                 <h2 className="mt-1 font-display text-2xl text-white">
                   Unlock the full real-time Multi-Sport +EV Board &amp; Pick&apos;em Slip Builder
                 </h2>
-                <p className="mt-1 text-xs text-[#C4BFB6]">
+                <p className="mt-1 text-[13px] text-[#C4BFB6]">
                   Included with GSE Pro ($39/mo) alongside Galaxy Picks and DraftKings DFS, or pick
                   up the active Sunday Full-Slate Pack ($29).
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex w-full flex-wrap gap-2 sm:w-auto">
                 <a
                   href="https://whop.com/checkout/plan_vrJX4trKVp9Qs"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#252833] px-4 text-xs font-semibold uppercase tracking-wider text-[#C4BFB6] hover:border-[#FF4D2E] hover:text-white"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md border border-[#252833] px-4 text-[13px] font-semibold uppercase tracking-wider text-[#C4BFB6] transition-colors hover:border-[#FF4D2E] hover:text-white sm:w-auto"
                 >
                   Start Free - $0 War Room
                 </a>
                 <Link
                   href="/packages"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded border border-[#FF4D2E] px-4 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF4D2E]/20"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md border border-[#FF4D2E] px-4 text-[13px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#FF4D2E]/20 sm:w-auto"
                 >
                   Try Weekend - Slate Packs $29-$39
                 </Link>
                 <Link
                   href="/pricing"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-[#FF4D2E] px-5 text-[13px] font-bold uppercase tracking-wider text-[#1A0703] transition-colors hover:bg-[#FF7A5C] sm:w-auto"
                 >
                   Go Pro - All {matching.length} Live Edges, $39/mo -&gt;
                 </Link>
@@ -207,7 +207,7 @@ export default async function EvScannerPage({
         <section className="mt-10 border-t border-[#252833] pt-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#FF4D2E]">
+              <p className="font-mono text-[13px] uppercase tracking-[0.16em] text-[#FF4D2E]">
                 Same-Game Stack Pairings | Positive Line Synergy
               </p>
               <h2 className="mt-2 font-display text-3xl uppercase tracking-tight text-white">
@@ -216,7 +216,7 @@ export default async function EvScannerPage({
             </div>
             <Link
               href="/codex/05"
-              className="font-mono text-xs uppercase tracking-wider text-[#C4BFB6] hover:text-white"
+              className="inline-flex min-h-[44px] items-center font-mono text-[13px] uppercase tracking-wider text-[#C4BFB6] hover:text-white"
             >
               How Stack Pairing Works -&gt;
             </Link>
@@ -256,23 +256,23 @@ export default async function EvScannerPage({
           ) : (
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border border-[#252833] bg-[#12141C] p-6">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-verify">
+                <p className="font-mono text-[13px] uppercase tracking-[0.16em] text-verify">
                   {matchingSlips.length} live same-team correlated stacks detected
                 </p>
-                <p className="mt-1 max-w-2xl text-xs text-[#C4BFB6]">
+                <p className="mt-1 max-w-2xl text-[13px] text-[#C4BFB6]">
                   Positive same-team prop pairings (QB passing + WR receiving yards/receptions, NBA points + assists) are sealed for Pro members.
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex w-full flex-wrap gap-3 sm:w-auto">
                 <Link
                   href="/codex/05"
-                  className="inline-flex min-h-[42px] items-center justify-center rounded border border-[#252833] px-4 text-xs font-semibold uppercase tracking-wider text-[#EDE8E0] hover:border-[#FF4D2E]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md border border-[#252833] px-4 text-[13px] font-semibold uppercase tracking-wider text-[#EDE8E0] transition-colors hover:border-[#FF4D2E] sm:w-auto"
                 >
                   How Stack Pairing Works
                 </Link>
                 <Link
                   href="/pricing"
-                  className="inline-flex min-h-[42px] items-center justify-center rounded bg-[#FF4D2E] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e03e20]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-[#FF4D2E] px-5 text-[13px] font-bold uppercase tracking-wider text-[#1A0703] transition-colors hover:bg-[#FF7A5C] sm:w-auto"
                 >
                   Unlock Pro Stacks - $39/mo -&gt;
                 </Link>

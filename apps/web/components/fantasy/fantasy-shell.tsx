@@ -66,7 +66,7 @@ export function FantasyShell({
           <div className="mx-auto max-w-5xl">
             <Reveal>
               <p
-                className={`eyebrow inline-flex items-center gap-2 ${known?.eyebrowClass ?? ""}`}
+                className={`eyebrow inline-flex items-center gap-2 text-[13px] ${known?.eyebrowClass ?? ""}`}
                 style={known ? undefined : { color: accentColor }}
               >
                 <span className="live-dot" />
@@ -98,7 +98,7 @@ export function FantasyShell({
                   <Link
                     key={tab.href}
                     href={tab.href}
-                    className="inline-flex items-center border border-mineral bg-eclipse px-4 py-2 font-mono text-xs font-semibold text-ion-1 transition-colors hover:border-plasma hover:text-ion-white"
+                    className="inline-flex min-h-[44px] items-center rounded-md border border-mineral bg-eclipse px-4 py-2 font-mono text-[13px] font-semibold text-ion-1 transition-[border-color,color] duration-150 hover:border-plasma hover:text-ion-white"
                   >
                     {tab.label}
                   </Link>

@@ -171,7 +171,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
         <section className="mt-8 surface-card p-6" data-testid="verified-record-strip">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
+              <div className="font-mono text-[13px] uppercase tracking-[0.14em] text-ion-2">
                 Official Member Record
               </div>
               <div className="mt-1 font-display text-3xl text-verify">
@@ -184,23 +184,23 @@ export default async function PicksPage(): Promise<JSX.Element> {
                 </span>
               </div>
             </div>
-            <div className="text-right">
-              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
+            <div className="text-left sm:text-right">
+              <div className="font-mono text-[13px] uppercase tracking-[0.14em] text-ion-2">
                 Pre-Kickoff Receipts Locked
               </div>
               <div className="mt-1 font-display text-3xl text-ion-white">
                 {new Intl.NumberFormat("en-US").format(ledger.commitments.fullyVerified)}
               </div>
-              <div className="mt-0.5 font-mono text-[10px] text-ion-2">
+              <div className="mt-0.5 font-mono text-[13px] text-ion-2">
                 {gate.clvBackedSettled}/{gate.target} toward 200-play milestone
               </div>
             </div>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-ion-2">
+          <p className="mt-3 text-[13px] leading-relaxed text-ion-2">
             Every official pick is digitally time-stamped and locked before kickoff so nothing can
             ever be edited or deleted after a game starts. See the full ledger at /record.
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <TrackedCheckoutLink
               href="/packages?utm_source=site-picks&utm_medium=internal&utm_campaign=sticky-upsell"
               surface="picks_sticky_strip"
@@ -209,14 +209,14 @@ export default async function PicksPage(): Promise<JSX.Element> {
               plan="credit-back"
               price={39}
               ctaLabel="picks_sticky_packages_cta"
-              className="inline-flex min-h-11 items-center justify-center bg-plasma px-5 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-plasma-ink transition-opacity hover:opacity-90"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-plasma px-5 py-3 font-numerals text-[13px] font-semibold uppercase tracking-[0.14em] text-plasma-ink transition-opacity hover:opacity-90 sm:w-auto"
             >
               Unlock Member Packs -&gt;
             </TrackedCheckoutLink>
-            <Link href="/record" className="btn btn-ghost min-h-11">
+            <Link href="/record" className="btn btn-ghost min-h-11 w-full justify-center py-3 text-[13px] sm:w-auto">
               Verify the record
             </Link>
-            <Link href="/calibration" className="btn btn-ghost min-h-11">
+            <Link href="/calibration" className="btn btn-ghost min-h-11 w-full justify-center py-3 text-[13px] sm:w-auto">
               Confidence &amp; Grading
             </Link>
           </div>
@@ -225,13 +225,13 @@ export default async function PicksPage(): Promise<JSX.Element> {
         {/* Two-surface honesty split: Free Public Pass Log vs Sealed Member Slate */}
         <section className="mt-8 grid gap-4 sm:grid-cols-2" data-testid="picks-surface-split">
           <div className="surface-card p-5">
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
+            <div className="font-mono text-[13px] uppercase tracking-[0.14em] text-ion-2">
               Free Public Pass Log
             </div>
             <div className="mt-1 font-display text-2xl text-ion-white">
               {board.zone1.length} public plays - {board.zone2.length} documented passes
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-ion-2">
+            <p className="mt-2 text-[13px] leading-relaxed text-ion-2">
               {gateStatus.checkoutEnabled
                 ? `Pre-game check: ${gateStatus.officialPlayCount} ${
                     gateStatus.officialPlayCount === 1 ? "play" : "plays"
@@ -240,7 +240,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
             </p>
           </div>
           <div className="surface-card p-5">
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-plasma">
+            <div className="font-mono text-[13px] uppercase tracking-[0.14em] text-plasma">
               Sealed Member Slate ({displaySlateTitle})
             </div>
             <div className="mt-1 font-display text-2xl text-ion-white">
@@ -248,32 +248,32 @@ export default async function PicksPage(): Promise<JSX.Element> {
             </div>
             {isArchivedPriorWeek ? (
               <>
-                <p className="mt-2 text-xs leading-relaxed text-ion-2">
+                <p className="mt-2 text-[13px] leading-relaxed text-ion-2">
                   {activeSlate.slateLabel} member cards seal pre-kickoff once 90-minute official
                   inactive lists and line-steam checks clear. Prior settled slates are archived on
                   /record and active packs live on /packages.
                 </p>
                 {week12Sovereign && (
-                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ion-1">
+                  <p className="mt-2 font-mono text-[13px] uppercase tracking-[0.12em] text-ion-1">
                     Week 12 archived results live on /record.
                   </p>
                 )}
               </>
             ) : sealedPacketKickedOff && laterWindowsAhead ? (
               <>
-                <p className="mt-2 text-xs leading-relaxed text-ion-2">
+                <p className="mt-2 text-[13px] leading-relaxed text-ion-2">
                   {sealedPacketInProgressCopy()} Open packs on /packages and graded results on
                   /record.
                 </p>
                 {week12Sovereign && (
-                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-verify">
+                  <p className="mt-2 font-mono text-[13px] uppercase tracking-[0.12em] text-verify">
                     Pre-kickoff time-stamp verified - 5/5 pre-game checks passed
                   </p>
                 )}
               </>
             ) : sealedPacketKickedOff ? (
               <>
-                <p className="mt-2 text-xs leading-relaxed text-ion-2">
+                <p className="mt-2 text-[13px] leading-relaxed text-ion-2">
                   This packet is complete. Its window has kicked off, so the card is archived rather than
                   repriced: nothing here is a live ticket any more. Inspect completed results on /record or active packs on /packages.
                 </p>

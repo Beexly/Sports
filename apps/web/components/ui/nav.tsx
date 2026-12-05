@@ -56,11 +56,8 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
         data-testid="five-revenue-pillars-bar"
       >
         <div className="container flex items-center gap-5">
-          <span className="hidden shrink-0 text-[11px] font-bold uppercase tracking-[0.14em] text-ion-white/90 sm:inline">
-            Galaxy Sports Edge
-          </span>
           <nav
-            className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto whitespace-nowrap py-2 text-xs font-semibold uppercase tracking-[0.1em] sm:gap-7"
+            className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto whitespace-nowrap py-0 text-[13px] font-semibold uppercase tracking-[0.06em] sm:gap-7"
             aria-label="This week’s packs"
           >
             {FIVE_REVENUE_PILLARS.map((pillar) => (
@@ -68,7 +65,7 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
                 key={pillar.href}
                 href={pillar.href}
                 title={pillar.desc}
-                className="shrink-0 text-xs font-semibold text-ion-1 underline-offset-4 transition-colors hover:text-ion-white hover:underline focus-visible:text-ion-white focus-visible:underline"
+                className="inline-flex min-h-[44px] shrink-0 items-center text-[13px] font-semibold text-ion-1 underline-offset-4 transition-colors hover:text-ion-white hover:underline focus-visible:text-ion-white focus-visible:underline"
               >
                 {pillar.label}
               </a>
@@ -77,7 +74,7 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
           <a
             href="/fantasy/nba"
             title="NBA DraftKings DFS slate and player projections"
-            className="hidden shrink-0 border-l border-mineral/70 py-2 pl-4 text-xs font-semibold uppercase tracking-[0.1em] text-ion-1 underline-offset-4 transition-colors hover:text-ion-white hover:underline focus-visible:text-ion-white focus-visible:underline sm:inline"
+            className="hidden min-h-[44px] shrink-0 items-center border-l border-mineral/70 pl-4 text-[13px] font-semibold uppercase tracking-[0.06em] text-ion-1 underline-offset-4 transition-colors hover:text-ion-white hover:underline focus-visible:text-ion-white focus-visible:underline sm:inline-flex"
           >
             NBA DFS
           </a>

@@ -63,7 +63,7 @@ export default function RecordPage(): JSX.Element {
           Every official pick is digitally time-stamped and locked before kickoff - so nothing can
           ever be edited, deleted, or faked after a game starts.
         </p>
-        <p className="mt-3 font-mono text-[11px] text-ion-2">
+        <p className="mt-3 font-mono text-[13px] text-ion-2">
           Updated {formatVerifiedAt(ledger.generatedAt)} · read-only · official published releases
           only
         </p>
@@ -74,11 +74,11 @@ export default function RecordPage(): JSX.Element {
           data-testid="active-release-hero"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-verify">
+            <p className="font-mono text-[13px] uppercase tracking-[0.14em] text-verify">
               Active Release Baseline · Week 12 Sunday Slate Closed · MNF Final{" "}
               {WEEK12_MNF_FINAL_SCORELINE}
             </p>
-            <span className="rounded border border-verify/40 bg-verify/10 px-3 py-1 font-mono text-[11px] font-semibold text-verify">
+            <span className="rounded border border-verify/40 bg-verify/10 px-3 py-1 font-mono text-[13px] font-semibold text-verify">
               5/5 Pre-Game Checks Enforced
             </span>
           </div>
@@ -86,7 +86,7 @@ export default function RecordPage(): JSX.Element {
           <div className="mt-6 grid gap-5 lg:grid-cols-[1.6fr_1fr_1fr]" data-testid="official-published-record">
             {/* Primary Dominant Display Hero */}
             <div className="rounded-2xl border border-verify/40 bg-obsidian/80 p-6 sm:p-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-ion-2">
+              <div className="font-mono text-[13px] uppercase tracking-[0.14em] text-ion-2">
                 Official Member Record (Wins - Losses - Pushes)
               </div>
               <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">
@@ -103,7 +103,7 @@ export default function RecordPage(): JSX.Element {
                   {officialUnits}
                 </span>
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-ion-1">
+              <p className="mt-4 text-[13px] leading-relaxed text-ion-1">
                 {PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS} at flat 1u (-110 normalized) across{" "}
                 {ledger.official.units.coveredPicks.toLocaleString("en-US")} priced plays. Flat-unit
                 and recorded entry-price totals are both shown so sizing never hides raw results.
@@ -112,13 +112,13 @@ export default function RecordPage(): JSX.Element {
 
             {/* Markets Audited Card */}
             <div className="rounded-2xl border border-mineral bg-obsidian/70 p-6">
-              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
+              <div className="font-mono text-[13px] uppercase tracking-[0.06em] text-ion-2">
                 Week 12 Markets Audited
               </div>
               <div className="mt-3 font-display text-4xl tabular-nums tracking-tight text-ion-white">
                 {String(week12Sovereign?.counts.evaluated ?? 77)}
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-ion-2">
+              <p className="mt-3 text-[13px] leading-relaxed text-ion-2">
                 {week12Sovereign?.counts.sealed_member_plays ?? 2} member plays sealed before
                 kickoff; {week12Sovereign?.counts.documented_passes ?? 9} matchup passes published
                 free.
@@ -127,13 +127,13 @@ export default function RecordPage(): JSX.Element {
 
             {/* Pre-Kickoff Stamp Card */}
             <div className="rounded-2xl border border-mineral bg-obsidian/70 p-6">
-              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
+              <div className="font-mono text-[13px] uppercase tracking-[0.06em] text-ion-2">
                 Pre-Kickoff Receipts Locked
               </div>
               <div className="mt-3 font-display text-4xl tabular-nums tracking-tight text-verify">
                 {ledger.commitments.fullyVerified.toLocaleString("en-US")}
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-ion-2">
+              <p className="mt-3 text-[13px] leading-relaxed text-ion-2">
                 Every official pick is digitally time-stamped and locked before kickoff with live
                 injury exclusions confirmed.
               </p>
@@ -146,8 +146,8 @@ export default function RecordPage(): JSX.Element {
             Pre-committed holiday plays went 3-0-0 (+1.32u) on our injury-audited active baseline.
           </p>
 
-          <details className="mt-3 rounded-xl border border-mineral bg-obsidian/50 px-4 py-3">
-            <summary className="cursor-pointer font-mono text-xs font-semibold uppercase tracking-[0.14em] text-verify hover:text-ion-white">
+          <details className="mt-3 rounded-xl border border-mineral bg-obsidian/50 px-4 py-1">
+            <summary className="flex min-h-[44px] cursor-pointer items-center font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-verify hover:text-ion-white">
               View Week Breakdown
             </summary>
             <p className="mt-2.5 text-xs leading-relaxed text-ion-1">
