@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
+import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 
 export type PoolSortKey = "value" | "proj" | "ceiling" | "own" | "leverage" | "salary";
 export type ColumnPreset = "full" | "compact" | "matchup";
@@ -491,7 +492,7 @@ export function DfsPoolGrid({
                         title="Boost player weight (+12%)"
                         className={`rounded border px-1.5 py-0.5 font-mono text-[9px] font-semibold ${
                           isLiked
-                            ? "border-orbital-cyan bg-orbital-cyan text-obsidian"
+                            ? "border-signal bg-signal text-signal-ink"
                             : "border-mineral bg-obsidian text-ion-2 hover:text-ion-white"
                         }`}
                       >
@@ -502,7 +503,9 @@ export function DfsPoolGrid({
                   <td className="px-2.5 py-2">
                     <div className="flex items-center gap-1.5">
                       <StatusBadge status={p.status} />
-                      <span className="font-mono text-[10px] font-semibold text-orbital-cyan">
+                      <span
+                        className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${getPositionBadgeClass(p.pos)}`}
+                      >
                         {p.depthRole || p.pos}
                       </span>
                       <span className={`font-medium ${isInactive ? "line-through text-ion-2" : "text-ion-white"}`}>
@@ -516,10 +519,10 @@ export function DfsPoolGrid({
                     </div>
                   </td>
                   <td className="px-2 py-2 font-mono text-[11px] text-ion-1">
-                    {p.opp || "--"}
+                    {p.opp || "-"}
                   </td>
                   <td className="px-2 py-2 text-right font-mono text-ion-white">
-                    {sal > 0 ? `$${sal.toLocaleString("en-US")}` : "--"}
+                    {sal > 0 ? `$${sal.toLocaleString("en-US")}` : "-"}
                   </td>
                   <td className="px-2 py-2 text-right">
                     <input
@@ -536,11 +539,11 @@ export function DfsPoolGrid({
                           proj: Number.isFinite(v) ? Math.max(0, v) : 0,
                         });
                       }}
-                      className="w-14 rounded border border-mineral/70 bg-obsidian px-1.5 py-0.5 text-right font-mono text-xs text-ion-white focus:border-plasma focus:outline-none"
+                      className="w-14 rounded border border-mineral/70 bg-obsidian px-1.5 py-0.5 text-right font-mono text-xs text-signal-soft focus:border-signal focus:outline-none"
                     />
                   </td>
-                  <td className="px-2 py-2 text-right font-mono text-[11px] text-orbital-cyan">
-                    {val > 0 ? `${val.toFixed(2)}x` : "--"}
+                  <td className="px-2 py-2 text-right font-mono text-[11px] text-signal-soft">
+                    {val > 0 ? `${val.toFixed(2)}x` : "-"}
                   </td>
                   {preset !== "compact" && (
                     <td className="px-2.5 py-2">

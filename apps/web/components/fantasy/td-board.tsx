@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import { AffiliateOddsButton } from "@/components/affiliate/affiliate-odds-button";
 import rawSnapshot from "@/lib/nfl-analytics/td-report-snapshot.json";
-import type { TdPlayerRow, TdReportSnapshot } from "@/lib/nfl-analytics/types";
+import { getPositionBadgeClass } from "@/lib/ui/position-colors";
+import type { TdReportSnapshot } from "@/lib/nfl-analytics/types";
 
 const SNAPSHOT = rawSnapshot as TdReportSnapshot;
 const UNPRICED_DASH = "—";
@@ -19,19 +20,6 @@ const DONUT_COLORS = [
   "#A78BFA",
   "#FB7185",
 ];
-
-function posBadgeClass(pos: TdPlayerRow["pos"]): string {
-  switch (pos) {
-    case "RB":
-      return "bg-[#FF4D2E]/15 text-[#FF4D2E] border-[#FF4D2E]/40";
-    case "WR":
-      return "bg-verify/15 text-verify border-verify/35";
-    case "TE":
-      return "bg-caution/15 text-caution border-caution/35";
-    default:
-      return "bg-[#191C23] text-[#EDE8E0] border-[#31353F]";
-  }
-}
 
 function heatCell(val: number, highGood: number, lowGood: number, invert = false): string {
   const ratio = Math.max(0, Math.min(1, (val - lowGood) / Math.max(0.01, highGood - lowGood)));
@@ -486,7 +474,7 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
                     </td>
                     <td className="px-2 py-2.5">
                       <span
-                        className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${posBadgeClass(row.pos)}`}
+                        className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${getPositionBadgeClass(row.pos)}`}
                       >
                         {row.pos}
                       </span>

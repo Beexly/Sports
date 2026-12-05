@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import rawSnapshot from "@/lib/nfl-analytics/ownership-snapshot.json";
+import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 import type { OwnershipRow, OwnershipSnapshot } from "@/lib/nfl-analytics/types";
 
 const SNAPSHOT = rawSnapshot as OwnershipSnapshot;
@@ -208,7 +209,13 @@ export function OwnershipBoard({ snapshot = SNAPSHOT }: { snapshot?: OwnershipSn
                 return (
                   <tr key={`${row.slateId}-${row.playerId}-${row.rosterSlot}`} className="hover:bg-[#191C23]/80">
                     <td className="px-4 py-2.5 font-semibold text-[#EDE8E0]">{row.name}</td>
-                    <td className="px-3 py-2.5 font-mono text-[#FF4D2E]">{row.rosterSlot}</td>
+                    <td className="px-3 py-2.5">
+                      <span
+                        className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${getPositionBadgeClass(row.rosterSlot)}`}
+                      >
+                        {row.rosterSlot}
+                      </span>
+                    </td>
                     <td className="px-3 py-2.5 font-mono text-[#C4BFB6]">
                       {row.team} {row.opp ? `vs ${row.opp}` : ""}
                     </td>

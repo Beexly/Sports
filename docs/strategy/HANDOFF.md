@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-05 (UTC) -- Situational Injury-Vacuum Props, Signal Teal, Position Colors & Members-Only DFS Gate
+
+- **What changed**: Added `intelligence/streaming/__init__.py` and replaced the bare `assert` checks in `intelligence/streaming/intake_change_hash_gate.py`. Fixed ESPN 5-injury truncation in `scripts/ops/build_live_stage0_truth.py` via `/apis/site/v2/sports/football/nfl/injuries` (`http.client.HTTPSConnection`, non-Active upsert preserving `short_comment`, plus Active `espn_role_notes`). Upgraded `scripts/ops/build_nfl_analytics_snapshots.py` (full injury exclusion, `was_out_last_week` vacated redistribution without double-counting, fixed `f_trend` UNDER sign, real snap share `f_usage`, Stale-Under Firewall, and football-only QB missing-weapons drag with line-drop firewall separation) and regenerated all 6 snapshots (`740,610` bytes, 7-bit ASCII, LF). Added `signal` and `pos` semantic tokens in `apps/web/tailwind.config.ts`, created `apps/web/lib/ui/position-colors.ts` and `apps/web/lib/fantasy/dfs-preview.ts` (QB4/RB4/WR4/TE4 mid-tier preview), applied Signal Teal & position badges across NFL/DFS/pricing/packages surfaces, and gated `POST /api/fantasy/sim-optimize` (HTTP `403`, `| Solo QB`) and `DfsCommandCenter` for non-members.
+- **Proven**: `ruff check`, `pytest tests/unit/test_nfl_analytics_snapshots.py tests/streaming/test_ws1_intake_change_hash_gate.py` (`13 passed`), Vitest (`13 files / 525 passed`), `eslint --max-warnings=0`, `tsc --noEmit`, standalone `next build`, `trust-gate.mjs` (`5037` files), and `connected-workflow-dossier-guard.py`.
+- **Not proven / gaps**: Pending PR CI/Codacy/bot review merge and live production verification; `run_week13_sunday_5stage_jev_prep.py` still holds 5/13 mismatched QB starters vs Stage-0 and is queued next before Sunday kickoff.
+- **Next role**: Merge PR to `main`, verify live HTTPS `200`/`403` routes on `galaxysportsedge.com`, and re-run Sunday JEV prep against Stage-0 QB1 truth.
+
+---
+
 ## 2026-12-05 (UTC) -- Track D: CLI Unified Pick Reconciler, Calibration Lock & Private Confidence-Tier Review
 
 - **What changed**: Added `scripts/ops/reconcile_cli_picks_ledger.py`, `tests/unit/test_reconcile_cli_picks_ledger.py`, and `data/calibration/cli_unified_graded_ledger_2026.json` (`734` unique deduplicated graded CLI picks across W8-W13 after removing `370` double-counted W11 CSV rows, `464` qualifying official staked plays, and `45` newly ESPN-graded W12 Sun/MNF + W13 TNF KC@LAR plays), plus `scripts/ops/confidence_tier_calibration_lock.py` (with `--cli-ledger` metadata hook), `scripts/ops/test_confidence_tier_calibration_lock.py`, `data/calibration/confidence_tier_lock_2026.json`, `apps/web/lib/ledger/confidence-tier-lock-view.ts`, `confidenceTierBreakdown` / `summarizeConfidenceTierCalibrationArtifact` in `apps/web/lib/ledger/verify-math.ts`, and standalone `<ConfidenceTierBreakdownCard />` kept off public `/record` and `/calibration` pages pending founder review.

@@ -84,10 +84,10 @@ export default async function PricingPage(): Promise<JSX.Element> {
       <Nav />
       <main id="main-content" className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
         <header className="scroll-mt-32 border-b border-mineral pb-10 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-caution sm:text-sm">
+          <p className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-signal/35 bg-signal/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-signal-soft sm:text-sm">
             {activeSlate.slateLabel} Active | Official Ledger {formatWlp(verifiedLedger.official.wlp)} |{" "}
             {PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS} flat 1u ({formatUnits(verifiedLedger.official.units.total)} weighted) |{" "}
-            <Link href="/record" className="underline underline-offset-2 hover:text-ion-white">
+            <Link href="/record" className="text-signal underline underline-offset-2 hover:text-ion-white">
               Inspect Ledger at /record
             </Link>
           </p>

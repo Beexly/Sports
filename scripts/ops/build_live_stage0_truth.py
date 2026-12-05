@@ -24,10 +24,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import http.client
 import json
 import os
 import sys
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -38,7 +38,43 @@ if str(REPO_ROOT) not in sys.path:
 
 ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&week={week}&seasontype=2"
 ESPN_SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={event_id}"
+ESPN_LEAGUE_INJURIES_PATH = "/apis/site/v2/sports/football/nfl/injuries"
 ESPN_TEAM_NORM = {"LAR": "LA", "LA": "LAR", "WSH": "WAS", "WAS": "WSH", "JAC": "JAX"}
+
+ESPN_DISPLAY_NAME_TO_TEAM: dict[str, str] = {
+    "Arizona Cardinals": "ARI",
+    "Atlanta Falcons": "ATL",
+    "Baltimore Ravens": "BAL",
+    "Buffalo Bills": "BUF",
+    "Carolina Panthers": "CAR",
+    "Chicago Bears": "CHI",
+    "Cincinnati Bengals": "CIN",
+    "Cleveland Browns": "CLE",
+    "Dallas Cowboys": "DAL",
+    "Denver Broncos": "DEN",
+    "Detroit Lions": "DET",
+    "Green Bay Packers": "GB",
+    "Houston Texans": "HOU",
+    "Indianapolis Colts": "IND",
+    "Jacksonville Jaguars": "JAX",
+    "Kansas City Chiefs": "KC",
+    "Las Vegas Raiders": "LV",
+    "Los Angeles Chargers": "LAC",
+    "Los Angeles Rams": "LAR",
+    "Miami Dolphins": "MIA",
+    "Minnesota Vikings": "MIN",
+    "New England Patriots": "NE",
+    "New Orleans Saints": "NO",
+    "New York Giants": "NYG",
+    "New York Jets": "NYJ",
+    "Philadelphia Eagles": "PHI",
+    "Pittsburgh Steelers": "PIT",
+    "San Francisco 49ers": "SF",
+    "Seattle Seahawks": "SEA",
+    "Tampa Bay Buccaneers": "TB",
+    "Tennessee Titans": "TEN",
+    "Washington Commanders": "WAS",
+}
 
 BLOCKED_STATUS_TERMS = {"OUT", "O", "IR", "D", "DOUBTFUL", "SUSP", "PUP", "NFI", "OUT_FOR_SEASON"}
 
@@ -107,6 +143,21 @@ def _normalize_team(team: str) -> str:
     return {"LA": "LAR", "WSH": "WAS", "JAC": "JAX"}.get(u, u)
 
 
+def _https_get_json(host: str, path: str, timeout: int = 12, user_agent: str = "GSE-Stage0/2.0") -> dict[str, Any]:
+    """Fetch JSON over TLS using http.client.HTTPSConnection."""
+    conn = http.client.HTTPSConnection(host, timeout=timeout)
+    try:
+        conn.request("GET", path, headers={"User-Agent": user_agent})
+        resp = conn.getresponse()
+        raw = resp.read().decode("utf-8")
+        if resp.status >= 400:
+            raise OSError(f"HTTP {resp.status} for {host}{path}")
+        payload = json.loads(raw)
+        return payload if isinstance(payload, dict) else {}
+    finally:
+        conn.close()
+
+
 def load_espn_scoreboard(season: int, week: int, offline_file: Path | None = None) -> dict[str, Any]:
     """Load ESPN scoreboard from live HTTP API or fallback to local repo artifact."""
     if offline_file and offline_file.is_file():
@@ -127,11 +178,13 @@ def load_espn_scoreboard(season: int, week: int, offline_file: Path | None = Non
                 pass
 
     try:
-        url = ESPN_SCOREBOARD_URL.format(season=season, week=week)
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            return data
+        sb_path = f"/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&week={week}&seasontype=2"
+        return _https_get_json(
+            "site.api.espn.com",
+            sb_path,
+            timeout=10,
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        )
     except Exception as exc:
         print(f"[WARN] Live ESPN scoreboard fetch failed: {exc}", file=sys.stderr)
 
@@ -227,6 +280,82 @@ def _normalize_espn_injury_status(raw_status: str) -> str:
     return str(raw_status or "").strip() or "Active"
 
 
+def fetch_espn_league_injuries_and_notes(
+    *,
+    offline: bool = False,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Fetch league-wide ESPN injuries endpoint (never capped at 5/team like summary?event=).
+
+    Returns (non_active_injuries, active_role_notes) so Active players with beat role
+    comments (like 'larger role') are preserved separately without polluting exclusions.
+    """
+    if offline:
+        return [], []
+    try:
+        payload = _https_get_json("site.api.espn.com", ESPN_LEAGUE_INJURIES_PATH, timeout=12)
+    except Exception as exc:
+        print(f"[WARN] League ESPN injuries fetch failed: {exc}", file=sys.stderr)
+        return [], []
+
+    non_active: list[dict[str, Any]] = []
+    role_notes: list[dict[str, Any]] = []
+    for team_blk in (payload.get("injuries") or []):
+        if not isinstance(team_blk, dict):
+            continue
+        disp = str(team_blk.get("displayName") or "").strip()
+        raw_abbr = str((team_blk.get("team") or {}).get("abbreviation") or "").strip()
+        tm = _normalize_team(ESPN_DISPLAY_NAME_TO_TEAM.get(disp) or raw_abbr)
+        if not tm:
+            continue
+        for item in (team_blk.get("injuries") or []):
+            if not isinstance(item, dict):
+                continue
+            ath = item.get("athlete") or {}
+            pos_obj = ath.get("position") or {}
+            details = item.get("details") or {}
+            nm = str(ath.get("displayName") or ath.get("fullName") or "").strip()
+            pos = str(pos_obj.get("abbreviation") or ath.get("position") or "UNK").strip().upper()
+            st_raw = str(item.get("status") or (item.get("type") or {}).get("description") or "").strip()
+            st = _normalize_espn_injury_status(st_raw)
+            short_comment = str(item.get("shortComment") or item.get("longComment") or "").strip()
+            inj_desc = str(details.get("type") or short_comment or "").strip()
+            fantasy_desc = (
+                str(details.get("fantasyStatus", {}).get("description") or "")
+                if isinstance(details.get("fantasyStatus"), dict)
+                else ""
+            )
+            if not nm:
+                continue
+            if st.lower() == "active":
+                if short_comment:
+                    role_notes.append(
+                        {
+                            "full_name": nm,
+                            "name": nm,
+                            "team": tm,
+                            "position": pos,
+                            "status": "Active",
+                            "short_comment": short_comment,
+                        }
+                    )
+                continue
+            non_active.append(
+                {
+                    "full_name": nm,
+                    "name": nm,
+                    "team": tm,
+                    "position": pos,
+                    "report_status": st,
+                    "status": st,
+                    "injury": inj_desc,
+                    "short_comment": short_comment,
+                    "practice_status": fantasy_desc,
+                    "source": "espn_live_league_injuries",
+                }
+            )
+    return non_active, role_notes
+
+
 def fetch_espn_live_game_injuries(
     events: list[dict[str, Any]],
     *,
@@ -234,9 +363,10 @@ def fetch_espn_live_game_injuries(
     week: int = 12,
     offline: bool = False,
     snapshot_path: Path | None = None,
+    role_notes_out: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Fetch live ESPN game-day injury & inactive reports (all positions incl. LB/MLB/DL),
-    with deterministic fallback to data/live/current_nfl_context_snapshot.json.
+    combining event summaries, the full league-wide injuries feed, and local fallback snapshot.
     """
     records_by_key: dict[tuple[str, str], dict[str, Any]] = {}
 
@@ -247,6 +377,7 @@ def fetch_espn_live_game_injuries(
         if not norm_nm or not tm:
             return
         st = _normalize_espn_injury_status(str(rec.get("report_status") or rec.get("status") or ""))
+        short_c = str(rec.get("short_comment") or rec.get("shortComment") or "").strip()
         records_by_key[(tm, norm_nm)] = {
             "full_name": nm,
             "name": nm,
@@ -255,6 +386,7 @@ def fetch_espn_live_game_injuries(
             "report_status": st,
             "status": st,
             "injury": str(rec.get("injury") or "").strip(),
+            "short_comment": short_c,
             "practice_status": str(rec.get("practice_status") or "").strip(),
             "source": str(rec.get("source") or "espn_live_summary"),
             "week": week,
@@ -291,11 +423,12 @@ def fetch_espn_live_game_injuries(
             event_id = str(ev.get("espn_event_id") or ev.get("id") or "").strip()
             if not event_id:
                 continue
-            url = ESPN_SUMMARY_URL.format(event_id=event_id)
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": "GSE-Stage0/2.0"})
-                with urllib.request.urlopen(req, timeout=4) as resp:
-                    summary_payload = json.loads(resp.read().decode("utf-8"))
+                summary_payload = _https_get_json(
+                    "site.api.espn.com",
+                    f"/apis/site/v2/sports/football/nfl/summary?event={event_id}",
+                    timeout=5,
+                )
             except Exception:
                 continue
             for team_blk in (summary_payload.get("injuries") or []):
@@ -311,12 +444,8 @@ def fetch_espn_live_game_injuries(
                     nm = str(ath.get("displayName") or ath.get("fullName") or item.get("athlete_name") or "").strip()
                     pos = str(pos_obj.get("abbreviation") or ath.get("position") or "UNK").strip().upper()
                     st_raw = str(item.get("status") or (item.get("type") or {}).get("description") or "").strip()
-                    inj_desc = str(
-                        details.get("type")
-                        or item.get("shortComment")
-                        or item.get("longComment")
-                        or ""
-                    ).strip()
+                    short_c = str(item.get("shortComment") or item.get("longComment") or "").strip()
+                    inj_desc = str(details.get("type") or short_c or "").strip()
                     if nm and tm_raw and st_raw:
                         _upsert_record({
                             "full_name": nm,
@@ -326,9 +455,17 @@ def fetch_espn_live_game_injuries(
                             "report_status": st_raw,
                             "status": st_raw,
                             "injury": inj_desc,
+                            "short_comment": short_c,
                             "practice_status": str(details.get("fantasyStatus", {}).get("description") or "") if isinstance(details.get("fantasyStatus"), dict) else "",
                             "source": "espn_live_summary",
                         })
+
+        # 3. League-wide ESPN injuries endpoint (overrides 5-injury truncation per team in summary?event=)
+        league_non_active, league_notes = fetch_espn_league_injuries_and_notes(offline=offline)
+        for rec in league_non_active:
+            _upsert_record(rec)
+        if role_notes_out is not None and league_notes:
+            role_notes_out.extend(league_notes)
 
     return sorted(records_by_key.values(), key=lambda x: (str(x.get("team", "")), str(x.get("full_name", ""))))
 
@@ -846,11 +983,13 @@ def build_live_stage0_truth(
 
     live_gate_baseline = load_live_gate_baseline(season, week)
     injuries = load_nflverse_injuries(season, week)
+    espn_role_notes: list[dict[str, Any]] = []
     espn_live_injuries = fetch_espn_live_game_injuries(
         sealing_info.get("events") or [],
         season=season,
         week=week,
         offline=offline,
+        role_notes_out=espn_role_notes,
     )
     # Append live ESPN/context injuries last so guard_questionable_active_returners sees latest live status
     merged_injuries = list(injuries) + list(espn_live_injuries)
@@ -1009,6 +1148,9 @@ def build_live_stage0_truth(
         "excluded_players_union": [p["name"] for p in excluded_players],
         "questionable_players": questionable_players,
         "espn_live_injuries": espn_live_injuries,
+        "espn_role_notes": sorted(
+            espn_role_notes, key=lambda x: (str(x.get("team", "")), str(x.get("full_name", "")))
+        ),
         "espn_live_inactives_count": espn_live_inactives_count,
         "return_from_ir": return_from_ir,
         "restored_questionable_active": restored_questionable_active,

@@ -176,8 +176,11 @@ function buildStackSummary(slots: readonly SimOptimizedSlot[]): string {
   const bringBacks = slots.filter(
     (s) => s.team === qb.opp && (s.pos === "RB" || s.pos === "WR" || s.pos === "TE"),
   );
-  const matePart = mates.length > 0 ? mates.map((m) => m.name.split(" ").pop()).join("+") : "naked";
+  const matePart = mates.map((m) => m.name.split(" ").pop()).join("+");
   const bbPart = bringBacks.length > 0 ? ` <- ${bringBacks[0]!.name.split(" ").pop()}` : "";
+  if (mates.length === 0) {
+    return `${qb.name} (${qb.team}) | Solo QB${bbPart}`;
+  }
   return `${qb.name} (${qb.team}) + ${matePart}${bbPart}`;
 }
 
@@ -373,6 +376,18 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
 
+  const viewer = await getViewerEntitlements();
+  if (!viewer.canUseFantasyFull) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Members-only DFS optimizer. Sign in or upgrade to build lineups.",
+        upgradeUrl: "/packages",
+      },
+      { status: 403 },
+    );
+  }
+
   let bodyRaw: unknown;
   try {
     bodyRaw = await request.json();
@@ -389,8 +404,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   const req = parsed.data;
-  const viewer = await getViewerEntitlements();
-  const maxAllowed = viewer.canUseFantasyFull ? 150 : 20;
+  const maxAllowed = 150;
   const targetCount = Math.min(req.numLineups, maxAllowed);
 
   const slateMeta = activeDkPoolData.slates.find((s) => s.draftGroupId === req.draftGroupId);

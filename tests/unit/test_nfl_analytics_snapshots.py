@@ -137,3 +137,162 @@ def test_snap_counts_and_starting_lineups_integrity() -> None:
         home_imp = game["home"]["impliedTotal"]
         if away_imp is not None and home_imp is not None and away_imp > home_imp:
             assert "-" in game["away"]["lineBadge"]
+
+
+def test_week13_jax_chi_injuries_and_stale_under_firewall() -> None:
+    """Verify full ESPN league injuries exclude JAX/CHI outs and fix Cameron / Lawrence."""
+    props = _load("props-hit-rates-snapshot.json")
+    rows = props["rows"]
+    names = {r["name"] for r in rows}
+    for out_name in ("Parker Washington", "Brenton Strange", "Bhayshul Tuten", "Colston Loveland"):
+        assert out_name not in names, f"{out_name} should be excluded as Out"
+
+    cam_rec = next(
+        (r for r in rows if r["name"] == "Josh Cameron" and r["propType"] == "Receptions"),
+        None,
+    )
+    assert cam_rec is not None
+    assert not (cam_rec["recommendedSide"] == "UNDER" and cam_rec["evPct"] > 0.0)
+    assert cam_rec.get("roleShiftBadge") == "ROLE_EXPANDED"
+
+    tlaw = next(
+        (r for r in rows if r["name"] == "Trevor Lawrence" and r["propType"] == "Pass Yds"),
+        None,
+    )
+    assert tlaw is not None
+    assert tlaw.get("roleShiftBadge") == "WEAPONS_DEPLETED"
+    assert tlaw["evPct"] <= 0.0
+    assert tlaw["confidence"] <= 54
+
+    lineups = _load("starting-lineups-snapshot.json")
+    jax_chi = next(g for g in lineups["games"] if g["matchup"] == "JAX @ CHI")
+    away_out = {op["player"] for op in jax_chi["away"].get("outPlayers", [])}
+    home_out = {op["player"] for op in jax_chi["home"].get("outPlayers", [])}
+    assert {"Parker Washington", "Brenton Strange", "Bhayshul Tuten"}.issubset(away_out)
+    assert "Colston Loveland" in home_out
+
+
+def test_props_builder_unit_trend_usage_and_no_double_counting() -> None:
+    """Unit-test UNDER trend sign, snap share f_usage, and Stale-Under Firewall directly."""
+    import polars as pl
+    from scripts.ops.build_nfl_analytics_snapshots import build_props_hit_rates
+
+    ps_rows = []
+    snap_rows = []
+    for wk in (9, 10, 11, 12):
+        rec_c = 1 if wk < 12 else 5
+        yds_c = 10 if wk < 12 else 58
+        ps_rows.append(
+            {
+                "season_type": "REG",
+                "position": "WR",
+                "week": wk,
+                "team": "JAX",
+                "player_id": "P-CAM",
+                "player_display_name": "Josh Cameron",
+                "receiving_yards": yds_c,
+                "receptions": rec_c,
+                "targets": rec_c + 1,
+                "rushing_yards": 0,
+                "carries": 0,
+                "passing_yards": 0,
+                "attempts": 0,
+                "passing_tds": 0,
+                "rushing_tds": 0,
+                "receiving_tds": 0,
+            }
+        )
+        snap_rows.append(
+            {
+                "game_type": "REG",
+                "position": "WR",
+                "week": wk,
+                "team": "JAX",
+                "player": "Josh Cameron",
+                "offense_snaps": 25 if wk < 12 else 45,
+                "offense_pct": 0.35 if wk < 12 else 0.68,
+            }
+        )
+        # Parker Washington missed Week 12 (was_out_last_week=True -> no double-counting)
+        if wk < 12:
+            ps_rows.append(
+                {
+                    "season_type": "REG",
+                    "position": "WR",
+                    "week": wk,
+                    "team": "JAX",
+                    "player_id": "P-WASH",
+                    "player_display_name": "Parker Washington",
+                    "receiving_yards": 80,
+                    "receptions": 6,
+                    "targets": 9,
+                    "rushing_yards": 0,
+                    "carries": 0,
+                    "passing_yards": 0,
+                    "attempts": 0,
+                    "passing_tds": 0,
+                    "rushing_tds": 0,
+                    "receiving_tds": 0,
+                }
+            )
+            snap_rows.append(
+                {
+                    "game_type": "REG",
+                    "position": "WR",
+                    "week": wk,
+                    "team": "JAX",
+                    "player": "Parker Washington",
+                    "offense_snaps": 55,
+                    "offense_pct": 0.80,
+                }
+            )
+
+    # Synthetic high UNDER line to trigger UNDER path and verify trend/snap usage/firewall
+    games = {
+        "JAX@CHI": {
+            "prop_bets": [
+                {
+                    "typeName": "Total Receptions (incl. overtime)",
+                    "athleteName": "Josh Cameron",
+                    "current": {"target": {"value": 3.5}},
+                    "open": {"target": {"value": 3.5}},
+                    "lastUpdated": "2026-12-04T00:00Z",
+                }
+            ]
+        }
+    }
+    team_ctx = {"JAX": {"opp": "CHI", "matchup": "JAX@CHI", "impliedTotal": 22.5, "env": "OUT"}}
+    stage0 = {
+        "excluded_players": [
+            {"name": "Parker Washington", "team": "JAX", "position": "WR", "status": "Out"}
+        ],
+        "espn_live_injuries": [],
+        "espn_role_notes": [
+            {
+                "full_name": "Josh Cameron",
+                "team": "JAX",
+                "position": "WR",
+                "status": "Active",
+                "short_comment": "Cameron will have a larger role on offense Sunday.",
+            }
+        ],
+    }
+    out = build_props_hit_rates(
+        pl.DataFrame(ps_rows),
+        games,
+        team_ctx,
+        {("CHI", "WR"): {"season": 16}},
+        [],
+        {"season": 2026, "week": 13},
+        snaps=pl.DataFrame(snap_rows),
+        stage0=stage0,
+    )
+    row = out["rows"][0]
+    assert row["factorBreakdown"]["usage"] > 0.40
+    assert row["factorBreakdown"]["usage"] != round(4 / 12.0, 3)
+    assert row["modelProjection"] < 5.0  # No double-counting full Parker Washington volume
+    if row["recommendedSide"] == "UNDER":
+        assert row["evPct"] <= 0.0
+        assert row["confidence"] <= 54
+        assert row["factorBreakdown"]["trend"] <= 0.50
+    assert row["roleShiftBadge"] == "ROLE_EXPANDED"

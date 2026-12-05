@@ -34,6 +34,7 @@ describe("Wave 3 NFL Analytics 6-Tab Ecosystem", () => {
     ]);
     const active = links.find((l) => l.getAttribute("href") === "/fantasy/dvp");
     expect(active?.getAttribute("aria-current")).toBe("page");
+    expect(active?.className).toContain("bg-signal");
   });
 
   it("renders real TD Report with dual SVG donuts, filters, and zero fictional sample", () => {
@@ -61,6 +62,7 @@ describe("Wave 3 NFL Analytics 6-Tab Ecosystem", () => {
     const propSlots = board.querySelectorAll('[data-affiliate-slot="prop-odds-pill"]');
     expect(propSlots.length).toBeGreaterThan(10);
     expect(board.querySelectorAll('a[href^="/go/"]').length).toBe(0);
+    expect(board.querySelectorAll('[data-testid="props-situational-badge"]').length).toBeGreaterThan(0);
     const rows = screen.getAllByTestId("props-hit-rate-row");
     expect(rows.length).toBeGreaterThan(10);
 
@@ -121,5 +123,9 @@ describe("Wave 3 NFL Analytics 6-Tab Ecosystem", () => {
     expect(cards[0]?.textContent).toContain("Spread:");
     expect(cards[0]?.textContent).toContain("Moneyline");
     expect(cards[0]?.textContent).toContain("CONFIRMED");
+    const jaxOut = screen.getByTestId("out-players-JAX");
+    expect(jaxOut.textContent).toContain("Parker Washington");
+    expect(jaxOut.textContent).toContain("Brenton Strange");
+    expect(jaxOut.textContent).toContain("Bhayshul Tuten");
   });
 });

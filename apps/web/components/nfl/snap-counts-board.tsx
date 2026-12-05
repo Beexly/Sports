@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import rawSnapshot from "@/lib/nfl-analytics/snap-counts-snapshot.json";
+import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 import type {
   SnapCountRow,
   SnapCountsSnapshot,
@@ -211,9 +212,13 @@ export function SnapCountsBoard({
                 return (
                   <tr key={row.playerId} className="hover:bg-[#191C23]/80">
                     <td className="px-4 py-2.5 font-semibold text-[#EDE8E0]">{row.name}</td>
-                    <td className="px-2 py-2.5 font-mono text-[#FF4D2E]">
-                      {row.pos}
-                      {row.depthRank}
+                    <td className="px-2 py-2.5">
+                      <span
+                        className={`inline-block rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${getPositionBadgeClass(row.pos)}`}
+                      >
+                        {row.pos}
+                        {row.depthRank}
+                      </span>
                     </td>
                     <td className="px-2 py-2.5 font-mono text-[#C4BFB6]">
                       {row.team} vs {row.opp}

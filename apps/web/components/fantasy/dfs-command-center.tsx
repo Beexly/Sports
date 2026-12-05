@@ -1,11 +1,14 @@
 "use client";
 
 import React, { useCallback, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
 import { parseDkCsv } from "@/lib/fantasy/dk-import";
 import { buildDkUploadCsv } from "@/lib/fantasy/dk-csv-export";
+import { selectDfsMidTierPreview } from "@/lib/fantasy/dfs-preview";
 import { EntityResolver } from "@/lib/fantasy/entity-resolver";
 import { SALARY_CAP } from "@/lib/fantasy/dfs-slate";
+import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 import {
   DfsPoolGrid,
   type DfsCommandPlayer,
@@ -162,6 +165,11 @@ export function DfsCommandCenter({
       (p) => p.slateIds.includes(activeDgId) || (p.pos === "DST" && p.slateIds.length === 0),
     );
   }, [siteSource, customPlayers, basePlayers, activeDgId]);
+
+  const midTierPreview = useMemo(
+    () => selectDfsMidTierPreview(activePool, 4),
+    [activePool],
+  );
 
   const gameOddsByMatchup = useMemo(() => {
     const map = new Map<string, GameOddsMeta>();
@@ -443,25 +451,27 @@ export function DfsCommandCenter({
             >
               DraftKings (Live)
             </button>
-            <button
-              type="button"
-              onClick={() => setSiteSource("csv")}
-              className={`rounded border px-3 py-1.5 font-mono text-xs font-semibold ${
-                siteSource === "csv"
-                  ? "border-orbital-cyan bg-orbital-cyan text-obsidian"
-                  : "border-mineral bg-obsidian text-ion-1 hover:text-ion-white"
-              }`}
-            >
-              Custom CSV Import
-            </button>
+            {canUseFullPortfolio && (
+              <button
+                type="button"
+                onClick={() => setSiteSource("csv")}
+                className={`rounded border px-3 py-1.5 font-mono text-xs font-semibold ${
+                  siteSource === "csv"
+                    ? "border-signal bg-signal text-signal-ink"
+                    : "border-mineral bg-obsidian text-ion-1 hover:text-ion-white"
+                }`}
+              >
+                Custom CSV Import
+              </button>
+            )}
             <span className="ml-1 rounded border border-mineral bg-carbon px-2.5 py-1 font-mono text-[11px] text-ion-white">
               Season {activeDkPoolData.season} · Week {activeDkPoolData.week}
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded border border-verify/40 bg-verify/10 px-2.5 py-1 font-mono text-[11px] text-verify">
-              <span className="h-2 w-2 rounded-full bg-verify" />
+            <span className="inline-flex items-center gap-1.5 rounded border border-signal/40 bg-signal/10 px-2.5 py-1 font-mono text-[11px] text-signal-soft">
+              <span className="h-2 w-2 rounded-full bg-signal" />
               {formatFreshness(activeDkPoolData.generatedUtc)}
             </span>
             <span className="rounded border border-mineral bg-carbon px-2.5 py-1 font-mono text-[11px] text-ion-2">
@@ -503,7 +513,7 @@ export function DfsCommandCenter({
                     }}
                     className={`rounded border px-2.5 py-1 font-mono text-[11px] font-semibold ${
                       slateTab === t.id
-                        ? "border-orbital-cyan bg-orbital-cyan text-obsidian"
+                        ? "border-signal bg-signal text-signal-ink"
                         : "border-mineral bg-obsidian text-ion-1 hover:text-ion-white"
                     }`}
                   >
@@ -549,7 +559,7 @@ export function DfsCommandCenter({
                     >
                       <div className="flex items-center justify-between font-mono text-xs font-semibold text-ion-white">
                         <span>{g.name}</span>
-                        <span className="text-[10px] text-orbital-cyan">O/U {g.overUnder}</span>
+                        <span className="text-[10px] text-signal-soft">O/U {g.overUnder}</span>
                       </div>
                       <div className="mt-1 flex items-center justify-between font-mono text-[10px] text-ion-2">
                         <span>
@@ -608,6 +618,137 @@ export function DfsCommandCenter({
         )}
       </div>
 
+      {!canUseFullPortfolio ? (
+        <div className="space-y-6">
+          <section
+            data-testid="dfs-midtier-preview"
+            className="border border-mineral bg-eclipse p-4 sm:p-5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-mineral pb-3">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-signal-soft">
+                  Free Slate Sample
+                </p>
+                <h3 className="mt-1 font-display text-lg font-semibold text-ion-white">
+                  Mid-Tier Starters (Rank #4 by Position)
+                </h3>
+                <p className="mt-1 text-xs text-ion-2">
+                  Showing relevant mid-tier starters (QB4, RB4, WR4, TE4). Top overall plays and full pool rankings are reserved for signed-in members.
+                </p>
+              </div>
+              <span className="rounded border border-signal/35 bg-signal/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-signal-soft">
+                4 Sample Starters
+              </span>
+            </div>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {midTierPreview.map((entry) => (
+                <div
+                  key={`${entry.pos}-${entry.player.id}`}
+                  data-testid={`dfs-preview-card-${entry.rankLabel}`}
+                  className="rounded border border-mineral bg-carbon p-3.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`rounded border px-2 py-0.5 font-mono text-[10px] font-bold ${getPositionBadgeClass(entry.pos)}`}
+                    >
+                      {entry.rankLabel}
+                    </span>
+                    <span className="font-mono text-[11px] text-ion-2">
+                      ${entry.player.salary.toLocaleString("en-US")}
+                    </span>
+                  </div>
+                  <div className="mt-2 font-semibold text-ion-white">{entry.player.name}</div>
+                  <div className="mt-0.5 font-mono text-[11px] text-ion-2">
+                    {entry.player.team} vs {entry.player.opp || "TBD"}
+                  </div>
+                  <div className="mt-3 grid grid-cols-3 gap-2 border-t border-mineral/60 pt-2.5 font-mono text-[11px]">
+                    <div>
+                      <span className="block text-[9px] text-ion-2">PROJ</span>
+                      <span className="font-semibold text-signal-soft">
+                        {entry.player.proj.toFixed(1)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-[9px] text-ion-2">RANGE</span>
+                      <span className="text-ion-white">
+                        {(entry.player.floor ?? 0).toFixed(0)}-{(entry.player.ceiling ?? 0).toFixed(0)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-[9px] text-ion-2">PROJ OWN</span>
+                      <span className="text-ion-white">
+                        {(entry.player.projOwn ?? 0).toFixed(1)}%
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section
+            data-testid="dfs-members-only-gate"
+            className="border border-signal/35 bg-eclipse p-5 sm:p-6"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-signal-soft">
+                  Members-Only Optimizer
+                </p>
+                <h3 className="mt-1 font-display text-xl font-semibold text-ion-white">
+                  Unlock the Full Week 13 DFS Lineup Builder &amp; Simulator
+                </h3>
+                <p className="mt-1 max-w-2xl text-xs text-ion-2">
+                  Build DraftKings portfolios, swap late injuries in one click, and inspect full ownership leverage in 3 simple steps:
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href="/packages"
+                  className="inline-flex items-center rounded border border-plasma bg-plasma px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-obsidian hover:bg-plasma-glow"
+                >
+                  Unlock DFS Optimizer
+                </Link>
+                <Link
+                  href="/auth/signin"
+                  className="inline-flex items-center rounded border border-signal/50 bg-signal/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-signal-soft hover:border-signal"
+                >
+                  Member Sign In
+                </Link>
+              </div>
+            </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              <div className="rounded border border-mineral bg-carbon p-3.5">
+                <div className="font-mono text-[10px] font-bold uppercase text-signal-soft">
+                  Step 1: Pick Your Slate
+                </div>
+                <p className="mt-1 text-xs text-ion-1">
+                  Switch across Classic Main, Afternoon, Primetime, and Showdown DraftKings contests.
+                </p>
+              </div>
+              <div className="rounded border border-mineral bg-carbon p-3.5">
+                <div className="font-mono text-[10px] font-bold uppercase text-signal-soft">
+                  Step 2: Pin Core Starters
+                </div>
+                <p className="mt-1 text-xs text-ion-1">
+                  Pin high-upside stacks, set max exposure caps, and auto-swap inactive players before kickoff.
+                </p>
+              </div>
+              <div className="rounded border border-mineral bg-carbon p-3.5">
+                <div className="font-mono text-[10px] font-bold uppercase text-signal-soft">
+                  Step 3: Export Winning Lineups
+                </div>
+                <p className="mt-1 text-xs text-ion-1">
+                  Simulate up to 150 lineups with clear Upside, Total Own, Win Rate, and Est ROI metrics.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      ) : (
+        <>
       {/* 2. Interactive Positional Slot Builder */}
       <div className="border border-mineral bg-eclipse p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mineral pb-3">
@@ -630,10 +771,10 @@ export function DfsCommandCenter({
             </div>
             <div>
               <span className="text-[10px] text-ion-2">PROJ PTS </span>
-              <strong className="text-orbital-cyan">{builderMetrics.totalProj.toFixed(1)}</strong>
+              <strong className="text-signal-soft">{builderMetrics.totalProj.toFixed(1)}</strong>
             </div>
             <div>
-              <span className="text-[10px] text-ion-2">OWN SUM </span>
+              <span className="text-[10px] text-ion-2">TOTAL OWN </span>
               <strong className="text-ion-1">{builderMetrics.ownSum.toFixed(1)}%</strong>
             </div>
           </div>
@@ -652,7 +793,7 @@ export function DfsCommandCenter({
               type="button"
               disabled={builderMetrics.filledCount === 0}
               onClick={exportBuilderCsv}
-              className="rounded border border-orbital-cyan bg-orbital-cyan/15 px-2.5 py-1 font-mono text-[11px] text-orbital-cyan disabled:opacity-40"
+              className="rounded border border-signal bg-signal/15 px-2.5 py-1 font-mono text-[11px] text-signal-soft disabled:opacity-40"
             >
               Export Builder DK CSV
             </button>
@@ -698,7 +839,9 @@ export function DfsCommandCenter({
                 }`}
               >
                 <div className="flex items-center justify-between font-mono text-[10px]">
-                  <span className="font-bold text-plasma">
+                  <span
+                    className={`rounded border px-1.5 py-0.5 font-bold ${getPositionBadgeClass(slotName)}`}
+                  >
                     {slotName}
                     {slotName === "CPT" ? " 1.5x" : ""}
                   </span>
@@ -723,7 +866,7 @@ export function DfsCommandCenter({
                     <div className="truncate text-xs font-semibold text-ion-white">{p.name}</div>
                     <div className="mt-0.5 flex items-center justify-between font-mono text-[10px] text-ion-2">
                       <span>${sal.toLocaleString("en-US")}</span>
-                      <span className="text-orbital-cyan">{proj.toFixed(1)}</span>
+                      <span className="text-signal-soft">{proj.toFixed(1)}</span>
                     </div>
                   </div>
                 ) : (
@@ -819,6 +962,8 @@ export function DfsCommandCenter({
         canSeeRepairs={canUseFullPortfolio}
         onApplyLineupNames={handleApplyDoctorNames}
       />
+        </>
+      )}
     </div>
   );
 }
