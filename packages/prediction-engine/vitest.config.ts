@@ -31,6 +31,8 @@ export default defineConfig({
       "src/signals/**/*.test.ts",
       "src/edge-lab/**/*.test.ts",
       "src/public-baseline/**/*.test.ts",
+      "src/weather/**/*.test.ts",
+      "src/dfs/**/*.test.ts",
       "test/**/*.spec.ts",
       "test/**/*.test.ts",
     ],

@@ -1,0 +1,63 @@
+{
+  "schema_version": "dec2026_ws4_walkforward_params_v2",
+  "zero_market_inputs": true,
+  "causal_pregame_only": true,
+  "injury_csv_seasons_present": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "warmup_seasons": [
+    2018
+  ],
+  "selection_seasons": [
+    2019,
+    2020,
+    2021
+  ],
+  "eval_seasons_disjoint": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "bocpd": {
+    "beta_0": -3.2,
+    "beta_1": 1.0,
+    "beta_2": 1.5,
+    "bocpd_oof_mse": 0.02844
+  },
+  "tprr_eb": {
+    "k_0": 60.0,
+    "mu_tprr": {
+      "WR": 0.188,
+      "TE": 0.181,
+      "RB": 0.193
+    },
+    "n_wr_pairs": 930,
+    "tprr_stability_mse": 0.00653
+  },
+  "qb_missing_weapons_drag": {
+    "lambda_sat": 0.109313,
+    "skill_transitions_n": 277,
+    "ol_delta_p_press_slope": 0.003172,
+    "ol_drag_status": "VERIFIED_2019_2021",
+    "ol_transitions_n": 627
+  },
+  "resolution_model": {
+    "ridge_alpha": 20.0,
+    "kalman_q": 0.005,
+    "kalman_r": 0.015,
+    "margin_logit_scale": 0.075593,
+    "hfa_pts": 1.56,
+    "static_bye_boost": 0.0,
+    "wc_night_oof_enabled": false,
+    "wc_night_weight": 0.0,
+    "selection_brier": 0.234322
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "dec2026_expA_weather_fg_v2",
+  "zero_market_inputs": true,
+  "selection_seasons": [
+    2019,
+    2020,
+    2021
+  ],
+  "eval_seasons": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "formulas": {
+    "delta_epa_wx": "-0.00464 * W_mph - 0.0734 * I_precip - 0.0443 * I_snow + 0.00041 * (T_F - 70)",
+    "delta_logit_deep": "-0.336 * I_snow + 0.0013 * W_mph - 0.0007 * W_mph^2 - 0.019 * I_precip",
+    "fg_make_prob": "sigmoid(intercept - 0.1155 * d_yd - 0.0180 * W_mph - 0.110 * I_precip)"
+  },
+  "fg_model": {
+    "intercept": 6.641419,
+    "selection_2019_2021_intercept": 6.645596,
+    "slope_distance_yd": -0.1155,
+    "slope_wind_mph": -0.018,
+    "slope_precip": -0.11,
+    "golden_50yd_calm_dry": 0.704,
+    "golden_50yd_0mph_dry": 0.704,
+    "golden_50yd_30mph_dry": 0.580888,
+    "selection_metrics": {
+      "n_attempts": 3109,
+      "made_rate": 0.839498,
+      "mean_pred": 0.839498,
+      "brier": 0.117064,
+      "log_loss": 0.371902
+    },
+    "disjoint_eval_metrics": {
+      "n_attempts": 4518,
+      "made_rate": 0.85259,
+      "mean_pred": 0.823127,
+      "brier": 0.114423,
+      "log_loss": 0.366283
+    }
+  },
+  "epa_weather_coeffs": {
+    "wind_mph": -0.00464,
+    "precip_indicator": -0.0734,
+    "snow_indicator": -0.0443,
+    "temp_f_centered_70": 0.00041
+  },
+  "deep_pass_logit_coeffs": {
+    "snow_indicator": -0.336,
+    "wind_mph": 0.0013,
+    "wind_mph_sq": -0.0007,
+    "precip_indicator": -0.019
+  }
+}
