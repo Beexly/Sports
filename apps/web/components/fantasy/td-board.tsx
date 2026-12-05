@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AffiliateOddsButton } from "@/components/affiliate/affiliate-odds-button";
 import rawSnapshot from "@/lib/nfl-analytics/td-report-snapshot.json";
 import type { TdPlayerRow, TdReportSnapshot } from "@/lib/nfl-analytics/types";
 
@@ -498,25 +499,28 @@ export function TdBoard({ snapshot = SNAPSHOT }: { snapshot?: TdReportSnapshot }
                     </td>
 
                     <td className="px-2 py-2.5 text-right">
-                      <button
-                        type="button"
-                        data-affiliate-slot="td-odds-pill"
-                        data-affiliate-market={market}
-                        data-affiliate-player={row.name}
-                        data-affiliate-odds={bookOdds ?? ""}
-                        className={`rounded border px-2 py-0.5 font-mono text-[11px] font-semibold ${
-                          bookOdds !== null
-                            ? "border-[#FF4D2E]/50 bg-[#FF4D2E]/10 text-[#EDE8E0] hover:bg-[#FF4D2E]/25"
-                            : "border-[#23262E] bg-[#08090C] text-[#8F8A82]"
-                        }`}
+                      <AffiliateOddsButton
+                        bookSlug="draftkings"
+                        bookName={bookOdds !== null ? "DK" : "Feed"}
+                        label={bookOdds !== null ? formatAmericanOdds(bookOdds) : "No Quote"}
+                        marketType={market}
+                        gameSlug={row.matchup.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}
+                        isPartnerActive={false}
+                        affiliateSlot="td-odds-pill"
+                        affiliateMarket={market}
+                        affiliatePlayer={row.name}
+                        affiliateOdds={bookOdds ?? ""}
                         title={
                           bookOdds !== null
                             ? `Live quoted price: ${formatAmericanOdds(bookOdds)}`
                             : "No book price quoted in public feed"
                         }
-                      >
-                        {bookOdds !== null ? formatAmericanOdds(bookOdds) : "No Quote"}
-                      </button>
+                        className={
+                          bookOdds !== null
+                            ? "border-[#FF4D2E]/50 bg-[#FF4D2E]/10 px-2 py-0.5 text-[11px] font-semibold text-[#EDE8E0] hover:bg-[#FF4D2E]/25"
+                            : "border-[#23262E] bg-[#08090C] px-2 py-0.5 text-[11px] font-semibold text-[#8F8A82]"
+                        }
+                      />
                     </td>
                     <td
                       className={`px-2 py-2.5 text-right font-mono font-semibold ${heatCell(prob, 0.55, 0.12)}`}

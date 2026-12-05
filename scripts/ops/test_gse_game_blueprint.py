@@ -156,3 +156,26 @@ def test_flagship_png_retina_width() -> None:
         with Image.open(png_path) as img:
             assert img.width == 2200, f"{png_name} width={img.width}, expected 2200"
             assert img.height > 1000
+
+
+def test_blueprint_generator_has_no_hardcoded_windows_paths() -> None:
+    src = (OPS_DIR / "generate_gse_game_blueprint.py").read_text(encoding="utf-8")
+    assert r"C:\Users\Garrett" not in src
+    assert "antigravity-full-rollout-2026-12-01" not in src
+
+
+def test_blueprint_fallback_stadiums_covers_all_teams(monkeypatch) -> None:
+    import generate_gse_game_blueprint as gen
+
+    fallback = gen._build_fallback_stadiums()
+    assert len(fallback) >= 32
+    assert fallback["DET"].is_dome is True
+    assert fallback["BUF"].is_dome is False
+    assert fallback["LA"].stadium == "SoFi Stadium"
+
+    monkeypatch.setattr(gen, "NFL_STADIUMS", fallback)
+    dome_weather = gen.fetch_hourly_weather("MIN", "2026-12-06", "16:25", "dome")
+    assert dome_weather["is_dome"] is True
+    assert dome_weather["status"] == "DOME_ZERO_WEATHER"
+    no_coords = gen.fetch_hourly_weather("UNKNOWN", "2026-12-06", "13:00", "outdoors")
+    assert no_coords["status"] == "NO_COORDS"

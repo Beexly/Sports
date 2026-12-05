@@ -31,4 +31,11 @@ describe("TdBoard", () => {
       expect(text).not.toMatch(/(?:^|[^0-9])100\.0%/);
     }
   });
+
+  it("renders dark AffiliateOddsButton td-odds-pill slots without active /go links", () => {
+    const { container } = render(<TdBoard />);
+    const slots = container.querySelectorAll('[data-affiliate-slot="td-odds-pill"]');
+    expect(slots.length).toBeGreaterThan(10);
+    expect(container.querySelectorAll('a[href^="/go/"]').length).toBe(0);
+  });
 });

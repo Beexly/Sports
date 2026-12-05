@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AffiliateOddsButton } from "@/components/affiliate/affiliate-odds-button";
 import rawSnapshot from "@/lib/nfl-analytics/props-hit-rates-snapshot.json";
 import type {
   PropHitRateRow,
@@ -257,17 +258,21 @@ export function PropsHitRateBoard({
                 <td className="px-3 py-3">
                   <div className="font-semibold text-[#EDE8E0]">{row.propType}</div>
                   <div className="mt-1 flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      data-affiliate-slot="prop-odds-pill"
-                      data-affiliate-market={row.propType}
-                      data-affiliate-player={row.name}
-                      data-affiliate-odds={row.bestOdds ?? ""}
-                      className="rounded border border-[#FF4D2E]/40 bg-[#FF4D2E]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#EDE8E0]"
-                    >
-                      {row.recommendedSide} {row.line} (
-                      {row.bestOdds !== null ? `${row.bestOdds}` : "No Quote"})
-                    </button>
+                    <AffiliateOddsButton
+                      bookSlug={row.book.toLowerCase().replace(/[^a-z0-9]/g, "") || "draftkings"}
+                      bookName={row.book || "DK"}
+                      label={`${row.recommendedSide} ${row.line} (${
+                        row.bestOdds !== null ? `${row.bestOdds}` : "No Quote"
+                      })`}
+                      marketType={row.propType}
+                      gameSlug={row.matchup.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}
+                      isPartnerActive={false}
+                      affiliateSlot="prop-odds-pill"
+                      affiliateMarket={row.propType}
+                      affiliatePlayer={row.name}
+                      affiliateOdds={row.bestOdds ?? ""}
+                      className="border-[#FF4D2E]/40 bg-[#FF4D2E]/10 px-2 py-0.5 text-[10px] font-semibold text-[#EDE8E0]"
+                    />
                   </div>
                 </td>
                 <td className="px-3 py-3">
