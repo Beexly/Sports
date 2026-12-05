@@ -34,7 +34,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: "NFL Picks | Galaxy Sports Edge" },
   description:
-    "Official plays with confidence out of 100, transparent passes with reasons, and a verified record recomputed from the settlement database. No hardcoded win-rate claims.",
+    "Official plays scored out of 100, transparent passes with reasons, and our time-stamped member record.",
   alternates: { canonical: "/picks" },
   openGraph: {
     title: "NFL Picks | Galaxy Sports Edge",
@@ -172,7 +172,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
-                Official settled record - recomputed from the database
+                Official Member Record
               </div>
               <div className="mt-1 font-display text-3xl text-verify">
                 {formatWlp(ledger.official.wlp)}{" "}
@@ -186,17 +186,19 @@ export default async function PicksPage(): Promise<JSX.Element> {
             </div>
             <div className="text-right">
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-ion-2">
-                Calibration progress
+                Pre-Kickoff Receipts Locked
               </div>
               <div className="mt-1 font-display text-3xl text-ion-white">
-                {gate.clvBackedSettled}/{gate.target}
+                {new Intl.NumberFormat("en-US").format(ledger.commitments.fullyVerified)}
+              </div>
+              <div className="mt-0.5 font-mono text-[10px] text-ion-2">
+                {gate.clvBackedSettled}/{gate.target} toward 200-play milestone
               </div>
             </div>
           </div>
           <p className="mt-3 text-xs leading-relaxed text-ion-2">
-            No win-rate percentage is published until {gate.target} official plays are settled and
-            graded against the closing line. The full ledger, commitment hashes and the
-            verification script live at /record.
+            Every official pick is digitally time-stamped and locked before kickoff so nothing can
+            ever be edited or deleted after a game starts. See the full ledger at /record.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <TrackedCheckoutLink
@@ -215,7 +217,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
               Verify the record
             </Link>
             <Link href="/calibration" className="btn btn-ghost min-h-11">
-              Calibration progress
+              Confidence &amp; Grading
             </Link>
           </div>
         </section>
@@ -253,7 +255,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
                 </p>
                 {week12Sovereign && (
                   <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ion-1">
-                    Prior archived Week 12 receipt {week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12)} - see /record
+                    Week 12 archived results live on /record.
                   </p>
                 )}
               </>
@@ -265,7 +267,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
                 </p>
                 {week12Sovereign && (
                   <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-verify">
-                    Pre-kickoff receipt {week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12)} - 5/5 verification gates passed
+                    Pre-kickoff time-stamp verified - 5/5 pre-game checks passed
                   </p>
                 )}
               </>
@@ -276,7 +278,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
                   repriced: nothing here is a live ticket any more. Inspect completed results on /record or active packs on /packages.
                 </p>
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ion-1">
-                  Archived packet {week12Sovereign ? week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12) : ""} - sealed pre-kickoff with 5/5 verification gates passed
+                  Archived packet - time-stamped pre-kickoff with 5/5 pre-game checks passed
                 </p>
               </>
             ) : (
@@ -288,7 +290,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
                 </p>
                 {week12Sovereign && (
                   <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-verify">
-                    Pre-kickoff receipt {week12Sovereign.execution_receipt.receipt_sha256.slice(0, 12)} - 5/5 verification gates passed
+                    Pre-kickoff time-stamp verified - 5/5 pre-game checks passed
                   </p>
                 )}
               </>

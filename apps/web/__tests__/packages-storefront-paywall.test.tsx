@@ -221,8 +221,8 @@ describe("Packages Storefront & Paywall Reveal Vault", () => {
 
     const { container: calDom, unmount: unmountCal } = render(<CalibrationProofRoomPage />);
     expect(calDom.textContent).not.toContain("Under Construction");
-    expect(calDom.textContent).toContain("Calibration Proof Room");
-    expect(calDom.textContent).toContain("Brier score benchmark");
+    expect(calDom.textContent).toContain("Confidence & Grading");
+    expect(calDom.textContent).toContain("Our 3 Grading Rules");
     unmountCal();
 
     const { container: sgpDom, unmount: unmountSgp } = render(<SgpProjectionsPage />);

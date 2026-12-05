@@ -191,7 +191,7 @@ export default function RecordPage(): JSX.Element {
               Sunday &amp; Primetime Packs
             </Link>
             <Link href="/calibration" className="btn btn-ghost">
-              Calibration progress
+              Confidence &amp; Grading
             </Link>
             <Link href="/board" className="btn btn-ghost">
               Today&apos;s board

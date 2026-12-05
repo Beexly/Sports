@@ -5,12 +5,21 @@ next role must do.
 
 ---
 
-## 2026-12-05 (UTC) -- Matchup Hubs CI Remediation, Affiliate Slots, W13 QB Parity & Confidence Tier Calibration Lock
+## 2026-12-05 (UTC) -- Simplify /picks, /calibration, /record & /props Plain-English Copy
+
+- **What changed**: Simplified `apps/web/app/picks/page.tsx`, `apps/web/app/calibration/page.tsx`, `apps/web/app/record/page.tsx`, and `apps/web/app/props/page.tsx` to strip legacy `"Calibration progress"`, `"Status: LOCKED"`, `"recomputed from the database"`, `"commitment hashes"`, `"50-59 filler bucket count"`, and `"Brier Bluff Tax Lab"` developer jargon from public UI while preserving `38-13-1 (+22.85u)` and 200-play gating.
+- **Proven**: Local Vitest suites (`central-time-rendering`, `simplified-picks-and-calibration-copy`, `public-copy-plain-language`, `packages-storefront-paywall`, `picks-*`, `record-plain-english`, `decision-hero-states`, `palette-cohesion`, `no-double-brand-title`, `no-fake-percentages`), `eslint --max-warnings=0`, `next build`, `tsc --noEmit`, `trust-gate.mjs`, and `connected-workflow-dossier-guard.py`.
+- **Not proven / gaps**: Pending remote CI merge to `origin/main` and follow-on PRs (Track E #1367, Confidence-Tier Calibration Lock).
+- **Next role**: Merge PR #1366 to `origin/main` so live `/picks` and `/calibration` immediately reflect plain-English copy, then merge Track E (#1367) and Confidence-Tier Calibration Lock.
+
+---
+
+## 2026-12-05 (UTC) -- Matchup Hubs CI Remediation & Wave 4 Follow-on Queued
 
 - **What changed**: Cleared Codacy `dangerouslySetInnerHTML`, helpline literal, hardcoded percentage copy, and CodeRabbit findings on PR #1365 (`apps/web/app/nfl/matchups/[slug]/page.tsx`, `popular-bonuses-card.tsx`, `matchup-trends-accordion.tsx`, `scripts/ops/build_matchup_hubs.py`). Queued Wave 4 QB Stage-0 parity, blueprint cross-platform fixes, and Confidence-Tier Calibration Lock PRs alongside open PR #1359 for Motif review.
-- **Proven**: `pytest tests/unit/test_build_matchup_hubs.py` (`7 passed`), `ruff check` (`0`), `vitest` (`6 files / 462 tests`), `eslint --max-warnings=0`, `next build`, `tsc --noEmit`, and `trust-gate.mjs` (`5020` files) all passed locally; NBA `nba_daily_2026-12-04_v1` DK salary packet persisted to Neon before tipoff; PRs #1364 and #1362 merged to `origin/main`.
-- **Not proven / gaps**: PR #1365 remote CI re-run, PR #1359 rebase onto latest `main`, Wave 4 QB/blueprint PR, and Confidence-Tier Calibration Lock PR integration still pending.
-- **Next role**: Complete remote CI merges for PR #1365, Affiliate/Wave-4 fixes, and Confidence-Tier Calibration Lock; leave PR #1359 open for Motif review.
+- **Proven**: `pytest tests/unit/test_build_matchup_hubs.py` (`7 passed`), `ruff check` (`0`), `vitest` (`6 files / 462 tests`), `eslint --max-warnings=0`, `next build`, `tsc --noEmit`, and `trust-gate.mjs` (`5020` files) all passed locally; NBA `nba_daily_2026-12-04_v1` DK salary packet persisted to Neon before tipoff; PRs #1364, #1362, and #1365 merged to `origin/main`.
+- **Not proven / gaps**: PR #1359 Motif review, Track E (#1367), and Confidence-Tier Calibration Lock PR integration still pending.
+- **Next role**: Complete remote CI merges for PR #1366, Track E (#1367), and Confidence-Tier Calibration Lock; leave PR #1359 open for Motif review.
 
 ---
 

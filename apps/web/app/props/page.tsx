@@ -41,7 +41,7 @@ async function loadPropsSlateCached(): Promise<LoadedSealedSlate> {
 
 export const metadata: Metadata = {
   title: { absolute: "Player Props | Galaxy Sports Edge" },
-  description: `Official settled record ${PUBLIC_RECORD_COUNTS}, recomputed from the settlement database. Sealed NFL player props, 360-degree watchlist, and NBA Shadow Calibration Research cheatsheet.`,
+  description: `Official settled record ${PUBLIC_RECORD_COUNTS}. Live NFL player props, hit rates, and matchup edges.`,
 };
 
 export default async function PropsPage(): Promise<JSX.Element> {
