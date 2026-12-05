@@ -15,8 +15,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/auth", () => authModuleMock({ auth: mocks.auth }));
 vi.mock("@/lib/entitlements", () => ({ getUserEntitlements: mocks.getUserEntitlements }));
 
-import fs from "node:fs";
-import path from "node:path";
+import dfsCommandCenterSrc from "../components/fantasy/dfs-command-center.tsx?raw";
 import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
 import { selectDfsMidTierPreview } from "@/lib/fantasy/dfs-preview";
 import { DfsCommandCenter, type GameOddsMeta, type SlateMeta } from "@/components/fantasy/dfs-command-center";
@@ -31,12 +30,7 @@ describe("Members-Only DFS Optimizer Gate & QB4/RB4/WR4/TE4 Preview", () => {
   });
 
   it("DfsCommandCenter client bundle never statically imports active-dk-nfl-pool.json", () => {
-    const srcPath = path.resolve(
-      process.cwd(),
-      "components/fantasy/dfs-command-center.tsx",
-    );
-    const src = fs.readFileSync(srcPath, "utf8");
-    expect(src).not.toContain("active-dk-nfl-pool.json");
+    expect(dfsCommandCenterSrc).not.toContain("active-dk-nfl-pool.json");
   });
 
   it("selectDfsMidTierPreview picks exact healthy rank #4 per offensive position (never #1 or Q)", () => {
