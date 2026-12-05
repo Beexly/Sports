@@ -77,8 +77,8 @@ export default async function EvScannerPage({
   return (
     <div className="min-h-screen bg-[#08090C] text-[#EDE8E0]">
       <Nav />
-      <main id="main-content" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <header className="border-b border-[#252833] pb-8">
+      <main id="main-content" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <header className="border-b border-[#252833] pb-6">
           <p className="font-mono text-[13px] uppercase tracking-[0.18em] text-[#FF4D2E]">
             Galaxy Sports Edge - Live Price Gaps
           </p>

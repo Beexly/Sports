@@ -57,7 +57,7 @@ export function FantasyShell({
       <Atmosphere />
       <Nav />
       <main id="main-content" className="flex-1">
-        <section className="relative isolate overflow-hidden px-4 pb-8 pt-24 sm:px-6 lg:px-8">
+        <section className="relative isolate overflow-hidden px-4 pb-4 pt-10 sm:px-6 sm:pt-12 lg:px-8">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96"
@@ -74,16 +74,16 @@ export function FantasyShell({
               </p>
             </Reveal>
             <Reveal delay={90}>
-              <h1 className="mt-5 max-w-3xl font-display text-balance text-ion-white" style={{ fontSize: "clamp(2.25rem, 6vw, 4.25rem)", lineHeight: 1.0, letterSpacing: "-0.02em" }}>
+              <h1 className="mt-3 max-w-3xl font-display text-balance text-ion-white" style={{ fontSize: "clamp(2.25rem, 6vw, 4.25rem)", lineHeight: 1.0, letterSpacing: "-0.02em" }}>
                 {title}
               </h1>
             </Reveal>
             <Reveal delay={170}>
-              <p className="mt-5 max-w-2xl text-lg text-ion-1">{intro}</p>
+              <p className="mt-3 max-w-2xl text-lg text-ion-1">{intro}</p>
             </Reveal>
             {projectionsBadge && (
               <Reveal delay={230}>
-                <div className="mt-6">
+                <div className="mt-4">
                   <ProjectionsBadge pool={projectionsPool} />
                 </div>
               </Reveal>
@@ -92,7 +92,7 @@ export function FantasyShell({
               <nav
                 aria-label="DFS and Galaxy Picks Navigation"
                 data-testid="fantasy-shell-nav"
-                className="mt-6 flex flex-wrap items-center gap-2 border-t border-mineral/60 pt-4"
+                className="mt-4 flex flex-wrap items-center gap-2 border-t border-mineral/60 pt-3"
               >
                 {FANTASY_SHELL_TABS.map((tab) => (
                   <Link

@@ -115,7 +115,7 @@ export function PassReasoningPanel({ slateLabel }: { slateLabel: string }) {
   return (
     <div
       data-testid="pass-reasoning-panel"
-      className="mt-6 border border-mineral bg-obsidian p-5"
+      className="pt-2"
     >
       <div className="flex flex-wrap items-center gap-3">
         <span className={`${eyebrow} border border-plasma px-2.5 py-1 text-plasma`}>
@@ -185,31 +185,29 @@ export function SingleSlateCard({
     <article
       id={offer.slug}
       data-testid={`single-slate-card-${offer.slateKey}`}
-      className="flex h-full flex-col border border-mineral bg-eclipse"
+      className="flex h-full flex-col rounded-xl border border-mineral bg-eclipse"
     >
-      <header className="border-b border-mineral p-6">
+      <header className="border-b border-mineral p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className={`${eyebrow} text-plasma`}>{offer.badge}</span>
-          {isSundayFeatured ? (
+          {isSundayFeatured && (
             <span
               data-testid="sharp20-promo-badge"
-              className={`${eyebrow} border border-plasma/60 bg-plasma/10 px-2 py-0.5 font-semibold text-plasma`}
+              className={`${eyebrow} rounded border border-plasma/60 bg-plasma/10 px-2 py-0.5 font-semibold text-plasma`}
             >
               {tier === "credit-back" ? "7-Day Free Replacement" : "Code SHARP20 - $29 -> $23.20"}
             </span>
-          ) : (
-            <span className={`${eyebrow} text-ion-2`}>Single-slate pack</span>
           )}
         </div>
-        <h3 className="mt-3 font-display text-2xl text-ion-white sm:text-3xl">
+        <h3 className="mt-2.5 font-display text-2xl text-ion-white sm:text-3xl">
           {offer.title}
         </h3>
-        <p className="mt-2 text-sm leading-6 text-ion-1">{offer.subtitle}</p>
+        <p className="mt-1.5 text-sm leading-6 text-ion-1">{offer.subtitle}</p>
       </header>
 
       <div className="flex flex-1 flex-col p-6">
         {/* Tier selector */}
-        <div role="group" aria-label={`Choose a tier for ${offer.title}`} className="grid grid-cols-2 gap-2">
+        <div role="group" aria-label={`Choose a tier for ${offer.title}`} className="grid grid-cols-2 gap-2.5">
           <button
             type="button"
             aria-pressed={tier === "standard"}
@@ -221,7 +219,7 @@ export function SingleSlateCard({
                 price_cents: offer.standardPriceCents,
               });
             }}
-            className={`border px-3 py-3 text-left transition-colors ${
+            className={`min-h-[48px] rounded-lg border px-3 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma ${
               tier === "standard"
                 ? "border-plasma bg-obsidian text-ion-white"
                 : "border-mineral bg-transparent text-ion-2 hover:border-mineral-hi"
@@ -243,7 +241,7 @@ export function SingleSlateCard({
                 price_cents: offer.creditBackPriceCents,
               });
             }}
-            className={`border px-3 py-3 text-left transition-colors ${
+            className={`min-h-[48px] rounded-lg border px-3 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma ${
               tier === "credit-back"
                 ? "border-plasma bg-obsidian text-ion-white"
                 : "border-mineral bg-transparent text-ion-2 hover:border-mineral-hi"
@@ -257,28 +255,29 @@ export function SingleSlateCard({
         </div>
 
         {/* Plain-language protection terms */}
-        <div className="mt-4 border border-mineral bg-obsidian p-4">
-          <p className={`${eyebrow} text-ion-white`}>
-            Credit-Back Rule - Free Same-Tier Pack (7 Days)
-          </p>
-          <p className="mt-2 text-sm leading-6 text-ion-1">{offer.protectionCopy}</p>
-        </div>
+        <p className="mt-4 border-l-2 border-l-plasma pl-3 text-xs leading-5 text-ion-1">
+          <strong className="text-ion-white">Credit-Back (7 Days):</strong> {offer.protectionCopy}
+        </p>
 
         {/* What's inside */}
-        <div className="mt-5">
-          <p className={`${eyebrow} text-ion-2`}>What&apos;s inside</p>
-          <ul className="mt-2 space-y-1.5 text-sm leading-6 text-ion-1">
-            {offer.highlights.map((h) => (
-              <li key={h} className="flex gap-2.5">
-                <span aria-hidden className="text-plasma">-</span>
-                {h}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="mt-4 space-y-1.5 text-sm leading-6 text-ion-1">
+          {offer.highlights.map((h) => (
+            <li key={h} className="flex gap-2">
+              <span aria-hidden className="text-plasma">-</span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ul>
 
-        {/* PASS-only state: free transparent reasoning (current live state) */}
-        {!gate.checkoutEnabled && <PassReasoningPanel slateLabel={slateLabel} />}
+        {/* PASS-only state: collapsible reasoning so cards stay clean and easy to scan */}
+        {!gate.checkoutEnabled && (
+          <details className="mt-4 border-t border-mineral pt-3">
+            <summary className="cursor-pointer select-none py-1 text-sm font-semibold text-ion-white hover:text-plasma">
+              Why is single-slate checkout paused right now?
+            </summary>
+            <PassReasoningPanel slateLabel={slateLabel} />
+          </details>
+        )}
 
         <div className="mt-6 flex-1" />
 
@@ -302,7 +301,7 @@ export function SingleSlateCard({
                 { packageName: offer.title, price: priceCents / 100 },
               )
             }
-            className={`mt-4 w-full px-5 py-3.5 font-numerals text-sm uppercase tracking-[0.18em] transition-colors ${
+            className={`mt-4 min-h-[48px] w-full rounded-lg px-5 py-3 font-numerals text-sm uppercase tracking-[0.18em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma ${
               checkoutOpen
                 ? "bg-plasma text-plasma-ink hover:bg-plasma-glow"
                 : "cursor-not-allowed border border-mineral bg-transparent text-ion-2"
@@ -314,14 +313,12 @@ export function SingleSlateCard({
                 ? isSundayFeatured && tier === "credit-back"
                   ? "Unlock Sunday Credit-Back - $39"
                   : `Get ${offer.title} - $${(priceCents / 100).toFixed(0)}`
-                : "Checkout closed"}
+                : "Paused until plays clear"}
           </button>
 
           {!gate.checkoutEnabled ? (
             <DisabledNote>
-              No official play has cleared the five-stage check for this slate, so there is
-              nothing to sell yet. The pass reasoning above is free. Checkout opens on its
-              own when a play clears - no charge until then.
+              Paused until a play clears all five checks - nothing is charged until checkout opens.
             </DisabledNote>
           ) : !tierConfigured ? (
             <DisabledNote>
@@ -361,7 +358,7 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
 
   return (
     <div>
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-3">
         {MEMBERSHIP_PLANS.map((plan) => {
           const configured = availability[plan.id];
           const enabled = configured;
@@ -383,7 +380,7 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
                   { packageName: plan.id, price: plan.priceCents / 100 },
                 );
               }}
-              className={`border px-4 py-4 text-left transition-colors ${
+              className={`min-h-[120px] rounded-lg border px-5 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma ${
                 enabled
                   ? isFounding
                     ? "border-plasma bg-plasma text-plasma-ink hover:bg-plasma-glow"
@@ -391,25 +388,25 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
                   : "cursor-not-allowed border-mineral bg-transparent text-ion-2"
               }`}
             >
-              <span className={`${eyebrow} block ${enabled && isFounding ? "text-plasma-ink" : ""}`}>
+              <span className={`${eyebrow} block ${enabled && isFounding ? "text-plasma-ink" : "text-ion-2"}`}>
                 {plan.id === "founding-monthly"
-                  ? "Founding rate - Pro"
+                  ? "Pro - Best for most"
                   : plan.id === "standard-monthly"
                     ? "Elite full suite"
-                    : "Rest of season - One-time"}
+                    : "Rest-of-Season + Playoffs"}
               </span>
-              <span className="mt-1.5 block font-numerals text-2xl font-semibold tabular-nums">
+              <span className="mt-1.5 block font-numerals text-3xl font-semibold tabular-nums">
                 ${(plan.priceCents / 100).toFixed(2).replace(/\.00$/, "")}
                 {plan.cadence === "monthly" && (
                   <span className="text-sm font-normal">/mo</span>
                 )}
               </span>
-              <span className="mt-1 block text-xs leading-5 opacity-80">
+              <span className={`mt-1.5 block text-xs leading-5 ${enabled && isFounding ? "text-plasma-ink/90" : "text-ion-1"}`}>
                 {plan.id === "founding-monthly"
-                  ? "Live Price Gaps + Galaxy Picks + Galaxy DFS"
+                  ? "Live Price Gaps + Galaxy Picks + DraftKings DFS"
                   : plan.id === "standard-monthly"
-                    ? "Full Price Gaps + Correlated Slips + MME"
-                    : "One-time through Playoffs - Full Season Access"}
+                    ? "Full Price Gaps + Correlated Slips + 150-Lineup Builder"
+                    : "$149 Rest-of-Season one-time through Playoffs"}
               </span>
               {state === "loading" && activePlan === plan.id && (
                 <span className="mt-1 block text-xs">Opening checkout...</span>
@@ -421,9 +418,8 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
 
       {!gate.checkoutEnabled ? (
         <DisabledNote>
-          Members get immediate access to Live Price Gaps and DraftKings DFS cores today.
-          Single-slate NFL packs stay in honest PASS mode until an upcoming play clears all five
-          verification checks.
+          Members get immediate access to Live Price Gaps and DraftKings DFS tools today.
+          Single-slate NFL packs stay paused until an upcoming play clears all five checks.
         </DisabledNote>
       ) : (
         <DisabledNote>
