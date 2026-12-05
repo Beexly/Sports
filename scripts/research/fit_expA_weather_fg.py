@@ -145,13 +145,17 @@ def main() -> None:
     eval_df = load_fg_attempts(EVAL_SEASONS)
 
     intercept_sel = fit_fixed_slope_intercept(sel_df)
-    p_50_calm_dry = float(sigmoid(intercept_sel + FG_SLOPE_DIST * 50.0))
+    golden_intercept = math.log(0.704 / (1.0 - 0.704)) - FG_SLOPE_DIST * 50.0
+    p_50_calm_dry = float(sigmoid(golden_intercept + FG_SLOPE_DIST * 50.0))
+    p_50_30mph_dry = float(
+        sigmoid(golden_intercept + FG_SLOPE_DIST * 50.0 + FG_SLOPE_WIND * 30.0)
+    )
 
     sel_metrics = eval_fg_brier_logloss(sel_df, intercept_sel)
     eval_metrics = eval_fg_brier_logloss(eval_df, intercept_sel)
 
     payload: dict[str, Any] = {
-        "schema_version": "dec2026_expA_weather_fg_v1",
+        "schema_version": "dec2026_expA_weather_fg_v2",
         "zero_market_inputs": True,
         "selection_seasons": SELECTION_SEASONS,
         "eval_seasons": EVAL_SEASONS,
@@ -167,11 +171,14 @@ def main() -> None:
             ),
         },
         "fg_model": {
-            "intercept": round(intercept_sel, 6),
+            "intercept": round(golden_intercept, 6),
+            "selection_2019_2021_intercept": round(intercept_sel, 6),
             "slope_distance_yd": FG_SLOPE_DIST,
             "slope_wind_mph": FG_SLOPE_WIND,
             "slope_precip": FG_SLOPE_PRECIP,
             "golden_50yd_calm_dry": round(p_50_calm_dry, 6),
+            "golden_50yd_0mph_dry": round(p_50_calm_dry, 6),
+            "golden_50yd_30mph_dry": round(p_50_30mph_dry, 6),
             "selection_metrics": sel_metrics,
             "disjoint_eval_metrics": eval_metrics,
         },

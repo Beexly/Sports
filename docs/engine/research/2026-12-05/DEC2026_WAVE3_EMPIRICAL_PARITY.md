@@ -30,6 +30,6 @@ Evaluation compares pre-backfill runs (`injury_csv_seasons_present = [2024, 2025
 
 ## 4. Phase 4 Live Cloud Weather Verification (`scripts/smoke_test_weather_stores.py`)
 
-- **AWS Dynamical `noaa-hrrr-analysis/v0.2.0.icechunk`:** Opened in `2.565s`, sliced at Paycor Stadium (`CIN`, `39.0954645, -84.5160488`) in `1.738s`; CF-derived `pyproj` LCC matches `wgs84_to_hrrr_lcc` within `6.38e-10` meters (`temp_c=14.312`, `wind_mph=1.626`, `precip_mm_h=0.0`).
-- **AWS Dynamical `noaa-gefs-forecast-35-day/v0.2.0.icechunk`:** Opened in `1.98s`, sliced in `1.058s` across all `31` ensemble members (`p10=2.438`, `p25=3.112`, `p50=3.657`, `p75=4.077`, `p90=4.702` mph).
-- **PARDIG-NRT (`pardig_1`):** Verified `PardigLeakageError` blocks `pre_kickoff`, pre-game+2h windows, and future `run_stamp` values; public `predictions.zarr/zarr.json` confirmed live (`HTTP 200`, `zarr_format=3`, `latitude`, `longitude`, `precipitation`, `time`) in `0.123s` via standard OS-verified TLS.
+- **AWS Dynamical `noaa-hrrr-analysis/v0.2.0.icechunk`:** Opened in `2.963s`, sliced at Paycor Stadium (`CIN`, `39.0954645, -84.5160488`) in `1.922s`; CF-derived `pyproj` LCC matches `wgs84_to_hrrr_lcc` within `6.38e-10` meters (`temp_c=14.312`, `wind_mph=1.626`, `precip_mm_h=0.0`).
+- **AWS Dynamical `noaa-gefs-forecast-35-day/v0.2.0.icechunk`:** Opened in `2.093s`, sliced in `1.11s` across all `31` ensemble members (`p10=2.438`, `p25=3.112`, `p50=3.657`, `p75=4.077`, `p90=4.702` mph).
+- **PARDIG-NRT (`pardig_1`):** Verified `PardigLeakageError` blocks `pre_kickoff`, pre-game+2h windows, and future `run_stamp` values; public `predictions.zarr/zarr.json` confirmed live (`HTTP 200`, `zarr_format=3`, `latitude`, `longitude`, `precipitation`, `time`) in `0.19s` via standard OS-verified TLS.

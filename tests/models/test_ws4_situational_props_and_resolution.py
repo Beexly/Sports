@@ -206,11 +206,11 @@ def test_zero_market_wall_injury_delta_ridge_kalman_and_eval_artifact() -> None:
     )
     assert eval_data["metrics_2022_2025_reg_exact_1087"]["recalibration_gate_verdict"] in {
         "BYPASSED",
-        "PROMOTED",
+        "PROMOTE",
     }
     assert eval_data["metrics_2022_2025_all_non_tie_1136"]["recalibration_gate_verdict"] in {
         "BYPASSED",
-        "PROMOTED",
+        "PROMOTE",
     }
 
 
