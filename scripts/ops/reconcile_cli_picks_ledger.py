@@ -197,8 +197,13 @@ def make_dedupe_key(
     norm_sel = re.sub(r"\([^)]*\)", "", clean_ascii(selection)).lower()
     norm_sel = re.sub(r"[^a-z0-9.+\-]+", " ", norm_sel).strip()
     norm_ent = norm_player(entity) or "game"
-    ou_m = re.search(r"\b(over|under)\s+([0-9]+(?:\.[0-9]+)?)\b", norm_sel)
-    structured_sel = f"{ou_m.group(1)} {float(ou_m.group(2)):g}" if ou_m else norm_sel
+    is_multi_leg = market_family in ("parlay_sgp", "teaser") or " + " in norm_sel
+    if is_multi_leg:
+        legs = sorted(p.strip() for p in re.split(r"\s+\+\s+", norm_sel) if p.strip())
+        structured_sel = " + ".join(legs) if legs else norm_sel
+    else:
+        ou_m = re.search(r"\b(over|under)\s+([0-9]+(?:\.[0-9]+)?)\b", norm_sel)
+        structured_sel = f"{ou_m.group(1)} {float(ou_m.group(2)):g}" if ou_m else norm_sel
     return f"w{week}|{norm_matchup(matchup)}|{market_family}|{norm_ent}|{structured_sel}"
 
 

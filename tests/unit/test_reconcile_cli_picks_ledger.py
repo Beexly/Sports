@@ -256,3 +256,22 @@ def test_committed_unified_cli_ledger_is_ascii_and_complete() -> None:
         str(p.get("selection", ""))
         for p in payload["newly_graded_w12_sun_and_w13_tnf"]["plays"]
     )
+
+
+def test_make_dedupe_key_preserves_distinct_parlays_sharing_anchor() -> None:
+    """Two parlays sharing an over/under anchor leg must not collapse into one dedupe key."""
+    k1 = mod.make_dedupe_key(
+        12,
+        "IND@KC",
+        "IND@KC",
+        "parlay_sgp",
+        "Alt Total Under 52.5 (-295) + Jonathan Taylor 60+ Rush Yds (-165)",
+    )
+    k2 = mod.make_dedupe_key(
+        12,
+        "IND@KC",
+        "IND@KC",
+        "parlay_sgp",
+        "Alt Total Under 52.5 (-295) + Patrick Mahomes 225+ Pass Yds (-140)",
+    )
+    assert k1 != k2

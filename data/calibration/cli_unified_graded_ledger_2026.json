@@ -1,15 +1,15 @@
 {
   "schema": "gse-cli-unified-graded-ledger-v1",
-  "generated_at_utc": "2026-12-05T04:23:18Z",
+  "generated_at_utc": "2026-12-05T04:49:39Z",
   "espn_live_graded": true,
   "all_cli_graded": {
-    "total": 732,
-    "wins": 383,
-    "losses": 341,
+    "total": 734,
+    "wins": 384,
+    "losses": 342,
     "pushes": 8,
-    "decided": 724,
-    "hit_rate": 0.529,
-    "net_units": -13.9,
+    "decided": 726,
+    "hit_rate": 0.5289,
+    "net_units": -13.77,
     "by_confidence_tier_10pt": {
       "<50": {
         "count": 13,
@@ -62,13 +62,13 @@
         "avg_confidence": 83.7
       },
       "unscored": {
-        "count": 89,
-        "wins": 59,
-        "losses": 30,
+        "count": 91,
+        "wins": 60,
+        "losses": 31,
         "pushes": 0,
-        "decided": 89,
-        "hit_rate": 0.6629,
-        "net_units": 4.94,
+        "decided": 91,
+        "hit_rate": 0.6593,
+        "net_units": 5.07,
         "avg_confidence": null
       }
     },
@@ -225,6 +225,16 @@
         "net_units": 4.26,
         "avg_confidence": 68.2
       },
+      "parlay": {
+        "count": 22,
+        "wins": 5,
+        "losses": 17,
+        "pushes": 0,
+        "decided": 22,
+        "hit_rate": 0.2273,
+        "net_units": -1.13,
+        "avg_confidence": 47.9
+      },
       "idp_def": {
         "count": 20,
         "wins": 10,
@@ -234,16 +244,6 @@
         "hit_rate": 0.5,
         "net_units": -0.34,
         "avg_confidence": 62.5
-      },
-      "parlay": {
-        "count": 20,
-        "wins": 4,
-        "losses": 16,
-        "pushes": 0,
-        "decided": 20,
-        "hit_rate": 0.2,
-        "net_units": -1.26,
-        "avg_confidence": 47.9
       },
       "pass_comp": {
         "count": 18,
@@ -378,13 +378,13 @@
         "avg_confidence": 70.3
       },
       "W12": {
-        "count": 67,
-        "wins": 27,
-        "losses": 40,
+        "count": 69,
+        "wins": 28,
+        "losses": 41,
         "pushes": 0,
-        "decided": 67,
-        "hit_rate": 0.403,
-        "net_units": -4.74,
+        "decided": 69,
+        "hit_rate": 0.4058,
+        "net_units": -4.61,
         "avg_confidence": 63.2
       },
       "W13": {
@@ -400,13 +400,13 @@
     }
   },
   "official_staked_only": {
-    "total": 463,
-    "wins": 230,
+    "total": 464,
+    "wins": 231,
     "losses": 226,
     "pushes": 7,
-    "decided": 456,
-    "hit_rate": 0.5044,
-    "net_units": -11.94,
+    "decided": 457,
+    "hit_rate": 0.5055,
+    "net_units": -11.19,
     "by_confidence_tier_10pt": {
       "<50": {
         "count": 7,
@@ -459,13 +459,13 @@
         "avg_confidence": 83.7
       },
       "unscored": {
-        "count": 19,
-        "wins": 12,
+        "count": 20,
+        "wins": 13,
         "losses": 7,
         "pushes": 0,
-        "decided": 19,
-        "hit_rate": 0.6316,
-        "net_units": 5.15,
+        "decided": 20,
+        "hit_rate": 0.65,
+        "net_units": 5.9,
         "avg_confidence": null
       }
     },
@@ -682,6 +682,16 @@
         "net_units": -0.06,
         "avg_confidence": 71.9
       },
+      "parlay": {
+        "count": 4,
+        "wins": 2,
+        "losses": 2,
+        "pushes": 0,
+        "decided": 4,
+        "hit_rate": 0.5,
+        "net_units": 0.5,
+        "avg_confidence": null
+      },
       "pass_ints": {
         "count": 3,
         "wins": 1,
@@ -701,16 +711,6 @@
         "hit_rate": 0.6667,
         "net_units": 0.39,
         "avg_confidence": 64.3
-      },
-      "parlay": {
-        "count": 3,
-        "wins": 1,
-        "losses": 2,
-        "pushes": 0,
-        "decided": 3,
-        "hit_rate": 0.3333,
-        "net_units": -0.25,
-        "avg_confidence": null
       },
       "rush_rec_yds": {
         "count": 1,
@@ -755,13 +755,13 @@
         "avg_confidence": 73.7
       },
       "W12": {
-        "count": 33,
-        "wins": 15,
+        "count": 34,
+        "wins": 16,
         "losses": 18,
         "pushes": 0,
-        "decided": 33,
-        "hit_rate": 0.4545,
-        "net_units": -2.42,
+        "decided": 34,
+        "hit_rate": 0.4706,
+        "net_units": -1.67,
         "avg_confidence": 64.4
       },
       "W13": {
@@ -11716,6 +11716,21 @@
     },
     {
       "week": 12,
+      "slate": "W12_WED_GB_LAR",
+      "matchup": "GB@LAR",
+      "entity": "PARLAY",
+      "market_family": "parlay",
+      "selection": "Alt Total Under 52.5 (-295) + Tucker Kraft UNDER 38.5 Rec Yds (-115)",
+      "odds": 150,
+      "confidence": null,
+      "units_staked": 0.5,
+      "outcome": "WIN",
+      "unit_pnl": 0.75,
+      "is_official_staked": true,
+      "source_file": "data/engine/week12_gb_lar_settlement_and_forensic_autopsy_2026_11_25.json"
+    },
+    {
+      "week": 12,
       "slate": "W12_TDAY_CHI_DET",
       "matchup": "CHI@DET",
       "entity": "CHI @ DET",
@@ -11891,6 +11906,21 @@
       "units_staked": 0.73,
       "outcome": "LOSS",
       "unit_pnl": -0.73,
+      "is_official_staked": false,
+      "source_file": "data/engine/week12_chi_det_postgame_settlement_2026_11_26.json"
+    },
+    {
+      "week": 12,
+      "slate": "W12_TDAY_CHI_DET",
+      "matchup": "CHI@DET",
+      "entity": "PARLAY",
+      "market_family": "parlay",
+      "selection": "Alt Total Under 64.5 + Rome Odunze UNDER 48.5 rec_yds",
+      "odds": 150,
+      "confidence": null,
+      "units_staked": 0.62,
+      "outcome": "LOSS",
+      "unit_pnl": -0.62,
       "is_official_staked": false,
       "source_file": "data/engine/week12_chi_det_postgame_settlement_2026_11_26.json"
     },
@@ -12675,5 +12705,5 @@
       "source_file": "docs/predictions/research/2026-12-03/TNF-KC-AT-LA-W13-UPGRADED-360-DEEP-RESEARCH-AND-BET-SHEET-2026-12-03.md"
     }
   ],
-  "artifact_sha256": "d88f948d2f4a59401690b79d2f39e89fa1ddb51e47a11bd42b6398baece7ff2a"
+  "artifact_sha256": "9c0ba12a4d1ce042a3da13e639777ee55f134856963b32da01009755a44e607a"
 }

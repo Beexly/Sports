@@ -18,6 +18,7 @@ from scripts.ops.confidence_tier_calibration_lock import (
     load_csv_rows,
     normalize_rows,
 )
+from scripts.ops.confidence_tier_calibration_lock import main as lock_main
 
 
 def _make_rows(
@@ -240,3 +241,52 @@ def test_pure_seven_bit_ascii_and_lf_endings() -> None:
         raw = path.read_bytes()
         assert b"\r\n" not in raw, f"CRLF found in {path}"
         assert all(b < 128 for b in raw), f"Non-ASCII byte found in {path}"
+
+
+def test_mixed_inputs_preserve_idless_rows_and_sort_chronologically(tmp_path: Path) -> None:
+    """ID-less rows across CSV and extra JSON must not collide on row-0 and must sort by _ts."""
+    csv_path = tmp_path / "base.csv"
+    csv_path.write_text(
+        "p,result,pick_type,settled_at\n0.72,WIN,SPREAD,2026-12-02T20:00:00Z\n",
+        encoding="utf-8",
+    )
+    extra_json = tmp_path / "extra.json"
+    extra_rows = [
+        {
+            "p": 0.61,
+            "result": "LOSS",
+            "pick_type": "TOTAL",
+            "settled_at": "2026-12-01T20:00:00Z",
+        }
+    ]
+    extra_json.write_text(json.dumps(extra_rows), encoding="utf-8")
+    out_json = tmp_path / "out.json"
+    rc = lock_main(
+        ["--csv", str(csv_path), "--extra-json", str(extra_json), "--out", str(out_json)]
+    )
+    assert rc == 0
+    art = json.loads(out_json.read_text(encoding="ascii"))
+    assert art["markets"]["ALL"]["wlp"]["settled"] == 2
+
+    re_norm = normalize_rows(
+        [
+            {
+                "id": "",
+                "_has_explicit_id": False,
+                "p": 0.72,
+                "result": "WIN",
+                "pick_type": "SPREAD",
+                "_ts": 200.0,
+            },
+            {
+                "id": "",
+                "_has_explicit_id": False,
+                "p": 0.61,
+                "result": "LOSS",
+                "pick_type": "TOTAL",
+                "_ts": 100.0,
+            },
+        ]
+    )
+    assert re_norm[0]["_ts"] == 100.0
+    assert re_norm[1]["_ts"] == 200.0

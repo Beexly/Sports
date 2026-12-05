@@ -246,13 +246,22 @@ def _normalize_row(rec: dict[str, Any], index: int) -> dict[str, Any] | None:
     in_play_raw = rec.get("in_play")
     in_play = in_play_raw in (True, "t", "true", "True", "1", 1)
 
-    ts = _parse_timestamp_key(
-        rec.get("settled_at") or rec.get("settledAt") or rec.get("commence_time")
-    )
+    ts = rec.get("_ts")
+    if ts is None:
+        ts = _parse_timestamp_key(
+            rec.get("settled_at") or rec.get("settledAt") or rec.get("commence_time")
+        )
     y_bin = 1 if raw_result == "WIN" else (0 if raw_result == "LOSS" else None)
 
+    explicit_id = rec.get("id")
+    if "_has_explicit_id" in rec:
+        has_explicit_id = bool(rec["_has_explicit_id"])
+    else:
+        has_explicit_id = explicit_id is not None and str(explicit_id).strip() != ""
+
     return {
-        "id": str(rec.get("id") or f"row-{index}"),
+        "id": str(explicit_id) if has_explicit_id else f"row-{index}",
+        "_has_explicit_id": has_explicit_id,
         "p": p,
         "score_100": round(p * 100.0, 6),
         "result": raw_result,
@@ -1153,23 +1162,30 @@ def main(argv: list[str] | None = None) -> int:
                 file=sys.stderr,
             )
             return 2
-        seen_by_id: dict[str, dict[str, Any]] = {str(r["id"]): r for r in rows}
+        seen_by_id: dict[str, dict[str, Any]] = {
+            str(r["id"]): r for r in rows if r.get("_has_explicit_id")
+        }
         added_extra = 0
         for er in extra_rows:
-            rid = str(er["id"])
-            existing = seen_by_id.get(rid)
-            if existing is not None:
-                if existing["result"] != er["result"]:
-                    print(
-                        f"Conflicting duplicate pick id {rid}: "
-                        f"{existing['result']} vs {er['result']}",
-                        file=sys.stderr,
-                    )
-                    return 2
-                continue
-            seen_by_id[rid] = er
+            if er.get("_has_explicit_id"):
+                rid = str(er["id"])
+                existing = seen_by_id.get(rid)
+                if existing is not None:
+                    if existing["result"] != er["result"]:
+                        print(
+                            f"Conflicting duplicate pick id {rid}: "
+                            f"{existing['result']} vs {er['result']}",
+                            file=sys.stderr,
+                        )
+                        return 2
+                    continue
+                seen_by_id[rid] = er
             rows.append(er)
             added_extra += 1
+        if rows and all(r.get("_ts") is not None for r in rows):
+            indexed_rows = [(idx, r) for idx, r in enumerate(rows)]
+            indexed_rows.sort(key=lambda item: (float(item[1]["_ts"]), item[0]))
+            rows = [r for _, r in indexed_rows]
         sources.append(f"json:{args.extra_json.name}({added_extra})")
 
     if not rows:
