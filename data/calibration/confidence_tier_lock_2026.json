@@ -1,0 +1,3386 @@
+{
+  "schema": "gse.confidence_tier_calibration_lock.v1",
+  "config": {
+    "min_bucket_n": 30,
+    "prior_strength": 20.0,
+    "oof_80_plus_min_hit_rate": 0.78,
+    "oof_80_plus_min_wilson_low": 0.7
+  },
+  "population": {
+    "settled": 2662,
+    "decided": 2662,
+    "pregame_settled": 2511,
+    "in_play_settled": 151
+  },
+  "markets": {
+    "SPREAD": {
+      "market": "SPREAD",
+      "settled": 795,
+      "decided": 795,
+      "wlp": {
+        "wins": 365,
+        "losses": 430,
+        "pushes": 0,
+        "settled": 795
+      },
+      "units": {
+        "actual": null,
+        "actual_priced_picks": 0,
+        "flat_110": -98.18
+      },
+      "roi": {
+        "actual": null,
+        "flat_110": -0.1235
+      },
+      "empirical_hit_rate": 0.4591,
+      "expected_mean_confidence": 0.6583,
+      "calibration_gap": -0.1992,
+      "wilson_ci_95": {
+        "low": 0.4248,
+        "high": 0.4939
+      },
+      "poisson_binomial": {
+        "z": -12.221,
+        "p_value": 0.0
+      },
+      "inversions_detected": true,
+      "inversions_10pt": [
+        {
+          "lower_band": "50-59",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.4349,
+          "higher_hit_rate": 0.375,
+          "drop": 0.0599
+        },
+        {
+          "lower_band": "60-69",
+          "higher_band": "80-89",
+          "lower_hit_rate": 0.4885,
+          "higher_hit_rate": 0.4667,
+          "drop": 0.0218
+        },
+        {
+          "lower_band": "60-69",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.4885,
+          "higher_hit_rate": 0.375,
+          "drop": 0.1135
+        },
+        {
+          "lower_band": "70-79",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.4709,
+          "higher_hit_rate": 0.375,
+          "drop": 0.0959
+        },
+        {
+          "lower_band": "80-89",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.4667,
+          "higher_hit_rate": 0.375,
+          "drop": 0.0917
+        }
+      ],
+      "inversions_5pt": [
+        {
+          "lower_band": "50-54",
+          "higher_band": "55-59",
+          "lower_hit_rate": 0.4516,
+          "higher_hit_rate": 0.4057,
+          "drop": 0.0459
+        },
+        {
+          "lower_band": "50-54",
+          "higher_band": "85-89",
+          "lower_hit_rate": 0.4516,
+          "higher_hit_rate": 0.4211,
+          "drop": 0.0305
+        },
+        {
+          "lower_band": "50-54",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.4516,
+          "higher_hit_rate": 0.375,
+          "drop": 0.0766
+        },
+        {
+          "lower_band": "55-59",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.4057,
+          "higher_hit_rate": 0.375,
+          "drop": 0.0307
+        },
+        {
+          "lower_band": "60-64",
+          "higher_band": "70-74",
+          "lower_hit_rate": 0.4898,
+          "higher_hit_rate": 0.4615,
+          "drop": 0.0283
+        },
+        {
+          "lower_band": "60-64",
+          "higher_band": "85-89",
+          "lower_hit_rate": 0.4898,
+          "higher_hit_rate": 0.4211,
+          "drop": 0.0687
+        },
+        {
+          "lower_band": "60-64",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.4898,
+          "higher_hit_rate": 0.375,
+          "drop": 0.1148
+        },
+        {
+          "lower_band": "65-69",
+          "higher_band": "70-74",
+          "lower_hit_rate": 0.4874,
+          "higher_hit_rate": 0.4615,
+          "drop": 0.0259
+        },
+        {
+          "lower_band": "65-69",
+          "higher_band": "85-89",
+          "lower_hit_rate": 0.4874,
+          "higher_hit_rate": 0.4211,
+          "drop": 0.0663
+        },
+        {
+          "lower_band": "65-69",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.4874,
+          "higher_hit_rate": 0.375,
+          "drop": 0.1124
+        },
+        {
+          "lower_band": "70-74",
+          "higher_band": "85-89",
+          "lower_hit_rate": 0.4615,
+          "higher_hit_rate": 0.4211,
+          "drop": 0.0404
+        },
+        {
+          "lower_band": "70-74",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.4615,
+          "higher_hit_rate": 0.375,
+          "drop": 0.0865
+        },
+        {
+          "lower_band": "75-79",
+          "higher_band": "85-89",
+          "lower_hit_rate": 0.4853,
+          "higher_hit_rate": 0.4211,
+          "drop": 0.0642
+        },
+        {
+          "lower_band": "75-79",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.4853,
+          "higher_hit_rate": 0.375,
+          "drop": 0.1103
+        },
+        {
+          "lower_band": "80-84",
+          "higher_band": "85-89",
+          "lower_hit_rate": 0.5,
+          "higher_hit_rate": 0.4211,
+          "drop": 0.0789
+        },
+        {
+          "lower_band": "80-84",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.5,
+          "higher_hit_rate": 0.375,
+          "drop": 0.125
+        },
+        {
+          "lower_band": "85-89",
+          "higher_band": "90-100",
+          "lower_hit_rate": 0.4211,
+          "higher_hit_rate": 0.375,
+          "drop": 0.0461
+        }
+      ],
+      "tiers_5pt": [
+        {
+          "band": "50-54",
+          "min_score": 50,
+          "max_score": 54,
+          "n": 186,
+          "wins": 84,
+          "losses": 102,
+          "pushes": 0,
+          "decided": 186,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -25.64
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.1378
+          },
+          "empirical_hit_rate": 0.4516,
+          "expected_mean_confidence": 0.5204,
+          "calibration_gap": -0.0688,
+          "wilson_ci_95": {
+            "low": 0.3818,
+            "high": 0.5234
+          },
+          "poisson_binomial": {
+            "z": -1.879,
+            "p_value": 0.06020919
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "55-59",
+          "min_score": 55,
+          "max_score": 59,
+          "n": 106,
+          "wins": 43,
+          "losses": 63,
+          "pushes": 0,
+          "decided": 106,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -23.91
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.2256
+          },
+          "empirical_hit_rate": 0.4057,
+          "expected_mean_confidence": 0.5687,
+          "calibration_gap": -0.163,
+          "wilson_ci_95": {
+            "low": 0.3171,
+            "high": 0.5008
+          },
+          "poisson_binomial": {
+            "z": -3.39,
+            "p_value": 0.00069831
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "60-64",
+          "min_score": 60,
+          "max_score": 64,
+          "n": 98,
+          "wins": 48,
+          "losses": 50,
+          "pushes": 0,
+          "decided": 98,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -6.36
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.0649
+          },
+          "empirical_hit_rate": 0.4898,
+          "expected_mean_confidence": 0.6213,
+          "calibration_gap": -0.1315,
+          "wilson_ci_95": {
+            "low": 0.3931,
+            "high": 0.5873
+          },
+          "poisson_binomial": {
+            "z": -2.686,
+            "p_value": 0.00723725
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "65-69",
+          "min_score": 65,
+          "max_score": 69,
+          "n": 119,
+          "wins": 58,
+          "losses": 61,
+          "pushes": 0,
+          "decided": 119,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -8.27
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.0695
+          },
+          "empirical_hit_rate": 0.4874,
+          "expected_mean_confidence": 0.6716,
+          "calibration_gap": -0.1842,
+          "wilson_ci_95": {
+            "low": 0.3994,
+            "high": 0.5762
+          },
+          "poisson_binomial": {
+            "z": -4.28,
+            "p_value": 1.866e-05
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "70-74",
+          "min_score": 70,
+          "max_score": 74,
+          "n": 104,
+          "wins": 48,
+          "losses": 56,
+          "pushes": 0,
+          "decided": 104,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -12.36
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.1189
+          },
+          "empirical_hit_rate": 0.4615,
+          "expected_mean_confidence": 0.7195,
+          "calibration_gap": -0.258,
+          "wilson_ci_95": {
+            "low": 0.3688,
+            "high": 0.557
+          },
+          "poisson_binomial": {
+            "z": -5.859,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "75-79",
+          "min_score": 75,
+          "max_score": 79,
+          "n": 68,
+          "wins": 33,
+          "losses": 35,
+          "pushes": 0,
+          "decided": 68,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -5.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.0735
+          },
+          "empirical_hit_rate": 0.4853,
+          "expected_mean_confidence": 0.771,
+          "calibration_gap": -0.2857,
+          "wilson_ci_95": {
+            "low": 0.3705,
+            "high": 0.6017
+          },
+          "poisson_binomial": {
+            "z": -5.611,
+            "p_value": 2e-08
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "80-84",
+          "min_score": 80,
+          "max_score": 84,
+          "n": 52,
+          "wins": 26,
+          "losses": 26,
+          "pushes": 0,
+          "decided": 52,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -2.36
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.0455
+          },
+          "empirical_hit_rate": 0.5,
+          "expected_mean_confidence": 0.8227,
+          "calibration_gap": -0.3227,
+          "wilson_ci_95": {
+            "low": 0.3689,
+            "high": 0.6311
+          },
+          "poisson_binomial": {
+            "z": -6.096,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "85-89",
+          "min_score": 85,
+          "max_score": 89,
+          "n": 38,
+          "wins": 16,
+          "losses": 22,
+          "pushes": 0,
+          "decided": 38,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -7.45
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.1962
+          },
+          "empirical_hit_rate": 0.4211,
+          "expected_mean_confidence": 0.8689,
+          "calibration_gap": -0.4479,
+          "wilson_ci_95": {
+            "low": 0.2785,
+            "high": 0.5781
+          },
+          "poisson_binomial": {
+            "z": -8.19,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "90-100",
+          "min_score": 90,
+          "max_score": 100,
+          "n": 24,
+          "wins": 9,
+          "losses": 15,
+          "pushes": 0,
+          "decided": 24,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -6.82
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.2841
+          },
+          "empirical_hit_rate": 0.375,
+          "expected_mean_confidence": 0.9342,
+          "calibration_gap": -0.5592,
+          "wilson_ci_95": {
+            "low": 0.2116,
+            "high": 0.5729
+          },
+          "poisson_binomial": {
+            "z": -11.142,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        }
+      ],
+      "tiers_10pt": [
+        {
+          "band": "50-59",
+          "min_score": 50,
+          "max_score": 59,
+          "n": 292,
+          "wins": 127,
+          "losses": 165,
+          "pushes": 0,
+          "decided": 292,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -49.55
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.1697
+          },
+          "empirical_hit_rate": 0.4349,
+          "expected_mean_confidence": 0.5379,
+          "calibration_gap": -0.103,
+          "wilson_ci_95": {
+            "low": 0.3793,
+            "high": 0.4923
+          },
+          "poisson_binomial": {
+            "z": -3.536,
+            "p_value": 0.00040647
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "60-69",
+          "min_score": 60,
+          "max_score": 69,
+          "n": 217,
+          "wins": 106,
+          "losses": 111,
+          "pushes": 0,
+          "decided": 217,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -14.64
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.0674
+          },
+          "empirical_hit_rate": 0.4885,
+          "expected_mean_confidence": 0.6489,
+          "calibration_gap": -0.1604,
+          "wilson_ci_95": {
+            "low": 0.4228,
+            "high": 0.5546
+          },
+          "poisson_binomial": {
+            "z": -4.96,
+            "p_value": 7.1e-07
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "70-79",
+          "min_score": 70,
+          "max_score": 79,
+          "n": 172,
+          "wins": 81,
+          "losses": 91,
+          "pushes": 0,
+          "decided": 172,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -17.36
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.101
+          },
+          "empirical_hit_rate": 0.4709,
+          "expected_mean_confidence": 0.7399,
+          "calibration_gap": -0.269,
+          "wilson_ci_95": {
+            "low": 0.3978,
+            "high": 0.5453
+          },
+          "poisson_binomial": {
+            "z": -8.057,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "80-89",
+          "min_score": 80,
+          "max_score": 89,
+          "n": 90,
+          "wins": 42,
+          "losses": 48,
+          "pushes": 0,
+          "decided": 90,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -9.82
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.1091
+          },
+          "empirical_hit_rate": 0.4667,
+          "expected_mean_confidence": 0.8422,
+          "calibration_gap": -0.3756,
+          "wilson_ci_95": {
+            "low": 0.3671,
+            "high": 0.569
+          },
+          "poisson_binomial": {
+            "z": -9.8,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "90-100",
+          "min_score": 90,
+          "max_score": 100,
+          "n": 24,
+          "wins": 9,
+          "losses": 15,
+          "pushes": 0,
+          "decided": 24,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -6.82
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.2841
+          },
+          "empirical_hit_rate": 0.375,
+          "expected_mean_confidence": 0.9342,
+          "calibration_gap": -0.5592,
+          "wilson_ci_95": {
+            "low": 0.2116,
+            "high": 0.5729
+          },
+          "poisson_binomial": {
+            "z": -11.142,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        }
+      ],
+      "oof_tiers": {
+        "below-50": {
+          "band": "below-50",
+          "decided": 652,
+          "wins": 297,
+          "losses": 355,
+          "empirical_hit_rate": 0.4555,
+          "mean_oof_prob": 0.4356,
+          "calibration_gap": 0.0199,
+          "wilson_ci_95": {
+            "low": 0.4177,
+            "high": 0.4939
+          },
+          "status": "LOCKED_CALIBRATED",
+          "certified_80_plus": false
+        },
+        "50-59": {
+          "band": "50-59",
+          "decided": 142,
+          "wins": 68,
+          "losses": 74,
+          "empirical_hit_rate": 0.4789,
+          "mean_oof_prob": 0.5374,
+          "calibration_gap": -0.0586,
+          "wilson_ci_95": {
+            "low": 0.3984,
+            "high": 0.5605
+          },
+          "status": "OVERCONFIDENT_BLOCKED",
+          "certified_80_plus": false
+        },
+        "60-69": {
+          "band": "60-69",
+          "decided": 1,
+          "wins": 0,
+          "losses": 1,
+          "empirical_hit_rate": 0.0,
+          "mean_oof_prob": 0.6825,
+          "calibration_gap": -0.6825,
+          "wilson_ci_95": {
+            "low": 0.0,
+            "high": 0.7935
+          },
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "70-79": {
+          "band": "70-79",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "80-89": {
+          "band": "80-89",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "90-100": {
+          "band": "90-100",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        }
+      },
+      "max_certified_tier_int": 53,
+      "certified_80_plus_any": false,
+      "lookup_table": [
+        {
+          "x": 0.5,
+          "calibrated_prob": 0.436489,
+          "support_n": 292,
+          "support_wins": 127,
+          "wilson_low": 0.379279,
+          "wilson_high": 0.492274
+        },
+        {
+          "x": 0.6,
+          "calibrated_prob": 0.469468,
+          "support_n": 498,
+          "support_wins": 234,
+          "wilson_low": 0.426443,
+          "wilson_high": 0.513777
+        },
+        {
+          "x": 0.97,
+          "calibrated_prob": 0.527378,
+          "support_n": 5,
+          "support_wins": 4,
+          "wilson_low": 0.375535,
+          "wilson_high": 0.963776
+        }
+      ],
+      "metrics": {
+        "raw_brier": 0.3007,
+        "oof_locked_brier": 0.2515,
+        "raw_ece": 0.1992,
+        "oof_locked_ece": 0.0276,
+        "raw_max_bucket_gap": 0.5592,
+        "oof_locked_max_bucket_gap": 0.0586,
+        "oof_locked_max_bucket_gap_all_bins": 0.6825
+      }
+    },
+    "TOTAL": {
+      "market": "TOTAL",
+      "settled": 648,
+      "decided": 648,
+      "wlp": {
+        "wins": 313,
+        "losses": 335,
+        "pushes": 0,
+        "settled": 648
+      },
+      "units": {
+        "actual": null,
+        "actual_priced_picks": 0,
+        "flat_110": -50.45
+      },
+      "roi": {
+        "actual": null,
+        "flat_110": -0.0779
+      },
+      "empirical_hit_rate": 0.483,
+      "expected_mean_confidence": 0.6123,
+      "calibration_gap": -0.1292,
+      "wilson_ci_95": {
+        "low": 0.4448,
+        "high": 0.5215
+      },
+      "poisson_binomial": {
+        "z": -6.839,
+        "p_value": 0.0
+      },
+      "inversions_detected": true,
+      "inversions_10pt": [
+        {
+          "lower_band": "50-59",
+          "higher_band": "80-89",
+          "lower_hit_rate": 0.3891,
+          "higher_hit_rate": 0.2632,
+          "drop": 0.1259
+        },
+        {
+          "lower_band": "60-69",
+          "higher_band": "80-89",
+          "lower_hit_rate": 0.5694,
+          "higher_hit_rate": 0.2632,
+          "drop": 0.3062
+        },
+        {
+          "lower_band": "70-79",
+          "higher_band": "80-89",
+          "lower_hit_rate": 0.6182,
+          "higher_hit_rate": 0.2632,
+          "drop": 0.355
+        }
+      ],
+      "inversions_5pt": [],
+      "tiers_5pt": [
+        {
+          "band": "50-54",
+          "min_score": 50,
+          "max_score": 54,
+          "n": 135,
+          "wins": 47,
+          "losses": 88,
+          "pushes": 0,
+          "decided": 135,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -45.27
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.3354
+          },
+          "empirical_hit_rate": 0.3481,
+          "expected_mean_confidence": 0.5157,
+          "calibration_gap": -0.1676,
+          "wilson_ci_95": {
+            "low": 0.273,
+            "high": 0.4317
+          },
+          "poisson_binomial": {
+            "z": -3.897,
+            "p_value": 9.737e-05
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "55-59",
+          "min_score": 55,
+          "max_score": 59,
+          "n": 158,
+          "wins": 67,
+          "losses": 91,
+          "pushes": 0,
+          "decided": 158,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -30.09
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.1904
+          },
+          "empirical_hit_rate": 0.4241,
+          "expected_mean_confidence": 0.5673,
+          "calibration_gap": -0.1432,
+          "wilson_ci_95": {
+            "low": 0.3497,
+            "high": 0.502
+          },
+          "poisson_binomial": {
+            "z": -3.635,
+            "p_value": 0.00027772
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "60-64",
+          "min_score": 60,
+          "max_score": 64,
+          "n": 133,
+          "wins": 76,
+          "losses": 57,
+          "pushes": 0,
+          "decided": 133,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 12.09
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.0909
+          },
+          "empirical_hit_rate": 0.5714,
+          "expected_mean_confidence": 0.6198,
+          "calibration_gap": -0.0484,
+          "wilson_ci_95": {
+            "low": 0.4865,
+            "high": 0.6524
+          },
+          "poisson_binomial": {
+            "z": -1.151,
+            "p_value": 0.24977056
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "65-69",
+          "min_score": 65,
+          "max_score": 69,
+          "n": 148,
+          "wins": 84,
+          "losses": 64,
+          "pushes": 0,
+          "decided": 148,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 12.36
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.0835
+          },
+          "empirical_hit_rate": 0.5676,
+          "expected_mean_confidence": 0.6692,
+          "calibration_gap": -0.1016,
+          "wilson_ci_95": {
+            "low": 0.487,
+            "high": 0.6447
+          },
+          "poisson_binomial": {
+            "z": -2.629,
+            "p_value": 0.00857616
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "70-74",
+          "min_score": 70,
+          "max_score": 74,
+          "n": 41,
+          "wins": 25,
+          "losses": 16,
+          "pushes": 0,
+          "decided": 41,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 6.73
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.1641
+          },
+          "empirical_hit_rate": 0.6098,
+          "expected_mean_confidence": 0.7224,
+          "calibration_gap": -0.1127,
+          "wilson_ci_95": {
+            "low": 0.4573,
+            "high": 0.7434
+          },
+          "poisson_binomial": {
+            "z": -1.612,
+            "p_value": 0.10697508
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "75-79",
+          "min_score": 75,
+          "max_score": 79,
+          "n": 14,
+          "wins": 9,
+          "losses": 5,
+          "pushes": 0,
+          "decided": 14,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 3.18
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.2273
+          },
+          "empirical_hit_rate": 0.6429,
+          "expected_mean_confidence": 0.7671,
+          "calibration_gap": -0.1243,
+          "wilson_ci_95": {
+            "low": 0.3876,
+            "high": 0.8366
+          },
+          "poisson_binomial": {
+            "z": -1.101,
+            "p_value": 0.27091531
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "80-84",
+          "min_score": 80,
+          "max_score": 84,
+          "n": 14,
+          "wins": 3,
+          "losses": 11,
+          "pushes": 0,
+          "decided": 14,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -8.27
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.5909
+          },
+          "empirical_hit_rate": 0.2143,
+          "expected_mean_confidence": 0.81,
+          "calibration_gap": -0.5957,
+          "wilson_ci_95": {
+            "low": 0.0757,
+            "high": 0.4759
+          },
+          "poisson_binomial": {
+            "z": -5.683,
+            "p_value": 1e-08
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "85-89",
+          "min_score": 85,
+          "max_score": 89,
+          "n": 5,
+          "wins": 2,
+          "losses": 3,
+          "pushes": 0,
+          "decided": 5,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -1.18
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.2364
+          },
+          "empirical_hit_rate": 0.4,
+          "expected_mean_confidence": 0.864,
+          "calibration_gap": -0.464,
+          "wilson_ci_95": {
+            "low": 0.1176,
+            "high": 0.7693
+          },
+          "poisson_binomial": {
+            "z": -3.031,
+            "p_value": 0.00244009
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "90-100",
+          "min_score": 90,
+          "max_score": 100,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      ],
+      "tiers_10pt": [
+        {
+          "band": "50-59",
+          "min_score": 50,
+          "max_score": 59,
+          "n": 293,
+          "wins": 114,
+          "losses": 179,
+          "pushes": 0,
+          "decided": 293,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -75.36
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.2572
+          },
+          "empirical_hit_rate": 0.3891,
+          "expected_mean_confidence": 0.5435,
+          "calibration_gap": -0.1544,
+          "wilson_ci_95": {
+            "low": 0.335,
+            "high": 0.446
+          },
+          "poisson_binomial": {
+            "z": -5.316,
+            "p_value": 1.1e-07
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "60-69",
+          "min_score": 60,
+          "max_score": 69,
+          "n": 281,
+          "wins": 160,
+          "losses": 121,
+          "pushes": 0,
+          "decided": 281,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 24.45
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.087
+          },
+          "empirical_hit_rate": 0.5694,
+          "expected_mean_confidence": 0.6458,
+          "calibration_gap": -0.0764,
+          "wilson_ci_95": {
+            "low": 0.5109,
+            "high": 0.626
+          },
+          "poisson_binomial": {
+            "z": -2.684,
+            "p_value": 0.00727603
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "70-79",
+          "min_score": 70,
+          "max_score": 79,
+          "n": 55,
+          "wins": 34,
+          "losses": 21,
+          "pushes": 0,
+          "decided": 55,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 9.91
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.1802
+          },
+          "empirical_hit_rate": 0.6182,
+          "expected_mean_confidence": 0.7338,
+          "calibration_gap": -0.1156,
+          "wilson_ci_95": {
+            "low": 0.4861,
+            "high": 0.7348
+          },
+          "poisson_binomial": {
+            "z": -1.943,
+            "p_value": 0.05199404
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "80-89",
+          "min_score": 80,
+          "max_score": 89,
+          "n": 19,
+          "wins": 5,
+          "losses": 14,
+          "pushes": 0,
+          "decided": 19,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -9.45
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.4976
+          },
+          "empirical_hit_rate": 0.2632,
+          "expected_mean_confidence": 0.8242,
+          "calibration_gap": -0.5611,
+          "wilson_ci_95": {
+            "low": 0.1181,
+            "high": 0.4879
+          },
+          "poisson_binomial": {
+            "z": -6.44,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "90-100",
+          "min_score": 90,
+          "max_score": 100,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      ],
+      "oof_tiers": {
+        "below-50": {
+          "band": "below-50",
+          "decided": 354,
+          "wins": 149,
+          "losses": 205,
+          "empirical_hit_rate": 0.4209,
+          "mean_oof_prob": 0.3786,
+          "calibration_gap": 0.0423,
+          "wilson_ci_95": {
+            "low": 0.3706,
+            "high": 0.4729
+          },
+          "status": "UNDERCONFIDENT",
+          "certified_80_plus": false
+        },
+        "50-59": {
+          "band": "50-59",
+          "decided": 291,
+          "wins": 163,
+          "losses": 128,
+          "empirical_hit_rate": 0.5601,
+          "mean_oof_prob": 0.5408,
+          "calibration_gap": 0.0194,
+          "wilson_ci_95": {
+            "low": 0.5027,
+            "high": 0.616
+          },
+          "status": "LOCKED_CALIBRATED",
+          "certified_80_plus": false
+        },
+        "60-69": {
+          "band": "60-69",
+          "decided": 3,
+          "wins": 1,
+          "losses": 2,
+          "empirical_hit_rate": 0.3333,
+          "mean_oof_prob": 0.6156,
+          "calibration_gap": -0.2823,
+          "wilson_ci_95": {
+            "low": 0.0615,
+            "high": 0.7923
+          },
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "70-79": {
+          "band": "70-79",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "80-89": {
+          "band": "80-89",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "90-100": {
+          "band": "90-100",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        }
+      },
+      "max_certified_tier_int": 56,
+      "certified_80_plus_any": false,
+      "lookup_table": [
+        {
+          "x": 0.5,
+          "calibrated_prob": 0.37097,
+          "support_n": 95,
+          "support_wins": 33,
+          "wilson_low": 0.259247,
+          "wilson_high": 0.447354
+        },
+        {
+          "x": 0.53,
+          "calibrated_prob": 0.394359,
+          "support_n": 40,
+          "support_wins": 14,
+          "wilson_low": 0.221345,
+          "wilson_high": 0.504941
+        },
+        {
+          "x": 0.55,
+          "calibrated_prob": 0.405513,
+          "support_n": 100,
+          "support_wins": 39,
+          "wilson_low": 0.300169,
+          "wilson_high": 0.48797
+        },
+        {
+          "x": 0.58,
+          "calibrated_prob": 0.438177,
+          "support_n": 34,
+          "support_wins": 14,
+          "wilson_low": 0.26366,
+          "wilson_high": 0.577784
+        },
+        {
+          "x": 0.59,
+          "calibrated_prob": 0.558049,
+          "support_n": 379,
+          "support_wins": 213,
+          "wilson_low": 0.511681,
+          "wilson_high": 0.611086
+        }
+      ],
+      "metrics": {
+        "raw_brier": 0.2635,
+        "oof_locked_brier": 0.246,
+        "raw_ece": 0.1292,
+        "oof_locked_ece": 0.0331,
+        "raw_max_bucket_gap": 0.5611,
+        "oof_locked_max_bucket_gap": 0.0423,
+        "oof_locked_max_bucket_gap_all_bins": 0.2823
+      }
+    },
+    "MONEYLINE": {
+      "market": "MONEYLINE",
+      "settled": 1219,
+      "decided": 1219,
+      "wlp": {
+        "wins": 810,
+        "losses": 409,
+        "pushes": 0,
+        "settled": 1219
+      },
+      "units": {
+        "actual": null,
+        "actual_priced_picks": 0,
+        "flat_110": 327.36
+      },
+      "roi": {
+        "actual": null,
+        "flat_110": 0.2686
+      },
+      "empirical_hit_rate": 0.6645,
+      "expected_mean_confidence": 0.6573,
+      "calibration_gap": 0.0072,
+      "wilson_ci_95": {
+        "low": 0.6375,
+        "high": 0.6904
+      },
+      "poisson_binomial": {
+        "z": 0.539,
+        "p_value": 0.58981864
+      },
+      "inversions_detected": true,
+      "inversions_10pt": [
+        {
+          "lower_band": "50-59",
+          "higher_band": "60-69",
+          "lower_hit_rate": 0.7956,
+          "higher_hit_rate": 0.6054,
+          "drop": 0.1902
+        },
+        {
+          "lower_band": "50-59",
+          "higher_band": "70-79",
+          "lower_hit_rate": 0.7956,
+          "higher_hit_rate": 0.669,
+          "drop": 0.1266
+        },
+        {
+          "lower_band": "50-59",
+          "higher_band": "80-89",
+          "lower_hit_rate": 0.7956,
+          "higher_hit_rate": 0.6667,
+          "drop": 0.1289
+        }
+      ],
+      "inversions_5pt": [
+        {
+          "lower_band": "50-54",
+          "higher_band": "60-64",
+          "lower_hit_rate": 0.7785,
+          "higher_hit_rate": 0.6305,
+          "drop": 0.148
+        },
+        {
+          "lower_band": "50-54",
+          "higher_band": "65-69",
+          "lower_hit_rate": 0.7785,
+          "higher_hit_rate": 0.5649,
+          "drop": 0.2136
+        },
+        {
+          "lower_band": "50-54",
+          "higher_band": "70-74",
+          "lower_hit_rate": 0.7785,
+          "higher_hit_rate": 0.6452,
+          "drop": 0.1333
+        },
+        {
+          "lower_band": "50-54",
+          "higher_band": "75-79",
+          "lower_hit_rate": 0.7785,
+          "higher_hit_rate": 0.6977,
+          "drop": 0.0808
+        },
+        {
+          "lower_band": "50-54",
+          "higher_band": "80-84",
+          "lower_hit_rate": 0.7785,
+          "higher_hit_rate": 0.5476,
+          "drop": 0.2309
+        },
+        {
+          "lower_band": "55-59",
+          "higher_band": "60-64",
+          "lower_hit_rate": 0.8358,
+          "higher_hit_rate": 0.6305,
+          "drop": 0.2053
+        },
+        {
+          "lower_band": "55-59",
+          "higher_band": "65-69",
+          "lower_hit_rate": 0.8358,
+          "higher_hit_rate": 0.5649,
+          "drop": 0.2709
+        },
+        {
+          "lower_band": "55-59",
+          "higher_band": "70-74",
+          "lower_hit_rate": 0.8358,
+          "higher_hit_rate": 0.6452,
+          "drop": 0.1906
+        },
+        {
+          "lower_band": "55-59",
+          "higher_band": "75-79",
+          "lower_hit_rate": 0.8358,
+          "higher_hit_rate": 0.6977,
+          "drop": 0.1381
+        },
+        {
+          "lower_band": "55-59",
+          "higher_band": "80-84",
+          "lower_hit_rate": 0.8358,
+          "higher_hit_rate": 0.5476,
+          "drop": 0.2882
+        },
+        {
+          "lower_band": "60-64",
+          "higher_band": "65-69",
+          "lower_hit_rate": 0.6305,
+          "higher_hit_rate": 0.5649,
+          "drop": 0.0656
+        },
+        {
+          "lower_band": "60-64",
+          "higher_band": "80-84",
+          "lower_hit_rate": 0.6305,
+          "higher_hit_rate": 0.5476,
+          "drop": 0.0829
+        },
+        {
+          "lower_band": "70-74",
+          "higher_band": "80-84",
+          "lower_hit_rate": 0.6452,
+          "higher_hit_rate": 0.5476,
+          "drop": 0.0976
+        },
+        {
+          "lower_band": "75-79",
+          "higher_band": "80-84",
+          "lower_hit_rate": 0.6977,
+          "higher_hit_rate": 0.5476,
+          "drop": 0.1501
+        }
+      ],
+      "tiers_5pt": [
+        {
+          "band": "50-54",
+          "min_score": 50,
+          "max_score": 54,
+          "n": 158,
+          "wins": 123,
+          "losses": 35,
+          "pushes": 0,
+          "decided": 158,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 76.82
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.4862
+          },
+          "empirical_hit_rate": 0.7785,
+          "expected_mean_confidence": 0.5153,
+          "calibration_gap": 0.2632,
+          "wilson_ci_95": {
+            "low": 0.7076,
+            "high": 0.8362
+          },
+          "poisson_binomial": {
+            "z": 6.623,
+            "p_value": 0.0
+          },
+          "status": "UNDERCONFIDENT"
+        },
+        {
+          "band": "55-59",
+          "min_score": 55,
+          "max_score": 59,
+          "n": 67,
+          "wins": 56,
+          "losses": 11,
+          "pushes": 0,
+          "decided": 67,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 39.91
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.5957
+          },
+          "empirical_hit_rate": 0.8358,
+          "expected_mean_confidence": 0.5666,
+          "calibration_gap": 0.2693,
+          "wilson_ci_95": {
+            "low": 0.7294,
+            "high": 0.9058
+          },
+          "poisson_binomial": {
+            "z": 4.449,
+            "p_value": 8.61e-06
+          },
+          "status": "UNDERCONFIDENT"
+        },
+        {
+          "band": "60-64",
+          "min_score": 60,
+          "max_score": 64,
+          "n": 387,
+          "wins": 244,
+          "losses": 143,
+          "pushes": 0,
+          "decided": 387,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 78.82
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.2037
+          },
+          "empirical_hit_rate": 0.6305,
+          "expected_mean_confidence": 0.6184,
+          "calibration_gap": 0.0121,
+          "wilson_ci_95": {
+            "low": 0.5813,
+            "high": 0.6771
+          },
+          "poisson_binomial": {
+            "z": 0.491,
+            "p_value": 0.62346306
+          },
+          "status": "LOCKED_CALIBRATED"
+        },
+        {
+          "band": "65-69",
+          "min_score": 65,
+          "max_score": 69,
+          "n": 239,
+          "wins": 135,
+          "losses": 104,
+          "pushes": 0,
+          "decided": 239,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 18.73
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.0784
+          },
+          "empirical_hit_rate": 0.5649,
+          "expected_mean_confidence": 0.668,
+          "calibration_gap": -0.1032,
+          "wilson_ci_95": {
+            "low": 0.5015,
+            "high": 0.6262
+          },
+          "poisson_binomial": {
+            "z": -3.388,
+            "p_value": 0.00070286
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "70-74",
+          "min_score": 70,
+          "max_score": 74,
+          "n": 155,
+          "wins": 100,
+          "losses": 55,
+          "pushes": 0,
+          "decided": 155,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 35.91
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.2317
+          },
+          "empirical_hit_rate": 0.6452,
+          "expected_mean_confidence": 0.7154,
+          "calibration_gap": -0.0702,
+          "wilson_ci_95": {
+            "low": 0.5672,
+            "high": 0.7161
+          },
+          "poisson_binomial": {
+            "z": -1.937,
+            "p_value": 0.05269003
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "75-79",
+          "min_score": 75,
+          "max_score": 79,
+          "n": 129,
+          "wins": 90,
+          "losses": 39,
+          "pushes": 0,
+          "decided": 129,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 42.82
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.3319
+          },
+          "empirical_hit_rate": 0.6977,
+          "expected_mean_confidence": 0.7722,
+          "calibration_gap": -0.0746,
+          "wilson_ci_95": {
+            "low": 0.6137,
+            "high": 0.7703
+          },
+          "poisson_binomial": {
+            "z": -2.021,
+            "p_value": 0.04332322
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "80-84",
+          "min_score": 80,
+          "max_score": 84,
+          "n": 42,
+          "wins": 23,
+          "losses": 19,
+          "pushes": 0,
+          "decided": 42,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 1.91
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.0455
+          },
+          "empirical_hit_rate": 0.5476,
+          "expected_mean_confidence": 0.8179,
+          "calibration_gap": -0.2702,
+          "wilson_ci_95": {
+            "low": 0.3995,
+            "high": 0.6878
+          },
+          "poisson_binomial": {
+            "z": -4.541,
+            "p_value": 5.6e-06
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "85-89",
+          "min_score": 85,
+          "max_score": 89,
+          "n": 24,
+          "wins": 21,
+          "losses": 3,
+          "pushes": 0,
+          "decided": 24,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 16.09
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.6705
+          },
+          "empirical_hit_rate": 0.875,
+          "expected_mean_confidence": 0.8742,
+          "calibration_gap": 0.0008,
+          "wilson_ci_95": {
+            "low": 0.69,
+            "high": 0.9566
+          },
+          "poisson_binomial": {
+            "z": 0.012,
+            "p_value": 0.99017264
+          },
+          "status": "EARLY_SIGNAL"
+        },
+        {
+          "band": "90-100",
+          "min_score": 90,
+          "max_score": 100,
+          "n": 18,
+          "wins": 18,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 18,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 16.36
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.9091
+          },
+          "empirical_hit_rate": 1.0,
+          "expected_mean_confidence": 0.9483,
+          "calibration_gap": 0.0517,
+          "wilson_ci_95": {
+            "low": 0.8241,
+            "high": 1.0
+          },
+          "poisson_binomial": {
+            "z": 1.0,
+            "p_value": 0.31714259
+          },
+          "status": "EARLY_SIGNAL"
+        }
+      ],
+      "tiers_10pt": [
+        {
+          "band": "50-59",
+          "min_score": 50,
+          "max_score": 59,
+          "n": 225,
+          "wins": 179,
+          "losses": 46,
+          "pushes": 0,
+          "decided": 225,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 116.73
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.5188
+          },
+          "empirical_hit_rate": 0.7956,
+          "expected_mean_confidence": 0.5305,
+          "calibration_gap": 0.265,
+          "wilson_ci_95": {
+            "low": 0.7381,
+            "high": 0.8431
+          },
+          "poisson_binomial": {
+            "z": 7.978,
+            "p_value": 0.0
+          },
+          "status": "UNDERCONFIDENT"
+        },
+        {
+          "band": "60-69",
+          "min_score": 60,
+          "max_score": 69,
+          "n": 626,
+          "wins": 379,
+          "losses": 247,
+          "pushes": 0,
+          "decided": 626,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 97.55
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.1558
+          },
+          "empirical_hit_rate": 0.6054,
+          "expected_mean_confidence": 0.6373,
+          "calibration_gap": -0.0319,
+          "wilson_ci_95": {
+            "low": 0.5666,
+            "high": 0.643
+          },
+          "poisson_binomial": {
+            "z": -1.663,
+            "p_value": 0.09633619
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "70-79",
+          "min_score": 70,
+          "max_score": 79,
+          "n": 284,
+          "wins": 190,
+          "losses": 94,
+          "pushes": 0,
+          "decided": 284,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 78.73
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.2772
+          },
+          "empirical_hit_rate": 0.669,
+          "expected_mean_confidence": 0.7412,
+          "calibration_gap": -0.0722,
+          "wilson_ci_95": {
+            "low": 0.6123,
+            "high": 0.7212
+          },
+          "poisson_binomial": {
+            "z": -2.784,
+            "p_value": 0.00536131
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "80-89",
+          "min_score": 80,
+          "max_score": 89,
+          "n": 66,
+          "wins": 44,
+          "losses": 22,
+          "pushes": 0,
+          "decided": 66,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 18.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.2727
+          },
+          "empirical_hit_rate": 0.6667,
+          "expected_mean_confidence": 0.8383,
+          "calibration_gap": -0.1717,
+          "wilson_ci_95": {
+            "low": 0.5466,
+            "high": 0.7684
+          },
+          "poisson_binomial": {
+            "z": -3.801,
+            "p_value": 0.00014396
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "90-100",
+          "min_score": 90,
+          "max_score": 100,
+          "n": 18,
+          "wins": 18,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 18,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 16.36
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.9091
+          },
+          "empirical_hit_rate": 1.0,
+          "expected_mean_confidence": 0.9483,
+          "calibration_gap": 0.0517,
+          "wilson_ci_95": {
+            "low": 0.8241,
+            "high": 1.0
+          },
+          "poisson_binomial": {
+            "z": 1.0,
+            "p_value": 0.31714259
+          },
+          "status": "EARLY_SIGNAL"
+        }
+      ],
+      "oof_tiers": {
+        "below-50": {
+          "band": "below-50",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "50-59": {
+          "band": "50-59",
+          "decided": 1,
+          "wins": 1,
+          "losses": 0,
+          "empirical_hit_rate": 1.0,
+          "mean_oof_prob": 0.5,
+          "calibration_gap": 0.5,
+          "wilson_ci_95": {
+            "low": 0.2065,
+            "high": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "60-69": {
+          "band": "60-69",
+          "decided": 1014,
+          "wins": 664,
+          "losses": 350,
+          "empirical_hit_rate": 0.6548,
+          "mean_oof_prob": 0.641,
+          "calibration_gap": 0.0139,
+          "wilson_ci_95": {
+            "low": 0.625,
+            "high": 0.6835
+          },
+          "status": "LOCKED_CALIBRATED",
+          "certified_80_plus": false
+        },
+        "70-79": {
+          "band": "70-79",
+          "decided": 129,
+          "wins": 88,
+          "losses": 41,
+          "empirical_hit_rate": 0.6822,
+          "mean_oof_prob": 0.747,
+          "calibration_gap": -0.0648,
+          "wilson_ci_95": {
+            "low": 0.5975,
+            "high": 0.7563
+          },
+          "status": "OVERCONFIDENT_BLOCKED",
+          "certified_80_plus": false
+        },
+        "80-89": {
+          "band": "80-89",
+          "decided": 75,
+          "wins": 57,
+          "losses": 18,
+          "empirical_hit_rate": 0.76,
+          "mean_oof_prob": 0.8271,
+          "calibration_gap": -0.0671,
+          "wilson_ci_95": {
+            "low": 0.6522,
+            "high": 0.8425
+          },
+          "status": "OVERCONFIDENT_BLOCKED",
+          "certified_80_plus": false
+        },
+        "90-100": {
+          "band": "90-100",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        }
+      },
+      "max_certified_tier_int": 75,
+      "certified_80_plus_any": false,
+      "lookup_table": [
+        {
+          "x": 0.5,
+          "calibrated_prob": 0.654115,
+          "support_n": 1179,
+          "support_wins": 771,
+          "wilson_low": 0.62633,
+          "wilson_high": 0.680559
+        },
+        {
+          "x": 0.86,
+          "calibrated_prob": 0.753007,
+          "support_n": 40,
+          "support_wins": 39,
+          "wilson_low": 0.871186,
+          "wilson_high": 0.995573
+        }
+      ],
+      "metrics": {
+        "raw_brier": 0.2333,
+        "oof_locked_brier": 0.224,
+        "raw_ece": 0.0922,
+        "oof_locked_ece": 0.0229,
+        "raw_max_bucket_gap": 0.265,
+        "oof_locked_max_bucket_gap": 0.0671,
+        "oof_locked_max_bucket_gap_all_bins": 0.5
+      }
+    },
+    "PLAYER_PROP": {
+      "market": "PLAYER_PROP",
+      "settled": 0,
+      "decided": 0,
+      "wlp": {
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "settled": 0
+      },
+      "units": {
+        "actual": null,
+        "actual_priced_picks": 0,
+        "flat_110": 0.0
+      },
+      "roi": {
+        "actual": null,
+        "flat_110": null
+      },
+      "empirical_hit_rate": null,
+      "expected_mean_confidence": null,
+      "calibration_gap": null,
+      "wilson_ci_95": null,
+      "poisson_binomial": {
+        "z": 0.0,
+        "p_value": 1.0
+      },
+      "inversions_detected": false,
+      "inversions_10pt": [],
+      "inversions_5pt": [],
+      "tiers_5pt": [
+        {
+          "band": "50-54",
+          "min_score": 50,
+          "max_score": 54,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "55-59",
+          "min_score": 55,
+          "max_score": 59,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "60-64",
+          "min_score": 60,
+          "max_score": 64,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "65-69",
+          "min_score": 65,
+          "max_score": 69,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "70-74",
+          "min_score": 70,
+          "max_score": 74,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "75-79",
+          "min_score": 75,
+          "max_score": 79,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "80-84",
+          "min_score": 80,
+          "max_score": 84,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "85-89",
+          "min_score": 85,
+          "max_score": 89,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "90-100",
+          "min_score": 90,
+          "max_score": 100,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      ],
+      "tiers_10pt": [
+        {
+          "band": "50-59",
+          "min_score": 50,
+          "max_score": 59,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "60-69",
+          "min_score": 60,
+          "max_score": 69,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "70-79",
+          "min_score": 70,
+          "max_score": 79,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "80-89",
+          "min_score": 80,
+          "max_score": 89,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        },
+        {
+          "band": "90-100",
+          "min_score": 90,
+          "max_score": 100,
+          "n": 0,
+          "wins": 0,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 0,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 0.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": null
+          },
+          "empirical_hit_rate": null,
+          "expected_mean_confidence": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "poisson_binomial": {
+            "z": 0.0,
+            "p_value": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE"
+        }
+      ],
+      "oof_tiers": {
+        "below-50": {
+          "band": "below-50",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "50-59": {
+          "band": "50-59",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "60-69": {
+          "band": "60-69",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "70-79": {
+          "band": "70-79",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "80-89": {
+          "band": "80-89",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "90-100": {
+          "band": "90-100",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        }
+      },
+      "max_certified_tier_int": 50,
+      "certified_80_plus_any": false,
+      "lookup_table": [
+        {
+          "x": 0.5,
+          "calibrated_prob": 0.5,
+          "support_n": 0,
+          "support_wins": 0,
+          "wilson_low": 0.0,
+          "wilson_high": 1.0
+        }
+      ],
+      "metrics": {
+        "raw_brier": null,
+        "oof_locked_brier": null,
+        "raw_ece": null,
+        "oof_locked_ece": null,
+        "raw_max_bucket_gap": null,
+        "oof_locked_max_bucket_gap": null,
+        "oof_locked_max_bucket_gap_all_bins": null
+      }
+    },
+    "ALL": {
+      "market": "ALL",
+      "settled": 2662,
+      "decided": 2662,
+      "wlp": {
+        "wins": 1488,
+        "losses": 1174,
+        "pushes": 0,
+        "settled": 2662
+      },
+      "units": {
+        "actual": null,
+        "actual_priced_picks": 0,
+        "flat_110": 178.73
+      },
+      "roi": {
+        "actual": null,
+        "flat_110": 0.0671
+      },
+      "empirical_hit_rate": 0.559,
+      "expected_mean_confidence": 0.6466,
+      "calibration_gap": -0.0877,
+      "wilson_ci_95": {
+        "low": 0.54,
+        "high": 0.5777
+      },
+      "poisson_binomial": {
+        "z": -9.674,
+        "p_value": 0.0
+      },
+      "inversions_detected": true,
+      "inversions_10pt": [
+        {
+          "lower_band": "60-69",
+          "higher_band": "80-89",
+          "lower_hit_rate": 0.5738,
+          "higher_hit_rate": 0.52,
+          "drop": 0.0538
+        },
+        {
+          "lower_band": "70-79",
+          "higher_band": "80-89",
+          "lower_hit_rate": 0.5969,
+          "higher_hit_rate": 0.52,
+          "drop": 0.0769
+        }
+      ],
+      "inversions_5pt": [
+        {
+          "lower_band": "50-54",
+          "higher_band": "55-59",
+          "lower_hit_rate": 0.5303,
+          "higher_hit_rate": 0.5015,
+          "drop": 0.0288
+        },
+        {
+          "lower_band": "50-54",
+          "higher_band": "80-84",
+          "lower_hit_rate": 0.5303,
+          "higher_hit_rate": 0.4815,
+          "drop": 0.0488
+        },
+        {
+          "lower_band": "60-64",
+          "higher_band": "65-69",
+          "lower_hit_rate": 0.5955,
+          "higher_hit_rate": 0.5474,
+          "drop": 0.0481
+        },
+        {
+          "lower_band": "60-64",
+          "higher_band": "80-84",
+          "lower_hit_rate": 0.5955,
+          "higher_hit_rate": 0.4815,
+          "drop": 0.114
+        },
+        {
+          "lower_band": "65-69",
+          "higher_band": "80-84",
+          "lower_hit_rate": 0.5474,
+          "higher_hit_rate": 0.4815,
+          "drop": 0.0659
+        },
+        {
+          "lower_band": "70-74",
+          "higher_band": "80-84",
+          "lower_hit_rate": 0.5767,
+          "higher_hit_rate": 0.4815,
+          "drop": 0.0952
+        },
+        {
+          "lower_band": "75-79",
+          "higher_band": "80-84",
+          "lower_hit_rate": 0.6256,
+          "higher_hit_rate": 0.4815,
+          "drop": 0.1441
+        },
+        {
+          "lower_band": "75-79",
+          "higher_band": "85-89",
+          "lower_hit_rate": 0.6256,
+          "higher_hit_rate": 0.5821,
+          "drop": 0.0435
+        }
+      ],
+      "tiers_5pt": [
+        {
+          "band": "50-54",
+          "min_score": 50,
+          "max_score": 54,
+          "n": 479,
+          "wins": 254,
+          "losses": 225,
+          "pushes": 0,
+          "decided": 479,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 5.91
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.0123
+          },
+          "empirical_hit_rate": 0.5303,
+          "expected_mean_confidence": 0.5174,
+          "calibration_gap": 0.0129,
+          "wilson_ci_95": {
+            "low": 0.4855,
+            "high": 0.5745
+          },
+          "poisson_binomial": {
+            "z": 0.564,
+            "p_value": 0.5724885
+          },
+          "status": "LOCKED_CALIBRATED"
+        },
+        {
+          "band": "55-59",
+          "min_score": 55,
+          "max_score": 59,
+          "n": 331,
+          "wins": 166,
+          "losses": 165,
+          "pushes": 0,
+          "decided": 331,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -14.09
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.0426
+          },
+          "empirical_hit_rate": 0.5015,
+          "expected_mean_confidence": 0.5676,
+          "calibration_gap": -0.0661,
+          "wilson_ci_95": {
+            "low": 0.4479,
+            "high": 0.555
+          },
+          "poisson_binomial": {
+            "z": -2.427,
+            "p_value": 0.0152059
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "60-64",
+          "min_score": 60,
+          "max_score": 64,
+          "n": 618,
+          "wins": 368,
+          "losses": 250,
+          "pushes": 0,
+          "decided": 618,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 84.55
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.1368
+          },
+          "empirical_hit_rate": 0.5955,
+          "expected_mean_confidence": 0.6192,
+          "calibration_gap": -0.0237,
+          "wilson_ci_95": {
+            "low": 0.5563,
+            "high": 0.6335
+          },
+          "poisson_binomial": {
+            "z": -1.213,
+            "p_value": 0.22502985
+          },
+          "status": "LOCKED_CALIBRATED"
+        },
+        {
+          "band": "65-69",
+          "min_score": 65,
+          "max_score": 69,
+          "n": 506,
+          "wins": 277,
+          "losses": 229,
+          "pushes": 0,
+          "decided": 506,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 22.82
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.0451
+          },
+          "empirical_hit_rate": 0.5474,
+          "expected_mean_confidence": 0.6692,
+          "calibration_gap": -0.1218,
+          "wilson_ci_95": {
+            "low": 0.5039,
+            "high": 0.5903
+          },
+          "poisson_binomial": {
+            "z": -5.824,
+            "p_value": 1e-08
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "70-74",
+          "min_score": 70,
+          "max_score": 74,
+          "n": 300,
+          "wins": 173,
+          "losses": 127,
+          "pushes": 0,
+          "decided": 300,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 30.27
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.1009
+          },
+          "empirical_hit_rate": 0.5767,
+          "expected_mean_confidence": 0.7178,
+          "calibration_gap": -0.1411,
+          "wilson_ci_95": {
+            "low": 0.5201,
+            "high": 0.6313
+          },
+          "poisson_binomial": {
+            "z": -5.432,
+            "p_value": 6e-08
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "75-79",
+          "min_score": 75,
+          "max_score": 79,
+          "n": 211,
+          "wins": 132,
+          "losses": 79,
+          "pushes": 0,
+          "decided": 211,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 41.0
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.1943
+          },
+          "empirical_hit_rate": 0.6256,
+          "expected_mean_confidence": 0.7715,
+          "calibration_gap": -0.1459,
+          "wilson_ci_95": {
+            "low": 0.5586,
+            "high": 0.6881
+          },
+          "poisson_binomial": {
+            "z": -5.051,
+            "p_value": 4.4e-07
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "80-84",
+          "min_score": 80,
+          "max_score": 84,
+          "n": 108,
+          "wins": 52,
+          "losses": 56,
+          "pushes": 0,
+          "decided": 108,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -8.73
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.0808
+          },
+          "empirical_hit_rate": 0.4815,
+          "expected_mean_confidence": 0.8192,
+          "calibration_gap": -0.3377,
+          "wilson_ci_95": {
+            "low": 0.3895,
+            "high": 0.5747
+          },
+          "poisson_binomial": {
+            "z": -9.124,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "85-89",
+          "min_score": 85,
+          "max_score": 89,
+          "n": 67,
+          "wins": 39,
+          "losses": 28,
+          "pushes": 0,
+          "decided": 67,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 7.45
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.1113
+          },
+          "empirical_hit_rate": 0.5821,
+          "expected_mean_confidence": 0.8704,
+          "calibration_gap": -0.2884,
+          "wilson_ci_95": {
+            "low": 0.4627,
+            "high": 0.6926
+          },
+          "poisson_binomial": {
+            "z": -7.035,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "90-100",
+          "min_score": 90,
+          "max_score": 100,
+          "n": 42,
+          "wins": 27,
+          "losses": 15,
+          "pushes": 0,
+          "decided": 42,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 9.55
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.2273
+          },
+          "empirical_hit_rate": 0.6429,
+          "expected_mean_confidence": 0.9402,
+          "calibration_gap": -0.2974,
+          "wilson_ci_95": {
+            "low": 0.4917,
+            "high": 0.7701
+          },
+          "poisson_binomial": {
+            "z": -8.209,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        }
+      ],
+      "tiers_10pt": [
+        {
+          "band": "50-59",
+          "min_score": 50,
+          "max_score": 59,
+          "n": 810,
+          "wins": 420,
+          "losses": 390,
+          "pushes": 0,
+          "decided": 810,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -8.18
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.0101
+          },
+          "empirical_hit_rate": 0.5185,
+          "expected_mean_confidence": 0.5379,
+          "calibration_gap": -0.0194,
+          "wilson_ci_95": {
+            "low": 0.4841,
+            "high": 0.5528
+          },
+          "poisson_binomial": {
+            "z": -1.108,
+            "p_value": 0.26774657
+          },
+          "status": "LOCKED_CALIBRATED"
+        },
+        {
+          "band": "60-69",
+          "min_score": 60,
+          "max_score": 69,
+          "n": 1124,
+          "wins": 645,
+          "losses": 479,
+          "pushes": 0,
+          "decided": 1124,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 107.36
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.0955
+          },
+          "empirical_hit_rate": 0.5738,
+          "expected_mean_confidence": 0.6417,
+          "calibration_gap": -0.0678,
+          "wilson_ci_95": {
+            "low": 0.5447,
+            "high": 0.6025
+          },
+          "poisson_binomial": {
+            "z": -4.752,
+            "p_value": 2.01e-06
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "70-79",
+          "min_score": 70,
+          "max_score": 79,
+          "n": 511,
+          "wins": 305,
+          "losses": 206,
+          "pushes": 0,
+          "decided": 511,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 71.27
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.1395
+          },
+          "empirical_hit_rate": 0.5969,
+          "expected_mean_confidence": 0.74,
+          "calibration_gap": -0.1431,
+          "wilson_ci_95": {
+            "low": 0.5538,
+            "high": 0.6385
+          },
+          "poisson_binomial": {
+            "z": -7.391,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "80-89",
+          "min_score": 80,
+          "max_score": 89,
+          "n": 175,
+          "wins": 91,
+          "losses": 84,
+          "pushes": 0,
+          "decided": 175,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": -1.27
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": -0.0073
+          },
+          "empirical_hit_rate": 0.52,
+          "expected_mean_confidence": 0.8388,
+          "calibration_gap": -0.3188,
+          "wilson_ci_95": {
+            "low": 0.4463,
+            "high": 0.5928
+          },
+          "poisson_binomial": {
+            "z": -11.504,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        },
+        {
+          "band": "90-100",
+          "min_score": 90,
+          "max_score": 100,
+          "n": 42,
+          "wins": 27,
+          "losses": 15,
+          "pushes": 0,
+          "decided": 42,
+          "units": {
+            "actual": null,
+            "actual_priced_picks": 0,
+            "flat_110": 9.55
+          },
+          "roi": {
+            "actual": null,
+            "flat_110": 0.2273
+          },
+          "empirical_hit_rate": 0.6429,
+          "expected_mean_confidence": 0.9402,
+          "calibration_gap": -0.2974,
+          "wilson_ci_95": {
+            "low": 0.4917,
+            "high": 0.7701
+          },
+          "poisson_binomial": {
+            "z": -8.209,
+            "p_value": 0.0
+          },
+          "status": "OVERCONFIDENT_BLOCKED"
+        }
+      ],
+      "oof_tiers": {
+        "below-50": {
+          "band": "below-50",
+          "decided": 493,
+          "wins": 251,
+          "losses": 242,
+          "empirical_hit_rate": 0.5091,
+          "mean_oof_prob": 0.4731,
+          "calibration_gap": 0.036,
+          "wilson_ci_95": {
+            "low": 0.4651,
+            "high": 0.553
+          },
+          "status": "UNDERCONFIDENT",
+          "certified_80_plus": false
+        },
+        "50-59": {
+          "band": "50-59",
+          "decided": 2105,
+          "wins": 1199,
+          "losses": 906,
+          "empirical_hit_rate": 0.5696,
+          "mean_oof_prob": 0.5423,
+          "calibration_gap": 0.0273,
+          "wilson_ci_95": {
+            "low": 0.5483,
+            "high": 0.5906
+          },
+          "status": "LOCKED_CALIBRATED",
+          "certified_80_plus": false
+        },
+        "60-69": {
+          "band": "60-69",
+          "decided": 63,
+          "wins": 37,
+          "losses": 26,
+          "empirical_hit_rate": 0.5873,
+          "mean_oof_prob": 0.6277,
+          "calibration_gap": -0.0404,
+          "wilson_ci_95": {
+            "low": 0.4642,
+            "high": 0.7004
+          },
+          "status": "OVERCONFIDENT_BLOCKED",
+          "certified_80_plus": false
+        },
+        "70-79": {
+          "band": "70-79",
+          "decided": 1,
+          "wins": 1,
+          "losses": 0,
+          "empirical_hit_rate": 1.0,
+          "mean_oof_prob": 0.7005,
+          "calibration_gap": 0.2995,
+          "wilson_ci_95": {
+            "low": 0.2065,
+            "high": 1.0
+          },
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "80-89": {
+          "band": "80-89",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        },
+        "90-100": {
+          "band": "90-100",
+          "decided": 0,
+          "wins": 0,
+          "losses": 0,
+          "empirical_hit_rate": null,
+          "mean_oof_prob": null,
+          "calibration_gap": null,
+          "wilson_ci_95": null,
+          "status": "INSUFFICIENT_SAMPLE",
+          "certified_80_plus": false
+        }
+      },
+      "max_certified_tier_int": 71,
+      "certified_80_plus_any": false,
+      "lookup_table": [
+        {
+          "x": 0.5,
+          "calibrated_prob": 0.518271,
+          "support_n": 756,
+          "support_wins": 391,
+          "wilson_low": 0.481578,
+          "wilson_high": 0.552639
+        },
+        {
+          "x": 0.59,
+          "calibrated_prob": 0.542955,
+          "support_n": 54,
+          "support_wins": 29,
+          "wilson_low": 0.406054,
+          "wilson_high": 0.663101
+        },
+        {
+          "x": 0.6,
+          "calibrated_prob": 0.572568,
+          "support_n": 1767,
+          "support_wins": 1012,
+          "wilson_low": 0.549524,
+          "wilson_high": 0.595605
+        },
+        {
+          "x": 0.87,
+          "calibrated_prob": 0.59537,
+          "support_n": 71,
+          "support_wins": 43,
+          "wilson_low": 0.489358,
+          "wilson_high": 0.711066
+        },
+        {
+          "x": 0.96,
+          "calibrated_prob": 0.711138,
+          "support_n": 14,
+          "support_wins": 13,
+          "wilson_low": 0.685313,
+          "wilson_high": 0.987278
+        }
+      ],
+      "metrics": {
+        "raw_brier": 0.2608,
+        "oof_locked_brier": 0.247,
+        "raw_ece": 0.0877,
+        "oof_locked_ece": 0.0293,
+        "raw_max_bucket_gap": 0.3188,
+        "oof_locked_max_bucket_gap": 0.0404,
+        "oof_locked_max_bucket_gap_all_bins": 0.2995
+      }
+    }
+  },
+  "before_after": {
+    "overall": {
+      "mode": "market_stratified_walk_forward_oof",
+      "n_decided": 2662,
+      "raw_brier": 0.2608,
+      "oof_locked_brier": 0.2376,
+      "brier_delta": -0.0232,
+      "raw_ece": 0.0877,
+      "oof_locked_ece": 0.021,
+      "ece_delta": -0.0667,
+      "raw_max_bucket_gap": 0.3188,
+      "oof_locked_max_bucket_gap": 0.0671,
+      "oof_locked_max_bucket_gap_all_bins": 0.0671
+    },
+    "markets": {
+      "MONEYLINE": {
+        "n_decided": 1219,
+        "raw_brier": 0.2333,
+        "oof_locked_brier": 0.224,
+        "brier_delta": -0.0093,
+        "raw_ece": 0.0922,
+        "oof_locked_ece": 0.0229,
+        "ece_delta": -0.0693,
+        "raw_max_bucket_gap": 0.265,
+        "oof_locked_max_bucket_gap": 0.0671,
+        "oof_locked_max_bucket_gap_all_bins": 0.5
+      },
+      "PLAYER_PROP": {
+        "n_decided": 0,
+        "raw_brier": null,
+        "oof_locked_brier": null,
+        "brier_delta": null,
+        "raw_ece": null,
+        "oof_locked_ece": null,
+        "ece_delta": null,
+        "raw_max_bucket_gap": null,
+        "oof_locked_max_bucket_gap": null,
+        "oof_locked_max_bucket_gap_all_bins": null
+      },
+      "SPREAD": {
+        "n_decided": 795,
+        "raw_brier": 0.3007,
+        "oof_locked_brier": 0.2515,
+        "brier_delta": -0.0492,
+        "raw_ece": 0.1992,
+        "oof_locked_ece": 0.0276,
+        "ece_delta": -0.1716,
+        "raw_max_bucket_gap": 0.5592,
+        "oof_locked_max_bucket_gap": 0.0586,
+        "oof_locked_max_bucket_gap_all_bins": 0.6825
+      },
+      "TOTAL": {
+        "n_decided": 648,
+        "raw_brier": 0.2635,
+        "oof_locked_brier": 0.246,
+        "brier_delta": -0.0175,
+        "raw_ece": 0.1292,
+        "oof_locked_ece": 0.0331,
+        "ece_delta": -0.0961,
+        "raw_max_bucket_gap": 0.5611,
+        "oof_locked_max_bucket_gap": 0.0423,
+        "oof_locked_max_bucket_gap_all_bins": 0.2823
+      },
+      "ALL": {
+        "n_decided": 2662,
+        "raw_brier": 0.2608,
+        "oof_locked_brier": 0.247,
+        "brier_delta": -0.0138,
+        "raw_ece": 0.0877,
+        "oof_locked_ece": 0.0293,
+        "ece_delta": -0.0584,
+        "raw_max_bucket_gap": 0.3188,
+        "oof_locked_max_bucket_gap": 0.0404,
+        "oof_locked_max_bucket_gap_all_bins": 0.2995
+      }
+    }
+  },
+  "source": {
+    "inputs": [
+      "csv:apps/web/__tests__/calibration-audit/evidence/prod-settled-sample-full.csv(2662)"
+    ],
+    "chronological_order": "ascending_walk_forward"
+  },
+  "artifact_sha256": "f44f050ffb3322995b55f89383e1e37839713e35d41b9195754d047e52a733ca"
+}
