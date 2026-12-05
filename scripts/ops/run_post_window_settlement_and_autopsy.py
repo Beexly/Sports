@@ -14,13 +14,15 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
+import logging
 import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+logger = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
@@ -123,12 +125,12 @@ def parse_game_scores_and_market(event: Dict[str, Any]) -> Dict[str, Any]:
     ml_obj = dk_odds.get("moneyline") or {}
     try:
         ml_home = int((ml_obj.get("home") or {}).get("close", {}).get("odds") or 0)
-    except Exception:
-        pass
+    except (TypeError, ValueError) as exc:
+        logger.debug("Skipping home moneyline close odds parse: %s", exc)
     try:
         ml_away = int((ml_obj.get("away") or {}).get("close", {}).get("odds") or 0)
-    except Exception:
-        pass
+    except (TypeError, ValueError) as exc:
+        logger.debug("Skipping away moneyline close odds parse: %s", exc)
 
     return {
         "event_id": str(event.get("id") or ""),
@@ -183,10 +185,12 @@ def refresh_espn_scoreboard_preserving_odds(
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 GSE-Autopsy/1.0"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             live_data = json.loads(resp.read().decode("utf-8"))
-    except Exception:
+    except Exception as exc:
         if existing_data:
             return existing_data
-        raise FileNotFoundError(f"Authoritative ESPN scoreboard unavailable offline and missing at: {sb_file}")
+        raise FileNotFoundError(
+            f"Authoritative ESPN scoreboard unavailable offline and missing at: {sb_file}"
+        ) from exc
 
     # Preserve DraftKings closing odds when ESPN strips odds after game goes STATUS_FINAL
     for ev in live_data.get("events") or []:
@@ -226,8 +230,8 @@ def _parse_espn_summary_boxscore(summary_json: Dict[str, Any]) -> Dict[str, Any]
                 stat_map = {labels[i]: stats_arr[i] for i in range(min(len(labels), len(stats_arr)))}
                 rec = players_out.setdefault((tm_ab, norm_disp), {"name": disp})  # type: ignore[arg-type]
 
-                def _num(k: str) -> float:
-                    raw = str(stat_map.get(k, "0") or "0")
+                def _num(k: str, _sm: Dict[str, Any] = stat_map) -> float:
+                    raw = str(_sm.get(k, "0") or "0")
                     if "/" in raw:
                         raw = raw.split("/")[0]
                     if "-" in raw and not raw.startswith("-"):
@@ -1050,6 +1054,7 @@ def run_post_window_settlement_and_autopsy(
     sync_grading_corpus: Optional[bool] = None,
     sync_multigrain_priors: Optional[bool] = None,
     hydrate_from_live_pbp: Optional[bool] = None,
+    refresh_confidence_tier_ledger: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """Execute post-window settlement and generate trainer-ready learning feeds."""
     use_default_sb = scoreboard_path is None
@@ -1063,6 +1068,11 @@ def run_post_window_settlement_and_autopsy(
     do_sync_corpus = bool(use_default_sb and output_feed_path is None) if sync_grading_corpus is None else bool(sync_grading_corpus)
     do_sync_priors = bool(do_sync_corpus) if sync_multigrain_priors is None else bool(sync_multigrain_priors)
     do_hydrate_pbp = bool((window == "mnf") and (not do_live)) if hydrate_from_live_pbp is None else bool(hydrate_from_live_pbp)
+    do_refresh_conf_ledger = (
+        bool(do_sync_corpus)
+        if refresh_confidence_tier_ledger is None
+        else bool(refresh_confidence_tier_ledger)
+    )
 
     if do_live:
         sb_data = refresh_espn_scoreboard_preserving_odds(sb_file, season=season, week=week)
@@ -1186,6 +1196,25 @@ def run_post_window_settlement_and_autopsy(
         else {"available": False, "reason": "no_completed_games", "graded_plays": []}
     )
 
+    conf_ledger_refresh: Dict[str, Any] = {"refreshed": False, "skipped": True}
+    if do_refresh_conf_ledger and (completed_count > 0 or refresh_confidence_tier_ledger is True):
+        try:
+            from scripts.ops.build_confidence_tier_ledger_and_drift import (
+                build_confidence_tier_ledger_and_drift,
+            )
+
+            ledger_out = build_confidence_tier_ledger_and_drift(repo_root=repo_root)
+            conf_ledger_refresh = {
+                "refreshed": True,
+                "skipped": False,
+                "combined_decided_with_prob": int(
+                    (ledger_out.get("deduplication") or {}).get("combined_decided_with_prob") or 0
+                ),
+            }
+        except (OSError, ValueError, RuntimeError, KeyError, json.JSONDecodeError) as exc:
+            logger.warning("Non-blocking confidence tier ledger refresh failed: %s", exc)
+            conf_ledger_refresh = {"refreshed": False, "skipped": False, "error": str(exc)}
+
     autopsy_games = [r["projection_autopsy"] for r in records if isinstance(r.get("projection_autopsy"), dict)]
     summary = {
         "status": "PASS",
@@ -1199,6 +1228,7 @@ def run_post_window_settlement_and_autopsy(
         "feed_output_path": str(out_file),
         "records_written": len(records),
         "deduped_grading_corpus_rows": corpus_count,
+        "confidence_tier_ledger_refresh": conf_ledger_refresh,
         "multigrain_snap_learning": {
             "games_graded_in_run": snap_games_graded_run,
             "snaps_graded_in_run": total_snaps_graded_run,

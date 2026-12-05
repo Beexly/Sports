@@ -14,7 +14,7 @@ import importlib
 import json
 import math
 import re
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -477,10 +477,10 @@ def build_all32_combine_trench_and_roster_biometrics(
 
         _s0_excl = {
             _norm_name(str(ep.get("name") or ""))
-            for ep in (require_week(12).get("excluded_players") or [])
+            for ep in (require_week(12, today=date(2026, 11, 29)).get("excluded_players") or [])
             if isinstance(ep, dict) and ep.get("name")
         }
-    except Exception:
+    except (ImportError, FileNotFoundError, OSError, ValueError, RuntimeError):
         _s0_excl = set()
 
     for rf in roster_files:

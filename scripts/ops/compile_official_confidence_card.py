@@ -29,6 +29,10 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from intelligence.calibration.confidence_tier_lock_engine import (
+    CalibratedConfidenceDecision,
+    load_and_calibrate_confidence,
+)
 from intelligence.kernels.sovereign_v66_venn_abers_beta_fwl_smoothece_snaptiming import (
     bk579_inductive_and_cross_venn_abers_calibrate,
     bk583_smooth_kernel_ece_and_distance_to_calibration,
@@ -241,9 +245,21 @@ def _load_revenge_under_veto_athletes(week: int, matchup: str) -> set[str]:
     return out
 
 
-def _calibrated_confidence_str(win_prob: float) -> str:
-    conf_int = min(78, max(51, int(round(50.0 + abs(float(win_prob) - 0.50) * 100.0))))
-    return f"{conf_int}/100"
+def _calibrate_confidence_decision(
+    win_prob: float,
+    market_family: str = "PROP",
+    ledger_path: Path | str | None = None,
+) -> CalibratedConfidenceDecision:
+    return load_and_calibrate_confidence(
+        win_prob,
+        market_family=market_family,
+        ledger_path=ledger_path,
+        hard_ceiling=78,
+    )
+
+
+def _calibrated_confidence_str(win_prob: float, market_family: str = "PROP") -> str:
+    return _calibrate_confidence_decision(win_prob, market_family=market_family).confidence_str
 
 
 def _validate_finite_float(val: Any, name: str) -> float:
@@ -839,6 +855,11 @@ def compile_official_card_from_dossier(
                 if str(b).strip() and not any(tok in str(b).lower() for tok in banned_jargon)
             ]
 
+        conf_decision = _calibrate_confidence_decision(
+            wp,
+            market_family=(sk or mkt or "PROP"),
+        )
+
         candidates.append({
             "_sort_idx": idx,
             "athlete": ath,
@@ -852,7 +873,18 @@ def compile_official_card_from_dossier(
             "win_prob": round(wp, 4),
             "devig_market_prob": round(devig_p, 4),
             "edge_vs_devig": round(edge_devig, 4),
-            "confidence": _calibrated_confidence_str(wp),
+            "confidence": conf_decision.confidence_str,
+            "calibrated_confidence": conf_decision.locked_confidence_score,
+            "confidence_tier_lock": {
+                "calibrated_p": conf_decision.calibrated_p,
+                "p0_lower": conf_decision.p0_lower,
+                "p1_upper": conf_decision.p1_upper,
+                "confidence_tier": conf_decision.confidence_tier,
+                "max_allowed_confidence": conf_decision.max_allowed_confidence,
+                "drift_lock_status": conf_decision.drift_lock_status,
+                "market_family": conf_decision.market_family,
+                "source": conf_decision.source,
+            },
             "recommended_units": round(min(0.65, max(0.25, raw_units)), 2),
             "questionable_haircut_applied": is_q,
             "v66_venn_abers": v66_va_meta,
@@ -907,6 +939,8 @@ def compile_official_card_from_dossier(
             "devig_market_prob": c["devig_market_prob"],
             "edge_vs_devig": c["edge_vs_devig"],
             "confidence": c["confidence"],
+            "calibrated_confidence": c["calibrated_confidence"],
+            "confidence_tier_lock": c["confidence_tier_lock"],
             "recommended_units": units,
             "questionable_haircut_applied": c["questionable_haircut_applied"],
             **({"v66_venn_abers": c["v66_venn_abers"]} if c.get("v66_venn_abers") is not None else {}),

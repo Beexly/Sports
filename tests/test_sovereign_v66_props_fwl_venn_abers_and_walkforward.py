@@ -13,9 +13,8 @@ Verifies:
 from __future__ import annotations
 
 import json
-import os
 import shutil
-import subprocess
+import subprocess  # nosec B404
 import tempfile
 from pathlib import Path
 
@@ -259,22 +258,48 @@ const out = {{
 }};
 console.log(JSON.stringify(out));
 """
-    npx_bin = shutil.which("npx") or shutil.which("npx.cmd")
-    assert npx_bin is not None
-    with tempfile.NamedTemporaryFile("w", suffix=".ts", delete=False, encoding="utf-8") as tf:
-        tf.write(ts_code)
-        tmp_ts = tf.name
+    tsx_bin = next(
+        (
+            str(Path(cand).resolve())
+            for cand in (
+                shutil.which("tsx"),
+                shutil.which("tsx.cmd"),
+                str(REPO_ROOT / "node_modules" / ".bin" / "tsx"),
+                str(REPO_ROOT / "node_modules" / ".bin" / "tsx.cmd"),
+                str(REPO_ROOT / "apps" / "web" / "node_modules" / ".bin" / "tsx"),
+                str(REPO_ROOT / "apps" / "web" / "node_modules" / ".bin" / "tsx.cmd"),
+                "/tmp/tsx-bin/node_modules/.bin/tsx",
+            )
+            if cand and Path(cand).is_file()
+        ),
+        None,
+    )
+    if tsx_bin is None:
+        pytest.skip("tsx binary not installed in current test environment")
+
+    tmp_dir = REPO_ROOT / ".tmp_ts_parity"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    tmp_ts: Path | None = None
     try:
-        proc = subprocess.run(
-            [npx_bin, "tsx", tmp_ts],
+        with tempfile.NamedTemporaryFile(
+            "w", suffix=".ts", dir=str(tmp_dir), delete=False, encoding="utf-8"
+        ) as tf:
+            tf.write(ts_code)
+            tmp_ts = Path(tf.name)
+        proc = subprocess.run(  # nosec B603
+            [tsx_bin, str(tmp_ts)],
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
             check=True,
         )
     finally:
-        if os.path.exists(tmp_ts):
-            os.remove(tmp_ts)
+        if tmp_ts is not None:
+            tmp_ts.unlink(missing_ok=True)
+        try:
+            tmp_dir.rmdir()
+        except OSError:
+            pass
 
     ts_out = json.loads(proc.stdout.strip())
     assert abs(py_q50["p_q50_raw_over"] - ts_out["q50"]["pQ50RawOver"]) < 1e-8

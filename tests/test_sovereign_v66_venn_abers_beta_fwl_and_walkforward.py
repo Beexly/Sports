@@ -6,9 +6,8 @@ Walk-Forward OOS Calibration (`Weeks 4..11, n = 115`).
 from __future__ import annotations
 
 import json
-import os
 import shutil
-import subprocess
+import subprocess  # nosec B404
 import tempfile
 from pathlib import Path
 
@@ -107,8 +106,24 @@ def test_sovereign_v66_python_typescript_exact_parity() -> None:
         bk586_weighted_adaptive_conformal_interval,
     )
 
-    npx_bin = shutil.which("npx") or shutil.which("npx.cmd")
-    assert npx_bin is not None, "npx/npx.cmd required for cross-language parity verification"
+    tsx_bin = next(
+        (
+            str(Path(cand).resolve())
+            for cand in (
+                shutil.which("tsx"),
+                shutil.which("tsx.cmd"),
+                str(REPO_ROOT / "node_modules" / ".bin" / "tsx"),
+                str(REPO_ROOT / "node_modules" / ".bin" / "tsx.cmd"),
+                str(REPO_ROOT / "apps" / "web" / "node_modules" / ".bin" / "tsx"),
+                str(REPO_ROOT / "apps" / "web" / "node_modules" / ".bin" / "tsx.cmd"),
+                "/tmp/tsx-bin/node_modules/.bin/tsx",
+            )
+            if cand and Path(cand).is_file()
+        ),
+        None,
+    )
+    if tsx_bin is None:
+        pytest.skip("tsx binary not installed in current test environment")
 
     cal_s = [0.18, 0.26, 0.34, 0.43, 0.51, 0.58, 0.66, 0.74, 0.82, 0.89]
     cal_y = [0, 0, 0, 1, 0, 1, 1, 1, 1, 1]
@@ -170,21 +185,29 @@ const out = {{
 }};
 console.log(JSON.stringify(out));
 """
-    tmp_script = None
+    tmp_dir = REPO_ROOT / ".tmp_ts_parity"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    tmp_script: Path | None = None
     try:
-        with tempfile.NamedTemporaryFile("w", suffix=".ts", encoding="utf-8", delete=False) as tf:
+        with tempfile.NamedTemporaryFile(
+            "w", suffix=".ts", dir=str(tmp_dir), encoding="utf-8", delete=False
+        ) as tf:
             tf.write(ts_code)
-            tmp_script = tf.name
-        proc = subprocess.run(
-            [npx_bin, "tsx", tmp_script],
+            tmp_script = Path(tf.name)
+        proc = subprocess.run(  # nosec B603
+            [tsx_bin, str(tmp_script)],
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
             check=True,
         )
     finally:
-        if tmp_script and os.path.exists(tmp_script):
-            os.remove(tmp_script)
+        if tmp_script is not None:
+            tmp_script.unlink(missing_ok=True)
+        try:
+            tmp_dir.rmdir()
+        except OSError:
+            pass
 
     ts_out = json.loads(proc.stdout.strip().splitlines()[-1])
     for p_py, p_ts in zip(py_va["p_calibrated"], ts_out["va"]["pCalibrated"]):

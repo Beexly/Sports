@@ -9,7 +9,9 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import subprocess
+import subprocess  # nosec B404
+import tempfile
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -81,7 +83,9 @@ def test_v61_exact_zero_bookmaker_projection_invariance_under_massive_line_pertu
     perturbed_path.write_text(json.dumps(perturbed_board), encoding="utf-8")
     try:
         def _run_sequestered_stages(b_rel: str) -> tuple[dict, dict, dict]:
-            s0 = load_stage0_game_roster_allowlist(away="GB", home="LAR", week=12, board_rel_path=b_rel)
+            s0 = load_stage0_game_roster_allowlist(
+                away="GB", home="LAR", week=12, board_rel_path=b_rel, today=date(2026, 11, 29)
+            )
             s0["pure_coach_first_mode"] = True
             saved = {}
             for anm, ainf in (s0.get("verified_board_athletes") or {}).items():
@@ -232,37 +236,77 @@ def test_v61_books_last_and_anchor_parlays_plus_ts_parity() -> None:
     assert top_p["joint_prob_low_90"] > top_p["parlay_breakeven_prob"]
 
     # Verify Python vs TypeScript < 1e-9 parity via npx tsx
-    ts_script = """
-import {
+    ts_mod_uri = (
+        REPO_ROOT
+        / "packages"
+        / "prediction-engine"
+        / "src"
+        / "sovereign-v61-coach-first-zero-book.ts"
+    ).as_uri()
+    ts_script = f"""
+import {{
   assertZeroBookmakerContaminationPreStage5,
   isNflRule432OobClockStopWindow,
   evaluateEmpiricalAnchorEdgeParlay,
-} from "./packages/prediction-engine/src/sovereign-v61-coach-first-zero-book.ts";
+}} from {json.dumps(ts_mod_uri)};
 
-const seal = assertZeroBookmakerContaminationPreStage5({ away: "GB", home: "LAR", week: 12 });
+const seal = assertZeroBookmakerContaminationPreStage5({{ away: "GB", home: "LAR", week: 12 }});
 const c1 = isNflRule432OobClockStopWindow(0, 115);
 const c2 = isNflRule432OobClockStopWindow(0, 420);
-const anc = Array.from({ length: 1000 }, (_, i) => i < 790);
-const edg = Array.from({ length: 1000 }, (_, i) => i < 580);
-const res = evaluateEmpiricalAnchorEdgeParlay({
+const anc = Array.from({{ length: 1000 }}, (_, i) => i < 790);
+const edg = Array.from({{ length: 1000 }}, (_, i) => i < 580);
+const res = evaluateEmpiricalAnchorEdgeParlay({{
   anchorLabel: "GB +8.5",
   anchorAmericanOdds: -310,
   anchorHits: anc,
   edgeLabel: "Blake Corum UNDER 56.5",
   edgeAmericanOdds: -110,
   edgeHits: edg,
-});
-console.log(JSON.stringify({ seal, c1, c2, res }));
+}});
+console.log(JSON.stringify({{ seal, c1, c2, res }}));
 """
-    npx_bin = shutil.which("npx") or "npx"
-    proc = subprocess.run(
-        [npx_bin, "tsx", "-"],
-        input=ts_script,
-        cwd=str(REPO_ROOT),
-        capture_output=True,
-        text=True,
-        check=True,
+    tsx_bin = next(
+        (
+            str(Path(cand).resolve())
+            for cand in (
+                shutil.which("tsx"),
+                shutil.which("tsx.cmd"),
+                str(REPO_ROOT / "node_modules" / ".bin" / "tsx"),
+                str(REPO_ROOT / "node_modules" / ".bin" / "tsx.cmd"),
+                str(REPO_ROOT / "apps" / "web" / "node_modules" / ".bin" / "tsx"),
+                str(REPO_ROOT / "apps" / "web" / "node_modules" / ".bin" / "tsx.cmd"),
+                "/tmp/tsx-bin/node_modules/.bin/tsx",
+            )
+            if cand and Path(cand).is_file()
+        ),
+        None,
     )
+    if tsx_bin is None:
+        pytest.skip("tsx binary not installed in current test environment")
+
+    tmp_dir = REPO_ROOT / ".tmp_ts_parity"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    tmp_ts: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            "w", suffix=".ts", dir=str(tmp_dir), delete=False, encoding="utf-8"
+        ) as tf:
+            tf.write(ts_script)
+            tmp_ts = Path(tf.name)
+        proc = subprocess.run(  # nosec B603
+            [tsx_bin, str(tmp_ts)],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    finally:
+        if tmp_ts is not None:
+            tmp_ts.unlink(missing_ok=True)
+        try:
+            tmp_dir.rmdir()
+        except OSError:
+            pass
     ts_out = json.loads(proc.stdout.strip().splitlines()[-1])
     py_seal = assert_zero_bookmaker_contamination_pre_stage5({"away": "GB", "home": "LAR", "week": 12})
     assert ts_out["seal"] == py_seal

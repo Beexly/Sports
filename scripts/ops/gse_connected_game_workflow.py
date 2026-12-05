@@ -11053,7 +11053,7 @@ def _apply_counterfactual_overrides_to_stage0(
                 "open_lines": {},
             }
 
-    # 2. Additional excluded players (WR1, RB1, 2x OL starters, etc.)
+    # 2. Additional excluded players (WR1, RB1, 2x OL starters, and other starters)
     for ex_raw in (overrides.get("excluded_players") or []):
         if not isinstance(ex_raw, dict) or not ex_raw.get("name"):
             continue
