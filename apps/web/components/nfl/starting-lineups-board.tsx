@@ -132,6 +132,22 @@ function TeamStartersColumn({
           </div>
         </div>
       )}
+
+      {block.xIntelNotes && block.xIntelNotes.length > 0 && (
+        <div
+          data-testid={`x-intel-notes-${block.team}`}
+          className="mt-2.5 rounded-lg border border-signal/35 bg-signal/10 px-3 py-2"
+        >
+          <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-signal-soft">
+            Live Beat &amp; Weather Intel
+          </div>
+          <ul className="mt-1 space-y-1 text-[11px] leading-snug text-[#EDE8E0]">
+            {block.xIntelNotes.map((note) => (
+              <li key={`${block.team}-xnote-${note}`}>{note}</li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

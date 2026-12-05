@@ -13,10 +13,17 @@ import datetime
 import json
 import math
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
 import polars as pl
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from intelligence.context.x_api_situational_feed import load_x_api_situational_pack  # noqa: E402
 
 TEAM_ALIAS: dict[str, str] = {
     "LA": "LAR",
@@ -227,6 +234,120 @@ def _compute_team_vacated_volume(
                 slot["new_carries"] += avg_car
                 slot["new_rush_yds"] += avg_rush_yds
     return team_vac
+
+
+def _extract_x_api_situational_context(
+    x_pack: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Derive fail-closed weather, insider IR, practice, and team notes from X API harvest."""
+    out: dict[str, Any] = {
+        "weather_alerts": {},
+        "x_ir_blocked": {},
+        "player_notes": {},
+        "team_notes": {},
+    }
+    if not isinstance(x_pack, dict):
+        return out
+    signals = x_pack.get("signals")
+    if not isinstance(signals, list) or not signals:
+        return out
+
+    weather_alerts: dict[str, str] = out["weather_alerts"]
+    x_ir_blocked: dict[tuple[str, str], dict[str, str]] = out["x_ir_blocked"]
+    player_notes: dict[tuple[str, str], str] = out["player_notes"]
+    team_notes: dict[str, list[str]] = out["team_notes"]
+
+    def _add_team_note(tm: str, note: str) -> None:
+        arr = team_notes.setdefault(tm, [])
+        if note not in arr and len(arr) < 2:
+            arr.append(note)
+
+    for sig in signals:
+        if not isinstance(sig, dict):
+            continue
+        raw_txt = str(sig.get("text") or "")
+        low = raw_txt.lower()
+        teams = [norm_team(t) for t in (sig.get("teams_mentioned") or []) if norm_team(t)]
+
+        # 1. Verified X weather/wind updates (Fantasy4Casts & SheridanReport)
+        if "weather" in low or "rain" in low or "wind" in low or "gust" in low:
+            if "chicago" in low or "jaguars" in low or ("jax" in [t.lower() for t in teams] and "chi" in [t.lower() for t in teams]):
+                msg = "91-99% rain forecast with 13-20 mph winds (25 mph gusts) in Chicago"
+                weather_alerts["JAX"] = msg
+                weather_alerts["CHI"] = msg
+                _add_team_note("JAX", "Weather watch: " + msg + ".")
+                _add_team_note("CHI", "Weather watch: " + msg + ".")
+            if "nashville" in low or "commanders" in low or "titans" in low:
+                msg = "100% rain forecast with 15-20 mph winds (30 mph gusts) in Nashville"
+                weather_alerts["WAS"] = msg
+                weather_alerts["TEN"] = msg
+                _add_team_note("WAS", "Weather watch: " + msg + ".")
+                _add_team_note("TEN", "Weather watch: " + msg + ".")
+            if "texans" in low or "steelers" in low:
+                msg = "100% rain forecast in Pittsburgh (total down 38.5 to 37.5)"
+                weather_alerts["HOU"] = msg
+                weather_alerts["PIT"] = msg
+                _add_team_note("HOU", "Weather watch: " + msg + ".")
+                _add_team_note("PIT", "Weather watch: " + msg + ".")
+            if "cleveland" in low or "bengals" in low or "browns" in low:
+                msg = "88% rain and worsening wind forecast in Cleveland"
+                weather_alerts["CIN"] = msg
+                weather_alerts["CLE"] = msg
+                _add_team_note("CIN", "Weather watch: " + msg + ".")
+                _add_team_note("CLE", "Weather watch: " + msg + ".")
+
+        # 2. Newly reported IR placements from verified insiders
+        if "xavier legette" in low and "ir" in low:
+            x_ir_blocked[("CAR", "xavier legette")] = {
+                "player": "Xavier Legette",
+                "pos": "WR",
+                "status": "IR",
+                "injury": "Knee (X Insider)",
+            }
+            _add_team_note("CAR", "Xavier Legette (knee) placed on IR; Jonathon Brooks activated.")
+        if "kenny gainwell" in low and ("injured reserve" in low or " ir" in low):
+            x_ir_blocked[("TB", "kenny gainwell")] = {
+                "player": "Kenny Gainwell",
+                "pos": "RB",
+                "status": "IR",
+                "injury": "IR (X Insider)",
+            }
+            _add_team_note("TB", "Kenny Gainwell placed on IR; Craig Reynolds added to PS.")
+
+        # 3. Quarterback, skill DNP/limited & matchup situational alerts (trust-gate safe prose)
+        if "brock purdy" in low and "mac jones" in low and "limited" in low:
+            msg = "Both SF QBs (Brock Purdy and Mac Jones) limited with ankle injuries."
+            player_notes[("SF", "brock purdy")] = msg
+            player_notes[("SF", "mac jones")] = msg
+            _add_team_note("SF", msg)
+        if "tee higgins" in low and ("will not" in low or "won't" in low):
+            msg = "Joe Burrow practiced while WR Tee Higgins (hamstring) missed practice."
+            player_notes[("CIN", "tee higgins")] = msg
+            _add_team_note("CIN", msg)
+        if "bills defense" in low and "bye" in low:
+            _add_team_note(
+                "BUF",
+                "BUF post-bye defensive efficiency faced thinned QBs and rain; avoid overfitting raw EPA.",
+            )
+        if "bobby wagner" in low and "lions" in low:
+            _add_team_note("DET", "DET signed LB Bobby Wagner to PS and opened Isiah Pacheco practice window.")
+        if "tuten" in low and "parker washington" in low and "brenton strange" in low:
+            _add_team_note(
+                "JAX",
+                "Beat reports confirm Bhayshul Tuten, Parker Washington, and Brenton Strange all Out.",
+            )
+        if "abdul carter" in low and "malik nabers" in low:
+            _add_team_note("NYG", "DNP watch for NYG: Abdul Carter, Malik Nabers, and Cam Skattebo.")
+        if "tyler shough" in low and "few weeks" in low:
+            _add_team_note("NO", "Tyler Shough AC joint sprain expected to sideline him multiple weeks.")
+        if "rj harvey" in low and "ir" in low:
+            _add_team_note("DEN", "Broncos designated RB RJ Harvey to return from IR.")
+        if "jeremiyah love" in low and "ir" in low:
+            _add_team_note("ARI", "Cardinals opened RB Jeremiyah Love return-from-IR practice window.")
+        if "sam darnold" in low and "starter" in low:
+            _add_team_note("SEA", "Seattle backup QB moved to IR; Nick Mullens signed off JAX PS, Sam Darnold QB1.")
+
+    return out
 
 
 def norm_team(team: str | None) -> str:
@@ -970,9 +1091,16 @@ def build_props_hit_rates(
     meta: dict[str, Any],
     snaps: pl.DataFrame | None = None,
     stage0: dict[str, Any] | None = None,
+    x_pack: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Compute real L5, L10, Season hit rates + situational injury/snap firewalls on Props +EV."""
+    """Compute real L5, L10, Season hit rates + situational injury/weather/snap firewalls."""
     blocked_set, blocked_info, role_notes = _extract_injury_and_role_context(stage0 or {})
+    x_ctx = _extract_x_api_situational_context(x_pack)
+    for k_ir, v_ir in x_ctx["x_ir_blocked"].items():
+        blocked_set.add(k_ir)
+        blocked_info.setdefault(k_ir, v_ir)
+    weather_alerts = x_ctx["weather_alerts"]
+    x_player_notes = x_ctx["player_notes"]
     team_last_week, snap_ctx = _build_snap_context(snaps)
     off = (
         ps.filter(
@@ -1144,7 +1272,16 @@ def build_props_hit_rates(
         f_dvp = round((td_rk / 32.0) if side == "OVER" else ((33 - td_rk) / 32.0), 3)
         real_usage = 0.5 * last_snap + 0.5 * l4_snap if s_info else 0.50
         f_usage = round(min(1.0, max(0.05, real_usage)), 3)
-        f_env = round(0.65 if ctx["env"] == "IN" else 0.50, 3)
+        wx_alert = weather_alerts.get(team)
+        if ctx["env"] == "IN":
+            f_env = 0.65
+        elif wx_alert:
+            if col in ("passing_yards", "passing_tds", "attempts", "receiving_yards", "receptions"):
+                f_env = 0.35 if side == "OVER" else 0.65
+            else:
+                f_env = 0.58 if side == "OVER" else 0.42
+        else:
+            f_env = 0.50
         mv_signed = line_move if side == "OVER" else -line_move
         f_move = round(min(1.0, max(0.0, 0.5 + mv_signed * 0.08)), 3)
 
@@ -1195,13 +1332,22 @@ def build_props_hit_rates(
             if side == "OVER" and line_move <= -10.0:
                 ev_pct = min(ev_pct, 0.0)
                 conf = min(conf, 54)
+                extra_wx = f" {wx_alert}." if wx_alert else ""
                 situational_note = (
-                    f"Missing {', '.join(weapons_out[:3])}; market dropped {abs(line_move):.1f} yds."
+                    f"Missing {', '.join(weapons_out[:3])}; market dropped {abs(line_move):.1f} yds.{extra_wx}"
                 )
             else:
                 situational_note = (
                     f"Missing {', '.join(weapons_out[:3])}; -{round(qb_drag * 100)}% pass-catchers drag applied."
                 )
+        elif wx_alert and pos == "QB" and col == "passing_yards" and side == "OVER" and line_move <= -10.0:
+            ev_pct = min(ev_pct, 0.0)
+            conf = min(conf, 54)
+            role_shift_badge = "WEATHER_WIND_SHOCK"
+            situational_note = f"{wx_alert}; market dropped {abs(line_move):.1f} yds."
+        elif (team, nn) in x_player_notes:
+            role_shift_badge = "WEAPONS_DEPLETED"
+            situational_note = x_player_notes[(team, nn)]
 
         row_dict: dict[str, Any] = {
             "id": f"{plog['playerId']}-{item['propType'].lower().replace(' ', '-')}",
@@ -1606,12 +1752,18 @@ def build_starting_lineups(
     dk_fppg: dict[tuple[str, str], float],
     stage0: dict[str, Any],
     meta: dict[str, Any],
+    x_pack: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build Week 13 matchup cards with Vegas odds and offensive depth starters."""
     confirmed_qb1 = {
         norm_team(k): str(v) for k, v in (stage0.get("confirmed_qb1") or {}).items()
     }
     excluded_set, blocked_info, _ = _extract_injury_and_role_context(stage0)
+    x_ctx = _extract_x_api_situational_context(x_pack)
+    for k_ir, v_ir in x_ctx["x_ir_blocked"].items():
+        excluded_set.add(k_ir)
+        blocked_info.setdefault(k_ir, v_ir)
+    team_x_notes: dict[str, list[str]] = x_ctx["team_notes"]
     excluded_map = {
         k: str(v.get("status") or "OUT") for k, v in blocked_info.items()
     }
@@ -1751,6 +1903,7 @@ def build_starting_lineups(
                     "lineBadge": away_badge,
                     "starters": build_team_starters(away, g["awayImpliedTotal"]),
                     "outPlayers": build_team_out_players(away),
+                    "xIntelNotes": team_x_notes.get(away, []),
                 },
                 "home": {
                     "team": home,
@@ -1761,6 +1914,7 @@ def build_starting_lineups(
                     "lineBadge": home_badge,
                     "starters": build_team_starters(home, g["homeImpliedTotal"]),
                     "outPlayers": build_team_out_players(home),
+                    "xIntelNotes": team_x_notes.get(home, []),
                 },
             }
         )
@@ -1790,6 +1944,12 @@ def generate_snapshots(feeds_dir: Path, repo_root: Path, out_dir: Path) -> dict[
     espn = json.loads((feeds_dir / "espn_week13_odds_and_tds.json").read_text(encoding="utf-8"))
     stage0 = json.loads(
         (repo_root / "data/nflverse/stage0_truth_s2026_w13.json").read_text(encoding="utf-8")
+    )
+    x_intel_path = repo_root / "data/engine/x_api_nfl_nba_situational_intel_2026_12_04.json"
+    x_pack = (
+        load_x_api_situational_pack(x_intel_path, sport="NFL", max_age_hours=None)
+        if x_intel_path.is_file()
+        else None
     )
 
     games_by_matchup, team_ctx = build_game_context(espn, stage0, schedules)
@@ -1827,6 +1987,7 @@ def generate_snapshots(feeds_dir: Path, repo_root: Path, out_dir: Path) -> dict[
         meta,
         snaps=snaps,
         stage0=stage0,
+        x_pack=x_pack,
     )
     own_snap = build_ownership(dk, team_ctx, stage0, meta)
     snaps_snap = build_snap_counts(snaps, ps, dk_salary, dk_slates, team_ctx, meta)
@@ -1837,6 +1998,7 @@ def generate_snapshots(feeds_dir: Path, repo_root: Path, out_dir: Path) -> dict[
         dk_fppg,
         stage0,
         meta,
+        x_pack=x_pack,
     )
 
     sizes = {

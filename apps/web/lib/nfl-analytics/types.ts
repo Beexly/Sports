@@ -79,7 +79,11 @@ export interface PropFactorBreakdown {
   lineMove: number;
 }
 
-export type RoleShiftBadge = "ROLE_EXPANDED" | "STALE_UNDER_TRAP" | "WEAPONS_DEPLETED";
+export type RoleShiftBadge =
+  | "ROLE_EXPANDED"
+  | "STALE_UNDER_TRAP"
+  | "WEAPONS_DEPLETED"
+  | "WEATHER_WIND_SHOCK";
 
 export interface PropHitRateRow {
   id: string;
@@ -242,6 +246,7 @@ export interface LineupTeamBlock {
   lineBadge: string;
   starters: LineupStarter[];
   outPlayers?: OutLineupPlayer[];
+  xIntelNotes?: string[];
 }
 
 export interface StartingLineupGame {

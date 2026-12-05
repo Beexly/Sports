@@ -127,5 +127,7 @@ describe("Wave 3 NFL Analytics 6-Tab Ecosystem", () => {
     expect(jaxOut.textContent).toContain("Parker Washington");
     expect(jaxOut.textContent).toContain("Brenton Strange");
     expect(jaxOut.textContent).toContain("Bhayshul Tuten");
+    expect(screen.getByTestId("x-intel-notes-JAX").textContent).toContain("Chicago");
+    expect(screen.getByTestId("x-intel-notes-SF").textContent).toContain("Purdy");
   });
 });

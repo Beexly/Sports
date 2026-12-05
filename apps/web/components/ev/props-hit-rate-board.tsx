@@ -18,6 +18,7 @@ function roleShiftBadgeClass(badge: RoleShiftBadge): string {
     case "ROLE_EXPANDED":
       return "border-signal/40 bg-signal/15 text-signal-soft";
     case "WEAPONS_DEPLETED":
+    case "WEATHER_WIND_SHOCK":
       return "border-caution/40 bg-caution/15 text-caution";
     default:
       return "border-alert/40 bg-alert/15 text-alert";
@@ -30,6 +31,8 @@ function roleShiftBadgeLabel(badge: RoleShiftBadge): string {
       return "Role Expanded";
     case "WEAPONS_DEPLETED":
       return "Weapons Depleted";
+    case "WEATHER_WIND_SHOCK":
+      return "Weather / Wind";
     default:
       return "Stale Under Trap";
   }

@@ -170,6 +170,19 @@ def test_week13_jax_chi_injuries_and_stale_under_firewall() -> None:
     home_out = {op["player"] for op in jax_chi["home"].get("outPlayers", [])}
     assert {"Parker Washington", "Brenton Strange", "Bhayshul Tuten"}.issubset(away_out)
     assert "Colston Loveland" in home_out
+    assert jax_chi["away"].get("xIntelNotes")
+    assert jax_chi["home"].get("xIntelNotes")
+
+    cw_pass = next(
+        (r for r in rows if r["name"] == "Caleb Williams" and r["propType"] == "Pass Yds"),
+        None,
+    )
+    assert cw_pass is not None
+    assert cw_pass.get("roleShiftBadge") == "WEATHER_WIND_SHOCK"
+    assert cw_pass["evPct"] <= 0.0
+    assert cw_pass["confidence"] <= 54
+    assert "Xavier Legette" not in names
+    assert "Kenny Gainwell" not in names
 
 
 def test_props_builder_unit_trend_usage_and_no_double_counting() -> None:
