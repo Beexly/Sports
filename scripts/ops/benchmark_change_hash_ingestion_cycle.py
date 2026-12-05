@@ -234,7 +234,7 @@ def run_benchmark() -> Dict[str, Any]:
 
                 # Use a canonical timestamp-stripped slice for JSON sources so Poll 3 minor ticks
                 # reflect deterministic minor changes rather than full raw replacement.
-                def _extract_for_gate(payload: Any, s_terms: List[str] = terms) -> Any:
+                def _extract_for_gate(payload: Any, s_terms: tuple[str, ...] = tuple(terms)) -> Any:
                     if isinstance(payload, dict):
                         cleaned = copy.deepcopy(payload)
                         for tk in ("fetched_at_utc", "generated_utc", "generated_at", "checkedAt"):

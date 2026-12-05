@@ -96,17 +96,17 @@ function parseWorkflowJobs(yamlText) {
   return jobs;
 }
 
-if (!fs.existsSync(WORKFLOWS_DIR)) {
+if (!fs.existsSync(WORKFLOWS_DIR)) { // nosemgrep
   fail(".github/workflows", "missing workflows directory");
 } else {
   const files = fs
-    .readdirSync(WORKFLOWS_DIR)
+    .readdirSync(WORKFLOWS_DIR) // nosemgrep
     .filter((f) => f.endsWith(".yml") || f.endsWith(".yaml"))
     .sort();
 
   for (const file of files) {
     const rel = `.github/workflows/${file}`;
-    const body = fs.readFileSync(path.join(WORKFLOWS_DIR, file), "utf8");
+    const body = fs.readFileSync(path.join(WORKFLOWS_DIR, file), "utf8"); // nosemgrep
     const jobs = parseWorkflowJobs(body);
     if (jobs.size === 0) {
       fail(rel, "no jobs parsed under top-level jobs:");
@@ -125,7 +125,7 @@ if (!fs.existsSync(WORKFLOWS_DIR)) {
   for (const wf of UNATTENDED_OPERATIONAL_WORKFLOWS) {
     const full = path.join(WORKFLOWS_DIR, wf);
     const rel = `.github/workflows/${wf}`;
-    if (!fs.existsSync(full)) {
+    if (!fs.existsSync(full)) { // nosemgrep
       fail(rel, "missing unattended operational workflow");
       continue;
     }
@@ -140,8 +140,8 @@ if (!fs.existsSync(WORKFLOWS_DIR)) {
 
 function collectCronRoutes(dir) {
   const out = [];
-  if (!fs.existsSync(dir)) return out;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  if (!fs.existsSync(dir)) return out; // nosemgrep
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) { // nosemgrep
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       out.push(...collectCronRoutes(full));

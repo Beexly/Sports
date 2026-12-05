@@ -114,13 +114,21 @@ jobs:
           JULES_API_KEY: ${{ secrets.JULES_API_KEY }}
           CRON_TARGET_URL: ${{ secrets.CRON_TARGET_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          INPUT_MODEL_LANE: ${{ github.event.inputs.model_lane || 'hybrid_auto' }}
+          INPUT_SUITE: ${{ github.event.inputs.suite || 'all' }}
+          INPUT_WEEK: ${{ github.event.inputs.week || 'auto' }}
+          INPUT_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run) && 'true' || 'false' }}
         run: |
+          DRY_FLAG=""
+          if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
           python intelligence/ops/gse_autonomous_platform_fabric.py \
-            --model-lane "${{ github.event.inputs.model_lane || 'hybrid_auto' }}" \
-            --suite "${{ github.event.inputs.suite || 'all' }}" \
-            --week "${{ github.event.inputs.week || 'auto' }}" \
+            --model-lane "${INPUT_MODEL_LANE:-hybrid_auto}" \
+            --suite "${INPUT_SUITE:-all}" \
+            --week "${INPUT_WEEK:-auto}" \
             --max-cost-usd 0.0 \
-            ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run) && '--dry-run' || '' }}
+            $DRY_FLAG
 
       - name: Run Guardrails on Autonomous Council, Draft-Only, and Copy Surfaces
         if: steps.runtime_guard.outputs.skip != 'true'

@@ -11,11 +11,7 @@
 
 import { NextResponse } from "next/server";
 import { cronAuthError, cronAuthErrorBearerOnly } from "@/lib/cron/authorize";
-import {
-  isNeonSleepWindow,
-  neonSleepSkipResponse,
-  shouldEnforceNeonSleepWindow,
-} from "@/lib/cron/neon-sleep-window";
+import { isNeonSleepWindow, neonSleepSkipResponse, shouldEnforceNeonSleepWindow } from "@/lib/cron/neon-sleep-window";
 import { computeLiveCapabilityProbes } from "@/lib/health/live-capability-probes";
 import { classifyHealthAlertSnapshot } from "@/lib/ops/health-alert-decision";
 import { checkRuntimeKillSwitch } from "@/lib/ops/runtime-kill-switch";
@@ -60,17 +56,12 @@ export async function GET(request: Request): Promise<NextResponse> {
 
   // When execute is live, require Bearer so spoofed x-vercel-cron cannot drive acts.
   // Dry-run plan may still use dual auth (platform header) for observability.
-  const denied = executeEnabled
-    ? cronAuthErrorBearerOnly(request)
-    : cronAuthError(request);
+  const denied = executeEnabled ? cronAuthErrorBearerOnly(request) : cronAuthError(request);
   if (denied) return denied;
 
   const kill = checkRuntimeKillSwitch("autonomy-cycle");
   if (!kill.allowed) {
-    return NextResponse.json(
-      { ok: true, skipped: true, reason: kill.reason, workflowKey: kill.workflowKey },
-      { status: 200 },
-    );
+    return NextResponse.json({ ok: true, skipped: true, reason: kill.reason, workflowKey: kill.workflowKey }, { status: 200 });
   }
 
   if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(new Date(), url.searchParams.get("force"))) {

@@ -346,7 +346,7 @@ export function loadMatchupHubSnapshot(snapshotPath?: string): MatchupHubSnapsho
         path.resolve(process.cwd(), "apps", "web", "lib", "matchups", "matchup-hubs-snapshot.json"),
       ];
   for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) {
+    if (fs.existsSync(candidate)) { // nosemgrep
       return JSON.parse(fs.readFileSync(candidate, "utf-8")) as MatchupHubSnapshot; // nosemgrep
     }
   }

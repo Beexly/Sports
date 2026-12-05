@@ -389,7 +389,8 @@ class IntakeChangeHashGate:
                 self._init_sqlite()
 
     def _init_sqlite(self) -> None:
-        assert self.cursor_path is not None
+        if self.cursor_path is None:
+            raise ValueError("cursor_path is required for sqlite mode")
         self.cursor_path.parent.mkdir(parents=True, exist_ok=True)
         with sqlite3.connect(str(self.cursor_path)) as conn:
             conn.execute(

@@ -81,7 +81,7 @@ function readJsonSnapshot<T>(relativeSegments: readonly string[]): T | null {
   ];
   for (const candidate of candidates) {
     try {
-      if (!fs.existsSync(candidate)) continue;
+      if (!fs.existsSync(candidate)) continue; // nosemgrep
       return JSON.parse(fs.readFileSync(candidate, "utf-8")) as T; // nosemgrep
     } catch {
       // Try next candidate

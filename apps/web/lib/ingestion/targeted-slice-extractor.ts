@@ -76,24 +76,46 @@ function stripTags(fragment: string): string {
     .trim();
 }
 
+function isSafeJsonKey(key: string): boolean {
+  return key !== "__proto__" && key !== "constructor" && key !== "prototype";
+}
+
+function setSafeProp(target: Record<string, unknown>, key: string, value: unknown): void {
+  if (!isSafeJsonKey(key)) return;
+  Object.defineProperty(target, key, {
+    value,
+    enumerable: true,
+    writable: true,
+    configurable: true,
+  });
+}
+
 function selectJsonByPaths(obj: unknown, selectors: readonly string[]): unknown {
   if (!obj || typeof obj !== "object" || Array.isArray(obj) || selectors.length === 0) {
     return obj;
   }
   const out: Record<string, unknown> = {};
   for (const sel of selectors) {
+    if (!isSafeJsonKey(sel)) continue;
     const parts = sel.split(".").filter(Boolean);
     let cur: unknown = obj;
     let found = true;
     for (const part of parts) {
-      if (cur && typeof cur === "object" && !Array.isArray(cur) && part in (cur as Record<string, unknown>)) {
-        cur = (cur as Record<string, unknown>)[part];
+      if (
+        isSafeJsonKey(part) &&
+        cur &&
+        typeof cur === "object" &&
+        !Array.isArray(cur) &&
+        Object.prototype.hasOwnProperty.call(cur, part)
+      ) {
+        const desc = Object.getOwnPropertyDescriptor(cur, part);
+        cur = desc ? desc.value : undefined;
       } else {
         found = false;
         break;
       }
     }
-    if (found) out[sel] = cur;
+    if (found) setSafeProp(out, sel, cur);
   }
   return Object.keys(out).length > 0 ? out : obj;
 }
@@ -111,16 +133,17 @@ function filterJsonByTerms(obj: unknown, termsLower: readonly string[]): unknown
     const rec = obj as Record<string, unknown>;
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(rec)) {
+      if (!isSafeJsonKey(k)) continue;
       if (Array.isArray(v)) {
         const kept = v.filter((item) => {
           const s = stableJson(item).toLowerCase();
           return termsLower.some((t) => s.includes(t));
         });
-        if (kept.length > 0) out[k] = kept;
+        if (kept.length > 0) setSafeProp(out, k, kept);
       } else {
         const combined = `${k} ${stableJson(v)}`.toLowerCase();
         if (termsLower.some((t) => combined.includes(t))) {
-          out[k] = v;
+          setSafeProp(out, k, v);
         }
       }
     }
