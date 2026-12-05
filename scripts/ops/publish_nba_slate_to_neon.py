@@ -26,6 +26,11 @@ import sys
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.ops.runtime_kill_switch import RuntimeGovernanceGuard  # noqa: E402
+
 DATA_ENGINE_NBA_DIR = REPO_ROOT / "data" / "engine" / "nba"
 DATA_NBA_DIR = REPO_ROOT / "data" / "nba"
 
@@ -607,6 +612,29 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         help="Optional slate date override (YYYY-MM-DD).",
     )
     args = parser.parse_args(argv)
+
+    guard = RuntimeGovernanceGuard(
+        "nba_daily_slate_refresh",
+        max_cost_usd=0.0,
+        max_turns=20,
+        timeout_seconds=480.0,
+    )
+    if guard.is_killed():
+        print(
+            json.dumps(
+                {
+                    "ok": True,
+                    "skipped": True,
+                    "skipped_reason": f"KILL_SWITCH:{guard.kill_reason()}",
+                    "persisted": False,
+                },
+                indent=2,
+                sort_keys=True,
+                ensure_ascii=True,
+            )
+        )
+        return 0
+    guard.record_turn(cost_usd=0.0, turns=1)
 
     summary = publish_slate_packet(
         refresh_local=args.refresh_local,

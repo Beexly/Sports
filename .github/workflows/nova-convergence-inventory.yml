@@ -31,6 +31,7 @@ jobs:
     # Label gate: for PR events only run when the inventory label was applied.
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'nova-convergence-inventory'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:

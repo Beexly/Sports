@@ -1,6 +1,6 @@
 {
-  "complete": false,
-  "contentHash": "0128197ff623381eeacb8b273c7f27b9085c9b3d44f79442b95baa449bb61628",
+  "complete": true,
+  "contentHash": "c5b1cc6533356dd285e02d064c61294aa6a158f0a8d213a7d2fbc1826dbbaf1e",
   "draftState": "IMPLEMENTED_ON_DRAFT_BRANCH / NOT_MERGED",
   "findings": {
     "callSites": [
@@ -8,10 +8,166 @@
         "audience": "internal-lib",
         "callerExported": true,
         "cost": "UNKNOWN_STATIC",
+        "exportedCaller": "dispatchAnthropicDirect",
+        "file": "apps/web/lib/ai-control-plane/dispatch.ts",
+        "inputSource": "caller-arguments",
+        "line": 169,
+        "localName": "callClaudeMessages",
+        "migrationRisk": {
+          "level": "HIGH",
+          "ruleId": "raw-transport-reach"
+        },
+        "retentionNotes": "no in-file usage-ledger/budget reference",
+        "symbol": "callClaudeMessages",
+        "taskClass": {
+          "basis": "none",
+          "value": "unknown"
+        },
+        "validation": {
+          "evidence": "no zod/schema-module import in file",
+          "present": false
+        },
+        "via": "named-import",
+        "volume": "UNKNOWN_STATIC"
+      },
+      {
+        "audience": "internal-lib",
+        "callerExported": true,
+        "cost": "UNKNOWN_STATIC",
+        "exportedCaller": "dispatchBedrock",
+        "file": "apps/web/lib/ai-control-plane/dispatch.ts",
+        "inputSource": "caller-arguments",
+        "line": 189,
+        "localName": "callBedrockClaudeMessages",
+        "migrationRisk": {
+          "level": "HIGH",
+          "ruleId": "raw-transport-reach"
+        },
+        "retentionNotes": "no in-file usage-ledger/budget reference",
+        "symbol": "callBedrockClaudeMessages",
+        "taskClass": {
+          "basis": "none",
+          "value": "unknown"
+        },
+        "validation": {
+          "evidence": "no zod/schema-module import in file",
+          "present": false
+        },
+        "via": "named-import",
+        "volume": "UNKNOWN_STATIC"
+      },
+      {
+        "audience": "internal-lib",
+        "callerExported": true,
+        "cost": "UNKNOWN_STATIC",
+        "exportedCaller": "dispatchVertex",
+        "file": "apps/web/lib/ai-control-plane/dispatch.ts",
+        "inputSource": "caller-arguments",
+        "line": 211,
+        "localName": "callVertexClaudeMessages",
+        "migrationRisk": {
+          "level": "HIGH",
+          "ruleId": "raw-transport-reach"
+        },
+        "retentionNotes": "no in-file usage-ledger/budget reference",
+        "symbol": "callVertexClaudeMessages",
+        "taskClass": {
+          "basis": "none",
+          "value": "unknown"
+        },
+        "validation": {
+          "evidence": "no zod/schema-module import in file",
+          "present": false
+        },
+        "via": "named-import",
+        "volume": "UNKNOWN_STATIC"
+      },
+      {
+        "audience": "internal-lib",
+        "callerExported": true,
+        "cost": "UNKNOWN_STATIC",
+        "exportedCaller": "dispatchCerebras",
+        "file": "apps/web/lib/ai-control-plane/dispatch.ts",
+        "inputSource": "caller-arguments",
+        "line": 234,
+        "localName": "callCerebrasMessages",
+        "migrationRisk": {
+          "level": "HIGH",
+          "ruleId": "raw-transport-reach"
+        },
+        "retentionNotes": "no in-file usage-ledger/budget reference",
+        "symbol": "callCerebrasMessages",
+        "taskClass": {
+          "basis": "none",
+          "value": "unknown"
+        },
+        "validation": {
+          "evidence": "no zod/schema-module import in file",
+          "present": false
+        },
+        "via": "named-import",
+        "volume": "UNKNOWN_STATIC"
+      },
+      {
+        "audience": "internal-lib",
+        "callerExported": true,
+        "cost": "UNKNOWN_STATIC",
+        "exportedCaller": "dispatchLocal",
+        "file": "apps/web/lib/ai-control-plane/dispatch.ts",
+        "inputSource": "caller-arguments",
+        "line": 253,
+        "localName": "callInternalLlm",
+        "migrationRisk": {
+          "level": "HIGH",
+          "ruleId": "raw-transport-reach"
+        },
+        "retentionNotes": "no in-file usage-ledger/budget reference",
+        "symbol": "callInternalLlm",
+        "taskClass": {
+          "basis": "none",
+          "value": "unknown"
+        },
+        "validation": {
+          "evidence": "no zod/schema-module import in file",
+          "present": false
+        },
+        "via": "named-import",
+        "volume": "UNKNOWN_STATIC"
+      },
+      {
+        "audience": "internal-lib",
+        "callerExported": true,
+        "cost": "UNKNOWN_STATIC",
+        "exportedCaller": "adjudicateOne",
+        "file": "apps/web/lib/arbiter/run.ts",
+        "inputSource": "db-derived+caller-arguments",
+        "line": 439,
+        "localName": "callClaude",
+        "migrationRisk": {
+          "level": "MED",
+          "ruleId": "unvalidated-internal"
+        },
+        "retentionNotes": "usage-ledger write available in-file; budget/cost evaluation in-file",
+        "symbol": "callClaude",
+        "taskClass": {
+          "basis": "none",
+          "value": "unknown"
+        },
+        "validation": {
+          "evidence": "no zod/schema-module import in file",
+          "present": false
+        },
+        "via": "named-import",
+        "volume": "UNKNOWN_STATIC"
+      },
+      {
+        "audience": "internal-lib",
+        "callerExported": true,
+        "cost": "UNKNOWN_STATIC",
         "exportedCaller": "generateCalibrationWeeklyInsight",
         "file": "apps/web/lib/calibration-training/claude.ts",
         "inputSource": "caller-arguments",
-        "line": 99,
+        "line": 102,
         "localName": "callClaude",
         "migrationRisk": {
           "level": "MED",
@@ -34,20 +190,72 @@
         "audience": "internal-lib",
         "callerExported": true,
         "cost": "UNKNOWN_STATIC",
-        "exportedCaller": "generateBlogPost",
-        "file": "apps/web/lib/content-generator.ts",
+        "exportedCaller": "jynxComplete",
+        "file": "apps/web/lib/claude-api/jynx-complete.ts",
         "inputSource": "caller-arguments",
-        "line": 132,
+        "line": 33,
+        "localName": "generateContentMessages",
+        "migrationRisk": {
+          "level": "MED",
+          "ruleId": "unvalidated-internal"
+        },
+        "retentionNotes": "no in-file usage-ledger/budget reference",
+        "symbol": "generateContentMessages",
+        "taskClass": {
+          "basis": "none",
+          "value": "unknown"
+        },
+        "validation": {
+          "evidence": "no zod/schema-module import in file",
+          "present": false
+        },
+        "via": "named-import",
+        "volume": "UNKNOWN_STATIC"
+      },
+      {
+        "audience": "internal-lib",
+        "callerExported": true,
+        "cost": "UNKNOWN_STATIC",
+        "exportedCaller": "jynxComplete",
+        "file": "apps/web/lib/claude-api/jynx-complete.ts",
+        "inputSource": "caller-arguments",
+        "line": 34,
         "localName": "callClaude",
         "migrationRisk": {
           "level": "MED",
           "ruleId": "unvalidated-internal"
         },
-        "retentionNotes": "usage-ledger write available in-file; budget/cost evaluation in-file",
+        "retentionNotes": "no in-file usage-ledger/budget reference",
         "symbol": "callClaude",
         "taskClass": {
-          "basis": "module-path",
-          "value": "content"
+          "basis": "none",
+          "value": "unknown"
+        },
+        "validation": {
+          "evidence": "no zod/schema-module import in file",
+          "present": false
+        },
+        "via": "named-import",
+        "volume": "UNKNOWN_STATIC"
+      },
+      {
+        "audience": "internal-lib",
+        "callerExported": true,
+        "cost": "UNKNOWN_STATIC",
+        "exportedCaller": "evaluateAlertTriage",
+        "file": "apps/web/lib/ingestion/news-triage-gate.ts",
+        "inputSource": "caller-arguments",
+        "line": 253,
+        "localName": "callInternalLlm",
+        "migrationRisk": {
+          "level": "MED",
+          "ruleId": "unvalidated-internal"
+        },
+        "retentionNotes": "no in-file usage-ledger/budget reference",
+        "symbol": "callInternalLlm",
+        "taskClass": {
+          "basis": "none",
+          "value": "unknown"
         },
         "validation": {
           "evidence": "no zod/schema-module import in file",
@@ -63,7 +271,7 @@
         "exportedCaller": "answerModelCourtQuestion",
         "file": "apps/web/lib/intelligence-graph/model-court/answer.ts",
         "inputSource": "caller-arguments",
-        "line": 138,
+        "line": 162,
         "localName": "callClaude",
         "migrationRisk": {
           "level": "MED",
@@ -89,7 +297,7 @@
         "exportedCaller": "generateModelJournalDraftMarkdown",
         "file": "apps/web/lib/journal/claude.ts",
         "inputSource": "caller-arguments",
-        "line": 83,
+        "line": 84,
         "localName": "callClaude",
         "migrationRisk": {
           "level": "MED",
@@ -141,7 +349,7 @@
         "exportedCaller": "explainPick",
         "file": "apps/web/lib/pick-explainer/explain.ts",
         "inputSource": "caller-arguments",
-        "line": 122,
+        "line": 123,
         "localName": "callClaude",
         "migrationRisk": {
           "level": "MED",
@@ -164,10 +372,36 @@
         "audience": "internal-lib",
         "callerExported": true,
         "cost": "UNKNOWN_STATIC",
+        "exportedCaller": "scoreWriteupAndSocialCandidate",
+        "file": "apps/web/lib/scorers/writeup-judge-scorer.ts",
+        "inputSource": "caller-arguments",
+        "line": 301,
+        "localName": "callInternalLlm",
+        "migrationRisk": {
+          "level": "MED",
+          "ruleId": "unvalidated-internal"
+        },
+        "retentionNotes": "no in-file usage-ledger/budget reference",
+        "symbol": "callInternalLlm",
+        "taskClass": {
+          "basis": "none",
+          "value": "unknown"
+        },
+        "validation": {
+          "evidence": "no zod/schema-module import in file",
+          "present": false
+        },
+        "via": "named-import",
+        "volume": "UNKNOWN_STATIC"
+      },
+      {
+        "audience": "internal-lib",
+        "callerExported": true,
+        "cost": "UNKNOWN_STATIC",
         "exportedCaller": "callClaudeForStudioAsset",
         "file": "apps/web/lib/studio/claude.ts",
         "inputSource": "caller-arguments",
-        "line": 68,
+        "line": 70,
         "localName": "callClaude",
         "migrationRisk": {
           "level": "MED",
@@ -188,6 +422,298 @@
       }
     ],
     "transportImports": [
+      {
+        "errorOnly": false,
+        "file": "apps/web/app/api/cron/drain-ai-telemetry-recovery/route.ts",
+        "importKind": "static",
+        "line": 26,
+        "moduleId": "control-plane-executor",
+        "specifier": "@/lib/ai-control-plane",
+        "symbols": [
+          {
+            "imported": "drainAiTelemetryRecoveryProduction",
+            "local": "drainAiTelemetryRecoveryProduction",
+            "typeOnly": false
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/app/api/cron/run-formal-receipt/route.ts",
+        "importKind": "static",
+        "line": 42,
+        "moduleId": "control-plane-executor",
+        "specifier": "@/lib/ai-control-plane",
+        "symbols": [
+          {
+            "imported": "runFormalReceiptPassProduction",
+            "local": "runFormalReceiptPassProduction",
+            "typeOnly": false
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/lib/ai-control-plane/dispatch.ts",
+        "importKind": "static",
+        "line": 33,
+        "moduleId": "raw-transport(messages)",
+        "specifier": "@/lib/claude-api/messages",
+        "symbols": [
+          {
+            "imported": "callClaudeMessages",
+            "local": "callClaudeMessages",
+            "typeOnly": false
+          },
+          {
+            "imported": "ClaudeMessagesError",
+            "local": "ClaudeMessagesError",
+            "typeOnly": false
+          },
+          {
+            "imported": "ClaudeMessagesResult",
+            "local": "ClaudeMessagesResult",
+            "typeOnly": true
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/lib/ai-control-plane/dispatch.ts",
+        "importKind": "static",
+        "line": 34,
+        "moduleId": "raw-provider",
+        "specifier": "@/lib/claude-api/providers/bedrock",
+        "symbols": [
+          {
+            "imported": "callBedrockClaudeMessages",
+            "local": "callBedrockClaudeMessages",
+            "typeOnly": false
+          },
+          {
+            "imported": "isBedrockConfigured",
+            "local": "isBedrockConfigured",
+            "typeOnly": false
+          },
+          {
+            "imported": "BedrockConfigError",
+            "local": "BedrockConfigError",
+            "typeOnly": false
+          },
+          {
+            "imported": "BedrockMessagesError",
+            "local": "BedrockMessagesError",
+            "typeOnly": false
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/lib/ai-control-plane/dispatch.ts",
+        "importKind": "static",
+        "line": 40,
+        "moduleId": "raw-provider",
+        "specifier": "@/lib/claude-api/providers/vertex",
+        "symbols": [
+          {
+            "imported": "callVertexClaudeMessages",
+            "local": "callVertexClaudeMessages",
+            "typeOnly": false
+          },
+          {
+            "imported": "isVertexConfigured",
+            "local": "isVertexConfigured",
+            "typeOnly": false
+          },
+          {
+            "imported": "VertexConfigError",
+            "local": "VertexConfigError",
+            "typeOnly": false
+          },
+          {
+            "imported": "VertexMessagesError",
+            "local": "VertexMessagesError",
+            "typeOnly": false
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/lib/ai-control-plane/dispatch.ts",
+        "importKind": "static",
+        "line": 46,
+        "moduleId": "raw-provider",
+        "specifier": "@/lib/claude-api/providers/cerebras",
+        "symbols": [
+          {
+            "imported": "callCerebrasMessages",
+            "local": "callCerebrasMessages",
+            "typeOnly": false
+          },
+          {
+            "imported": "CerebrasMessagesError",
+            "local": "CerebrasMessagesError",
+            "typeOnly": false
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/lib/ai-control-plane/dispatch.ts",
+        "importKind": "static",
+        "line": 50,
+        "moduleId": "internal-llm",
+        "specifier": "@/lib/claude-api/internal-llm",
+        "symbols": [
+          {
+            "imported": "callInternalLlm",
+            "local": "callInternalLlm",
+            "typeOnly": false
+          },
+          {
+            "imported": "isInternalLlmConfigured",
+            "local": "isInternalLlmConfigured",
+            "typeOnly": false
+          },
+          {
+            "imported": "InternalLlmError",
+            "local": "InternalLlmError",
+            "typeOnly": false
+          },
+          {
+            "imported": "InternalLlmResult",
+            "local": "InternalLlmResult",
+            "typeOnly": true
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/lib/ai-control-plane/dispatch.ts",
+        "importKind": "static",
+        "line": 56,
+        "moduleId": "raw-provider",
+        "specifier": "@/lib/claude-api/providers/vercel-gateway",
+        "symbols": [
+          {
+            "imported": "callVercelGatewayMessages",
+            "local": "callVercelGatewayMessages",
+            "typeOnly": false
+          },
+          {
+            "imported": "isVercelGatewayConfigured",
+            "local": "isVercelGatewayConfigured",
+            "typeOnly": false
+          },
+          {
+            "imported": "VercelGatewayConfigError",
+            "local": "VercelGatewayConfigError",
+            "typeOnly": false
+          },
+          {
+            "imported": "VercelGatewayMessagesError",
+            "local": "VercelGatewayMessagesError",
+            "typeOnly": false
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/lib/ai-control-plane/index.ts",
+        "importKind": "export-from",
+        "line": 68,
+        "moduleId": "control-plane-executor",
+        "specifier": "./executor",
+        "symbols": [
+          {
+            "imported": "executeAiTask",
+            "local": "executeAiTask",
+            "typeOnly": false
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/lib/ai-control-plane/internal.ts",
+        "importKind": "export-from",
+        "line": 25,
+        "moduleId": "control-plane-executor",
+        "specifier": "./executor",
+        "symbols": [
+          {
+            "imported": "createAiExecutor",
+            "local": "createAiExecutor",
+            "typeOnly": false
+          },
+          {
+            "imported": "AiExecutor",
+            "local": "AiExecutor",
+            "typeOnly": true
+          },
+          {
+            "imported": "AiPolicySource",
+            "local": "AiPolicySource",
+            "typeOnly": true
+          },
+          {
+            "imported": "SealedAiExecutorDependencies",
+            "local": "SealedAiExecutorDependencies",
+            "typeOnly": true
+          },
+          {
+            "imported": "AiDispatchFn",
+            "local": "AiDispatchFn",
+            "typeOnly": true
+          },
+          {
+            "imported": "AiDispatchPlan",
+            "local": "AiDispatchPlan",
+            "typeOnly": true
+          },
+          {
+            "imported": "AiDispatchOutcome",
+            "local": "AiDispatchOutcome",
+            "typeOnly": true
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/lib/arbiter/run.ts",
+        "importKind": "static",
+        "line": 38,
+        "moduleId": "provider-dispatch",
+        "specifier": "@/lib/claude-api/provider-dispatch",
+        "symbols": [
+          {
+            "imported": "callClaude",
+            "local": "callClaude",
+            "typeOnly": false
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
       {
         "errorOnly": true,
         "file": "apps/web/lib/calibration-training/claude.ts",
@@ -217,6 +743,45 @@
             "imported": "callClaude",
             "local": "callClaude",
             "typeOnly": false
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/lib/claude-api/jynx-complete.ts",
+        "importKind": "static",
+        "line": 6,
+        "moduleId": "provider-dispatch",
+        "specifier": "./provider-dispatch",
+        "symbols": [
+          {
+            "imported": "callClaude",
+            "local": "callClaude",
+            "typeOnly": false
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
+        "errorOnly": false,
+        "file": "apps/web/lib/claude-api/jynx-complete.ts",
+        "importKind": "static",
+        "line": 8,
+        "moduleId": "free-lane",
+        "specifier": "./free-lane",
+        "symbols": [
+          {
+            "imported": "generateContentMessages",
+            "local": "generateContentMessages",
+            "typeOnly": false
+          },
+          {
+            "imported": "ContentMessagesRequest",
+            "local": "ContentMessagesRequest",
+            "typeOnly": true
           }
         ],
         "transportReaching": true,
@@ -241,15 +806,20 @@
       },
       {
         "errorOnly": false,
-        "file": "apps/web/lib/content-generator.ts",
+        "file": "apps/web/lib/ingestion/news-triage-gate.ts",
         "importKind": "static",
-        "line": 19,
-        "moduleId": "provider-dispatch",
-        "specifier": "@/lib/claude-api/provider-dispatch",
+        "line": 1,
+        "moduleId": "internal-llm",
+        "specifier": "@/lib/claude-api/internal-llm",
         "symbols": [
           {
-            "imported": "callClaude",
-            "local": "callClaude",
+            "imported": "callInternalLlm",
+            "local": "callInternalLlm",
+            "typeOnly": false
+          },
+          {
+            "imported": "isInternalLlmConfigured",
+            "local": "isInternalLlmConfigured",
             "typeOnly": false
           }
         ],
@@ -277,7 +847,7 @@
         "errorOnly": false,
         "file": "apps/web/lib/intelligence-graph/model-court/answer.ts",
         "importKind": "static",
-        "line": 7,
+        "line": 8,
         "moduleId": "provider-dispatch",
         "specifier": "@/lib/claude-api/provider-dispatch",
         "symbols": [
@@ -311,7 +881,7 @@
         "errorOnly": false,
         "file": "apps/web/lib/journal/claude.ts",
         "importKind": "static",
-        "line": 7,
+        "line": 8,
         "moduleId": "provider-dispatch",
         "specifier": "@/lib/claude-api/provider-dispatch",
         "symbols": [
@@ -362,7 +932,7 @@
         "errorOnly": true,
         "file": "apps/web/lib/pick-explainer/explain.ts",
         "importKind": "static",
-        "line": 13,
+        "line": 14,
         "moduleId": "raw-transport(messages)",
         "specifier": "@/lib/claude-api/messages",
         "symbols": [
@@ -379,7 +949,7 @@
         "errorOnly": false,
         "file": "apps/web/lib/pick-explainer/explain.ts",
         "importKind": "static",
-        "line": 14,
+        "line": 15,
         "moduleId": "provider-dispatch",
         "specifier": "@/lib/claude-api/provider-dispatch",
         "symbols": [
@@ -393,10 +963,32 @@
         "wholeModule": false
       },
       {
+        "errorOnly": false,
+        "file": "apps/web/lib/scorers/writeup-judge-scorer.ts",
+        "importKind": "static",
+        "line": 1,
+        "moduleId": "internal-llm",
+        "specifier": "@/lib/claude-api/internal-llm",
+        "symbols": [
+          {
+            "imported": "callInternalLlm",
+            "local": "callInternalLlm",
+            "typeOnly": false
+          },
+          {
+            "imported": "isInternalLlmConfigured",
+            "local": "isInternalLlmConfigured",
+            "typeOnly": false
+          }
+        ],
+        "transportReaching": true,
+        "wholeModule": false
+      },
+      {
         "errorOnly": true,
         "file": "apps/web/lib/studio/claude.ts",
         "importKind": "static",
-        "line": 11,
+        "line": 13,
         "moduleId": "raw-transport(messages)",
         "specifier": "@/lib/claude-api/messages",
         "symbols": [
@@ -413,7 +1005,7 @@
         "errorOnly": false,
         "file": "apps/web/lib/studio/claude.ts",
         "importKind": "static",
-        "line": 12,
+        "line": 14,
         "moduleId": "provider-dispatch",
         "specifier": "@/lib/claude-api/provider-dispatch",
         "symbols": [
@@ -507,34 +1099,28 @@
     ]
   },
   "summary": {
-    "callSiteCount": 7,
-    "filesWithFindings": 7,
+    "callSiteCount": 16,
+    "filesWithFindings": 16,
     "riskCounts": {
-      "HIGH": 0,
+      "HIGH": 5,
       "LOW": 0,
-      "MED": 7
+      "MED": 11
     },
     "taskClassCounts": {
       "calibration-insight": 1,
-      "content": 1,
       "journal": 1,
       "loss-autopsy": 1,
       "model-court": 1,
       "pick-explainer": 1,
-      "studio": 1
+      "studio": 1,
+      "unknown": 10
     },
-    "transportImportCount": 14
+    "transportImportCount": 28
   },
   "tool": {
     "name": "ai-call-site-inventory",
     "typescriptVersion": "5.9.3",
     "version": "1.0.0"
   },
-  "unparsedFiles": [
-    {
-      "file": "packages/db/prisma/seed.ts",
-      "reason": "Failed to parse packages/db/prisma/seed.ts: Expression expected.",
-      "textProbe": "raw text matches no AI surface pattern (best-effort, not proof)"
-    }
-  ]
+  "unparsedFiles": []
 }

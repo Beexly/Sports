@@ -7,9 +7,14 @@ on:
       - "hermes/**"
   pull_request:
 
+concurrency:
+  group: epistemic-gate-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.ref != 'refs/heads/main' }}
+
 jobs:
   epistemic-gate:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4

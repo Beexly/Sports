@@ -19,9 +19,11 @@ import argparse
 import email.utils
 import hashlib
 import json
+import logging
 import math
 import os
 import re
+import sys
 import time
 import unicodedata
 import urllib.request
@@ -33,7 +35,12 @@ from zoneinfo import ZoneInfo
 NBA_ET_TZ = ZoneInfo("America/New_York")
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+from scripts.ops.runtime_kill_switch import RuntimeGovernanceGuard  # noqa: E402
+
 EV_OUT_PATH = REPO_ROOT / "data" / "ev" / "live_ev_board.json"
+EV_CURSOR_PATH = REPO_ROOT / "data" / "ev" / ".ev_change_hash_cursors.sqlite"
 STAGE0_W12_PATH = REPO_ROOT / "data" / "nflverse" / "stage0_truth_s2026_w12.json"
 STAGE0_NBA_PATH = REPO_ROOT / "data" / "nba" / "stage0_truth_latest.json"
 NBA_26_PACKET_PATH = REPO_ROOT / "data" / "nba" / "nba_26_layer_sample_packet.json"
@@ -209,8 +216,8 @@ def load_stage0_excluded_players(repo_root: Path = REPO_ROOT) -> Set[str]:
             nk = normalize_name(str(raw))
             if nk:
                 out.add(nk)
-    except Exception:
-        pass
+    except (OSError, ValueError) as exc:
+        logging.getLogger(__name__).warning("stage0 excluded players load failed: %s", exc)
     return out
 
 
@@ -280,8 +287,8 @@ def load_nba_situational_context(repo_root: Path = REPO_ROOT) -> Dict[str, Dict[
                     "effective_spot": str(l01.get(f"{side}_effective_spot") or "NORMAL_REST"),
                     "matchup": matchup,
                 }
-        except Exception:
-            pass
+        except (OSError, ValueError, TypeError) as exc:
+            logging.getLogger(__name__).warning("nba_26_layer packet context load failed: %s", exc)
 
     engine_nba_dir = repo_root / "data" / "engine" / "nba"
     if engine_nba_dir.is_dir():
@@ -1565,7 +1572,19 @@ def build_correlated_slips(edges: List[Dict[str, Any]], max_slips: int = 8) -> L
     return slips[:max_slips]
 
 
-def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_disk: bool = True) -> Dict[str, Any]:
+def _ev_board_canonical_slice(board: Mapping[str, Any]) -> Dict[str, Any]:
+    return {
+        "counts": board.get("counts"),
+        "edges": board.get("edges"),
+        "feed_status": board.get("feed_status"),
+    }
+
+
+def run_live_scan(
+    leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"),
+    write_disk: bool = True,
+    force_write: bool = False,
+) -> Dict[str, Any]:
     now = datetime.now(timezone.utc)
     league_list = [sp.upper() for sp in leagues if sp.upper() in LEAGUES]
     allowed_set = set(league_list)
@@ -1624,6 +1643,23 @@ def run_live_scan(leagues: Iterable[str] = ("NFL", "NBA", "NHL", "CFB"), write_d
     board["feed_status"] = feed_status
 
     if write_disk:
+        from intelligence.streaming.intake_change_hash_gate import IntakeChangeHashGate
+
+        gate = IntakeChangeHashGate(cursor_path=EV_CURSOR_PATH)
+        gate_res = gate.evaluate(
+            source="ev_scanner_disk",
+            entity_id="live_ev_board",
+            raw_payload=_ev_board_canonical_slice(board),
+            slice_extractor=lambda x: x,
+        )
+        if not force_write and not gate_res.get("db_write_required", True) and EV_OUT_PATH.is_file():
+            board["change_hash_skip"] = {
+                "skipped": True,
+                "tier": gate_res.get("tier"),
+                "reason": gate_res.get("reason"),
+            }
+            return board
+
         EV_OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
         EV_OUT_PATH.write_text(json.dumps(board, indent=2) + "\n", encoding="ascii")
         try:
@@ -1757,6 +1793,7 @@ def persist_ev_board_to_neon(
     board_payload: Mapping[str, Any],
     now_utc: Optional[datetime] = None,
     database_url: Optional[str] = None,
+    force_write: bool = False,
 ) -> Dict[str, Any]:
     """
     Upsert the full EvBoardPayload JSON into "nba_sealed_slate_packets" (NbaSealedSlatePacket).
@@ -1771,6 +1808,22 @@ def persist_ev_board_to_neon(
 
     if is_in_neon_sleep_window(ref_now):
         return {"persisted": False, "skipped_reason": "NEON_SLEEP_WINDOW"}
+
+    if not force_write:
+        from intelligence.streaming.intake_change_hash_gate import IntakeChangeHashGate
+
+        gate = IntakeChangeHashGate(cursor_path=EV_CURSOR_PATH)
+        gate_res = gate.evaluate(
+            source="ev_scanner_neon",
+            entity_id=NEON_EV_PACKET_ID,
+            raw_payload=_ev_board_canonical_slice(board_payload),
+            slice_extractor=lambda x: x,
+        )
+        if not gate_res.get("db_write_required", True):
+            return {
+                "persisted": False,
+                "skipped_reason": f"UNCHANGED_SLICE_{gate_res.get('tier')}",
+            }
 
     conn, reason = _connect_neon(database_url=database_url)
     if conn is None:
@@ -1831,14 +1884,14 @@ def persist_ev_board_to_neon(
     except Exception as exc:
         try:
             conn.rollback()
-        except Exception:
-            pass
+        except Exception as rb_exc:
+            logging.getLogger(__name__).warning("Neon rollback failed: %s", rb_exc)
         return {"persisted": False, "skipped_reason": f"NEON_WRITE_ERROR:{type(exc).__name__}"}
     finally:
         try:
             conn.close()
-        except Exception:
-            pass
+        except Exception as close_exc:
+            logging.getLogger(__name__).warning("Neon close failed: %s", close_exc)
 
 
 def main() -> None:
@@ -1847,20 +1900,43 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="Do not overwrite data/ev/live_ev_board.json")
     parser.add_argument("--upload-cloud", action="store_true", help="Publish live_ev_board.json to GCS/R2 artifact bus")
     parser.add_argument("--persist-neon", action="store_true", help="Persist live EV board snapshot to Neon NbaSealedSlatePacket")
+    parser.add_argument("--force-write", action="store_true", help="Bypass change-hash gate and force disk/Neon writes")
     args = parser.parse_args()
+    guard = RuntimeGovernanceGuard(
+        workflow_name="ev-live-snapshot-publisher",
+        max_cost_usd=0.0,
+        max_turns=25,
+        timeout_seconds=480.0,
+        enforce_sleep_window=bool(args.persist_neon),
+    )
+    if guard.is_killed():
+        print(
+            json.dumps(
+                {
+                    "ok": True,
+                    "skipped": True,
+                    "reason": guard.kill_reason(),
+                    "workflow_key": guard.workflow_key,
+                },
+                indent=2,
+            )
+        )
+        return
+    guard.record_turn(cost_usd=0.0, turns=1)
     leagues = [s.strip().upper() for s in args.leagues.split(",") if s.strip()]
-    board = run_live_scan(leagues=leagues, write_disk=not args.dry_run)
+    board = run_live_scan(leagues=leagues, write_disk=not args.dry_run, force_write=args.force_write)
     if args.upload_cloud and not args.dry_run and "cloud_bus" not in board:
         from scripts.ops.gse_cloud_artifact_bus import publish_artifact_to_cloud
 
         board["cloud_bus"] = publish_artifact_to_cloud(EV_OUT_PATH, "live_ev_board.json")
     if args.persist_neon:
-        board["neon_persist"] = persist_ev_board_to_neon(board)
+        board["neon_persist"] = persist_ev_board_to_neon(board, force_write=args.force_write)
     print(
         json.dumps(
             {
                 "counts": board["counts"],
                 "feed_status": board["feed_status"],
+                "change_hash_skip": board.get("change_hash_skip"),
                 "cloud_bus": board.get("cloud_bus"),
                 "neon_persist": board.get("neon_persist"),
             },

@@ -14,6 +14,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: gse-nightly-self-learning
+  cancel-in-progress: false
+
+env:
+  GSE_GLOBAL_KILL_SWITCH: ${{ vars.GSE_GLOBAL_KILL_SWITCH || 'false' }}
+  GSE_MAX_COST_USD: "0.0"
+  GSE_MAX_LOOP_TURNS: "20"
+
 jobs:
   nightly-self-learning:
     name: Grade Finals, Stage Mind Feed & Evaluate 3-Leg Challenger Gate
@@ -22,26 +31,56 @@ jobs:
     env:
       PYTHONPATH: "${{ github.workspace }}/src:${{ github.workspace }}"
     steps:
+      - name: Runtime Kill-Switch & Neon Sleep Window Guard (08:30-12:30 UTC)
+        id: runtime_guard
+        shell: bash
+        run: |
+          KILL_LOWER="$(printf '%s' "${GSE_GLOBAL_KILL_SWITCH:-false}" | tr '[:upper:]' '[:lower:]')"
+          if [ "$KILL_LOWER" = "true" ] || [ "$KILL_LOWER" = "1" ] || [ "$KILL_LOWER" = "on" ]; then
+            echo "GSE_GLOBAL_KILL_SWITCH is active; skipping job cleanly."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          UTC_HM="$(date -u +%H%M)"
+          UTC_INT="$((10#$UTC_HM))"
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "Skipping job inside Neon sleep window (UTC=${UTC_HM}, window=0830-1230)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/checkout@v4
 
       - name: Setup Python
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install dependencies
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: |
           python -m pip install --upgrade pip
           pip install numpy scipy pandas pyarrow scikit-learn
 
       - name: Run Nightly Self-Learning Cycle & 3-Leg Promotion Gate
-        run: python scripts/ops/nightly_self_learning_loop.py
+        if: steps.runtime_guard.outputs.skip != 'true'
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python scripts/ops/nightly_self_learning_loop.py --dry-run
+          else
+            python scripts/ops/nightly_self_learning_loop.py
+          fi
 
       - name: Verify Test Contract
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: pytest tests/ops/test_nightly_self_learning_loop.py -v
 
       - name: Upload Mind Staging & Arize/Sentry Telemetry Artifacts
+        if: steps.runtime_guard.outputs.skip != 'true' && github.event.inputs.dry_run != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: gse-nightly-self-learning-${{ github.run_id }}

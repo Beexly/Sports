@@ -13,7 +13,7 @@ import csv
 import json
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, List, Sequence, Set
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
@@ -540,18 +540,36 @@ def build_and_persist_firecrawl_stage0_snapshot() -> Dict[str, Any]:
     return snapshot
 
 
-def fetch_live_stage0_injury_feeds() -> list[dict[str, Any]]:
+STAGE0_INJURY_SLICE_TERMS = (
+    "out",
+    "doubtful",
+    "questionable",
+    "injured reserve",
+    "dnp",
+    "did not participate",
+    "limited",
+    "qb",
+    "rb",
+    "wr",
+    "te",
+)
+
+
+def fetch_live_stage0_injury_feeds(
+    slice_entity_terms: Sequence[str] | None = STAGE0_INJURY_SLICE_TERMS,
+) -> list[dict[str, Any]]:
     """Fetch live NFL injury/depth-chart pages via Cloudflare Browser Rendering / Crawl4AI."""
     feeds: list[dict[str, Any]] = []
     for url in ("https://www.espn.com/nfl/injuries", "https://www.nfl.com/injuries/"):
         try:
-            outcome = fetch_page_markdown(url)
+            outcome = fetch_page_markdown(url, slice_entity_terms=slice_entity_terms)
             feeds.append(
                 {
                     "url": url,
                     "backend": outcome.backend,
                     "status": outcome.status,
                     "chars": len(outcome.markdown),
+                    "sliced": slice_entity_terms is not None,
                     "fetched_at": outcome.fetched_at,
                 }
             )

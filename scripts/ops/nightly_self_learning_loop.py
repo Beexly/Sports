@@ -5,19 +5,27 @@ and the Three-Leg Challenger Promotion Gate (Brier, CLV/ROI, empirical IQR error
 """
 from __future__ import annotations
 
+import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-from typing import Any, Mapping
+import sys
+from typing import Any, Mapping, Optional, Sequence
 
-from intelligence.audit.multi_season_walkforward_harness import (
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+for _p in (str(_REPO_ROOT / "src"), str(_REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from intelligence.audit.multi_season_walkforward_harness import (  # noqa: E402
     build_multi_season_feature_frame,
     evaluate_prop_and_period_calibration,
     load_settled_week11_sunday_ground_truth,
 )
-from intelligence.math_core_bridge import compute_cept_calibration_wealth
-from intelligence.models.market_residual_ml_stack import train_purged_market_residual_stack
-from intelligence.models.prop_distribution_calibrator import fit_walkforward_dispersion_params
+from intelligence.math_core_bridge import compute_cept_calibration_wealth  # noqa: E402
+from intelligence.models.market_residual_ml_stack import train_purged_market_residual_stack  # noqa: E402
+from intelligence.models.prop_distribution_calibrator import fit_walkforward_dispersion_params  # noqa: E402
+from scripts.ops.runtime_kill_switch import RuntimeGovernanceGuard  # noqa: E402
 
 
 def evaluate_three_leg_promotion_gate(
@@ -62,10 +70,34 @@ def run_nightly_self_learning_cycle(
 
     now_utc = datetime.now(timezone.utc)
     day_tag = now_utc.strftime("%Y-%m-%d")
+    guard = RuntimeGovernanceGuard(
+        "gse_nightly_self_learning",
+        max_cost_usd=0.0,
+        max_turns=20,
+        timeout_seconds=480.0,
+    )
+    if guard.is_killed():
+        return {
+            "schema": "gse_nightly_self_learning_telemetry_v1",
+            "generated_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "dry_run": dry_run,
+            "skipped": True,
+            "reason": guard.kill_reason(),
+            "single_writer_respected": True,
+            "direct_mind_jsonl_writes": 0,
+            "staged_record_count": 0,
+            "promotion_gate": {"evaluated": False, "promoted": False},
+        }
+    guard.record_turn(cost_usd=0.0, turns=1)
+
+    write_staging = (not dry_run) or (staging_dir is not None)
+    write_telemetry = (not dry_run) or (telemetry_out is not None)
     st_dir = staging_dir if staging_dir is not None else (repo_root / "data" / "mind_staging")
-    st_dir.mkdir(parents=True, exist_ok=True)
+    if write_staging:
+        st_dir.mkdir(parents=True, exist_ok=True)
     tel_path = telemetry_out if telemetry_out is not None else (repo_root / "data" / "eval" / "nightly_self_learning_telemetry.json")
-    tel_path.parent.mkdir(parents=True, exist_ok=True)
+    if write_telemetry:
+        tel_path.parent.mkdir(parents=True, exist_ok=True)
 
     # 1. Grade settled Week 11 Sunday actuals
     actuals = load_settled_week11_sunday_ground_truth(repo_root)
@@ -109,9 +141,10 @@ def run_nightly_self_learning_cycle(
             "pit_ks_stat": (graded_report.get("props") or {}).get("pit_ks_stat", 0.12),
         }
     )
-    staged_file.write_text(
-        "\n".join(json.dumps(r) for r in mind_records) + "\n", encoding="utf-8"
-    )
+    if write_staging:
+        staged_file.write_text(
+            "\n".join(json.dumps(r) for r in mind_records) + "\n", encoding="utf-8"
+        )
 
     # 3. Walk-forward ML residual & dispersion check + 3-leg gate
     df = build_multi_season_feature_frame(repo_root, min_season=2019, max_season=2026, max_week=10)
@@ -164,11 +197,37 @@ def run_nightly_self_learning_cycle(
         },
         "sentry_cron_check": {"monitor": "gse-nightly-self-learning", "status": "ok"},
     }
-    tel_path.write_text(json.dumps(telemetry, indent=2) + "\n", encoding="utf-8")
+    if write_telemetry:
+        tel_path.write_text(json.dumps(telemetry, indent=2) + "\n", encoding="utf-8")
     return telemetry
 
 
-if __name__ == "__main__":
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Nightly automated self-learning loop, mind staging, and 3-leg challenger gate."
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Run grading and challenger gate without mutating repository staging/telemetry files on disk.",
+    )
+    args = parser.parse_args(argv)
     root = Path(__file__).resolve().parents[2]
-    out = run_nightly_self_learning_cycle(root)
-    print(json.dumps({"staged_records": out["staged_record_count"], "promoted": out["promotion_gate"]["promoted"]}, indent=2))
+    out = run_nightly_self_learning_cycle(root, dry_run=bool(args.dry_run))
+    print(
+        json.dumps(
+            {
+                "staged_records": out.get("staged_record_count", 0),
+                "promoted": (out.get("promotion_gate") or {}).get("promoted", False),
+                "dry_run": bool(args.dry_run),
+                "skipped": bool(out.get("skipped", False)),
+                "reason": out.get("reason"),
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

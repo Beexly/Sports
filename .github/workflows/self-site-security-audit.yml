@@ -19,6 +19,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: self-site-security-audit
+  cancel-in-progress: false
+
 jobs:
   self-site-dast:
     name: Self-Site DAST & Crawl Audit

@@ -269,6 +269,42 @@ export function buildStudioCitations(node: GameIntelligenceNode): readonly Studi
   return refs;
 }
 
+const STUDIO_HARDENING_RULES: readonly ScanRule[] = [
+  {
+    id: "STUDIO-DOUBLE-DASH",
+    layer: 3,
+    severity: "block",
+    pattern: /--/,
+    message: "Banned: ASCII double-dash '--' in public draft copy. Use clean punctuation instead.",
+    suggestion: "Replace '--' with a period, comma, or colon.",
+  },
+  {
+    id: "STUDIO-EM-EN-DASH",
+    layer: 3,
+    severity: "block",
+    pattern: /[\u2014\u2013]/,
+    message: "Banned: Unicode em-dash or en-dash in public draft copy. Use clean punctuation instead.",
+    suggestion: "Replace em/en-dash with a period, comma, or colon.",
+  },
+  {
+    id: "STUDIO-RAW-HEX-HASH",
+    layer: 3,
+    severity: "block",
+    pattern: /\b[a-f0-9]{64}\b/i,
+    message: "Banned: Raw 64-character hex digest in public draft copy. Keep telemetry hashes internal.",
+    suggestion: "Remove raw SHA-256 hashes from public copy.",
+  },
+  {
+    id: "STUDIO-AI-FLUFF",
+    layer: 3,
+    severity: "block",
+    pattern:
+      /\b(delve into|it is important to note|it's worth noting|in today's fast-paced|tapestry of|leverage synergies|game-changer|game changer|paradigm shift|testament to|without further ado|buckle up|let's dive in|dive deep into|at the end of the day|needless to say|seamless(?:ly)? integrat(?:e|es|ing|ion))\b/i,
+    message: "Banned: Generic AI-fluff phrasing in public draft copy.",
+    suggestion: "State the concrete football or market fact directly.",
+  },
+];
+
 export function scanStudioContent(
   templateKind: CreatorAssetKind,
   content: string
@@ -277,6 +313,7 @@ export function scanStudioContent(
   const rules: readonly ScanRule[] = [
     ...getRulesForTemplate(templateKind).map(platformRuleToScanRule),
     ...template.complianceRules.map((rule, index) => templateRuleToScanRule(templateKind, index, rule)),
+    ...STUDIO_HARDENING_RULES,
   ];
   const flags: StudioComplianceFlag[] = [];
 

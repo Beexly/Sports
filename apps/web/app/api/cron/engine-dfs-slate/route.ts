@@ -21,6 +21,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cronAuthError } from "@/lib/cron/authorize";
 import { captureError } from "@/lib/observability/sentry";
+import { checkRuntimeKillSwitch } from "@/lib/ops/runtime-kill-switch";
 import { isLiveDfs, resolveDfsSlateProvider } from "@/lib/integrations/dfs";
 import { isConfigured } from "@/lib/integrations/providers";
 import {
@@ -32,11 +33,20 @@ import {
 import { fetchDfsOptimizePortfolio } from "@sports/prediction-engine/src/ensemble/remote-model-client";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 const MAX_TAKE = 20;
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const auth = cronAuthError(request);
   if (auth) return auth;
+
+  const kill = checkRuntimeKillSwitch("engine-dfs-slate");
+  if (!kill.allowed) {
+    return NextResponse.json(
+      { ok: true, skipped: true, reason: kill.reason, workflowKey: kill.workflowKey },
+      { status: 200 },
+    );
+  }
 
   const now = new Date().toISOString();
   const draftGroupId =

@@ -127,6 +127,11 @@ import {
   appendPickToChain,
   isLedgerChainEnabled,
 } from "./ledger-chain-store.js";
+import {
+  evaluateChangeHashGate,
+  PrismaChangeHashStore,
+  type ChangeHashStore,
+} from "./change-hash-gate.js";
 
 /**
  * Spend guard (GSE-SEC-039).
@@ -203,6 +208,12 @@ export interface ProcessSportResult {
   lineSnapshotsPersisted?: number;
   /** Games whose line-archive capture reported an error this cycle. */
   lineArchiveErrors?: number;
+  /** Games whose odds/snapshot DB writes were skipped because canonical odds slice was unchanged. */
+  skippedUnchangedGames?: number;
+}
+
+export interface ProcessSportOptions {
+  readonly changeHashStore?: ChangeHashStore;
 }
 
 const SHADOW_CONTEXT_CATEGORIES: SignalCategory[] = [
@@ -358,7 +369,9 @@ export async function processSport(
   apiKey: string,
   gates: ReadinessGates,
   logPrefix: string = "[ingestion]",
+  options: ProcessSportOptions = {},
 ): Promise<ProcessSportResult> {
+  const changeHashStore = options.changeHashStore ?? new PrismaChangeHashStore();
   // Derive once per call — immutable within this invocation.
   // This is the single gating point for bootstrap provenance.
   const isBootstrap = !gates.canPersistCanonicalHistory;
@@ -993,13 +1006,54 @@ export async function processSport(
       );
     }
 
+    // Gate each game's canonical book/market odds slice through Three-Tier Change-Hash Gate
+    // before redundant db.odds.createMany and line-archive writes.
+    const oddsByGameExternalId = new Map<string, typeof normalizedOdds>();
+    for (const odds of normalizedOdds) {
+      const bucket = oddsByGameExternalId.get(odds.gameExternalId);
+      if (bucket) bucket.push(odds);
+      else oddsByGameExternalId.set(odds.gameExternalId, [odds]);
+    }
+    const unchangedGameExternalIds = new Set<string>();
+    for (const [gameExtId, gameOddsList] of oddsByGameExternalId.entries()) {
+      if (!gameRecords[gameExtId]) continue;
+      const canonicalSlice = [...gameOddsList]
+        .sort((a, b) => `${a.bookmaker}:${a.market}`.localeCompare(`${b.bookmaker}:${b.market}`))
+        .map((o) => ({
+          bookmaker: o.bookmaker,
+          market: o.market,
+          homePrice: o.homePrice,
+          awayPrice: o.awayPrice,
+          drawPrice: o.drawPrice,
+          spread: o.spread,
+          homeSpreadPrice: o.homeSpreadPrice,
+          awaySpreadPrice: o.awaySpreadPrice,
+          total: o.total,
+          overPrice: o.overPrice,
+          underPrice: o.underPrice,
+        }));
+      const gateResult = await evaluateChangeHashGate({
+        source: `process_sport:${sport.key}`,
+        entityId: gameExtId,
+        rawPayload: canonicalSlice,
+        sliceExtractor: (s) => s,
+        store: changeHashStore,
+        now: fetchedAt,
+      });
+      if (!gateResult.dbWriteRequired) {
+        unchangedGameExternalIds.add(gameExtId);
+      }
+    }
+    const skippedUnchangedGames = unchangedGameExternalIds.size;
+
     // Ingest all odds records
     let oddsInserted = 0;
     // Batch the odds inserts: one createMany round-trip instead of one INSERT per
     // row (games × books × markets each cycle). Odds has no unique constraint, so
     // createMany is safe (append-only snapshots). Rows for games we didn't persist
-    // are skipped, exactly as the per-row `if (!game) continue` did.
+    // or whose canonical odds slice was unchanged are skipped.
     const oddsRows = normalizedOdds.flatMap((odds) => {
+      if (unchangedGameExternalIds.has(odds.gameExternalId)) return [];
       const game = gameRecords[odds.gameExternalId];
       if (!game) return [];
       return [{
@@ -1205,21 +1259,23 @@ export async function processSport(
       // new Odds API calls.
       const propSnap = eventOddsByExternalId.get(game.externalId);
       const propRows = propSnap ? toPropLineSnapshotRows(propSnap as PropEventLike) : [];
-      const lineArchive = await captureLineSnapshotsIfEnabled({
-        db,
-        gameId: gameRecord.id,
-        capturedAt: fetchedAt,
-        rows: [...toLineSnapshotRows(gameOdds), ...propRows],
-      });
-      lineSnapshotsPersisted += lineArchive.persisted;
-      if (lineArchive.error) {
-        // The callee never throws; it reports failure in `error`. Discarding it
-        // meant a broken archive looked byte-identical to a disabled one.
-        lineArchiveErrors++;
-        console.warn(
-          `${logPrefix} ${sport.key}: line-archive capture failed for game ` +
-          `${gameRecord.id} — ${lineArchive.error}`,
-        );
+      if (!unchangedGameExternalIds.has(game.externalId) || propRows.length > 0) {
+        const lineArchive = await captureLineSnapshotsIfEnabled({
+          db,
+          gameId: gameRecord.id,
+          capturedAt: fetchedAt,
+          rows: [...toLineSnapshotRows(gameOdds), ...propRows],
+        });
+        lineSnapshotsPersisted += lineArchive.persisted;
+        if (lineArchive.error) {
+          // The callee never throws; it reports failure in `error`. Discarding it
+          // meant a broken archive looked byte-identical to a disabled one.
+          lineArchiveErrors++;
+          console.warn(
+            `${logPrefix} ${sport.key}: line-archive capture failed for game ` +
+            `${gameRecord.id} - ${lineArchive.error}`,
+          );
+        }
       }
 
       // Capture the book-line dispersion (max−min across books) per kind NOW,
@@ -2047,6 +2103,7 @@ export async function processSport(
       `${oddsInserted} odds, ${picksGenerated} picks (bootstrap=${isBootstrap})` +
       (fixtureUnconfirmed > 0 ? ` fixtureUnconfirmed=${fixtureUnconfirmed}` : "") +
       (skippedInPlay > 0 ? ` skippedInPlay=${skippedInPlay}` : "") +
+      (skippedUnchangedGames > 0 ? ` skippedUnchangedGames=${skippedUnchangedGames}` : "") +
       ` gate_decisions_lost=${gateDecisionsLost}/${gateDecisionsAttempted}`
     );
 
@@ -2058,7 +2115,7 @@ export async function processSport(
             (espnAttemptNote ? ` [${espnAttemptNote}]` : "")
           : "no_games_after_normalize"
         : oddsInserted === 0
-          ? "odds_zero_after_insert_path"
+          ? (skippedUnchangedGames > 0 ? undefined : "odds_zero_after_insert_path")
           : undefined;
     return {
       sport: sport.key,
@@ -2073,6 +2130,7 @@ export async function processSport(
       // odds (an emptiness note would otherwise mask why picks were withheld).
       note: fixtureNote ?? emptyNote,
       skippedInPlay,
+      skippedUnchangedGames,
       ...paidAccounting(),
       lineSnapshotsPersisted,
       lineArchiveErrors,

@@ -23,13 +23,23 @@ import {
   nextWindow,
 } from "@sports/prediction-engine";
 import { pingWatchSpace } from "@/lib/ops/watch-space";
+import { checkRuntimeKillSwitch } from "@/lib/ops/runtime-kill-switch";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 export async function GET(request: Request) {
   const denied = cronAuthError(request);
   if (denied) return denied;
+
+  const kill = checkRuntimeKillSwitch("watch-warm");
+  if (!kill.allowed) {
+    return NextResponse.json(
+      { ok: true, skipped: true, reason: kill.reason, workflowKey: kill.workflowKey },
+      { status: 200 },
+    );
+  }
 
   let windows;
   try {

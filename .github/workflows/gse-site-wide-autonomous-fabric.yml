@@ -44,6 +44,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: gse-site-wide-autonomous-fabric
+  cancel-in-progress: false
+
 jobs:
   run-autonomous-fabric:
     runs-on: ubuntu-latest
@@ -61,21 +65,47 @@ jobs:
       EXTERNAL_APPLICATIONS_FOUNDER_ONLY: "true"
       DRAFT_ONLY_MODE: "true"
       AUTO_PUBLISH_PUBLIC_POSTS: "false"
+      GSE_GLOBAL_KILL_SWITCH: ${{ vars.GSE_GLOBAL_KILL_SWITCH || 'false' }}
+      GSE_MAX_COST_USD: "0.0"
+      GSE_MAX_LOOP_TURNS: "20"
     steps:
+      - name: Runtime Kill-Switch & Neon Sleep Window Guard (08:30-12:30 UTC)
+        id: runtime_guard
+        shell: bash
+        run: |
+          KILL_LOWER="$(printf '%s' "${GSE_GLOBAL_KILL_SWITCH:-false}" | tr '[:upper:]' '[:lower:]')"
+          if [ "$KILL_LOWER" = "true" ] || [ "$KILL_LOWER" = "1" ] || [ "$KILL_LOWER" = "on" ]; then
+            echo "GSE_GLOBAL_KILL_SWITCH is active; skipping job cleanly."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          UTC_HM="$(date -u +%H%M)"
+          UTC_INT="$((10#$UTC_HM))"
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "Skipping job inside Neon sleep window (UTC=${UTC_HM}, window=0830-1230)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/checkout@v4
 
       - name: Set up Python 3.12
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Set up Node 20
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
       - name: Run Bounded Live Non-Destructive Autonomous Fabric
+        if: steps.runtime_guard.outputs.skip != 'true'
         env:
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -93,6 +123,7 @@ jobs:
             ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run) && '--dry-run' || '' }}
 
       - name: Run Guardrails on Autonomous Council, Draft-Only, and Copy Surfaces
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: |
           node scripts/guardrails/draft-only.mjs
           node scripts/guardrails/em-dash-scan.mjs
@@ -101,6 +132,7 @@ jobs:
           python -m pytest intelligence/tests/test_gse_autonomous_platform_fabric.py -q -p no:cacheprovider
 
       - name: Upload Autonomous Fabric Receipt
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: gse-autonomous-fabric-receipt-${{ github.run_id }}

@@ -11,6 +11,11 @@
  */
 import { fetchNflverse, type NflverseDatasetKey } from "@sports/data-ingestion";
 import { db } from "@sports/db";
+import {
+  evaluateChangeHashGate,
+  PrismaChangeHashStore,
+  type ChangeHashStore,
+} from "@sports/ingestion-pipeline";
 import { nflverseIngestionGate } from "@/lib/ingestion/nflverse-gate";
 
 type CsvRow = Readonly<Record<string, string>>;
@@ -26,6 +31,7 @@ export interface InjuryIngestResult {
   readonly status: "ok" | "clearance-denied" | "source-error";
   readonly season: number;
   readonly rowsWritten: number;
+  readonly skippedUnchanged?: boolean;
   readonly blocks?: readonly string[];
   readonly error?: string;
 }
@@ -38,7 +44,7 @@ function int(value: string | undefined): number | null {
 
 export async function ingestInjuries(
   season: number,
-  options: { now?: Date; fetcher?: TableFetcher } = {},
+  options: { now?: Date; fetcher?: TableFetcher; changeHashStore?: ChangeHashStore } = {},
 ): Promise<InjuryIngestResult> {
   const now = options.now ?? new Date();
   const fetchTable: TableFetcher = options.fetcher ?? fetchNflverse;
@@ -53,15 +59,32 @@ export async function ingestInjuries(
     return { status: "source-error", season, rowsWritten: 0, error: error instanceof Error ? error.message : "fetch failed" };
   }
 
+  const validRows = rows.filter((r) => Boolean(r["full_name"]));
+  if (validRows.length === 0) {
+    return { status: "source-error", season, rowsWritten: 0, error: "upstream returned no rows; existing data preserved" };
+  }
+
+  const changeStore = options.changeHashStore ?? new PrismaChangeHashStore();
+  const hashGate = await evaluateChangeHashGate({
+    source: "nflverse_injuries",
+    entityId: String(season),
+    rawPayload: validRows,
+    sliceExtractor: (r) => r,
+    store: changeStore,
+    now,
+  });
+  if (!hashGate.dbWriteRequired) {
+    return { status: "ok", season, rowsWritten: 0, skippedUnchanged: true };
+  }
+
   // Resolve playerId from the gsis-keyed Player table (players are ingested
-  // first). Stub DB returns no players → playerId stays null.
+  // first). Stub DB returns no players -> playerId stays null.
   const playerRows = await db.player.findMany({ select: { id: true, gsisId: true } });
   const idByGsis = new Map((Array.isArray(playerRows) ? playerRows : []).map((p) => [p.gsisId, p.id]));
 
   const data = [];
-  for (const r of rows) {
-    const playerName = r["full_name"];
-    if (!playerName) continue;
+  for (const r of validRows) {
+    const playerName = r["full_name"]!;
     const gsisId = r["gsis_id"] ?? null;
     data.push({
       playerId: gsisId ? idByGsis.get(gsisId) ?? null : null,
@@ -80,12 +103,6 @@ export async function ingestInjuries(
     });
   }
 
-  // Idempotent per season: replace the season's rows.
-    // Never wipe existing rows on an empty upstream response (transient
-  // outage / empty mirror): preserve what's there and report a source-error.
-  if (data.length === 0) {
-    return { status: "source-error", season, rowsWritten: 0, error: "upstream returned no rows; existing data preserved" };
-  }
   // One atomic transaction covering the delete and every insert batch: a
   // createMany failure partway through must not leave the season's rows
   // erased with only some of the replacement written.

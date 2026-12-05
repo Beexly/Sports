@@ -4237,3 +4237,68 @@ model NbaSealedSlatePacket {
   @@map("nba_sealed_slate_packets")
 }
 
+model SourceIngestCursor {
+  id                 String   @id @default(cuid())
+  source             String   @db.VarChar(96)
+  entityId           String   @db.VarChar(160)
+  etag               String?
+  lastModified       String?
+  rawSha256          String   @db.VarChar(64)
+  sliceSha256        String?  @db.VarChar(64)
+  lastMaterialSha256 String?  @db.VarChar(64)
+  lastSliceJson      Json?
+  lastTier           String   @default("TIER_0_IDENTICAL") @db.VarChar(32)
+  hitCount           Int      @default(0)
+  checkedAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@unique([source, entityId])
+  @@index([source, checkedAt])
+  @@map("source_ingest_cursors")
+}
+
+model SlateEpisodicSummary {
+  id                            String   @id @default(cuid())
+  sport                         String   @db.VarChar(16)
+  season                        Int
+  week                          Int?
+  slateWindowKey                String   @db.VarChar(96)
+  sealedBaselineSha256          String?  @db.VarChar(64)
+  settledCount                  Int      @default(0)
+  wins                          Int      @default(0)
+  losses                        Int      @default(0)
+  pushes                        Int      @default(0)
+  brierScore                    Float?
+  eceScore                      Float?
+  clvMean                       Float?
+  calibrationMissesJson         Json
+  injuryReallocationLessonsJson Json
+  venueWeatherAnomaliesJson     Json
+  autopsyClassCountsJson        Json
+  compactDigestText             String
+  sourceHash                    String   @db.VarChar(64)
+  consolidatedAt                DateTime @default(now())
+  createdAt                     DateTime @default(now())
+  updatedAt                     DateTime @updatedAt
+
+  @@unique([sport, season, slateWindowKey])
+  @@index([sport, consolidatedAt])
+  @@index([season, week])
+  @@map("slate_episodic_summaries")
+}
+
+model LeaderboardSortedEntry {
+  id          String   @id @default(cuid())
+  boardKey    String   @db.VarChar(128)
+  memberId    String   @db.VarChar(160)
+  score       Float
+  payloadJson Json
+  expiresAt   DateTime
+  updatedAt   DateTime @updatedAt
+
+  @@unique([boardKey, memberId])
+  @@index([boardKey, expiresAt, score(sort: Desc)])
+  @@map("leaderboard_sorted_entries")
+}
+
+

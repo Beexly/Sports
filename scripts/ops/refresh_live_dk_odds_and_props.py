@@ -8,7 +8,7 @@ import argparse
 import concurrent.futures
 from datetime import datetime, timezone
 import json
-import os
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -17,7 +17,13 @@ from pathlib import Path
 MAX_PAGES = 25
 
 REPO = Path(__file__).resolve().parents[2]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+from intelligence.streaming.intake_change_hash_gate import IntakeChangeHashGate  # noqa: E402
+from scripts.ops.runtime_kill_switch import RuntimeGovernanceGuard  # noqa: E402
+
 OUT_JSON = REPO / "data" / "engine" / "live_dk_odds_and_props_latest.json"
+CURSOR_PATH = REPO / "data" / "engine" / ".dk_odds_change_hash_cursors.sqlite"
 
 athlete_cache = {}
 
@@ -171,7 +177,6 @@ def fetch_event_props(ev_id: str) -> list[dict]:
                 "last_updated": item.get("lastUpdated"),
             },
         )
-        odds_str = ((cur.get("over") or cur.get("under") or cur.get("total") or {}).get("alternateDisplayValue"))
         if "over" in cur and cur["over"]:
             entry["over_odds"] = cur["over"].get("alternateDisplayValue")
         if "under" in cur and cur["under"]:
@@ -229,7 +234,27 @@ def _strip_synthetic_prop_minus110(props_in: list[dict]) -> list[dict]:
 def main():
     parser = argparse.ArgumentParser(description="Refresh live DraftKings odds & props via ESPN Core API")
     parser.add_argument("--out", default=str(OUT_JSON), help="Output JSON path (default: live_dk_odds_and_props_latest.json)")
+    parser.add_argument("--force-write", action="store_true", help="Bypass change-hash gate and force output overwrite")
     args = parser.parse_args()
+    guard = RuntimeGovernanceGuard(
+        workflow_name="refresh-live-dk-odds",
+        max_cost_usd=0.0,
+        max_turns=32,
+        timeout_seconds=480.0,
+        enforce_sleep_window=False,
+    )
+    if guard.is_killed():
+        print(
+            json.dumps(
+                {
+                    "ok": True,
+                    "skipped": True,
+                    "reason": guard.kill_reason(),
+                    "workflow_key": guard.workflow_key,
+                }
+            )
+        )
+        return
     out_path = Path(args.out)
 
     prev_by_id: dict[str, dict] = {}
@@ -239,12 +264,14 @@ def main():
             for pev in prev_doc.get("events", []):
                 if pev.get("event_id"):
                     prev_by_id[str(pev["event_id"])] = pev
-        except Exception:
+        except (OSError, ValueError) as exc:
+            print(f"[warn] Could not read previous snapshot {out_path}: {exc}")
             prev_by_id = {}
 
     sb = fetch_json("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard")
     events_out = []
     for ev in sb.get("events", []):
+        guard.record_turn(cost_usd=0.0, turns=1)
         ev_id = str(ev["id"])
         short_name = ev.get("shortName", "")
         st_type = (ev.get("status") or {}).get("type") or {}
@@ -305,6 +332,20 @@ def main():
             f"EVENT {ev_id} | {short_name:10s} | {ev_record['details']:10s} | O/U {ev_record['over_under']} | "
             f"ML {ev_record['away_ml']}/{ev_record['home_ml']} | Props: {len(props)}"
         )
+
+    gate = IntakeChangeHashGate(cursor_path=CURSOR_PATH)
+    gate_res = gate.evaluate(
+        source="dk_odds_props",
+        entity_id=out_path.name,
+        raw_payload={"events": events_out},
+        slice_extractor=lambda x: x,
+    )
+    if not args.force_write and not gate_res.get("db_write_required", True) and out_path.is_file():
+        print(
+            f"\n[CHANGE-HASH SKIP] {out_path} unchanged "
+            f"(tier={gate_res.get('tier')}, reason={gate_res.get('reason')}); pass --force-write to overwrite."
+        )
+        return
 
     fetched_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     out_path.parent.mkdir(parents=True, exist_ok=True)

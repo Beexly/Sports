@@ -101,6 +101,9 @@ jobs:
           NODE_OPTIONS: "--max-old-space-size=6144"
         run: npm run typecheck
 
+      - name: Run deterministic scorers (with DB verification)
+        run: npx tsx --tsconfig apps/web/tsconfig.json scripts/scorers/run-deterministic-scorers.ts --verify-db
+
       - name: Setup Python for workspace bridge tests
         uses: actions/setup-python@v5
         with:
@@ -632,6 +635,7 @@ jobs:
     # (where secrets ARE legal), and test `env` in the step `if`.
     if: ${{ vars.LEAPWORK_CONTROLLER_URL != '' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       LEAPWORK_API_KEY: ${{ secrets.LEAPWORK_API_KEY }}
     steps:

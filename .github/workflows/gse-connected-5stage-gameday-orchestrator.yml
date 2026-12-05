@@ -42,6 +42,11 @@ concurrency:
   group: gse-5stage-orchestrator-${{ github.event.schedule || github.event.inputs.mode }}-${{ github.event.inputs.week || 'auto' }}
   cancel-in-progress: false
 
+env:
+  GSE_GLOBAL_KILL_SWITCH: ${{ vars.GSE_GLOBAL_KILL_SWITCH || 'false' }}
+  GSE_MAX_COST_USD: "0.0"
+  GSE_MAX_LOOP_TURNS: "20"
+
 jobs:
   pregame-t85m-connected-5stage-workflow:
     name: Permanent Sequenced 7-Gate Weekly Workflow (Gates 0A..5)
@@ -64,37 +69,64 @@ jobs:
       PUBLIC_PICKS_ENABLED: "false"
       LIVE_STAKE_FRACTION: "0.0"
     steps:
+      - name: Runtime Kill-Switch & Neon Sleep Window Guard (08:30-12:30 UTC)
+        id: runtime_guard
+        shell: bash
+        run: |
+          KILL_LOWER="$(printf '%s' "${GSE_GLOBAL_KILL_SWITCH:-false}" | tr '[:upper:]' '[:lower:]')"
+          if [ "$KILL_LOWER" = "true" ] || [ "$KILL_LOWER" = "1" ] || [ "$KILL_LOWER" = "on" ]; then
+            echo "GSE_GLOBAL_KILL_SWITCH is active; skipping job cleanly."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          UTC_HM="$(date -u +%H%M)"
+          UTC_INT="$((10#$UTC_HM))"
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "Skipping job inside Neon sleep window (UTC=${UTC_HM}, window=0830-1230)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/checkout@v4
 
       - name: Setup Node.js
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: "npm"
 
       - name: Setup Python
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install Python scientific stack
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: |
           python -m pip install --upgrade pip
           pip install numpy scipy pandas pyarrow psutil
 
       - name: Consolidate Mind Staging & Corpus (Pre-Sim Readiness)
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: python scripts/ops/consolidate_mind_staging_and_corpus.py
 
       - name: Compile 503 Books & 21,419 Equations into 92 Micro-Metrics + Q52-Q54 Signals
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: |
           python intelligence/metrics/book_equations_to_stats_compiler.py
           python intelligence/metrics/intel_loop_q52_q54_and_research_consolidation_2026_11_09.py
 
       - name: Execute 30-Team Conserved NFL Box-Score Projection Spine
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: python intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py
 
       - name: Execute Permanent Week-${{ github.event.inputs.week || 'auto' }} Sequenced 7-Gate Pipeline
+        if: steps.runtime_guard.outputs.skip != 'true'
         env:
           GSE_NFL_WEEK: ${{ github.event.inputs.week || 'auto' }}
         run: >-
@@ -104,11 +136,13 @@ jobs:
           --skip-js-guards
 
       - name: Run Wave 48 Unified Spine Simulation Battery & Export Sealed Slate to Web
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: |
           python scripts/ops/run_overnight_w1_to_w11_simulation_battery.py --fast-smoke --approved-weeks "${{ github.event.inputs.week != 'auto' && github.event.inputs.week || '12' }}"
           python scripts/ops/export_sealed_slate_to_web.py
 
       - name: Verify Corpus Wiring, Zero Vault Leak, and Stage 0..5 Receipts
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: |
           python scripts/guardrails/verify_total_corpus_and_w11_preflight.py --write-receipt
           python scripts/guardrails/verify_public_root_zero_vault_leak.py
@@ -116,6 +150,7 @@ jobs:
           python -m unittest tests/unit/test_unified_5000eq_mnf_projections_and_storefront.py tests/unit/test_intel_loop_q52_q54_and_research_consolidation.py tests/unit/test_no_fake_projections_or_ir_players.py
 
       - name: Run Trust Gate & 16-Invariant Pre-Game Consistency Gate
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: |
           python scripts/ops/audit_structure_and_consistency.py --no-write
           python scripts/ops/run_pregame_consistency_gate.py --season 2026 --week "${{ github.event.inputs.week != 'auto' && github.event.inputs.week || '12' }}" --phase pre_slate --offline
@@ -123,6 +158,7 @@ jobs:
           node scripts/guardrails/trust-gate.mjs
 
       - name: Upload Pregame Sealed Slate & Preflight Artifacts
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: gse-pregame-5stage-receipts-${{ github.run_id }}
@@ -152,26 +188,50 @@ jobs:
       PUBLIC_PICKS_ENABLED: "false"
       LIVE_STAKE_FRACTION: "0.0"
     steps:
+      - name: Runtime Kill-Switch & Neon Sleep Window Guard (08:30-12:30 UTC)
+        id: runtime_guard
+        shell: bash
+        run: |
+          KILL_LOWER="$(printf '%s' "${GSE_GLOBAL_KILL_SWITCH:-false}" | tr '[:upper:]' '[:lower:]')"
+          if [ "$KILL_LOWER" = "true" ] || [ "$KILL_LOWER" = "1" ] || [ "$KILL_LOWER" = "on" ]; then
+            echo "GSE_GLOBAL_KILL_SWITCH is active; skipping job cleanly."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          UTC_HM="$(date -u +%H%M)"
+          UTC_INT="$((10#$UTC_HM))"
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "Skipping job inside Neon sleep window (UTC=${UTC_HM}, window=0830-1230)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/checkout@v4
 
       - name: Setup Node.js
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: "npm"
 
       - name: Setup Python
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install Python scientific stack
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: |
           python -m pip install --upgrade pip
           pip install numpy scipy psutil
 
       - name: Execute Halftime Live 2H Re-Simulator (H1 Emergency QB Clamp, H2 Blowout Preservation, H3 Immutable Pregame Direction Lock)
+        if: steps.runtime_guard.outputs.skip != 'true'
         env:
           GSE_NFL_WEEK: ${{ github.event.inputs.week || 'auto' }}
           ENFORCE_RULE_H1_EMERGENCY_QB_CLAMP: "1"
@@ -180,6 +240,7 @@ jobs:
         run: python scripts/ops/run_halftime_live_simulator.py
 
       - name: Verify Zero Public Vault Leak
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: python scripts/guardrails/verify_public_root_zero_vault_leak.py
 
   overnight-corpus-and-mind-shift:
@@ -195,26 +256,50 @@ jobs:
       PUBLIC_PICKS_ENABLED: "false"
       LIVE_STAKE_FRACTION: "0.0"
     steps:
+      - name: Runtime Kill-Switch & Neon Sleep Window Guard (08:30-12:30 UTC)
+        id: runtime_guard
+        shell: bash
+        run: |
+          KILL_LOWER="$(printf '%s' "${GSE_GLOBAL_KILL_SWITCH:-false}" | tr '[:upper:]' '[:lower:]')"
+          if [ "$KILL_LOWER" = "true" ] || [ "$KILL_LOWER" = "1" ] || [ "$KILL_LOWER" = "on" ]; then
+            echo "GSE_GLOBAL_KILL_SWITCH is active; skipping job cleanly."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          UTC_HM="$(date -u +%H%M)"
+          UTC_INT="$((10#$UTC_HM))"
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "Skipping job inside Neon sleep window (UTC=${UTC_HM}, window=0830-1230)."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/checkout@v4
 
       - name: Setup Node.js
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: "npm"
 
       - name: Setup Python
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install Python scientific stack
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: |
           python -m pip install --upgrade pip
           pip install numpy scipy pandas pyarrow psutil
 
       - name: Consolidate Mind Staging & Corpus
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: |
           python scripts/ops/consolidate_mind_staging_and_corpus.py
           python intelligence/metrics/book_equations_to_stats_compiler.py
@@ -222,6 +307,7 @@ jobs:
           python -m unittest tests/unit/test_unified_5000eq_mnf_projections_and_storefront.py tests/unit/test_intel_loop_q52_q54_and_research_consolidation.py
 
       - name: Execute Overnight W1-W12 Simulation Battery, Web Export & Preflight Guards
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: |
           python scripts/ops/run_overnight_w1_to_w11_simulation_battery.py --worlds 10000 --approved-weeks "${{ github.event.inputs.week != 'auto' && github.event.inputs.week || '12' }}"
           python scripts/ops/export_sealed_slate_to_web.py
@@ -229,9 +315,11 @@ jobs:
           python scripts/guardrails/verify_public_root_zero_vault_leak.py
 
       - name: Execute 20h Overnight Hermes/OpenCode/NVIDIA/OpenRouter/RunPod Shift Verification
+        if: steps.runtime_guard.outputs.skip != 'true'
         run: python scripts/ops/run_overnight_20h_hermes_opencode_nvidia_openrouter_shift.py --dry-run
 
       - name: Upload Overnight Simulation & Preflight Artifacts
+        if: steps.runtime_guard.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: gse-overnight-battery-receipts-${{ github.run_id }}
