@@ -17,7 +17,6 @@ from pathlib import Path
 import re
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
-import duckdb
 import numpy as np
 from scipy import optimize, special
 
@@ -765,6 +764,8 @@ def build_alamar_entity_variant_registry(repo_root: Path = REPO_ROOT) -> Dict[st
 
     pm_path = repo_root / "data" / "nflverse" / "players_master.parquet"
     if pm_path.is_file():
+        import duckdb
+
         con = duckdb.connect()
         rows = con.execute(
             f"""

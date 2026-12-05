@@ -5,7 +5,10 @@ import { Footer } from "@/components/ui/footer";
 import { SharpHoldComparisonPanel } from "@/components/intel/SharpHoldComparisonPanel";
 import { PropsHitRateBoard } from "@/components/ev/props-hit-rate-board";
 import { NflAnalyticsTabs } from "@/components/nfl/nfl-analytics-tabs";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
+import { OfferEmailCaptureBar } from "@/components/conversion/offer-email-capture-bar";
 import { loadEvBoard } from "@/app/api/ev/route";
+import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 
 export const dynamic = "force-dynamic";
@@ -46,7 +49,11 @@ export default async function EvScannerPage({
 }: {
   searchParams: { sport?: string; book?: string };
 }): Promise<JSX.Element> {
-  const [board, viewer] = await Promise.all([loadEvBoard(), getViewerEntitlements()]);
+  const [board, viewer, gate] = await Promise.all([
+    loadEvBoard(),
+    getViewerEntitlements(),
+    getStage5GateStatus(),
+  ]);
   const isPro = Boolean(viewer.canSeePremiumPicks || viewer.canUseFantasyFull);
 
   const sportFilter = (searchParams.sport || "ALL").toUpperCase();
@@ -174,8 +181,8 @@ export default async function EvScannerPage({
                   Unlock the full real-time Multi-Sport +EV Board &amp; Pick&apos;em Slip Builder
                 </h2>
                 <p className="mt-1 text-[13px] text-[#C4BFB6]">
-                  Included with GSE Pro ($39/mo) alongside Galaxy Picks and DraftKings DFS, or pick
-                  up the active Sunday Full-Slate Pack ($29).
+                  Included with GSE Pro ($39/mo) alongside Galaxy Picks and DraftKings DFS. Code
+                  SHARP20 takes 20% off Pro ($31.20/mo).
                 </p>
               </div>
               <div className="flex w-full flex-wrap gap-2 sm:w-auto">
@@ -187,21 +194,52 @@ export default async function EvScannerPage({
                 >
                   Start Free - $0 War Room
                 </a>
-                <Link
-                  href="/packages"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md border border-[#FF4D2E] px-4 text-[13px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#FF4D2E]/20 sm:w-auto"
-                >
-                  Try Weekend - Slate Packs $29-$39
-                </Link>
-                <Link
-                  href="/pricing"
+                {gate.checkoutEnabled ? (
+                  <Link
+                    href="/packages"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md border border-[#FF4D2E] px-4 text-[13px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#FF4D2E]/20 sm:w-auto"
+                  >
+                    Try Weekend - Slate Packs $29-$39
+                  </Link>
+                ) : (
+                  <>
+                    <TrackedCheckoutLink
+                      href="/api/packages/checkout?packageSlug=season-membership&plan=rest-of-season"
+                      surface="ev_scanner"
+                      packageSlug="season-membership"
+                      packageName="GSE Pro Rest-of-Season Pass"
+                      plan="rest-of-season"
+                      price={149}
+                      ctaLabel="ev_rest_of_season_149"
+                      className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md border border-[#FF4D2E] px-4 text-[13px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#FF4D2E]/20 sm:w-auto"
+                    >
+                      Rest-of-Season Pass - $149
+                    </TrackedCheckoutLink>
+                    <Link
+                      href="/pricing"
+                      className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md border border-[#252833] px-4 text-[13px] font-semibold uppercase tracking-wider text-[#C4BFB6] transition-colors hover:border-[#FF4D2E] hover:text-white sm:w-auto"
+                    >
+                      Compare Plans
+                    </Link>
+                  </>
+                )}
+                <TrackedCheckoutLink
+                  href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                  surface="ev_scanner"
+                  packageSlug="season-membership"
+                  packageName="GSE Pro Founding Monthly"
+                  plan="founding-monthly"
+                  price={39}
+                  ctaLabel="ev_pro_monthly_39"
                   className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-[#FF4D2E] px-5 text-[13px] font-bold uppercase tracking-wider text-[#1A0703] transition-colors hover:bg-[#FF7A5C] sm:w-auto"
                 >
-                  Go Pro - All {matching.length} Live Edges, $39/mo -&gt;
-                </Link>
+                  Unlock All {matching.length} Live Edges - GSE Pro $39/mo -&gt;
+                </TrackedCheckoutLink>
               </div>
             </div>
           )}
+
+          {!isPro && <OfferEmailCaptureBar surface="ev_scanner" className="mt-6" />}
         </section>
 
         <section className="mt-10 border-t border-[#252833] pt-8">
