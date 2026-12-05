@@ -106,12 +106,9 @@ describe("C-107: the public calibration claim is MONEYLINE-scoped", () => {
 
   it("is rendered on /about from the single constant; /calibration is live but keeps the claim off its page", () => {
     expect(about).toContain("MARKET_IMPLIED_CALIBRATION_CLAIM");
-    // /calibration shipped as an under-construction stub once, then went live
-    // as the Calibration Proof Room. The pin that matters is not the stub — it
-    // is that the MONEYLINE-scoped market-implied claim lives in exactly one
-    // place (/about, sourced from MARKET_IMPLIED_CALIBRATION_CLAIM) and the
-    // proof room never restates it in its own words.
-    expect(calibration).toContain("Calibration Proof Room");
+    // /calibration now renders plain-English "Confidence & Grading" without
+    // restating the MONEYLINE-scoped /about claim in its own words.
+    expect(calibration).toContain("Confidence &amp; Grading");
     expect(calibration).not.toContain("MARKET_IMPLIED_CALIBRATION_CLAIM");
     expect(calibration).not.toContain('data-testid="calibration-claim-scope"');
     expect(calibration).not.toMatch(/market-implied/i);
