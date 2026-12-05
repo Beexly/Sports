@@ -501,7 +501,7 @@ def verify_editorial_entities(
     for name_lower in sorted(blocked):
         if len(name_lower) < 4:
             continue
-        pattern = re.compile(r"\b" + re.escape(name_lower) + r"\b")
+        pattern = re.compile(r"(?<!\w)" + re.escape(name_lower) + r"(?!\w)")
         if pattern.search(combined):
             violations.append(f"blocked_entity:{name_lower}")
 

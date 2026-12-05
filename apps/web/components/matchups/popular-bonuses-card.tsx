@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { HELPLINE } from "@/lib/brand";
 import type { ClientPartnerBookInfo } from "@/lib/affiliate/affiliates";
 import { PartnerLink } from "@/components/ui/partner-link-disclosure";
 
@@ -78,7 +79,7 @@ export function PopularBonusesCard({
       )}
 
       <p className="border-t border-mineral pt-3 font-mono text-[11px] text-ion-2">
-        21+ Gamble Responsibly. Availability varies by state. Need help? Call 1-800-GAMBLER or
+        21+ Gamble Responsibly. Availability varies by state. Need help? Call {HELPLINE.number} or
         visit{" "}
         <Link href="/responsible-play" className="underline hover:text-ion-white">
           Responsible Play

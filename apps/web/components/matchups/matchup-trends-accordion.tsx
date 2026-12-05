@@ -39,8 +39,9 @@ export function MatchupTrendsAccordion({
           Historical Betting Trends
         </h2>
         <p className="mt-1 text-xs text-ion-2">
-          Verified team and head-to-head splits at 75% or higher historical frequency across
-          recorded NFL schedules. Past patterns do not guarantee future outcomes.
+          Verified team and head-to-head splits meeting a three-quarters (3-in-4) or higher
+          historical frequency across recorded NFL schedules. Past patterns do not guarantee
+          future outcomes.
         </p>
       </div>
 
@@ -71,7 +72,8 @@ export function MatchupTrendsAccordion({
                 <div className="border-t border-mineral px-4 py-3 space-y-2.5">
                   {cat.items.length === 0 ? (
                     <p className="font-mono text-xs text-ion-2">
-                      No historical splits met the 75% threshold in this category.
+                      No historical splits met the three-quarters frequency threshold in this
+                      category.
                     </p>
                   ) : (
                     cat.items.map((item, idx) => (

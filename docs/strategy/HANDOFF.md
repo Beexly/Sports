@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-05 (UTC) -- Matchup Hubs CI Remediation, Affiliate Slots, W13 QB Parity & Confidence Tier Calibration Lock
+
+- **What changed**: Cleared Codacy `dangerouslySetInnerHTML`, helpline literal, hardcoded percentage copy, and CodeRabbit findings on PR #1365 (`apps/web/app/nfl/matchups/[slug]/page.tsx`, `popular-bonuses-card.tsx`, `matchup-trends-accordion.tsx`, `scripts/ops/build_matchup_hubs.py`). Queued Wave 4 QB Stage-0 parity, blueprint cross-platform fixes, and Confidence-Tier Calibration Lock PRs alongside open PR #1359 for Motif review.
+- **Proven**: `pytest tests/unit/test_build_matchup_hubs.py` (`7 passed`), `ruff check` (`0`), `vitest` (`6 files / 462 tests`), `eslint --max-warnings=0`, `next build`, `tsc --noEmit`, and `trust-gate.mjs` (`5020` files) all passed locally; NBA `nba_daily_2026-12-04_v1` DK salary packet persisted to Neon before tipoff; PRs #1364 and #1362 merged to `origin/main`.
+- **Not proven / gaps**: PR #1365 remote CI re-run, PR #1359 rebase onto latest `main`, Wave 4 QB/blueprint PR, and Confidence-Tier Calibration Lock PR integration still pending.
+- **Next role**: Complete remote CI merges for PR #1365, Affiliate/Wave-4 fixes, and Confidence-Tier Calibration Lock; leave PR #1359 open for Motif review.
+
+---
+
 ## 2026-12-03 05:32 UTC (Upstream CI unblock PR A -- lockfile sync, ws patch, cross-spawn 4-day cooldown waiver, python-tests pandas)
 
 - **What changed**: `package-lock.json` synced for `@sports/worker-live-pricing-desk@1.0.0` and patched `ws` to `8.23.0`; `scripts/guardrails/dependency-audit.mjs` added a short 4-day cooldown waiver (`reviewBy: 2026-12-07`) for `cross-spawn` (patched in `7.1.0+`, currently blocked by `.npmrc` `min-release-age=7` until `2026-12-06`); `.github/workflows/python-tests.yml` added `pandas pyarrow scikit-learn` to both CI jobs.

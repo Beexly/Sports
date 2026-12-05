@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Script from "next/script";
 import { notFound } from "next/navigation";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
@@ -16,7 +17,7 @@ import { MatchupBestOddsCalculator } from "@/components/matchups/matchup-best-od
 import { MatchupContextualStandings } from "@/components/matchups/matchup-contextual-standings";
 import { PopularBonusesCard } from "@/components/matchups/popular-bonuses-card";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 const SNAPSHOT = snapshotJson as unknown as MatchupHubSnapshot;
 
@@ -149,11 +150,13 @@ export default function NflMatchupHubPage({ params }: PageProps): JSX.Element {
   return (
     <div className="min-h-screen bg-carbon text-ion-white">
       {jsonLdBlocks.map((block, idx) => (
-        <script
-          key={idx}
+        <Script
+          key={`jsonld-${game.slug}-${idx}`}
+          id={`jsonld-matchup-${game.slug}-${idx}`}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdScript(block) }}
-        />
+        >
+          {jsonLdScript(block)}
+        </Script>
       ))}
 
       <Nav />

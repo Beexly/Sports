@@ -1,6 +1,6 @@
 import React from "react";
-import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import snapshotJson from "@/lib/matchups/matchup-hubs-snapshot.json";
 import type { MatchupHubSnapshot } from "@/lib/matchups/matchup-hubs-types";
 import { MatchupBestOddsCalculator } from "@/components/matchups/matchup-best-odds-calculator";
@@ -34,6 +34,13 @@ import sitemap from "@/app/sitemap";
 
 const SNAPSHOT = snapshotJson as unknown as MatchupHubSnapshot;
 
+afterEach(() => {
+  cleanup();
+  document
+    .querySelectorAll('script[type="application/ld+json"][id^="jsonld-matchup-"]')
+    .forEach((node) => node.remove());
+});
+
 describe("Wave 4 SEO Per-Game Matchup Hubs", () => {
   it("generates all 14 Week 13 static params and sitemap entries", async () => {
     const params = generateStaticParams();
@@ -64,11 +71,16 @@ describe("Wave 4 SEO Per-Game Matchup Hubs", () => {
     expect(screen.getByRole("link", { name: "Standings" })).toHaveAttribute("href", "#standings");
     expect(screen.getByRole("link", { name: "Odds" })).toHaveAttribute("href", "#odds");
 
-    const scripts = container.querySelectorAll('script[type="application/ld+json"]');
+    const scripts = document.querySelectorAll(
+      'script[type="application/ld+json"][id^="jsonld-matchup-buffalo-bills-vs-new-england-patriots-"]',
+    );
     expect(scripts.length).toBe(3);
     const jsonLdJoined = Array.from(scripts)
       .map((s) => s.textContent ?? "")
       .join("\n");
+    for (const scriptEl of Array.from(scripts)) {
+      expect(() => JSON.parse(scriptEl.textContent ?? "{}")).not.toThrow();
+    }
     expect(jsonLdJoined).toContain('"@type":"SportsEvent"');
     expect(jsonLdJoined).toContain('"@type":"BreadcrumbList"');
     expect(jsonLdJoined).toContain('"@type":"FAQPage"');
