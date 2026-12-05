@@ -26,10 +26,10 @@ def test_blueprint_fallback_stadiums_work_when_ml_service_missing(monkeypatch) -
     """Module imports and computes dome/missing weather cleanly without gse-ml-service."""
     real_import = builtins.__import__
 
-    def fake_import(name: str, globals=None, locals=None, fromlist=(), level: int = 0):
+    def fake_import(name: str, *args: object, **kwargs: object):
         if name == "app.weather.open_meteo_stadium_ensemble":
             raise ImportError("simulated missing gse-ml-service on Linux CI")
-        return real_import(name, globals, locals, fromlist, level)
+        return real_import(name, *args, **kwargs)
 
     monkeypatch.setattr(builtins, "__import__", fake_import)
     monkeypatch.setenv("GSE_ML_SERVICE_DIR", "/nonexistent/gse-ml-service")
