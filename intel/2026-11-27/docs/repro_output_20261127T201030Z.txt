@@ -1,0 +1,62 @@
+# repro.sh output — production probe 2026-11-27 20:10Z
+
+Deploy is live. Result: **2 of 7 findings fixed since the 19:xx audit, 5 still present.** The diff
+against the original run is itself the finding — it dates what the fleet shipped and what it did not.
+
+| id | finding | 19:xx | 20:10Z | read |
+|---|---|---|---|---|
+| S1 | both advertised packs refused | 503 | 503 | **present** (message now differs per pack: gate vs window closed) |
+| S2 | /go blind to slug | 302 any | 302 any | **present**, incl. wrong-case DRAFTKINGS |
+| S3 | unknown og page 200 + immutable 1yr | 200 | 404, 60 s | **fixed** — now honest 404, no year-long cache |
+| S4 | /api/health leaks deploy detail | leaks | leaks ingestion age | **present** |
+| S5 | no rate limit on checkout | 25/25 200 | 17x200 then 429 | **fixed** — limit lands at 18 |
+| S6 | no CORS on unlock | none | allow-origin + credentials | **fixed** |
+| S7 | image optimizer rejects /logo.svg | 400 | 400 INVALID_IMAGE_OPTIMIZE_REQUEST | **present** |
+
+Controls still correct: /admin|/cockpit|/dashboard 307 -> signin, sourcemaps 403.
+
+Raw output follows verbatim.
+
+
+== S1 both advertised slate packs are refused
+sunday-full-slate-pack -> 503 {"checkoutEnabled":false,"officialPlayCount":0,"error":"No official single-slate play cleared the five-stage Sniper gate
+thanksgiving-5game-pack -> 503 {"checkoutEnabled":false,"officialPlayCount":0,"error":"This single-slate window has kicked off or closed. Active Thanks
+season-membership -> 200 {"checkoutEnabled":true,"provider":"whop","url":"https://whop.com/checkout/plan_38ybjdK4BU88I","offerSlug":"season-membe
+
+== S2 /go is blind to the slug
+draftkings -> 302 https://www.galaxysportsedge.com/promotions?from=draftkings
+zzz-unknown -> 302 https://www.galaxysportsedge.com/promotions?from=zzz-unknown
+DRAFTKINGS -> 302 https://www.galaxysportsedge.com/promotions?from=draftkings
+
+== S3 unknown page values are 200 + cached for a year
+home         http=200 bytes=57131 cache-control: public, immutable, no-transform, max-age=31536000, public, max-age=86400
+nonsense     http=404 bytes=30 cache-control: public, max-age=60
+%2E%2E%2Fetc http=404 bytes=30 cache-control: public, max-age=60
+%3Csvg%3E    http=404 bytes=30 cache-control: public, max-age=60
+
+== S4 health discloses deployment sha and subsystem names
+{"ok":true,"status":"healthy","strict":false,"detail":"public","checks":{"database":{"status":"ok"},"ingestion":{"status":"ok","lastSuccessAt":"2026-11-27T20:07:11.613Z","ageMinutes":4}},"capabilities":[{"capabilityId":"database","status":"healthy","observedAt":"2026-11-27T20:10:46.770Z","evidence":"probe"},{"capabilityId":"ingestion","status":"healthy","observedAt":"2026-11-27T20:10:46.770Z","evi
+
+== S5 no rate limit on checkout (25 rapid posts)
+200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 200 429 429 429 429 429 429 429 429 
+
+== S6 no CORS on unlock
+HTTP/2 204 
+access-control-allow-credentials: true
+access-control-allow-headers: Content-Type, Authorization
+access-control-allow-methods: GET, OPTIONS
+access-control-allow-origin: https://www.galaxysportsedge.com
+
+== S7 image optimizer rejects even local assets
+Bad request
+
+INVALID_IMAGE_OPTIMIZE_REQUEST
+
+sfo1::7rj98-1795810251689-969cf6ad1155
+ http=400
+
+== controls that should keep passing
+/admin -> 307 https://www.galaxysportsedge.com/auth/signin?callbackUrl=%2Fadmin
+/cockpit -> 307 https://www.galaxysportsedge.com/auth/signin?callbackUrl=%2Fcockpit
+/dashboard -> 307 https://www.galaxysportsedge.com/auth/signin?callbackUrl=%2Fdashboard
+sourcemap 403
