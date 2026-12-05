@@ -64,6 +64,12 @@ const GATE_HELPERS = new Set([
 ]);
 const GATE_MODULE = "@/lib/api-entitlement";
 
+/** Pure HTTP/algorithm helper modules imported by gated routes that load zero paid data. */
+const NON_LOADER_UTILITY_MODULES = new Set([
+  "@/lib/api/no-store",
+  "@/lib/fantasy/showdown",
+]);
+
 /** Importing any of these means the page resolves the viewer's entitlements. */
 const ENTITLEMENT_RESOLVERS = new Set([
   "getViewerEntitlements",
@@ -175,7 +181,14 @@ for (const routeFile of ROUTE_FILES) {
   for (const i of imports) {
     // Only internal library values: type-only imports carry no data, and the
     // gate helpers themselves are not loaders.
-    if (i.typeOnly || !i.mod.startsWith("@/lib/") || i.mod === GATE_MODULE) continue;
+    if (
+      i.typeOnly ||
+      !i.mod.startsWith("@/lib/") ||
+      i.mod === GATE_MODULE ||
+      NON_LOADER_UTILITY_MODULES.has(i.mod)
+    ) {
+      continue;
+    }
     PAID_LOADERS.set(`${i.mod}::${i.name}`, relative(WEB_ROOT, routeFile).replace(/\\/g, "/"));
   }
 }

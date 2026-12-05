@@ -319,8 +319,14 @@ def _extract_x_api_situational_context(
         low = raw_txt.lower()
         teams = [norm_team(t) for t in (sig.get("teams_mentioned") or []) if norm_team(t)]
 
-        # 1. Verified X weather/wind updates (Fantasy4Casts & SheridanReport)
-        if "weather" in low or "rain" in low or "wind" in low or "gust" in low:
+        # 1. Verified adverse X weather/wind updates (require real adverse condition, never dry/calm text)
+        is_dry_calm = ("dry" in low or "light wind" in low or "calm" in low) and not any(
+            k in low for k in ("rain", "storm", "snow", "wet", "slick", "gust")
+        )
+        has_adverse_wx = any(
+            k in low for k in ("rain", "storm", "snow", "wet", "slick", "gust", "15+", "15-20", "20 mph")
+        )
+        if has_adverse_wx and not is_dry_calm:
             if "chicago" in low or "jaguars" in low or ("jax" in [t.lower() for t in teams] and "chi" in [t.lower() for t in teams]):
                 msg = "91-99% rain forecast with 13-20 mph winds (25 mph gusts) in Chicago"
                 weather_alerts["JAX"] = msg
@@ -1366,7 +1372,11 @@ def build_props_hit_rates(
         situational_note: str | None = None
         weapons_out = vac.get("weapons_names") or []
 
-        if side == "UNDER" and (role_expanded or vacated_boost > 0.0):
+        has_role_expansion_evidence = role_expanded or (
+            vacated_boost > 0.0
+            and (snap_delta >= 0.08 or (last_snap >= 0.35 and (bool(weapons_out) or last_val > season_avg)))
+        )
+        if side == "UNDER" and has_role_expansion_evidence:
             ev_pct = min(ev_pct, 0.0)
             conf = min(conf, 54)
             role_shift_badge = "ROLE_EXPANDED"
@@ -1465,6 +1475,9 @@ def build_props_hit_rates(
 
     for td in td_rows[:45]:
         nn = norm_name(td["name"])
+        td_tm = norm_team(td["team"])
+        if (td_tm, nn) in blocked_set:
+            continue
         plog = player_logs_by_key.get((td["team"], nn))
         if not plog:
             continue

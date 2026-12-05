@@ -311,8 +311,8 @@ def _normalize_espn_injury_status(raw_status: str) -> str:
     return str(raw_status or "").strip() or "Active"
 
 
-def _is_live_nfl_week(season: int, week: int, events: list[dict[str, Any]], *, offline: bool) -> bool:
-    """Return True only when the requested (season, week) matches ESPN's current active NFL week."""
+def _is_live_nfl_week(season: int, week: int, events: list[dict[str, Any]], *, offline: bool) -> bool | None:
+    """Return True if live active NFL week, False if confirmed historical, or None if unknown."""
     if not offline:
         try:
             cur_sb = _https_get_json("site.api.espn.com", "/apis/site/v2/sports/football/nfl/scoreboard", timeout=6)
@@ -322,7 +322,9 @@ def _is_live_nfl_week(season: int, week: int, events: list[dict[str, Any]], *, o
                 return int(cur_s) == int(season) and int(cur_w) == int(week)
         except Exception:
             pass
-    return any(str(ev.get("state") or "").lower() in {"pre", "in"} for ev in events)
+    if events:
+        return any(str(ev.get("state") or "").lower() in {"pre", "in"} for ev in events)
+    return None
 
 
 def _is_newer_iso_ts(cand_ts: str, existing_ts: str) -> bool:
@@ -340,15 +342,15 @@ def _is_newer_iso_ts(cand_ts: str, existing_ts: str) -> bool:
 def fetch_espn_league_injuries_and_notes(
     *,
     offline: bool = False,
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]], set[tuple[str, str]], bool]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[tuple[str, str], str], bool]:
     """Fetch league-wide ESPN injuries endpoint (never capped at 5/team like summary?event=).
 
-    Returns (non_active_injuries, active_role_notes, active_cleared_keys, league_fetch_ok) so
-    Active players with beat comments or activations are handled safely without silently treating
-    network failures as complete empty feeds.
+    Returns (non_active_injuries, active_role_notes, active_cleared_ts, league_fetch_ok) so
+    Active players with beat comments or activations are handled safely with timestamp comparison
+    without silently treating network failures as complete empty feeds.
     """
     if offline:
-        return [], [], set(), False
+        return [], [], {}, False
 
     payload: dict[str, Any] = {}
     last_exc: Exception | None = None
@@ -364,11 +366,11 @@ def fetch_espn_league_injuries_and_notes(
 
     if last_exc is not None:
         print(f"[WARN] League ESPN injuries fetch failed: {last_exc}", file=sys.stderr)
-        return [], [], set(), False
+        return [], [], {}, False
 
     non_active: list[dict[str, Any]] = []
     role_notes: list[dict[str, Any]] = []
-    active_cleared: set[tuple[str, str]] = set()
+    active_cleared: dict[tuple[str, str], str] = {}
     activation_terms = (
         "activated",
         "off injured reserve",
@@ -413,7 +415,9 @@ def fetch_espn_league_injuries_and_notes(
                 norm_nm = _normalize_name(nm)
                 comment_l = short_comment.lower()
                 if any(term in comment_l for term in activation_terms):
-                    active_cleared.add((tm, norm_nm))
+                    prev_ts = active_cleared.get((tm, norm_nm), "")
+                    if not prev_ts or _is_newer_iso_ts(updated_utc, prev_ts):
+                        active_cleared[(tm, norm_nm)] = updated_utc
                 if short_comment:
                     role_notes.append(
                         {
@@ -571,7 +575,14 @@ def fetch_espn_live_game_injuries(
 
     # 3. League-wide ESPN injuries endpoint ONLY for the live active week (never pollute historical builds)
     live_week_flag = _is_live_nfl_week(season, week, events, offline=offline) if is_live_week is None else is_live_week
-    if live_week_flag:
+    if live_week_flag is None:
+        if not offline and not allow_degraded:
+            raise RuntimeError(
+                "Unable to verify active NFL week; refusing to skip live league injuries without --allow-degraded."
+            )
+        if feed_status_out is not None:
+            feed_status_out["status"] = "degraded_unknown_week"
+    elif live_week_flag:
         league_non_active, league_notes, league_active_cleared, league_ok = fetch_espn_league_injuries_and_notes(
             offline=offline
         )
@@ -585,13 +596,22 @@ def fetch_espn_live_game_injuries(
         else:
             if feed_status_out is not None:
                 feed_status_out["status"] = "complete"
-            # Remove stale local fallback IR records when league feed explicitly marks player Active (unless newer game summary Out)
-            for clr_key in league_active_cleared:
+            # Remove stale local fallback IR or older game-summary Out records superseded by a newer Active clearance
+            effective_cleared: set[tuple[str, str]] = set()
+            for clr_key, clr_ts in league_active_cleared.items():
                 existing = records_by_key.get(clr_key)
-                if existing is not None and existing.get("source") == "live_context_snapshot":
+                if existing is None:
+                    effective_cleared.add(clr_key)
+                elif existing.get("source") == "live_context_snapshot":
                     records_by_key.pop(clr_key, None)
+                    effective_cleared.add(clr_key)
+                elif existing.get("source") == "espn_live_summary":
+                    existing_ts = str(existing.get("updated_utc") or "")
+                    if clr_ts and (not existing_ts or _is_newer_iso_ts(clr_ts, existing_ts)):
+                        records_by_key.pop(clr_key, None)
+                        effective_cleared.add(clr_key)
             if active_cleared_out is not None:
-                active_cleared_out.update(league_active_cleared)
+                active_cleared_out.update(effective_cleared)
             for rec in league_non_active:
                 _upsert_record(rec)
             if role_notes_out is not None and league_notes:
