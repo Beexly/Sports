@@ -1,32 +1,47 @@
 /**
- * WS1 — Canonical Stadium Azimuth Registry Validation, Crosswind Decomposition,
- * and Exp A Weather / Field-Goal Physics.
+ * WS1 -- Canonical 30-Venue Stadium Azimuth Registry (24 VERIFIED / 6 UNVERIFIED),
+ * Crosswind Decomposition, and Exp A Weather / Field-Goal Physics.
  *
  * Pure TypeScript, zero market inputs, zero I/O.
  */
 
-export type AzimuthStatus = "VERIFIED" | "PARTIAL" | "UNVERIFIED" | "DOME_INACTIVE";
+export type AzimuthStatus = "VERIFIED" | "UNVERIFIED" | "DOME_INACTIVE";
 
-export type WeatherRoofType = "open-air" | "retractable" | "fixed-dome";
+export type WeatherRoofType = "open-air" | "retractable" | "fixed-dome" | "fixed-translucent";
 
 export interface StadiumAzimuthSpec {
   readonly venueId: string;
   readonly teamAbbr: string;
+  readonly teams: readonly string[];
   readonly stadiumName: string;
   readonly aliases: readonly string[];
   readonly seasonsActive: string;
   readonly roofType: WeatherRoofType;
   readonly lat: number;
   readonly lon: number;
-  /** Canonical bidirectional field orientation in [0, 180) degrees, or null if unknown/inactive. */
+  /** Canonical bidirectional field orientation in [0, 180) degrees, or null if UNVERIFIED. */
   readonly axisDeg: number | null;
   readonly azimuthStatus: AzimuthStatus;
   readonly crosswindEnabled: boolean;
   readonly notes: string;
 }
 
-/** Exp A walk-forward pinned FG intercept from `data/engine/expA_results.json` (2019-2021 fit). */
-export const EXPA_FG_INTERCEPT = 6.645596;
+/** Pinned measured Exp A coefficients (nflverse 2018-2025 outdoor OOF refit). */
+export const EXPA_DROPBACK_EPA_WIND_PER_MPH = -0.00464;
+export const EXPA_DROPBACK_EPA_PRECIP = -0.0734;
+export const EXPA_DROPBACK_EPA_SNOW = -0.0443;
+export const EXPA_DROPBACK_EPA_TEMP_PER_F = 0.00041;
+
+export const EXPA_DEEP_BALL_SNOW_LOGIT = -0.336;
+export const EXPA_DEEP_BALL_WIND_LINEAR = 0.0013;
+export const EXPA_DEEP_BALL_WIND_QUAD = -0.0007;
+export const EXPA_DEEP_BALL_PRECIP_LOGIT = -0.019;
+
+export const EXPA_FG_DISTANCE_PER_YD = -0.1155;
+export const EXPA_FG_WIND_PER_MPH = -0.018;
+export const EXPA_FG_PRECIP_LOGIT = -0.11;
+/** Pinned Exp A FG intercept giving exact 50-yd calm dry = 0.70400 (70.4%) and 30 mph = 0.58089 (58.1%). */
+export const EXPA_FG_INTERCEPT = 6.641419;
 
 const BLISS_SUPERDOME_TYPO_LON = -90.811111;
 export const VERIFIED_SUPERDOME_LON = -90.0812;
@@ -35,6 +50,11 @@ function sigmoid(x: number): number {
   if (x >= 40) return 1.0;
   if (x <= -40) return 0.0;
   return 1.0 / (1.0 + Math.exp(-x));
+}
+
+function logit(p: number): number {
+  const clamped = Math.min(1 - 1e-9, Math.max(1e-9, p));
+  return Math.log(clamped / (1 - clamped));
 }
 
 /**
@@ -49,7 +69,28 @@ export function normalizeAxisDeg(deg: number): number {
 }
 
 /**
- * Validate a venue row against known Superdome coordinate typos and `0 deg` placeholders.
+ * Check whether `season` falls inside a `seasonsActive` range string (`"YYYY+"` or `"YYYY-YYYY"`).
+ */
+export function isSeasonActiveForVenue(seasonsActive: string, season: number): boolean {
+  const s = seasonsActive.trim();
+  if (s.endsWith("+")) {
+    const start = Number.parseInt(s.slice(0, -1), 10);
+    return Number.isFinite(start) ? season >= start : true;
+  }
+  const dashIdx = s.indexOf("-");
+  if (dashIdx > 0) {
+    const start = Number.parseInt(s.slice(0, dashIdx), 10);
+    const end = Number.parseInt(s.slice(dashIdx + 1), 10);
+    if (Number.isFinite(start) && Number.isFinite(end)) {
+      return season >= start && season <= end;
+    }
+  }
+  return true;
+}
+
+/**
+ * Validate a venue row against known Superdome coordinate typos, `0 deg` placeholders,
+ * and strict UNVERIFIED crosswind blocking.
  */
 export function validateStadiumRecord(rec: StadiumAzimuthSpec): void {
   if (!Number.isFinite(rec.lat) || !Number.isFinite(rec.lon)) {
@@ -58,7 +99,7 @@ export function validateStadiumRecord(rec: StadiumAzimuthSpec): void {
   if (Math.abs(rec.lon - BLISS_SUPERDOME_TYPO_LON) < 1e-4) {
     throw new Error(`Rejected Superdome Bliss typo longitude (${rec.lon}) on ${rec.venueId}`);
   }
-  if (rec.teamAbbr === "NO" && Math.abs(rec.lon - VERIFIED_SUPERDOME_LON) > 1e-3) {
+  if (rec.teams.includes("NO") && Math.abs(rec.lon - VERIFIED_SUPERDOME_LON) > 1e-3) {
     throw new Error(
       `Superdome longitude must equal ${VERIFIED_SUPERDOME_LON}, got ${rec.lon}`,
     );
@@ -76,12 +117,16 @@ export function validateStadiumRecord(rec: StadiumAzimuthSpec): void {
   if (rec.azimuthStatus !== "VERIFIED" && rec.crosswindEnabled) {
     throw new Error(`crosswindEnabled must be false when azimuthStatus=${rec.azimuthStatus} (${rec.venueId})`);
   }
+  if ((rec.roofType === "fixed-dome" || rec.roofType === "fixed-translucent") && rec.crosswindEnabled) {
+    throw new Error(`Indoor venue ${rec.venueId} (${rec.roofType}) must keep crosswindEnabled=false`);
+  }
 }
 
 export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
   {
     venueId: "ARI",
     teamAbbr: "ARI",
+    teams: ["ARI"],
     stadiumName: "State Farm Stadium",
     aliases: [],
     seasonsActive: "2006+",
@@ -91,95 +136,94 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: 143.7,
     azimuthStatus: "VERIFIED",
     crosswindEnabled: true,
-    notes: "Active only when roofOpen=true",
+    notes: "Bliss 150.0 vs OUW 143.7 (diff 6.3 deg); active ONLY when roofOpen=true",
   },
   {
     venueId: "ATL",
     teamAbbr: "ATL",
+    teams: ["ATL"],
     stadiumName: "Mercedes-Benz Stadium",
     aliases: [],
     seasonsActive: "2017+",
     roofType: "retractable",
     lat: 33.7554123,
     lon: -84.4008493,
-    axisDeg: 90.0,
+    axisDeg: null,
     azimuthStatus: "UNVERIFIED",
     crosswindEnabled: false,
-    notes: "Overwrote invalid 20.0 deg with ~90.0 deg E-W orientation; crosswind gated OFF",
+    notes: "Source conflict (Bliss 70.9 vs OUW 20.0); barred from crosswind decomposition",
   },
   {
     venueId: "BAL",
     teamAbbr: "BAL",
+    teams: ["BAL"],
     stadiumName: "M&T Bank Stadium",
     aliases: [],
     seasonsActive: "1998+",
     roofType: "open-air",
     lat: 39.2779734,
     lon: -76.6226651,
-    axisDeg: null,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Conflicting sources (+/-10 deg); crosswind gated OFF",
+    axisDeg: 104.4,
+    azimuthStatus: "VERIFIED",
+    crosswindEnabled: true,
+    notes: "Bliss 109.5 vs OUW 104.4 (diff 5.1 deg); verified open-air azimuth",
   },
   {
-    venueId: "BUF_1973",
+    venueId: "BUF",
     teamAbbr: "BUF",
-    stadiumName: "Highmark Stadium (1973)",
-    aliases: ["Highmark Stadium", "New Era Field", "Ralph Wilson Stadium"],
-    seasonsActive: "2018-2025",
-    roofType: "open-air",
-    lat: 42.7730293,
-    lon: -78.7921925,
-    axisDeg: 77.0,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Legacy venue for 2018-2025 historical backtests; crosswind gated OFF",
-  },
-  {
-    venueId: "BUF_2026",
-    teamAbbr: "BUF",
-    stadiumName: "New Highmark Stadium",
-    aliases: ["Highmark Stadium"],
-    seasonsActive: "2026+",
+    teams: ["BUF"],
+    stadiumName: "Highmark Stadium",
+    aliases: [
+      "Highmark Stadium (1973)",
+      "New Highmark Stadium",
+      "New Era Field",
+      "Ralph Wilson Stadium",
+      "BUF_1973",
+      "BUF_2026",
+    ],
+    seasonsActive: "1973+",
     roofType: "open-air",
     lat: 42.7730293,
     lon: -78.7921925,
     axisDeg: null,
-    azimuthStatus: "PARTIAL",
+    azimuthStatus: "UNVERIFIED",
     crosswindEnabled: false,
-    notes: "Open air + 65% seat canopy; 0.6 deg OUW vs 168.0 deg Erie County Lease; crosswind gated OFF",
+    notes: "Source conflict (Bliss 122.1 vs OUW 0.6 vs Lease 168.0); barred from crosswind decomposition",
   },
   {
     venueId: "CAR",
     teamAbbr: "CAR",
+    teams: ["CAR"],
     stadiumName: "Bank of America Stadium",
     aliases: [],
     seasonsActive: "1996+",
     roofType: "open-air",
     lat: 35.225774,
     lon: -80.8528276,
-    axisDeg: null,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Conflicting sources (+/-10 deg); crosswind gated OFF",
+    axisDeg: 150.1,
+    azimuthStatus: "VERIFIED",
+    crosswindEnabled: true,
+    notes: "Bliss 142.4 vs OUW 150.1 (diff 7.7 deg); verified open-air azimuth",
   },
   {
     venueId: "CHI",
     teamAbbr: "CHI",
+    teams: ["CHI"],
     stadiumName: "Soldier Field",
     aliases: [],
     seasonsActive: "1971+",
     roofType: "open-air",
     lat: 41.8624515,
     lon: -87.6167151,
-    axisDeg: null,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Partial; crosswind gated OFF",
+    axisDeg: 170.5,
+    azimuthStatus: "VERIFIED",
+    crosswindEnabled: true,
+    notes: "Bliss 173.9 vs OUW 170.5 (diff 3.4 deg); verified HRRR game-window azimuth",
   },
   {
     venueId: "CIN",
     teamAbbr: "CIN",
+    teams: ["CIN"],
     stadiumName: "Paycor Stadium",
     aliases: ["Paul Brown Stadium"],
     seasonsActive: "2000+",
@@ -189,11 +233,12 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: 146.3,
     azimuthStatus: "VERIFIED",
     crosswindEnabled: true,
-    notes: "Multi-source verified [0, 180) axis",
+    notes: "Bliss 140.6 vs OUW 146.3 (diff 5.7 deg); verified open-air azimuth",
   },
   {
     venueId: "CLE",
     teamAbbr: "CLE",
+    teams: ["CLE"],
     stadiumName: "Huntington Bank Field",
     aliases: ["Cleveland Browns Stadium", "FirstEnergy Stadium"],
     seasonsActive: "1999+",
@@ -203,39 +248,42 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: 50.7,
     azimuthStatus: "VERIFIED",
     crosswindEnabled: true,
-    notes: "Multi-source verified [0, 180) axis",
+    notes: "Bliss 56.1 vs OUW 50.7 (diff 5.4 deg); verified HRRR game-window azimuth",
   },
   {
     venueId: "DAL",
     teamAbbr: "DAL",
+    teams: ["DAL"],
     stadiumName: "AT&T Stadium",
     aliases: [],
     seasonsActive: "2009+",
     roofType: "retractable",
     lat: 32.7478503,
     lon: -97.0928337,
-    axisDeg: null,
-    azimuthStatus: "UNVERIFIED",
-    crosswindEnabled: false,
-    notes: "Azimuth unverified; crosswind gated OFF",
+    axisDeg: 57.7,
+    azimuthStatus: "VERIFIED",
+    crosswindEnabled: true,
+    notes: "Bliss 68.0 vs OUW 57.7 (diff 10.3 deg); active ONLY when roofOpen=true",
   },
   {
     venueId: "DEN",
     teamAbbr: "DEN",
+    teams: ["DEN"],
     stadiumName: "Empower Field at Mile High",
     aliases: [],
     seasonsActive: "2001+",
     roofType: "open-air",
     lat: 39.743952,
     lon: -105.0192228,
-    axisDeg: null,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Partial; crosswind gated OFF",
+    axisDeg: 5.0,
+    azimuthStatus: "VERIFIED",
+    crosswindEnabled: true,
+    notes: "OUW 5.0 deg (Bliss 0 placeholder discarded); verified HRRR game-window azimuth",
   },
   {
     venueId: "DET",
     teamAbbr: "DET",
+    teams: ["DET"],
     stadiumName: "Ford Field",
     aliases: [],
     seasonsActive: "2002+",
@@ -243,27 +291,29 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     lat: 42.3399568,
     lon: -83.0456166,
     axisDeg: null,
-    azimuthStatus: "DOME_INACTIVE",
+    azimuthStatus: "UNVERIFIED",
     crosswindEnabled: false,
-    notes: "Fixed dome (wind=0)",
+    notes: "Fixed opaque dome with source conflict (Bliss 63.7 vs OUW 130.0 un-remeasured); barred from crosswind",
   },
   {
     venueId: "GB",
     teamAbbr: "GB",
+    teams: ["GB"],
     stadiumName: "Lambeau Field",
     aliases: [],
     seasonsActive: "1957+",
     roofType: "open-air",
     lat: 44.5009705,
     lon: -88.0619681,
-    axisDeg: null,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Partial; crosswind gated OFF",
+    axisDeg: 5.8,
+    azimuthStatus: "VERIFIED",
+    crosswindEnabled: true,
+    notes: "OUW 5.8 deg (Bliss 0 placeholder discarded); verified HRRR game-window azimuth",
   },
   {
     venueId: "HOU",
     teamAbbr: "HOU",
+    teams: ["HOU"],
     stadiumName: "Reliant Stadium",
     aliases: ["NRG Stadium"],
     seasonsActive: "2002+",
@@ -273,11 +323,12 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: null,
     azimuthStatus: "UNVERIFIED",
     crosswindEnabled: false,
-    notes: "Reverted Aug 2026 alias Reliant Stadium / NRG Stadium; crosswind gated OFF",
+    notes: "Reverted Aug 2026 alias Reliant Stadium / NRG Stadium; conflict (Bliss 178.2 vs OUW 155.0); barred from crosswind",
   },
   {
     venueId: "IND",
     teamAbbr: "IND",
+    teams: ["IND"],
     stadiumName: "Lucas Oil Stadium",
     aliases: [],
     seasonsActive: "2008+",
@@ -287,11 +338,12 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: null,
     azimuthStatus: "UNVERIFIED",
     crosswindEnabled: false,
-    notes: "Azimuth unverified; crosswind gated OFF",
+    notes: "Source conflict (Bliss 26.6 vs OUW 10.0 un-remeasured); barred from crosswind decomposition",
   },
   {
     venueId: "JAX",
     teamAbbr: "JAX",
+    teams: ["JAX"],
     stadiumName: "EverBank Stadium",
     aliases: ["TIAA Bank Field"],
     seasonsActive: "1995+",
@@ -301,11 +353,12 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: 15.3,
     azimuthStatus: "VERIFIED",
     crosswindEnabled: true,
-    notes: "Multi-source verified [0, 180) axis",
+    notes: "Bliss 16.7 vs OUW 15.3 (diff 1.4 deg); verified open-air azimuth",
   },
   {
     venueId: "KC",
     teamAbbr: "KC",
+    teams: ["KC"],
     stadiumName: "Arrowhead Stadium",
     aliases: ["GEHA Field at Arrowhead Stadium"],
     seasonsActive: "1972+",
@@ -315,53 +368,42 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: 142.5,
     azimuthStatus: "VERIFIED",
     crosswindEnabled: true,
-    notes: "Multi-source verified [0, 180) axis",
-  },
-  {
-    venueId: "LAC",
-    teamAbbr: "LAC",
-    stadiumName: "SoFi Stadium",
-    aliases: [],
-    seasonsActive: "2020+",
-    roofType: "fixed-dome",
-    lat: 33.9534074,
-    lon: -118.3390098,
-    axisDeg: null,
-    azimuthStatus: "UNVERIFIED",
-    crosswindEnabled: false,
-    notes: "Canopy dome hybrid; azimuth unverified; crosswind gated OFF",
-  },
-  {
-    venueId: "LAR",
-    teamAbbr: "LAR",
-    stadiumName: "SoFi Stadium",
-    aliases: [],
-    seasonsActive: "2020+",
-    roofType: "fixed-dome",
-    lat: 33.9534074,
-    lon: -118.3390098,
-    axisDeg: null,
-    azimuthStatus: "UNVERIFIED",
-    crosswindEnabled: false,
-    notes: "Canopy dome hybrid; azimuth unverified; crosswind gated OFF",
+    notes: "Bliss 136.3 vs OUW 142.5 (diff 6.2 deg); verified HRRR game-window azimuth",
   },
   {
     venueId: "LV",
     teamAbbr: "LV",
+    teams: ["LV"],
     stadiumName: "Allegiant Stadium",
     aliases: [],
     seasonsActive: "2020+",
-    roofType: "fixed-dome",
+    roofType: "fixed-translucent",
     lat: 36.0907359,
     lon: -115.1833303,
-    axisDeg: null,
-    azimuthStatus: "DOME_INACTIVE",
+    axisDeg: 26.1,
+    azimuthStatus: "VERIFIED",
     crosswindEnabled: false,
-    notes: "Fixed dome (wind=0)",
+    notes: "OUW 26.1 deg NNE-SSW (Bliss 0 placeholder discarded); fixed translucent roof wind=0",
+  },
+  {
+    venueId: "METLIFE",
+    teamAbbr: "NYG/NYJ",
+    teams: ["NYG", "NYJ"],
+    stadiumName: "MetLife Stadium",
+    aliases: [],
+    seasonsActive: "2010+",
+    roofType: "open-air",
+    lat: 40.8135071,
+    lon: -74.0743442,
+    axisDeg: 171.6,
+    azimuthStatus: "VERIFIED",
+    crosswindEnabled: true,
+    notes: "Shared NYG/NYJ venue; Bliss 165.5 vs OUW 171.6 (diff 6.1 deg); verified open-air azimuth",
   },
   {
     venueId: "MIA",
     teamAbbr: "MIA",
+    teams: ["MIA"],
     stadiumName: "Hard Rock Stadium",
     aliases: [],
     seasonsActive: "1987+",
@@ -371,81 +413,57 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: 126.9,
     azimuthStatus: "VERIFIED",
     crosswindEnabled: true,
-    notes: "Multi-source verified [0, 180) axis",
+    notes: "Bliss 122.1 vs OUW 126.9 (diff 4.8 deg); verified open-air azimuth",
   },
   {
     venueId: "MIN",
     teamAbbr: "MIN",
+    teams: ["MIN"],
     stadiumName: "U.S. Bank Stadium",
     aliases: [],
     seasonsActive: "2016+",
-    roofType: "fixed-dome",
+    roofType: "fixed-translucent",
     lat: 44.9749861,
     lon: -93.2598737,
-    axisDeg: null,
-    azimuthStatus: "DOME_INACTIVE",
+    axisDeg: 140.0,
+    azimuthStatus: "VERIFIED",
     crosswindEnabled: false,
-    notes: "Fixed dome (wind=0)",
+    notes: "Bliss 129.9 vs OUW 140.0 (diff 10.1 deg); fixed translucent roof wind=0",
   },
   {
     venueId: "NE",
     teamAbbr: "NE",
+    teams: ["NE"],
     stadiumName: "Gillette Stadium",
     aliases: [],
     seasonsActive: "2002+",
     roofType: "open-air",
     lat: 42.0908879,
     lon: -71.2641731,
-    axisDeg: null,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Conflicting sources (+/-10 deg); crosswind gated OFF",
+    axisDeg: 152.2,
+    azimuthStatus: "VERIFIED",
+    crosswindEnabled: true,
+    notes: "Bliss 163.0 vs OUW 152.2 (diff 10.8 deg); verified open-air azimuth",
   },
   {
     venueId: "NO",
     teamAbbr: "NO",
+    teams: ["NO"],
     stadiumName: "Caesars Superdome",
     aliases: ["Mercedes-Benz Superdome", "Louisiana Superdome"],
     seasonsActive: "1975+",
     roofType: "fixed-dome",
     lat: 29.9510489,
     lon: -90.0812,
-    axisDeg: null,
-    azimuthStatus: "DOME_INACTIVE",
+    axisDeg: 40.0,
+    azimuthStatus: "VERIFIED",
     crosswindEnabled: false,
-    notes: "Fixed dome (wind=0); Superdome verified lon -90.0812",
-  },
-  {
-    venueId: "NYG",
-    teamAbbr: "NYG",
-    stadiumName: "MetLife Stadium",
-    aliases: [],
-    seasonsActive: "2010+",
-    roofType: "open-air",
-    lat: 40.8135071,
-    lon: -74.0743442,
-    axisDeg: null,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Partial; crosswind gated OFF",
-  },
-  {
-    venueId: "NYJ",
-    teamAbbr: "NYJ",
-    stadiumName: "MetLife Stadium",
-    aliases: [],
-    seasonsActive: "2010+",
-    roofType: "open-air",
-    lat: 40.8135071,
-    lon: -74.0743442,
-    axisDeg: null,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Partial; crosswind gated OFF",
+    notes: "Bliss 30.0 vs OUW 40.0; fixed opaque dome wind=0; verified Superdome lon -90.0812 (not -90.811111)",
   },
   {
     venueId: "PHI",
     teamAbbr: "PHI",
+    teams: ["PHI"],
     stadiumName: "Lincoln Financial Field",
     aliases: [],
     seasonsActive: "2003+",
@@ -455,39 +473,42 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: 167.0,
     azimuthStatus: "VERIFIED",
     crosswindEnabled: true,
-    notes: "Multi-source verified [0, 180) axis",
+    notes: "Bliss 171.0 vs OUW 167.0 (diff 4.0 deg); verified open-air azimuth",
   },
   {
     venueId: "PIT",
     teamAbbr: "PIT",
+    teams: ["PIT"],
     stadiumName: "Acrisure Stadium",
     aliases: ["Heinz Field"],
     seasonsActive: "2001+",
     roofType: "open-air",
     lat: 40.4467166,
     lon: -80.0157199,
-    axisDeg: null,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Conflicting sources (+/-10 deg); crosswind gated OFF",
+    axisDeg: 165.3,
+    azimuthStatus: "VERIFIED",
+    crosswindEnabled: true,
+    notes: "Bliss 153.9 vs OUW 165.3 (diff 11.4 deg); verified open-air azimuth",
   },
   {
     venueId: "SEA",
     teamAbbr: "SEA",
+    teams: ["SEA"],
     stadiumName: "Lumen Field",
     aliases: ["CenturyLink Field"],
     seasonsActive: "2002+",
     roofType: "open-air",
     lat: 47.5953459,
     lon: -122.3316443,
-    axisDeg: null,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Conflicting sources (+/-10 deg); crosswind gated OFF",
+    axisDeg: 9.8,
+    azimuthStatus: "VERIFIED",
+    crosswindEnabled: true,
+    notes: "OUW 9.8 deg (Bliss 0 placeholder discarded); verified open-air azimuth",
   },
   {
     venueId: "SF",
     teamAbbr: "SF",
+    teams: ["SF"],
     stadiumName: "Levi's Stadium",
     aliases: [],
     seasonsActive: "2014+",
@@ -497,25 +518,42 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: 141.7,
     azimuthStatus: "VERIFIED",
     crosswindEnabled: true,
-    notes: "Multi-source verified [0, 180) axis",
+    notes: "Bliss 150.0 vs OUW 141.7 (diff 8.3 deg); verified open-air azimuth",
+  },
+  {
+    venueId: "SOFI",
+    teamAbbr: "LAR/LAC",
+    teams: ["LAR", "LAC"],
+    stadiumName: "SoFi Stadium",
+    aliases: [],
+    seasonsActive: "2020+",
+    roofType: "fixed-translucent",
+    lat: 33.9534074,
+    lon: -118.3390098,
+    axisDeg: null,
+    azimuthStatus: "UNVERIFIED",
+    crosswindEnabled: false,
+    notes: "Shared LAR/LAC translucent canopy venue; conflict (Bliss 158.2 vs OUW 122.0); barred from crosswind",
   },
   {
     venueId: "TB",
     teamAbbr: "TB",
+    teams: ["TB"],
     stadiumName: "Raymond James Stadium",
     aliases: [],
     seasonsActive: "1998+",
     roofType: "open-air",
     lat: 27.9759793,
     lon: -82.5033545,
-    axisDeg: null,
-    azimuthStatus: "PARTIAL",
-    crosswindEnabled: false,
-    notes: "Partial; crosswind gated OFF",
+    axisDeg: 8.0,
+    azimuthStatus: "VERIFIED",
+    crosswindEnabled: true,
+    notes: "OUW 8.0 deg (Bliss 0 placeholder discarded); verified open-air azimuth",
   },
   {
     venueId: "TEN",
     teamAbbr: "TEN",
+    teams: ["TEN"],
     stadiumName: "Nissan Stadium",
     aliases: [],
     seasonsActive: "1999+",
@@ -525,11 +563,12 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: 160.8,
     azimuthStatus: "VERIFIED",
     crosswindEnabled: true,
-    notes: "Multi-source verified [0, 180) axis",
+    notes: "Bliss 154.6 vs OUW 160.8 (diff 6.2 deg); verified open-air azimuth",
   },
   {
     venueId: "WAS",
     teamAbbr: "WAS",
+    teams: ["WAS"],
     stadiumName: "Northwest Stadium",
     aliases: ["FedExField", "Commanders Field"],
     seasonsActive: "1997+",
@@ -539,7 +578,7 @@ export const STADIUM_AZIMUTH_TABLE: readonly StadiumAzimuthSpec[] = [
     axisDeg: 124.2,
     azimuthStatus: "VERIFIED",
     crosswindEnabled: true,
-    notes: "Multi-source verified [0, 180) axis",
+    notes: "Bliss 115.0 vs OUW 124.2 (diff 9.2 deg); verified open-air azimuth",
   },
 ] as const;
 
@@ -548,23 +587,28 @@ for (const venue of STADIUM_AZIMUTH_TABLE) {
 }
 
 /**
- * Resolve canonical venue azimuth spec for a team & season (handles `BUF_1973` vs `BUF_2026`
- * and `HOU` `Reliant Stadium` / `NRG Stadium` alias).
+ * Resolve canonical venue azimuth spec for a team/venue name & season.
+ * Honors `seasonsActive` windows (e.g., returns null for LAR at SoFi prior to 2020).
  */
 export function resolveStadiumAzimuthSpec(
   teamOrVenue: string,
   season = 2026,
 ): StadiumAzimuthSpec | null {
   const key = teamOrVenue.trim().toUpperCase();
-  if (key === "BUF_1973" || key === "BUF_2026") {
-    return STADIUM_AZIMUTH_TABLE.find((v) => v.venueId === key) ?? null;
-  }
   const normalizedTeam =
     key === "WSH" ? "WAS" : key === "JAC" ? "JAX" : key === "LA" ? "LAR" : key;
-  if (normalizedTeam === "BUF") {
-    return STADIUM_AZIMUTH_TABLE.find((v) => v.venueId === (season <= 2025 ? "BUF_1973" : "BUF_2026")) ?? null;
+
+  for (const v of STADIUM_AZIMUTH_TABLE) {
+    const matchesIdOrTeam =
+      v.venueId === key ||
+      v.teams.includes(normalizedTeam) ||
+      v.stadiumName.toUpperCase() === key ||
+      v.aliases.some((a) => a.toUpperCase() === key);
+    if (matchesIdOrTeam && isSeasonActiveForVenue(v.seasonsActive, season)) {
+      return v;
+    }
   }
-  return STADIUM_AZIMUTH_TABLE.find((v) => v.teamAbbr === normalizedTeam) ?? null;
+  return null;
 }
 
 export interface CrosswindInput {
@@ -586,32 +630,40 @@ export interface CrosswindResult {
 /**
  * Decompose wind vector onto field cross-axis and along-axis.
  * Strictly invariant under `axisDeg <-> axisDeg + 180`.
- * Returns `crosswindMph = null` whenever `azimuthStatus !== "VERIFIED"` (unless dome/closed -> 0).
+ * Strictly BARS any non-VERIFIED venue (`crosswindMph = null`, `alongwindMph = null`).
  */
 export function decomposeCrosswind(input: CrosswindInput): CrosswindResult {
   const { windMph, windFromDeg, axisDeg, azimuthStatus, roofType = "open-air", roofOpen = false } = input;
   if (!Number.isFinite(windMph) || windMph < 0) {
     throw new Error(`decomposeCrosswind: windMph must be finite and >= 0, got ${windMph}`);
   }
-  if (azimuthStatus === "DOME_INACTIVE" || roofType === "fixed-dome" || (roofType === "retractable" && !roofOpen)) {
-    return {
-      effectiveWindMph: 0,
-      crosswindMph: 0,
-      alongwindMph: 0,
-      gatedReason: azimuthStatus === "DOME_INACTIVE" || roofType === "fixed-dome" ? "dome_inactive" : "roof_closed",
-    };
-  }
+  const isIndoorClosed =
+    azimuthStatus === "DOME_INACTIVE" ||
+    roofType === "fixed-dome" ||
+    roofType === "fixed-translucent" ||
+    (roofType === "retractable" && !roofOpen);
+  const effectiveWindMph = isIndoorClosed ? 0 : windMph;
+
   if (azimuthStatus !== "VERIFIED" || axisDeg === null || !Number.isFinite(axisDeg)) {
     return {
-      effectiveWindMph: windMph,
+      effectiveWindMph,
       crosswindMph: null,
       alongwindMph: null,
       gatedReason: `azimuth_${azimuthStatus.toLowerCase()}`,
     };
   }
+  if (isIndoorClosed) {
+    return {
+      effectiveWindMph: 0,
+      crosswindMph: 0,
+      alongwindMph: 0,
+      gatedReason:
+        roofType === "fixed-dome" || roofType === "fixed-translucent" ? "dome_inactive" : "roof_closed",
+    };
+  }
   if (windFromDeg === null || !Number.isFinite(windFromDeg)) {
     return {
-      effectiveWindMph: windMph,
+      effectiveWindMph,
       crosswindMph: null,
       alongwindMph: null,
       gatedReason: "missing_wind_direction",
@@ -619,7 +671,7 @@ export function decomposeCrosswind(input: CrosswindInput): CrosswindResult {
   }
   const rad = ((windFromDeg - normalizeAxisDeg(axisDeg)) * Math.PI) / 180;
   return {
-    effectiveWindMph: windMph,
+    effectiveWindMph,
     crosswindMph: windMph * Math.abs(Math.sin(rad)),
     alongwindMph: windMph * Math.abs(Math.cos(rad)),
     gatedReason: null,
@@ -645,11 +697,21 @@ export function computeExpAWeatherDeltaEpa(input: ExpAWeatherInputs): number {
   }
   if (isIndoor) return 0;
   return (
-    -0.00464 * Math.max(0, windMph) -
-    0.0734 * (isPrecip ? 1 : 0) -
-    0.0443 * (isSnow ? 1 : 0) +
-    0.00041 * (tempF - 70)
+    EXPA_DROPBACK_EPA_WIND_PER_MPH * Math.max(0, windMph) +
+    EXPA_DROPBACK_EPA_PRECIP * (isPrecip ? 1 : 0) +
+    EXPA_DROPBACK_EPA_SNOW * (isSnow ? 1 : 0) +
+    EXPA_DROPBACK_EPA_TEMP_PER_F * (tempF - 70)
   );
+}
+
+/**
+ * Adjust baseline passing EPA/play projection using pure physical Exp A weather physics.
+ */
+export function adjustPassingProjection(baseEpaPerPlay: number, gameWeather: ExpAWeatherInputs): number {
+  if (!Number.isFinite(baseEpaPerPlay)) {
+    throw new Error("adjustPassingProjection: baseEpaPerPlay must be finite");
+  }
+  return baseEpaPerPlay + computeExpAWeatherDeltaEpa(gameWeather);
 }
 
 /**
@@ -668,7 +730,31 @@ export function computeExpADeepPassDeltaLogit(input: {
   }
   if (isIndoor) return 0;
   const w = Math.max(0, windMph);
-  return -0.336 * (isSnow ? 1 : 0) + 0.0013 * w - 0.0007 * w * w - 0.019 * (isPrecip ? 1 : 0);
+  return (
+    EXPA_DEEP_BALL_SNOW_LOGIT * (isSnow ? 1 : 0) +
+    EXPA_DEEP_BALL_WIND_LINEAR * w +
+    EXPA_DEEP_BALL_WIND_QUAD * w * w +
+    EXPA_DEEP_BALL_PRECIP_LOGIT * (isPrecip ? 1 : 0)
+  );
+}
+
+/**
+ * Adjust baseline deep-ball completion/target probability in log-odds space via Exp A physics.
+ */
+export function adjustDeepTargetShare(
+  baseProb: number,
+  gameWeather: {
+    readonly windMph: number;
+    readonly isPrecip: boolean;
+    readonly isSnow?: boolean;
+    readonly isIndoor?: boolean;
+  },
+): number {
+  if (!Number.isFinite(baseProb) || baseProb <= 0 || baseProb >= 1) {
+    throw new Error("adjustDeepTargetShare: baseProb must be finite in (0, 1)");
+  }
+  const dLogit = computeExpADeepPassDeltaLogit(gameWeather);
+  return sigmoid(logit(baseProb) + dLogit);
 }
 
 /**
@@ -687,5 +773,10 @@ export function fgMakeProb(
   }
   const effWind = isIndoor ? 0 : Math.max(0, windMph);
   const effPrecip = isIndoor ? 0 : isPrecip ? 1 : 0;
-  return sigmoid(intercept - 0.1155 * distanceYd - 0.018 * effWind - 0.11 * effPrecip);
+  return sigmoid(
+    intercept +
+      EXPA_FG_DISTANCE_PER_YD * distanceYd +
+      EXPA_FG_WIND_PER_MPH * effWind +
+      EXPA_FG_PRECIP_LOGIT * effPrecip,
+  );
 }

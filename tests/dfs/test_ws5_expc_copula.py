@@ -40,6 +40,17 @@ def test_expc_copula_8x8_spd_symmetry_and_zero_market_inputs() -> None:
 
     # Unmeasured DST/cross pairs populated strictly from empirical measurements (non-zero)
     measured = data["measured_empirical_pairs"]
-    for k in ("RB1_SameDST", "DST_OppQB", "DST_OppWR1", "DST_OppRB1", "TE1_WR1", "RB1_WR1", "WR1_SameDST"):
+    required = (
+        "RB1_SameDST",
+        "DST_OppQB",
+        "DST_OppWR1",
+        "DST_OppRB1",
+        "TE1_WR1",
+        "RB1_WR1",
+        "WR1_SameDST",
+    )
+    for k in required:
         assert k in measured
-        assert math.isfinite(float(measured[k]))
+        val = float(measured[k])
+        assert math.isfinite(val)
+        assert abs(val) > 0.01, f"Expected meaningful empirical measurement for {k}, got {val}"

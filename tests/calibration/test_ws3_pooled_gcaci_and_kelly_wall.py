@@ -1,4 +1,4 @@
-"""WS3 unit tests: Pooled Normalized-GCACI, HG-CRC N_min=30 pruning, and ACI/Kelly wall."""
+"""WS3 unit tests: Pooled Normalized-GCACI, HG-CRC N_min=30 pruning, e-process gate & Kelly wall."""
 
 from __future__ import annotations
 
@@ -9,11 +9,13 @@ from pathlib import Path
 
 import pytest
 from offline_replay.pooled_gcaci import (
+    WAVE3_EXPB_EMPIRICAL_SUMMARY,
     PooledNormalizedGCACI,
     SarcCpShrinkage,
     assert_disjoint,
     assign_weather_groups,
     e_process_recalibration_gate,
+    recalibration_promotion_verdict,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -27,6 +29,7 @@ def test_assert_disjoint_and_weather_grouping() -> None:
 
     assert assign_weather_groups("dome", 25.0) == ("global",)
     assert assign_weather_groups("closed", 20.0) == ("global",)
+    assert assign_weather_groups("fixed-translucent", 22.0) == ("global",)
     assert assign_weather_groups("outdoors", 4.0) == ("global", "outdoor")
     assert assign_weather_groups("outdoors", 12.0) == ("global", "outdoor", "wind_10_14")
     assert assign_weather_groups("outdoors", 18.0) == ("global", "outdoor", "wind_15+")
@@ -53,9 +56,27 @@ def test_pooled_gcaci_hg_crc_pruning_floor_and_group_average() -> None:
     assert math.isclose(b_full.q_t, (1.50 + 1.70 + 2.20) / 3.0, rel_tol=1e-12)
 
 
-def test_e_process_recalibration_gate_and_sarc_kappa_sensitivity() -> None:
-    """Verify dual e-process gate (E >= 20 AND dBrier <= -0.0005) and SARC kappa grid."""
+def test_wave3_expb_gate_stays_bypassed_and_sarc_kappa_sensitivity() -> None:
+    """Pin Wave 3 Exp B values: Reliability 0.00128 < 0.00146 and E=0.88 -> BYPASSED."""
+    assert WAVE3_EXPB_EMPIRICAL_SUMMARY["reliability"] == 0.00128
+    assert WAVE3_EXPB_EMPIRICAL_SUMMARY["resolution"] == 0.00981
+    assert WAVE3_EXPB_EMPIRICAL_SUMMARY["gate_verdict"] == "BYPASSED"
+    assert WAVE3_EXPB_EMPIRICAL_SUMMARY["reachable_from_reliability_alone"] is False
+
+    # Measured Wave 3 Exp B replay: E = 0.88, dBrier = +0.00007 -> strictly BYPASSED
+    assert e_process_recalibration_gate(0.23986, 0.23993, 0.88) is False
+    assert recalibration_promotion_verdict(0.23986, 0.23993, 0.88) == "BYPASSED"
+    # Two consecutive failed windows (E < 1 AND dBrier >= 0) trigger removal
+    assert (
+        recalibration_promotion_verdict(
+            0.23986, 0.23993, 0.88, consecutive_failed_windows=2
+        )
+        == "REMOVE"
+    )
+
+    # PROMOTE iff E >= 20 AND dBrier <= -0.0005
     assert e_process_recalibration_gate(0.2400, 0.2394, 20.0) is True
+    assert recalibration_promotion_verdict(0.2400, 0.2394, 20.0) == "PROMOTE"
     assert e_process_recalibration_gate(0.2400, 0.2396, 50.0) is False  # dBrier too small
     assert e_process_recalibration_gate(0.2400, 0.2350, 19.9) is False  # E < 20
 
@@ -84,7 +105,12 @@ def test_aci_kelly_architectural_wall_and_eval_artifact() -> None:
     assert eval_json.is_file()
     payload = json.loads(eval_json.read_text(encoding="utf-8"))
     assert payload["zero_market_inputs"] is True
+    assert payload["weather_conditioning"] == "conditional_on_observed_game_weather"
+    assert payload["e_process_gate_checks"]["wave3_observed_E0_88_dBrier_p00007_promote"] is False
+    assert payload["e_process_gate_checks"]["wave3_observed_verdict"] == "BYPASSED"
+
     gcaci_eval = payload["disjoint_eval_2022_2025"]["pooled_normalized_gcaci"]
-    assert 0.87 <= gcaci_eval["global"]["coverage"] <= 0.93
-    assert 0.85 <= gcaci_eval["wind_10_14"]["coverage"] <= 0.95
-    assert 0.85 <= gcaci_eval["wind_15+"]["coverage"] <= 0.95
+    assert 0.89 <= gcaci_eval["global"]["coverage"] <= 0.94
+    assert 0.88 <= gcaci_eval["wind_10+"]["coverage"] <= 0.95
+    assert 0.88 <= gcaci_eval["wind_10_14"]["coverage"] <= 0.95
+    assert 0.88 <= gcaci_eval["wind_15+"]["coverage"] <= 0.95

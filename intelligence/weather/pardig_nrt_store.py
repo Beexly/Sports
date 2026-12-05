@@ -1,11 +1,11 @@
 """Google WeatherNext PARDIG-NRT (CC BY 4.0) open-access GCS reader.
 
-Targets public GCS bucket `gs://pardig_1/NRT/...` via `obstore.store.GCSStore` +
-`zarr.storage.ObjectStore` + `xarray`. Never stubbed as access-gated.
+Targets public GCS bucket `gs://pardig_1/NRT/...` and archive `gs://pardig_1/LR/` via
+`obstore.store.GCSStore` + `zarr.storage.ObjectStore` + `xarray`. Never stubbed as access-gated.
 
 Because PARDIG-NRT runs with a 2-8 hour real-time lag, this module enforces a hard
 `PardigLeakageError` assertion preventing PARDIG-NRT from ever entering pre-kickoff
-forecast pipelines.
+forecast pipelines or reading run stamps/timestamps later than `as_of_utc`.
 """
 
 from __future__ import annotations
@@ -18,17 +18,24 @@ from typing import Any
 PARDIG_BUCKET = "pardig_1"
 PARDIG_BACKTEST_PREFIX = "NRT/zarr_rechunked_as_timeseries/2016_to_2025/predictions.zarr"
 PARDIG_BACKTEST_URI = f"gs://{PARDIG_BUCKET}/{PARDIG_BACKTEST_PREFIX}"
+PARDIG_LR_ARCHIVE_URI = f"gs://{PARDIG_BUCKET}/LR/"
 _RUN_STAMP_RE = re.compile(r"^\d{8}T\d{6}$")
 
 
 class PardigLeakageError(RuntimeError):
-    """Raised if PARDIG-NRT is requested in a pre-kickoff forecast context."""
+    """Raised if PARDIG-NRT is requested in a pre-kickoff or future-cutoff context."""
+
+
+def parse_pardig_run_stamp_utc(run_stamp: str) -> datetime:
+    """Parse a `YYYYMMDDTHHMMSS` PARDIG NRT run stamp as an aware UTC datetime."""
+    if not _RUN_STAMP_RE.match(run_stamp):
+        raise ValueError(f"Expected run_stamp YYYYMMDDTHHMMSS, got {run_stamp!r}")
+    return datetime.strptime(run_stamp, "%Y%m%dT%H%M%S").replace(tzinfo=UTC)
 
 
 def pardig_live_nrt_prefix(run_stamp: str) -> str:
     """Build the 2026+ PARDIG NRT Zarr object prefix for a `YYYYMMDDTHHMMSS` timestamp."""
-    if not _RUN_STAMP_RE.match(run_stamp):
-        raise ValueError(f"Expected run_stamp YYYYMMDDTHHMMSS, got {run_stamp!r}")
+    parse_pardig_run_stamp_utc(run_stamp)
     return f"NRT/zarr/2026_to_present/{run_stamp}/predictions.zarr"
 
 
@@ -56,8 +63,9 @@ def assert_pardig_post_game_only(
     pipeline_mode: str,
     kickoff_utc: datetime | None,
     as_of_utc: datetime | None,
-) -> None:
-    """Hard wall preventing 2-8 hr lagged PARDIG-NRT from entering pre-kickoff forecasts."""
+    run_stamp: str | None = None,
+) -> datetime:
+    """Hard wall preventing lagged/future PARDIG-NRT data from leaking into forecasts."""
     if pipeline_mode == "pre_kickoff":
         raise PardigLeakageError(
             "PARDIG-NRT (2-8 hr lag) is strictly prohibited in pre_kickoff forecast pipelines."
@@ -71,8 +79,16 @@ def assert_pardig_post_game_only(
     a_utc = as_of_utc if as_of_utc.tzinfo else as_of_utc.replace(tzinfo=UTC)
     if a_utc < k_utc + timedelta(hours=2):
         raise PardigLeakageError(
-            f"PARDIG-NRT requires as_of_utc >= kickoff_utc + 2h (as_of={a_utc.isoformat()}, kickoff={k_utc.isoformat()})."
+            "PARDIG-NRT requires as_of_utc >= kickoff_utc + 2h "
+            f"(as_of={a_utc.isoformat()}, kickoff={k_utc.isoformat()})."
         )
+    if run_stamp is not None:
+        run_utc = parse_pardig_run_stamp_utc(run_stamp)
+        if run_utc > a_utc:
+            raise PardigLeakageError(
+                f"PARDIG-NRT run_stamp {run_utc.isoformat()} exceeds as_of_utc {a_utc.isoformat()}."
+            )
+    return a_utc
 
 
 def open_pardig_nrt_dataset(
@@ -85,11 +101,12 @@ def open_pardig_nrt_dataset(
     zarr_storage_mod: Any | None = None,
     xarray_mod: Any | None = None,
 ) -> Any:
-    """Open public Google WeatherNext PARDIG-NRT Zarr via GCSStore + ObjectStore + xarray."""
-    assert_pardig_post_game_only(
+    """Open public Google WeatherNext PARDIG-NRT Zarr clipped at `as_of_utc`."""
+    a_utc = assert_pardig_post_game_only(
         pipeline_mode=pipeline_mode,
         kickoff_utc=kickoff_utc,
         as_of_utc=as_of_utc,
+        run_stamp=run_stamp,
     )
     prefix = PARDIG_BACKTEST_PREFIX if run_stamp is None else pardig_live_nrt_prefix(run_stamp)
 
@@ -102,4 +119,9 @@ def open_pardig_nrt_dataset(
 
     gcs = obstore_mod.GCSStore(bucket=PARDIG_BUCKET, prefix=prefix, skip_signature=True)
     zstore = zarr_storage_mod.ObjectStore(gcs)
-    return xarray_mod.open_zarr(zstore, consolidated=True)
+    ds = xarray_mod.open_zarr(zstore, consolidated=True)
+    # Restrict opened Zarr dataset to <= as_of_utc when a time coordinate is exposed
+    coords = getattr(ds, "coords", None)
+    if coords is not None and "time" in coords and hasattr(ds, "sel"):
+        ds = ds.sel(time=slice(None, a_utc.replace(tzinfo=None)))
+    return ds

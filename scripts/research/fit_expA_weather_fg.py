@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from pathlib import Path
 from typing import Any
 
@@ -17,7 +18,7 @@ import polars as pl
 from scipy.optimize import minimize_scalar
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PBP_DIR = Path(r"C:\workspace\gse-lab-20260919\data")
+PBP_DIR = Path(os.environ.get("GSE_LAB_DATA_DIR", r"C:\workspace\gse-lab-20260919\data"))
 OUT_PATH = REPO_ROOT / "data" / "engine" / "expA_results.json"
 
 SELECTION_SEASONS = [2019, 2020, 2021]
@@ -155,9 +156,15 @@ def main() -> None:
         "selection_seasons": SELECTION_SEASONS,
         "eval_seasons": EVAL_SEASONS,
         "formulas": {
-            "delta_epa_wx": "-0.00464 * W_mph - 0.0734 * I_precip - 0.0443 * I_snow + 0.00041 * (T_F - 70)",
-            "delta_logit_deep": "-0.336 * I_snow + 0.0013 * W_mph - 0.0007 * W_mph^2 - 0.019 * I_precip",
-            "fg_make_prob": "sigmoid(intercept - 0.1155 * d_yd - 0.0180 * W_mph - 0.110 * I_precip)",
+            "delta_epa_wx": (
+                "-0.00464 * W_mph - 0.0734 * I_precip - 0.0443 * I_snow + 0.00041 * (T_F - 70)"
+            ),
+            "delta_logit_deep": (
+                "-0.336 * I_snow + 0.0013 * W_mph - 0.0007 * W_mph^2 - 0.019 * I_precip"
+            ),
+            "fg_make_prob": (
+                "sigmoid(intercept - 0.1155 * d_yd - 0.0180 * W_mph - 0.110 * I_precip)"
+            ),
         },
         "fg_model": {
             "intercept": round(intercept_sel, 6),
@@ -184,7 +191,7 @@ def main() -> None:
 
     if not math.isclose(p_50_calm_dry, 0.704, abs_tol=0.01):
         raise RuntimeError(
-            f"Golden 50-yd calm dry FG check failed: got {p_50_calm_dry:.4f}, expected 0.704 +/- 0.01"
+            f"Golden 50-yd calm dry FG check failed: got {p_50_calm_dry:.4f}, expected 0.704"
         )
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)

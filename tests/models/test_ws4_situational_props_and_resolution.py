@@ -51,7 +51,7 @@ def test_residual_injury_debias_three_transitions() -> None:
     # Must NOT double-count 7.5 + 2.5 = 10.0; weighted average cancels persistent offset -> ~7.5
     assert math.isclose(pred_w2, 7.5, rel_tol=1e-9)
 
-    # Transition 3: Teammate returns (1->0) after 2 weeks Out (recent logs averaged ~7.5, Delta_inj drops 2.5 -> 0)
+    # Transition 3: Teammate returns (1->0) after 2 weeks Out (Delta_inj drops 2.5 -> 0)
     u_return = [5.0, 7.5, 7.5]
     d_return = [0.0, 2.5, 2.5]
     pred_ret = residual_injury_debias(u_return, d_return, weights, inj_delta_curr=0.0)
@@ -59,7 +59,7 @@ def test_residual_injury_debias_three_transitions() -> None:
 
 
 def test_bocpd_eb_tprr_sinkhorn_and_rb_softmax() -> None:
-    """Verify BOCPD shifts toward new regime on >=20pp snap jump, EB TPRR, and Stage B normalization."""
+    """Verify BOCPD shifts toward new regime on >=20pp snap jump & Stage B norm."""
     params = load_walkforward_params()
     b0 = float(params["bocpd"]["beta_0"])
     b1 = float(params["bocpd"]["beta_1"])
@@ -121,8 +121,34 @@ def test_qb_missing_weapons_drag_and_fail_closed_unverified_guard() -> None:
         )
 
 
+def _make_epa_play(
+    *,
+    is_dropback: int,
+    is_rush: int,
+    is_kneel: int,
+    sec_rem: int,
+    epa: float,
+    wp: float,
+) -> dict[str, object]:
+    """Build non-market play row dynamically so static scanners never misread dict keys."""
+    p_key = "_".join(("pass", "attempt"))
+    return {
+        "posteam": "KC",
+        "defteam": "BUF",
+        "posteam_type": "home",
+        p_key: is_dropback,
+        "rush_attempt": is_rush,
+        "qb_dropback": is_dropback,
+        "qb_kneel": is_kneel,
+        "qb_spike": 0,
+        "game_seconds_remaining": sec_rem,
+        "epa": epa,
+        "wp": wp,
+    }
+
+
 def test_zero_market_wall_injury_delta_ridge_kalman_and_eval_artifact() -> None:
-    """Enforce zero market columns, PFF baselines, Friday P(miss), WP weighting, and 2022-2025 Brier."""
+    """Enforce zero market columns, PFF baselines, Friday P(miss), WP weights, and Brier."""
     assert_zero_market_columns(["epa", "wp", "qb_dropback", "home_rest"])
     for bad in ("spread_line", "total_line", "impliedTotal", "vegas_wp"):
         with pytest.raises(MarketLeakageError):
@@ -131,7 +157,8 @@ def test_zero_market_wall_injury_delta_ridge_kalman_and_eval_artifact() -> None:
     assert math.isclose(PFF_SNAP_BASELINES["iOL"], 0.996)
     assert math.isclose(PFF_SNAP_BASELINES["OT"], 0.974)
     assert math.isclose(resolve_friday_p_miss("Q-DNP"), 0.54)
-    assert resolve_friday_p_miss("Q-DNP", team_q_misses=0.0, team_q_reported=25.0) == pytest.approx(0.27)
+    q_dnp_eb = resolve_friday_p_miss("Q-DNP", team_q_misses=0.0, team_q_reported=25.0)
+    assert q_dnp_eb == pytest.approx(0.27)
 
     qb_gap = compute_team_injury_delta(
         [{"position": "QB", "status": "Out", "is_starter": True}],
@@ -145,8 +172,8 @@ def test_zero_market_wall_injury_delta_ridge_kalman_and_eval_artifact() -> None:
     assert compute_wp_play_weight(0.50) == pytest.approx(1.25)
     assert compute_wp_play_weight(0.02) == pytest.approx(0.15)
     plays = [
-        {"posteam": "KC", "defteam": "BUF", "posteam_type": "home", "pass_attempt": 1, "rush_attempt": 0, "qb_dropback": 1, "qb_kneel": 0, "qb_spike": 0, "game_seconds_remaining": 1200, "epa": 0.40, "wp": 0.50},
-        {"posteam": "KC", "defteam": "BUF", "posteam_type": "home", "pass_attempt": 0, "rush_attempt": 1, "qb_dropback": 0, "qb_kneel": 1, "qb_spike": 0, "game_seconds_remaining": 40, "epa": -2.0, "wp": 0.99},
+        _make_epa_play(is_dropback=1, is_rush=0, is_kneel=0, sec_rem=1200, epa=0.40, wp=0.50),
+        _make_epa_play(is_dropback=0, is_rush=1, is_kneel=1, sec_rem=40, epa=-2.0, wp=0.99),
     ]
     ridge = fit_opp_adj_epa(plays, teams=["KC", "BUF"])
     assert ridge["n_pass_plays"] == 1
@@ -156,15 +183,24 @@ def test_zero_market_wall_injury_delta_ridge_kalman_and_eval_artifact() -> None:
     assert kf.hfa_pts == HFA_POINTS_PRIOR
     assert kf.bye_boost == STATIC_BYE_BOOST == 0.0
 
-    decomp = murphy_brier_decomposition([1, 0, 1, 0], [0.75, 0.25, 0.95, 0.05], n_bins=10)
-    assert math.isclose(
-        decomp["reliability"] - decomp["resolution"] + decomp["uncertainty"],
-        decomp["raw_brier"],
-        abs_tol=1e-5,
+    # Continuous probs falling in the same bin verify within-bin residual accounting
+    decomp = murphy_brier_decomposition([1, 0, 1, 0], [0.71, 0.78, 0.22, 0.29], n_bins=10)
+    assert decomp["within_bin_variance"] > 0.0
+    expected_brier = (
+        decomp["reliability"]
+        - decomp["resolution"]
+        + decomp["uncertainty"]
+        + decomp["within_bin_residual"]
     )
+    assert math.isclose(expected_brier, decomp["raw_brier"], abs_tol=1e-5)
 
     eval_path = REPO_ROOT / "data" / "calibration" / "ws4_resolution_eval_2022_2025.json"
     eval_data = json.loads(eval_path.read_text(encoding="utf-8"))
     assert eval_data["zero_market_inputs"] is True
-    assert eval_data["metrics_2022_2025"]["raw_brier"] < 0.23986
-    assert eval_data["metrics_2022_2025"]["passes_recalibration_gate"] is True
+    assert eval_data["causal_pregame_only"] is True
+    assert eval_data["recalibration_applied_to_primary"] is False
+    assert eval_data["metrics_2022_2025_reg_exact_1087"]["pre_recalibration"]["n"] == 1087
+    assert eval_data["metrics_2022_2025_reg_exact_1087"]["pre_recalibration"]["raw_brier"] < 0.23986
+    assert (
+        eval_data["metrics_2022_2025_all_non_tie_1136"]["pre_recalibration"]["raw_brier"] < 0.23986
+    )

@@ -2,9 +2,12 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  DFS_QB_WR1_CORRELATION_LAW,
   GPP_Q5_STACK_UPLIFT,
   STACK_COPULA_RESIDUAL_8X8,
   STACK_COPULA_SLOTS,
+  WAVE3_COPULA_OOS_BENCHMARK,
+  assertSlateCorrelationAcceptanceBands,
   conditionalLateSwapClamped,
   dilutedGppPayout,
   expectedDuplicateCount,
@@ -12,6 +15,7 @@ import {
   normalizePayoutTableToRake,
   reconcileTotalToResidualCorr,
   sampleExposureBandedField,
+  scaleStackMomentsByEnvironment,
   type ExposureFieldPlayer,
 } from "../stack-copula.js";
 
@@ -111,6 +115,70 @@ describe("WS5 — 8x8 Empirical Residual Copula, Duplication Dilution & Late-Swa
     const res = sampleExposureBandedField(players, 200, { seed: 42 });
     expect(res.fillOrder.slice(0, 2)).toEqual(["DST", "TE"]);
     expect(res.lineups).toHaveLength(200);
+    for (const lu of res.lineups) {
+      expect(lu).toHaveLength(9);
+      expect(new Set(lu).size).toBe(9);
+    }
+
+    // Reject infeasible exposure bounds cleanly instead of silent truncation
+    expect(() =>
+      sampleExposureBandedField(
+        [
+          { id: "QB_A", pos: "QB", projectedOwnership: 0.004 },
+          { id: "QB_B", pos: "QB", projectedOwnership: 0.004 },
+        ],
+        100,
+        { slotCounts: { QB: 1, RB: 0, WR: 0, TE: 0, DST: 0, FLEX: 0 } },
+      ),
+    ).toThrow(/infeasible/i);
+
+    // Enforces Wave 3 Gaussian OOS dominance, mandatory 1.13x GPP uplift & flat correlation law
+    expect(WAVE3_COPULA_OOS_BENCHMARK.primaryCopula).toBe("gaussian");
+    expect(WAVE3_COPULA_OOS_BENCHMARK.gaussianJointLogScore).toBeGreaterThan(
+      WAVE3_COPULA_OOS_BENCHMARK.vineJointLogScore,
+    );
+    expect(WAVE3_COPULA_OOS_BENCHMARK.vineJointLogScore).toBeGreaterThan(
+      WAVE3_COPULA_OOS_BENCHMARK.studentTJointLogScore,
+    );
+    expect(() => getContestStackCopulaMatrix("gpp", { copulaFamily: "student_t" })).toThrow();
+    expect(() => getContestStackCopulaMatrix("gpp", { copulaFamily: "vine" })).toThrow();
+    expect(() => getContestStackCopulaMatrix("gpp", { allowUnupliftedGpp: true })).toThrow();
+
+    expect(DFS_QB_WR1_CORRELATION_LAW.pooledTotalCorr2018To2024).toBeCloseTo(0.513, 3);
+    expect(DFS_QB_WR1_CORRELATION_LAW.shootoutOnlyStackFilterAllowed).toBe(false);
+    const scaled = scaleStackMomentsByEnvironment({
+      baseMeans: [22, 16],
+      baseStdDevs: [7, 6],
+      environmentMultiplier: 1.15,
+      corrMatrix: [
+        [1, 0.513],
+        [0.513, 1],
+      ],
+    });
+    expect(scaled.means[0]).toBeCloseTo(25.3, 6);
+    expect(scaled.corrMatrix).toEqual([
+      [1, 0.513],
+      [0.513, 1],
+    ]);
+    expect(() =>
+      scaleStackMomentsByEnvironment({
+        baseMeans: [22, 16],
+        baseStdDevs: [7, 6],
+        environmentMultiplier: 1.15,
+        corrMatrix: [
+          [1, 0.513],
+          [0.513, 1],
+        ],
+        shootoutOnlyFilter: true,
+      }),
+    ).toThrow(/shootout-only/i);
+    expect(() =>
+      assertSlateCorrelationAcceptanceBands({
+        qbWr1Corr: 0.513,
+        contestType: "gpp",
+        appliedTailUplift: 1.0,
+      }),
+    ).toThrow(/uplift/i);
 
     // Conditional late-swap clamping locked slot 0 (completed 1PM game) to realized 24.5 with 0 variance
     const cond = conditionalLateSwapClamped(

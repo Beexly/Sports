@@ -1,4 +1,4 @@
-"""WS4 — Resolution-First Non-Market NFL Model & Injury Delta Primitives.
+"""WS4 -- Resolution-First Non-Market NFL Model & Injury Delta Primitives.
 
 Strict Hard Doctrine: ZERO sportsbook/market inputs (no spreads, totals,
 implied totals, closing lines, or vegas_wp/vegas_wpa) may ever enter model
@@ -100,7 +100,7 @@ def resolve_friday_p_miss(
 ) -> float:
     """Map injury/Friday practice designation to P(miss) with team-honesty EB shrinkage k=25."""
     tag = str(status_tag or "Q-NA").strip().upper()
-    if tag in {"OUT", "O", "IR", "PUP", "SUSP", "SUSPENDED"}:
+    if tag in {"OUT", "O", "IR", "INA", "RES", "PUP", "NFI", "SUS", "SUSP", "SUSPENDED"}:
         return FRIDAY_P_MISS["OUT"]
     if tag in {"DOUBTFUL", "D"}:
         return FRIDAY_P_MISS["DOUBTFUL"]
@@ -148,9 +148,9 @@ def compute_team_injury_delta(
             backup_eb = QB_REPLACEMENT_PRIOR_EPA_DB
         else:
             n = max(0.0, float(qb_backup_dropbacks))
-            backup_eb = (n * float(qb_backup_epa_db) + QB_EB_DROPBACK_STRENGTH * QB_REPLACEMENT_PRIOR_EPA_DB) / (
-                n + QB_EB_DROPBACK_STRENGTH
-            )
+            backup_eb = (
+                n * float(qb_backup_epa_db) + QB_EB_DROPBACK_STRENGTH * QB_REPLACEMENT_PRIOR_EPA_DB
+            ) / (n + QB_EB_DROPBACK_STRENGTH)
         qb_epa_gap = qb_p_miss * (backup_eb - starter)
 
     return {
@@ -185,7 +185,7 @@ def _fit_ridge_two_sided(
     if len(y_epa) == 0 or n_teams == 0:
         return {t: 0.0 for t in teams}, {t: 0.0 for t in teams}, 0.0
 
-    # Design columns: [0..n_teams-1] = offense EPA, [n_teams..2*n_teams-1] = defense allowed EPA, [2*n_teams] = HFA
+    # Design: [0..T-1] offense EPA, [T..2T-1] defense allowed EPA, [2T] HFA intercept
     dim = 2 * n_teams + 1
     x_mat = np.zeros((len(y_epa), dim), dtype=np.float64)
     rows = np.arange(len(y_epa))
@@ -199,7 +199,7 @@ def _fit_ridge_two_sided(
 
     gram = xw.T @ xw
     reg = np.eye(dim, dtype=np.float64) * float(ridge_alpha)
-    reg[-1, -1] = 1.0  # tiny regularization on home-field intercept
+    reg[-1, -1] = 1.0
     beta = np.linalg.solve(gram + reg, xw.T @ yw)
 
     off_raw = beta[:n_teams] - np.mean(beta[:n_teams])
@@ -236,7 +236,11 @@ def fit_opp_adj_epa(
         def_t = str(p.get("defteam") or "")
         if pos_t not in team_to_idx or def_t not in team_to_idx:
             continue
-        sec_rem = float(p.get("game_seconds_remaining") if p.get("game_seconds_remaining") is not None else 999.0)
+        sec_rem = float(
+            p.get("game_seconds_remaining")
+            if p.get("game_seconds_remaining") is not None
+            else 999.0
+        )
         is_kneel = int(p.get("qb_kneel") or 0) == 1
         is_spike = int(p.get("qb_spike") or 0) == 1
         if sec_rem <= 120.0 and (is_kneel or is_spike):
@@ -320,7 +324,7 @@ class KalmanTeamStateSpace:
         short_week_road_penalty: float = 0.65,
         wc_night_weight: float = 0.0,
     ) -> None:
-        """Initialize state-space noise covariances and contextual offsets (zero static bye boost)."""
+        """Initialize state-space noise covariances and contextual offsets (0 static bye boost)."""
         self.q_process = float(q_process)
         self.r_obs = float(r_obs)
         self.season_carryover = float(season_carryover)
@@ -360,16 +364,15 @@ class KalmanTeamStateSpace:
         hs = self._get(home_team)
         as_ = self._get(away_team)
 
-        # Positive off = good offense; negative def = stingy defense allowing fewer EPA/play
         pass_diff = (hs.pass_off + as_.pass_def) - (as_.pass_off + hs.pass_def)
         rush_diff = (hs.rush_off + as_.rush_def) - (as_.rush_off + hs.rush_def)
-        # Convert EPA/play differential to points (~56 plays/game, ~60% pass / ~40% rush blend)
         epa_pts_diff = 34.0 * pass_diff + 22.0 * rush_diff
 
         hfa = 0.0 if is_neutral_site else self.hfa_pts
-        short_week_road = self.short_week_road_penalty if (away_rest <= 5 and not is_neutral_site) else 0.0
+        short_week_road = (
+            self.short_week_road_penalty if (away_rest <= 5 and not is_neutral_site) else 0.0
+        )
         wc_night_adj = self.wc_night_weight if west_coast_night_away else 0.0
-        # Explicitly zero static post-2011 bye boost
         _ = (home_rest, self.bye_boost)
 
         h_inj_pts = 0.0
@@ -385,7 +388,9 @@ class KalmanTeamStateSpace:
                 + 32.0 * float(away_inj_delta.get("qb_epa_db_gap", 0.0))
             )
 
-        expected_margin = epa_pts_diff + hfa + short_week_road + wc_night_adj + (h_inj_pts - a_inj_pts)
+        expected_margin = (
+            epa_pts_diff + hfa + short_week_road + wc_night_adj + (h_inj_pts - a_inj_pts)
+        )
         return {
             "expected_margin": float(expected_margin),
             "epa_pts_diff": float(epa_pts_diff),
@@ -427,7 +432,10 @@ def murphy_brier_decomposition(
     *,
     n_bins: int = 10,
 ) -> dict[str, float]:
-    """Compute exact Murphy decomposition: Brier = Reliability - Resolution + Uncertainty."""
+    """Compute exact Murphy decomposition including continuous within-bin accounting identity.
+
+    `raw_brier == reliability - resolution + uncertainty + within_bin_residual`.
+    """
     y = np.asarray(y_true, dtype=np.float64)
     p = np.clip(np.asarray(y_prob, dtype=np.float64), 1e-9, 1.0 - 1e-9)
     n = len(y)
@@ -442,22 +450,28 @@ def murphy_brier_decomposition(
     edges = np.linspace(0.0, 1.0, n_bins + 1)
     reliability = 0.0
     resolution = 0.0
+    within_bin_var = 0.0
     for b in range(n_bins):
         lo, hi = edges[b], edges[b + 1]
         mask = (p >= lo) & (p <= hi) if b == n_bins - 1 else (p >= lo) & (p < hi)
         cnt = int(np.sum(mask))
         if cnt == 0:
             continue
-        p_k = float(np.mean(p[mask]))
+        p_bin = p[mask]
+        p_k = float(np.mean(p_bin))
         o_k = float(np.mean(y[mask]))
         reliability += (cnt / float(n)) * ((p_k - o_k) ** 2)
         resolution += (cnt / float(n)) * ((o_k - y_bar) ** 2)
+        within_bin_var += float(np.sum((p_bin - p_k) ** 2)) / float(n)
 
+    within_bin_residual = raw_brier - (reliability - resolution + uncertainty)
     return {
         "n": float(n),
         "raw_brier": round(raw_brier, 6),
         "reliability": round(reliability, 6),
         "resolution": round(resolution, 6),
         "uncertainty": round(uncertainty, 6),
+        "within_bin_variance": round(within_bin_var, 6),
+        "within_bin_residual": round(within_bin_residual, 6),
         "log_loss": round(log_loss, 6),
     }

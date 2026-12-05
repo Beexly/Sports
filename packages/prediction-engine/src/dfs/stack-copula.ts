@@ -23,22 +23,52 @@ export type StackCopulaSlot = (typeof STACK_COPULA_SLOTS)[number];
 /** Verified core 6 residual correlations + locally measured 2019-2025 DST & cross pairs. */
 export const STACK_COPULA_RESIDUAL_8X8: readonly (readonly number[])[] = [
   //  QB      WR1     WR2     TE1     RB1    OppWR1    DST     OppDST
-  [1.0, 0.274, 0.236, 0.178, 0.054, 0.068, -0.1092, -0.3045], // QB
-  [0.274, 1.0, 0.02, -0.0268, -0.0239, 0.0428, -0.077, -0.1396], // WR1
-  [0.236, 0.02, 1.0, -0.0394, -0.0481, 0.0539, -0.085, -0.0891], // WR2
-  [0.178, -0.0268, -0.0394, 1.0, -0.02, 0.0397, -0.099, -0.0367], // TE1
-  [0.054, -0.0239, -0.0481, -0.02, 1.0, -0.0018, 0.0748, -0.1895], // RB1
-  [0.068, 0.0428, 0.0539, 0.0397, -0.0018, 1.0, -0.1396, -0.077], // OppWR1
-  [-0.1092, -0.077, -0.085, -0.099, 0.0748, -0.1396, 1.0, -0.1871], // DST
-  [-0.3045, -0.1396, -0.0891, -0.0367, -0.1895, -0.077, -0.1871, 1.0], // OppDST
+  [1.0, 0.274, 0.236, 0.178, 0.054, 0.068, -0.1093, -0.31], // QB
+  [0.274, 1.0, 0.02, -0.0268, -0.0239, 0.0428, -0.0775, -0.1442], // WR1
+  [0.236, 0.02, 1.0, -0.0394, -0.0481, 0.0539, -0.0819, -0.0933], // WR2
+  [0.178, -0.0268, -0.0394, 1.0, -0.02, 0.0397, -0.0966, -0.0401], // TE1
+  [0.054, -0.0239, -0.0481, -0.02, 1.0, -0.0018, 0.0728, -0.1934], // RB1
+  [0.068, 0.0428, 0.0539, 0.0397, -0.0018, 1.0, -0.1442, -0.0775], // OppWR1
+  [-0.1093, -0.0775, -0.0819, -0.0966, 0.0728, -0.1442, 1.0, -0.1347], // DST
+  [-0.31, -0.1442, -0.0933, -0.0401, -0.1934, -0.0775, -0.1347, 1.0], // OppDST
 ] as const;
 
 export const GPP_Q5_STACK_UPLIFT = 1.13;
 
+/** Measured Wave 3 Exp C out-of-sample benchmark & tournament tail-dependency law. */
+export const WAVE3_COPULA_OOS_BENCHMARK = {
+  primaryCopula: "gaussian",
+  gaussianJointLogScore: 0.1011,
+  vineJointLogScore: 0.1002,
+  studentTJointLogScore: 0.0947,
+  empiricalQbWr1UpperTailDep95: 0.2,
+  modeledUpperTailDepMax: 0.142,
+  mandatoryTournamentTailUplift: GPP_Q5_STACK_UPLIFT,
+} as const;
+
+/** Measured 2018-2024 QB-WR1 correlation law: constant across game-environment terciles. */
+export const DFS_QB_WR1_CORRELATION_LAW = {
+  pooledTotalCorr2018To2024: 0.513,
+  tercileQbWr1Corr: {
+    lowLe40: 0.432,
+    mid41To51: 0.412,
+    highGe52: 0.42,
+  },
+  environmentScalesMomentsOnly: true,
+  shootoutOnlyStackFilterAllowed: false,
+} as const;
+
 export type ContestType = "gpp" | "cash";
+export type CopulaFamily = "gaussian" | "vine" | "student_t";
+
+export interface ContestCopulaOptions {
+  readonly copulaFamily?: CopulaFamily;
+  readonly allowUnupliftedGpp?: boolean;
+}
 
 export interface ContestStackCopulaResult {
   readonly contestType: ContestType;
+  readonly copulaFamily: "gaussian";
   readonly upliftFactor: number;
   readonly matrix: number[][];
   readonly minEigenvalue: number;
@@ -64,20 +94,32 @@ function assertCholeskySpd(mat: readonly (readonly number[])[]): void {
   }
 }
 
-export const STACK_COPULA_MIN_EIGENVALUE = 0.539985;
+export const STACK_COPULA_MIN_EIGENVALUE = 0.547345;
 
 /**
- * Return SPD 8x8 residual correlation matrix, applying `1.13x` Q5 stack uplift
- * ONLY to GPP contests (never to cash games -> exact 1.0x baseline matrix).
+ * Return SPD 8x8 Gaussian residual correlation matrix, enforcing OOS Gaussian dominance
+ * (`0.1011` vs vine `0.1002` vs Student-t `0.0947`) and mandatory `1.13x` uplift on GPP.
  */
 export function getContestStackCopulaMatrix(
   contestType: ContestType,
+  opts: ContestCopulaOptions = {},
 ): ContestStackCopulaResult {
+  if (opts.copulaFamily && opts.copulaFamily !== "gaussian") {
+    throw new Error(
+      `getContestStackCopulaMatrix: ${opts.copulaFamily} is forbidden as primary; Gaussian wins OOS (${WAVE3_COPULA_OOS_BENCHMARK.gaussianJointLogScore} vs ${WAVE3_COPULA_OOS_BENCHMARK.vineJointLogScore} vine vs ${WAVE3_COPULA_OOS_BENCHMARK.studentTJointLogScore} Student-t)`,
+    );
+  }
+  if (contestType === "gpp" && opts.allowUnupliftedGpp) {
+    throw new Error(
+      "getContestStackCopulaMatrix: un-uplifted Gaussian is forbidden on GPP due to empirical 0.200 vs 0.142 upper-tail dependency gap; 1.13x uplift is mandatory",
+    );
+  }
   if (contestType === "cash") {
     const exactCash = STACK_COPULA_RESIDUAL_8X8.map((row) => [...row]);
     assertCholeskySpd(exactCash);
     return {
       contestType: "cash",
+      copulaFamily: "gaussian",
       upliftFactor: 1.0,
       matrix: exactCash,
       minEigenvalue: STACK_COPULA_MIN_EIGENVALUE,
@@ -94,10 +136,64 @@ export function getContestStackCopulaMatrix(
   assertCholeskySpd(proj.matrix);
   return {
     contestType: "gpp",
+    copulaFamily: "gaussian",
     upliftFactor: GPP_Q5_STACK_UPLIFT,
     matrix: proj.matrix,
     minEigenvalue: proj.minEigenvalue,
   };
+}
+
+/**
+ * Apply environment intensity purely to player means and standard deviations while
+ * keeping the correlation matrix strictly constant across environment terciles.
+ */
+export function scaleStackMomentsByEnvironment(params: {
+  readonly baseMeans: readonly number[];
+  readonly baseStdDevs: readonly number[];
+  readonly environmentMultiplier: number;
+  readonly corrMatrix: readonly (readonly number[])[];
+  readonly shootoutOnlyFilter?: boolean;
+}): {
+  readonly means: number[];
+  readonly stdDevs: number[];
+  readonly corrMatrix: number[][];
+} {
+  const { baseMeans, baseStdDevs, environmentMultiplier, corrMatrix, shootoutOnlyFilter } = params;
+  if (shootoutOnlyFilter) {
+    throw new Error(
+      "scaleStackMomentsByEnvironment: 'shootout-only' stack filter is forbidden; QB-WR1 correlation stays flat (0.432 / 0.412 / 0.420) across game environments",
+    );
+  }
+  if (!Number.isFinite(environmentMultiplier) || environmentMultiplier <= 0) {
+    throw new Error("scaleStackMomentsByEnvironment: environmentMultiplier must be > 0");
+  }
+  if (baseMeans.length !== baseStdDevs.length || corrMatrix.length !== baseMeans.length) {
+    throw new Error("scaleStackMomentsByEnvironment: vector and matrix dimensions must match");
+  }
+  return {
+    means: baseMeans.map((m) => m * environmentMultiplier),
+    stdDevs: baseStdDevs.map((sd) => sd * Math.sqrt(environmentMultiplier)),
+    corrMatrix: corrMatrix.map((row) => [...row]),
+  };
+}
+
+/**
+ * Validate measured slate QB-WR1 correlation & upper-tail dependency stay within acceptance bands.
+ */
+export function assertSlateCorrelationAcceptanceBands(params: {
+  readonly qbWr1Corr: number;
+  readonly contestType: ContestType;
+  readonly appliedTailUplift: number;
+}): void {
+  const { qbWr1Corr, contestType, appliedTailUplift } = params;
+  if (!Number.isFinite(qbWr1Corr) || qbWr1Corr < 0.35 || qbWr1Corr > 0.65) {
+    throw new Error(`assertSlateCorrelationAcceptanceBands: QB-WR1 corr ${qbWr1Corr} outside [0.35, 0.65]`);
+  }
+  if (contestType === "gpp" && appliedTailUplift < GPP_Q5_STACK_UPLIFT - 1e-6) {
+    throw new Error(
+      `assertSlateCorrelationAcceptanceBands: GPP requires >= ${GPP_Q5_STACK_UPLIFT}x tail uplift, got ${appliedTailUplift}`,
+    );
+  }
 }
 
 /**
@@ -201,17 +297,20 @@ export interface ExposureFieldPlayer {
   readonly projectedOwnership: number; // decimal in [0, 1]
 }
 
+export type ExposureSlotKey = ExposureFieldPlayer["pos"] | "FLEX";
+
 export interface ExposureSampleOpts {
   readonly seed?: number;
-  readonly slotCounts?: Partial<Record<ExposureFieldPlayer["pos"], number>>;
+  readonly slotCounts?: Partial<Record<ExposureSlotKey, number>>;
 }
 
-const DEFAULT_SLOT_COUNTS: Record<ExposureFieldPlayer["pos"], number> = {
+const DEFAULT_SLOT_COUNTS: Record<ExposureSlotKey, number> = {
   DST: 1,
   TE: 1,
   QB: 1,
   RB: 2,
   WR: 3,
+  FLEX: 1,
 };
 
 function mulberry32(seed: number): () => number {
@@ -224,9 +323,19 @@ function mulberry32(seed: number): () => number {
   };
 }
 
+function shuffledLineupIndices(nLineups: number, rng: () => number): number[] {
+  const order = Array.from({ length: nLineups }, (_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [order[i], order[j]] = [order[j]!, order[i]!];
+  }
+  return order;
+}
+
 /**
- * Sample an N-lineup opponent field obeying exposure bands `min(+/-2.0 pp abs, +/-15% rel)`,
- * capping sub-1% ownership strictly `< 1%`, filling scarce `DST` and `TE` slots first.
+ * Sample an N-lineup 9-slot DK Classic field obeying exposure bands
+ * `min(+/-2.0 pp abs, +/-15% rel)`, capping sub-1% ownership strictly `< 1%`,
+ * filling scarce `DST` and `TE` slots first with zero intra-lineup duplicates.
  */
 export function sampleExposureBandedField(
   players: readonly ExposureFieldPlayer[],
@@ -241,11 +350,15 @@ export function sampleExposureBandedField(
     throw new Error(`sampleExposureBandedField: nLineups must be > 0, got ${nLineups}`);
   }
   const rng = mulberry32(opts.seed ?? 20261205);
-  const slotCounts = { ...DEFAULT_SLOT_COUNTS, ...(opts.slotCounts ?? {}) };
+  const slotCounts: Record<ExposureSlotKey, number> = {
+    ...DEFAULT_SLOT_COUNTS,
+    ...(opts.slotCounts ?? {}),
+  };
   // Fill scarce positions DST and TE FIRST
   const fillOrder: readonly ExposureFieldPlayer["pos"][] = ["DST", "TE", "QB", "RB", "WR"];
 
   const lineups: string[][] = Array.from({ length: nLineups }, () => []);
+  const lineupSets: Set<string>[] = Array.from({ length: nLineups }, () => new Set<string>());
   const realizedCounts: Record<string, number> = {};
   for (const p of players) realizedCounts[p.id] = 0;
 
@@ -254,15 +367,19 @@ export function sampleExposureBandedField(
     if (kSlots <= 0) continue;
     const pool = players.filter((p) => p.pos === pos);
     if (pool.length < kSlots) {
-      throw new Error(`sampleExposureBandedField: insufficient ${pos} candidates (${pool.length} < ${kSlots})`);
+      throw new Error(
+        `sampleExposureBandedField: insufficient ${pos} candidates (${pool.length} < ${kSlots})`,
+      );
     }
 
     // Normalize projected ownership within position so expected picks match kSlots * nLineups
     const rawSum = pool.reduce((s, p) => s + Math.max(0, p.projectedOwnership), 0);
     const targets = pool.map((p) => {
-      const pScaled = rawSum > 0 ? (Math.max(0, p.projectedOwnership) / rawSum) * kSlots : kSlots / pool.length;
+      const pScaled =
+        rawSum > 0 ? (Math.max(0, p.projectedOwnership) / rawSum) * kSlots : kSlots / pool.length;
       const bandTol = Math.min(0.02, 0.15 * pScaled);
-      const rawCap = p.projectedOwnership < 0.01 ? Math.min(0.0099, pScaled + bandTol) : pScaled + bandTol;
+      const rawCap =
+        p.projectedOwnership < 0.01 ? Math.min(0.0099, pScaled + bandTol) : pScaled + bandTol;
       const minCnt = Math.max(0, Math.min(nLineups, Math.round((pScaled - bandTol) * nLineups)));
       const maxCnt = Math.max(minCnt, Math.min(nLineups, Math.floor(rawCap * nLineups)));
       const targetCnt = Math.max(minCnt, Math.min(maxCnt, Math.round(pScaled * nLineups)));
@@ -285,25 +402,130 @@ export function sampleExposureBandedField(
         }
       }
     }
+    if (diff !== 0) {
+      throw new Error(
+        `sampleExposureBandedField: infeasible exposure bounds for ${pos} (unallocated diff=${diff})`,
+      );
+    }
 
-    // Build slot-shuffled assignment ensuring distinct players within a lineup
-    const tickets: string[] = [];
+    // Round-robin assignment across shuffled lineups guarantees <=1 copy of any player per lineup
+    const order = shuffledLineupIndices(nLineups, rng);
+    let cursor = 0;
     for (let i = 0; i < targets.length; i++) {
-      for (let c = 0; c < counts[i]!; c++) tickets.push(targets[i]!.p.id);
+      const pid = targets[i]!.p.id;
+      const cnt = counts[i]!;
+      for (let step = 0; step < cnt; step++) {
+        const lIdx = order[(cursor + step) % nLineups]!;
+        lineups[lIdx]!.push(pid);
+        lineupSets[lIdx]!.add(pid);
+        realizedCounts[pid] = (realizedCounts[pid] ?? 0) + 1;
+      }
+      cursor = (cursor + cnt) % nLineups;
     }
-    for (let i = tickets.length - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1));
-      [tickets[i], tickets[j]] = [tickets[j]!, tickets[i]!];
-    }
+  }
 
-    for (let lIdx = 0; lIdx < nLineups; lIdx++) {
-      for (let sIdx = 0; sIdx < kSlots; sIdx++) {
-        const pid = tickets[lIdx * kSlots + sIdx];
-        if (pid) {
-          lineups[lIdx]!.push(pid);
-          realizedCounts[pid] = (realizedCounts[pid] ?? 0) + 1;
+  // Fill FLEX slot(s) from remaining capacity across RB | WR | TE without intra-lineup collisions
+  const kFlex = slotCounts.FLEX ?? 0;
+  if (kFlex > 0) {
+    const flexPool = players.filter((p) => p.pos === "RB" || p.pos === "WR" || p.pos === "TE");
+    const flexReqTotal = kFlex * nLineups;
+    const capacities = flexPool.map((p) => Math.max(0, nLineups - (realizedCounts[p.id] ?? 0)));
+    const totalRemCap = capacities.reduce((a, b) => a + b, 0);
+    if (totalRemCap < flexReqTotal) {
+      throw new Error(
+        `sampleExposureBandedField: insufficient remaining FLEX capacity (${totalRemCap} < ${flexReqTotal})`,
+      );
+    }
+    const flexOwnSum = flexPool.reduce(
+      (s, p, idx) => s + (capacities[idx]! > 0 ? Math.max(1e-6, p.projectedOwnership) : 0),
+      0,
+    );
+    const flexCounts = flexPool.map((p, idx) => {
+      if (capacities[idx]! === 0) return 0;
+      const share = flexOwnSum > 0 ? Math.max(1e-6, p.projectedOwnership) / flexOwnSum : 1 / flexPool.length;
+      return Math.min(capacities[idx]!, Math.round(share * flexReqTotal));
+    });
+    let fDiff = flexReqTotal - flexCounts.reduce((a, b) => a + b, 0);
+    let fGuard = 0;
+    while (fDiff !== 0 && fGuard < 10_000) {
+      fGuard += 1;
+      for (let i = 0; i < flexPool.length && fDiff !== 0; i++) {
+        if (fDiff > 0 && flexCounts[i]! < capacities[i]!) {
+          flexCounts[i]! += 1;
+          fDiff -= 1;
+        } else if (fDiff < 0 && flexCounts[i]! > 0) {
+          flexCounts[i]! -= 1;
+          fDiff += 1;
         }
       }
+    }
+    if (fDiff !== 0) {
+      throw new Error(`sampleExposureBandedField: infeasible FLEX allocation (diff=${fDiff})`);
+    }
+
+    const flexTickets: string[] = [];
+    for (let i = 0; i < flexPool.length; i++) {
+      for (let c = 0; c < flexCounts[i]!; c++) flexTickets.push(flexPool[i]!.id);
+    }
+    for (let i = flexTickets.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [flexTickets[i], flexTickets[j]] = [flexTickets[j]!, flexTickets[i]!];
+    }
+
+    for (let fSlot = 0; fSlot < kFlex; fSlot++) {
+      const slotOffset = lineups[0]!.length;
+      const assigned: string[] = new Array<string>(nLineups);
+      const deferred: number[] = [];
+      for (let lIdx = 0; lIdx < nLineups; lIdx++) {
+        const cand = flexTickets[fSlot * nLineups + lIdx]!;
+        if (!lineupSets[lIdx]!.has(cand)) {
+          assigned[lIdx] = cand;
+        } else {
+          deferred.push(lIdx);
+        }
+      }
+      // Resolve every collision against a compatible already-assigned FLEX ticket via 2-swap
+      for (const lIdx of deferred) {
+        const myCand = flexTickets[fSlot * nLineups + lIdx]!;
+        let placed = false;
+        for (let o = 0; o < nLineups; o++) {
+          const otherCand = assigned[o];
+          if (!otherCand) continue;
+          if (!lineupSets[lIdx]!.has(otherCand) && !lineupSets[o]!.has(myCand)) {
+            assigned[lIdx] = otherCand;
+            assigned[o] = myCand;
+            placed = true;
+            break;
+          }
+        }
+        if (!placed) {
+          // Fallback: scan unused eligible player not already in lineup lIdx
+          const free = flexPool.find((p) => !lineupSets[lIdx]!.has(p.id));
+          if (!free) {
+            throw new Error(`sampleExposureBandedField: unable to fill unique FLEX for lineup ${lIdx}`);
+          }
+          assigned[lIdx] = free.id;
+        }
+      }
+      for (let lIdx = 0; lIdx < nLineups; lIdx++) {
+        const pid = assigned[lIdx]!;
+        lineups[lIdx]!.splice(slotOffset, 0, pid);
+        lineupSets[lIdx]!.add(pid);
+        realizedCounts[pid] = (realizedCounts[pid] ?? 0) + 1;
+      }
+    }
+  }
+
+  const expectedLen =
+    (slotCounts.DST ?? 0) +
+    (slotCounts.TE ?? 0) +
+    (slotCounts.QB ?? 0) +
+    (slotCounts.RB ?? 0) +
+    (slotCounts.WR ?? 0) +
+    (slotCounts.FLEX ?? 0);
+  for (let i = 0; i < nLineups; i++) {
+    if (lineups[i]!.length !== expectedLen || new Set(lineups[i]!).size !== expectedLen) {
+      throw new Error(`sampleExposureBandedField: lineup ${i} violated uniqueness (${lineups[i]!.join(",")})`);
     }
   }
 

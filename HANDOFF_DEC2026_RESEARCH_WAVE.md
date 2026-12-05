@@ -89,3 +89,29 @@ gh pr create --base main --head feat/dec2026-research-sweep-implementation \
   --title "feat(research): December 2026 primary-source research wave (WS1-WS5)" \
   --body-file HANDOFF_DEC2026_RESEARCH_WAVE.md
 ```
+
+
+---
+
+## December 5, 2026 Finalization Addendum (Phases 2-4 Verification)
+
+- **Branch & PR:** `feat/dec2026-research-sweep-implementation` ([PR #1373](https://github.com/Beexly/Sports/pull/1373))
+- **Phase 1 Production Prerequisite Verified (`main`):** Additive Neon Prisma migration `20261205020000_add_ingest_cursors_dreaming_and_sorted_leaderboards` applied cleanly and live production deployment `dpl_3YFD3UWdNyxsBWTYSFDWLtGobcod` confirmed Ready on `https://www.galaxysportsedge.com`.
+- **Phase 2 (WS4 GRAPA + WS5 Copula Sync):**
+  - Replaced heuristic bet sizing in `scripts/ops/run_ws4_walkforward_eval.py` with causal empirical-GRAPA (`_grapa_lambda`: `0.85` warm prior, `clip(mu / max(1e-4, var + mu^2), 0.0, 0.90)` after 25 games).
+  - Rebuilt Week 13 `apps/web/lib/nfl-analytics/*.json` snapshots (`build_nfl_analytics_snapshots.py`).
+  - Updated `scripts/research/expC_copula.py` (`--pbp-dir`, `--roster-dir`, `--out` CLI/env overrides + exclusion of opponent non-offensive TDs `eff_pa = max(0.0, opp_pts - 6.0 * non_off_tds[(gid, opp)])` before `_dk_pa_bonus`) yielding `data/engine/expC_copula_8x8_residuals.json` (`n_team_games=3790`, `min_eig_spd=0.547345`).
+  - Synced `packages/prediction-engine/src/dfs/stack-copula.ts` with the updated 8x8 matrix (`STACK_COPULA_MIN_EIGENVALUE=0.547345`), Wave 3 out-of-sample copula benchmark (`0.1011` Gaussian vs `0.1002` vine vs `0.0947` Student-t), mandatory `1.13x` GPP tail uplift guard, flat `0.513` QB-WR1 correlation law, and 9-unique-slot `FLEX`-aware DK Classic sampler.
+- **Phase 3 (`2018-2023` Injury + `2018` PBP Backfill Refit):**
+  - Downloaded official `nflverse-data` `play_by_play_2018.csv.gz` (`18,408,874` bytes) and `injuries_2018..2023.csv` (`data/nflverse/.gitignore` updated; raw CSVs remain untracked).
+  - Strictly disjoint `2022-2025` regular-season eval (`n=1,087` vs Exp B `0.23986`): pre-backfill `raw_brier=0.231481`, `reliability=0.001891`, `resolution=0.016845`, `e_process_vs_expB=5.328` -> post-backfill (`2018` warmup + `2018-2025` injury CSVs): `raw_brier=0.231586`, `reliability=0.0013` (tighter calibration), `resolution=0.016081` (vs Exp B `0.00981`), `delta_brier_vs_expB=-0.008274`, `e_process_vs_expB=4.873`. Online recalibration remained `BYPASSED` (`post_online_recalibration=0.232966`, `e_process_post_recal_vs_pre=0.925 < 20`). Non-tie (`n=1,136`): `raw_brier=0.231616`, `reliability=0.00227`, `resolution=0.016474`.
+- **Phase 4 (Live Cloud Weather Stores & Dependency Pins):**
+  - Pinned verified Python 3.13 packages in `intelligence/weather/requirements-weather.txt` (`icechunk==2.4.1`, `obstore==0.12.1`, `zarr==3.4.2`, `pyproj==3.8.0`, `xarray==2026.7.0`).
+  - Added `scripts/smoke_test_weather_stores.py` verifying live AWS Dynamical Icechunk 2.0 reads at Paycor Stadium (`CIN`): HRRR (`2.565s` open / `1.738s` slice, `lcc_diff_m=6.38e-10`), GEFS 35-day 31-member ensemble (`1.98s` open / `1.058s` slice, ordered `p10-p90` wind bands `2.438..4.702` mph), `PardigLeakageError` enforcement, and public PARDIG-NRT Zarr v3 metadata (`HTTP 200`, `zarr_format=3`) over verified TLS.
+- **Full Wave 1 Gate Matrix (All Exit Code 0):**
+  - `python scripts/smoke_test_weather_stores.py` -> PASS
+  - `ruff check` (Wave 1 Python modules + `build_nfl_analytics_snapshots.py --ignore E501`) -> PASS
+  - `pytest` (22 passed in `0.64s`) -> PASS
+  - `vitest` (`packages/prediction-engine` 4 files / 13 tests) -> PASS
+  - `tsc --noEmit -p packages/prediction-engine/tsconfig.json` -> PASS
+  - `node scripts/trust-gate.mjs` (`5039` files scanned), `node apps/mobile/scripts/lint-rules.js` (`48` files, `0` violations), `python scripts/guardrails/connected-workflow-dossier-guard.py` -> PASS

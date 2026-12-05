@@ -217,6 +217,7 @@ def _build_snap_context(
             "prev_snap_pct": round(prior_pct, 4),
             "l4_snap_pct": round(l4_pct, 4),
             "snap_delta": round(last_pct - prior_pct, 4),
+            "weekly_pcts": [round(p, 4) for p in pcts],
             "weeks_played": wks_played,
         }
     return team_last_week, player_snaps
@@ -1212,6 +1213,19 @@ def build_props_hit_rates(
     team_vacated = _compute_team_vacated_volume(
         player_logs_by_key, blocked_set, blocked_info, team_last_week, snap_ctx
     )
+    team_ol_out: dict[str, list[dict[str, Any]]] = {}
+    seen_ol_names: set[tuple[str, str]] = set()
+    for (b_tm, b_nn), b_info in blocked_info.items():
+        b_pos = str(b_info.get("pos") or "").strip().upper()
+        canon_nm = norm_name(str(b_info.get("player") or b_nn))
+        if (
+            b_pos in {"T", "OT", "LT", "RT", "G", "LG", "RG", "C", "OL"}
+            and (b_tm, canon_nm) not in seen_ol_names
+        ):
+            seen_ol_names.add((b_tm, canon_nm))
+            st_l = str(b_info.get("status") or "").lower()
+            p_miss = 0.95 if "doubt" in st_l else (0.54 if "q" in st_l else 1.0)
+            team_ol_out.setdefault(b_tm, []).append({"slot": b_pos, "p_miss": p_miss})
 
     # Precompute Stage B EB-shrunk TPRR Sinkhorn weights & RB rush propensity softmax per team (zero market inputs)
     ws4_params = load_walkforward_params()
@@ -1380,14 +1394,17 @@ def build_props_hit_rates(
             vacated_boost = min(max(base_val * 0.35, 3.0 if col == "carries" else 18.0), new_pool * rush_share * 0.70)
 
         qb_drag = 0.0
-        if pos == "QB" and col in ("passing_yards", "passing_tds", "attempts") and vac.get("new_rec_yds", 0.0) > 0:
+        ol_out = team_ol_out.get(team, [])
+        if pos == "QB" and col in ("passing_yards", "passing_tds", "attempts") and (
+            vac.get("new_rec_yds", 0.0) > 0 or ol_out
+        ):
             team_py = max(180.0, team_pass_yds_avg.get(team, 220.0))
-            w_vac_skill = min(0.85, vac["new_rec_yds"] / team_py)
+            w_vac_skill = min(0.85, vac.get("new_rec_yds", 0.0) / team_py)
             qb_drag = float(
                 compute_qb_missing_weapons_drag(
                     vacated_skill_share=w_vac_skill,
                     lambda_sat=lambda_sat_fit,
-                    ol_out_slots=(),
+                    ol_out_slots=ol_out,
                     ol_delta_p_press_slope=ol_slope_fit,
                     allow_unverified_ol_zero=True,
                 )["pass_yds_drag_frac"]

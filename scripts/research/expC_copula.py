@@ -8,7 +8,9 @@ cross pairs ONLY with locally measured empirical values, and enforces strict SPD
 
 from __future__ import annotations
 
+import argparse
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -18,8 +20,8 @@ import polars as pl
 from intelligence.models.dec2026_resolution_nonmarket import assert_zero_market_columns
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-LAB_DATA_DIR = Path(r"C:\workspace\gse-lab-20260919\data")
-ROSTER_DIR = Path(r"C:\Users\Garrett\Sports\data\gse-dataset")
+LAB_DATA_DIR = Path(os.environ.get("GSE_LAB_DATA_DIR", r"C:\workspace\gse-lab-20260919\data"))
+ROSTER_DIR = Path(os.environ.get("GSE_DATASET_DIR", r"C:\Users\Garrett\Sports\data\gse-dataset"))
 OUT_PATH = REPO_ROOT / "data" / "engine" / "expC_copula_8x8_residuals.json"
 
 SLOTS: tuple[str, ...] = ("QB", "WR1", "WR2", "TE1", "RB1", "OppWR1", "DST", "OppDST")
@@ -65,11 +67,11 @@ PBP_COLS = [
 ]
 
 
-def load_player_positions() -> dict[str, str]:
+def load_player_positions(roster_dir: Path = ROSTER_DIR) -> dict[str, str]:
     """Build gsis_id -> position map from local 2019-2025 roster JSONLs."""
     pos_map: dict[str, str] = {}
     for s in SEASONS:
-        p = ROSTER_DIR / f"rosters-{s}.jsonl"
+        p = roster_dir / f"rosters-{s}.jsonl"
         if not p.is_file():
             continue
         with p.open("r", encoding="utf-8") as fh:
@@ -116,9 +118,13 @@ def nearest_spd_correlation(mat: np.ndarray, eig_floor: float = 1e-4) -> np.ndar
     return m
 
 
-def compute_empirical_residuals() -> dict[str, Any]:
+def compute_empirical_residuals(
+    *,
+    pbp_dir: Path = LAB_DATA_DIR,
+    roster_dir: Path = ROSTER_DIR,
+) -> dict[str, Any]:
     """Compute causal trailing-4-game standardized DK residuals and correlations (zero market)."""
-    pos_map = load_player_positions()
+    pos_map = load_player_positions(roster_dir)
     # Team-game accumulators
     game_meta: dict[str, tuple[int, int, str, str, float, float]] = {}
     player_stats: dict[tuple[str, str, str], dict[str, float]] = defaultdict(
@@ -127,9 +133,12 @@ def compute_empirical_residuals() -> dict[str, Any]:
     dst_stats: dict[tuple[str, str], dict[str, float]] = defaultdict(
         lambda: defaultdict(float)
     )  # (game_id, def_team) -> stats
+    non_off_tds: dict[tuple[str, str], float] = defaultdict(float)
 
     for s in SEASONS:
-        p = LAB_DATA_DIR / f"pbp_{s}.csv.gz"
+        p = pbp_dir / f"pbp_{s}.csv.gz"
+        if not p.is_file():
+            raise FileNotFoundError(f"Missing PBP archive: {p}")
         df = pl.read_csv(
             p,
             columns=PBP_COLS,
@@ -193,8 +202,13 @@ def compute_empirical_residuals() -> dict[str, Any]:
             ds["int"] += float(itcp)
             ds["fum_rec"] += float(fum)
             ds["safety"] += float(r.get("safety") or 0.0)
-            if str(r.get("td_team") or "") == def_t and int(r.get("touchdown") or 0) == 1:
+            td_team = str(r.get("td_team") or "")
+            is_td = int(r.get("touchdown") or 0) == 1
+            is_ret_td = int(r.get("return_touchdown") or 0) == 1
+            if td_team == def_t and is_td:
                 ds["def_td"] += 1.0
+            if is_td and td_team and (is_ret_td or td_team == def_t):
+                non_off_tds[(gid, td_team)] += 1.0
 
     # Group team-game slot DK points per (game_id, team)
     by_gt: dict[tuple[str, str], list[tuple[str, str, dict[str, float]]]] = defaultdict(list)
@@ -226,22 +240,43 @@ def compute_empirical_residuals() -> dict[str, Any]:
     team_game_slots: dict[tuple[str, str], dict[str, float]] = {}
     ordered_gt: list[tuple[int, int, str, str, str]] = []
 
-    for gid, (season, week, home, away, hs, as_) in sorted(game_meta.items(), key=lambda x: (x[1][0], x[1][1], x[0])):
+    ordered_meta = sorted(game_meta.items(), key=lambda x: (x[1][0], x[1][1], x[0]))
+    for gid, (season, week, home, away, hs, as_) in ordered_meta:
         for tm, opp, opp_pts in ((home, away, as_), (away, home, hs)):
             cands = by_gt.get((gid, tm), [])
-            qbs = sorted([c for c in cands if c[1] == "QB" or c[2].get("pass_att", 0.0) >= 8], key=lambda x: x[2].get("pass_att", 0.0), reverse=True)
-            wrs = sorted([c for c in cands if c[1] == "WR"], key=lambda x: (x[2].get("targets", 0.0), x[2].get("rec_yds", 0.0)), reverse=True)
-            tes = sorted([c for c in cands if c[1] == "TE"], key=lambda x: (x[2].get("targets", 0.0), x[2].get("rec_yds", 0.0)), reverse=True)
-            rbs = sorted([c for c in cands if c[1] == "RB"], key=lambda x: (x[2].get("rush_att", 0.0) + x[2].get("targets", 0.0), x[2].get("rush_yds", 0.0)), reverse=True)
+            qbs = sorted(
+                [c for c in cands if c[1] == "QB" or c[2].get("pass_att", 0.0) >= 8],
+                key=lambda x: x[2].get("pass_att", 0.0),
+                reverse=True,
+            )
+            wrs = sorted(
+                [c for c in cands if c[1] == "WR"],
+                key=lambda x: (x[2].get("targets", 0.0), x[2].get("rec_yds", 0.0)),
+                reverse=True,
+            )
+            tes = sorted(
+                [c for c in cands if c[1] == "TE"],
+                key=lambda x: (x[2].get("targets", 0.0), x[2].get("rec_yds", 0.0)),
+                reverse=True,
+            )
+            rbs = sorted(
+                [c for c in cands if c[1] == "RB"],
+                key=lambda x: (
+                    x[2].get("rush_att", 0.0) + x[2].get("targets", 0.0),
+                    x[2].get("rush_yds", 0.0),
+                ),
+                reverse=True,
+            )
 
             d_box = dst_stats.get((gid, tm), {})
+            eff_pa = max(0.0, opp_pts - 6.0 * non_off_tds.get((gid, opp), 0.0))
             dst_dk = (
                 d_box.get("sack", 0.0) * 1.0
                 + d_box.get("int", 0.0) * 2.0
                 + d_box.get("fum_rec", 0.0) * 2.0
                 + d_box.get("def_td", 0.0) * 6.0
                 + d_box.get("safety", 0.0) * 2.0
-                + _dk_pa_bonus(opp_pts)
+                + _dk_pa_bonus(eff_pa)
             )
             team_game_slots[(gid, tm)] = {
                 "QB": qbs[0][2]["dk_pts"] if qbs else 0.0,
@@ -296,7 +331,7 @@ def compute_empirical_residuals() -> dict[str, Any]:
     emp_corr = np.corrcoef(mat_z, rowvar=False)
     emp_corr = np.round(emp_corr, 4)
 
-    # Assemble blended matrix keeping verified core 6 values and filling ALL remaining cells strictly from emp_corr
+    # Assemble blended matrix keeping verified core 6 & filling remaining from emp_corr
     blended = emp_corr.copy()
     slot_idx = {s: i for i, s in enumerate(SLOTS)}
     for (sa, sb), val in VERIFIED_CORE_PAIRS.items():
@@ -310,12 +345,17 @@ def compute_empirical_residuals() -> dict[str, Any]:
     min_eig_before = float(np.min(np.linalg.eigvalsh(blended)))
     min_eig_after = float(np.min(np.linalg.eigvalsh(spd_corr)))
 
-    # Collect RB1-DST, DST-OppQB, DST-OppWR1/RB1, TE1-WR1, RB1-WR1/TE1, WR1-SameDST empirical values
-    me_rb1 = np.asarray([raw_resids[(g, t)]["RB1"] for _, _, g, t, o in ordered_gt if (g, t) in raw_resids and (g, o) in raw_resids])
-    op_dst = np.asarray([raw_resids[(g, o)]["DST"] for _, _, g, t, o in ordered_gt if (g, t) in raw_resids and (g, o) in raw_resids])
-    me_dst = np.asarray([raw_resids[(g, t)]["DST"] for _, _, g, t, o in ordered_gt if (g, t) in raw_resids and (g, o) in raw_resids])
-    op_qb = np.asarray([raw_resids[(g, o)]["QB"] for _, _, g, t, o in ordered_gt if (g, t) in raw_resids and (g, o) in raw_resids])
-    op_rb1 = np.asarray([raw_resids[(g, o)]["RB1"] for _, _, g, t, o in ordered_gt if (g, t) in raw_resids and (g, o) in raw_resids])
+    # Collect RB1-DST, DST-OppQB, DST-OppWR1/RB1, TE1-WR1, RB1-WR1/TE1, WR1-SameDST empirical vals
+    paired = [
+        (g, t, o)
+        for _, _, g, t, o in ordered_gt
+        if (g, t) in raw_resids and (g, o) in raw_resids
+    ]
+    me_rb1 = np.asarray([raw_resids[(g, t)]["RB1"] for g, t, _ in paired])
+    op_dst = np.asarray([raw_resids[(g, o)]["DST"] for g, _, o in paired])
+    me_dst = np.asarray([raw_resids[(g, t)]["DST"] for g, t, _ in paired])
+    op_qb = np.asarray([raw_resids[(g, o)]["QB"] for g, _, o in paired])
+    op_rb1 = np.asarray([raw_resids[(g, o)]["RB1"] for g, _, o in paired])
 
     measured_pairs = {
         "RB1_SameDST": round(float(emp_corr[slot_idx["RB1"], slot_idx["DST"]]), 4),
@@ -348,10 +388,18 @@ def compute_empirical_residuals() -> dict[str, Any]:
 
 def main() -> None:
     """Compute and persist empirical 8x8 residual copula matrix."""
-    payload = compute_empirical_residuals()
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {OUT_PATH} | n_team_games={payload['n_team_games']} | min_eig_spd={payload['min_eigenvalue_after_spd']}")
+    parser = argparse.ArgumentParser(description="Fit WS5 Exp C 8x8 residual copula")
+    parser.add_argument("--pbp-dir", type=Path, default=LAB_DATA_DIR)
+    parser.add_argument("--roster-dir", type=Path, default=ROSTER_DIR)
+    parser.add_argument("--out", type=Path, default=OUT_PATH)
+    args = parser.parse_args()
+
+    payload = compute_empirical_residuals(pbp_dir=args.pbp_dir, roster_dir=args.roster_dir)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    n_tg = payload["n_team_games"]
+    min_e = payload["min_eigenvalue_after_spd"]
+    print(f"Wrote {args.out} | n_team_games={n_tg} | min_eig_spd={min_e}")
     print("Measured DST & Cross Pairs:", json.dumps(payload["measured_empirical_pairs"]))
 
 

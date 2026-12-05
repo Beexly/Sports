@@ -207,7 +207,7 @@ def sinkhorn_target_allocation(
     *,
     n_iter: int = 20,
 ) -> list[float]:
-    """Stage B Sinkhorn allocation distributing football-only pass volume by EB TPRR & route share."""
+    """Stage B Sinkhorn allocation distributing football pass volume by EB TPRR & route share."""
     n = len(player_capacities)
     if n == 0 or total_pass_targets <= 0.0:
         return [0.0] * n
@@ -247,7 +247,9 @@ def rb_rush_propensity_softmax(
     if len(goal_line_scores) != n:
         raise ValueError("early_down_scores and goal_line_scores must have matching length")
     t = max(0.05, float(temperature))
-    combined = (0.72 * np.asarray(early_down_scores, dtype=np.float64) + 0.28 * np.asarray(goal_line_scores, dtype=np.float64)) / t
+    ed_arr = np.asarray(early_down_scores, dtype=np.float64)
+    gl_arr = np.asarray(goal_line_scores, dtype=np.float64)
+    combined = (0.72 * ed_arr + 0.28 * gl_arr) / t
     combined -= float(np.max(combined))
     ex = np.exp(combined)
     return [float(x) for x in (ex / float(np.sum(ex)))]
@@ -274,11 +276,12 @@ def compute_qb_missing_weapons_drag(
     """
     if lambda_sat is None or not math.isfinite(lambda_sat) or lambda_sat < 0.0:
         raise UnverifiedParameterError(
-            "TODO/UNVERIFIED: lambda_sat must be fit walk-forward on 2019-2021 before computing QB skill drag."
+            "TODO/UNVERIFIED: lambda_sat must be fit walk-forward on 2019-2021 "
+            "before computing QB skill drag."
         )
 
     w_vac = max(0.0, min(1.0, float(vacated_skill_share)))
-    # Anchor base WR/TE strong-link loss to empirical WAR bounds (-0.015 to -0.059 EPA/DB per starter)
+    # Anchor base WR/TE loss to empirical WAR bounds (-0.015 to -0.059 EPA/DB)
     base_skill_drag_epa = w_vac * abs(WR_WAR_EPA_DB_BOUNDS[0])
     bracket_mult = 1.0 + float(lambda_sat) * max(0.0, w_vac - 0.35)
     skill_drag_epa = min(0.11, base_skill_drag_epa * bracket_mult)
@@ -291,7 +294,8 @@ def compute_qb_missing_weapons_drag(
         if ol_delta_p_press_slope is None or not math.isfinite(float(ol_delta_p_press_slope)):
             if not allow_unverified_ol_zero:
                 raise UnverifiedParameterError(
-                    "TODO/UNVERIFIED: ol_delta_p_press_slope lacks walk-forward fit; failing closed."
+                    "TODO/UNVERIFIED: ol_delta_p_press_slope lacks walk-forward fit; "
+                    "failing closed."
                 )
             ol_status = "TODO/UNVERIFIED"
         else:
@@ -307,9 +311,10 @@ def compute_qb_missing_weapons_drag(
                 p_miss = min(1.0, max(0.0, float(slot.get("p_miss", 1.0))))
                 weighted_ol += wt * p_miss
 
-            delta_p_press = max(0.0, float(ol_delta_p_press_slope) * weighted_ol * (0.65 + 1.6 * max(0.0, float(opp_prwr))))
+            prwr_mult = 0.65 + 1.6 * max(0.0, float(opp_prwr))
+            delta_p_press = max(0.0, float(ol_delta_p_press_slope) * weighted_ol * prwr_mult)
             raw_ol_drag = delta_p_press * max(0.0, float(qb_epa_clean) - float(qb_epa_pressured))
-            # Respect OT empirical WAR envelope (-0.010 to -0.016 EPA/play per missing starter scale)
+            # Respect OT empirical WAR envelope (-0.010 to -0.016 EPA/play per missing starter)
             ol_cap = min(0.06, max(abs(OT_WAR_EPA_PLAY_BOUNDS[0]) * len(ol_out_slots), raw_ol_drag))
             ol_drag_epa = min(raw_ol_drag, ol_cap)
 
