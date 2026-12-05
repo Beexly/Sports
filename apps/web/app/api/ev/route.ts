@@ -4,6 +4,10 @@ import { NextResponse } from "next/server";
 import { db, isStubMode } from "@sports/db";
 import { isNeonSleepWindow } from "@/lib/cron/neon-sleep-window";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
+import {
+  queryTopLeaderboard,
+  upsertSortedLeaderboard,
+} from "@/lib/cache/sorted-set-leaderboard";
 
 export const dynamic = "force-dynamic";
 
@@ -1765,15 +1769,18 @@ const VALID_EV_SPORTS = new Set(["NFL", "NBA", "NHL", "CFB"]);
 
 export async function GET(request?: Request): Promise<NextResponse> {
   let requestedSport = "ALL";
+  let useSortCache = false;
   if (request?.url) {
     try {
-      const rawSport = new URL(request.url).searchParams.get("sport");
+      const parsedUrl = new URL(request.url);
+      const rawSport = parsedUrl.searchParams.get("sport");
       if (rawSport) {
         const upper = rawSport.trim().toUpperCase();
         if (VALID_EV_SPORTS.has(upper)) {
           requestedSport = upper;
         }
       }
+      useSortCache = parsedUrl.searchParams.get("sortCache") === "1";
     } catch {
       // Ignore malformed URL and default to ALL
     }
@@ -1802,6 +1809,45 @@ export async function GET(request?: Request): Promise<NextResponse> {
     requestedSport === "ALL"
       ? cleanSlips
       : cleanSlips.filter((s) => s.sport.toUpperCase() === requestedSport);
+
+  let leaderboardBackend = "skipped";
+  if (scopedEdges.length > 0) {
+    try {
+      const entries = scopedEdges.map((edge) => ({
+        memberId: edge.id,
+        score: Number((edge.ev_5flex_pct + edge.conviction_score * 0.001).toFixed(4)),
+        payload: edge,
+      }));
+      const upsertRes = await Promise.race([
+        upsertSortedLeaderboard({
+          board: "ev",
+          sport: requestedSport,
+          scope: "live",
+          entries,
+        }),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 600)),
+      ]);
+      if (upsertRes) {
+        leaderboardBackend = upsertRes.backend;
+      }
+      if (useSortCache) {
+        const cached = await Promise.race([
+          queryTopLeaderboard<EvOpportunityRow>({
+            board: "ev",
+            sport: requestedSport,
+            scope: "live",
+            limit: Math.min(200, scopedEdges.length),
+          }),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 400)),
+        ]);
+        if (cached) {
+          leaderboardBackend = cached.backend;
+        }
+      }
+    } catch {
+      leaderboardBackend = "error_skipped";
+    }
+  }
 
   const counts = {
     ...board.counts,
@@ -1836,6 +1882,7 @@ export async function GET(request?: Request): Promise<NextResponse> {
         "Cache-Control": "no-store, max-age=0",
         "X-EV-Upstream-Counts": upstreamCountsHeader,
         "X-EV-Upstream-Status": upstreamStatusHeader,
+        "X-GSE-Leaderboard-Backend": leaderboardBackend,
       },
     },
   );

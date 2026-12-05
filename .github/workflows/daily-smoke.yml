@@ -24,6 +24,11 @@ concurrency:
   group: daily-smoke
   cancel-in-progress: false
 
+env:
+  GSE_GLOBAL_KILL_SWITCH: ${{ vars.GSE_GLOBAL_KILL_SWITCH || 'false' }}
+  GSE_MAX_COST_USD: "0.0"
+  GSE_MAX_LOOP_TURNS: "20"
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -33,10 +38,33 @@ jobs:
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
+      - name: Runtime Kill-Switch & Neon Sleep Window Guard (08:30-12:30 UTC)
+        id: runtime_guard
+        shell: bash
+        run: |
+          KILL_LOWER="$(printf '%s' "${GSE_GLOBAL_KILL_SWITCH:-false}" | tr '[:upper:]' '[:lower:]')"
+          if [ "$KILL_LOWER" = "true" ] || [ "$KILL_LOWER" = "1" ] || [ "$KILL_LOWER" = "on" ]; then
+            echo "GSE_GLOBAL_KILL_SWITCH is active; skipping job cleanly."
+            echo "kill=true" >> "$GITHUB_OUTPUT"
+            echo "sleep_skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "kill=false" >> "$GITHUB_OUTPUT"
+          UTC_HM="$(date -u +%H%M)"
+          UTC_INT="$((10#$UTC_HM))"
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "Skipping DB ledger steps inside Neon sleep window (UTC=${UTC_HM}, window=0830-1230)."
+            echo "sleep_skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "sleep_skip=false" >> "$GITHUB_OUTPUT"
+
       - name: Checkout
+        if: steps.runtime_guard.outputs.kill != 'true'
         uses: actions/checkout@v4
 
       - name: Run smoke test
+        if: steps.runtime_guard.outputs.kill != 'true'
         env:
           # Required for private-repo workflow list (section 6 of smoke-prod.sh).
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -46,20 +74,20 @@ jobs:
       # neither after a bare checkout. Mirror the CI install pattern, gated on
       # the same secret so the morning smoke stays fast when it is absent.
       - name: Setup Node.js (ledger verification)
-        if: ${{ env.DATABASE_URL != '' }}
+        if: ${{ steps.runtime_guard.outputs.sleep_skip != 'true' && env.DATABASE_URL != '' }}
         uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: "npm"
 
       - name: Install dependencies (ledger verification)
-        if: ${{ env.DATABASE_URL != '' }}
+        if: ${{ steps.runtime_guard.outputs.sleep_skip != 'true' && env.DATABASE_URL != '' }}
         run: npm ci --no-audit --no-fund
 
       - name: Generate Prisma Client (ledger verification)
-        if: ${{ env.DATABASE_URL != '' }}
+        if: ${{ steps.runtime_guard.outputs.sleep_skip != 'true' && env.DATABASE_URL != '' }}
         run: npm run db:generate
 
       - name: Verify daily settlement ledger refresh when DATABASE_URL configured
-        if: ${{ env.DATABASE_URL != '' }}
+        if: ${{ steps.runtime_guard.outputs.sleep_skip != 'true' && env.DATABASE_URL != '' }}
         run: npm run verify:ledger && node -e "const d = require('./apps/web/lib/ledger/verified-ledger.json'); if (!d.generatedAt || !d.official) process.exit(1); console.log('verified-ledger OK:', d.generatedAt);"

@@ -8,6 +8,7 @@ import {
   isNeonSleepWindow,
   shouldEnforceNeonSleepWindow,
 } from "@/lib/cron/neon-sleep-window";
+import { upsertSortedLeaderboard } from "@/lib/cache/sorted-set-leaderboard";
 
 export const dynamic = "force-dynamic";
 
@@ -1059,5 +1060,42 @@ export async function buildNbaPropsPayloadAsync(
 
 export async function GET(request: Request): Promise<NextResponse> {
   const payload = await buildNbaPropsPayloadAsync(request);
-  return jsonNoStore(payload, { status: 200 });
+  let leaderboardBackend = "skipped";
+  if (payload.rows.length > 0) {
+    try {
+      const scope = payload.slateDate || "live";
+      const entries = payload.rows.map((row) => {
+        const displayConviction = Number.parseInt(row.convictionDisplay, 10);
+        const conv = Number.isFinite(displayConviction) ? displayConviction : row.conviction;
+        const score = Number(
+          ((row.isPaperPlay ? 1000 : 0) + conv * 10 + row.edgePct).toFixed(4),
+        );
+        return {
+          memberId: row.id,
+          score,
+          payload: row,
+        };
+      });
+      const upsertRes = await Promise.race([
+        upsertSortedLeaderboard({
+          board: "props",
+          sport: "NBA",
+          scope,
+          entries,
+        }),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), 600)),
+      ]);
+      if (upsertRes) {
+        leaderboardBackend = upsertRes.backend;
+      }
+    } catch {
+      leaderboardBackend = "error_skipped";
+    }
+  }
+  return jsonNoStore(payload, {
+    status: 200,
+    headers: {
+      "X-GSE-Leaderboard-Backend": leaderboardBackend,
+    },
+  });
 }

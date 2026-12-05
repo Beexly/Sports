@@ -871,7 +871,7 @@ export const LIVE_SLATE_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
           },
           "bringBack": "Tyler Warren",
           "valueFiller": "Ka'imi Fairbairn",
-          "correlationTheme": "Optimal DK Showdown Roster ($47,600 / $50,000 cap, 0 excluded decoys): 99.80 Cash mean (1.94 Sharpe) and 147.70 GPP p75 ceiling (2.38 Omega) -- C.J. Stroud + David Montgomery + Nico Collins + Tyler Warren + Xavier Hutchinson + Ka'imi Fairbairn."
+          "correlationTheme": "Optimal DK Showdown Roster ($47,600 / $50,000 cap, 0 excluded decoys): 99.80 Cash mean (1.94 Sharpe) and 147.70 GPP p75 ceiling (2.38 Omega), C.J. Stroud + David Montgomery + Nico Collins + Tyler Warren + Xavier Hutchinson + Ka'imi Fairbairn."
         }
       ]
     },

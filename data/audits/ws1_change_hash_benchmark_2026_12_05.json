@@ -1,0 +1,310 @@
+{
+  "benchmark_version": "ws1_change_hash_v1",
+  "generated_at_utc": "2026-12-05T02:18:23Z",
+  "sources_count": 5,
+  "polls_count": 4,
+  "total_evaluations": 20,
+  "summary_metrics": {
+    "naive_baseline_parses": 20,
+    "gated_parses": 15,
+    "parse_calls_avoided_pct": 25.0,
+    "naive_baseline_db_writes": 20,
+    "gated_db_writes": 10,
+    "db_writes_avoided_pct": 50.0,
+    "naive_baseline_model_escalations": 20,
+    "gated_model_escalations": 10,
+    "llm_escalation_calls_avoided_pct": 50.0,
+    "aggregate_raw_bytes": 967834,
+    "aggregate_slice_bytes": 128198,
+    "aggregate_byte_reduction_pct": 86.75,
+    "aggregate_raw_tokens_est": 241961,
+    "aggregate_slice_tokens_est": 32050,
+    "aggregate_token_reduction_pct": 86.75,
+    "max_context_utilization_pct": 49.99,
+    "all_slices_under_50pct_context": true,
+    "triage_counts": {
+      "FIRE_UPDATE": 5,
+      "LOG_ONLY": 8,
+      "IGNORE": 7
+    }
+  },
+  "per_source_slice_stats": {
+    "dk_odds": {
+      "artifact_path": "data/engine/live_dk_odds_and_props_latest.json",
+      "raw_bytes": 538102,
+      "slice_bytes": 31996,
+      "raw_tokens_est": 134526,
+      "slice_tokens_est": 7999,
+      "byte_reduction_pct": 94.05,
+      "token_reduction_pct": 94.05,
+      "context_utilization_pct": 49.99,
+      "within_50pct_budget": true
+    },
+    "stage0_truth": {
+      "artifact_path": "data/nflverse/stage0_truth_s2026_w13.json",
+      "raw_bytes": 69949,
+      "slice_bytes": 31996,
+      "raw_tokens_est": 17488,
+      "slice_tokens_est": 7999,
+      "byte_reduction_pct": 54.26,
+      "token_reduction_pct": 54.26,
+      "context_utilization_pct": 49.99,
+      "within_50pct_budget": true
+    },
+    "matchup_hubs": {
+      "artifact_path": "apps/web/lib/matchups/matchup-hubs-snapshot.json",
+      "raw_bytes": 115366,
+      "slice_bytes": 31996,
+      "raw_tokens_est": 28842,
+      "slice_tokens_est": 7999,
+      "byte_reduction_pct": 72.27,
+      "token_reduction_pct": 72.27,
+      "context_utilization_pct": 49.99,
+      "within_50pct_budget": true
+    },
+    "x_api_intel": {
+      "artifact_path": "data/engine/x_api_nfl_nba_situational_intel_2026_12_04.json",
+      "raw_bytes": 205767,
+      "slice_bytes": 31996,
+      "raw_tokens_est": 51442,
+      "slice_tokens_est": 7999,
+      "byte_reduction_pct": 84.45,
+      "token_reduction_pct": 84.45,
+      "context_utilization_pct": 49.99,
+      "within_50pct_budget": true
+    },
+    "injury_html": {
+      "artifact_path": "simulated://espn-nfl-injuries-boilerplate-fixture",
+      "raw_bytes": 38650,
+      "slice_bytes": 214,
+      "raw_tokens_est": 9663,
+      "slice_tokens_est": 54,
+      "byte_reduction_pct": 99.45,
+      "token_reduction_pct": 99.44,
+      "context_utilization_pct": 0.34,
+      "within_50pct_budget": true
+    }
+  },
+  "polls": [
+    {
+      "poll": "poll_1_baseline",
+      "results": [
+        {
+          "source": "dk_odds",
+          "tier": "TIER_2_MATERIAL_CHANGE",
+          "parsed": true,
+          "db_write_required": true,
+          "deterministic_update_only": false,
+          "escalate_to_model": true,
+          "triage_decision": "LOG_ONLY",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "stage0_truth",
+          "tier": "TIER_2_MATERIAL_CHANGE",
+          "parsed": true,
+          "db_write_required": true,
+          "deterministic_update_only": false,
+          "escalate_to_model": true,
+          "triage_decision": "LOG_ONLY",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "matchup_hubs",
+          "tier": "TIER_2_MATERIAL_CHANGE",
+          "parsed": true,
+          "db_write_required": true,
+          "deterministic_update_only": false,
+          "escalate_to_model": true,
+          "triage_decision": "LOG_ONLY",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "x_api_intel",
+          "tier": "TIER_2_MATERIAL_CHANGE",
+          "parsed": true,
+          "db_write_required": true,
+          "deterministic_update_only": false,
+          "escalate_to_model": true,
+          "triage_decision": "LOG_ONLY",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "injury_html",
+          "tier": "TIER_2_MATERIAL_CHANGE",
+          "parsed": true,
+          "db_write_required": true,
+          "deterministic_update_only": false,
+          "escalate_to_model": true,
+          "triage_decision": "LOG_ONLY",
+          "triage_tier_used": "deterministic"
+        }
+      ]
+    },
+    {
+      "poll": "poll_2_identical_tier0",
+      "results": [
+        {
+          "source": "dk_odds",
+          "tier": "TIER_0_IDENTICAL",
+          "parsed": false,
+          "db_write_required": false,
+          "deterministic_update_only": false,
+          "escalate_to_model": false,
+          "triage_decision": "IGNORE",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "stage0_truth",
+          "tier": "TIER_0_IDENTICAL",
+          "parsed": false,
+          "db_write_required": false,
+          "deterministic_update_only": false,
+          "escalate_to_model": false,
+          "triage_decision": "IGNORE",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "matchup_hubs",
+          "tier": "TIER_0_IDENTICAL",
+          "parsed": false,
+          "db_write_required": false,
+          "deterministic_update_only": false,
+          "escalate_to_model": false,
+          "triage_decision": "IGNORE",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "x_api_intel",
+          "tier": "TIER_0_IDENTICAL",
+          "parsed": false,
+          "db_write_required": false,
+          "deterministic_update_only": false,
+          "escalate_to_model": false,
+          "triage_decision": "IGNORE",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "injury_html",
+          "tier": "TIER_0_IDENTICAL",
+          "parsed": false,
+          "db_write_required": false,
+          "deterministic_update_only": false,
+          "escalate_to_model": false,
+          "triage_decision": "IGNORE",
+          "triage_tier_used": "deterministic"
+        }
+      ]
+    },
+    {
+      "poll": "poll_3_minor_jitter_tier1",
+      "results": [
+        {
+          "source": "dk_odds",
+          "tier": "TIER_1_STRUCTURED_DIFF",
+          "parsed": true,
+          "db_write_required": false,
+          "deterministic_update_only": true,
+          "escalate_to_model": false,
+          "triage_decision": "IGNORE",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "stage0_truth",
+          "tier": "TIER_1_STRUCTURED_DIFF",
+          "parsed": true,
+          "db_write_required": false,
+          "deterministic_update_only": false,
+          "escalate_to_model": false,
+          "triage_decision": "LOG_ONLY",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "matchup_hubs",
+          "tier": "TIER_1_STRUCTURED_DIFF",
+          "parsed": true,
+          "db_write_required": false,
+          "deterministic_update_only": true,
+          "escalate_to_model": false,
+          "triage_decision": "IGNORE",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "x_api_intel",
+          "tier": "TIER_1_STRUCTURED_DIFF",
+          "parsed": true,
+          "db_write_required": false,
+          "deterministic_update_only": false,
+          "escalate_to_model": false,
+          "triage_decision": "LOG_ONLY",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "injury_html",
+          "tier": "TIER_1_STRUCTURED_DIFF",
+          "parsed": true,
+          "db_write_required": false,
+          "deterministic_update_only": false,
+          "escalate_to_model": false,
+          "triage_decision": "LOG_ONLY",
+          "triage_tier_used": "deterministic"
+        }
+      ]
+    },
+    {
+      "poll": "poll_4_material_out_tier2",
+      "results": [
+        {
+          "source": "dk_odds",
+          "tier": "TIER_2_MATERIAL_CHANGE",
+          "parsed": true,
+          "db_write_required": true,
+          "deterministic_update_only": false,
+          "escalate_to_model": true,
+          "triage_decision": "FIRE_UPDATE",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "stage0_truth",
+          "tier": "TIER_2_MATERIAL_CHANGE",
+          "parsed": true,
+          "db_write_required": true,
+          "deterministic_update_only": false,
+          "escalate_to_model": true,
+          "triage_decision": "FIRE_UPDATE",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "matchup_hubs",
+          "tier": "TIER_2_MATERIAL_CHANGE",
+          "parsed": true,
+          "db_write_required": true,
+          "deterministic_update_only": false,
+          "escalate_to_model": true,
+          "triage_decision": "FIRE_UPDATE",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "x_api_intel",
+          "tier": "TIER_2_MATERIAL_CHANGE",
+          "parsed": true,
+          "db_write_required": true,
+          "deterministic_update_only": false,
+          "escalate_to_model": true,
+          "triage_decision": "FIRE_UPDATE",
+          "triage_tier_used": "deterministic"
+        },
+        {
+          "source": "injury_html",
+          "tier": "TIER_2_MATERIAL_CHANGE",
+          "parsed": true,
+          "db_write_required": true,
+          "deterministic_update_only": false,
+          "escalate_to_model": true,
+          "triage_decision": "FIRE_UPDATE",
+          "triage_tier_used": "deterministic"
+        }
+      ]
+    }
+  ]
+}

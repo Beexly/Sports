@@ -52,6 +52,7 @@ from intelligence.nba.nba_live_feeds import (  # noqa: E402
     normalize_player_name,
     to_ascii,
 )
+from scripts.ops.runtime_kill_switch import RuntimeGovernanceGuard  # noqa: E402
 
 DATA_CALIBRATION_DIR = REPO_ROOT / "data" / "calibration"
 DATA_ENGINE_NBA_DIR = REPO_ROOT / "data" / "engine" / "nba"
@@ -1717,6 +1718,27 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         help="Optional settlement date YYYY-MM-DD",
     )
     args = parser.parse_args(argv)
+
+    guard = RuntimeGovernanceGuard(
+        "nba_pinnacle_487_paper_loop",
+        max_cost_usd=0.0,
+        max_turns=20,
+        timeout_seconds=480.0,
+    )
+    if guard.is_killed():
+        print(
+            json.dumps(
+                {
+                    "ok": True,
+                    "skipped": True,
+                    "reason": guard.kill_reason(),
+                    "mode": args.mode,
+                },
+                indent=2,
+            )
+        )
+        return 0
+    guard.record_turn(cost_usd=0.0, turns=1)
 
     if args.mode == "capture":
         res = capture_pinnacle_487_closing_lines(dry_run=bool(args.dry_run))

@@ -10,6 +10,11 @@
  */
 import { fetchNflverse, type NflverseDatasetKey } from "@sports/data-ingestion";
 import { db } from "@sports/db";
+import {
+  evaluateChangeHashGate,
+  PrismaChangeHashStore,
+  type ChangeHashStore,
+} from "@sports/ingestion-pipeline";
 import { nflverseIngestionGate } from "@/lib/ingestion/nflverse-gate";
 
 type CsvRow = Readonly<Record<string, string>>;
@@ -25,6 +30,7 @@ export interface DepthChartIngestResult {
   readonly status: "ok" | "clearance-denied" | "source-error";
   readonly season: number;
   readonly rowsWritten: number;
+  readonly skippedUnchanged?: boolean;
   readonly blocks?: readonly string[];
   readonly error?: string;
 }
@@ -63,7 +69,7 @@ function scopeToLatestSnapshot(rows: readonly CsvRow[]): readonly CsvRow[] {
 
 export async function ingestDepthCharts(
   season: number,
-  options: { now?: Date; fetcher?: TableFetcher } = {},
+  options: { now?: Date; fetcher?: TableFetcher; changeHashStore?: ChangeHashStore } = {},
 ): Promise<DepthChartIngestResult> {
   const now = options.now ?? new Date();
   const fetchTable: TableFetcher = options.fetcher ?? fetchNflverse;
@@ -78,13 +84,35 @@ export async function ingestDepthCharts(
     return { status: "source-error", season, rowsWritten: 0, error: error instanceof Error ? error.message : "fetch failed" };
   }
 
+  const scopedRows = scopeToLatestSnapshot(rows).filter((r) =>
+    Boolean(pick(r, ["full_name", "player_name", "football_name", "player"])),
+  );
+  // Never wipe existing rows on an empty upstream response (transient
+  // outage / empty mirror): preserve what's there and report a source-error.
+  if (scopedRows.length === 0) {
+    return { status: "source-error", season, rowsWritten: 0, error: "upstream returned no rows; existing data preserved" };
+  }
+
+  const changeStore = options.changeHashStore ?? new PrismaChangeHashStore();
+  const hashGate = await evaluateChangeHashGate({
+    source: "nflverse_depth_charts",
+    entityId: String(season),
+    rawPayload: scopedRows,
+    sliceExtractor: (r) => r,
+    store: changeStore,
+    now,
+    deferCursorCommit: true,
+  });
+  if (!hashGate.dbWriteRequired) {
+    return { status: "ok", season, rowsWritten: 0, skippedUnchanged: true };
+  }
+
   const playerRows = await db.player.findMany({ select: { id: true, gsisId: true } });
   const idByGsis = new Map((Array.isArray(playerRows) ? playerRows : []).map((p) => [p.gsisId, p.id]));
 
   const data = [];
-  for (const r of scopeToLatestSnapshot(rows)) {
+  for (const r of scopedRows) {
     const playerName = pick(r, ["full_name", "player_name", "football_name", "player"]);
-    if (!playerName) continue;
     const depthRank = int(pick(r, ["depth_team", "pos_rank"]));
     const gsisId = pick(r, ["gsis_id", "player_id", "elias_id", "espn_id"]) || null;
     data.push({
@@ -103,11 +131,6 @@ export async function ingestDepthCharts(
     });
   }
 
-    // Never wipe existing rows on an empty upstream response (transient
-  // outage / empty mirror): preserve what's there and report a source-error.
-  if (data.length === 0) {
-    return { status: "source-error", season, rowsWritten: 0, error: "upstream returned no rows; existing data preserved" };
-  }
   // One atomic transaction covering the delete and every insert batch: a
   // createMany failure partway through must not leave the season's rows
   // erased with only some of the replacement written.
@@ -123,6 +146,7 @@ export async function ingestDepthCharts(
     ...chunks.map((c) => db.depthChartEntry.createMany({ data: c })),
   ]);
   const rowsWritten = createdChunks.reduce((sum, c) => sum + c.count, 0);
+  await hashGate.commitCursor();
 
   return { status: "ok", season, rowsWritten };
 }

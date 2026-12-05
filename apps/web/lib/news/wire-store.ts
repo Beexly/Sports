@@ -27,6 +27,17 @@ import {
   locationIsInternalTargetLocation,
   validateEndpointUrl,
 } from "@sports/prediction-engine/src/ensemble/remote-model-client";
+import {
+  evaluateChangeHashGate,
+  PrismaChangeHashStore,
+  type ChangeHashStore,
+} from "@sports/ingestion-pipeline";
+import { extractTargetedSlice } from "@/lib/ingestion/targeted-slice-extractor";
+import {
+  evaluateAlertTriage,
+  type AlertTriageClassifierFn,
+  type AlertTriageResult,
+} from "@/lib/ingestion/news-triage-gate";
 
 /** Seconds a single feed fetch may take before it is abandoned. */
 const FETCH_TIMEOUT_MS = 8_000;
@@ -427,10 +438,11 @@ export type WireFetchHealth = {
   readonly reached: number;
   readonly classified: number;
   readonly upserted: number;
+  readonly skippedUnchangedFeeds?: number;
   readonly skipped: "out-of-season" | null;
   /**
    * C-417: reports that were NOT already on the slot (new sourceId). This is
-   * the alert surface — a re-run against unchanged feeds yields an empty list.
+   * the alert surface - a re-run against unchanged feeds yields an empty list.
    */
   readonly newReports: readonly WireNewReport[];
 };
@@ -441,9 +453,10 @@ export type WireNewReport = {
   readonly signal: SignalType;
   readonly key: string;
   readonly report: WireReport;
+  readonly triage?: AlertTriageResult;
 };
 
-type FetchOneResult = { ok: boolean; candidates: WireUpsertCandidate[] };
+type FetchOneResult = { ok: boolean; candidates: WireUpsertCandidate[]; unchanged?: boolean };
 
 /**
  * Fetch one feed's headlines and classify them. Never throws: failures become
@@ -452,17 +465,41 @@ type FetchOneResult = { ok: boolean; candidates: WireUpsertCandidate[] };
 async function fetchAndClassifyFeed(
   feed: RssFeedConfig,
   now: Date,
+  changeHashStore: ChangeHashStore,
 ): Promise<FetchOneResult> {
   const check = validateEndpointUrl(feed.url);
   if (!check.ok) return { ok: false, candidates: [] };
   try {
+    const prevCursor = await changeHashStore.get("wire_rss", feed.url);
+    const reqHeaders: Record<string, string> = {
+      "user-agent": "GSE-wire/1.0 (headlines only; contact: site)",
+    };
+    if (prevCursor?.etag) reqHeaders["if-none-match"] = prevCursor.etag;
+    if (prevCursor?.lastModified) reqHeaders["if-modified-since"] = prevCursor.lastModified;
+
     const res = await fetch(feed.url, {
-      headers: { "user-agent": "GSE-wire/1.0 (headlines only; contact: site)" },
+      headers: reqHeaders,
       signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       redirect: "manual",
       cache: "no-store",
     });
+
+    if (res.status === 304) {
+      await evaluateChangeHashGate({
+        source: "wire_rss",
+        entityId: feed.url,
+        rawPayload: "",
+        httpStatus: 304,
+        etag: res.headers.get("etag") ?? prevCursor?.etag ?? null,
+        lastModified: res.headers.get("last-modified") ?? prevCursor?.lastModified ?? null,
+        store: changeHashStore,
+        now,
+      });
+      return { ok: true, candidates: [], unchanged: true };
+    }
+
     let xml: string;
+    let finalRes = res;
     if (res.status >= 300 && res.status < 400) {
       const location = res.headers.get("location");
       if (!location) return { ok: false, candidates: [] };
@@ -476,17 +513,69 @@ async function fetchAndClassifyFeed(
       const recheck = validateEndpointUrl(resolved);
       if (!recheck.ok) return { ok: false, candidates: [] };
       const followed = await fetch(resolved, {
-        headers: { "user-agent": "GSE-wire/1.0 (headlines only; contact: site)" },
+        headers: reqHeaders,
         signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         redirect: "manual",
         cache: "no-store",
       });
+      if (followed.status === 304) {
+        await evaluateChangeHashGate({
+          source: "wire_rss",
+          entityId: feed.url,
+          rawPayload: "",
+          httpStatus: 304,
+          store: changeHashStore,
+          now,
+        });
+        return { ok: true, candidates: [], unchanged: true };
+      }
       if (!followed.ok) return { ok: false, candidates: [] };
+      finalRes = followed;
       xml = await followed.text();
     } else {
       if (!res.ok) return { ok: false, candidates: [] };
       xml = await res.text();
     }
+
+    const gateResult = await evaluateChangeHashGate({
+      source: "wire_rss",
+      entityId: feed.url,
+      rawPayload: xml,
+      etag: finalRes.headers.get("etag"),
+      lastModified: finalRes.headers.get("last-modified"),
+      httpStatus: finalRes.status,
+      sliceExtractor: (raw) =>
+        extractTargetedSlice({
+          source: "wire_rss",
+          entityId: feed.url,
+          htmlOrMarkdown: String(raw),
+          entityTerms: [
+            "out",
+            "doubtful",
+            "questionable",
+            "ir",
+            "inactive",
+            "suspended",
+            "traded",
+            "activated",
+            "starter",
+            "benched",
+            "wind",
+            "weather",
+            "rb",
+            "qb",
+            "wr",
+            "te",
+          ],
+        }).sliceText,
+      store: changeHashStore,
+      now,
+    });
+
+    if (!gateResult.dbWriteRequired) {
+      return { ok: true, candidates: [], unchanged: true };
+    }
+
     const candidates: WireUpsertCandidate[] = [];
     for (const raw of parseRssItems(xml).slice(0, MAX_SCAN_PER_FEED)) {
       if (candidates.length >= MAX_ITEMS_PER_FEED) break;
@@ -502,7 +591,7 @@ async function fetchAndClassifyFeed(
 /**
  * Poll every curated roster feed and upsert classified items into Signal.
  * Used by the refresh-wire cron. Returns fetch health for the JSON envelope
- * plus `newReports` — the sources that were not already on each slot (C-417).
+ * plus `newReports` - the sources that were not already on each slot (C-417).
  */
 export async function refreshWireFromRoster(
   options: {
@@ -512,6 +601,9 @@ export async function refreshWireFromRoster(
     readonly force?: boolean;
     /** Injectable db for tests; defaults to the shared Prisma handle. */
     readonly dbArg?: unknown;
+    readonly changeHashStore?: ChangeHashStore;
+    readonly env?: Record<string, string | undefined>;
+    readonly classifierFn?: AlertTriageClassifierFn;
   } = {},
 ): Promise<WireFetchHealth> {
   const now = options.now ?? new Date();
@@ -527,18 +619,21 @@ export async function refreshWireFromRoster(
       reached: 0,
       classified: 0,
       upserted: 0,
+      skippedUnchangedFeeds: 0,
       skipped: "out-of-season",
       newReports: [],
     };
   }
+  const changeHashStore = options.changeHashStore ?? new PrismaChangeHashStore();
   const feeds = options.feeds ?? toCuratedRssFeeds();
   const settled = await Promise.allSettled(
-    feeds.map((feed) => fetchAndClassifyFeed(feed, now)),
+    feeds.map((feed) => fetchAndClassifyFeed(feed, now, changeHashStore)),
   );
   const results = settled
     .filter((r): r is PromiseFulfilledResult<FetchOneResult> => r.status === "fulfilled")
     .map((r) => r.value);
   const reached = results.filter((r) => r.ok).length;
+  const skippedUnchangedFeeds = results.filter((r) => r.unchanged).length;
   const candidates = dedupeCandidates(results.flatMap((r) => r.candidates));
 
   let upserted = 0;
@@ -578,11 +673,33 @@ export async function refreshWireFromRoster(
       const merged = mergeWireReports(priorReports, incomingReport, { now });
       const signalType = signalTypeFromKey(c.key);
       if (merged.added && signalType) {
+        const slice = extractTargetedSlice({
+          source: "wire_rss",
+          entityId: c.entityId,
+          rawText: `${c.entityId} ${signalType} ${c.headline}`,
+        });
+        const triage = await evaluateAlertTriage({
+          changeGate: {
+            tier: "TIER_2_MATERIAL_CHANGE",
+            escalateToModel: true,
+            diffs: [],
+            reason: "wire_new_report",
+          },
+          slice,
+          item: {
+            headline: c.headline,
+            signal: signalType,
+            team: c.entityId,
+          },
+          env: options.env,
+          classifierFn: options.classifierFn,
+        });
         newReports.push({
           team: c.entityId,
           signal: signalType,
           key: c.key,
           report: incomingReport,
+          triage,
         });
       }
       const rightsSnapshot = {
@@ -635,6 +752,7 @@ export async function refreshWireFromRoster(
     reached,
     classified: candidates.length,
     upserted,
+    skippedUnchangedFeeds,
     skipped: null,
     newReports,
   };

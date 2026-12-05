@@ -33,6 +33,8 @@ for _p in (str(REPO_ROOT / "src"), str(REPO_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from scripts.ops.runtime_kill_switch import RuntimeGovernanceGuard  # noqa: E402
+
 ESPN_NFL_SCOREBOARD_URL = (
     "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 )
@@ -378,6 +380,24 @@ def execute_automation_mode(
 ) -> dict[str, Any]:
     """Execute one hands-off automation mode with strict sleep-window & safety guards."""
     now_dt = parse_utc_timestamp(now_utc)
+    guard = RuntimeGovernanceGuard(
+        "nfl_nba_hands_off_automation",
+        max_cost_usd=0.0,
+        max_turns=20,
+        timeout_seconds=480.0,
+    )
+    if guard.is_killed():
+        return {
+            "schema": "gse.automation.kill_switch_skip.v1",
+            "mode": mode,
+            "status": "SKIPPED_KILL_SWITCH",
+            "reason": guard.kill_reason(),
+            "generated_at_utc": now_dt.isoformat(),
+            "odds_api_credits_used": 0,
+            "release_flags_mutated": False,
+        }
+    guard.record_turn(cost_usd=0.0, turns=1)
+
     if is_in_neon_sleep_window(now_dt):
         return {
             "schema": "gse.automation.sleep_skip.v1",

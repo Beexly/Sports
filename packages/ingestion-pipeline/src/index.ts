@@ -1,5 +1,5 @@
 export { processSport } from "./process-sport.js";
-export type { SportConfig, ProcessSportResult } from "./process-sport.js";
+export type { SportConfig, ProcessSportResult, ProcessSportOptions } from "./process-sport.js";
 export {
   buildDynamicGameContext,
   type BuildGameContextParams,
@@ -954,3 +954,24 @@ export {
   type SettlementLearningState,
   type SettlementLearningReport,
 } from "./settlement-learning-loop.js";
+
+export {
+  evaluateChangeHashGate,
+  computeStructuredDiff,
+  defaultMaterialDiffPredicate,
+  isInNeonSleepWindow,
+  stableStringify,
+  sha256Hex,
+  InMemoryChangeHashStore,
+  FileChangeHashStore,
+  PrismaChangeHashStore,
+  type ChangeHashTier,
+  type ChangeHashDiff,
+  type ChangeHashCursorRecord,
+  type ChangeHashStore,
+  type SourceIngestCursorDelegate,
+  type PrismaChangeHashStoreOptions,
+  type EvaluateChangeHashGateInput,
+  type ChangeHashGateResult,
+} from "./change-hash-gate.js";
+

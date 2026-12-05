@@ -9,6 +9,11 @@
  */
 import { fetchNflverse, type NflverseDatasetKey } from "@sports/data-ingestion";
 import { db } from "@sports/db";
+import {
+  evaluateChangeHashGate,
+  PrismaChangeHashStore,
+  type ChangeHashStore,
+} from "@sports/ingestion-pipeline";
 import { nflverseIngestionGate } from "@/lib/ingestion/nflverse-gate";
 
 type CsvRow = Readonly<Record<string, string>>;
@@ -25,6 +30,7 @@ export interface SnapCountIngestResult {
   readonly status: "ok" | "clearance-denied" | "source-error";
   readonly season: number;
   readonly rowsWritten: number;
+  readonly skippedUnchanged?: boolean;
   readonly blocks?: readonly string[];
   readonly error?: string;
 }
@@ -41,7 +47,7 @@ function int(value: string | undefined): number | null {
 
 export async function ingestSnapCounts(
   season: number,
-  options: { now?: Date; fetcher?: TableFetcher } = {},
+  options: { now?: Date; fetcher?: TableFetcher; changeHashStore?: ChangeHashStore } = {},
 ): Promise<SnapCountIngestResult> {
   const now = options.now ?? new Date();
   const fetchTable: TableFetcher = options.fetcher ?? fetchNflverse;
@@ -56,10 +62,28 @@ export async function ingestSnapCounts(
     return { status: "source-error", season, rowsWritten: 0, error: error instanceof Error ? error.message : "fetch failed" };
   }
 
+  const validRows = rows.filter((r) => Boolean(r["player"]));
+  if (validRows.length === 0) {
+    return { status: "source-error", season, rowsWritten: 0, error: "upstream returned no rows; existing data preserved" };
+  }
+
+  const changeStore = options.changeHashStore ?? new PrismaChangeHashStore();
+  const hashGate = await evaluateChangeHashGate({
+    source: "nflverse_snap_counts",
+    entityId: String(season),
+    rawPayload: validRows,
+    sliceExtractor: (r) => r,
+    store: changeStore,
+    now,
+    deferCursorCommit: true,
+  });
+  if (!hashGate.dbWriteRequired) {
+    return { status: "ok", season, rowsWritten: 0, skippedUnchanged: true };
+  }
+
   const data = [];
-  for (const r of rows) {
-    const playerName = r["player"];
-    if (!playerName) continue;
+  for (const r of validRows) {
+    const playerName = r["player"]!;
     data.push({
       pfrPlayerId: r["pfr_player_id"] ?? null,
       playerName,
@@ -81,12 +105,6 @@ export async function ingestSnapCounts(
     });
   }
 
-  // Idempotent per season: replace the season's rows.
-    // Never wipe existing rows on an empty upstream response (transient
-  // outage / empty mirror): preserve what's there and report a source-error.
-  if (data.length === 0) {
-    return { status: "source-error", season, rowsWritten: 0, error: "upstream returned no rows; existing data preserved" };
-  }
   // One atomic transaction covering the delete and every insert batch: a
   // createMany failure partway through must not leave the season's rows
   // erased with only some of the replacement written.
@@ -97,6 +115,7 @@ export async function ingestSnapCounts(
     ...chunks.map((c) => db.snapCount.createMany({ data: c })),
   ]);
   const rowsWritten = createdChunks.reduce((sum, c) => sum + c.count, 0);
+  await hashGate.commitCursor();
 
   return { status: "ok", season, rowsWritten };
 }

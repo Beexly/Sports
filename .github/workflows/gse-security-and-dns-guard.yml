@@ -11,9 +11,14 @@ on:
   #   - cron: "0 9 * * 1" # Weekly Monday 09:00 UTC
   workflow_dispatch:
 
+concurrency:
+  group: gse-security-and-dns-guard
+  cancel-in-progress: false
+
 jobs:
   dns-and-surface-guard:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

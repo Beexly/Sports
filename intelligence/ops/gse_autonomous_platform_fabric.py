@@ -40,6 +40,7 @@ from intelligence.ops.openai_ecosystem_jules_and_opendots_engine import (
     _load_env_secret,
     evaluate_jules_live_api_sources_and_sessions,
 )
+from scripts.ops.runtime_kill_switch import RuntimeGovernanceGuard  # noqa: E402
 
 SHARED_MAIN_REPO_ENV_LOCAL = REPO_ROOT / ".env.local"
 
@@ -487,6 +488,27 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = parse_args(argv)
+    guard = RuntimeGovernanceGuard(
+        "gse_site_wide_autonomous_fabric",
+        max_cost_usd=args.max_cost_usd,
+        max_turns=20,
+        timeout_seconds=480.0,
+    )
+    if guard.is_killed():
+        print(
+            json.dumps(
+                {
+                    "ok": True,
+                    "skipped": True,
+                    "reason": guard.kill_reason(),
+                    "workflow_key": guard.workflow_key,
+                },
+                indent=2,
+            )
+        )
+        return 0
+    guard.record_turn(cost_usd=0.0, turns=1)
+
     queue_stats = inspect_foundry_queue_ro()
     hold_gate = evaluate_corpus_hold_gate(queue_stats)
     providers = detect_configured_model_lanes()

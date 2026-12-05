@@ -12,10 +12,15 @@ on:
       - "package-lock.json"
   workflow_dispatch:
 
+concurrency:
+  group: fable-evidence-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.ref != 'refs/heads/main' }}
+
 jobs:
   fable-evidence:
     name: No-cost FABLE evidence checks
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@v4

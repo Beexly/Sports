@@ -29,6 +29,7 @@ jobs:
     outputs:
       branch: ${{ steps.branch_name.outputs.current_branch }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Get branch name
         id: branch_name
@@ -46,6 +47,7 @@ jobs:
       || github.event.action == 'opened'
       || github.event.action == 'reopened')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Get branch expiration date as an env variable (2 weeks from now)
         id: get_expiration_date
@@ -106,6 +108,7 @@ jobs:
     # target correct even when setup produced no output.
     if: always() && github.event_name == 'pull_request' && github.event.action == 'closed'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Delete Neon Branch
         # A branch that already expired (14-day TTL) or was never created must
