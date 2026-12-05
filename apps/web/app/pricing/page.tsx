@@ -146,14 +146,19 @@ export default async function PricingPage(): Promise<JSX.Element> {
         </section>
 
         {/* Door 2: Single-Slate Auto-Rotating Packs */}
-        <section id="single-slate-packs" className="mt-12 scroll-mt-24" aria-labelledby="pricing-slate-heading">
+        <section
+          id="single-slate-packs"
+          className="mt-12 scroll-mt-24"
+          aria-labelledby="pricing-slate-heading"
+          data-stage-policy="One-Time Stage-5 Gated Single-Slate Passes"
+        >
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div>
               <h2 id="pricing-slate-heading" className="font-display text-3xl uppercase text-ion-white">
                 Single-Slate NFL Packs
               </h2>
               <p className="mt-1 text-sm text-ion-1">
-                One-Time Stage-5 Gated Single-Slate Passes ({activeSlate.slateLabel}), including the{" "}
+                One-time weekend passes ({activeSlate.slateLabel}), including the{" "}
                 <strong className="text-ion-white">$39 Credit-Back Sunday Slate</strong> (with 7-day
                 free same-tier replacement if it finishes even or down).
               </p>

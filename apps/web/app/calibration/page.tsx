@@ -76,7 +76,9 @@ export default function CalibrationProofRoomPage(): JSX.Element {
               {gate.clvBackedSettled} / {gate.target}
             </div>
             <div className="mt-2 text-xs text-ion-2">
-              Settled official plays toward our {gate.target}-play full-season win-rate milestone.
+              Official member card plays settled toward our {gate.target}-play milestone (separate
+              from {ledger.pipeline.wlp.settled.toLocaleString("en-US")} graded multi-sport model
+              &amp; prop evaluations).
             </div>
           </div>
         </section>

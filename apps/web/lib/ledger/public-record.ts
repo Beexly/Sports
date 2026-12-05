@@ -28,13 +28,13 @@ export const PUBLIC_RECORD_COUNTS = formatWlp(verifiedLedger.official.wlp);
 /** "+22.85u" -- signed units at flat 1u staking. */
 export const PUBLIC_RECORD_UNITS = formatUnits(verifiedLedger.official.units.total);
 
-/** "53/200" -- CLV-backed settled plays against the calibration gate. */
+/** "52/200" -- CLV-backed settled plays against the calibration gate. */
 export const PUBLIC_CALIBRATION_PROGRESS = `${gate.clvBackedSettled}/${gate.target}`;
 
 /**
  * One line, no percentage, gate state included.
  * Example: "38-13-1 +22.85u verified - win rate locked until 200 CLV-backed
- * settled plays (53/200) - as of 2026-12-03".
+ * settled plays (52/200) - as of 2026-12-03".
  */
 export const PUBLIC_RECORD_LINE = `${PUBLIC_RECORD_COUNTS} ${PUBLIC_RECORD_UNITS} verified - win rate locked until ${gate.target} CLV-backed settled plays (${PUBLIC_CALIBRATION_PROGRESS}) - as of ${PUBLIC_RECORD_AS_OF}`;
 
