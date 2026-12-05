@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import inspect
 import json
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -673,6 +674,14 @@ def test_axis6_book_spread_total_ml_move_zero_pre_stage5_diff_and_stage5_shift(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Axis (6): Book line move leaves Stage 2/3/4 `100.000%` identical (`0.0` diff) while shifting Stage 5."""
+    import scripts.ops.preflight_live_roster_injury_gate as gate
+
+    class _FrozenW12Date(date):
+        @classmethod
+        def today(cls) -> date:
+            return date(2026, 11, 29)
+
+    monkeypatch.setattr(gate, "date", _FrozenW12Date)
     monkeypatch.setenv("GSE_OPERATOR_APPROVED_SIM_WEEKS", "12")
     run_open = execute_connected_game_workflow(
         away="NE",
@@ -1713,6 +1722,14 @@ def test_refuter_round2_context_packet_ol_bindings_rain_axis4_and_stage5_conjunc
         assert float(r4["fg_lut_35_58_storm"]) < float(r4["fg_lut_35_58_dry_gale"]) < float(r4["fg_lut_35_58_calm"])
         assert float(r4["projected_total_storm"]) < float(r4["projected_total_dry_gale"]) < float(r4["projected_total_calm"])
 
+    import scripts.ops.preflight_live_roster_injury_gate as gate
+
+    class _FrozenW12Date(date):
+        @classmethod
+        def today(cls) -> date:
+            return date(2026, 11, 29)
+
+    monkeypatch.setattr(gate, "date", _FrozenW12Date)
     monkeypatch.setenv("GSE_OPERATOR_APPROVED_SIM_WEEKS", "12")
     wf_rain = execute_connected_game_workflow(
         "NO",

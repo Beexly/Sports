@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -133,9 +134,11 @@ def test_week10_hou_cle_allowlist_qb1_is_stage0_live_starter():
         for c in preflight.get("qb1_ban_conflicts", [])
     )
 
+    w10_today = date(2026, 11, 16)
     allowlist = s0.load_stage0_game_roster_allowlist(
         "HOU", "CLE", 10,
         board_rel_path="data/engine/week10_hou_cle_dk_full_board_2026_11_06.json",
+        today=w10_today,
     )
     # QB1 selection honors the stage0-resolved live starter, not the DFS backup.
     assert allowlist["confirmed_qb1"]["CLE"] == live_starter
@@ -150,7 +153,7 @@ def test_week10_hou_cle_allowlist_qb1_is_stage0_live_starter():
     )
 
     # DFS rostering gate on disk is untouched: ban retained for DFS.
-    dfs_cfg = require_week(10)
+    dfs_cfg = require_week(10, today=w10_today)
     assert dfs_cfg["confirmed_qb1"]["CLE"] == "Shedeur Sanders"
     assert any(
         ep["name"] == "Deshaun Watson" for ep in dfs_cfg["excluded_players"]
@@ -158,7 +161,7 @@ def test_week10_hou_cle_allowlist_qb1_is_stage0_live_starter():
 
     # The spine builder consumes the same resolved QB1 source (shared resolver).
     from scripts.ops import build_week10_jev_spines as spines  # noqa: F401
-    spine_qb1_cfg = s0.apply_stage0_qb1_live_starter_resolutions(require_week(10), 10)
+    spine_qb1_cfg = s0.apply_stage0_qb1_live_starter_resolutions(require_week(10, today=w10_today), 10)
     assert spine_qb1_cfg["confirmed_qb1"]["CLE"] == live_starter
 
 

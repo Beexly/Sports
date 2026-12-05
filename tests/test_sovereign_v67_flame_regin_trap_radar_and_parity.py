@@ -3,8 +3,11 @@ from __future__ import annotations
 
 import json
 import shutil
-import subprocess
+import subprocess  # nosec B404
+import tempfile
 from pathlib import Path
+
+import pytest
 
 from intelligence.gse_unified_sovereign_engine import GSESovereignMasterEngine
 from intelligence.kernels.sovereign_v67_flame_regin_yara_trap_radar_engine import (
@@ -147,22 +150,50 @@ const r591 = bk591CryptographicStageProvenanceDriftChain({
 const r592 = bk592ProRetentionLtvAndNondilutiveGrantScorer();
 console.log(JSON.stringify({ r587, r588, r589, r591, r592 }));
 """
-    ts_file = tmp_path / "v67_parity_check.ts"
-    ts_file.write_text(ts_script.replace("__TS_MOD_URI__", ts_mod_uri), encoding="utf-8")
-    local_tsx = REPO_ROOT / "node_modules" / ".bin" / "tsx.cmd"
-    if local_tsx.is_file():
-        cmd = [str(local_tsx), str(ts_file)]
-    else:
-        npx_exe = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
-        cmd = [npx_exe, "tsx", str(ts_file)]
-    proc = subprocess.run(
-        cmd,
-        cwd=str(REPO_ROOT),
-        capture_output=True,
-        text=True,
-        timeout=30,
-        check=True,
+    tsx_bin = next(
+        (
+            str(Path(cand).resolve())
+            for cand in (
+                shutil.which("tsx"),
+                shutil.which("tsx.cmd"),
+                str(REPO_ROOT / "node_modules" / ".bin" / "tsx"),
+                str(REPO_ROOT / "node_modules" / ".bin" / "tsx.cmd"),
+                str(REPO_ROOT / "apps" / "web" / "node_modules" / ".bin" / "tsx"),
+                str(REPO_ROOT / "apps" / "web" / "node_modules" / ".bin" / "tsx.cmd"),
+                "/tmp/tsx-bin/node_modules/.bin/tsx",
+            )
+            if cand and Path(cand).is_file()
+        ),
+        None,
     )
+    if tsx_bin is None:
+        pytest.skip("tsx binary not installed in current test environment")
+
+    _ = tmp_path
+    tmp_dir = REPO_ROOT / ".tmp_ts_parity"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    ts_file: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            "w", suffix=".ts", dir=str(tmp_dir), delete=False, encoding="utf-8"
+        ) as tf:
+            tf.write(ts_script.replace("__TS_MOD_URI__", ts_mod_uri))
+            ts_file = Path(tf.name)
+        proc = subprocess.run(  # nosec B603
+            [tsx_bin, str(ts_file)],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=True,
+        )
+    finally:
+        if ts_file is not None:
+            ts_file.unlink(missing_ok=True)
+        try:
+            tmp_dir.rmdir()
+        except OSError:
+            pass
     ts_out = json.loads(proc.stdout.strip())
 
     for a, b in zip(py587["beta_incremental"], ts_out["r587"]["betaIncremental"]):

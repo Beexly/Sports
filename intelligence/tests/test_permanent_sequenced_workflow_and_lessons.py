@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import shutil
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -65,7 +66,7 @@ def test_lessons_gate_fails_closed_on_synthetic_stale_workflow(tmp_path: Path) -
 def test_stage0_week10_configs_reconciled_and_qb1_ban_preserved() -> None:
     import pandas as pd
 
-    cfg = preflight.require_week(10)
+    cfg = preflight.require_week(10, today=date(2026, 11, 16))
     assert cfg["confirmed_qb1"]["ARI"] == "Carson Beck"
     assert cfg["confirmed_qb1"]["BAL"] == "Jacoby Brissett"
     assert cfg["confirmed_qb1"]["LV"] == "Fernando Mendoza"
@@ -105,7 +106,7 @@ def test_permanent_sequenced_pipeline_executes_7_gates_for_week10(tmp_path: Path
     unified_path = tmp_path / "week10_unified_stage0_truth.json"
     receipt = run_permanent_sequenced_pipeline(
         season=2026,
-        week="auto",
+        week=10,
         season_type="REG",
         mode="dry-run-audit",
         output_dir=out_dir,

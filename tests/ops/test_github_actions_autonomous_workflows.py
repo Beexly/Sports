@@ -43,18 +43,32 @@ def test_gameday_orchestrator_wires_wave48_spine_web_bridge_guards_and_artifacts
 
     trigger_block = wf.get("on") or wf.get(True)
     assert isinstance(trigger_block, dict)
-    schedules = [entry["cron"] for entry in trigger_block["schedule"]]
-    assert len(schedules) >= 5
-    for expr in schedules:
-        assert len(expr.strip().split()) == 5, f"Malformed cron expression: {expr!r}"
-
-    declared_set = set(schedules)
     referenced_guards = re.findall(r"github\.event\.schedule\s*==\s*'([^']+)'", raw)
     assert referenced_guards, "Expected schedule-matched job if guards"
     for guard_cron in referenced_guards:
-        assert guard_cron in declared_set, (
-            f"Job guard references undeclared cron {guard_cron!r}"
+        assert len(guard_cron.strip().split()) == 5, (
+            f"Malformed guarded cron expression: {guard_cron!r}"
         )
+
+    if "schedule" in trigger_block:
+        schedules = [entry["cron"] for entry in trigger_block["schedule"]]
+        assert len(schedules) >= 5
+        for expr in schedules:
+            assert len(expr.strip().split()) == 5, f"Malformed cron expression: {expr!r}"
+        declared_set = set(schedules)
+        for guard_cron in referenced_guards:
+            assert guard_cron in declared_set, (
+                f"Job guard references undeclared cron {guard_cron!r}"
+            )
+    else:
+        assert "workflow_dispatch" in trigger_block and "# Paused" in raw, (
+            f"{GAMEDAY_WF.name} has no active schedule and is not marked paused with workflow_dispatch"
+        )
+        commented_crons = set(re.findall(r'#\s*-\s*cron:\s*"([^"]+)"', raw))
+        for guard_cron in referenced_guards:
+            assert guard_cron in commented_crons, (
+                f"Job guard references undeclared paused cron {guard_cron!r}"
+            )
 
 
 def test_site_wide_autonomous_fabric_live_and_preserves_founder_gates() -> None:
@@ -64,10 +78,15 @@ def test_site_wide_autonomous_fabric_live_and_preserves_founder_gates() -> None:
 
     trigger_block = wf.get("on") or wf.get(True)
     assert isinstance(trigger_block, dict)
-    schedules = [entry["cron"] for entry in trigger_block["schedule"]]
-    assert len(schedules) >= 1
-    for expr in schedules:
-        assert len(expr.strip().split()) == 5
+    if "schedule" in trigger_block:
+        schedules = [entry["cron"] for entry in trigger_block["schedule"]]
+        assert len(schedules) >= 1
+        for expr in schedules:
+            assert len(expr.strip().split()) == 5
+    else:
+        assert "workflow_dispatch" in trigger_block and "# Paused" in raw, (
+            f"{FABRIC_WF.name} has no active schedule and is not marked paused with workflow_dispatch"
+        )
 
     # Scheduled runs must NOT hardcode --dry-run on gse_autonomous_platform_fabric.py
     jobs = wf.get("jobs", {})

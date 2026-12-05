@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import json
 import shutil
-import subprocess
+import subprocess  # nosec B404
 import tempfile
 from pathlib import Path
 
@@ -194,6 +194,13 @@ def test_bk570_to_bk574_warrant_cascade_sorted_crps_ipcw_and_governance() -> Non
 
 def test_v63_python_to_typescript_exact_parity_under_1e9() -> None:
     py_show = run_v63_openjev2_gpm_firth_glicko2_imm_cascade_showcase(seed=20261126)
+    ts_mod_uri = (
+        REPO_ROOT
+        / "packages"
+        / "prediction-engine"
+        / "src"
+        / "sovereign-v63-openjev2-gpm-cascade-survival.ts"
+    ).as_uri()
     ts_code = """
 import {
   bk563OpenJev2DualChannelCalibrationAndDag,
@@ -209,7 +216,7 @@ import {
   bk573SortedIpcwSurvivalBrierAndCompetingRisks,
   bk574MarsChebyshevSgpCvarAndV63Governance,
   bk575PresimExactShapleyPillarAttribution,
-} from "./packages/prediction-engine/src/sovereign-v63-openjev2-gpm-cascade-survival.ts";
+} from "__TS_MOD_URI__";
 
 console.log(JSON.stringify({
   r563: bk563OpenJev2DualChannelCalibrationAndDag([1.42, 0.35, -0.80], 1.12, 0.78, 220, 0.56, false),
@@ -232,15 +239,49 @@ console.log(JSON.stringify({
     0.0
   ),
 }));
-"""
-    npx_bin = shutil.which("npx") or shutil.which("npx.cmd") or "npx"
-    with tempfile.NamedTemporaryFile("w", suffix=".ts", dir=str(REPO_ROOT), delete=False, encoding="utf-8") as tf:
-        tf.write(ts_code)
-        tmp_ts = Path(tf.name)
+""".replace("__TS_MOD_URI__", ts_mod_uri)
+    tsx_bin = next(
+        (
+            str(Path(cand).resolve())
+            for cand in (
+                shutil.which("tsx"),
+                shutil.which("tsx.cmd"),
+                str(REPO_ROOT / "node_modules" / ".bin" / "tsx"),
+                str(REPO_ROOT / "node_modules" / ".bin" / "tsx.cmd"),
+                str(REPO_ROOT / "apps" / "web" / "node_modules" / ".bin" / "tsx"),
+                str(REPO_ROOT / "apps" / "web" / "node_modules" / ".bin" / "tsx.cmd"),
+                "/tmp/tsx-bin/node_modules/.bin/tsx",
+            )
+            if cand and Path(cand).is_file()
+        ),
+        None,
+    )
+    if tsx_bin is None:
+        pytest.skip("tsx binary not installed in current test environment")
+
+    tmp_dir = REPO_ROOT / ".tmp_ts_parity"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    tmp_ts: Path | None = None
     try:
-        proc = subprocess.run([npx_bin, "tsx", str(tmp_ts)], cwd=str(REPO_ROOT), capture_output=True, text=True, check=True)
+        with tempfile.NamedTemporaryFile(
+            "w", suffix=".ts", dir=str(tmp_dir), delete=False, encoding="utf-8"
+        ) as tf:
+            tf.write(ts_code)
+            tmp_ts = Path(tf.name)
+        proc = subprocess.run(  # nosec B603
+            [tsx_bin, str(tmp_ts)],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
     finally:
-        tmp_ts.unlink(missing_ok=True)
+        if tmp_ts is not None:
+            tmp_ts.unlink(missing_ok=True)
+        try:
+            tmp_dir.rmdir()
+        except OSError:
+            pass
     ts = json.loads(proc.stdout.strip().splitlines()[-1])
 
     assert abs(ts["r563"]["wilsonLow95"] - py_show["bk563_openjev2"]["wilson_low_95"]) < 1e-9

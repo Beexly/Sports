@@ -10,6 +10,7 @@ import math
 import os
 import re
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -200,6 +201,14 @@ def test_sovereign_v61_rizzo_cv_primary_outputs_and_causal_wave1_consumption() -
 def test_connected_workflow_causal_presim_two_sided_ml_and_single_sided_fail_closed(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    import scripts.ops.preflight_live_roster_injury_gate as gate
+
+    class _FrozenW12Date(date):
+        @classmethod
+        def today(cls) -> date:
+            return date(2026, 11, 29)
+
+    monkeypatch.setattr(gate, "date", _FrozenW12Date)
     monkeypatch.setenv("GSE_OPERATOR_APPROVED_SIM_WEEKS", "12")
     from scripts.ops.gse_connected_game_workflow import (
         execute_connected_game_workflow,
