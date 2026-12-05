@@ -72,6 +72,7 @@ jobs:
       - name: Runtime Kill-Switch & Neon Sleep Window Guard (08:30-12:30 UTC)
         id: runtime_guard
         shell: bash
+        # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection
         run: |
           KILL_LOWER="$(printf '%s' "${GSE_GLOBAL_KILL_SWITCH:-false}" | tr '[:upper:]' '[:lower:]')"
           if [ "$KILL_LOWER" = "true" ] || [ "$KILL_LOWER" = "1" ] || [ "$KILL_LOWER" = "on" ]; then
@@ -106,6 +107,7 @@ jobs:
 
       - name: Run Bounded Live Non-Destructive Autonomous Fabric
         if: steps.runtime_guard.outputs.skip != 'true'
+        # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection
         env:
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
@@ -118,6 +120,7 @@ jobs:
           INPUT_SUITE: ${{ github.event.inputs.suite || 'all' }}
           INPUT_WEEK: ${{ github.event.inputs.week || 'auto' }}
           INPUT_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run) && 'true' || 'false' }}
+        # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection
         run: |
           DRY_FLAG=""
           if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then

@@ -99,8 +99,7 @@ function parseWorkflowJobs(yamlText) {
 if (!fs.existsSync(WORKFLOWS_DIR)) { // nosemgrep
   fail(".github/workflows", "missing workflows directory");
 } else {
-  const files = fs
-    .readdirSync(WORKFLOWS_DIR) // nosemgrep
+  const files = fs.readdirSync(WORKFLOWS_DIR) // nosemgrep
     .filter((f) => f.endsWith(".yml") || f.endsWith(".yaml"))
     .sort();
 

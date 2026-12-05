@@ -61,13 +61,25 @@ function estimateTokens(text: string): number {
 }
 
 function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&nbsp;/gi, " ");
+  return text.replace(/&(?:amp|lt|gt|quot|nbsp|#39|apos);/gi, (match) => {
+    switch (match.toLowerCase()) {
+      case "&amp;":
+        return "&";
+      case "&lt;":
+        return "<";
+      case "&gt;":
+        return ">";
+      case "&quot;":
+        return '"';
+      case "&#39;":
+      case "&apos;":
+        return "'";
+      case "&nbsp;":
+        return " ";
+      default:
+        return match;
+    }
+  });
 }
 
 function stripTags(fragment: string): string {

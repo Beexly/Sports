@@ -282,4 +282,37 @@ describe("change-hash-gate (Three-Tier Change-Hash Gate)", () => {
     expect(findUnique).toHaveBeenCalledTimes(2);
     expect(upsert).toHaveBeenCalledTimes(1);
   });
+
+  it("defers cursor persistence when deferCursorCommit is true until commitCursor() is called", async () => {
+    const store = new InMemoryChangeHashStore();
+    const res = await evaluateChangeHashGate({
+      source: "nflverse_injuries",
+      entityId: "2026",
+      rawPayload: [{ full_name: "Star QB", report_status: "Out" }],
+      store,
+      deferCursorCommit: true,
+    });
+    expect(res.dbWriteRequired).toBe(true);
+    // Transaction hasn't committed yet -> cursor must NOT be stored yet
+    expect(await store.get("nflverse_injuries", "2026")).toBeNull();
+    expect(store.size).toBe(0);
+
+    // Downstream write succeeds -> commitCursor persists once (idempotent on repeat calls)
+    await res.commitCursor();
+    await res.commitCursor();
+    const persisted = await store.get("nflverse_injuries", "2026");
+    expect(persisted).not.toBeNull();
+    expect(persisted?.lastTier).toBe("TIER_2_MATERIAL_CHANGE");
+
+    // Subsequent identical poll hits TIER_0 immediately
+    const second = await evaluateChangeHashGate({
+      source: "nflverse_injuries",
+      entityId: "2026",
+      rawPayload: [{ full_name: "Star QB", report_status: "Out" }],
+      store,
+      deferCursorCommit: true,
+    });
+    expect(second.tier).toBe("TIER_0_IDENTICAL");
+    expect(second.dbWriteRequired).toBe(false);
+  });
 });

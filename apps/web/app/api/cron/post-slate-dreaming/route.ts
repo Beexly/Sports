@@ -12,7 +12,7 @@ import { checkRuntimeKillSwitch } from "@/lib/ops/runtime-kill-switch";
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
-async function handleRequest(request: Request): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
   const authErr = cronAuthErrorBearerOnly(request);
   if (authErr) return authErr;
 
@@ -56,10 +56,6 @@ async function handleRequest(request: Request): Promise<NextResponse> {
   return NextResponse.json(result, { status: 200 });
 }
 
-export async function GET(request: Request): Promise<NextResponse> {
-  return handleRequest(request);
-}
-
 export async function POST(request: Request): Promise<NextResponse> {
-  return handleRequest(request);
+  return GET(request);
 }

@@ -415,7 +415,8 @@ class IntakeChangeHashGate:
             conn.commit()
 
     def _load_json_store(self) -> None:
-        assert self.cursor_path is not None
+        if self.cursor_path is None:
+            raise ValueError("cursor_path is required for json mode")
         if not self.cursor_path.is_file():
             return
         try:

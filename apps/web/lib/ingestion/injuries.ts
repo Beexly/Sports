@@ -72,6 +72,7 @@ export async function ingestInjuries(
     sliceExtractor: (r) => r,
     store: changeStore,
     now,
+    deferCursorCommit: true,
   });
   if (!hashGate.dbWriteRequired) {
     return { status: "ok", season, rowsWritten: 0, skippedUnchanged: true };
@@ -113,6 +114,7 @@ export async function ingestInjuries(
     ...chunks.map((c) => db.injury.createMany({ data: c })),
   ]);
   const rowsWritten = createdChunks.reduce((sum, c) => sum + c.count, 0);
+  await hashGate.commitCursor();
 
   return { status: "ok", season, rowsWritten };
 }

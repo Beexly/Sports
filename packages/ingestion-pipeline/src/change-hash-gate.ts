@@ -228,8 +228,10 @@ export class PrismaChangeHashStore implements ChangeHashStore {
   private readonly respectSleep: boolean;
   private readonly forceEnableWhenStub: boolean;
   private readonly persistTier0Hits: boolean;
+  private readonly hasExplicitClient: boolean;
 
   constructor(options: PrismaChangeHashStoreOptions = {}) {
+    this.hasExplicitClient = options.dbClient !== undefined;
     this.dbClient = (options.dbClient ?? db) as {
       readonly sourceIngestCursor?: SourceIngestCursorDelegate;
     };
@@ -243,8 +245,14 @@ export class PrismaChangeHashStore implements ChangeHashStore {
     if (this.respectSleep && isInNeonSleepWindow(this.nowFn())) {
       return false;
     }
-    if (!this.forceEnableWhenStub && this.dbClient === (db as unknown) && isStubDbEnvironment()) {
-      return false;
+    if (!this.hasExplicitClient) {
+      if (!this.forceEnableWhenStub && this.dbClient === (db as unknown) && isStubDbEnvironment()) {
+        return false;
+      }
+      const maybeConnect = (this.dbClient as Record<string, unknown> | undefined)?.["$connect"];
+      if (typeof maybeConnect !== "function") {
+        return false;
+      }
     }
     const delegate = this.dbClient?.sourceIngestCursor;
     return Boolean(
@@ -490,6 +498,7 @@ export interface EvaluateChangeHashGateInput<TSlice = unknown> {
   readonly etag?: string | null;
   readonly lastModified?: string | null;
   readonly httpStatus?: number | null;
+  readonly deferCursorCommit?: boolean;
   readonly sliceExtractor?: (rawPayload: string | Buffer | unknown) => TSlice;
   readonly materialDiffPredicate?: (ctx: {
     readonly prevSlice: TSlice | unknown | null;
@@ -516,6 +525,19 @@ export interface ChangeHashGateResult<TSlice = unknown> {
   readonly diffs: readonly ChangeHashDiff[];
   readonly hitCount: number;
   readonly reason: string;
+  readonly commitCursor: () => Promise<void>;
+}
+
+function buildCursorCommitter(
+  store: ChangeHashStore | undefined,
+  record: ChangeHashCursorRecord,
+): () => Promise<void> {
+  let committed = false;
+  return async () => {
+    if (committed || !store) return;
+    committed = true;
+    await store.set(record);
+  };
 }
 
 export async function evaluateChangeHashGate<TSlice = unknown>(
@@ -523,6 +545,7 @@ export async function evaluateChangeHashGate<TSlice = unknown>(
 ): Promise<ChangeHashGateResult<TSlice>> {
   const now = input.now ?? new Date();
   const store = input.store;
+  const deferCommit = Boolean(input.deferCursorCommit);
   const prev = store ? await store.get(input.source, input.entityId) : null;
 
   const rawMaterial: string | Buffer = Buffer.isBuffer(input.rawPayload)
@@ -536,21 +559,20 @@ export async function evaluateChangeHashGate<TSlice = unknown>(
   // Tier 0: HTTP 304 or exact raw SHA-256 match
   if (input.httpStatus === 304 || (prev !== null && rawSha256 === prev.rawSha256)) {
     const hitCount = (prev?.hitCount ?? 0) + 1;
-    if (store) {
-      await store.set({
-        source: input.source,
-        entityId: input.entityId,
-        etag: input.etag ?? prev?.etag ?? null,
-        lastModified: input.lastModified ?? prev?.lastModified ?? null,
-        rawSha256,
-        sliceSha256: prev?.sliceSha256 ?? null,
-        lastMaterialSha256: prev?.lastMaterialSha256 ?? null,
-        lastSliceJson: prev?.lastSliceJson ?? null,
-        lastTier: "TIER_0_IDENTICAL",
-        hitCount,
-        checkedAt: now,
-      });
-    }
+    const commitCursor = buildCursorCommitter(store, {
+      source: input.source,
+      entityId: input.entityId,
+      etag: input.etag ?? prev?.etag ?? null,
+      lastModified: input.lastModified ?? prev?.lastModified ?? null,
+      rawSha256,
+      sliceSha256: prev?.sliceSha256 ?? null,
+      lastMaterialSha256: prev?.lastMaterialSha256 ?? null,
+      lastSliceJson: prev?.lastSliceJson ?? null,
+      lastTier: "TIER_0_IDENTICAL",
+      hitCount,
+      checkedAt: now,
+    });
+    await commitCursor();
     return {
       tier: "TIER_0_IDENTICAL",
       source: input.source,
@@ -566,6 +588,7 @@ export async function evaluateChangeHashGate<TSlice = unknown>(
       diffs: [],
       hitCount,
       reason: input.httpStatus === 304 ? "http_304_not_modified" : "raw_sha256_identical",
+      commitCursor,
     };
   }
 
@@ -578,21 +601,20 @@ export async function evaluateChangeHashGate<TSlice = unknown>(
   // Tier 1: raw changed, but canonical slice SHA-256 is identical
   if (prev !== null && prev.sliceSha256 && sliceSha256 === prev.sliceSha256) {
     const hitCount = prev.hitCount + 1;
-    if (store) {
-      await store.set({
-        source: input.source,
-        entityId: input.entityId,
-        etag: input.etag ?? prev.etag ?? null,
-        lastModified: input.lastModified ?? prev.lastModified ?? null,
-        rawSha256,
-        sliceSha256,
-        lastMaterialSha256: prev.lastMaterialSha256 ?? null,
-        lastSliceJson: nextSlice,
-        lastTier: "TIER_1_STRUCTURED_DIFF",
-        hitCount,
-        checkedAt: now,
-      });
-    }
+    const commitCursor = buildCursorCommitter(store, {
+      source: input.source,
+      entityId: input.entityId,
+      etag: input.etag ?? prev.etag ?? null,
+      lastModified: input.lastModified ?? prev.lastModified ?? null,
+      rawSha256,
+      sliceSha256,
+      lastMaterialSha256: prev.lastMaterialSha256 ?? null,
+      lastSliceJson: nextSlice,
+      lastTier: "TIER_1_STRUCTURED_DIFF",
+      hitCount,
+      checkedAt: now,
+    });
+    await commitCursor();
     return {
       tier: "TIER_1_STRUCTURED_DIFF",
       source: input.source,
@@ -608,6 +630,7 @@ export async function evaluateChangeHashGate<TSlice = unknown>(
       diffs: [],
       hitCount,
       reason: "slice_sha256_identical",
+      commitCursor,
     };
   }
 
@@ -622,20 +645,21 @@ export async function evaluateChangeHashGate<TSlice = unknown>(
   });
 
   if (isMaterial) {
-    if (store) {
-      await store.set({
-        source: input.source,
-        entityId: input.entityId,
-        etag: input.etag ?? prev?.etag ?? null,
-        lastModified: input.lastModified ?? prev?.lastModified ?? null,
-        rawSha256,
-        sliceSha256,
-        lastMaterialSha256: sliceSha256,
-        lastSliceJson: nextSlice,
-        lastTier: "TIER_2_MATERIAL_CHANGE",
-        hitCount: 0,
-        checkedAt: now,
-      });
+    const commitCursor = buildCursorCommitter(store, {
+      source: input.source,
+      entityId: input.entityId,
+      etag: input.etag ?? prev?.etag ?? null,
+      lastModified: input.lastModified ?? prev?.lastModified ?? null,
+      rawSha256,
+      sliceSha256,
+      lastMaterialSha256: sliceSha256,
+      lastSliceJson: nextSlice,
+      lastTier: "TIER_2_MATERIAL_CHANGE",
+      hitCount: 0,
+      checkedAt: now,
+    });
+    if (!deferCommit) {
+      await commitCursor();
     }
     return {
       tier: "TIER_2_MATERIAL_CHANGE",
@@ -652,24 +676,26 @@ export async function evaluateChangeHashGate<TSlice = unknown>(
       diffs,
       hitCount: 0,
       reason: isFirstSeen ? "first_seen_material_baseline" : "material_diff_detected",
+      commitCursor,
     };
   }
 
   const hitCount = (prev?.hitCount ?? 0) + 1;
-  if (store) {
-    await store.set({
-      source: input.source,
-      entityId: input.entityId,
-      etag: input.etag ?? prev?.etag ?? null,
-      lastModified: input.lastModified ?? prev?.lastModified ?? null,
-      rawSha256,
-      sliceSha256,
-      lastMaterialSha256: prev?.lastMaterialSha256 ?? null,
-      lastSliceJson: nextSlice,
-      lastTier: "TIER_1_STRUCTURED_DIFF",
-      hitCount,
-      checkedAt: now,
-    });
+  const commitCursor = buildCursorCommitter(store, {
+    source: input.source,
+    entityId: input.entityId,
+    etag: input.etag ?? prev?.etag ?? null,
+    lastModified: input.lastModified ?? prev?.lastModified ?? null,
+    rawSha256,
+    sliceSha256,
+    lastMaterialSha256: prev?.lastMaterialSha256 ?? null,
+    lastSliceJson: nextSlice,
+    lastTier: "TIER_1_STRUCTURED_DIFF",
+    hitCount,
+    checkedAt: now,
+  });
+  if (!deferCommit) {
+    await commitCursor();
   }
   return {
     tier: "TIER_1_STRUCTURED_DIFF",
@@ -686,5 +712,6 @@ export async function evaluateChangeHashGate<TSlice = unknown>(
     diffs,
     hitCount,
     reason: "minor_non_material_diff",
+    commitCursor,
   };
 }

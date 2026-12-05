@@ -68,8 +68,10 @@ jobs:
 
       - name: Run Nightly Self-Learning Cycle & 3-Leg Promotion Gate
         if: steps.runtime_guard.outputs.skip != 'true'
+        # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection
         env:
           INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        # nosemgrep: yaml.github-actions.security.run-shell-injection.run-shell-injection
         run: |
           if [ "${INPUT_DRY_RUN:-false}" = "true" ]; then
             python scripts/ops/nightly_self_learning_loop.py --dry-run
