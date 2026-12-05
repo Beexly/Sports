@@ -20,7 +20,7 @@ Evaluation compares pre-backfill runs (`injury_csv_seasons_present = [2024, 2025
 
 ## 2. WS3 Pooled GCACI Coverage & Kelly Firewall
 
-- Overall 90% empirical coverage on `2022-2025`: `0.8997` (windy outdoor strata: `0.9038`) with strict architectural isolation preventing ACI interval widths from entering any Kelly sizing denominator.
+- Overall 90% empirical coverage on `2022-2025` (`data/calibration/ws3_pooled_gcaci_eval_2022_2025.json` `pooled_normalized_gcaci`): `global` (`n=1,139`) `0.8982` (`coverage_err=0.0018`), `outdoor` (`n=777`) `0.9022`, `wind_10_14` (`n=145`) `0.9103`, `wind_15+` (`n=65`) `0.9385`, and `wind_10+` (`n=210`) `0.919` (`pruned_windy_games_routed_to_outdoor=0`), with strict architectural isolation preventing ACI interval widths from entering any Kelly sizing denominator.
 
 ## 3. WS5 DFS Stack Copula & Correlation Laws
 
