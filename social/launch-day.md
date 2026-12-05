@@ -201,24 +201,20 @@
 
 ---
 
-## Asset checklist (Canva, free tier — ~15 min each)
+## Asset checklist (Public Identity Stack - Canva is Tier 3 / Internal Drafts Only)
 
-- [ ] **Round 1 launch card** (1080×1080): radial cosmic gradient (orbital cyan upper-left, ion magenta lower-right), orbital mark + "GALAXY SPORTS EDGE" wordmark, "Find the signal before the market moves." footer
-- [ ] **Calibration Report diagram** (1080×1350): five operating phases stacked vertically — Ingest → Score → Calibrate → Publish → Settle
-- [ ] **Five-pillar graphic** (1080×1080): INTELLIGENCE / PRECISION / ADVANTAGE / DISCIPLINE / RESULTS — each with its one-line definition
-- [ ] **Single-line truth bomb template** (1080×1080): one bold sentence centered, orbital-cyan corner glow, magenta accent stripe, reusable
+Per the 2026-12-05 creative tools approval list, **Canva** is **Tier 3 (internal drafts and quick internal decks only)** and must not be used for GSE's public visual identity. Produce public assets in **Figma** (system of record), **FLUX 3.1 Image** (Tier 1 high-volume hex-locked stat graphics; caution: hosted-API output-ownership terms remain UNVERIFIED - flag before any sponsor-facing output ships), **Recraft V4.1** (Tier 1 native editable SVG logos/motifs), or **Reve 2.1** (Tier 2 situational editable-layout stat cards):
 
-### Brand colors for Canva (verbatim from Brand Use Pack §4)
-- Obsidian Black: `#050608`
-- Ion White: `#F6F7FA`
-- Orbital Cyan: `#00E5FF`
-- Ion Magenta: `#FF2DD6`
-- Soft Ultraviolet: `#7A5CFF`
-- Steel Gray: `#1A1D23`
+- [ ] **Round 1 launch card** (1080x1080, Figma / Recraft V4.1 SVG mark + FLUX 3.1 hex-locked layout): flat Obsidian (`#08090C`) + Eclipse (`#12141A`) panel with `1px` Mineral border (`#23262E`), GSE mark + "GALAXY SPORTS EDGE" wordmark, Signal Teal (`#2DD4BF`) + Ember (`#FF4D2E` with `#1A0703` dark ink) accents, "Find the signal before the market moves." footer
+- [ ] **Calibration Report diagram** (1080x1350, Figma / Reve 2.1 editable layout): five operating phases stacked vertically - Ingest -> Score -> Calibrate -> Publish -> Settle
+- [ ] **Five-pillar graphic** (1080x1080, Figma / FLUX 3.1 hex-locked): INTELLIGENCE / PRECISION / ADVANTAGE / DISCIPLINE / RESULTS - each with its one-line definition
+- [ ] **Single-line truth bomb template** (1080x1080, Figma / Reve 2.1 editable layout): one bold sentence centered, flat FIELD dark surface, crisp `1px` mineral border, Signal Teal eyebrow tag
 
-### Fonts (free in Canva)
-- **Exo 2** — primary display (headlines, the wordmark, eyebrows)
-- **Inter** — primary text (paragraphs, captions)
-- **JetBrains Mono** — code and telemetry only (rare)
+### Brand colors and typography (Single Authority: `apps/web/DESIGN.md` FIELD System)
+- **Obsidian Canvas:** `#08090C` | **Eclipse Panel:** `#12141A` | **Mineral Border:** `#23262E` / `#31353F`
+- **Bone / Fog / Mist Ink:** `#EDE8E0` / `#C4BFB6` / `#A8A39B`
+- **Ember Primary CTA:** `#FF4D2E` (strictly paired with `#1A0703` dark ink)
+- **Signal Teal Active Tag:** `#2DD4BF` (strictly paired with `#041A18` dark ink)
+- **Typography:** `Big Shoulders Display` (headings/wordmark) + `IBM Plex Sans` with `tabular-nums` (body/metrics/captions)
+- **Retired (never use):** `#050608`, `#00E5FF`, `#FF2DD6`, `#7A5CFF`, neon halos, and Exo 2 / Inter / JetBrains Mono overrides.
 
-All three are in the live product, so the visual identity stays consistent end-to-end.
