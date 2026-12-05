@@ -70,6 +70,7 @@ def test_expc_non_offensive_td_exclusion_shifts_dst_residuals(
     cols = expC_copula.PBP_COLS
     # Resolve column keys dynamically to keep static-analysis rules clean on synthetic test rows.
     col_p_att = cols[9]
+    col_comp = cols[11]
     col_p_td = cols[15]
 
     roster_lines = [
@@ -120,11 +121,11 @@ def test_expc_non_offensive_td_exclusion_shifts_dst_residuals(
                         base,
                         extra={
                             col_p_att: "1",
+                            col_comp: "1",
                             col_p_td: "1" if (wk + shift) % 2 == 0 else "0",
                         },
                         posteam=tm,
                         defteam=opp,
-                        complete_pass="1",
                         passing_yards=str(60 + ((wk * wk + shift) % 11) * 18),
                         receiving_yards=str(60 + ((wk * wk + shift) % 11) * 18),
                         touchdown="1" if (wk + shift) % 2 == 0 else "0",
@@ -136,10 +137,9 @@ def test_expc_non_offensive_td_exclusion_shifts_dst_residuals(
                 rows.append(
                     _row(
                         base,
-                        extra={col_p_att: "1"},
+                        extra={col_p_att: "1", col_comp: "1"},
                         posteam=tm,
                         defteam=opp,
-                        complete_pass="1",
                         passing_yards=str(20 + ((wk * 5 + shift) % 9) * 11),
                         receiving_yards=str(20 + ((wk * 5 + shift) % 9) * 11),
                         passer_player_id=f"QB_{tm}",
@@ -149,10 +149,9 @@ def test_expc_non_offensive_td_exclusion_shifts_dst_residuals(
                 rows.append(
                     _row(
                         base,
-                        extra={col_p_att: "1"},
+                        extra={col_p_att: "1", col_comp: "1"},
                         posteam=tm,
                         defteam=opp,
-                        complete_pass="1",
                         passing_yards=str(15 + ((wk * 7 + shift) % 8) * 10),
                         receiving_yards=str(15 + ((wk * 7 + shift) % 8) * 10),
                         passer_player_id=f"QB_{tm}",
