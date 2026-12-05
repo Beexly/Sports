@@ -21,6 +21,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    scroll-padding-top: 7.5rem;
   }
 
   body {
@@ -36,6 +37,11 @@
     color: var(--ion-white);
     letter-spacing: -0.02em;
     line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -59,7 +65,7 @@
 @layer components {
   /* Buttons — primary uses plasma, secondary stays neutral. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200;
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)];
     background: var(--plasma);
     color: var(--plasma-ink);
   }

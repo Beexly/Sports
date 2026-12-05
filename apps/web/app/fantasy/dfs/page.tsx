@@ -111,14 +111,7 @@ export default async function DfsSuitePage() {
       eyebrow="Galaxy Sports Edge - DraftKings DFS Command Center"
       accent="plasma"
       projectionsBadge={false}
-      title={
-        <>
-          DraftKings DFS{" "}
-          <span className="gse-editorial" style={{ fontSize: "1.08em" }}>
-            Sim Workbench &amp; Pool.
-          </span>
-        </>
-      }
+      title="DraftKings DFS Sim Workbench & Pool."
       intro="Live Week 13 DraftKings Classic and Showdown slates, correlated multi-lineup simulation, formula-safe CSV export, and instant pre-kickoff lineup repair."
       note={note}
       wide
@@ -126,9 +119,9 @@ export default async function DfsSuitePage() {
       <div className="mb-6">
         <NflAnalyticsTabs activeHref="/fantasy/dfs" />
       </div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border border-mineral bg-eclipse px-5 py-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-mineral bg-eclipse px-5 py-4">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-plasma">
+          <p className="font-mono text-[13px] uppercase tracking-[0.14em] text-plasma">
             Member Slate Packs · {activePoolCount} Active Priced Players
           </p>
           <p className="mt-1 text-sm font-semibold text-ion-white">
@@ -143,7 +136,7 @@ export default async function DfsSuitePage() {
           plan="credit-back"
           price={39}
           ctaLabel="dfs_sticky_packages_cta"
-          className="inline-flex min-h-11 items-center justify-center bg-plasma px-5 py-2.5 font-numerals text-xs font-semibold uppercase tracking-[0.16em] text-plasma-ink transition-opacity hover:opacity-90"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-plasma px-5 py-2.5 font-numerals text-[13px] font-semibold uppercase tracking-[0.12em] text-plasma-ink transition-[background-color,opacity] duration-150 hover:bg-plasma-glow"
         >
           Explore Member Packs -&gt;
         </TrackedCheckoutLink>

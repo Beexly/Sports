@@ -113,7 +113,7 @@ export default async function PackagesPage({
       <main id="main-content" className="mx-auto w-full max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
         <header className="scroll-mt-32 border-b border-mineral pb-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="inline-flex items-center gap-2 rounded-full border border-signal/35 bg-signal/10 px-3.5 py-1 font-numerals text-xs font-semibold uppercase tracking-[0.14em] text-signal-soft sm:text-sm">
+            <p className="inline-flex items-center gap-2 rounded-full border border-signal/35 bg-signal/10 px-3.5 py-1.5 font-numerals text-[13px] font-semibold uppercase tracking-[0.12em] text-signal-soft sm:text-sm">
               <span className="h-2 w-2 rounded-full bg-signal" />
               {activeSlate.headerLabel}
             </p>
@@ -127,7 +127,7 @@ export default async function PackagesPage({
               plan="free"
               ctaLabel="join_free_whop_war_room_header"
               data-testid="free-war-room-cta"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded border border-ion-2/70 bg-eclipse px-4 py-2 font-numerals text-xs font-bold uppercase tracking-[0.14em] text-ion-white transition-colors hover:border-plasma hover:text-caution"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border border-ion-2/70 bg-eclipse px-4 py-2 font-numerals text-[13px] font-bold uppercase tracking-[0.12em] text-ion-white transition-colors hover:border-plasma hover:text-caution sm:w-auto"
             >
               Join Free Whop War Room | $0
             </TrackedCheckoutLink>
@@ -201,12 +201,12 @@ export default async function PackagesPage({
                 </span>
                 <span
                   data-testid="packages-sharp20-badge"
-                  className="rounded border border-caution/60 bg-caution/15 px-3.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wide text-caution sm:text-sm"
+                  className="rounded border border-caution/60 bg-caution/15 px-3.5 py-1.5 font-mono text-[13px] font-bold uppercase tracking-wide text-caution sm:text-sm"
                 >
                   Code {ACTIVE_PRE_KICKOFF_PROMO_CODE} - $29 Standard Drops to $23.20 (Save $5.80; First Payment, New Users, All Products)
                 </span>
               </div>
-              <span className="font-numerals text-xs leading-relaxed text-ion-1">
+              <span className="font-numerals text-[13px] leading-relaxed text-ion-1">
                 $39 Credit-Back Sunday Slate: if it finishes even or down, get a free same-tier replacement pack for 7 days (use it or lose it; does not apply toward $149 Rest-of-Season)
               </span>
             </div>
@@ -216,17 +216,17 @@ export default async function PackagesPage({
                 role="status"
                 aria-live="polite"
                 data-testid="packages-checkout-closed-banner"
-                className="flex flex-wrap items-center justify-between gap-3 rounded border border-mineral-hi bg-carbon px-4 py-3 text-sm leading-6 text-ion-white/90"
+                className="flex flex-wrap items-center justify-between gap-3 border-t border-mineral bg-carbon/70 px-4 py-3 text-sm leading-6 text-ion-white/90"
               >
                 <span>
                   Single-slate checkout opens once pregame injury, line-move, and final verification
                   checks clear. Pro Founding ($39/mo) and Live /ev tools are open right now.
                 </span>
-                <span className="flex flex-wrap items-center gap-4 font-numerals font-semibold uppercase tracking-[0.12em]">
-                  <Link href="/ev" className="font-bold text-caution underline underline-offset-4 hover:text-ion-white">
+                <span className="flex flex-wrap items-center gap-4 font-numerals font-semibold uppercase tracking-[0.1em]">
+                  <Link href="/ev" className="inline-flex min-h-[44px] items-center text-[13px] font-bold text-caution underline underline-offset-4 hover:text-ion-white">
                     Open Free /ev Scanner -&gt;
                   </Link>
-                  <a href="#offer-email-capture" className="text-ion-white underline underline-offset-4 hover:text-caution">
+                  <a href="#offer-email-capture" className="inline-flex min-h-[44px] items-center text-[13px] text-ion-white underline underline-offset-4 hover:text-caution">
                     Get Free Pre-Inactives Alerts -&gt;
                   </a>
                 </span>

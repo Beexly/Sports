@@ -93,12 +93,11 @@ export function CommandPalette() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open command palette"
-        className="fixed bottom-5 right-5 z-[90] flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium shadow-lg transition-transform hover:-translate-y-0.5"
-        style={{ background: "rgba(10,13,20,0.85)", border: `1px solid ${BRAND_COLORS.steelGray}`, color: "#c8d2dd", backdropFilter: "blur(8px)" }}
+        className="fixed bottom-5 right-5 z-[90] hidden min-h-[44px] items-center gap-2 rounded-full border border-mineral-hi bg-eclipse/95 px-4 py-2 text-[13px] font-medium text-ion-1 shadow-float transition-[transform,border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-plasma hover:text-ion-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma md:flex"
       >
-        <span aria-hidden style={{ color: BRAND_COLORS.orbitalCyan }}>⌘</span>
-        <span className="hidden sm:inline">Jump to…</span>
-        <kbd className="rounded px-1 py-0.5 text-[10px]" style={{ background: "rgba(255,255,255,0.06)" }}>⌘K</kbd>
+        <span aria-hidden className="text-plasma">⌘</span>
+        <span>Jump to…</span>
+        <kbd className="rounded bg-titanium px-1.5 py-0.5 text-xs text-ion-1">⌘K</kbd>
       </button>
     );
   }
@@ -114,8 +113,8 @@ export function CommandPalette() {
   return (
     <div className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal="true" aria-label="Command palette">
       <button type="button" aria-label="Close" className="absolute inset-0 cursor-default" style={{ background: "rgba(2,4,8,0.7)", backdropFilter: "blur(4px)" }} onClick={() => setOpen(false)} />
-      <div className="surface-card relative w-full max-w-xl overflow-hidden p-0" style={{ boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }}>
-        <div className="flex items-center gap-3 border-b px-4 py-3" style={{ borderColor: BRAND_COLORS.steelGray }}>
+      <div className="surface-card relative w-full max-w-xl overflow-hidden p-0 shadow-modal">
+        <div className="flex items-center gap-3 border-b border-mineral px-4 py-3">
           <span aria-hidden style={{ color: BRAND_COLORS.orbitalCyan }}>⌘</span>
           <input
             ref={inputRef}
@@ -123,25 +122,25 @@ export function CommandPalette() {
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onInputKey}
             placeholder="Jump to anything: board, fantasy, tracker…"
-            className="flex-1 bg-transparent text-sm text-white outline-none placeholder:text-ink-600"
+            className="flex-1 bg-transparent text-sm text-ion-white outline-none placeholder:text-ion-2"
             aria-label="Search commands"
           />
-          <kbd className="rounded px-1.5 py-0.5 text-[10px] text-ink-600" style={{ background: "rgba(255,255,255,0.06)" }}>esc</kbd>
+          <kbd className="rounded bg-titanium px-2 py-0.5 text-xs text-ion-1">esc</kbd>
         </div>
 
         <div className="max-h-[52vh] overflow-y-auto p-2">
-          {results.length === 0 && <p className="px-3 py-6 text-center text-sm text-ink-500">No matches.</p>}
+          {results.length === 0 && <p className="px-3 py-6 text-center text-sm text-ion-2">No matches.</p>}
           {groups.map((g) => (
             <div key={g.name} className="mb-1">
-              <p className="px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-ink-600">{g.name}</p>
+              <p className="px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-ion-2">{g.name}</p>
               {g.items.map(({ c, i }) => (
                 <button
                   key={c.href}
                   type="button"
                   onMouseEnter={() => setActive(i)}
                   onClick={() => go(c.href)}
-                  className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm"
-                  style={{ background: active === i ? `${BRAND_COLORS.orbitalCyan}14` : "transparent", color: active === i ? "#fff" : "#c8d2dd" }}
+                  className="flex min-h-[44px] w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm transition-[background-color,color] duration-150"
+                  style={{ background: active === i ? `${BRAND_COLORS.orbitalCyan}14` : "transparent", color: active === i ? "#EDE8E0" : "#C4BFB6" }}
                 >
                   <span className="flex-1 truncate">{c.label}</span>
                   {active === i && <span aria-hidden style={{ color: BRAND_COLORS.orbitalCyan }}>↵</span>}
