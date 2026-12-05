@@ -5,6 +5,15 @@ next role must do.
 
 ---
 
+## 2026-12-05 (UTC) -- Track D: CLI Unified Pick Reconciler, Calibration Lock & Private Confidence-Tier Review
+
+- **What changed**: Added `scripts/ops/reconcile_cli_picks_ledger.py`, `tests/unit/test_reconcile_cli_picks_ledger.py`, and `data/calibration/cli_unified_graded_ledger_2026.json` (`1,104` deduplicated graded CLI picks across W8-W13 including `45` newly ESPN-graded W12 Sun/MNF + W13 TNF KC@LAR plays), plus `scripts/ops/confidence_tier_calibration_lock.py` (with `--cli-ledger` metadata hook), `scripts/ops/test_confidence_tier_calibration_lock.py`, `data/calibration/confidence_tier_lock_2026.json`, `apps/web/lib/ledger/confidence-tier-lock-view.ts`, `confidenceTierBreakdown` / `summarizeConfidenceTierCalibrationArtifact` in `apps/web/lib/ledger/verify-math.ts`, and standalone `<ConfidenceTierBreakdownCard />` kept off public `/record` and `/calibration` pages pending founder review.
+- **Proven**: `ruff check`, `pytest tests/unit/test_reconcile_cli_picks_ledger.py scripts/ops/test_confidence_tier_calibration_lock.py`, Vitest (13 record/calibration/guardrail test suites), `eslint --max-warnings=0`, `next build`, `tsc --noEmit`, `trust-gate.mjs`, and `connected-workflow-dossier-guard.py`. Live Neon `hermes_ro` audit confirmed Neon `picks` (`6,569` rows) holds automated multi-sport game lines (`0` props/TDs/SGPs), explaining why CLI cards needed `reconcile_cli_picks_ledger.py`.
+- **Not proven / gaps**: Pending remote CI merge after PR #1367; public exposure of `<ConfidenceTierBreakdownCard />` intentionally held until founder reviews W8-W13 CLI confidence-tier outcomes.
+- **Next role**: Rebase onto post-#1367 `origin/main`, push Track D PR, merge on CI green, and run Track F verification + live HTTPS checks.
+
+---
+
 ## 2026-12-05 (UTC) -- Simplify /picks, /calibration, /record & /props Plain-English Copy
 
 - **What changed**: Simplified `apps/web/app/picks/page.tsx`, `apps/web/app/calibration/page.tsx`, `apps/web/app/record/page.tsx`, and `apps/web/app/props/page.tsx` to strip legacy `"Calibration progress"`, `"Status: LOCKED"`, `"recomputed from the database"`, `"commitment hashes"`, `"50-59 filler bucket count"`, and `"Brier Bluff Tax Lab"` developer jargon from public UI while preserving `38-13-1 (+22.85u)` and 200-play gating.

@@ -229,3 +229,266 @@ export function confidenceBuckets(confidences: readonly number[]): ConfidenceBuc
     count: confidences.filter((c) => Number.isFinite(c) && c >= b.min && c <= b.max).length,
   }));
 }
+
+export type ConfidenceTierBandLabel = "50-59" | "60-69" | "70-79" | "80-89" | "90-100";
+
+export interface ConfidenceTierPickInput extends OfficialPickRow {
+  readonly confidence: number | null;
+  readonly clvLockPrice?: number | null;
+  readonly entryOdds?: number | null;
+  readonly pickType?: string | null;
+}
+
+export interface ConfidenceTierRecord {
+  readonly label: ConfidenceTierBandLabel;
+  readonly min: number;
+  readonly max: number;
+  readonly count: number;
+  readonly wins: number;
+  readonly losses: number;
+  readonly pushes: number;
+  readonly decided: number;
+  readonly units: number;
+  readonly pricedPicks: number;
+  /** Strictly null whenever !gateUnlocked || decided < 15. */
+  readonly observedWinRate: number | null;
+}
+
+const TIER_BANDS: ReadonlyArray<{
+  readonly label: ConfidenceTierBandLabel;
+  readonly min: number;
+  readonly max: number;
+}> = [
+  { label: "50-59", min: 50, max: 59 },
+  { label: "60-69", min: 60, max: 69 },
+  { label: "70-79", min: 70, max: 79 },
+  { label: "80-89", min: 80, max: 89 },
+  { label: "90-100", min: 90, max: 100 },
+];
+
+function bandIndexForConfidence(confidence: number | null): number {
+  if (confidence === null || !Number.isFinite(confidence)) return -1;
+  if (confidence < 50 || confidence > 100) return -1;
+  if (confidence < 60) return 0;
+  if (confidence < 70) return 1;
+  if (confidence < 80) return 2;
+  if (confidence < 90) return 3;
+  return 4;
+}
+
+/**
+ * Per-tier W-L-P, net units, and gated observed win rate across official
+ * settled plays. Honors the 200-bet law AND per-tier minimum sample floor:
+ * `observedWinRate` is strictly `null` unless `gateUnlocked && decided >= 15`.
+ */
+export function confidenceTierBreakdown(
+  rows: readonly ConfidenceTierPickInput[],
+  gateUnlocked: boolean,
+): ConfidenceTierRecord[] {
+  const accumulators = TIER_BANDS.map(() => ({
+    wins: 0,
+    losses: 0,
+    pushes: 0,
+    units: 0,
+    pricedPicks: 0,
+  }));
+
+  for (const row of rows) {
+    if (!isOfficialPlay(row) || !isSettledResult(row.result)) continue;
+    const bandIdx = bandIndexForConfidence(row.confidence);
+    if (bandIdx < 0) continue;
+    const acc = accumulators[bandIdx]!;
+    if (row.result === "WIN") acc.wins += 1;
+    else if (row.result === "LOSS") acc.losses += 1;
+    else if (row.result === "PUSH") acc.pushes += 1;
+
+    const profit = unitProfit(row.result, row.clvLockPrice ?? row.entryOdds ?? null);
+    if (profit !== null) {
+      acc.units += profit;
+      acc.pricedPicks += 1;
+    }
+  }
+
+  return TIER_BANDS.map((band, idx) => {
+    const acc = accumulators[idx]!;
+    const count = acc.wins + acc.losses + acc.pushes;
+    const decided = acc.wins + acc.losses;
+    return {
+      label: band.label,
+      min: band.min,
+      max: band.max,
+      count,
+      wins: acc.wins,
+      losses: acc.losses,
+      pushes: acc.pushes,
+      decided,
+      units: round2(acc.units),
+      pricedPicks: acc.pricedPicks,
+      observedWinRate: gateUnlocked && decided >= 15 ? round4(acc.wins / decided) : null,
+    };
+  });
+}
+
+export interface ConfidenceTierAuditMarketRow {
+  readonly key: "SPREAD" | "TOTAL" | "MONEYLINE" | "PLAYER_PROP";
+  readonly label: "Spreads" | "Totals" | "Moneylines" | "Player Props";
+  readonly settledCount: number;
+  readonly maxCertifiedTierInt: number;
+  readonly certified80Plus: boolean;
+  readonly inversionsDetected: boolean;
+  readonly statusSummary: string;
+}
+
+export interface ConfidenceTierAuditSummary {
+  readonly available: boolean;
+  readonly schemaVersion: string | null;
+  readonly minBucketSample: number;
+  readonly totalAuditedPlays: number;
+  readonly overallMaxTierCapInt: number;
+  readonly highTierCappedBelow80: boolean;
+  readonly headlineStatus: string;
+  readonly plainEnglishExplanation: string;
+  readonly markets: readonly ConfidenceTierAuditMarketRow[];
+  readonly artifactSha256Prefix: string | null;
+}
+
+const JARGON_PATTERNS: ReadonlyArray<readonly [RegExp, string]> = [
+  [/\b(?:Brier|ECE|PAVA|isotonic|Wilson|Poisson-binomial|Sniper\s*5|JEV|Sinkhorn|Cholesky|HMNN|DropConnect|Romano\s*CQR|tau_hat|Optimal\s*Transport)\b/gi, "score audit"],
+  [/10,000\s*worlds/gi, "game simulations"],
+  [/\block\b/gi, "cap"],
+];
+
+/** Scrub internal modeling jargon or prohibited hype words from public summary strings. */
+export function sanitizeTierAuditCopy(text: string): string {
+  let clean = text;
+  for (const [pattern, replacement] of JARGON_PATTERNS) {
+    clean = clean.replace(pattern, replacement);
+  }
+  return clean.replace(/\s+/g, " ").trim();
+}
+
+const MARKET_DISPLAY_META: ReadonlyArray<{
+  readonly key: "SPREAD" | "TOTAL" | "MONEYLINE" | "PLAYER_PROP";
+  readonly label: "Spreads" | "Totals" | "Moneylines" | "Player Props";
+}> = [
+  { key: "SPREAD", label: "Spreads" },
+  { key: "TOTAL", label: "Totals" },
+  { key: "MONEYLINE", label: "Moneylines" },
+  { key: "PLAYER_PROP", label: "Player Props" },
+];
+
+const DEFAULT_FALLBACK_SUMMARY: ConfidenceTierAuditSummary = {
+  available: false,
+  schemaVersion: null,
+  minBucketSample: 30,
+  totalAuditedPlays: 0,
+  overallMaxTierCapInt: 79,
+  highTierCappedBelow80: true,
+  headlineStatus: "Market cap active until full-sample tier proof",
+  plainEnglishExplanation:
+    "Spreads, Totals, and Moneylines are tracked in separate buckets, and no high score badge (80/100+) is issued unless that exact market bucket proves it over a full sample.",
+  markets: MARKET_DISPLAY_META.map((m) => ({
+    key: m.key,
+    label: m.label,
+    settledCount: 0,
+    maxCertifiedTierInt: 79,
+    certified80Plus: false,
+    inversionsDetected: false,
+    statusSummary: "Collecting market sample; capped below 80/100",
+  })),
+  artifactSha256Prefix: null,
+};
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+/**
+ * Build a plain-English, jargon-free summary from a parsed
+ * `confidence_tier_lock_2026.json` payload. Returns an honest fallback when
+ * missing or malformed.
+ */
+export function summarizeConfidenceTierCalibrationArtifact(
+  raw: unknown,
+): ConfidenceTierAuditSummary {
+  const doc = asRecord(raw);
+  if (!doc) return DEFAULT_FALLBACK_SUMMARY;
+
+  const marketsObj = asRecord(doc.markets);
+  const configObj = asRecord(doc.config);
+  const popObj = asRecord(doc.population);
+  if (!marketsObj) return DEFAULT_FALLBACK_SUMMARY;
+
+  const minBucketSample =
+    typeof configObj?.min_bucket_n === "number" && Number.isFinite(configObj.min_bucket_n)
+      ? Math.max(1, Math.round(configObj.min_bucket_n))
+      : 30;
+  const totalAuditedPlays =
+    typeof popObj?.decided === "number" && Number.isFinite(popObj.decided)
+      ? Math.max(0, Math.round(popObj.decided))
+      : 0;
+
+  const markets: ConfidenceTierAuditMarketRow[] = MARKET_DISPLAY_META.map((meta) => {
+    const entry = asRecord(marketsObj[meta.key]);
+    const settledCount =
+      typeof entry?.settled === "number" && Number.isFinite(entry.settled)
+        ? Math.max(0, Math.round(entry.settled))
+        : 0;
+    const rawCap =
+      typeof entry?.max_certified_tier_int === "number" &&
+      Number.isFinite(entry.max_certified_tier_int)
+        ? Math.round(entry.max_certified_tier_int)
+        : 79;
+    const maxCertifiedTierInt = Math.max(50, Math.min(99, rawCap));
+    const certified80Plus = entry?.certified_80_plus_any === true && maxCertifiedTierInt >= 80;
+    const inversionsDetected = entry?.inversions_detected === true;
+
+    const statusSummary =
+      settledCount === 0
+        ? `No settled audit sample yet · Capped below 80/100`
+        : certified80Plus
+          ? `Full sample cleared · High tiers open up to ${maxCertifiedTierInt}/100`
+          : `Max tier ${maxCertifiedTierInt}/100 across ${settledCount.toLocaleString("en-US")} plays · 80/100+ held back`;
+
+    return {
+      key: meta.key,
+      label: meta.label,
+      settledCount,
+      maxCertifiedTierInt,
+      certified80Plus,
+      inversionsDetected,
+      statusSummary: sanitizeTierAuditCopy(statusSummary),
+    };
+  });
+
+  const activeMarkets = markets.filter((m) => m.settledCount > 0);
+  const overallMaxTierCapInt =
+    activeMarkets.length > 0
+      ? Math.max(...activeMarkets.map((m) => m.maxCertifiedTierInt))
+      : 79;
+  const highTierCappedBelow80 = !markets.some((m) => m.certified80Plus);
+
+  const rawHeadline = highTierCappedBelow80
+    ? `Market cap active · Highest open tier ${overallMaxTierCapInt}/100`
+    : `Market-verified ceiling ${overallMaxTierCapInt}/100`;
+
+  const rawExplanation =
+    "Spreads, Totals, and Moneylines are tracked in separate buckets, and no high score badge (80/100+) is issued unless that exact market bucket proves it over a full sample.";
+
+  const shaRaw = typeof doc.artifact_sha256 === "string" ? doc.artifact_sha256 : null;
+
+  return {
+    available: true,
+    schemaVersion: typeof doc.schema === "string" ? doc.schema : null,
+    minBucketSample,
+    totalAuditedPlays,
+    overallMaxTierCapInt,
+    highTierCappedBelow80,
+    headlineStatus: sanitizeTierAuditCopy(rawHeadline),
+    plainEnglishExplanation: sanitizeTierAuditCopy(rawExplanation),
+    markets,
+    artifactSha256Prefix: shaRaw && /^[0-9a-f]{12,}$/i.test(shaRaw) ? shaRaw.slice(0, 12) : null,
+  };
+}
