@@ -7,6 +7,8 @@ import { isStatsPublic } from "@/lib/launch/public-surface-gate";
 import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 import { listEpisodes } from "@/lib/podcast/episodes";
 import { listIssues } from "@/lib/newsletter/issues";
+import matchupHubsSnapshot from "@/lib/matchups/matchup-hubs-snapshot.json";
+import type { MatchupHubSnapshot } from "@/lib/matchups/matchup-hubs-types";
 
 /**
  * sitemap.xml -- public product URLs + a **bounded** preview set.
@@ -293,12 +295,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  const matchupHubRoutes: MetadataRoute.Sitemap = (
+    matchupHubsSnapshot as unknown as MatchupHubSnapshot
+  ).games.map((g) => ({
+    url: `${baseUrl}/nfl/matchups/${g.slug}`,
+    changeFrequency: "daily" as const,
+    priority: 0.78,
+  }));
+
   const assembled: MetadataRoute.Sitemap = [
     ...staticRoutes,
     ...podcastRoutes,
     ...newsletterRoutes,
     ...journalRoutes,
     ...blogRoutes,
+    ...matchupHubRoutes,
     ...previewRoutes,
   ];
   const seen = new Set<string>();
