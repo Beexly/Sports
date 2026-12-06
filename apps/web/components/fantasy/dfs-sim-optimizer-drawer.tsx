@@ -407,7 +407,7 @@ export function DfsSimOptimizerDrawer({
 
         {!canUseFullPortfolio && (
           <p className="mt-2 font-mono text-[11px] text-caution">
-            Free preview caps builds at {FREE_OPTIMIZER_MAX_LINEUPS} lineups.{" "}
+            Members-only simulator: free preview is capped at {FREE_OPTIMIZER_MAX_LINEUPS} lineups;{" "}
             <Link href="/pricing" className="underline underline-offset-4 hover:text-ion-white">
               Go Pro ($39/mo)
             </Link>{" "}

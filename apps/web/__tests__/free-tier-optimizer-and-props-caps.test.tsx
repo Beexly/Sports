@@ -1,15 +1,15 @@
 /**
  * @vitest-environment jsdom
  */
-import fs from "node:fs";
-import path from "node:path";
 import React from "react";
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { getEntitlements, type Entitlements } from "@sports/types";
+import propsHitRateBoardSrc from "../components/ev/props-hit-rate-board.tsx?raw";
 
 const mocks = vi.hoisted(() => ({
   viewer: null as Entitlements | null,
+  sleepWindow: false,
 }));
 
 vi.mock("@/lib/pricing/tier-access", () => ({
@@ -20,7 +20,7 @@ vi.mock("@/lib/cron/neon-sleep-window", async (importOriginal) => {
   const orig = await importOriginal<typeof import("@/lib/cron/neon-sleep-window")>();
   return {
     ...orig,
-    isNeonSleepWindow: () => true,
+    isNeonSleepWindow: () => mocks.sleepWindow,
   };
 });
 
@@ -55,11 +55,7 @@ describe("Free-tier caps: 3 lineups max in optimizer & 3 distinct-player props m
   });
 
   it("PropsHitRateBoard client source never bundles raw 216-row props-hit-rates-snapshot.json", () => {
-    const src = fs.readFileSync(
-      path.resolve(process.cwd(), "components/ev/props-hit-rate-board.tsx"),
-      "utf8",
-    );
-    expect(src).not.toContain("props-hit-rates-snapshot.json");
+    expect(propsHitRateBoardSrc).not.toContain("props-hit-rates-snapshot.json");
   });
 
   it("selectUniquePlayerProps returns at most 3 props from 3 distinct player names", () => {
@@ -147,7 +143,7 @@ describe("Free-tier caps: 3 lineups max in optimizer & 3 distinct-player props m
     expect(names.size).toBe(body.entries.length);
   });
 
-  it("GET /api/props/nba caps free callers at 3 distinct players and unlocks full rows for Pro members", async () => {
+  it("GET /api/props/nba caps free and FANTASY callers at 3 distinct players and unlocks full rows for Pro members", async () => {
     const freeRes = await getNbaPropsRoute(
       new Request("https://www.galaxysportsedge.com/api/props/nba"),
     );
@@ -160,6 +156,18 @@ describe("Free-tier caps: 3 lineups max in optimizer & 3 distinct-player props m
     expect(freeBody.rows.length).toBeLessThanOrEqual(3);
     const freeNames = new Set(freeBody.rows.map((r) => normalizePropPlayerKey(r.player)));
     expect(freeNames.size).toBe(freeBody.rows.length);
+
+    mocks.viewer = getEntitlements("FANTASY");
+    const fantasyRes = await getNbaPropsRoute(
+      new Request("https://www.galaxysportsedge.com/api/props/nba"),
+    );
+    expect(fantasyRes.status).toBe(200);
+    const fantasyBody = (await fantasyRes.json()) as {
+      unlocked: boolean;
+      rows: Array<{ player: string }>;
+    };
+    expect(fantasyBody.unlocked).toBe(false);
+    expect(fantasyBody.rows.length).toBeLessThanOrEqual(3);
 
     mocks.viewer = getEntitlements("PRO");
     const proRes = await getNbaPropsRoute(
@@ -228,6 +236,9 @@ describe("Free-tier caps: 3 lineups max in optimizer & 3 distinct-player props m
       }),
     );
     expect(freeThree.status).toBe(200);
+    expect(freeThree.headers.get("cache-control")).toContain("no-store");
+    const freeThreeBody = (await freeThree.json()) as { lineups: unknown[] };
+    expect(freeThreeBody.lineups.length).toBeLessThanOrEqual(3);
 
     const freeFour = await postDfsV2Route(
       new Request("https://www.galaxysportsedge.com/api/fantasy/dfs-v2", {
@@ -250,6 +261,7 @@ describe("Free-tier caps: 3 lineups max in optimizer & 3 distinct-player props m
       }),
     );
     expect(paidFive.status).toBe(200);
+    expect(paidFive.headers.get("cache-control")).toContain("no-store");
     const paidBody = (await paidFive.json()) as { lineups: unknown[] };
     expect(paidBody.lineups.length).toBeGreaterThanOrEqual(1);
   });

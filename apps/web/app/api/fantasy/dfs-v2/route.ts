@@ -89,5 +89,8 @@ export async function POST(request: Request) {
     );
   }
 
-  return NextResponse.json(result, { status: 200 });
+  return NextResponse.json(result, {
+    status: 200,
+    headers: { "Cache-Control": "no-store, max-age=0" },
+  });
 }

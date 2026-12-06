@@ -1083,11 +1083,14 @@ export async function buildNbaPropsPayloadAsync(
 }
 
 export async function GET(request: Request): Promise<NextResponse> {
+  const sleepActive = isNeonSleepWindow(new Date(), extractForceParam(request));
   const [payload, viewer] = await Promise.all([
     buildNbaPropsPayloadAsync(request),
-    getViewerEntitlements().catch(() => getEntitlements("FREE")),
+    sleepActive
+      ? Promise.resolve(getEntitlements("FREE"))
+      : getViewerEntitlements().catch(() => getEntitlements("FREE")),
   ]);
-  const isPaidMember = Boolean(viewer?.canSeePremiumPicks || viewer?.canUseFantasyFull);
+  const isPaidMember = Boolean(viewer?.canSeePremiumPicks);
   let leaderboardBackend = "skipped";
   if (payload.rows.length > 0) {
     try {

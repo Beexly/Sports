@@ -310,7 +310,7 @@ export async function GET(request: Request, context: RouteContext): Promise<Next
     board,
     sport,
     scope,
-    limit: board === "props" || board === "ev" ? Math.max(limit, 50) : limit,
+    limit: board === "props" || board === "ev" ? Math.max(limit, 100) : limit,
   });
 
   if (cached.hit && cached.entries.length > 0) {
