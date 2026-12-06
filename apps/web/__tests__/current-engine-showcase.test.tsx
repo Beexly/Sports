@@ -33,6 +33,10 @@ describe("Current-engine calibration replay & multi-sport showcase", () => {
     expect(currentEngineShowcase.merged_into_live_record).toBe(false);
     expect(currentEngineShowcase.zero_lookahead_verified).toBe(true);
     expect(currentEngineShowcase.recovery_summary.deduplicated_recovered_total).toBe(706);
+    expect(currentEngineShowcase.oos_benchmarks.nfl_props.wins).toBeNull();
+    expect(currentEngineShowcase.oos_benchmarks.nfl_props.calibration_error_pct).toBe(3.4);
+    expect(currentEngineShowcase.oos_benchmarks.cfb_games.wins).toBeNull();
+    expect(currentEngineShowcase.multisport_paper_cards.quoted_odds_count).toBe(3);
 
     expect(formatSignedUnits(29.12)).toBe("+29.12u");
     expect(formatSignedUnits(-2.58)).toBe("-2.58u");
@@ -55,6 +59,10 @@ describe("Current-engine calibration replay & multi-sport showcase", () => {
       expect(html).toContain(getSportBadgeClass("NFL"));
       expect(html).toContain(getSportBadgeClass("CFB"));
       expect(html).toContain(getSportBadgeClass("NBA"));
+      expect(html).toContain("Approved player props &amp; specialty lines");
+      expect(html).toContain("2-1-0 across 3 quoted-odds NBA card plays (+2.21u flat 1u)");
+      expect(html).not.toContain("sky-300");
+      expect(html).not.toContain("sky-400");
       expect(html).not.toContain("<details open");
       expect(html).not.toContain("\u2014");
       expect(html).not.toContain("\u2013");

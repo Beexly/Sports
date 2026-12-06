@@ -35,6 +35,7 @@ import math
 import os
 import re
 import sys
+import tempfile
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -186,8 +187,18 @@ def _canonical_side_token(market_family: str, selection: str, entity: str, match
     m_ou = re.search(r"\b(over|under)\s+([0-9]+(?:\.[0-9]+)?)\b", sel_clean)
     ent_norm = norm_player(entity)
     if ent_norm in {"game", ""}:
-        if m_ou and market_family in {"total", "period_1h", "period_1q"}:
-            return f"{m_ou.group(1)}:{float(m_ou.group(2)):g}"
+        if m_ou and market_family in {"total", "period_1h", "period_1q", "team_total"}:
+            away, _, home = matchup.partition("@")
+            words = sel_clean.upper().split()
+            team_hit = ""
+            if market_family == "team_total":
+                for w in words:
+                    nt = norm_team(w)
+                    if nt in {away, home}:
+                        team_hit = nt
+                        break
+            prefix = f"{team_hit}:" if team_hit else ""
+            return f"{prefix}{m_ou.group(1)}:{float(m_ou.group(2)):g}"
         away, _, home = matchup.partition("@")
         words = sel_clean.upper().split()
         team_hit = ""
@@ -224,13 +235,47 @@ def build_canonical_key(
     return f"{sport.upper()}|w{week}|{mk}|{market_family}|{period_scope}|{tok}"
 
 
+_SAFE_CACHE_TAG_RE = re.compile(r"^[A-Za-z0-9_-]{1,80}$")
+_SAFE_EVENT_ID_RE = re.compile(r"^\d{4,15}$")
+
+
+def _atomic_write_text(target: Path, content: str, encoding: str = "utf-8") -> None:
+    """Write text atomically via sibling temporary file and os.replace."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".tmp_", suffix=".tmp", dir=str(target.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding=encoding, newline="\n") as fh:
+            fh.write(content)
+        os.replace(tmp_path, target)
+    except BaseException:
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        raise
+
+
+def _resolve_safe_cache_path(tag: str, cache_dir: Path) -> Path:
+    """Validate cache tag and ensure resolved file stays cleanly inside cache_dir."""
+    if not _SAFE_CACHE_TAG_RE.fullmatch(tag):
+        raise ValueError(f"Unsafe ESPN cache tag: {tag!r}")
+    base = cache_dir.resolve()
+    candidate = (base / f"{tag}.json").resolve()
+    if not candidate.is_relative_to(base):
+        raise ValueError(f"Cache path escaped cache directory: {tag!r}")
+    return candidate
+
+
 def _espn_fetch_or_cache(tag: str, api_path: str, cache_dir: Path | None) -> dict[str, Any] | None:
-    if cache_dir is not None:
-        cp = cache_dir / f"{tag}.json"
-        if cp.is_file():
-            return json.loads(cp.read_text(encoding="utf-8"))
     if not api_path.startswith("/apis/site/v2/sports/"):
         raise ValueError(f"Blocked non-ESPN path: {api_path}")
+    cp: Path | None = None
+    if cache_dir is not None:
+        cp = _resolve_safe_cache_path(tag, cache_dir)
+        if cp.is_file():
+            try:
+                return json.loads(cp.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                cp.unlink(missing_ok=True)
     try:
         conn = http.client.HTTPSConnection("site.api.espn.com", timeout=20)
         conn.request("GET", api_path, headers=ESPN_HEADERS)
@@ -240,11 +285,10 @@ def _espn_fetch_or_cache(tag: str, api_path: str, cache_dir: Path | None) -> dic
         if resp.status != 200:
             return None
         data = json.loads(body)
-        if cache_dir is not None:
-            cache_dir.mkdir(parents=True, exist_ok=True)
-            (cache_dir / f"{tag}.json").write_text(json.dumps(data), encoding="utf-8")
+        if cp is not None:
+            _atomic_write_text(cp, json.dumps(data), encoding="utf-8")
         return data
-    except OSError:
+    except (OSError, json.JSONDecodeError):
         return None
 
 
@@ -268,6 +312,8 @@ def load_espn_nfl_boxscores_cached(
             if comp.get("status", {}).get("type", {}).get("name") != "STATUS_FINAL":
                 continue
             ev_id = str(ev.get("id") or "").strip()
+            if not _SAFE_EVENT_ID_RE.fullmatch(ev_id):
+                continue
             teams_map: dict[str, int] = {}
             away_abbr = ""
             home_abbr = ""
@@ -431,15 +477,24 @@ def _load_w9_mnf_metadata(root: Path) -> tuple[dict[str, dict[str, Any]], dict[s
     )
     if p_mnf.is_file():
         txt = p_mnf.read_text(encoding="utf-8", errors="replace")
-        pat = re.compile(
-            r"\|\s*\*\*\d+\*\*\s*\|\s*\*\*(.+?)\*\*[^|]*\|\s*\*\*(OVER|UNDER)\s+([0-9.]+)\s+([^|*]+)\*\*[^|]*\|[^|]*\|[^|]*\|\s*`([0-9.]+)%`[^|]*\|[^|]*\|\s*\*\*`(\d+)/100`\*\*"
-        )
-        for m in pat.finditer(txt):
-            ath = norm_player(m.group(1))
-            mkt_fam = normalize_market_family(m.group(4))
-            line = float(m.group(3))
-            conf = float(m.group(6))
-            prob = round(float(m.group(5)) / 100.0, 4)
+        for line_raw in txt.splitlines():
+            sline = line_raw.strip()
+            if not sline.startswith("|") or "**" not in sline or "/100" not in sline:
+                continue
+            cells = [c.strip() for c in sline.strip("|").split("|")]
+            if len(cells) < 8:
+                continue
+            ath_m = re.match(r"^\*\*([^*]+)\*\*", cells[1])
+            sel_m = re.match(r"^\*\*(OVER|UNDER)\s+([0-9.]+)\s+([^*]+)\*\*", cells[2])
+            prob_m = re.search(r"`([0-9.]+)%`", cells[5])
+            conf_m = re.search(r"`(\d+)/100`", cells[7])
+            if not (ath_m and sel_m and prob_m and conf_m):
+                continue
+            ath = norm_player(ath_m.group(1))
+            mkt_fam = _resolve_market_family(sel_m.group(3))
+            line = float(sel_m.group(2))
+            conf = float(conf_m.group(1))
+            prob = round(float(prob_m.group(1)) / 100.0, 4)
             k = f"{ath}|{mkt_fam}|{line:g}"
             prop_meta[k] = {"market_family": mkt_fam, "model_prob": prob, "confidence": conf}
             stage5_conf[k] = conf
@@ -537,15 +592,21 @@ def _ingest_w6_cards(root: Path, espn_w6: dict[str, dict[str, Any]]) -> list[Can
         "san francisco 49ers": "SF",
     }
 
-    rx_g = re.compile(
-        r"•\s+([^:]+):\s+(TOTAL|SPREAD)\s+(.+?)\s+\(Line:\s*([+-]?\d+(?:\.\d+)?)\)\s*\|\s*Model:\s*([0-9.]+)%\s*vs\s*Mkt:\s*([0-9.]+)%\s*\([^)]*Score:\s*(\d+)/100\)"
-    )
-    for m in rx_g.finditer(txt):
-        matchup_raw = m.group(1).lower()
+    for line_raw in txt.splitlines():
+        sline = line_raw.strip()
+        if not sline.startswith("•") or "| Model:" not in sline:
+            continue
+        parts = [p_part.strip() for p_part in sline.split("|")]
+        if len(parts) < 2:
+            continue
+        left = parts[0].lstrip("•").strip()
+        if ":" not in left or "(Line:" not in left:
+            continue
+        matchup_side, rest_play = left.split(":", 1)
+        matchup_raw = matchup_side.lower()
         teams_found = [abbr for nm, abbr in team_name_to_abbr.items() if nm in matchup_raw]
         if len(teams_found) < 2:
             continue
-        # Match actual away@home on ESPN Week 6
         mk = None
         for cand_mk, g in espn_w6.items():
             if set(teams_found[:2]) == {g["away"], g["home"]}:
@@ -554,17 +615,23 @@ def _ingest_w6_cards(root: Path, espn_w6: dict[str, dict[str, Any]]) -> list[Can
         if mk is None:
             continue
         game = espn_w6[mk]
-        mkt = m.group(2).upper()
-        sel_raw = m.group(3).strip()
+        play_side = rest_play.split("(Line:", 1)[0].strip()
+        m_mkt = re.match(r"^(TOTAL|SPREAD)\s+(.+)$", play_side)
+        m_mod = re.search(r"Model:\s*([0-9.]+)%\s*vs\s*Mkt:\s*([0-9.]+)%", parts[1])
+        m_scr = re.search(r"Score:\s*(\d+)/100", parts[1])
+        if not (m_mkt and m_mod and m_scr):
+            continue
+        mkt = m_mkt.group(1).upper()
+        sel_raw = m_mkt.group(2).strip()
         if mkt == "SPREAD":
             for nm, abbr in team_name_to_abbr.items():
                 sel_raw = re.sub(re.escape(nm), abbr, sel_raw, flags=re.I)
         res = grade_game_line(mkt, sel_raw, game)
         if res not in {"WIN", "LOSS", "PUSH"}:
             continue
-        mod_p = round(float(m.group(5)) / 100.0, 4)
-        mkt_p = round(float(m.group(6)) / 100.0, 4)
-        conf = float(m.group(7))
+        mod_p = round(float(m_mod.group(1)) / 100.0, 4)
+        mkt_p = round(float(m_mod.group(2)) / 100.0, 4)
+        conf = float(m_scr.group(1))
         fam = "total" if mkt == "TOTAL" else "spread"
         key = build_canonical_key("NFL", 6, mk, fam, "full_game", sel_raw, "GAME")
         picks.append(
@@ -596,20 +663,31 @@ def _ingest_w6_cards(root: Path, espn_w6: dict[str, dict[str, Any]]) -> list[Can
             )
         )
 
-    rx_p = re.compile(
-        r"\d+\.\s+([^(]+?)\s+\(([A-Z]{2,3})\)\s+-\s+(Total[^O]+?)(OVER|UNDER)\s+([0-9.]+)\s+\(DK Line:\s*[0-9.]+,\s*Proj[^)]+\)\s*\|\s*P\(Win\):\s*([0-9.]+)%\s*\|\s*Score:\s*([0-9.]+)/100"
-    )
-    txt_norm = clean_ascii(txt).replace("—", "-")
-    for m in rx_p.finditer(txt_norm):
-        player = m.group(1).strip()
-        tm = norm_team(m.group(2))
-        stat_desc = m.group(3).strip()
-        direction = m.group(4).upper()
-        line = float(m.group(5))
-        mod_p = round(float(m.group(6)) / 100.0, 4)
-        conf = float(m.group(7))
-        fam = normalize_market_family(stat_desc)
-        # Find game containing player's team
+    txt_norm = clean_ascii(txt).replace("\u2014", "-").replace("\u2013", "-")
+    prop_mkt_p = round(implied_prob_from_american(-110), 4)
+    for line_raw in txt_norm.splitlines():
+        sline = line_raw.strip()
+        if "| P(Win):" not in sline or "| Score:" not in sline:
+            continue
+        cells = [c.strip() for c in sline.split("|")]
+        if len(cells) < 3:
+            continue
+        m_left = re.match(r"^\d+\.\s+([^(]+)\(([A-Z]{2,3})\)\s+-\s+(.+)\(DK Line:", cells[0])
+        m_prob = re.search(r"P\(Win\):\s*([0-9.]+)%", cells[1])
+        m_score = re.search(r"Score:\s*([0-9.]+)/100", cells[2])
+        if not (m_left and m_prob and m_score):
+            continue
+        m_ou = re.search(r"^(Total.+?)\s+(OVER|UNDER)\s+([0-9.]+)\s*$", m_left.group(3).strip())
+        if not m_ou:
+            continue
+        player = m_left.group(1).strip()
+        tm = norm_team(m_left.group(2))
+        stat_desc = m_ou.group(1).strip()
+        direction = m_ou.group(2).upper()
+        line = float(m_ou.group(3))
+        mod_p = round(float(m_prob.group(1)) / 100.0, 4)
+        conf = float(m_score.group(1))
+        fam = _resolve_market_family(stat_desc)
         game_obj = None
         mk = ""
         for cand_mk, g in espn_w6.items():
@@ -639,8 +717,8 @@ def _ingest_w6_cards(root: Path, espn_w6: dict[str, dict[str, Any]]) -> list[Can
                 odds=-110,
                 raw_confidence=conf,
                 raw_model_prob=mod_p,
-                market_fair_prob=0.5,
-                raw_edge=round(mod_p - 0.5, 4),
+                market_fair_prob=prop_mkt_p,
+                raw_edge=round(mod_p - prop_mkt_p, 4),
                 original_staked_units=1.0,
                 is_original_official_staked=True,
                 is_pass_or_superseded=False,
@@ -656,7 +734,7 @@ def _ingest_w6_cards(root: Path, espn_w6: dict[str, dict[str, Any]]) -> list[Can
 
 
 def _ingest_w8_sunday(root: Path, espn_w8: dict[str, dict[str, Any]]) -> list[CanonicalPick]:
-    """Recover Week 8 Sunday Main Lines + Derivative #1 + 15 Settled Props."""
+    """Recover Week 8 Sunday Main Lines + Derivative #1 + pre-kickoff Sunday Props."""
     p_call = (
         root
         / "docs"
@@ -665,45 +743,52 @@ def _ingest_w8_sunday(root: Path, espn_w8: dict[str, dict[str, Any]]) -> list[Ca
         / "2026-11-01"
         / "WEEK-8-SUNDAY-GAMEDAY-MASTER-CALL-SHEET.md"
     )
-    p_set = (
-        root
-        / "docs"
-        / "predictions"
-        / "research"
-        / "2026-11-02"
-        / "2026-11-02-WEEK8-SUNDAY-COMPLETE-SETTLEMENT-AND-LEDGER.md"
-    )
     if not p_call.is_file() or not espn_w8:
         return []
     txt_call = clean_ascii(p_call.read_text(encoding="utf-8", errors="replace"))
-    txt_set = clean_ascii(p_set.read_text(encoding="utf-8", errors="replace")) if p_set.is_file() else ""
     picks: list[CanonicalPick] = []
 
-    # Game lines & derivative #1 from call sheet Section 2 & 3
-    rx_main = re.compile(
-        r"\|\s*\*\*\d+\*\*\s*\|\s*`([^`]+)`\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*\*\*`(\d+)/100`\*\*\s*\|\s*`[^`]+`\s*\|\s*`[^`]+`\s*\|\s*\*\*`([0-9.]+)`\*\*\s*\|\s*`([0-9.]+)`\s*\|"
-    )
-    for m in rx_main.finditer(txt_call):
-        mk = norm_matchup(m.group(1))
-        sel = m.group(2).strip()
-        conf = float(m.group(3))
-        mod_p = float(m.group(4))
-        mkt_p = float(m.group(5))
+    sec4_idx = txt_call.find("## 4.")
+    pre_sec4_txt = txt_call[:sec4_idx] if sec4_idx != -1 else txt_call
+    for line_raw in pre_sec4_txt.splitlines():
+        sline = line_raw.strip()
+        if not sline.startswith("|") or "/100`" not in sline:
+            continue
+        cells = [c.strip() for c in sline.strip("|").split("|")]
+        if len(cells) < 8:
+            continue
+        mk_m = re.match(r"^`([A-Z]{2,3}\s*@\s*[A-Z]{2,3})`$", cells[1])
+        sel_m = re.match(r"^\*\*([^*]+)\*\*$", cells[2])
+        conf_m = re.search(r"`(\d+)/100`", cells[3])
+        mod_m = re.search(r"`([0-9.]+)`", cells[6])
+        mkt_m = re.search(r"`([0-9.]+)`", cells[7])
+        if not (mk_m and sel_m and conf_m and mod_m and mkt_m):
+            continue
+        mk = norm_matchup(mk_m.group(1))
+        sel = sel_m.group(1).strip()
+        conf = float(conf_m.group(1))
+        mod_p = float(mod_m.group(1))
+        mkt_p = float(mkt_m.group(1))
         game = espn_w8.get(mk)
         if not game:
             continue
         odds = _parse_odds_int(sel, -110)
         if "Team Total" in sel:
-            # Verify LAC TT UNDER 18.5 strictly against away score from ESPN boxscore
-            tm_m = re.match(r"([A-Z]{2,3})\s+Team Total\s+(OVER|UNDER)\s+([0-9.]+)", sel, re.I)
+            tm_m = re.match(r"^([A-Z]{2,3})\s+Team Total\s+(OVER|UNDER)\s+([0-9.]+)", sel, re.I)
             if not tm_m:
                 continue
             tm = norm_team(tm_m.group(1))
+            direction = tm_m.group(2).upper()
             pts = game["away_score"] if tm == game["away"] else game["home_score"]
             line = float(tm_m.group(3))
-            res = "WIN" if pts < line else ("PUSH" if pts == line else "LOSS")
-            fam = "period_1h"
-            scope = "team_total"
+            if pts == line:
+                res = "PUSH"
+            elif direction == "OVER":
+                res = "WIN" if pts > line else "LOSS"
+            else:
+                res = "WIN" if pts < line else "LOSS"
+            fam = "team_total"
+            scope = "full_game"
         elif "ML" in sel:
             fam = "moneyline"
             scope = "full_game"
@@ -744,45 +829,47 @@ def _ingest_w8_sunday(root: Path, espn_w8: dict[str, dict[str, Any]]) -> list[Ca
             )
         )
 
-    # Sunday props participation map from Section 4 of settlement doc
-    part_map: dict[str, bool] = {}
-    if txt_set:
-        rx_part = re.compile(
-            r"\|\s*\*\*\d+\s*\(`PROP-\d+`\)\*\*\s*\|\s*`[^`]+`\s*\|\s*\*\*([^*]+?)\s*\([A-Z]{2,3}\)\s+[^*]+\*\*\s*\|[^|]*\|[^|]*\|[^|]*\|\s*\*\*(PASS|FAIL)\b"
-        )
-        for pm in rx_part.finditer(txt_set):
-            part_map[norm_player(pm.group(1))] = pm.group(2) == "PASS"
-
-    # Extract props from call sheet Section 4
-    sec4_idx = txt_call.find("## 4.")
+    # Extract props from call sheet Section 4 strictly using pre-kickoff columns (zero post-game participation leakage)
     if sec4_idx != -1:
-        sec4_txt = txt_call[sec4_idx : txt_call.find("## 5.", sec4_idx) if "## 5." in txt_call[sec4_idx:] else len(txt_call)]
-        rx_prop = re.compile(
-            r"\|\s*\*\*\d+\*\*\s*\|\s*`([^`]+)`\s*\|\s*\*\*([^*]+?)\s*\([A-Z]{2,3}\)\s+(Receiving Yards|Rushing Yards|Rushing Attempts|Receptions)\s+(OVER|UNDER)\s+([0-9.]+)\*\*\s*\|\s*\*\*`(\d+)/100`\*\*\s*\|\s*`[^`]+`\s*\|\s*`[^`]+`\s*\|\s*\*\*`([0-9.]+)`\*\*\s*\|\s*`([0-9.]+)`\s*\|"
-        )
-        for m in rx_prop.finditer(sec4_txt):
-            mk = norm_matchup(m.group(1))
-            if mk == "CHI@SEA":
-                # Handled canonically by MNF CHI@SEA card
+        end_sec4 = txt_call.find("## 5.", sec4_idx)
+        sec4_txt = txt_call[sec4_idx : end_sec4 if end_sec4 != -1 else len(txt_call)]
+        for line_raw in sec4_txt.splitlines():
+            sline = line_raw.strip()
+            if not sline.startswith("|") or "/100`" not in sline:
                 continue
-            player = m.group(2).strip()
-            mkt_str = m.group(3).strip()
-            direction = m.group(4).upper()
-            line = float(m.group(5))
-            conf = float(m.group(6))
-            mod_p = float(m.group(7))
-            mkt_p = float(m.group(8))
+            cells = [c.strip() for c in sline.strip("|").split("|")]
+            if len(cells) < 8:
+                continue
+            mk_m = re.match(r"^`([A-Z]{2,3}\s*@\s*[A-Z]{2,3})`$", cells[1])
+            desc_m = re.match(
+                r"^\*\*([^*]+?)\s*\([A-Z]{2,3}\)\s+(Receiving Yards|Rushing Yards|Rushing Attempts|Receptions)\s+(OVER|UNDER)\s+([0-9.]+)\*\*$",
+                cells[2],
+            )
+            conf_m = re.search(r"`(\d+)/100`", cells[3])
+            mod_m = re.search(r"`([0-9.]+)`", cells[6])
+            mkt_m = re.search(r"`([0-9.]+)`", cells[7])
+            if not (mk_m and desc_m and conf_m and mod_m and mkt_m):
+                continue
+            mk = norm_matchup(mk_m.group(1))
+            if mk == "CHI@SEA":
+                continue
+            player = desc_m.group(1).strip()
+            mkt_str = desc_m.group(2).strip()
+            direction = desc_m.group(3).upper()
+            line = float(desc_m.group(4))
+            conf = float(conf_m.group(1))
+            mod_p = float(mod_m.group(1))
+            mkt_p = float(mkt_m.group(1))
             game = espn_w8.get(mk)
             if not game:
                 continue
             res, _ = grade_player_prop(player, direction, line, mkt_str, game)
             if res not in {"WIN", "LOSS", "PUSH"}:
                 continue
-            fam = normalize_market_family(mkt_str)
+            fam = _resolve_market_family(mkt_str)
             odds = -115 if player == "Quinshon Judkins" else -110
             sel = f"{player} {direction} {line:g} {fam}"
             key = build_canonical_key("NFL", 8, mk, fam, "full_game", sel, player)
-            p_pass = part_map.get(norm_player(player), True)
             picks.append(
                 CanonicalPick(
                     pick_key=key,
@@ -804,7 +891,7 @@ def _ingest_w8_sunday(root: Path, espn_w8: dict[str, dict[str, Any]]) -> list[Ca
                     is_original_official_staked=True,
                     is_pass_or_superseded=False,
                     is_wire_first_hold=False,
-                    participation_pass=p_pass,
+                    participation_pass=None,
                     player_gp=None,
                     outcome=res,
                     original_unit_pnl=american_pnl(res, odds, 1.0),
@@ -903,17 +990,27 @@ def _ingest_w10_cards(root: Path, espn_w10: dict[str, dict[str, Any]]) -> list[C
     game_mnf = espn_w10.get("LAC@BAL")
     if p_mnf.is_file() and game_mnf:
         txt = clean_ascii(p_mnf.read_text(encoding="utf-8", errors="replace"))
-        rx_row = re.compile(
-            r"\|\s*\d+\s*\|\s*\*\*(\d+)/100\*\*\s*\|\s*(SGP|Prop)\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*([0-9.]+)%\s*\|\s*([+-]\d+)\s*\(([^)]+)\)\s*\|\s*([0-9.]+)u\s*\|"
-        )
         sgp_legs_results: list[str] = []
-        for m in rx_row.finditer(txt):
-            conf = float(m.group(1))
-            typ = m.group(2)
-            sel = m.group(3).strip()
-            mod_p = round(float(m.group(4)) / 100.0, 4)
-            odds = int(m.group(5))
-            units = float(m.group(7))
+        for line_raw in txt.splitlines():
+            sline = line_raw.strip()
+            if not sline.startswith("|") or "/100**" not in sline:
+                continue
+            cells = [c.strip() for c in sline.strip("|").split("|")]
+            if len(cells) < 7:
+                continue
+            conf_m = re.match(r"^\*\*(\d+)/100\*\*$", cells[1])
+            typ = cells[2]
+            sel_m = re.match(r"^\*\*([^*]+)\*\*$", cells[3])
+            prob_m = re.match(r"^([0-9.]+)%$", cells[4])
+            odds_m = re.match(r"^([+-]\d+)\s*\(", cells[5])
+            units_m = re.match(r"^([0-9.]+)u$", cells[6])
+            if not (conf_m and typ in {"SGP", "Prop"} and sel_m and prob_m and odds_m and units_m):
+                continue
+            conf = float(conf_m.group(1))
+            sel = sel_m.group(1).strip()
+            mod_p = round(float(prob_m.group(1)) / 100.0, 4)
+            odds = int(odds_m.group(1))
+            units = float(units_m.group(1))
             if typ == "SGP":
                 # Graded from explicit SGP legs right below table
                 continue
@@ -1086,9 +1183,10 @@ def _parse_prob_or_edge(raw: Any) -> float | None:
     return round(val, 6)
 
 
-def _ingest_cli_and_w11_forensic(root: Path) -> dict[str, CanonicalPick]:
+def _ingest_cli_and_w11_forensic(root: Path) -> tuple[dict[str, CanonicalPick], int]:
     """Ingest W8-W13 CLI ledger enriched with full W11 forensic metadata & zero double-counts."""
     merged: dict[str, CanonicalPick] = {}
+    backfilled_conf_count = 0
     w9_meta, w9_stage5_confs = _load_w9_mnf_metadata(root)
     w8_mnf_confs = _load_w8_mnf_confidences(root)
     w12_backfills = _load_w12_backfills(root)
@@ -1195,25 +1293,6 @@ def _ingest_cli_and_w11_forensic(root: Path) -> dict[str, CanonicalPick]:
                         source_file="docs/predictions/research/2026-11-23/week11_weekend_all_picks_plays_props_forensic_ledger_2026_11_23.csv",
                     )
 
-    # Also read W11 Master CSV solely to fetch exact model_prob/edge on W11 rows if not already matched
-    master_p = (
-        root
-        / "docs"
-        / "predictions"
-        / "research"
-        / "2026-11-23"
-        / "season_2026_w1_w11_master_graded_ledger.csv"
-    )
-    master_prob_by_signature: dict[str, tuple[float | None, float | None, float | None]] = {}
-    if master_p.is_file():
-        with open(master_p, encoding="utf-8-sig") as f:
-            for row in csv.DictReader(f):
-                sig = f"{row.get('week')}|{norm_matchup(row.get('matchup',''))}|{norm_player(row.get('entity',''))}|{row.get('market_family')}|{row.get('direction')}|{row.get('line')}"
-                mp = _parse_prob_or_edge(row.get("model_prob"))
-                mkp = _parse_prob_or_edge(row.get("market_fair_prob"))
-                ed = _parse_prob_or_edge(row.get("claimed_edge"))
-                master_prob_by_signature[sig] = (mp, mkp, ed)
-
     cli_p = root / "data" / "calibration" / "cli_unified_graded_ledger_2026.json"
     if cli_p.is_file():
         cli_data = json.loads(cli_p.read_text(encoding="utf-8"))
@@ -1224,7 +1303,8 @@ def _ingest_cli_and_w11_forensic(root: Path) -> dict[str, CanonicalPick]:
             ent = clean_ascii(rec.get("entity", ""))
             sel = clean_ascii(rec.get("selection", ""))
             fam = _resolve_market_family(clean_ascii(rec.get("market_family", "")), sel)
-            conf = parse_confidence(rec.get("confidence"))
+            raw_cli_conf = parse_confidence(rec.get("confidence"))
+            conf = raw_cli_conf
             mod_p = None
             mkt_p = None
             edge = None
@@ -1295,16 +1375,16 @@ def _ingest_cli_and_w11_forensic(root: Path) -> dict[str, CanonicalPick]:
                         break
 
             if wk == 12 and conf is None:
-                low_sel = sel.lower()
-                if "chi -1.5" in low_sel:
+                low_sel = re.sub(r"^(?:parlay|spread|moneyline|total)\s+", "", sel.lower()).strip()
+                if "chi -1.5" == low_sel:
                     mod_p, conf = w12_backfills.get("chi -1.5", (None, None))
-                elif "phi +8.5" in low_sel:
+                elif "phi +8.5" == low_sel:
                     mod_p, conf = w12_backfills.get("phi +8.5", (None, None))
-                else:
-                    for pk, (pv, cv) in w12_backfills.items():
-                        if pk in low_sel or low_sel in pk:
-                            mod_p, conf = pv, cv
-                            break
+                elif low_sel in w12_backfills:
+                    mod_p, conf = w12_backfills[low_sel]
+
+            if raw_cli_conf is None and conf is not None:
+                backfilled_conf_count += 1
 
             scope = _canonical_period_scope(None, fam, sel)
             key = build_canonical_key("NFL", wk, mk, fam, scope, sel, ent)
@@ -1345,7 +1425,7 @@ def _ingest_cli_and_w11_forensic(root: Path) -> dict[str, CanonicalPick]:
                 original_unit_pnl=float(rec.get("unit_pnl") or 0.0),
                 source_file=clean_ascii(rec.get("source_file", "")),
             )
-    return merged
+    return merged, backfilled_conf_count
 
 
 def _ingest_multisport_paper_cards(root: Path, cache_dir: Path | None) -> dict[str, Any]:
@@ -1376,16 +1456,24 @@ def _ingest_multisport_paper_cards(root: Path, cache_dir: Path | None) -> dict[s
     ms_card = root / "data" / "cards" / "multisport_daily_card_2026_11_16.md"
     if ms_card.is_file():
         txt = clean_ascii(ms_card.read_text(encoding="utf-8", errors="replace"))
-        rx_ms = re.compile(
-            r"\|\s*\d+\s*\|\s*(NBA|NHL|NCAAB)\s*\|\s*([A-Z]{2,5}\s*@\s*[A-Z]{2,5})\s*\|\s*(Moneyline|Total)\s*\|\s*([^|]+)\|\s*([0-9.]+)\s*\|\s*([+-]\d+)\s*\|\s*(\d+)/100"
-        )
-        for m in rx_ms.finditer(txt):
-            lg = m.group(1)
-            raw_mk = m.group(2).replace(" ", "").replace("WSH", "WAS")
-            mkt = m.group(3)
-            sel = m.group(4).strip()
-            odds = int(m.group(6))
-            conf = int(m.group(7))
+        for line_raw in txt.splitlines():
+            sline = line_raw.strip()
+            if not sline.startswith("|") or "MODEL_LEAN_PAPER_ONLY" not in sline:
+                continue
+            cells = [c.strip() for c in sline.strip("|").split("|")]
+            if len(cells) < 8:
+                continue
+            lg = cells[1].upper()
+            mkt = cells[3]
+            if lg not in {"NBA", "NHL", "NCAAB"} or mkt not in {"Moneyline", "Total"}:
+                continue
+            raw_mk = cells[2].replace(" ", "").replace("WSH", "WAS")
+            sel = cells[4].strip()
+            try:
+                odds = int(cells[6])
+                conf = int(cells[7].split("/")[0])
+            except ValueError:
+                continue
             sc = scores16.get(lg, {}).get(raw_mk) or scores16.get(lg, {}).get(raw_mk.replace("WAS", "WSH"))
             if not sc:
                 continue
@@ -1395,12 +1483,13 @@ def _ingest_multisport_paper_cards(root: Path, cache_dir: Path | None) -> dict[s
                 aa_n, ha_n = aa.replace("WSH", "WAS"), ha.replace("WSH", "WAS")
                 res = "WIN" if ((pick_tm == aa_n and asc > hsc) or (pick_tm == ha_n and hsc > asc)) else "LOSS"
             else:
-                mo = re.match(r"(OVER|UNDER)\s+([0-9.]+)", sel, re.I)
+                mo = re.match(r"^(OVER|UNDER)\s+([0-9.]+)$", sel, re.I)
                 if not mo:
                     continue
                 tot = asc + hsc
                 ln = float(mo.group(2))
                 res = "PUSH" if tot == ln else ("WIN" if (tot < ln if mo.group(1).upper() == "UNDER" else tot > ln) else "LOSS")
+            # Fair Odds column on 2026-11-16 card reflects internal fair odds rather than quoted book prices.
             items.append(
                 {
                     "sport": lg,
@@ -1410,17 +1499,20 @@ def _ingest_multisport_paper_cards(root: Path, cache_dir: Path | None) -> dict[s
                     "odds": odds,
                     "confidence": conf,
                     "outcome": res,
-                    "flat_1u_pnl": round(american_pnl(res, odds, 1.0), 4),
+                    "has_quoted_book_odds": False,
+                    "flat_1u_pnl": None,
                     "source": "data/cards/multisport_daily_card_2026_11_16.md",
                 }
             )
 
-    # 2. 2026-12-02 NBA Dossier (3 Paper Sniper Selections)
+    # 2. 2026-12-02 NBA Dossier (3 Paper Sniper Selections with quoted book odds)
     nba02 = _espn_fetch_or_cache("nba_sb_20261202", "/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261202", cache_dir)
     if nba02:
         pts_by_player: dict[str, float] = {}
         for ev in nba02.get("events", []):
             ev_id = str(ev.get("id") or "").strip()
+            if not _SAFE_EVENT_ID_RE.fullmatch(ev_id):
+                continue
             s = _espn_fetch_or_cache(f"nba_sum_{ev_id}", f"/apis/site/v2/sports/basketball/nba/summary?event={ev_id}", cache_dir)
             if not s:
                 continue
@@ -1451,6 +1543,7 @@ def _ingest_multisport_paper_cards(root: Path, cache_dir: Path | None) -> dict[s
                     "odds": 233,
                     "confidence": 78,
                     "outcome": res,
+                    "has_quoted_book_odds": True,
                     "flat_1u_pnl": round(american_pnl(res, 233, 1.0), 4),
                     "source": "docs/predictions/research/2026-12-02/NBA-SLATE-DOSSIER.md",
                 }
@@ -1471,6 +1564,7 @@ def _ingest_multisport_paper_cards(root: Path, cache_dir: Path | None) -> dict[s
                         "odds": odds,
                         "confidence": 78,
                         "outcome": res,
+                        "has_quoted_book_odds": True,
                         "flat_1u_pnl": round(american_pnl(res, odds, 1.0), 4),
                         "source": "docs/predictions/research/2026-12-02/NBA-SLATE-DOSSIER.md",
                     }
@@ -1479,11 +1573,22 @@ def _ingest_multisport_paper_cards(root: Path, cache_dir: Path | None) -> dict[s
     wins = sum(1 for i in items if i["outcome"] == "WIN")
     losses = sum(1 for i in items if i["outcome"] == "LOSS")
     pushes = sum(1 for i in items if i["outcome"] == "PUSH")
-    flat_u = round(sum(float(i["flat_1u_pnl"]) for i in items), 2)
+    quoted_items = [i for i in items if i.get("has_quoted_book_odds") and i.get("flat_1u_pnl") is not None]
+    q_wins = sum(1 for i in quoted_items if i["outcome"] == "WIN")
+    q_losses = sum(1 for i in quoted_items if i["outcome"] == "LOSS")
+    q_pushes = sum(1 for i in quoted_items if i["outcome"] == "PUSH")
+    flat_u = round(sum(float(i["flat_1u_pnl"]) for i in quoted_items), 2)
     return {
         "count": len(items),
         "wlp": {"wins": wins, "losses": losses, "pushes": pushes, "decided": wins + losses},
         "hit_rate": round(wins / max(1, wins + losses), 4) if (wins + losses) else None,
+        "quoted_odds_count": len(quoted_items),
+        "quoted_wlp": {
+            "wins": q_wins,
+            "losses": q_losses,
+            "pushes": q_pushes,
+            "decided": q_wins + q_losses,
+        },
         "flat_1u_units": flat_u,
         "items": items,
     }
@@ -1556,6 +1661,7 @@ def evaluate_play_under_current_process(
     mkt_fam = str(pregame_view["market_family"])
     odds = int(pregame_view.get("odds") or -110)
     is_pass = bool(pregame_view.get("is_pass_or_superseded"))
+    is_hold = bool(pregame_view.get("is_wire_first_hold"))
     participation_pass = pregame_view.get("participation_pass")
     raw_conf = pregame_view.get("raw_confidence")
     raw_prob = pregame_view.get("raw_model_prob")
@@ -1571,6 +1677,8 @@ def evaluate_play_under_current_process(
     reject_reason: str | None = None
     if is_pass:
         reject_reason = "stage5_pass_or_superseded"
+    elif is_hold:
+        reject_reason = "wire_first_hold_unreleased"
     elif mkt_fam in QUARANTINED_MARKETS:
         reject_reason = f"quarantined_market:{mkt_fam}"
     elif mkt_fam not in CORE_GAME_MARKETS and mkt_fam not in APPROVED_STANDARD_PROP_MARKETS and mkt_fam not in VOLATILE_PROP_MARKETS:
@@ -1604,11 +1712,11 @@ def evaluate_play_under_current_process(
 
     min_edge = MIN_VOLATILE_PROP_EDGE if mkt_fam in VOLATILE_PROP_MARKETS else MIN_CORE_EDGE
     if reject_reason is None:
-        assert cal_edge is not None and cal_conf is not None
+        if cal_edge is None or cal_conf is None:
+            raise RuntimeError("Calibrated probability calculation unexpectedly omitted edge/confidence")
         if cal_edge < min_edge:
             reject_reason = f"insufficient_calibrated_edge:{cal_edge:.4f}<{min_edge:.4f}"
         elif mkt_fam in VOLATILE_PROP_MARKETS:
-            # Volatile high-juice/variance props require either positive trailing walk-forward proof (>= 54% over n>=12) or elite pre-shrink edge
             w_prior, n_prior = prefit_calibrator.get("prior_market_counts", {}).get(mkt_fam, (0, 0))
             if n_prior >= 12 and (w_prior / n_prior) < 0.525:
                 reject_reason = f"causal_volatile_prop_underperforming:{w_prior}/{n_prior}"
@@ -1641,6 +1749,7 @@ def _strip_outcome_fields(pick: CanonicalPick) -> dict[str, Any]:
         "market_family": pick.market_family,
         "odds": pick.odds,
         "is_pass_or_superseded": pick.is_pass_or_superseded,
+        "is_wire_first_hold": pick.is_wire_first_hold,
         "participation_pass": pick.participation_pass,
         "raw_confidence": pick.raw_confidence,
         "raw_model_prob": pick.raw_model_prob,
@@ -1649,56 +1758,16 @@ def _strip_outcome_fields(pick: CanonicalPick) -> dict[str, Any]:
     }
 
 
-def _summarize_group(rows: Sequence[Mapping[str, Any]], pnl_key: str) -> dict[str, Any]:
-    decided_rows = [r for r in rows if r["outcome"] in {"WIN", "LOSS", "PUSH"}]
-    w = sum(1 for r in decided_rows if r["outcome"] == "WIN")
-    losses = sum(1 for r in decided_rows if r["outcome"] == "LOSS")
-    pushes = sum(1 for r in decided_rows if r["outcome"] == "PUSH")
-    dec = w + losses
-    flat_u = round(
-        sum(float(american_pnl(r["outcome"], r["odds"], 1.0)) for r in decided_rows), 2
-    )
-    scaled_u = round(sum(float(r.get(pnl_key) or 0.0) for r in decided_rows), 2)
-    return {
-        "total": len(decided_rows),
-        "wins": w,
-        "losses": losses,
-        "pushes": pushes,
-        "decided": dec,
-        "wlp": f"{w}-{losses}-{pushes}",
-        "hit_rate_pct": round((100.0 * w / dec), 1) if dec else None,
-        "flat_1u_units": flat_u,
-        "scaled_units": scaled_u,
-    }
-
-
-def build_showcase_payload(
-    root: Path,
-    cache_dir: Path | None,
-    local_session_archives: int = 0,
-) -> dict[str, Any]:
-    """Execute full recovery, causal replay, and OOS benchmark aggregation."""
-    espn_nfl = load_espn_nfl_boxscores_cached([6, 8, 9, 10, 11, 12, 13], cache_dir)
-    pool: dict[str, CanonicalPick] = _ingest_cli_and_w11_forensic(root)
-
-    recovered_sources_counts: dict[str, int] = defaultdict(int)
-    for rec in (
-        _ingest_w6_cards(root, espn_nfl.get(6, {}))
-        + _ingest_w8_sunday(root, espn_nfl.get(8, {}))
-        + _ingest_w10_cards(root, espn_nfl.get(10, {}))
-        + _ingest_w12_missing_sniper_singles(root, espn_nfl.get(12, {}))
-    ):
-        if rec.pick_key not in pool:
-            pool[rec.pick_key] = rec
-            recovered_sources_counts[rec.slate] += 1
-
-    all_picks = sorted(pool.values(), key=lambda r: (r.week, r.slate, r.matchup, r.pick_key))
-
-    # Strictly chronological walk-forward evaluation (week W uses calibrator fit ONLY on weeks < W)
+def run_chronological_replay(all_picks: Sequence[CanonicalPick]) -> list[dict[str, Any]]:
+    """Run strictly causal chronological replay where week W sees calibrators fit only on weeks < W."""
     evaluated_rows: list[dict[str, Any]] = []
     weeks_present = sorted({r.week for r in all_picks})
     for wk in weeks_present:
-        prior = [r for r in all_picks if r.week < wk and not r.is_pass_or_superseded]
+        prior = [
+            r
+            for r in all_picks
+            if r.week < wk and not r.is_pass_or_superseded and not r.is_wire_first_hold
+        ]
         cal = fit_causal_calibrator_for_week(prior)
         for r in [x for x in all_picks if x.week == wk]:
             dec = evaluate_play_under_current_process(_strip_outcome_fields(r), cal)
@@ -1732,6 +1801,56 @@ def build_showcase_payload(
                     "source_file": r.source_file,
                 }
             )
+    return evaluated_rows
+
+
+def _summarize_group(rows: Sequence[Mapping[str, Any]], pnl_key: str) -> dict[str, Any]:
+    decided_rows = [r for r in rows if r["outcome"] in {"WIN", "LOSS", "PUSH"}]
+    w = sum(1 for r in decided_rows if r["outcome"] == "WIN")
+    losses = sum(1 for r in decided_rows if r["outcome"] == "LOSS")
+    pushes = sum(1 for r in decided_rows if r["outcome"] == "PUSH")
+    dec = w + losses
+    flat_u = round(
+        sum(float(american_pnl(r["outcome"], r["odds"], 1.0)) for r in decided_rows), 2
+    )
+    scaled_u = round(sum(float(r.get(pnl_key) or 0.0) for r in decided_rows), 2)
+    return {
+        "total": len(decided_rows),
+        "wins": w,
+        "losses": losses,
+        "pushes": pushes,
+        "decided": dec,
+        "wlp": f"{w}-{losses}-{pushes}",
+        "hit_rate_pct": round((100.0 * w / dec), 1) if dec else None,
+        "flat_1u_units": flat_u,
+        "scaled_units": scaled_u,
+    }
+
+
+def build_showcase_payload(
+    root: Path,
+    cache_dir: Path | None,
+    local_session_archives: int = 0,
+) -> dict[str, Any]:
+    """Execute full recovery, causal replay, and OOS benchmark aggregation."""
+    espn_nfl = load_espn_nfl_boxscores_cached([6, 8, 9, 10, 11, 12, 13], cache_dir)
+    pool, cli_backfill_count = _ingest_cli_and_w11_forensic(root)
+
+    recovered_sources_counts: dict[str, int] = defaultdict(int)
+    for rec in (
+        _ingest_w6_cards(root, espn_nfl.get(6, {}))
+        + _ingest_w8_sunday(root, espn_nfl.get(8, {}))
+        + _ingest_w10_cards(root, espn_nfl.get(10, {}))
+        + _ingest_w12_missing_sniper_singles(root, espn_nfl.get(12, {}))
+    ):
+        if rec.pick_key not in pool:
+            pool[rec.pick_key] = rec
+            recovered_sources_counts[rec.slate] += 1
+
+    all_picks = sorted(pool.values(), key=lambda r: (r.week, r.slate, r.matchup, r.pick_key))
+
+    # Strictly chronological walk-forward evaluation (week W uses calibrator fit ONLY on weeks < W)
+    evaluated_rows = run_chronological_replay(all_picks)
 
     legacy_all = _summarize_group(evaluated_rows, "original_unit_pnl")
     approved_rows = [r for r in evaluated_rows if r["would_pick"]]
@@ -1745,6 +1864,7 @@ def build_showcase_payload(
     blocked_losses = sum(1 for r in rejected_rows if r["outcome"] == "LOSS")
     blocked_wins = sum(1 for r in rejected_rows if r["outcome"] == "WIN")
 
+    weeks_present = sorted({r.week for r in all_picks})
     by_week = {
         f"W{wk}": {
             "legacy": _summarize_group([r for r in evaluated_rows if r["week"] == wk], "original_unit_pnl"),
@@ -1790,75 +1910,76 @@ def build_showcase_payload(
         s["tier"] = lbl
         by_calibrated_tier.append(s)
 
-    # Load verified OOS benchmarks (read-only)
-    def _read_json(rel: str) -> dict[str, Any]:
+    # Load verified OOS benchmarks strictly from committed artifacts (never substitute defaults)
+    def _read_json_required(rel: str) -> dict[str, Any]:
         fp = root / rel
-        return json.loads(fp.read_text(encoding="utf-8")) if fp.is_file() else {}
+        if not fp.is_file():
+            raise FileNotFoundError(f"Required OOS benchmark artifact missing: {fp}")
+        return json.loads(fp.read_text(encoding="utf-8"))
 
-    v66_games = _read_json("data/calibration/sovereign_v66_walkforward_oos_calibration_2026.json")
-    v66_props = _read_json("data/calibration/sovereign_v66_props_walkforward_oos_calibration_2026.json")
-    ncaaf_cal = _read_json("data/ncaaf/ncaaf_walkforward_calibration_2026.json")
-    nba_cal = _read_json("data/calibration/nba_walkforward_calibration_report.json")
-    epoch1_audit = _read_json("data/audits/epoch1_counterfactual_vs_v6_audit_2026_11_28.json")
+    v66_games = _read_json_required("data/calibration/sovereign_v66_walkforward_oos_calibration_2026.json")
+    v66_props = _read_json_required("data/calibration/sovereign_v66_props_walkforward_oos_calibration_2026.json")
+    ncaaf_cal = _read_json_required("data/ncaaf/ncaaf_walkforward_calibration_2026.json")
+    nba_cal = _read_json_required("data/calibration/nba_walkforward_calibration_report.json")
+    epoch1_audit = _read_json_required("data/audits/epoch1_counterfactual_vs_v6_audit_2026_11_28.json")
 
-    vg_winner = v66_games.get("candidate_oos_metrics", {}).get("v66_fwl_cross_venn_abers", {})
-    vp_winner = v66_props.get("pooled_head_to_head", {}).get("v66_props_4block_fwl_bll", {})
-    vp_cal = v66_props.get("pooled_head_to_head", {}).get("v66_props_cvap_beta_geometric_pool", {})
-    fbs = ncaaf_cal.get("fbs_season_walkforward", {})
-    nba_g = nba_cal.get("game_calibration", {}).get("raw_metrics", {})
-    nba_p = nba_cal.get("prop_calibration", {}).get("aggregate_recalibrated", {})
-    l1 = epoch1_audit.get("ledger_1_epoch1_legacy_archive", {})
-    l2 = epoch1_audit.get("ledger_2_v6_counterfactual_backtest", {})
+    vg_winner = v66_games["candidate_oos_metrics"]["v66_fwl_cross_venn_abers"]
+    vp_winner = v66_props["pooled_head_to_head"]["v66_props_4block_fwl_bll"]
+    fbs = ncaaf_cal["fbs_season_walkforward"]
+    nba_g = nba_cal["game_calibration"]["raw_metrics"]
+    nba_p = nba_cal["prop_calibration"]["aggregate_recalibrated"]
+    l1 = epoch1_audit["ledger_1_epoch1_legacy_archive"]
+    l2 = epoch1_audit["ledger_2_v6_counterfactual_backtest"]
 
     oos_benchmarks = {
         "nfl_games": {
             "sport": "NFL",
             "title": "NFL Full-Game Sides",
             "model_label": "Current NFL Engine (Weeks 4-11 OOS)",
-            "evaluated": int(vg_winner.get("n_games", 115)),
-            "wins": int(vg_winner.get("wins_k", 74)),
-            "losses": int(vg_winner.get("n_games", 115)) - int(vg_winner.get("wins_k", 74)),
-            "accuracy_pct": round(100.0 * float(vg_winner.get("accuracy", 0.64348)), 1),
-            "calibration_error_pct": round(100.0 * float(vg_winner.get("smooth_ece", 0.03335)), 1),
+            "evaluated": int(vg_winner["n_games"]),
+            "wins": int(vg_winner["wins_k"]),
+            "losses": int(vg_winner["n_games"]) - int(vg_winner["wins_k"]),
+            "accuracy_pct": round(100.0 * float(vg_winner["accuracy"]), 1),
+            "calibration_error_pct": round(100.0 * float(vg_winner["smooth_ece"]), 1),
         },
         "nfl_props": {
             "sport": "NFL",
             "title": "NFL Player Props (9 Markets)",
-            "model_label": "Current Props Engine (Weeks 4-11 OOS)",
-            "evaluated": int(vp_winner.get("n_props", 4693)),
-            "wins": round(int(vp_winner.get("n_props", 4693)) * float(vp_winner.get("accuracy", 0.61219))),
-            "losses": int(vp_winner.get("n_props", 4693)) - round(int(vp_winner.get("n_props", 4693)) * float(vp_winner.get("accuracy", 0.61219))),
-            "accuracy_pct": round(100.0 * float(vp_winner.get("accuracy", 0.61219)), 1),
-            "calibration_error_pct": round(100.0 * float(vp_cal.get("smooth_ece", 0.01642)), 1),
+            "model_label": "v66_props_4block_fwl_bll (Weeks 4-11 OOS)",
+            "evaluated": int(vp_winner["n_props"]),
+            "wins": None,
+            "losses": None,
+            "accuracy_pct": round(100.0 * float(vp_winner["accuracy"]), 1),
+            "calibration_error_pct": round(100.0 * float(vp_winner["smooth_ece"]), 1),
         },
         "cfb_games": {
             "sport": "CFB",
             "title": "College Football FBS",
             "model_label": "10-Week Out-of-Sample Replay",
-            "evaluated": int(fbs.get("n_oos_games", 617)),
-            "wins": round(int(fbs.get("n_oos_games", 617)) * float(fbs.get("accuracy", 0.641815))),
-            "losses": int(fbs.get("n_oos_games", 617)) - round(int(fbs.get("n_oos_games", 617)) * float(fbs.get("accuracy", 0.641815))),
-            "accuracy_pct": round(100.0 * float(fbs.get("accuracy", 0.641815)), 1),
-            "calibration_error_pct": round(100.0 * float(fbs.get("ece", 0.060991)), 1),
+            "evaluated": int(fbs["n_oos_games"]),
+            "wins": None,
+            "losses": None,
+            "accuracy_pct": round(100.0 * float(fbs["accuracy"]), 1),
+            "calibration_error_pct": round(100.0 * float(fbs["ece"]), 1),
         },
         "nba_games_and_props": {
             "sport": "NBA",
             "title": "NBA Games & Player Props",
             "model_label": "Multi-Season Walk-Forward",
-            "evaluated_games": int(nba_g.get("n", 9522)),
-            "game_accuracy_pct": round(100.0 * float(nba_g.get("accuracy", 0.649233)), 1),
-            "game_calibration_error_pct": round(100.0 * float(nba_g.get("ece_10bin", 0.006643)), 2),
-            "evaluated_props": int(nba_p.get("n", 990390)),
-            "prop_accuracy_pct": round(100.0 * float(nba_p.get("accuracy", 0.578881)), 1),
-            "prop_calibration_error_pct": round(100.0 * float(nba_p.get("ece_10bin", 0.010741)), 2),
+            "evaluated_games": int(nba_g["n"]),
+            "game_accuracy_pct": round(100.0 * float(nba_g["accuracy"]), 1),
+            "game_calibration_error_pct": round(100.0 * float(nba_g["ece_10bin"]), 2),
+            "evaluated_props": int(nba_p["n"]),
+            "prop_accuracy_pct": round(100.0 * float(nba_p["accuracy"]), 1),
+            "prop_calibration_error_pct": round(100.0 * float(nba_p["ece_10bin"]), 2),
         },
         "legacy_release_gate_audit": {
-            "evaluated_legacy_sides": int(l1.get("n_settled", 1255)),
-            "legacy_wins": int(l1.get("wins", 557)),
-            "legacy_losses": int(l1.get("losses", 698)),
-            "approved_by_current_gate": int(l2.get("n_approved", 67)),
-            "filtered_losses": int(l2.get("gate_killed_losses", 664)),
-            "avoided_loss_pct": round(100.0 * float(l2.get("avoided_loss_rate", 0.951289)), 1),
+            "evaluated_legacy_sides": int(l1["n_settled"]),
+            "legacy_wins": int(l1["wins"]),
+            "legacy_losses": int(l1["losses"]),
+            "approved_by_current_gate": int(l2["n_approved"]),
+            "filtered_losses": int(l2["gate_killed_losses"]),
+            "avoided_loss_pct": round(100.0 * float(l2["avoided_loss_rate"]), 1),
         },
     }
 
@@ -1871,16 +1992,17 @@ def build_showcase_payload(
         "merged_into_live_record": False,
         "zero_lookahead_verified": True,
         "disclosure_banner": (
-            "Non-Live Pre-Kickoff Replay: Evaluates today's upgraded selection rules and strict "
-            "prior-week calibration on recovered historical slates using pre-kickoff data only, "
-            "kept strictly separate from the Live Sealed Record."
+            "Non-Live Pre-Kickoff Replay: Tests single-candidate selection rules and prior-week "
+            "probability scaling on recovered historical slates using pre-kickoff data only, kept "
+            "strictly separate from the Live Sealed Record and 3-8/week release cap."
         ),
         "recovery_summary": {
             "legacy_cli_base_count": 734,
             "deduplicated_recovered_total": len(evaluated_rows),
             "recovered_by_slate": dict(recovered_sources_counts),
             "recovered_picks_added_count": sum(recovered_sources_counts.values()),
-            "missing_confidence_backfilled_count": sum(
+            "missing_confidence_backfilled_count": cli_backfill_count,
+            "picks_with_pregame_confidence": sum(
                 1 for r in all_picks if r.raw_confidence is not None
             ),
             "session_librarian_manifest": lib_manifest,
@@ -1913,11 +2035,10 @@ def write_showcase_artifacts(
     out_data: Path = DEFAULT_OUT_DATA,
     out_web: Path = DEFAULT_OUT_WEB,
 ) -> None:
-    """Write byte-identical ASCII JSON artifacts to data/calibration and apps/web/lib/ledger."""
+    """Write byte-identical ASCII JSON artifacts atomically to data/calibration and apps/web/lib/ledger."""
     text = json.dumps(payload, indent=2, ensure_ascii=True) + "\n"
     for target in (out_data, out_web):
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text, encoding="ascii")
+        _atomic_write_text(target, text, encoding="ascii")
 
 
 def main() -> int:

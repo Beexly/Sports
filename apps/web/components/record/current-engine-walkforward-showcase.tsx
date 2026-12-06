@@ -37,7 +37,7 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
       title: "NFL Player Props",
       scope: "9 prop markets",
       primaryStat: formatReplayRate(oos.nfl_props.accuracy_pct),
-      line1: `${oos.nfl_props.wins.toLocaleString("en-US")}-${oos.nfl_props.losses.toLocaleString("en-US")} across ${oos.nfl_props.evaluated.toLocaleString("en-US")} props`,
+      line1: `${oos.nfl_props.evaluated.toLocaleString("en-US")} props across 9 markets`,
       line2: `Avg probability gap ${oos.nfl_props.calibration_error_pct.toFixed(1)}%`,
     },
     {
@@ -45,7 +45,7 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
       title: "College Football FBS",
       scope: "10-week FBS",
       primaryStat: formatReplayRate(oos.cfb_games.accuracy_pct),
-      line1: `${oos.cfb_games.wins}-${oos.cfb_games.losses} across ${oos.cfb_games.evaluated.toLocaleString("en-US")} games`,
+      line1: `${oos.cfb_games.evaluated.toLocaleString("en-US")} FBS games across 10 weeks`,
       line2: `Avg probability gap ${oos.cfb_games.calibration_error_pct.toFixed(1)}%`,
     },
     {
@@ -60,13 +60,13 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
 
   return (
     <section
-      className="mt-10 scroll-mt-32 surface-card border-sky-400/25 p-6 sm:p-8"
+      className="mt-10 scroll-mt-32 surface-card border-caution/30 p-6 sm:p-8"
       data-testid="current-engine-walkforward-showcase"
       aria-labelledby="current-engine-showcase-heading"
     >
-      {/* Header + Honest Scope Tag (strictly sky-blue palette so Live mint stays separate) */}
+      {/* Header + Honest Scope Tag (strictly caution/signal FIELD palette so Live verify mint stays separate) */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="inline-flex items-center rounded-full border border-sky-400/45 bg-sky-400/10 px-3.5 py-1 font-mono text-[13px] font-semibold text-sky-300">
+        <span className="inline-flex items-center rounded-full border border-caution/45 bg-caution/10 px-3.5 py-1 font-mono text-[13px] font-semibold text-caution">
           Non-Live Pre-Kickoff Replay
         </span>
         <span className="font-mono text-[13px] tabular-nums text-ion-1">
@@ -106,13 +106,13 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
               <h3 className="mt-3 font-sans text-sm font-semibold tracking-normal text-ion-white">
                 {card.title}
               </h3>
-              <div className="mt-2 font-display text-3xl tabular-nums tracking-tight text-sky-300">
+              <div className="mt-2 font-display text-3xl tabular-nums tracking-tight text-signal-soft">
                 {card.primaryStat}
               </div>
             </div>
             <div className="mt-3 space-y-1 border-t border-mineral pt-3 text-[13px] tabular-nums text-ion-1">
               <div>{card.line1}</div>
-              <div className="text-sky-300">{card.line2}</div>
+              <div className="text-signal-soft">{card.line2}</div>
             </div>
           </div>
         ))}
@@ -138,15 +138,15 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
           </p>
         </div>
 
-        <div className="rounded-xl border border-sky-400/50 bg-titanium/70 p-5 sm:p-6">
-          <div className="text-[13px] font-semibold text-sky-300">
+        <div className="rounded-xl border border-signal/45 bg-titanium/70 p-5 sm:p-6">
+          <div className="text-[13px] font-semibold text-signal-soft">
             Today&apos;s upgraded process (pre-kickoff replay)
           </div>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <span className="font-display text-3xl tabular-nums text-sky-300">
+            <span className="font-display text-3xl tabular-nums text-signal-soft">
               {after.wlp}
             </span>
-            <span className="font-mono text-base font-semibold tabular-nums text-sky-300">
+            <span className="font-mono text-base font-semibold tabular-nums text-signal-soft">
               {formatSignedUnits(after.flat_1u_units)} flat
             </span>
             <span className="font-mono text-sm tabular-nums text-ion-1">
@@ -167,8 +167,8 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
             Core game lines (spreads, totals &amp; moneylines)
           </div>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="font-display text-2xl tabular-nums text-sky-300">{core.wlp}</span>
-            <span className="font-mono text-sm font-semibold tabular-nums text-sky-300">
+            <span className="font-display text-2xl tabular-nums text-signal-soft">{core.wlp}</span>
+            <span className="font-mono text-sm font-semibold tabular-nums text-signal-soft">
               {formatReplayRate(core.hit_rate_pct)}
             </span>
             <span className="font-mono text-sm tabular-nums text-ion-1">
@@ -182,11 +182,11 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
 
         <div className="rounded-xl border border-mineral bg-titanium/55 p-5">
           <div className="text-[13px] font-semibold text-ion-1">
-            Approved full-game player props
+            Approved player props &amp; specialty lines
           </div>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="font-display text-2xl tabular-nums text-ion-white">{props.wlp}</span>
-            <span className="font-mono text-sm font-semibold tabular-nums text-sky-300">
+            <span className="font-mono text-sm font-semibold tabular-nums text-signal-soft">
               {formatReplayRate(props.hit_rate_pct)}
             </span>
             <span className="font-mono text-sm tabular-nums text-ion-1">
@@ -199,7 +199,7 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
         </div>
       </div>
 
-      {/* Recalibrated Conviction Ladder — Bars directly encode hit rate with aligned columns */}
+      {/* Recalibrated Conviction Ladder -- Bars directly encode hit rate with aligned columns */}
       <div className="mt-8" data-testid="recalibrated-conviction-ladder">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="font-sans text-base font-semibold tracking-normal text-ion-white">
@@ -227,7 +227,7 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
                 <div className="col-span-3 w-full sm:col-span-1" aria-hidden="true">
                   <div className="h-3 overflow-hidden rounded-full border border-mineral bg-eclipse">
                     <div
-                      className="h-full rounded-full bg-sky-400/80"
+                      className="h-full rounded-full bg-signal/75"
                       style={{ width: `${hitWidthPct}%` }}
                     />
                   </div>
@@ -235,12 +235,12 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
                 <div className="col-span-1 font-mono text-[13px] tabular-nums text-ion-1 sm:text-right">
                   {tier.wlp}
                 </div>
-                <div className="col-span-1 text-center font-mono text-[13px] font-semibold tabular-nums text-sky-300 sm:text-right">
+                <div className="col-span-1 text-center font-mono text-[13px] font-semibold tabular-nums text-signal-soft sm:text-right">
                   {formatReplayRate(tier.hit_rate_pct)}
                 </div>
                 <div
                   className={`col-span-1 text-right font-mono text-[13px] font-semibold tabular-nums ${
-                    tier.flat_1u_units >= 0 ? "text-sky-300" : "text-alert"
+                    tier.flat_1u_units >= 0 ? "text-signal-soft" : "text-alert"
                   }`}
                 >
                   {formatSignedUnits(tier.flat_1u_units)}
@@ -256,7 +256,7 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
         className="group mt-8 rounded-xl border border-mineral bg-titanium/45 px-4 py-2"
         data-testid="replay-breakdown-drawer"
       >
-        <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 rounded font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-ion-1 hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 rounded font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-ion-1 hover:text-signal-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal [&::-webkit-details-marker]:hidden">
           <span>Inspect Week-by-Week &amp; Market Replay Breakdown</span>
           <span className="shrink-0 whitespace-nowrap rounded border border-mineral bg-eclipse px-3 py-1 text-[13px] font-normal normal-case tracking-normal text-ion-1">
             <span className="group-open:hidden">Show details</span>
@@ -294,12 +294,12 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
                       </td>
                       <td
                         className={`py-2 pr-4 font-mono ${
-                          row.current_process.flat_1u_units >= 0 ? "text-sky-300" : "text-alert"
+                          row.current_process.flat_1u_units >= 0 ? "text-signal-soft" : "text-alert"
                         }`}
                       >
                         {formatSignedUnits(row.current_process.flat_1u_units)}
                       </td>
-                      <td className="py-2 font-mono text-sky-300">
+                      <td className="py-2 font-mono text-signal-soft">
                         {row.current_core_games.wlp} ({formatSignedUnits(row.current_core_games.flat_1u_units)})
                       </td>
                     </tr>
@@ -334,12 +334,12 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
                         {formatMarketLabel(mkt)}
                       </td>
                       <td className="py-2 pr-4 font-mono">{stats.wlp}</td>
-                      <td className="py-2 pr-4 font-mono text-sky-300">
+                      <td className="py-2 pr-4 font-mono text-signal-soft">
                         {formatReplayRate(stats.hit_rate_pct)}
                       </td>
                       <td
                         className={`py-2 font-mono ${
-                          stats.flat_1u_units >= 0 ? "text-sky-300" : "text-alert"
+                          stats.flat_1u_units >= 0 ? "text-signal-soft" : "text-alert"
                         }`}
                       >
                         {formatSignedUnits(stats.flat_1u_units)}
@@ -370,10 +370,14 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
                 Recovered multi-sport paper slates
               </h4>
               <p className="mt-1 leading-relaxed text-ion-1">
+                {s.multisport_paper_cards.quoted_wlp.wins}-
+                {s.multisport_paper_cards.quoted_wlp.losses}-
+                {s.multisport_paper_cards.quoted_wlp.pushes} across{" "}
+                {s.multisport_paper_cards.quoted_odds_count} quoted-odds NBA card plays (
+                {formatSignedUnits(s.multisport_paper_cards.flat_1u_units)} flat 1u);{" "}
                 {s.multisport_paper_cards.wlp.wins}-{s.multisport_paper_cards.wlp.losses}-
-                {s.multisport_paper_cards.wlp.pushes} across {s.multisport_paper_cards.count}{" "}
-                settled NBA, NHL, and college hoops card plays (
-                {formatSignedUnits(s.multisport_paper_cards.flat_1u_units)} flat 1u).
+                {s.multisport_paper_cards.wlp.pushes} overall across all{" "}
+                {s.multisport_paper_cards.count} multi-sport cards.
               </p>
             </div>
           </div>

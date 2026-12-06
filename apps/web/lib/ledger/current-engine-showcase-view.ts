@@ -44,8 +44,8 @@ export interface OosBenchmarks {
     readonly title: string;
     readonly model_label: string;
     readonly evaluated: number;
-    readonly wins: number;
-    readonly losses: number;
+    readonly wins: number | null;
+    readonly losses: number | null;
     readonly accuracy_pct: number;
     readonly calibration_error_pct: number;
   };
@@ -54,8 +54,8 @@ export interface OosBenchmarks {
     readonly title: string;
     readonly model_label: string;
     readonly evaluated: number;
-    readonly wins: number;
-    readonly losses: number;
+    readonly wins: number | null;
+    readonly losses: number | null;
     readonly accuracy_pct: number;
     readonly calibration_error_pct: number;
   };
@@ -89,6 +89,13 @@ export interface MultisportPaperCardsSummary {
     readonly decided: number;
   };
   readonly hit_rate: number | null;
+  readonly quoted_odds_count: number;
+  readonly quoted_wlp: {
+    readonly wins: number;
+    readonly losses: number;
+    readonly pushes: number;
+    readonly decided: number;
+  };
   readonly flat_1u_units: number;
   readonly items: readonly {
     readonly sport: string;
@@ -98,7 +105,9 @@ export interface MultisportPaperCardsSummary {
     readonly odds: number;
     readonly confidence: number;
     readonly outcome: string;
-    readonly flat_1u_pnl: number;
+    readonly has_quoted_book_odds: boolean;
+    readonly flat_1u_pnl: number | null;
+    readonly source?: string;
   }[];
 }
 
@@ -113,6 +122,7 @@ export interface CurrentEngineShowcaseData {
     readonly deduplicated_recovered_total: number;
     readonly recovered_picks_added_count: number;
     readonly missing_confidence_backfilled_count: number;
+    readonly picks_with_pregame_confidence: number;
   };
   readonly replay_comparison: {
     readonly before_legacy_unfiltered: ReplayGroupSummary;
