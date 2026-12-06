@@ -1,78 +1,106 @@
 {
   "schema": "gse.sniper_card.v1",
-  "generated_at_utc": "2026-12-03T23:37:13Z",
+  "generated_at_utc": "2026-12-06T16:51:09Z",
   "status": "ACTIVE",
   "unlocked": true,
-  "max_plays_per_week": 5,
+  "max_plays_per_week": 8,
   "plays": [
     {
-      "id": "w13_tnf_2026_13_kc_la_main_1",
-      "gameId": "2026_13_KC_LA",
+      "id": "w13_sun_2026_13_cin_cle_1",
+      "gameId": "2026_13_CIN_CLE",
+      "market": "1Q_TOTAL",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-12-06T18:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-12-06T16:51:09Z"
+      }
+    },
+    {
+      "id": "w13_sun_2026_13_was_ten_2",
+      "gameId": "2026_13_WAS_TEN",
+      "market": "1Q_TOTAL",
+      "isPublished": true,
+      "result": "PENDING",
+      "commenceTime": "2026-12-06T18:00Z",
+      "fiveStageReceipt": {
+        "schemaVersion": "2026-11-13-v1",
+        "gatePassed": true,
+        "walkforwardVerified": true,
+        "merkleCommittedAt": "2026-12-06T16:51:09Z"
+      }
+    },
+    {
+      "id": "w13_sun_2026_13_sf_nyg_3",
+      "gameId": "2026_13_SF_NYG",
       "market": "SPREAD",
       "isPublished": true,
       "result": "PENDING",
-      "commenceTime": "2026-12-04T01:15:00Z",
+      "commenceTime": "2026-12-06T18:00Z",
       "fiveStageReceipt": {
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-12-03T23:37:13Z"
+        "merkleCommittedAt": "2026-12-06T16:51:09Z"
       }
     },
     {
-      "id": "w13_tnf_2026_13_kc_la_main_5",
-      "gameId": "2026_13_KC_LA",
-      "market": "MONEYLINE",
+      "id": "w13_sun_2026_13_jax_chi_4",
+      "gameId": "2026_13_JAX_CHI",
+      "market": "1Q_TOTAL",
       "isPublished": true,
       "result": "PENDING",
-      "commenceTime": "2026-12-04T01:15:00Z",
+      "commenceTime": "2026-12-06T18:00Z",
       "fiveStageReceipt": {
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-12-03T23:37:13Z"
+        "merkleCommittedAt": "2026-12-06T16:51:09Z"
       }
     },
     {
-      "id": "w13_tnf_2026_13_kc_la_prop_3",
-      "gameId": "2026_13_KC_LA",
-      "market": "Patrick Mahomes Rushing Yards O/U",
+      "id": "w13_sun_2026_13_phi_ari_5",
+      "gameId": "2026_13_PHI_ARI",
+      "market": "1Q_TEAM_TOTAL",
       "isPublished": true,
       "result": "PENDING",
-      "commenceTime": "2026-12-04T01:15:00Z",
+      "commenceTime": "2026-12-06T21:05Z",
       "fiveStageReceipt": {
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-12-03T23:37:13Z"
+        "merkleCommittedAt": "2026-12-06T16:51:09Z"
       }
     },
     {
-      "id": "w13_tnf_2026_13_kc_la_prop_4",
-      "gameId": "2026_13_KC_LA",
-      "market": "Tutu Atwell Receiving Yards O/U",
+      "id": "w13_sun_2026_13_lac_tb_6",
+      "gameId": "2026_13_LAC_TB",
+      "market": "Receptions",
       "isPublished": true,
       "result": "PENDING",
-      "commenceTime": "2026-12-04T01:15:00Z",
+      "commenceTime": "2026-12-06T18:00Z",
       "fiveStageReceipt": {
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-12-03T23:37:13Z"
+        "merkleCommittedAt": "2026-12-06T16:51:09Z"
       }
     },
     {
-      "id": "w13_tnf_2026_13_kc_la_prop_5",
-      "gameId": "2026_13_KC_LA",
-      "market": "Emmett Johnson Receiving Yards O/U",
+      "id": "w13_sun_2026_13_buf_ne_7",
+      "gameId": "2026_13_BUF_NE",
+      "market": "TOTAL",
       "isPublished": true,
       "result": "PENDING",
-      "commenceTime": "2026-12-04T01:15:00Z",
+      "commenceTime": "2026-12-06T21:25Z",
       "fiveStageReceipt": {
         "schemaVersion": "2026-11-13-v1",
         "gatePassed": true,
         "walkforwardVerified": true,
-        "merkleCommittedAt": "2026-12-03T23:37:13Z"
+        "merkleCommittedAt": "2026-12-06T16:51:09Z"
       }
     }
   ]

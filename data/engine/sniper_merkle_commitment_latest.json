@@ -1,33 +1,65 @@
 {
   "schema": "gse_merkle_slate_commitment_v1",
-  "slateKey": "w13_tnf_kc_la_sniper",
-  "frozenAtUtc": "2026-12-03T20:49:40Z",
-  "committed_count": 3,
-  "merkle_root": "95d450f4ba1305719c6b130af3188bf55339193c3b85c81bf29aac7c1703b163",
+  "slateKey": "w13_sunday_13game_sniper",
+  "frozenAtUtc": "2026-12-06T16:51:09Z",
+  "committed_count": 7,
+  "merkle_root": "3c0255b5f8d1b610e427d43b4f288ee0f5d725da825c4f69534c386712b294c1",
   "leaves": [
     {
-      "pickId": "w13_tnf_2026_13_kc_la_ml_kc",
-      "canonicalPayload": "2026_13_KC_LA|MONEYLINE|Kansas City Chiefs ML|None|-113|A+|2026-12-04T01:15:00Z",
-      "contentHash": "4094c8cb3d668ab6f000c4a2e14b2e72b523ebe6c0ada043f3a9ed3300a90cca",
-      "frozenAt": "2026-12-03T20:49:40Z",
-      "kickoffAt": "2026-12-04T01:15:00Z",
+      "pickId": "w13_sun_2026_13_cin_cle_1",
+      "canonicalPayload": "2026_13_CIN_CLE|1Q_TOTAL|Total 1st Quarter OVER 7.5|7.5|119|A+|2026-12-06T18:00Z",
+      "contentHash": "d4fe6917a2c6ffbcc692dc481a9835de82d9cc088239840abab74e1fd28060ea",
+      "frozenAt": "2026-12-06T16:51:09Z",
+      "kickoffAt": "2026-12-06T18:00Z",
       "grade": "A+"
     },
     {
-      "pickId": "w13_tnf_2026_13_kc_la_spread_kc",
-      "canonicalPayload": "2026_13_KC_LA|SPREAD|Kansas City Chiefs -1.5|-1.5|101|STRONG_PLAY|2026-12-04T01:15:00Z",
-      "contentHash": "85d291d95833965032bb1a545cf8390050aba749413398cf7ba02bb148d3a176",
-      "frozenAt": "2026-12-03T20:49:40Z",
-      "kickoffAt": "2026-12-04T01:15:00Z",
-      "grade": "STRONG_PLAY"
+      "pickId": "w13_sun_2026_13_was_ten_2",
+      "canonicalPayload": "2026_13_WAS_TEN|1Q_TOTAL|Total 1st Quarter OVER 7.5|7.5|114|A+|2026-12-06T18:00Z",
+      "contentHash": "5e5345da827866f624e243e29b041b502c22d414d51b0cd49c64bc8ebc7c184c",
+      "frozenAt": "2026-12-06T16:51:09Z",
+      "kickoffAt": "2026-12-06T18:00Z",
+      "grade": "A+"
     },
     {
-      "pickId": "w13_tnf_2026_13_kc_la_total_over_43_5",
-      "canonicalPayload": "2026_13_KC_LA|TOTAL|Over 43.5 Total Points|43.5|-107|STRONG_PLAY|2026-12-04T01:15:00Z",
-      "contentHash": "918af685dc6217c5b1ab95f39be1a53414c10954f4325c809b21bd93c123b8e6",
-      "frozenAt": "2026-12-03T20:49:40Z",
-      "kickoffAt": "2026-12-04T01:15:00Z",
-      "grade": "STRONG_PLAY"
+      "pickId": "w13_sun_2026_13_sf_nyg_3",
+      "canonicalPayload": "2026_13_SF_NYG|SPREAD|SF 49ers -7.5|-7.5|-104|A+|2026-12-06T18:00Z",
+      "contentHash": "1384969522213cdf6583592e4cd7beedbcd47942abadc387754d47d744e6ec6e",
+      "frozenAt": "2026-12-06T16:51:09Z",
+      "kickoffAt": "2026-12-06T18:00Z",
+      "grade": "A+"
+    },
+    {
+      "pickId": "w13_sun_2026_13_jax_chi_4",
+      "canonicalPayload": "2026_13_JAX_CHI|1Q_TOTAL|Total 1st Quarter OVER 7.5|7.5|114|A+|2026-12-06T18:00Z",
+      "contentHash": "02a0295c1577f34f11a3881ce20d0753ce07d8f544f409e1f6ab041a72e4fb74",
+      "frozenAt": "2026-12-06T16:51:09Z",
+      "kickoffAt": "2026-12-06T18:00Z",
+      "grade": "A+"
+    },
+    {
+      "pickId": "w13_sun_2026_13_phi_ari_5",
+      "canonicalPayload": "2026_13_PHI_ARI|1Q_TEAM_TOTAL|PHI Eagles: Team Total Points - 1st Quarter OVER 3.5|3.5|110|A+|2026-12-06T21:05Z",
+      "contentHash": "8b090899b06e8f3710c6f25d4f9e35d4318dacd17e71ed549e36e5ec23217c0a",
+      "frozenAt": "2026-12-06T16:51:09Z",
+      "kickoffAt": "2026-12-06T21:05Z",
+      "grade": "A+"
+    },
+    {
+      "pickId": "w13_sun_2026_13_lac_tb_6",
+      "canonicalPayload": "2026_13_LAC_TB|Receptions|Omarion Hampton Receptions UNDER 1.5|1.5|116|A+|2026-12-06T18:00Z",
+      "contentHash": "773f380ce39ae7c57c111445aa320421624733cc21cc8d103c2ee0468e3bc29d",
+      "frozenAt": "2026-12-06T16:51:09Z",
+      "kickoffAt": "2026-12-06T18:00Z",
+      "grade": "A+"
+    },
+    {
+      "pickId": "w13_sun_2026_13_buf_ne_7",
+      "canonicalPayload": "2026_13_BUF_NE|TOTAL|Total OVER 44.5|44.5|-110|A+|2026-12-06T21:25Z",
+      "contentHash": "5aedb53f38ecde2dd8697573c8d684ed21bff0ceb2bdde919ca2b17ef61b6975",
+      "frozenAt": "2026-12-06T16:51:09Z",
+      "kickoffAt": "2026-12-06T21:25Z",
+      "grade": "A+"
     }
   ],
   "targets": {
