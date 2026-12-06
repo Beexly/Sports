@@ -1,44 +1,21 @@
-"""Conformal p-score from Watson et al. CPR, arXiv:2612.04605v1 eq (1.1).
-
-p_s(y) = [1 + sum_i 1{s(Y_i) >= s(y)}] / (n + 1)
-C = {y : p_s(y) > alpha}
-
-Returns the p-value or None on empty, non-finite, or alpha outside (0,1).
-Does not score picks or write mind. Lin 1991 held.
-"""
-from __future__ import annotations
-
-import math
-from typing import Optional, Sequence
-
-
-def cpr_p_score(scores: Sequence[float] | None, candidate: float | None, alpha: float | None = None) -> Optional[float]:
-    """Return the conformal p-score for the candidate, or None fail-closed.
-    If alpha is provided, also checks if it would be included (p > alpha), but returns p or None.
+def cpr_p_score(scores_obs, score_y):
+    """Guarded p_s(y) from equation (1.1) of Watson et al. arXiv:2612.04605.
+    p = (1 + sum 1{s(Y_i) >= s(y)}) / (n+1)
+    Returns float if valid numeric inputs, else None (fail-closed).
     """
-    if scores is None or candidate is None:
-        return None
+    import math
     try:
-        c = float(candidate)
-        if not math.isfinite(c):
+        if not isinstance(scores_obs, (list, tuple)) or not isinstance(score_y, (int, float)):
             return None
-        finite = []
-        for s in scores:
-            if not isinstance(s, (int, float)):
-                return None
-            sf = float(s)
-            if not math.isfinite(sf):
-                return None
-            finite.append(sf)
-        n = len(finite)
-        if n == 0:
+        if len(scores_obs) == 0 or not math.isfinite(float(score_y)):
             return None
-        count = sum(1 for sf in finite if sf >= c)
-        p = (1.0 + count) / (n + 1.0)
-        if alpha is not None:
-            a = float(alpha)
-            if not (math.isfinite(a) and 0.0 < a < 1.0):
+        count = 1
+        for s in scores_obs:
+            if not isinstance(s, (int, float)) or not math.isfinite(float(s)):
                 return None
-        return float(p)
+            if float(s) >= float(score_y):
+                count += 1
+        n = len(scores_obs)
+        return count / (n + 1)
     except (TypeError, ValueError, OverflowError):
         return None
