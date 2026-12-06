@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState, type ReactNode } from "react";
+import Link from "next/link";
 import type { NbaPropCheatsheetRow, NbaPropsApiPayload } from "@/app/api/props/nba/route";
 
 const MARKET_FILTERS = ["All", "PTS", "REB", "AST", "3PM", "PRA", "STL", "BLK"] as const;
@@ -122,9 +123,12 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
   const [altIndexByRow, setAltIndexByRow] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    if (initialData !== null) return;
+    const needsFetch = initialData === null || initialData.unlocked === false;
+    if (!needsFetch) return;
     let active = true;
-    setLoading(true);
+    if (initialData === null) {
+      setLoading(true);
+    }
     fetch("/api/props/nba")
       .then(async (res) => {
         if (!res.ok) {
@@ -138,11 +142,11 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
         setError(null);
       })
       .catch(() => {
-        if (!active) return;
+        if (!active || initialData !== null) return;
         setError("Unable to load NBA prop board right now.");
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (active && initialData === null) setLoading(false);
       });
 
     return () => {
@@ -456,6 +460,36 @@ export function NbaPropCheatsheet({ initialData = null }: NbaPropCheatsheetProps
               })}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {data?.unlocked === false && (data.hiddenCount ?? 0) > 0 && (
+        <div
+          data-testid="nba-props-paywall"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#FF4D2E]/50 bg-[#101218] p-5"
+        >
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#FF4D2E]">
+              Unlock All {data.counts.total} NBA Player Props
+            </p>
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#C4BFB6]">
+              Showing 3 player props in free preview. {data.hiddenCount} additional NBA props unlock with GSE Pro ($39/mo).
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/auth/signin"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#31353F] px-4 font-mono text-xs font-semibold uppercase tracking-wider text-[#EDE8E0] hover:border-[#FF4D2E]"
+            >
+              Member Sign In
+            </Link>
+            <Link
+              href="/pricing"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#FF4D2E] px-4 font-mono text-xs font-bold uppercase tracking-wider text-[#08090C] hover:bg-[#FF7A5C]"
+            >
+              Go Pro ($39/mo)
+            </Link>
+          </div>
         </div>
       )}
     </section>

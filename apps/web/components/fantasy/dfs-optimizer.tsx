@@ -15,8 +15,10 @@
  */
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { DFS_SLOTS, SALARY_CAP, DFS_POS_HEX, type DfsPlayer } from "@/lib/fantasy/dfs-slate";
 import { generateLineups, type Mode, type GenResult } from "@/lib/fantasy/dfs-optimizer";
+import { FREE_OPTIMIZER_MAX_LINEUPS } from "@/lib/nfl-analytics/props-preview";
 import { DkImportPanel } from "@/components/fantasy/dk-import-panel";
 import { ProjectionsTable } from "@/components/fantasy/projections-table";
 
@@ -30,14 +32,17 @@ export function DfsOptimizer({
   slate: initialSlate,
   salaryIsReal,
   slateLabel,
+  canUseFantasyFull = false,
 }: {
   slate: readonly DfsPlayer[];
   salaryIsReal: boolean;
   slateLabel: string;
+  canUseFantasyFull?: boolean;
 }) {
+  const maxLineups = canUseFantasyFull ? 20 : FREE_OPTIMIZER_MAX_LINEUPS;
   const [mode, setMode] = useState<Mode>("gpp");
   const [stack, setStack] = useState(true);
-  const [count, setCount] = useState(3);
+  const [count, setCount] = useState(() => Math.min(3, maxLineups));
   const [maxExp, setMaxExp] = useState(100);
   const [locks, setLocks] = useState<Set<string>>(new Set());
   const [excludes, setExcludes] = useState<Set<string>>(new Set());
@@ -46,12 +51,14 @@ export function DfsOptimizer({
   const [slate, setSlate] = useState<DfsPlayer[]>(() => [...initialSlate]);
   const [imported, setImported] = useState(false);
 
+  const effectiveCount = Math.max(1, Math.min(count, maxLineups));
+
   const run = (s: DfsPlayer[] = slate) => {
     setBusy(true);
     // let the button paint, then compute (synchronous but quick)
     setTimeout(() => {
       // maxExp is a 1-100 percent; the engine takes a 0-1 fraction.
-      setResult(generateLineups({ mode, stack, locks, excludes }, count, maxExp / 100, s));
+      setResult(generateLineups({ mode, stack, locks, excludes }, effectiveCount, maxExp / 100, s));
       setBusy(false);
     }, 10);
   };
@@ -121,8 +128,16 @@ export function DfsOptimizer({
         </label>
         <label className="flex items-center gap-2 text-sm text-ion-1">
           Lineups
-          <input type="range" min={1} max={20} value={count} onChange={(e) => setCount(Number(e.target.value))} className="accent-orbital-cyan" />
-          <span className="w-6 font-mono text-sm text-ion-white">{count}</span>
+          <input
+            type="range"
+            min={1}
+            max={maxLineups}
+            value={effectiveCount}
+            onChange={(e) => setCount(Math.max(1, Math.min(maxLineups, Number(e.target.value))))}
+            aria-label="Lineups to build"
+            className="accent-orbital-cyan"
+          />
+          <span className="w-6 font-mono text-sm text-ion-white">{effectiveCount}</span>
         </label>
         <label className="flex items-center gap-2 text-sm text-ion-1" title="No player appears in more than this share of lineups">
           Max exposure
@@ -162,6 +177,23 @@ export function DfsOptimizer({
         {salaryIsReal || imported ? ` · Cap $${SALARY_CAP.toLocaleString()}` : " · cap inactive (no priced salaries)"}
         {imported && <span className="text-orbital-cyan"> · imported DK slate ({slate.length} players)</span>}
       </p>
+
+      {!canUseFantasyFull && (
+        <div
+          data-testid="dfs-optimizer-lineup-cap-notice"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-caution/40 bg-caution/5 px-4 py-2.5 text-xs text-ion-1"
+        >
+          <span>
+            Free preview allows up to {FREE_OPTIMIZER_MAX_LINEUPS} lineups. Upgrade to Pro ($39/mo) for full multi-lineup builds.
+          </span>
+          <Link
+            href="/pricing"
+            className="font-mono text-xs font-semibold uppercase tracking-wider text-caution underline underline-offset-4 hover:text-ion-white"
+          >
+            Go Pro ($39/mo) -&gt;
+          </Link>
+        </div>
+      )}
 
       <DkImportPanel onImport={onImport} onReset={onReset} imported={imported} />
 

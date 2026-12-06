@@ -13,6 +13,9 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { clientIp, consumeRateLimit } from "@/lib/api/rate-limit";
 import { optimizeDfsV2Portfolio } from "@/lib/fantasy/dfs-v2-client";
+import { FREE_OPTIMIZER_MAX_LINEUPS } from "@/lib/nfl-analytics/props-preview";
+import { getViewerEntitlements } from "@/lib/pricing/tier-access";
+import { getEntitlements } from "@sports/types";
 
 const PlayerSchema = z.object({
   id: z.string().min(1),
@@ -58,6 +61,23 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: "Invalid portfolio request", details: parsed.error.flatten() },
       { status: 400 },
+    );
+  }
+
+  const viewer = await getViewerEntitlements().catch(() => getEntitlements("FREE"));
+  const isPaidMember = Boolean(viewer?.canUseFantasyFull || viewer?.canSeePremiumPicks);
+  if (!isPaidMember && parsed.data.numLineups > FREE_OPTIMIZER_MAX_LINEUPS) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: `Free preview is limited to ${FREE_OPTIMIZER_MAX_LINEUPS} lineups. Upgrade to Pro for larger multi-lineup builds.`,
+        maxAllowed: FREE_OPTIMIZER_MAX_LINEUPS,
+        upgradeUrl: "/pricing",
+      },
+      {
+        status: 403,
+        headers: { "Cache-Control": "no-store, max-age=0" },
+      },
     );
   }
 

@@ -14,8 +14,13 @@ import {
 } from "@/lib/cache/sorted-set-leaderboard";
 import { isNeonSleepWindow } from "@/lib/cron/neon-sleep-window";
 import { isUpcomingNflMatchup } from "@/lib/nfl-analytics/live-game-filter";
+import {
+  FREE_PROPS_PREVIEW_LIMIT,
+  selectUniquePlayerProps,
+} from "@/lib/nfl-analytics/props-preview";
 import type { MatchupHubSnapshot } from "@/lib/matchups/matchup-hubs-types";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
+import { getEntitlements } from "@sports/types";
 
 export const dynamic = "force-dynamic";
 
@@ -247,11 +252,37 @@ async function hydrateBoardEntries(
   return entries.sort((a, b) => b.score - a.score);
 }
 
-function buildCacheControlHeader(board: LeaderboardBoard): string {
+function buildCacheControlHeader(board: LeaderboardBoard, isPaidMember: boolean): string {
+  if (board === "props" || board === "ev") {
+    return isPaidMember
+      ? "private, no-store, max-age=0"
+      : "no-store, max-age=0";
+  }
   const ttl = LEADERBOARD_BOARD_TTL_SECONDS[board];
   const maxAge = Math.min(60, Math.max(15, Math.floor(ttl / 4)));
   const sMaxAge = Math.min(180, ttl);
   return `public, max-age=${maxAge}, s-maxage=${sMaxAge}, stale-while-revalidate=${sMaxAge * 2}`;
+}
+
+function applyLeaderboardPropCap(
+  board: LeaderboardBoard,
+  entries: readonly SortedLeaderboardEntry<Record<string, unknown>>[],
+  isPaidMember: boolean,
+): readonly SortedLeaderboardEntry<Record<string, unknown>>[] {
+  if (isPaidMember || (board !== "props" && board !== "ev")) {
+    return entries;
+  }
+  return selectUniquePlayerProps(
+    entries,
+    (e) =>
+      String(
+        e.payload?.name ??
+          e.payload?.player_name ??
+          e.payload?.player ??
+          e.memberId,
+      ),
+    FREE_PROPS_PREVIEW_LIMIT,
+  );
 }
 
 export async function GET(request: Request, context: RouteContext): Promise<NextResponse> {
@@ -269,34 +300,40 @@ export async function GET(request: Request, context: RouteContext): Promise<Next
   const limit = parseLimit(url.searchParams.get("limit"));
   const scope = parseScope(url.searchParams.get("scope"));
 
-  // Guard check for api-route-boundary while honoring the 02:30-06:30 CT Neon sleep window.
-  if (!isNeonSleepWindow()) {
-    await getViewerEntitlements().catch(() => null);
-  }
+  // Enforce entitlements server-side while honoring the 02:30-06:30 CT Neon sleep window.
+  const viewer = isNeonSleepWindow()
+    ? getEntitlements("FREE")
+    : await getViewerEntitlements().catch(() => getEntitlements("FREE"));
+  const isPaidMember = Boolean(viewer?.canSeePremiumPicks || viewer?.canUseFantasyFull);
 
   const cached = await queryTopLeaderboard<Record<string, unknown>>({
     board,
     sport,
     scope,
-    limit,
+    limit: board === "props" || board === "ev" ? Math.max(limit, 50) : limit,
   });
 
   if (cached.hit && cached.entries.length > 0) {
+    const visibleCached = applyLeaderboardPropCap(board, cached.entries, isPaidMember).slice(
+      0,
+      limit,
+    );
     return NextResponse.json(
       {
         ok: true,
         board,
         sport,
         scope,
+        unlocked: isPaidMember || (board !== "props" && board !== "ev"),
         cacheBackend: cached.backend,
         cacheHit: true,
-        total: cached.entries.length,
-        entries: cached.entries,
+        total: visibleCached.length,
+        entries: visibleCached,
       },
       {
         status: 200,
         headers: {
-          "Cache-Control": buildCacheControlHeader(board),
+          "Cache-Control": buildCacheControlHeader(board, isPaidMember),
           "X-GSE-Leaderboard-Backend": cached.backend,
         },
       },
@@ -324,13 +361,15 @@ export async function GET(request: Request, context: RouteContext): Promise<Next
     }
   }
 
-  const topEntries: readonly SortedLeaderboardEntry<Record<string, unknown>>[] = hydrated
-    .slice(0, limit)
-    .map((entry) => ({
+  const topEntries = applyLeaderboardPropCap(
+    board,
+    hydrated.map((entry) => ({
       memberId: entry.memberId,
       score: entry.score,
       payload: entry.payload,
-    }));
+    })),
+    isPaidMember,
+  ).slice(0, limit);
 
   return NextResponse.json(
     {
@@ -338,6 +377,7 @@ export async function GET(request: Request, context: RouteContext): Promise<Next
       board,
       sport,
       scope,
+      unlocked: isPaidMember || (board !== "props" && board !== "ev"),
       cacheBackend,
       cacheHit: false,
       total: topEntries.length,
@@ -346,7 +386,7 @@ export async function GET(request: Request, context: RouteContext): Promise<Next
     {
       status: 200,
       headers: {
-        "Cache-Control": buildCacheControlHeader(board),
+        "Cache-Control": buildCacheControlHeader(board, isPaidMember),
         "X-GSE-Leaderboard-Backend": cacheBackend,
       },
     },

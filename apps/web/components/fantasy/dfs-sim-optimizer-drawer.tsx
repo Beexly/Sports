@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { buildDkUploadCsv } from "@/lib/fantasy/dk-csv-export";
 import type { DfsCommandPlayer, PlayerAdjustment } from "@/components/fantasy/dfs-pool-grid";
 import { SALARY_CAP, type DfsPos } from "@/lib/fantasy/dfs-slate";
 import { optimizeDfsV2Portfolio } from "@/lib/fantasy/dfs-v2-client";
+import { FREE_OPTIMIZER_MAX_LINEUPS } from "@/lib/nfl-analytics/props-preview";
 import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 
 export interface SimDrawerSlot {
@@ -102,7 +104,11 @@ export function DfsSimOptimizerDrawer({
   canUseFullPortfolio,
   onLoadLineupToBuilder,
 }: DfsSimOptimizerDrawerProps) {
-  const [numLineups, setNumLineups] = useState(canUseFullPortfolio ? 20 : 10);
+  const maxLineups = canUseFullPortfolio ? 150 : FREE_OPTIMIZER_MAX_LINEUPS;
+  const [numLineups, setNumLineups] = useState(
+    canUseFullPortfolio ? 20 : FREE_OPTIMIZER_MAX_LINEUPS,
+  );
+  const clampedLineups = Math.max(1, Math.min(numLineups, maxLineups));
   const [objective, setObjective] = useState<"gpp" | "cash" | "leverage">("gpp");
   const [qbStackCount, setQbStackCount] = useState<0 | 1 | 2>(1);
   const [bringBack, setBringBack] = useState(true);
@@ -141,7 +147,7 @@ export function DfsSimOptimizerDrawer({
       draftGroupId: activeDgId,
       mode,
       objective,
-      numLineups,
+      numLineups: clampedLineups,
       minSalaryPct,
       minUniques,
       qbStackCount,
@@ -202,7 +208,7 @@ export function DfsSimOptimizerDrawer({
           }));
         const local = await optimizeDfsV2Portfolio({
           mode: mode === "showdown" ? "SHOWDOWN" : "CLASSIC",
-          numLineups: Math.min(10, numLineups),
+          numLineups: Math.min(maxLineups, clampedLineups),
           salaryCap: SALARY_CAP,
           maxOverlap: Math.max(1, 9 - minUniques),
           players: fallbackPool,
@@ -244,8 +250,8 @@ export function DfsSimOptimizerDrawer({
           mode: "classic",
           draftGroupId: activeDgId,
           entitled: canUseFullPortfolio,
-          maxAllowed: 10,
-          requested: numLineups,
+          maxAllowed: maxLineups,
+          requested: clampedLineups,
           generated: mapped.length,
           lineups: mapped,
           exposure: [],
@@ -308,7 +314,7 @@ export function DfsSimOptimizerDrawer({
               onClick={() => runOptimizer()}
               className="rounded border border-plasma bg-plasma px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-obsidian transition-opacity hover:opacity-90 disabled:opacity-60"
             >
-              {loading ? "Simulating..." : `Build ${numLineups} Sim Lineups`}
+              {loading ? "Simulating..." : `Build ${clampedLineups} Sim Lineups`}
             </button>
           </div>
         </div>
@@ -317,14 +323,16 @@ export function DfsSimOptimizerDrawer({
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="rounded border border-mineral bg-obsidian p-2.5">
             <label className="block font-mono text-[10px] uppercase text-ion-2">
-              Lineups ({numLineups})
+              Lineups ({clampedLineups})
             </label>
             <input
               type="range"
               min={1}
-              max={150}
-              value={numLineups}
-              onChange={(e) => setNumLineups(Number(e.target.value))}
+              max={maxLineups}
+              value={clampedLineups}
+              onChange={(e) =>
+                setNumLineups(Math.max(1, Math.min(maxLineups, Number(e.target.value))))
+              }
               aria-label="Number of lineups to build"
               className="mt-1.5 w-full accent-plasma"
             />
@@ -397,9 +405,13 @@ export function DfsSimOptimizerDrawer({
           </div>
         </div>
 
-        {!canUseFullPortfolio && numLineups > 20 && (
+        {!canUseFullPortfolio && (
           <p className="mt-2 font-mono text-[11px] text-caution">
-            Preview cap: free accounts simulate up to 20 lineups per build; DFS &amp; All-Access passes unlock full 150-lineup portfolios.
+            Free preview caps builds at {FREE_OPTIMIZER_MAX_LINEUPS} lineups.{" "}
+            <Link href="/pricing" className="underline underline-offset-4 hover:text-ion-white">
+              Go Pro ($39/mo)
+            </Link>{" "}
+            to build up to 150 lineups.
           </p>
         )}
       </div>

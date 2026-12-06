@@ -69,7 +69,7 @@ describe("Finished games (TNF KC @ LAR / Matthew Stafford) are permanently exclu
       ],
     };
 
-    const propsDom = render(<PropsHitRateBoard snapshot={injectedProps} />);
+    const propsDom = render(<PropsHitRateBoard snapshot={injectedProps} isPaidMember />);
     const propsText = propsDom.container.textContent ?? "";
     expect(propsText).not.toContain("Matthew Stafford");
     expect(propsText).not.toContain("KC @ LAR");

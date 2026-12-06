@@ -5,6 +5,10 @@ import { db, isStubMode } from "@sports/db";
 import { isNeonSleepWindow } from "@/lib/cron/neon-sleep-window";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 import {
+  FREE_PROPS_PREVIEW_LIMIT,
+  selectUniquePlayerProps,
+} from "@/lib/nfl-analytics/props-preview";
+import {
   queryTopLeaderboard,
   upsertSortedLeaderboard,
 } from "@/lib/cache/sorted-set-leaderboard";
@@ -1856,7 +1860,9 @@ export async function GET(request?: Request): Promise<NextResponse> {
     correlated_slips: scopedSlips.length,
     by_sport: bySport,
   };
-  const edges = isPro ? scopedEdges : scopedEdges.slice(0, 3);
+  const edges = isPro
+    ? scopedEdges
+    : selectUniquePlayerProps(scopedEdges, (e) => e.player_name, FREE_PROPS_PREVIEW_LIMIT);
   const correlatedSlips = isPro ? scopedSlips : [];
   const diag = board.diagnostics;
   const upstreamCountsHeader = diag
