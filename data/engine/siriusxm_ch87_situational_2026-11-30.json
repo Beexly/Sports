@@ -1,0 +1,198 @@
+{
+  "schema_version": "siriusxm_ch87_situational_intel_v1",
+  "generated_at": "2026-12-06T02:53:00Z",
+  "date_ct": "2026-11-30",
+  "shows": [
+    {
+      "show_name": "Football Diehards",
+      "hosts": [
+        "Bob Harris",
+        "Mike Dempsey"
+      ],
+      "episode_title": "Week 12 Recap and Injury Updates Around League",
+      "transcript_status": "extracted",
+      "signal_count": 22
+    },
+    {
+      "show_name": "Fantasy Alarm",
+      "hosts": [
+        "Howard Bender",
+        "Jim Bowden"
+      ],
+      "episode_title": "Rodgers Out, Fantasy Chaos Reigns",
+      "transcript_status": "extracted",
+      "signal_count": 20
+    }
+  ],
+  "signals": [
+    {
+      "signal_id": "2026-11-30-001",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Jonathan Brooks"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Jonathan Brooks activation deadline Wednesday; flex-worthy if ~10 touches",
+      "supporting_detail": "Team has until Wednesday to activate him; if he gets ~10 touches with 4-5 receptions he can be flex-worthy.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-11-30-002",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Malik Washington"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Malik Washington torn ACL, done for year",
+      "supporting_detail": "Officially torn ACL, done for the year; Chris Bell seemed to be taking over his role.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-11-30-003",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Deebo Samuel"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Deebo Samuel apparently avoided major shoulder injury",
+      "supporting_detail": "Reported 09:32 in episode.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-11-30-004",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Sam Darnold",
+        "Drew Lock"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Seahawks QB situation open; Darnold get-right spot vs Dallas",
+      "supporting_detail": "Darnold 11 INTs; Lock 3-0 in games played; coach said everything on the table; play JSN against Dallas.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-11-30-005",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Aaron Rodgers"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Aaron Rodgers out / Jets exit lead story",
+      "supporting_detail": "Fantasy impact discussed at length 06:31-17:17.",
+      "show_name": "Fantasy Alarm",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-11-30-006",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Tetairoa McMillan"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Tetairoa McMillan good to go after limited practice week",
+      "supporting_detail": "Limited most of week, good to go tonight; anytime TD +190 mentioned.",
+      "show_name": "Fantasy Alarm",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-11-30-007",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Bucky Irving"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Buccaneers need to go heavily with Bucky Irving",
+      "supporting_detail": "Usage angle 01:11:39; Irving free pick / prop angle.",
+      "show_name": "Fantasy Alarm",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-11-30-008",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [],
+      "signal_families": [
+        "weather",
+        "market"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Weather not a concern for MNF Bucs-Panthers; lean under",
+      "supporting_detail": "Weather segment 01:22:03.",
+      "show_name": "Fantasy Alarm",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    }
+  ],
+  "trainer_feed_staging": "pending_windows_trainer",
+  "notes": "PARTIAL: 2 episodes extracted in first pass; other Nov 30 shows not yet inventoried. Second pass in progress. ASR garbles flagged in source report; no raw transcript stored."
+}
