@@ -1,0 +1,268 @@
+{
+  "schema_version": "siriusxm_ch87_situational_intel_v1",
+  "generated_at": "2026-12-06T02:53:00Z",
+  "date_ct": "2026-12-03",
+  "shows": [
+    {
+      "show_name": "The High Stakes Fantasy Advantage",
+      "hosts": [
+        "Tom Kessenich",
+        "Bob Harris"
+      ],
+      "episode_title": "Week 13 Prep & Playoff Strategies",
+      "transcript_status": "extracted",
+      "signal_count": 30
+    },
+    {
+      "show_name": "Football Diehards",
+      "hosts": [
+        "Bob Harris",
+        "Mike Dempsey"
+      ],
+      "episode_title": "Week 13 TNF Start/Sit Decisions & Lineup Questions",
+      "transcript_status": "extracted",
+      "signal_count": 40
+    },
+    {
+      "show_name": "Fantasy Alarm",
+      "hosts": [
+        "Howard Bender",
+        "Jim Bowden"
+      ],
+      "episode_title": "Target Report & TNF Preview",
+      "transcript_status": "extracted",
+      "signal_count": 28
+    },
+    {
+      "show_name": "The Jeff Ratcliffe Show",
+      "hosts": [
+        "Jeff Ratcliffe"
+      ],
+      "episode_title": "Fantasy Playoff Push: Massive Injury Updates, Backfield Chaos & Chiefs-Rams Preview",
+      "transcript_status": "extracted",
+      "signal_count": 50
+    }
+  ],
+  "signals": [
+    {
+      "signal_id": "2026-12-03-001",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Tyler Shough"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Tyler Shough AC joint sprain out a few weeks, not IR; Rattler starter",
+      "supporting_detail": "Kellen Moore per Ratcliffe; Shough unsure if he can play again this season.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-12-03-002",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Saquon Barkley",
+        "Tank Bigsby"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Saquon limited neck/stinger pattern; Bigsby designated to return from IR",
+      "supporting_detail": "Eagles close season with Barkley if healthy; Bigsby better early-down back than Shipley.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-12-03-003",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Dallas Goedert"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Dallas Goedert OUT (shoulder, sling)",
+      "supporting_detail": "Ertz + Stowers next, no fantasy value expected.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-12-03-004",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "RJ Harvey",
+        "JK Dobbins",
+        "Jonah Coleman"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "RJ Harvey designated for return full right away; Dobbins waived; Coleman lead role but Harvey cuts passing work",
+      "supporting_detail": "Broncos roster Coleman + Badet plus Harvey.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-12-03-005",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Joe Burrow",
+        "Tee Higgins"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Burrow ankle limited, played through; Higgins still not practicing, likely miss another",
+      "supporting_detail": "Gesicki TE12 streamer, risky.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-12-03-006",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Bhayshul Tuten",
+        "Parker Washington",
+        "Brenton Strange"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Jaguars: Tuten DNP foot/ankle, Washington least likely, Strange concussion protocol pivotal",
+      "supporting_detail": "Jacoby Myers top WR, Josh Cameron solid WR3.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-12-03-007",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Kenny Gainwell",
+        "Bucky Irving"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Kenny Gainwell IR shoulder, earliest Week 17; Bucky Irving all the work, top-5 play",
+      "supporting_detail": "Irving 1037 rush yards, 94.3/game.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-12-03-008",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Deebo Samuel"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Deebo Samuel not at practice again, pattern change - watch",
+      "supporting_detail": "16:38 Dec 3.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-12-03-009",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Harold Fannin"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Harold Fannin resumed practicing - necessary concussion protocol step",
+      "supporting_detail": "01:31:27.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    },
+    {
+      "signal_id": "2026-12-03-010",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Blake Corum",
+        "Kyron Williams"
+      ],
+      "signal_families": [
+        "market",
+        "props"
+      ],
+      "engine_wire_targets": [
+        "situational",
+        "injury",
+        "usage"
+      ],
+      "summary": "Props: Corum rushing line 70, Kyron under 41.5 rushing",
+      "supporting_detail": "Market saying new sheriff in town on Corum; Kelce over 21.5 long, Downs over 36.5.",
+      "show_name": "Fantasy Alarm",
+      "timestamp_utc": "2026-12-06T02:53:00Z"
+    }
+  ],
+  "trainer_feed_staging": "pending_windows_trainer",
+  "notes": "PARTIAL: 4 of 9 channel-list episodes extracted; 5 not yet extracted listed in source report. Second pass in progress."
+}
