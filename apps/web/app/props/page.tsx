@@ -77,9 +77,34 @@ export default async function PropsPage(): Promise<JSX.Element> {
         {props.length > 0 ? (
           <SealedTable rows={props} freeLimit={3} />
         ) : (
-          <p className="border-y border-[#31353F] py-6 text-sm text-[#C4BFB6]">
-            No standalone player prop cleared our public release gate for the active primetime window. Pass discipline holds bankroll; paid member props remain sealed behind /packages, and watchlist triggers and passed markets are shown below.
-          </p>
+          <div className="space-y-4 border-y border-[#31353F] py-6">
+            <p className="text-sm text-[#C4BFB6]">
+              No standalone player prop cleared our public release gate for the active primetime
+              window. Pass discipline holds bankroll; Pro members get live PrizePicks &amp;
+              Underdog price gaps right now while watchlist triggers and passed markets stay open
+              below.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-plasma px-5 py-3 text-sm font-semibold text-plasma-ink transition hover:bg-plasma-glow"
+              >
+                Start Pro Founding ($39/mo) -&gt;
+              </a>
+              <a
+                href="/ev"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-mineral bg-eclipse px-5 py-3 text-sm font-semibold text-ion-white transition hover:border-signal"
+              >
+                Open Live Price Gaps (/ev)
+              </a>
+              <a
+                href="/pricing"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-mineral bg-obsidian px-5 py-3 text-sm font-semibold text-ion-1 transition hover:border-ion-white hover:text-ion-white"
+              >
+                View All Plans (/pricing)
+              </a>
+            </div>
+          </div>
         )}
       </div>
       <h2 className="mt-16 font-display text-4xl uppercase">360-degree watchlist</h2>

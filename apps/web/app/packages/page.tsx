@@ -227,61 +227,86 @@ export default async function PackagesPage(): Promise<JSX.Element> {
           </div>
         </header>
 
-        {/* Door 2 first: Featured Single-Slate Packs right above the fold */}
-        <section id="pack-cards" aria-labelledby="door-2-heading" className="mt-10 scroll-mt-32">
-          <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-caution">
-              Galaxy Sports Edge - Single-Slate Packs
-            </p>
-            <h2 id="door-2-heading" className="mt-2 font-display text-3xl text-ion-white sm:text-4xl">
-              Choose Your Football Pack ({activeSlate.slateLabel})
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-ion-1">
-              One-time Whop checkout. Credit-Back gives you a free same-tier replacement pack for 7 days
-              if the slate finishes even or down (use it or lose it; does not apply toward $149 Rest-of-Season).
-            </p>
-          </div>
+        {(() => {
+          const singleSlateSection = (
+            <section id="pack-cards" aria-labelledby="door-2-heading" className="mt-10 scroll-mt-32">
+              <div>
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-caution">
+                  Galaxy Sports Edge - Single-Slate Packs
+                </p>
+                <h2 id="door-2-heading" className="mt-2 font-display text-3xl text-ion-white sm:text-4xl">
+                  Choose Your Football Pack ({activeSlate.slateLabel})
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-ion-1">
+                  One-time Whop checkout. Credit-Back gives you a free same-tier replacement pack for 7 days
+                  if the slate finishes even or down (use it or lose it; does not apply toward $149 Rest-of-Season).
+                </p>
+              </div>
 
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            {orderedOffers.map((offer) => {
-              const availability = slateAvailability.find((a) => a.offerSlug === offer.slug);
-              return (
-                <SingleSlateCard
-                  key={offer.slug}
-                  offer={offer}
-                  gate={gate}
-                  standardConfigured={availability?.standardConfigured ?? false}
-                  creditBackConfigured={availability?.creditBackConfigured ?? false}
-                />
-              );
-            })}
-          </div>
-        </section>
+              <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                {orderedOffers.map((offer) => {
+                  const availability = slateAvailability.find((a) => a.offerSlug === offer.slug);
+                  return (
+                    <SingleSlateCard
+                      key={offer.slug}
+                      offer={offer}
+                      gate={gate}
+                      standardConfigured={availability?.standardConfigured ?? false}
+                      creditBackConfigured={availability?.creditBackConfigured ?? false}
+                    />
+                  );
+                })}
+              </div>
+            </section>
+          );
 
-        {/* Door 1: Membership */}
-        <section id="season-membership" aria-labelledby="door-1-heading" className="mt-14 scroll-mt-32">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <div>
-              <h2 id="door-1-heading" className="font-display text-3xl text-ion-white sm:text-4xl">
-                GSE Pro &amp; Elite Membership
-              </h2>
-              <p className="mt-1 text-sm text-ion-1">
-                Starts at ${(MEMBERSHIP_PRICING.foundingMonthlyCents / 100).toFixed(0)}/mo Founding -{" "}
-                <span>
-                  Live Price Gaps, Correlated 2-Leg Parlays &amp; Pick&apos;em Builder, weekly Galaxy
-                  Picks, and DraftKings DFS lineups.
+          const membershipSection = (
+            <section id="season-membership" aria-labelledby="door-1-heading" className="mt-10 scroll-mt-32">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                <div>
+                  <h2 id="door-1-heading" className="font-display text-3xl text-ion-white sm:text-4xl">
+                    GSE Pro &amp; Elite Membership
+                  </h2>
+                  <p className="mt-1 text-sm text-ion-1">
+                    Starts at ${(MEMBERSHIP_PRICING.foundingMonthlyCents / 100).toFixed(0)}/mo Founding -{" "}
+                    <span>
+                      Live Price Gaps, Correlated 2-Leg Parlays &amp; Pick&apos;em Builder, weekly Galaxy
+                      Picks, and DraftKings DFS lineups.
+                    </span>
+                  </p>
+                </div>
+                <span className="rounded border border-caution/60 bg-caution/15 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-caution">
+                  {FOUNDING_SEAT_COPY}
                 </span>
-              </p>
-            </div>
-            <span className="rounded border border-caution/60 bg-caution/15 px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.14em] text-caution">
-              {FOUNDING_SEAT_COPY}
-            </span>
-          </div>
+              </div>
 
-          <div className="mt-5 rounded-xl border border-mineral bg-eclipse p-5 sm:p-6">
-            <MembershipPlans gate={gate} availability={membershipAvailability} />
-          </div>
-        </section>
+              <div className="mt-5 rounded-xl border border-mineral bg-eclipse p-5 sm:p-6">
+                <MembershipPlans gate={gate} availability={membershipAvailability} />
+              </div>
+            </section>
+          );
+
+          const hasAnyAvailableSingleSlate =
+            gate.checkoutEnabled &&
+            orderedOffers.some((offer) => {
+              const availability = slateAvailability.find((a) => a.offerSlug === offer.slug);
+              return Boolean(
+                availability?.standardConfigured || availability?.creditBackConfigured,
+              );
+            });
+
+          return hasAnyAvailableSingleSlate ? (
+            <>
+              {singleSlateSection}
+              {membershipSection}
+            </>
+          ) : (
+            <>
+              {membershipSection}
+              {singleSlateSection}
+            </>
+          );
+        })()}
 
         {/* Five-Stage Standard */}
         <section aria-labelledby="five-stage-heading" className="mt-16 scroll-mt-32 border border-mineral bg-eclipse">

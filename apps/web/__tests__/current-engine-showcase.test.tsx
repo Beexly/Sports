@@ -36,7 +36,24 @@ describe("Current-engine calibration replay & multi-sport showcase", () => {
     expect(currentEngineShowcase.oos_benchmarks.nfl_props.wins).toBeNull();
     expect(currentEngineShowcase.oos_benchmarks.nfl_props.calibration_error_pct).toBe(3.4);
     expect(currentEngineShowcase.oos_benchmarks.cfb_games.wins).toBeNull();
+    expect(currentEngineShowcase.oos_benchmarks.nhl_games.evaluated).toBe(2809);
+    expect(currentEngineShowcase.oos_benchmarks.nfl_10season_top_conviction.top_5pct_accuracy_pct).toBe(84.2);
+    expect(currentEngineShowcase.oos_benchmarks.total_oos_evaluations).toBeGreaterThan(1_000_000);
+    expect(currentEngineShowcase.replay_comparison.by_calibrated_tier.every((t) => t.tier !== "Underdog (<50)")).toBe(true);
+    expect(currentEngineShowcase.replay_comparison.after_current_process_stage5_card.total).toBeGreaterThan(0);
+    expect(
+      currentEngineShowcase.replay_comparison.after_current_process_game_and_half_lines.total +
+        currentEngineShowcase.replay_comparison.after_current_process_props.total,
+    ).toBe(currentEngineShowcase.replay_comparison.after_current_process_all.total);
     expect(currentEngineShowcase.multisport_paper_cards.quoted_odds_count).toBe(3);
+
+    const componentSrc = readFileSync(
+      resolve(WEB_ROOT, "components/record/current-engine-walkforward-showcase.tsx"),
+      "utf8",
+    );
+    expect(componentSrc).not.toContain("sky-300");
+    expect(componentSrc).not.toContain("sky-400");
+    expect(componentSrc).not.toContain("emerald-");
 
     expect(formatSignedUnits(29.12)).toBe("+29.12u");
     expect(formatSignedUnits(-2.58)).toBe("-2.58u");
@@ -59,11 +76,17 @@ describe("Current-engine calibration replay & multi-sport showcase", () => {
       expect(html).toContain(getSportBadgeClass("NFL"));
       expect(html).toContain(getSportBadgeClass("CFB"));
       expect(html).toContain(getSportBadgeClass("NBA"));
-      expect(html).toContain("Approved player props &amp; specialty lines");
-      expect(html).toContain("approved player props, 1H, and team lines filtered by price bounds, exclusions, and recorded snap checks.");
+      expect(html).toContain(getSportBadgeClass("NHL"));
+      expect(html).toContain("Selective weekly cap (max 8/wk, 1/game)");
+      expect(html).toContain("NFL 10-season top 5% conviction");
+      expect(html).toContain("84.2%");
+      expect(html).toContain("Approved player props");
+      expect(html).toContain(
+        "approved player props filtered by price bounds, exclusions, 50/100 floor, and recorded snap checks.",
+      );
+      expect(html).toContain("/api/packages/checkout?packageSlug=season-membership&amp;plan=founding-monthly");
       expect(html).toContain("2-1-0 across 3 quoted-odds NBA card plays (+2.21u flat 1u)");
-      expect(html).not.toContain("sky-300");
-      expect(html).not.toContain("sky-400");
+      expect(html).not.toContain("Underdog (&lt;50)");
       expect(html).not.toContain("<details open");
       expect(html).not.toContain("\u2014");
       expect(html).not.toContain("\u2013");

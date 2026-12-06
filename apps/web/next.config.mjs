@@ -383,6 +383,7 @@ const nextConfig = {
       { source: "/signup", destination: "/auth/signin", permanent: false },
       { source: "/register", destination: "/auth/signin", permanent: false },
       { source: "/login", destination: "/auth/signin", permanent: false },
+      { source: "/signin", destination: "/auth/signin", permanent: false },
       { source: "/checkout", destination: "/pricing", permanent: false },
       { source: "/subscribe", destination: "/pricing", permanent: false },
       { source: "/packs", destination: "/packages", permanent: true },

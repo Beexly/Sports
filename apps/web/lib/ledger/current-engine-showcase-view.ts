@@ -28,7 +28,34 @@ export interface WeekReplayComparison {
   readonly current_core_games: ReplayGroupSummary;
 }
 
+export interface Nfl10SeasonTopConviction {
+  readonly sport: string;
+  readonly title: string;
+  readonly seasons_span: string;
+  readonly evaluated_games: number;
+  readonly top_5pct_evaluated: number;
+  readonly top_5pct_accuracy_pct: number;
+}
+
+export interface NhlGamesBenchmark {
+  readonly sport: string;
+  readonly title: string;
+  readonly model_label: string;
+  readonly evaluated: number;
+  readonly accuracy_pct: number;
+  readonly winner_accuracy_pct: number;
+  readonly calibration_error_pct: number;
+}
+
+export interface NflHurdlePropsBenchmark {
+  readonly sport: string;
+  readonly evaluated_legs: number;
+  readonly calibration_error_pct: number;
+}
+
 export interface OosBenchmarks {
+  readonly total_oos_evaluations: number;
+  readonly nfl_10season_top_conviction: Nfl10SeasonTopConviction;
   readonly nfl_games: {
     readonly sport: string;
     readonly title: string;
@@ -49,6 +76,7 @@ export interface OosBenchmarks {
     readonly accuracy_pct: number;
     readonly calibration_error_pct: number;
   };
+  readonly nfl_hurdle_props: NflHurdlePropsBenchmark;
   readonly cfb_games: {
     readonly sport: string;
     readonly title: string;
@@ -70,6 +98,7 @@ export interface OosBenchmarks {
     readonly prop_accuracy_pct: number;
     readonly prop_calibration_error_pct: number;
   };
+  readonly nhl_games: NhlGamesBenchmark;
   readonly legacy_release_gate_audit: {
     readonly evaluated_legacy_sides: number;
     readonly legacy_wins: number;
@@ -128,6 +157,8 @@ export interface CurrentEngineShowcaseData {
     readonly before_legacy_unfiltered: ReplayGroupSummary;
     readonly after_current_process_all: ReplayGroupSummary;
     readonly after_current_process_core_games: ReplayGroupSummary;
+    readonly after_current_process_game_and_half_lines: ReplayGroupSummary;
+    readonly after_current_process_stage5_card: ReplayGroupSummary;
     readonly after_current_process_props: ReplayGroupSummary;
     readonly rejected_count: number;
     readonly blocked_losses_count: number;
