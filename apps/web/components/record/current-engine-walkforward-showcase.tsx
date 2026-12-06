@@ -194,7 +194,7 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
             </span>
           </div>
           <p className="mt-1.5 text-[13px] text-ion-2">
-            {props.total.toLocaleString("en-US")} approved player props screened for snap floor and price value.
+            {props.total.toLocaleString("en-US")} approved player props, 1H, and team lines filtered by price bounds, exclusions, and recorded snap checks.
           </p>
         </div>
       </div>

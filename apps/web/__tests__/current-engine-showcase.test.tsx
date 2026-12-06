@@ -60,6 +60,7 @@ describe("Current-engine calibration replay & multi-sport showcase", () => {
       expect(html).toContain(getSportBadgeClass("CFB"));
       expect(html).toContain(getSportBadgeClass("NBA"));
       expect(html).toContain("Approved player props &amp; specialty lines");
+      expect(html).toContain("approved player props, 1H, and team lines filtered by price bounds, exclusions, and recorded snap checks.");
       expect(html).toContain("2-1-0 across 3 quoted-odds NBA card plays (+2.21u flat 1u)");
       expect(html).not.toContain("sky-300");
       expect(html).not.toContain("sky-400");

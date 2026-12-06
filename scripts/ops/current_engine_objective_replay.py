@@ -432,12 +432,14 @@ def _parse_odds_int(raw: Any, default: int = -110) -> int:
 
 def _load_w9_mnf_metadata(root: Path) -> tuple[dict[str, dict[str, Any]], dict[str, float]]:
     """Load pre-kickoff Stage-5 ratings & conserved projections for W9 MNF BUF@MIN."""
-    scale_by_market = {
-        "pass_yds": 48.0,
-        "pass_tds": 0.75,
-        "pass_comp": 4.2,
-        "pass_att": 5.5,
-        "pass_ints": 0.65,
+    qb_air_stat_scales: dict[str, float] = {
+        "yds": 48.0,
+        "tds": 0.75,
+        "comp": 4.2,
+        "att": 5.5,
+        "ints": 0.65,
+    }
+    skill_market_scales: dict[str, float] = {
         "rush_yds": 24.0,
         "rush_att": 4.0,
         "rec_yds": 20.0,
@@ -455,7 +457,10 @@ def _load_w9_mnf_metadata(root: Path) -> tuple[dict[str, dict[str, Any]], dict[s
             lean = str(row.get("model_directional_lean") or "").upper()
             prob = None
             if proj is not None:
-                sc = scale_by_market.get(mkt_fam, 15.0)
+                if mkt_fam.startswith("pass_"):
+                    sc = qb_air_stat_scales.get(mkt_fam[5:], 15.0)
+                else:
+                    sc = skill_market_scales.get(mkt_fam, 15.0)
                 diff = (float(proj) - line) if lean == "OVER" else (line - float(proj))
                 z = max(-1.5, min(1.5, diff / sc))
                 prob = round(_sigmoid(1.35 * z), 4)
