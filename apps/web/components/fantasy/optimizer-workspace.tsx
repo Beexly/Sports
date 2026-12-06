@@ -87,7 +87,12 @@ export function OptimizerWorkspace({
               Open full DFS page →
             </Link>
           </div>
-          <DfsOptimizer slate={dfsSlate} salaryIsReal={dfsSalaryIsReal} slateLabel={dfsSlateLabel} />
+          <DfsOptimizer
+            slate={dfsSlate}
+            salaryIsReal={dfsSalaryIsReal}
+            slateLabel={dfsSlateLabel}
+            canUseFantasyFull={canUseFantasyFull}
+          />
         </div>
       )}
       {tab === "startsit" && (

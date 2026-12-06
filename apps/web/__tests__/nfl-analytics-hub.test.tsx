@@ -12,6 +12,8 @@ vi.mock("next/navigation", () => ({
 import { NflAnalyticsTabs, NFL_ANALYTICS_TABS } from "@/components/nfl/nfl-analytics-tabs";
 import { TdBoard } from "@/components/fantasy/td-board";
 import { PropsHitRateBoard } from "@/components/ev/props-hit-rate-board";
+import rawPropsSnapshot from "@/lib/nfl-analytics/props-hit-rates-snapshot.json";
+import type { PropsHitRatesSnapshot } from "@/lib/nfl-analytics/types";
 import { OwnershipBoard } from "@/components/nfl/ownership-board";
 import { NetDvpBoard } from "@/components/nfl/net-dvp-board";
 import { SnapCountsBoard } from "@/components/nfl/snap-counts-board";
@@ -55,7 +57,7 @@ describe("Wave 3 NFL Analytics 6-Tab Ecosystem", () => {
   });
 
   it("renders Props +EV hit-rate analyzer with SVG ring, L5/L10 bars, and side filter", () => {
-    render(<PropsHitRateBoard />);
+    render(<PropsHitRateBoard snapshot={rawPropsSnapshot as PropsHitRatesSnapshot} isPaidMember />);
     const board = screen.getByTestId("props-hit-rate-board");
     expect(board).toBeTruthy();
     expect(board.querySelectorAll("svg").length).toBeGreaterThan(0);

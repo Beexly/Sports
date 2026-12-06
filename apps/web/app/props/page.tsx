@@ -7,7 +7,10 @@ import { cardFreshness } from "@/lib/week8/card-freshness";
 import { loadActiveSealedSlate, type LoadedSealedSlate } from "@/lib/slate/sealed-slate-store";
 import { PUBLIC_RECORD_COUNTS, PUBLIC_RECORD_LINE } from "@/lib/ledger/public-record";
 import { PropsSportTabs } from "@/components/props/NbaPropCheatsheet";
-import { buildNbaPropsPayload } from "@/app/api/props/nba/route";
+import {
+  buildNbaPropsPayload,
+  redactNbaPropsPayloadForFreeViewer,
+} from "@/app/api/props/nba/route";
 
 export const revalidate = 60;
 
@@ -72,7 +75,7 @@ export default async function PropsPage(): Promise<JSX.Element> {
       <h1 className="mt-3 font-display text-5xl uppercase sm:text-7xl">Sealed props</h1>
       <div className="mt-10">
         {props.length > 0 ? (
-          <SealedTable rows={props} freeLimit={2} />
+          <SealedTable rows={props} freeLimit={3} />
         ) : (
           <p className="border-y border-[#31353F] py-6 text-sm text-[#C4BFB6]">
             No standalone player prop cleared our public release gate for the active primetime window. Pass discipline holds bankroll; paid member props remain sealed behind /packages, and watchlist triggers and passed markets are shown below.
@@ -97,7 +100,10 @@ export default async function PropsPage(): Promise<JSX.Element> {
     <div className="min-h-screen bg-[#08090C] text-[#EDE8E0]">
       <Nav />
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <PropsSportTabs nflContent={nflContent} nbaInitialData={nbaInitialData} />
+        <PropsSportTabs
+          nflContent={nflContent}
+          nbaInitialData={redactNbaPropsPayloadForFreeViewer(nbaInitialData)}
+        />
       </main>
       <Footer />
     </div>

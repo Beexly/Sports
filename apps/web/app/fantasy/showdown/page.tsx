@@ -4,6 +4,9 @@ import { Footer } from "@/components/ui/footer";
 import { Reveal } from "@/components/motion/reveal";
 import { Atmosphere } from "@/components/ui/atmosphere";
 import { ShowdownLab } from "@/components/fantasy/showdown-lab";
+import { getViewerEntitlements } from "@/lib/pricing/tier-access";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Showdown Room: Single-Game Lineups, Solved Exactly",
@@ -12,7 +15,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/fantasy/showdown" },
 };
 
-export default function ShowdownPage(): JSX.Element {
+export default async function ShowdownPage(): Promise<JSX.Element> {
+  const viewer = await getViewerEntitlements().catch(() => ({
+    canUseFantasyFull: false,
+  }));
   return (
     <div className="flex min-h-screen flex-col bg-obsidian">
       <Atmosphere />
@@ -69,7 +75,7 @@ export default function ShowdownPage(): JSX.Element {
         <section className="px-4 pb-24 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-5xl">
             <Reveal>
-              <ShowdownLab />
+              <ShowdownLab canUseFantasyFull={Boolean(viewer.canUseFantasyFull)} />
             </Reveal>
             <Reveal delay={120}>
               <p className="mt-8 text-xs leading-relaxed text-ion-2">

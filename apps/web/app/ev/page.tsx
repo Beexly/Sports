@@ -11,6 +11,13 @@ import { loadEvBoard } from "@/app/api/ev/route";
 import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 import { getSportBadgeClass, getSportDotClass, getSportTabClass } from "@/lib/ui/sport-colors";
+import rawPropsSnapshot from "@/lib/nfl-analytics/props-hit-rates-snapshot.json";
+import {
+  FREE_PROPS_PREVIEW_LIMIT,
+  buildPropsHitRateSnapshotForViewer,
+  selectUniquePlayerProps,
+} from "@/lib/nfl-analytics/props-preview";
+import type { PropsHitRatesSnapshot } from "@/lib/nfl-analytics/types";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -72,8 +79,14 @@ export default async function EvScannerPage({
     return okSport && okBook;
   });
 
-  const visibleEdges = isPro ? matching : matching.slice(0, 3);
+  const visibleEdges = isPro
+    ? matching
+    : selectUniquePlayerProps(matching, (e) => e.player_name, FREE_PROPS_PREVIEW_LIMIT);
   const hiddenCount = Math.max(0, matching.length - visibleEdges.length);
+  const propsBoardView = buildPropsHitRateSnapshotForViewer(
+    rawPropsSnapshot as PropsHitRatesSnapshot,
+    isPro,
+  );
 
   return (
     <div className="min-h-screen bg-[#08090C] text-[#EDE8E0]">
@@ -341,7 +354,12 @@ export default async function EvScannerPage({
           )}
         </section>
 
-        <PropsHitRateBoard />
+        <PropsHitRateBoard
+          snapshot={propsBoardView.snapshot}
+          isPaidMember={propsBoardView.isPaidMember}
+          totalPropCount={propsBoardView.totalPropCount}
+          hiddenPropCount={propsBoardView.hiddenPropCount}
+        />
 
         <SharpHoldComparisonPanel sport={sportFilter} />
       </main>

@@ -1,10 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { AffiliateOddsButton } from "@/components/affiliate/affiliate-odds-button";
 import { ColumnHeaderTooltip } from "@/components/ui/column-header-tooltip";
 import { filterUpcomingNflRows, isUpcomingNflMatchup } from "@/lib/nfl-analytics/live-game-filter";
-import rawSnapshot from "@/lib/nfl-analytics/props-hit-rates-snapshot.json";
+import {
+  FREE_PROPS_PREVIEW_LIMIT,
+  selectUniquePlayerProps,
+} from "@/lib/nfl-analytics/props-preview";
 import { getPositionBadgeClass } from "@/lib/ui/position-colors";
 import type {
   PropHitRateRow,
@@ -13,7 +17,20 @@ import type {
   RoleShiftBadge,
 } from "@/lib/nfl-analytics/types";
 
-const SNAPSHOT = rawSnapshot as PropsHitRatesSnapshot;
+const EMPTY_PROPS_SNAPSHOT: PropsHitRatesSnapshot = {
+  meta: {
+    season: 2026,
+    week: 13,
+    generatedUtc: "",
+    sourceLabel: "NFL Props Preview",
+    slateGames: 0,
+    notes: "",
+  },
+  propTypes: [],
+  books: [],
+  teams: [],
+  rows: [],
+};
 
 function roleShiftBadgeClass(badge: RoleShiftBadge): string {
   switch (badge) {
@@ -93,9 +110,15 @@ function HitRateBar({ hits, games, rate, label }: { hits: number; games: number;
 }
 
 export function PropsHitRateBoard({
-  snapshot = SNAPSHOT,
+  snapshot = EMPTY_PROPS_SNAPSHOT,
+  isPaidMember = false,
+  totalPropCount,
+  hiddenPropCount,
 }: {
   snapshot?: PropsHitRatesSnapshot;
+  isPaidMember?: boolean;
+  totalPropCount?: number;
+  hiddenPropCount?: number;
 }) {
   const [propFilter, setPropFilter] = useState<"ALL" | PropMarketType>("ALL");
   const [bookFilter, setBookFilter] = useState<string>("ALL");
@@ -131,6 +154,16 @@ export function PropsHitRateBoard({
       });
   }, [liveRows, propFilter, bookFilter, sideFilter, teamFilter, sortBy, search]);
 
+  const displayedRows = useMemo(
+    () =>
+      isPaidMember
+        ? filtered.slice(0, 75)
+        : selectUniquePlayerProps(filtered, (r) => r.name, FREE_PROPS_PREVIEW_LIMIT),
+    [filtered, isPaidMember],
+  );
+  const resolvedTotal = Math.max(displayedRows.length, totalPropCount ?? filtered.length);
+  const resolvedHidden = Math.max(0, hiddenPropCount ?? (resolvedTotal - displayedRows.length));
+
   return (
     <section
       data-testid="props-hit-rate-board"
@@ -150,11 +183,14 @@ export function PropsHitRateBoard({
           </p>
         </div>
         <span className="rounded-full border border-signal/35 bg-signal/10 px-3 py-1 font-mono text-[11px] font-semibold text-signal-soft">
-          {filtered.length} Props Ranked
+          {isPaidMember
+            ? `${filtered.length} Props Ranked`
+            : `${displayedRows.length} of ${resolvedTotal} Free Preview`}
         </span>
       </div>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+      {isPaidMember && (
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
         <div>
           <label className="block font-mono text-[10px] uppercase tracking-wider text-[#8F8A82]">
             Prop Type
@@ -258,6 +294,7 @@ export function PropsHitRateBoard({
           />
         </div>
       </div>
+      )}
 
       <div className="mt-5 overflow-x-auto rounded-xl border border-[#23262E] bg-[#08090C]">
         <table className="w-full min-w-[980px] border-collapse text-left text-xs">
@@ -326,7 +363,7 @@ export function PropsHitRateBoard({
             </tr>
           </thead>
           <tbody className="divide-y divide-[#23262E]">
-            {filtered.slice(0, 75).map((row) => (
+            {displayedRows.map((row) => (
               <tr key={row.id} data-testid="props-hit-rate-row" className="hover:bg-[#12141A]">
                 <td className="px-3 py-3">
                   <div className="font-semibold text-[#EDE8E0]">{row.name}</div>
@@ -420,6 +457,37 @@ export function PropsHitRateBoard({
           </tbody>
         </table>
       </div>
+
+      {!isPaidMember && resolvedHidden > 0 && (
+        <div
+          data-testid="props-hit-rate-paywall"
+          className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#FF4D2E]/50 bg-[#08090C] p-5"
+        >
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FF4D2E]">
+              Unlock All {resolvedTotal} NFL Player Props
+            </p>
+            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#C4BFB6]">
+              Showing {displayedRows.length} player props across 3 names in the free preview.{" "}
+              {resolvedHidden} more upcoming NFL props with hit rates, model projections, and edge ratings open with GSE Pro ($39/mo).
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/auth/signin"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#23262E] px-4 font-mono text-xs font-semibold uppercase tracking-wider text-[#EDE8E0] hover:border-[#FF4D2E]"
+            >
+              Member Sign In
+            </Link>
+            <Link
+              href="/pricing"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#FF4D2E] px-4 font-mono text-xs font-bold uppercase tracking-wider text-[#1A0703] hover:bg-[#FF7A5C]"
+            >
+              Go Pro ($39/mo) -&gt;
+            </Link>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

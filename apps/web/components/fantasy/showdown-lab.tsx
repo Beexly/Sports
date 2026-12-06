@@ -13,6 +13,7 @@
  */
 
 import { useMemo } from "react";
+import Link from "next/link";
 import {
   SHOWDOWN_RULES,
   bestShowdownLineups,
@@ -20,6 +21,7 @@ import {
   type ShowdownLineup,
 } from "@/lib/fantasy/showdown";
 import { SHOWDOWN_GAME_LABEL, SHOWDOWN_SLATE } from "@/lib/fantasy/showdown-slate";
+import { FREE_OPTIMIZER_MAX_LINEUPS } from "@/lib/nfl-analytics/props-preview";
 
 const salaryText = (n: number): string => `$${n.toLocaleString("en-US")}`;
 
@@ -102,7 +104,11 @@ function LineupCard({ lineup, rank }: { lineup: ShowdownLineup; rank: number }) 
   );
 }
 
-export function ShowdownLab() {
+export function ShowdownLab({
+  canUseFantasyFull = false,
+}: {
+  canUseFantasyFull?: boolean;
+} = {}) {
   const { best, alternates } = useMemo(
     () => ({
       best: bestShowdownLineups(SHOWDOWN_SLATE, 1),
@@ -113,6 +119,9 @@ export function ShowdownLab() {
 
   const top = best.lineups[0] ?? null;
   const cards = top ? [top, ...alternates.lineups.filter((l) => l.key !== top.key)] : [];
+  const visibleCards = canUseFantasyFull
+    ? cards
+    : cards.slice(0, FREE_OPTIMIZER_MAX_LINEUPS);
 
   return (
     <div className="space-y-4" data-testid="showdown-lab">
@@ -159,7 +168,7 @@ export function ShowdownLab() {
         </dl>
       </section>
 
-      {cards.length === 0 ? (
+      {visibleCards.length === 0 ? (
         <p
           data-testid="showdown-empty"
           className="surface-card px-4 py-8 text-sm text-ion-2"
@@ -167,10 +176,28 @@ export function ShowdownLab() {
           {best.reason ?? "No legal showdown lineup exists for this pool."}
         </p>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {cards.map((l, i) => (
-            <LineupCard key={l.key} lineup={l} rank={i + 1} />
-          ))}
+        <div className="space-y-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {visibleCards.map((l, i) => (
+              <LineupCard key={l.key} lineup={l} rank={i + 1} />
+            ))}
+          </div>
+          {!canUseFantasyFull && cards.length > FREE_OPTIMIZER_MAX_LINEUPS && (
+            <div
+              data-testid="showdown-lineup-cap-notice"
+              className="surface-card flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs text-ion-1"
+            >
+              <span>
+                Showing {FREE_OPTIMIZER_MAX_LINEUPS} of {cards.length} Showdown lineups in free preview. Upgrade to Pro ($39/mo) to view all Showdown builds.
+              </span>
+              <Link
+                href="/pricing"
+                className="font-mono text-xs font-semibold uppercase tracking-wider text-caution underline underline-offset-4 hover:text-ion-white"
+              >
+                Go Pro ($39/mo) -&gt;
+              </Link>
+            </div>
+          )}
         </div>
       )}
 

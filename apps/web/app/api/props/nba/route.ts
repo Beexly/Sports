@@ -9,6 +9,12 @@ import {
   shouldEnforceNeonSleepWindow,
 } from "@/lib/cron/neon-sleep-window";
 import { upsertSortedLeaderboard } from "@/lib/cache/sorted-set-leaderboard";
+import { getViewerEntitlements } from "@/lib/pricing/tier-access";
+import {
+  FREE_PROPS_PREVIEW_LIMIT,
+  selectUniquePlayerProps,
+} from "@/lib/nfl-analytics/props-preview";
+import { getEntitlements } from "@sports/types";
 
 export const dynamic = "force-dynamic";
 
@@ -78,6 +84,8 @@ export interface NbaPropCheatsheetRow {
 
 export interface NbaPropsApiPayload {
   readonly ok: boolean;
+  readonly unlocked?: boolean;
+  readonly hiddenCount?: number;
   readonly sport: "NBA";
   readonly slateDate: string;
   readonly generatedAtUtc: string;
@@ -1044,6 +1052,22 @@ async function loadNbaPropsPacketFromNeonIfAwake(now: Date = new Date()): Promis
   }
 }
 
+export function redactNbaPropsPayloadForFreeViewer(
+  payload: NbaPropsApiPayload,
+): NbaPropsApiPayload {
+  const freeRows = selectUniquePlayerProps(
+    payload.rows,
+    (row) => row.player,
+    FREE_PROPS_PREVIEW_LIMIT,
+  );
+  return {
+    ...payload,
+    unlocked: false,
+    hiddenCount: Math.max(0, payload.rows.length - freeRows.length),
+    rows: freeRows,
+  };
+}
+
 export async function buildNbaPropsPayloadAsync(
   request?: Request | null,
 ): Promise<NbaPropsApiPayload> {
@@ -1059,7 +1083,14 @@ export async function buildNbaPropsPayloadAsync(
 }
 
 export async function GET(request: Request): Promise<NextResponse> {
-  const payload = await buildNbaPropsPayloadAsync(request);
+  const sleepActive = isNeonSleepWindow(new Date(), extractForceParam(request));
+  const [payload, viewer] = await Promise.all([
+    buildNbaPropsPayloadAsync(request),
+    sleepActive
+      ? Promise.resolve(getEntitlements("FREE"))
+      : getViewerEntitlements().catch(() => getEntitlements("FREE")),
+  ]);
+  const isPaidMember = Boolean(viewer?.canSeePremiumPicks);
   let leaderboardBackend = "skipped";
   if (payload.rows.length > 0) {
     try {
@@ -1092,7 +1123,10 @@ export async function GET(request: Request): Promise<NextResponse> {
       leaderboardBackend = "error_skipped";
     }
   }
-  return jsonNoStore(payload, {
+  const responsePayload: NbaPropsApiPayload = isPaidMember
+    ? { ...payload, unlocked: true, hiddenCount: 0 }
+    : redactNbaPropsPayloadForFreeViewer(payload);
+  return jsonNoStore(responsePayload, {
     status: 200,
     headers: {
       "X-GSE-Leaderboard-Backend": leaderboardBackend,
