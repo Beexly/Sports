@@ -496,22 +496,36 @@ export function RedlineWorld({
                   Credit-Back Sunday · $39
                 </a>
               ) : (
-                <a
-                  href={FREE_WAR_ROOM_WHOP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="plate-ghost"
-                  onClick={() =>
-                    capturePostHogEvent("free_war_room_clicked", {
-                      surface: "redline_plate_a",
-                      package_slug: "free-war-room",
-                      plan: "free",
-                      cta_label: "start_free_war_room",
-                    })
-                  }
-                >
-                  Start Free · $0 War Room
-                </a>
+                <>
+                  <TrackedCheckoutLink
+                    href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                    surface="redline_plate_a"
+                    packageSlug="season-membership"
+                    packageName="GSE Pro Founding"
+                    plan="founding-monthly"
+                    price={39}
+                    ctaLabel="pro_founding_39_mo_pass_day"
+                    className="plate-ghost"
+                  >
+                    Pro tools - $39/mo
+                  </TrackedCheckoutLink>
+                  <a
+                    href={FREE_WAR_ROOM_WHOP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="plate-ghost"
+                    onClick={() =>
+                      capturePostHogEvent("free_war_room_clicked", {
+                        surface: "redline_plate_a",
+                        package_slug: "free-war-room",
+                        plan: "free",
+                        cta_label: "start_free_war_room",
+                      })
+                    }
+                  >
+                    Start Free · $0 War Room
+                  </a>
+                </>
               )}
               <Link
                 href="/packages"

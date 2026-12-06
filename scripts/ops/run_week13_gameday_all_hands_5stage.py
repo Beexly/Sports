@@ -247,6 +247,78 @@ def _norm_player(raw: Any) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+_CANONICAL_SINKHORN_ROLES = ("WR1", "WR2", "WR3", "TE1", "RB1")
+
+
+def _resolve_scratched_skill_roles(
+    dk_team_players: list[dict[str, Any]],
+    out_names_lower: set[str],
+) -> list[str]:
+    """Identify canonical skill roles (WR1/WR2/WR3/TE1/RB1) scratched for Sinkhorn reallocation."""
+    norm_outs = {_norm_player(n) for n in out_names_lower if str(n or "").strip()}
+    norm_outs.update(str(n or "").strip().lower() for n in out_names_lower if str(n or "").strip())
+    scratched: list[str] = []
+    for pl in dk_team_players:
+        role = _ascii(pl.get("depthRole") or "").upper()
+        if role not in _CANONICAL_SINKHORN_ROLES or role in scratched:
+            continue
+        status_u = _ascii(pl.get("status") or "").upper()
+        pname_raw = _ascii(pl.get("name") or "").lower()
+        pname_norm = _norm_player(pl.get("name"))
+        if status_u == "O" or pname_raw in norm_outs or (pname_norm and pname_norm in norm_outs):
+            scratched.append(role)
+    return scratched
+
+
+def _team_tokens(team: str) -> tuple[str, ...]:
+    t = _norm_team(team)
+    tokens: list[str] = [t.lower()]
+    full = TEAM_FULL_NAMES.get(t, "")
+    if full:
+        tokens.append(full.lower())
+        tokens.append(full.split()[-1].lower())
+    for pfx in DK_TEAM_PREFIXES.get(t, ()):
+        tokens.append(pfx.lower())
+        tokens.append(pfx.split()[-1].lower())
+    return tuple(dict.fromkeys(tok for tok in tokens if tok))
+
+
+def _extract_ml_fair_probs_from_candidates(
+    cands: list[dict[str, Any]],
+    away: str,
+    home: str,
+) -> tuple[float | None, float | None]:
+    """Extract matched two-sided de-vigged Moneyline fair probabilities for (away, home)."""
+    aw_tokens = _team_tokens(away)
+    hm_tokens = _team_tokens(home)
+    p_aw: float | None = None
+    p_hm: float | None = None
+    for cand in cands:
+        if _ascii(cand.get("market") or "").upper() not in ("MONEYLINE", "ML"):
+            continue
+        raw_p = cand.get("market_fair_prob")
+        if raw_p is None:
+            continue
+        p_val = float(raw_p)
+        if not (0.001 <= p_val <= 0.999):
+            continue
+        sel_low = _ascii(cand.get("selection") or "").lower()
+        is_aw = any(re.search(rf"\b{re.escape(tok)}\b", sel_low) for tok in aw_tokens)
+        is_hm = any(re.search(rf"\b{re.escape(tok)}\b", sel_low) for tok in hm_tokens)
+        if is_aw and not is_hm:
+            p_aw = p_val
+        elif is_hm and not is_aw:
+            p_hm = p_val
+    if p_aw is not None and p_hm is not None:
+        tot = max(1e-9, p_aw + p_hm)
+        return round(p_aw / tot, 4), round(p_hm / tot, 4)
+    if p_aw is not None:
+        return round(p_aw, 4), round(1.0 - p_aw, 4)
+    if p_hm is not None:
+        return round(1.0 - p_hm, 4), round(p_hm, 4)
+    return None, None
+
+
 def _prob_to_american(prob: float) -> int:
     p = float(np.clip(prob, 0.03, 0.97))
     if p >= 0.5:
@@ -1893,7 +1965,19 @@ def main() -> int:
             (0.8, 0.5, 0.4, 0.0, 0.6),
             (1.0, 0.9, 0.8, 0.6, 0.0),
         )
-        _, mass_moved = sinkhorn_reallocate_weights(cost_mat, [0.28, 0.20, 0.14, 0.22, 0.16], [], eps=0.10)
+        scratched_aw = _resolve_scratched_skill_roles(
+            dk_by_team.get(away, []), set(pkg["inj_aw"]["out_names_lower"])
+        )
+        scratched_hm = _resolve_scratched_skill_roles(
+            dk_by_team.get(home, []), set(pkg["inj_hm"]["out_names_lower"])
+        )
+        _, mass_moved_aw = sinkhorn_reallocate_weights(
+            cost_mat, [0.28, 0.20, 0.14, 0.22, 0.16], scratched_aw, eps=0.10
+        )
+        _, mass_moved_hm = sinkhorn_reallocate_weights(
+            cost_mat, [0.28, 0.20, 0.14, 0.22, 0.16], scratched_hm, eps=0.10
+        )
+        mass_moved = float(mass_moved_aw + mass_moved_hm)
 
         aw_sc = np.asarray(vecs["away_score"], dtype=np.float64)
         hm_sc = np.asarray(vecs["home_score"], dtype=np.float64)
@@ -1901,8 +1985,10 @@ def main() -> int:
         total_pts = np.asarray(vecs["total_pts_out"], dtype=np.float64)
         p_aw_raw = float(np.sum(ew[aw_sc > hm_sc]) + 0.5 * np.sum(ew[aw_sc == hm_sc]))
         p_hm_raw = 1.0 - p_aw_raw
-        cal_aw = _apply_stage4_calibration_head(p_aw_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True)
-        cal_hm = _apply_stage4_calibration_head(p_hm_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True)
+        cal_aw_pure = _apply_stage4_calibration_head(p_aw_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True)
+        cal_hm_pure = _apply_stage4_calibration_head(p_hm_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True)
+        cal_aw = cal_aw_pure
+        cal_hm = cal_hm_pure
 
         # Stage 4: Conserved player vectors & projections for BOTH teams
         pvecs_aw, dfs_aw, audit_aw = _allocate_team_conserved_players(
@@ -2078,6 +2164,14 @@ def main() -> int:
             now_utc=now_dt,
         )
         all_candidates.extend(cands)
+        mkt_aw_ml, mkt_hm_ml = _extract_ml_fair_probs_from_candidates(cands, away, home)
+        if mkt_aw_ml is not None and mkt_hm_ml is not None:
+            cal_aw = _apply_stage4_calibration_head(
+                p_aw_raw, "MONEYLINE", mkt_aw_ml, heads_bundle, pure_coach_first=False
+            )
+            cal_hm = _apply_stage4_calibration_head(
+                p_hm_raw, "MONEYLINE", mkt_hm_ml, heads_bundle, pure_coach_first=False
+            )
 
         # Log clean pass examples for /props transparent PASS table
         for cp in [c for c in cands if c["decision"] == "PASS"][:2]:
@@ -2169,7 +2263,12 @@ def main() -> int:
                     "n_worlds": 10000,
                     "sealed_hash": sealed_hash,
                     "jev_state_tensor_active": bool(vecs.get("jev_state_tensor_active")),
+                    "scratched_roles": {away: scratched_aw, home: scratched_hm},
                     "sinkhorn_mass_moved": round(float(mass_moved), 4),
+                    "sinkhorn_mass_moved_by_team": {
+                        away: round(float(mass_moved_aw), 4),
+                        home: round(float(mass_moved_hm), 4),
+                    },
                     "away_score": aw_stats,
                     "home_score": hm_stats,
                     "total_pts": tot_stats,
@@ -2179,6 +2278,9 @@ def main() -> int:
                     "calibration_surface": "indoor_dome" if wx["is_dome"] else "outdoor",
                     "away_ml": cal_aw,
                     "home_ml": cal_hm,
+                    "away_ml_pure_coach_first": cal_aw_pure,
+                    "home_ml_pure_coach_first": cal_hm_pure,
+                    "market_ml_fair_prob": {away: mkt_aw_ml, home: mkt_hm_ml},
                     "away_conservation": audit_aw,
                     "home_conservation": audit_hm,
                 },
