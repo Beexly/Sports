@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
+import { CurrentEngineWalkForwardShowcase } from "@/components/record/current-engine-walkforward-showcase";
 import { PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS } from "@/lib/ledger/public-record";
 import {
   formatUnits,
@@ -82,6 +83,9 @@ export default function CalibrationProofRoomPage(): JSX.Element {
             </div>
           </div>
         </section>
+
+        {/* Non-Live Current-Engine Pre-Kickoff Replay & Multi-Sport Proof */}
+        <CurrentEngineWalkForwardShowcase />
 
         {/* Conviction Tiers */}
         <section className="mt-10 surface-card p-6 sm:p-8">

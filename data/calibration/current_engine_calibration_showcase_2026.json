@@ -1,0 +1,726 @@
+{
+  "schema": "gse.current_engine_calibration_showcase.v1",
+  "generated_at_utc": "2026-12-06T03:45:43Z",
+  "merged_into_live_record": false,
+  "zero_lookahead_verified": true,
+  "disclosure_banner": "Non-Live Pre-Kickoff Replay: Evaluates today's upgraded selection rules and strict prior-week calibration on recovered historical slates using pre-kickoff data only, kept strictly separate from the Live Sealed Record.",
+  "recovery_summary": {
+    "legacy_cli_base_count": 734,
+    "deduplicated_recovered_total": 706,
+    "recovered_by_slate": {
+      "W6_MASTER_CARD1_GAMES": 9,
+      "W6_MASTER_CARD2_PROPS": 10,
+      "W8_SUN_MAIN_DERIV": 8,
+      "W8_SUN_PROPS": 11,
+      "W10_WIRE_FIRST_HOLD_GAMES": 9,
+      "W10_MNF_LAC_BAL_PUBLISH": 7,
+      "W12_SUN_CALIBRATED_SNIPER": 2
+    },
+    "recovered_picks_added_count": 56,
+    "missing_confidence_backfilled_count": 684,
+    "session_librarian_manifest": {
+      "external_week11_export_verified": true,
+      "local_session_archives_audited": 1640,
+      "repo_prediction_docs_checked": 430
+    }
+  },
+  "replay_comparison": {
+    "before_legacy_unfiltered": {
+      "total": 706,
+      "wins": 376,
+      "losses": 325,
+      "pushes": 5,
+      "decided": 701,
+      "wlp": "376-325-5",
+      "hit_rate_pct": 53.6,
+      "flat_1u_units": 18.18,
+      "scaled_units": 4.3
+    },
+    "after_current_process_all": {
+      "total": 419,
+      "wins": 239,
+      "losses": 178,
+      "pushes": 2,
+      "decided": 417,
+      "wlp": "239-178-2",
+      "hit_rate_pct": 57.3,
+      "flat_1u_units": 39.2,
+      "scaled_units": 32.95
+    },
+    "after_current_process_core_games": {
+      "total": 70,
+      "wins": 51,
+      "losses": 18,
+      "pushes": 1,
+      "decided": 69,
+      "wlp": "51-18-1",
+      "hit_rate_pct": 73.9,
+      "flat_1u_units": 29.12,
+      "scaled_units": 29.08
+    },
+    "after_current_process_props": {
+      "total": 349,
+      "wins": 188,
+      "losses": 160,
+      "pushes": 1,
+      "decided": 348,
+      "wlp": "188-160-1",
+      "hit_rate_pct": 54.0,
+      "flat_1u_units": 10.08,
+      "scaled_units": 3.87
+    },
+    "rejected_count": 287,
+    "blocked_losses_count": 147,
+    "blocked_wins_count": 137,
+    "by_week": {
+      "W6": {
+        "legacy": {
+          "total": 19,
+          "wins": 8,
+          "losses": 11,
+          "pushes": 0,
+          "decided": 19,
+          "wlp": "8-11-0",
+          "hit_rate_pct": 42.1,
+          "flat_1u_units": -3.73,
+          "scaled_units": -3.73
+        },
+        "current_process": {
+          "total": 19,
+          "wins": 8,
+          "losses": 11,
+          "pushes": 0,
+          "decided": 19,
+          "wlp": "8-11-0",
+          "hit_rate_pct": 42.1,
+          "flat_1u_units": -3.73,
+          "scaled_units": -7.43
+        },
+        "current_core_games": {
+          "total": 9,
+          "wins": 6,
+          "losses": 3,
+          "pushes": 0,
+          "decided": 9,
+          "wlp": "6-3-0",
+          "hit_rate_pct": 66.7,
+          "flat_1u_units": 2.45,
+          "scaled_units": 1.84
+        }
+      },
+      "W8": {
+        "legacy": {
+          "total": 46,
+          "wins": 31,
+          "losses": 14,
+          "pushes": 1,
+          "decided": 45,
+          "wlp": "31-14-1",
+          "hit_rate_pct": 68.9,
+          "flat_1u_units": 13.64,
+          "scaled_units": 14.45
+        },
+        "current_process": {
+          "total": 38,
+          "wins": 27,
+          "losses": 10,
+          "pushes": 1,
+          "decided": 37,
+          "wlp": "27-10-1",
+          "hit_rate_pct": 73.0,
+          "flat_1u_units": 14.97,
+          "scaled_units": 14.62
+        },
+        "current_core_games": {
+          "total": 9,
+          "wins": 7,
+          "losses": 2,
+          "pushes": 0,
+          "decided": 9,
+          "wlp": "7-2-0",
+          "hit_rate_pct": 77.8,
+          "flat_1u_units": 5.01,
+          "scaled_units": 2.99
+        }
+      },
+      "W9": {
+        "legacy": {
+          "total": 75,
+          "wins": 52,
+          "losses": 23,
+          "pushes": 0,
+          "decided": 75,
+          "wlp": "52-23-0",
+          "hit_rate_pct": 69.3,
+          "flat_1u_units": 24.27,
+          "scaled_units": 2.06
+        },
+        "current_process": {
+          "total": 45,
+          "wins": 34,
+          "losses": 11,
+          "pushes": 0,
+          "decided": 45,
+          "wlp": "34-11-0",
+          "hit_rate_pct": 75.6,
+          "flat_1u_units": 19.91,
+          "scaled_units": 20.25
+        },
+        "current_core_games": {
+          "total": 10,
+          "wins": 7,
+          "losses": 3,
+          "pushes": 0,
+          "decided": 10,
+          "wlp": "7-3-0",
+          "hit_rate_pct": 70.0,
+          "flat_1u_units": 3.36,
+          "scaled_units": 4.27
+        }
+      },
+      "W10": {
+        "legacy": {
+          "total": 16,
+          "wins": 8,
+          "losses": 8,
+          "pushes": 0,
+          "decided": 16,
+          "wlp": "8-8-0",
+          "hit_rate_pct": 50.0,
+          "flat_1u_units": -0.92,
+          "scaled_units": -0.63
+        },
+        "current_process": {
+          "total": 13,
+          "wins": 7,
+          "losses": 6,
+          "pushes": 0,
+          "decided": 13,
+          "wlp": "7-6-0",
+          "hit_rate_pct": 53.8,
+          "flat_1u_units": 0.28,
+          "scaled_units": 1.71
+        },
+        "current_core_games": {
+          "total": 8,
+          "wins": 6,
+          "losses": 2,
+          "pushes": 0,
+          "decided": 8,
+          "wlp": "6-2-0",
+          "hit_rate_pct": 75.0,
+          "flat_1u_units": 3.48,
+          "scaled_units": 4.36
+        }
+      },
+      "W11": {
+        "legacy": {
+          "total": 471,
+          "wins": 242,
+          "losses": 225,
+          "pushes": 4,
+          "decided": 467,
+          "wlp": "242-225-4",
+          "hit_rate_pct": 51.8,
+          "flat_1u_units": -5.0,
+          "scaled_units": -5.02
+        },
+        "current_process": {
+          "total": 266,
+          "wins": 140,
+          "losses": 125,
+          "pushes": 1,
+          "decided": 265,
+          "wlp": "140-125-1",
+          "hit_rate_pct": 52.8,
+          "flat_1u_units": 2.27,
+          "scaled_units": -2.64
+        },
+        "current_core_games": {
+          "total": 23,
+          "wins": 15,
+          "losses": 7,
+          "pushes": 1,
+          "decided": 22,
+          "wlp": "15-7-1",
+          "hit_rate_pct": 68.2,
+          "flat_1u_units": 6.64,
+          "scaled_units": 6.8
+        }
+      },
+      "W12": {
+        "legacy": {
+          "total": 69,
+          "wins": 29,
+          "losses": 40,
+          "pushes": 0,
+          "decided": 69,
+          "wlp": "29-40-0",
+          "hit_rate_pct": 42.0,
+          "flat_1u_units": -11.48,
+          "scaled_units": -3.86
+        },
+        "current_process": {
+          "total": 31,
+          "wins": 18,
+          "losses": 13,
+          "pushes": 0,
+          "decided": 31,
+          "wlp": "18-13-0",
+          "hit_rate_pct": 58.1,
+          "flat_1u_units": 2.83,
+          "scaled_units": 4.24
+        },
+        "current_core_games": {
+          "total": 9,
+          "wins": 8,
+          "losses": 1,
+          "pushes": 0,
+          "decided": 9,
+          "wlp": "8-1-0",
+          "hit_rate_pct": 88.9,
+          "flat_1u_units": 6.18,
+          "scaled_units": 7.07
+        }
+      },
+      "W13": {
+        "legacy": {
+          "total": 10,
+          "wins": 6,
+          "losses": 4,
+          "pushes": 0,
+          "decided": 10,
+          "wlp": "6-4-0",
+          "hit_rate_pct": 60.0,
+          "flat_1u_units": 1.39,
+          "scaled_units": 1.03
+        },
+        "current_process": {
+          "total": 7,
+          "wins": 5,
+          "losses": 2,
+          "pushes": 0,
+          "decided": 7,
+          "wlp": "5-2-0",
+          "hit_rate_pct": 71.4,
+          "flat_1u_units": 2.65,
+          "scaled_units": 2.2
+        },
+        "current_core_games": {
+          "total": 2,
+          "wins": 2,
+          "losses": 0,
+          "pushes": 0,
+          "decided": 2,
+          "wlp": "2-0-0",
+          "hit_rate_pct": 100.0,
+          "flat_1u_units": 1.99,
+          "scaled_units": 1.75
+        }
+      }
+    },
+    "by_market_family": {
+      "rec_yds": {
+        "total": 110,
+        "wins": 60,
+        "losses": 50,
+        "pushes": 0,
+        "decided": 110,
+        "wlp": "60-50-0",
+        "hit_rate_pct": 54.5,
+        "flat_1u_units": 4.36,
+        "scaled_units": 1.41
+      },
+      "receptions": {
+        "total": 70,
+        "wins": 34,
+        "losses": 36,
+        "pushes": 0,
+        "decided": 70,
+        "wlp": "34-36-0",
+        "hit_rate_pct": 48.6,
+        "flat_1u_units": -5.13,
+        "scaled_units": -4.33
+      },
+      "rush_yds": {
+        "total": 51,
+        "wins": 28,
+        "losses": 23,
+        "pushes": 0,
+        "decided": 51,
+        "wlp": "28-23-0",
+        "hit_rate_pct": 54.9,
+        "flat_1u_units": 2.35,
+        "scaled_units": 0.9
+      },
+      "spread": {
+        "total": 34,
+        "wins": 25,
+        "losses": 8,
+        "pushes": 1,
+        "decided": 33,
+        "wlp": "25-8-1",
+        "hit_rate_pct": 75.8,
+        "flat_1u_units": 14.87,
+        "scaled_units": 15.44
+      },
+      "rush_att": {
+        "total": 29,
+        "wins": 18,
+        "losses": 11,
+        "pushes": 0,
+        "decided": 29,
+        "wlp": "18-11-0",
+        "hit_rate_pct": 62.1,
+        "flat_1u_units": 5.19,
+        "scaled_units": 2.65
+      },
+      "total": {
+        "total": 28,
+        "wins": 19,
+        "losses": 9,
+        "pushes": 0,
+        "decided": 28,
+        "wlp": "19-9-0",
+        "hit_rate_pct": 67.9,
+        "flat_1u_units": 8.36,
+        "scaled_units": 8.38
+      },
+      "period_1h": {
+        "total": 22,
+        "wins": 14,
+        "losses": 8,
+        "pushes": 0,
+        "decided": 22,
+        "wlp": "14-8-0",
+        "hit_rate_pct": 63.6,
+        "flat_1u_units": 4.66,
+        "scaled_units": 4.94
+      },
+      "anytime_td": {
+        "total": 17,
+        "wins": 7,
+        "losses": 9,
+        "pushes": 1,
+        "decided": 16,
+        "wlp": "7-9-1",
+        "hit_rate_pct": 43.8,
+        "flat_1u_units": -2.64,
+        "scaled_units": -2.61
+      },
+      "pass_tds": {
+        "total": 14,
+        "wins": 8,
+        "losses": 6,
+        "pushes": 0,
+        "decided": 14,
+        "wlp": "8-6-0",
+        "hit_rate_pct": 57.1,
+        "flat_1u_units": 1.12,
+        "scaled_units": 0.47
+      },
+      "kicking": {
+        "total": 11,
+        "wins": 4,
+        "losses": 7,
+        "pushes": 0,
+        "decided": 11,
+        "wlp": "4-7-0",
+        "hit_rate_pct": 36.4,
+        "flat_1u_units": -3.36,
+        "scaled_units": -2.84
+      },
+      "pass_ints": {
+        "total": 9,
+        "wins": 7,
+        "losses": 2,
+        "pushes": 0,
+        "decided": 9,
+        "wlp": "7-2-0",
+        "hit_rate_pct": 77.8,
+        "flat_1u_units": 4.25,
+        "scaled_units": 3.8
+      },
+      "moneyline": {
+        "total": 8,
+        "wins": 7,
+        "losses": 1,
+        "pushes": 0,
+        "decided": 8,
+        "wlp": "7-1-0",
+        "hit_rate_pct": 87.5,
+        "flat_1u_units": 5.89,
+        "scaled_units": 5.26
+      },
+      "pass_att": {
+        "total": 5,
+        "wins": 2,
+        "losses": 3,
+        "pushes": 0,
+        "decided": 5,
+        "wlp": "2-3-0",
+        "hit_rate_pct": 40.0,
+        "flat_1u_units": -1.18,
+        "scaled_units": -1.18
+      },
+      "pass_yds": {
+        "total": 5,
+        "wins": 3,
+        "losses": 2,
+        "pushes": 0,
+        "decided": 5,
+        "wlp": "3-2-0",
+        "hit_rate_pct": 60.0,
+        "flat_1u_units": 0.73,
+        "scaled_units": 0.23
+      },
+      "pass_comp": {
+        "total": 5,
+        "wins": 3,
+        "losses": 2,
+        "pushes": 0,
+        "decided": 5,
+        "wlp": "3-2-0",
+        "hit_rate_pct": 60.0,
+        "flat_1u_units": 0.73,
+        "scaled_units": 1.18
+      },
+      "rush_rec_yds": {
+        "total": 1,
+        "wins": 0,
+        "losses": 1,
+        "pushes": 0,
+        "decided": 1,
+        "wlp": "0-1-0",
+        "hit_rate_pct": 0.0,
+        "flat_1u_units": -1.0,
+        "scaled_units": -0.75
+      }
+    },
+    "by_calibrated_tier": [
+      {
+        "total": 26,
+        "wins": 12,
+        "losses": 14,
+        "pushes": 0,
+        "decided": 26,
+        "wlp": "12-14-0",
+        "hit_rate_pct": 46.2,
+        "flat_1u_units": -2.58,
+        "scaled_units": -2.75,
+        "tier": "Underdog (<50)"
+      },
+      {
+        "total": 226,
+        "wins": 133,
+        "losses": 91,
+        "pushes": 2,
+        "decided": 224,
+        "wlp": "133-91-2",
+        "hit_rate_pct": 59.4,
+        "flat_1u_units": 30.07,
+        "scaled_units": 20.49,
+        "tier": "50-59"
+      },
+      {
+        "total": 154,
+        "wins": 85,
+        "losses": 69,
+        "pushes": 0,
+        "decided": 154,
+        "wlp": "85-69-0",
+        "hit_rate_pct": 55.2,
+        "flat_1u_units": 7.52,
+        "scaled_units": 9.34,
+        "tier": "60-69"
+      },
+      {
+        "total": 13,
+        "wins": 9,
+        "losses": 4,
+        "pushes": 0,
+        "decided": 13,
+        "wlp": "9-4-0",
+        "hit_rate_pct": 69.2,
+        "flat_1u_units": 4.18,
+        "scaled_units": 5.86,
+        "tier": "70-79"
+      }
+    ]
+  },
+  "oos_benchmarks": {
+    "nfl_games": {
+      "sport": "NFL",
+      "title": "NFL Full-Game Sides",
+      "model_label": "Current NFL Engine (Weeks 4-11 OOS)",
+      "evaluated": 115,
+      "wins": 74,
+      "losses": 41,
+      "accuracy_pct": 64.3,
+      "calibration_error_pct": 3.3
+    },
+    "nfl_props": {
+      "sport": "NFL",
+      "title": "NFL Player Props (9 Markets)",
+      "model_label": "Current Props Engine (Weeks 4-11 OOS)",
+      "evaluated": 4693,
+      "wins": 2873,
+      "losses": 1820,
+      "accuracy_pct": 61.2,
+      "calibration_error_pct": 1.6
+    },
+    "cfb_games": {
+      "sport": "CFB",
+      "title": "College Football FBS",
+      "model_label": "10-Week Out-of-Sample Replay",
+      "evaluated": 617,
+      "wins": 396,
+      "losses": 221,
+      "accuracy_pct": 64.2,
+      "calibration_error_pct": 6.1
+    },
+    "nba_games_and_props": {
+      "sport": "NBA",
+      "title": "NBA Games & Player Props",
+      "model_label": "Multi-Season Walk-Forward",
+      "evaluated_games": 9522,
+      "game_accuracy_pct": 64.9,
+      "game_calibration_error_pct": 0.66,
+      "evaluated_props": 990390,
+      "prop_accuracy_pct": 57.9,
+      "prop_calibration_error_pct": 1.07
+    },
+    "legacy_release_gate_audit": {
+      "evaluated_legacy_sides": 1255,
+      "legacy_wins": 557,
+      "legacy_losses": 698,
+      "approved_by_current_gate": 67,
+      "filtered_losses": 664,
+      "avoided_loss_pct": 95.1
+    }
+  },
+  "multisport_paper_cards": {
+    "count": 10,
+    "wlp": {
+      "wins": 6,
+      "losses": 4,
+      "pushes": 0,
+      "decided": 10
+    },
+    "hit_rate": 0.6,
+    "flat_1u_units": 1.47,
+    "items": [
+      {
+        "sport": "NCAAB",
+        "date": "2026-11-16",
+        "matchup": "LBSU@UCLA",
+        "selection": "UCLA ML",
+        "odds": -58724,
+        "confidence": 74,
+        "outcome": "WIN",
+        "flat_1u_pnl": 0.0017,
+        "source": "data/cards/multisport_daily_card_2026_11_16.md"
+      },
+      {
+        "sport": "NBA",
+        "date": "2026-11-16",
+        "matchup": "ORL@BOS",
+        "selection": "BOS ML",
+        "odds": -157,
+        "confidence": 61,
+        "outcome": "LOSS",
+        "flat_1u_pnl": -1.0,
+        "source": "data/cards/multisport_daily_card_2026_11_16.md"
+      },
+      {
+        "sport": "NBA",
+        "date": "2026-11-16",
+        "matchup": "MEM@WSH",
+        "selection": "WSH ML",
+        "odds": -156,
+        "confidence": 61,
+        "outcome": "LOSS",
+        "flat_1u_pnl": -1.0,
+        "source": "data/cards/multisport_daily_card_2026_11_16.md"
+      },
+      {
+        "sport": "NBA",
+        "date": "2026-11-16",
+        "matchup": "PHI@BKN",
+        "selection": "BKN ML",
+        "odds": -152,
+        "confidence": 60,
+        "outcome": "LOSS",
+        "flat_1u_pnl": -1.0,
+        "source": "data/cards/multisport_daily_card_2026_11_16.md"
+      },
+      {
+        "sport": "NBA",
+        "date": "2026-11-16",
+        "matchup": "CHI@CLE",
+        "selection": "CLE ML",
+        "odds": -148,
+        "confidence": 60,
+        "outcome": "WIN",
+        "flat_1u_pnl": 0.6757,
+        "source": "data/cards/multisport_daily_card_2026_11_16.md"
+      },
+      {
+        "sport": "NHL",
+        "date": "2026-11-16",
+        "matchup": "VAN@UTA",
+        "selection": "UNDER 6.5",
+        "odds": -128,
+        "confidence": 56,
+        "outcome": "WIN",
+        "flat_1u_pnl": 0.7812,
+        "source": "data/cards/multisport_daily_card_2026_11_16.md"
+      },
+      {
+        "sport": "NHL",
+        "date": "2026-11-16",
+        "matchup": "MTL@NYR",
+        "selection": "NYR ML",
+        "odds": -124,
+        "confidence": 55,
+        "outcome": "WIN",
+        "flat_1u_pnl": 0.8065,
+        "source": "data/cards/multisport_daily_card_2026_11_16.md"
+      },
+      {
+        "sport": "NBA",
+        "date": "2026-12-02",
+        "matchup": "DEN@PHI",
+        "selection": "PHI ML",
+        "odds": 233,
+        "confidence": 78,
+        "outcome": "WIN",
+        "flat_1u_pnl": 2.33,
+        "source": "docs/predictions/research/2026-12-02/NBA-SLATE-DOSSIER.md"
+      },
+      {
+        "sport": "NBA",
+        "date": "2026-12-02",
+        "matchup": "NYK@MIL",
+        "selection": "Tyler Herro PTS OVER 20.5",
+        "odds": -112,
+        "confidence": 78,
+        "outcome": "LOSS",
+        "flat_1u_pnl": -1.0,
+        "source": "docs/predictions/research/2026-12-02/NBA-SLATE-DOSSIER.md"
+      },
+      {
+        "sport": "NBA",
+        "date": "2026-12-02",
+        "matchup": "LAL@NOP",
+        "selection": "Sandro Mamukelashvili PTS UNDER 8.5",
+        "odds": -114,
+        "confidence": 78,
+        "outcome": "WIN",
+        "flat_1u_pnl": 0.8772,
+        "source": "docs/predictions/research/2026-12-02/NBA-SLATE-DOSSIER.md"
+      }
+    ]
+  },
+  "artifact_sha256": "dadd8a084aaa665001f1d3a0fb220e3ecce3c15b6e66b01c3120611d1d1dba71"
+}
