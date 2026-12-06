@@ -1,0 +1,440 @@
+"""Empirical Football Reality Gates (R1-R7).
+
+Fail-closed domain sanity and freshness checks for NFL pregame/live pipelines
+and multi-ticket portfolios, matching the fail-loud discipline of the NBA
+conservation check (`assert_nba_filipe_conservation`).
+"""
+from __future__ import annotations
+
+import re
+from collections import Counter
+from collections.abc import Mapping, Sequence
+from typing import Any
+
+
+class EmpiricalRealityGateError(RuntimeError):
+    """Raised when an NFL pipeline run violates an empirical reality gate."""
+
+    def __init__(self, violations: Sequence[str]) -> None:
+        """Initialize the gate error with all recorded violation messages."""
+        self.violations = list(violations)
+        summary = "; ".join(self.violations[:6])
+        if len(self.violations) > 6:
+            summary += f" (+{len(self.violations) - 6} more)"
+        super().__init__(f"EmpiricalRealityGateError ({len(self.violations)}): {summary}")
+
+
+# Canonical stadium roof classification by home team abbreviation (LA/LAR normalized).
+CANONICAL_NFL_STADIUM_ROOFS: dict[str, str] = {
+    "ARI": "retractable_closed",
+    "ATL": "retractable_closed",
+    "BAL": "outdoor",
+    "BUF": "outdoor",
+    "CAR": "outdoor",
+    "CHI": "outdoor",
+    "CIN": "outdoor",
+    "CLE": "outdoor",
+    "DAL": "retractable_closed",
+    "DEN": "outdoor",
+    "DET": "dome",
+    "GB": "outdoor",
+    "HOU": "retractable_closed",
+    "IND": "retractable_closed",
+    "JAX": "outdoor",
+    "KC": "outdoor",
+    "LA": "dome",
+    "LAR": "dome",
+    "LAC": "dome",
+    "LV": "dome",
+    "MIA": "outdoor",
+    "MIN": "dome",
+    "NE": "outdoor",
+    "NO": "dome",
+    "NYG": "outdoor",
+    "NYJ": "outdoor",
+    "PHI": "outdoor",
+    "PIT": "outdoor",
+    "SEA": "outdoor",
+    "SF": "outdoor",
+    "TB": "outdoor",
+    "TEN": "outdoor",
+    "WAS": "outdoor",
+    "WSH": "outdoor",
+}
+
+CANONICAL_NFL_STADIUM_COORDS: dict[str, tuple[float, float]] = {
+    "ARI": (33.5276, -112.2626),
+    "ATL": (33.7554, -84.4008),
+    "BAL": (39.2780, -76.6227),
+    "BUF": (42.7738, -78.7870),
+    "CAR": (35.2258, -80.8528),
+    "CHI": (41.8623, -87.6167),
+    "CIN": (39.0954, -84.5160),
+    "CLE": (41.5061, -81.6995),
+    "DAL": (32.7473, -97.0945),
+    "DEN": (39.7439, -105.0201),
+    "DET": (42.3400, -83.0456),
+    "GB": (44.5013, -88.0622),
+    "HOU": (29.6847, -95.4107),
+    "IND": (39.7601, -86.1639),
+    "JAX": (30.3239, -81.6373),
+    "KC": (39.0489, -94.4839),
+    "LA": (33.9535, -118.3390),
+    "LAR": (33.9535, -118.3390),
+    "LAC": (33.9535, -118.3390),
+    "LV": (36.0909, -115.1833),
+    "MIA": (25.9580, -80.2389),
+    "MIN": (44.9736, -93.2575),
+    "NE": (42.0909, -71.2643),
+    "NO": (29.9511, -90.0812),
+    "NYG": (40.8128, -74.0742),
+    "NYJ": (40.8128, -74.0742),
+    "PHI": (39.9008, -75.1675),
+    "PIT": (40.4468, -80.0158),
+    "SEA": (47.5952, -122.3316),
+    "SF": (37.4033, -121.9694),
+    "TB": (27.9759, -82.5033),
+    "TEN": (36.1665, -86.7713),
+    "WAS": (38.9076, -76.8645),
+    "WSH": (38.9076, -76.8645),
+}
+
+
+def normalize_team_abbr(team: Any) -> str:
+    """Normalize franchise team abbreviations to nflverse canonical keys."""
+    u = str(team or "").strip().upper()
+    return {"LAR": "LA", "WSH": "WAS", "JAC": "JAX", "LVR": "LV", "OAK": "LV"}.get(u, u)
+
+
+def normalize_player_name(raw: Any) -> str:
+    """Normalize a player display name for cross-source matching."""
+    s = str(raw or "").strip().lower()
+    s = re.sub(r"\s*\([^)]*\)", " ", s)
+    s = re.sub(r"\b([a-z])\.([a-z])\.?", r"\1\2", s).replace("-", " ").replace("_", " ")
+    s = re.sub(r"['.,]", "", s)
+    s = re.sub(r"\b(?:jr|sr|ii|iii|iv|v)\b", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def is_indoor_venue(home_team: str, explicit_roof: str | None = None) -> bool:
+    """Return True if the canonical home stadium is indoor / closed-retractable."""
+    if explicit_roof and explicit_roof.strip().lower() in ("retractable_open", "open"):
+        return False
+    tm = str(home_team or "").strip().upper()
+    roof = CANONICAL_NFL_STADIUM_ROOFS.get(tm) or CANONICAL_NFL_STADIUM_ROOFS.get(
+        normalize_team_abbr(tm),
+        "outdoor",
+    )
+    return roof in ("dome", "indoor", "closed", "retractable_closed")
+
+
+def check_data_freshness(
+    max_parquet_week: int,
+    current_week: int,
+    *,
+    has_live_espn_overlay: bool,
+    max_overlay_week: int | None = None,
+) -> list[str]:
+    """Gate R1: reject stale multi-week data gaps unless a live overlay covers week - 1."""
+    if current_week <= 1:
+        return []
+    effective_week = int(max_parquet_week)
+    if has_live_espn_overlay and max_overlay_week is not None:
+        effective_week = max(effective_week, int(max_overlay_week))
+    required_min_week = int(current_week) - 1
+    if effective_week < required_min_week:
+        return [
+            f"R1_STALE_DATA: effective_max_week={effective_week} < required={required_min_week} "
+            f"(parquet_max_week={max_parquet_week}, has_live_espn_overlay={has_live_espn_overlay})"
+        ]
+    return []
+
+
+def check_weather_integrity(game_weathers: Sequence[Mapping[str, Any]]) -> list[str]:
+    """Gate R2: catch silent fallback weather, collapsed placeholders, and dome/outdoor drift."""
+    violations: list[str] = []
+    outdoor_readings: list[tuple[float, float]] = []
+
+    for idx, entry in enumerate(game_weathers):
+        home_team = str(entry.get("home_team") or entry.get("home") or "").strip().upper()
+        matchup = str(entry.get("matchup") or home_team or f"game_{idx}")
+        roof = str(entry.get("roof") or "").strip().lower()
+        is_dome = bool(entry.get("is_dome"))
+        source = str(entry.get("source") or "").strip().lower()
+        status = str(entry.get("status") or "").strip().lower()
+
+        if home_team:
+            canonical_indoor = is_indoor_venue(home_team, explicit_roof=roof or None)
+            if canonical_indoor != is_dome and roof != "retractable_open":
+                violations.append(
+                    f"R2_ROOF_MISMATCH({matchup}): is_dome={is_dome} contradicts "
+                    f"canonical roof for {home_team} (expected indoor={canonical_indoor})"
+                )
+
+        if not is_dome:
+            if source in ("blueprint_fallback", "placeholder", "weather_unavailable") or status in (
+                "fallback",
+                "error",
+            ):
+                violations.append(
+                    f"R2_WEATHER_FALLBACK({matchup}): outdoor weather came from {source}/{status}"
+                )
+            temp_f = round(float(entry.get("temp_f") or 0.0), 1)
+            wind_mph = round(float(entry.get("wind_mph") or 0.0), 1)
+            outdoor_readings.append((temp_f, wind_mph))
+
+    if len(outdoor_readings) >= 3:
+        most_common_val, most_common_cnt = Counter(outdoor_readings).most_common(1)[0]
+        if most_common_cnt >= max(3, int(len(outdoor_readings) * 0.65)):
+            violations.append(
+                f"R2_COLLAPSED_OUTDOOR_WEATHER: {most_common_cnt}/{len(outdoor_readings)} "
+                f"outdoor games share reading temp={most_common_val[0]}F "
+                f"wind={most_common_val[1]}mph"
+            )
+    return violations
+
+
+def is_severe_weather(wx: Mapping[str, Any]) -> tuple[bool, str]:
+    """Detect outdoor conditions severe enough to suppress passing, 1Q, and kicking Overs."""
+    if bool(wx.get("is_dome")):
+        return False, ""
+
+    precip_pct = float(wx.get("precip_pct") or wx.get("precip_prob") or 0.0)
+    precip_in = float(wx.get("precip_in") or wx.get("rain_in") or 0.0)
+    snow_in = float(wx.get("snow_in") or wx.get("snowfall_in") or 0.0)
+    wind_mph = float(wx.get("wind_mph") or 0.0)
+    gust_mph = float(wx.get("wind_gust_mph") or wx.get("gust_mph") or 0.0)
+    cond = str(wx.get("condition") or wx.get("display") or "").lower()
+
+    reasons: list[str] = []
+    if snow_in > 0.0 or "snow" in cond:
+        reasons.append(f"snow={snow_in:.2f}in")
+    if "thunderstorm" in cond or precip_pct >= 50.0 or precip_in >= 0.05:
+        reasons.append(f"precip={precip_pct:.0f}%/{precip_in:.2f}in")
+    if gust_mph >= 22.0 or wind_mph >= 15.0:
+        reasons.append(f"wind={wind_mph:.1f}mph_gust={gust_mph:.1f}mph")
+
+    return (bool(reasons), ",".join(reasons))
+
+
+def compute_weather_log_odds_penalty(wx: Mapping[str, Any]) -> float:
+    """Compute Stage-2 situational log-odds penalty for outdoor rain, wind, gusts, and snow."""
+    if bool(wx.get("is_dome")):
+        return 0.0
+    wind_mph = float(wx.get("wind_mph") or 0.0)
+    gust_mph = float(wx.get("wind_gust_mph") or wx.get("gust_mph") or 0.0)
+    precip_pct = float(wx.get("precip_pct") or wx.get("precip_prob") or 0.0)
+    precip_in = float(wx.get("precip_in") or wx.get("rain_in") or 0.0)
+    snow_in = float(wx.get("snow_in") or wx.get("snowfall_in") or 0.0)
+    cond = str(wx.get("condition") or "").lower()
+
+    eff_wind = max(wind_mph, gust_mph * 0.68)
+    wind_pen = -0.004 * max(0.0, eff_wind - 12.0)
+    rain_pen = -0.012 * max(0.0, (precip_pct - 40.0) / 30.0) - 0.04 * min(0.5, precip_in)
+    snow_pen = -0.025 if (snow_in > 0.0 or "snow" in cond or "thunderstorm" in cond) else 0.0
+    return round(max(-0.14, min(0.0, wind_pen + rain_pen + snow_pen)), 4)
+
+
+def compute_realistic_player_share_weight(
+    *,
+    recent_stat_avg: float | None,
+    season_stat_avg: float | None,
+    snap_pct: float | None,
+    role_floor_cap: float = 0.0,
+) -> float:
+    """Gate R3: compute realistic share weight without `0.0 or fallback` truthiness inflation.
+
+    Explicitly separates missing values (`None`) from genuine zero production (`0.0`).
+    Low-snap backups with 0.0 historical yards receive a tiny snap-scaled weight (<= 1.0
+    for snap <= 10%), never an arbitrary 20.0 RB2 fallback.
+    """
+    rec = None if recent_stat_avg is None else max(0.0, float(recent_stat_avg))
+    szn = None if season_stat_avg is None else max(0.0, float(season_stat_avg))
+    snap = max(0.0, min(100.0, float(snap_pct))) if snap_pct is not None else 0.0
+
+    if rec is not None and szn is not None:
+        blended = 0.65 * rec + 0.35 * szn
+    elif rec is not None:
+        blended = rec
+    elif szn is not None:
+        blended = szn
+    else:
+        blended = 0.0
+
+    if blended > 0.0:
+        return round(max(blended, max(0.0, float(role_floor_cap))), 3)
+
+    # Zero recorded volume: bound residual strictly by observed snap share.
+    snap_scaled = (snap / 10.0) * 0.85
+    if snap <= 10.0:
+        snap_scaled = min(1.0, snap_scaled)
+    return round(max(0.05, min(6.0, max(snap_scaled, float(role_floor_cap)))), 3)
+
+
+def check_prop_snap_floor(
+    *,
+    pos: str,
+    side: str,
+    snap_pct: float | None,
+    rb_min_snap: float = 30.0,
+    pass_catcher_min_snap: float = 42.0,
+) -> tuple[bool, str]:
+    """Gate R4: block OVER/MORE/HIGHER props for low-snap backups while permitting UNDER."""
+    side_u = str(side or "").strip().upper()
+    if side_u not in ("OVER", "MORE", "HIGHER", "O"):
+        return True, ""
+
+    pos_u = str(pos or "").strip().upper()
+    if pos_u in ("QB", "K", "DST"):
+        return True, ""
+
+    snap = 0.0 if snap_pct is None else float(snap_pct)
+    if pos_u == "RB" and snap < rb_min_snap:
+        return False, f"R4_LOW_SNAP_RB_OVER(snap={snap:.1f}% < {rb_min_snap:.1f}%)"
+    if pos_u in ("WR", "TE") and snap < pass_catcher_min_snap:
+        return False, f"R4_LOW_SNAP_{pos_u}_OVER(snap={snap:.1f}% < {pass_catcher_min_snap:.1f}%)"
+    return True, ""
+
+
+def detect_backfield_committee(team_rbs_l2: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """Gate R5: detect RB committee splits when RB2 approaches or exceeds RB1 workload in L2."""
+    rbs = [dict(x) for x in team_rbs_l2 if str(x.get("name") or "").strip()]
+    if len(rbs) < 2:
+        lead = str(rbs[0].get("name")) if rbs else ""
+        return {"is_committee": False, "lead_l2": lead, "reason": ""}
+
+    def _carries_list(row: Mapping[str, Any]) -> list[float]:
+        raw = row.get("carries_l2")
+        if isinstance(raw, (list, tuple)):
+            return [float(v or 0.0) for v in raw]
+        return [float(raw or 0.0)]
+
+    rb1 = next((r for r in rbs if bool(r.get("is_depth_rb1"))), rbs[0])
+    rb1_cars = _carries_list(rb1)
+    rb1_sum = sum(rb1_cars)
+
+    top_l2 = max(rbs, key=lambda r: sum(_carries_list(r)))
+    top_l2_name = str(top_l2.get("name"))
+
+    others = [r for r in rbs if r is not rb1]
+    max_other = max(others, key=lambda r: sum(_carries_list(r)))
+    other_cars = _carries_list(max_other)
+    other_sum = sum(other_cars)
+
+    out_carried_any_game = any(
+        o_c > r_c for o_c, r_c in zip(other_cars, rb1_cars, strict=False)
+    )
+    ratio = (other_sum / rb1_sum) if rb1_sum > 0 else (1.0 if other_sum > 0 else 0.0)
+    is_committee = bool(out_carried_any_game or (ratio >= 0.85 and other_sum >= 8.0))
+
+    reason = ""
+    if is_committee:
+        reason = (
+            f"R5_COMMITTEE_SPLIT({rb1.get('name')} L2={rb1_sum:.0f}car vs "
+            f"{max_other.get('name')} L2={other_sum:.0f}car, ratio={ratio:.2f})"
+        )
+    return {
+        "is_committee": is_committee,
+        "lead_l2": top_l2_name,
+        "depth_rb1": str(rb1.get("name")),
+        "rb1_l2_carries": round(rb1_sum, 1),
+        "rb2_l2_carries": round(other_sum, 1),
+        "reason": reason,
+    }
+
+
+def compute_qb_swap_epa_haircut(
+    *,
+    active_qb: str,
+    season_primary_qb: str,
+    active_qb_share_of_team_att: float,
+    team_base_off_epa: float,
+    backup_qb_tier: str = "backup",
+) -> float:
+    """Gate R6: penalize offense EPA when a backup QB replaces the season starter."""
+    a_norm = normalize_player_name(active_qb)
+    s_norm = normalize_player_name(season_primary_qb)
+    share = max(0.0, min(1.0, float(active_qb_share_of_team_att)))
+
+    if not a_norm or (a_norm == s_norm and share >= 0.50):
+        return 0.0
+    if share >= 0.65:
+        return 0.0
+
+    tier_scale = {"elite_backup": 0.45, "bridge": 0.70, "backup": 1.0, "emergency": 1.25}.get(
+        str(backup_qb_tier or "backup").lower(),
+        1.0,
+    )
+    missing_share = max(0.25, 1.0 - share)
+    off_epa = float(team_base_off_epa)
+    base_drop = 0.055 if off_epa <= 0.0 else min(0.095, 0.055 + 0.35 * off_epa)
+    haircut = -min(0.11, base_drop * missing_share * tier_scale)
+    return round(min(-0.04, haircut), 4)
+
+
+def assert_zero_overlap_tickets(
+    tickets: Sequence[Mapping[str, Any]],
+    *,
+    max_exposure: int = 1,
+) -> list[str]:
+    """Gate R7: detect correlated player reuse above `max_exposure` across a ticket portfolio."""
+    if max_exposure < 1:
+        return ["R7_INVALID_MAX_EXPOSURE: max_exposure must be >= 1"]
+
+    player_tickets: dict[str, list[str]] = {}
+    for idx, t in enumerate(tickets):
+        label = str(t.get("ticket_id") or t.get("name") or f"ticket_{idx + 1}")
+        raw_legs = t.get("legs") or t.get("players") or []
+        seen_in_ticket: set[str] = set()
+        for leg in raw_legs:
+            pname = leg.get("player") if isinstance(leg, Mapping) else leg
+            pn = normalize_player_name(pname)
+            if not pn or pn in seen_in_ticket:
+                continue
+            seen_in_ticket.add(pn)
+            player_tickets.setdefault(pn, []).append(label)
+
+    violations: list[str] = []
+    for pn, labels in sorted(player_tickets.items()):
+        if len(labels) > max_exposure:
+            violations.append(
+                f"R7_TICKET_OVERLAP({pn}): appears in {len(labels)} tickets "
+                f"{labels} > max_exposure={max_exposure}"
+            )
+    return violations
+
+
+def run_empirical_football_reality_gate(
+    *,
+    max_parquet_week: int,
+    current_week: int,
+    has_live_espn_overlay: bool,
+    max_overlay_week: int | None = None,
+    game_weathers: Sequence[Mapping[str, Any]] = (),
+    tickets: Sequence[Mapping[str, Any]] = (),
+    max_ticket_exposure: int = 1,
+    strict: bool = True,
+) -> dict[str, Any]:
+    """Run all empirical NFL reality checks (R1, R2, R7) and raise on violations if strict."""
+    violations: list[str] = []
+    violations.extend(
+        check_data_freshness(
+            max_parquet_week,
+            current_week,
+            has_live_espn_overlay=has_live_espn_overlay,
+            max_overlay_week=max_overlay_week,
+        )
+    )
+    if game_weathers:
+        violations.extend(check_weather_integrity(game_weathers))
+    if tickets:
+        violations.extend(assert_zero_overlap_tickets(tickets, max_exposure=max_ticket_exposure))
+
+    if strict and violations:
+        raise EmpiricalRealityGateError(violations)
+
+    return {
+        "passed": len(violations) == 0,
+        "violation_count": len(violations),
+        "violations": violations,
+    }

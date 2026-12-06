@@ -1,0 +1,505 @@
+"""Live Sharp Pick'em Line Scanner (Underdog v2 vs Pinnacle Arcadia + ESPN + Open-Meteo).
+
+Pulls live unauthenticated public sharp lines and 1.0x pick'em lines without
+probing blocked endpoints or bypassing anti-bot gates. Applies calibrated
+variance-aware probability estimation for line gaps and enforces zero player
+overlap across multi-app portfolios.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import sys
+from collections.abc import Mapping, Sequence
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+for _pk in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
+    os.environ.pop(_pk, None)
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+for _p in (str(_REPO_ROOT / "src"), str(_REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from intelligence.guardrails.empirical_football_reality_gate import (  # noqa: E402
+    assert_zero_overlap_tickets,
+    normalize_player_name,
+)
+
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+    ),
+    "Accept": "application/json",
+}
+
+STAT_ALIASES: dict[str, str] = {
+    "passing_yds": "pass_yds",
+    "passing_yards": "pass_yds",
+    "pass_yards": "pass_yds",
+    "pass_yds": "pass_yds",
+    "rushing_yds": "rush_yds",
+    "rushing_yards": "rush_yds",
+    "rush_yards": "rush_yds",
+    "rush_yds": "rush_yds",
+    "receiving_yds": "rec_yds",
+    "receiving_yards": "rec_yds",
+    "rec_yards": "rec_yds",
+    "receptions": "receptions",
+    "rush_attempts": "rush_att",
+    "rushing_attempts": "rush_att",
+    "rush_att": "rush_att",
+    "pass_attempts": "pass_att",
+    "passing_attempts": "pass_att",
+    "pass_att": "pass_att",
+    "pass_completions": "pass_comp",
+    "completions": "pass_comp",
+    "passing_tds": "pass_tds",
+    "pass_tds": "pass_tds",
+    "rushing_receiving_yds": "rush_rec_yds",
+    "rush_rec_yds": "rush_rec_yds",
+    "points": "pts",
+    "rebounds": "reb",
+    "assists": "ast",
+    "pts_rebs_asts": "pra",
+    "three_pointers_made": "threes",
+    "3_pt_made": "threes",
+}
+
+
+def canonical_stat(raw: Any) -> str:
+    """Normalize stat display labels into canonical GSE stat keys."""
+    s = str(raw or "").strip().lower().replace("+", "_").replace(" ", "_").replace("-", "_")
+    while "__" in s:
+        s = s.replace("__", "_")
+    s = s.strip("_")
+    return STAT_ALIASES.get(s, s)
+
+
+def american_to_implied(american: int | float) -> float:
+    """Convert American odds (-110, +135) into raw implied probability."""
+    a = float(american)
+    if a == 0.0:
+        return 0.5
+    return abs(a) / (abs(a) + 100.0) if a < 0 else 100.0 / (a + 100.0)
+
+
+def devig_two_sided(over_odds: int | float, under_odds: int | float) -> tuple[float, float]:
+    """Proportional two-way de-vig returning (p_over, p_under)."""
+    p_o = american_to_implied(over_odds)
+    p_u = american_to_implied(under_odds)
+    tot = max(1e-9, p_o + p_u)
+    return round(p_o / tot, 4), round(p_u / tot, 4)
+
+
+def _norm_cdf(z: float) -> float:
+    return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
+
+
+def _norm_ppf(p: float) -> float:
+    """Acklam normal quantile approximation (pure stdlib math, valid on (0, 1))."""
+    p = max(1e-6, min(1.0 - 1e-6, float(p)))
+    a = (
+        -3.969683028665376e01,
+        2.209460984245205e02,
+        -2.759285104469687e02,
+        1.383577518672690e02,
+        -3.066479806614716e01,
+        2.506628277459239e00,
+    )
+    b = (
+        -5.447609879822406e01,
+        1.615858368580409e02,
+        -1.556989798598866e02,
+        6.680131188771972e01,
+        -1.328068155288572e01,
+    )
+    c = (
+        -7.784894002430293e-03,
+        -3.223964580411365e-01,
+        -2.400758277161838e00,
+        -2.549732539343734e00,
+        4.374664141464968e00,
+        2.938163982698783e00,
+    )
+    d = (
+        7.784695709041462e-03,
+        3.224671290700398e-01,
+        2.445134137142996e00,
+        3.754408661907416e00,
+    )
+    plow, phigh = 0.02425, 1.0 - 0.02425
+    if p < plow:
+        q = math.sqrt(-2.0 * math.log(p))
+        num = ((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]
+        den = (((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1.0
+        return num / den
+    if p > phigh:
+        q = math.sqrt(-2.0 * math.log(1.0 - p))
+        num = ((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]
+        den = (((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1.0
+        return -(num / den)
+    q = p - 0.5
+    r = q * q
+    num = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q
+    den = ((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1.0
+    return num / den
+
+
+def estimate_calibrated_line_gap_prob(
+    *,
+    p_ref_side: float,
+    ref_line: float,
+    app_line: float,
+    side: str,
+    stat_key: str,
+) -> float:
+    """Calibrated variance-aware probability shift when app_line differs from sharp ref_line.
+
+    Never applies naive ratio arithmetic that blows up small yardage gaps to 75%+.
+    """
+    side_u = str(side).strip().upper()
+    stat_c = canonical_stat(stat_key)
+    ref_abs = max(1.5, abs(float(ref_line)))
+
+    # Realistic dispersion scale by market family (std dev in stat units).
+    if stat_c in ("receptions", "threes", "pass_tds"):
+        sigma = max(1.6, math.sqrt(ref_abs * 1.15))
+    elif stat_c in ("rush_att", "pass_att", "pass_comp"):
+        sigma = max(3.5, ref_abs * 0.28)
+    elif stat_c in ("pts", "reb", "ast", "pra"):
+        sigma = max(3.2, math.sqrt(ref_abs * 2.2))
+    else:
+        # NFL yardage props carry high skew/variance (e.g. std ~ 10-28 yds).
+        sigma = max(9.5, math.sqrt(ref_abs) * 3.1)
+
+    if side_u in ("HIGHER", "OVER", "MORE"):
+        favorable_gap = float(ref_line) - float(app_line)
+    else:
+        favorable_gap = float(app_line) - float(ref_line)
+
+    z_ref = _norm_ppf(max(0.05, min(0.95, float(p_ref_side))))
+    z_shift = favorable_gap / sigma
+    # Conservative shrinkage (0.85x) avoids over-claiming tail shifts on skewed outcomes.
+    z_est = z_ref + 0.85 * z_shift
+    p_est = _norm_cdf(z_est)
+    return round(max(0.05, min(0.68, p_est)), 4)
+
+
+def fetch_underdog_v2_lines(
+    sport: str, *, timeout: float = 12.0
+) -> tuple[str, list[dict[str, Any]]]:
+    """Fetch open Underdog v2 pick'em lines and filter standard 1.0x vs boosted payouts."""
+    sp = sport.strip().upper()
+    url = f"https://api.underdogfantasy.com/v2/over_under_lines?product=fantasy&sport_id={sp}"
+    try:
+        resp = httpx.get(
+            url, headers=BROWSER_HEADERS, timeout=timeout, trust_env=False, follow_redirects=True
+        )
+        if resp.status_code != 200:
+            return f"HTTP_{resp.status_code}", []
+        raw = resp.json()
+    except (OSError, ValueError, httpx.HTTPError) as exc:
+        return f"ERR:{exc}", []
+
+    apps = {a["id"]: a for a in raw.get("appearances") or [] if isinstance(a, Mapping)}
+    players = {p["id"]: p for p in raw.get("players") or [] if isinstance(p, Mapping)}
+    games = {g["id"]: g for g in raw.get("games") or [] if isinstance(g, Mapping)}
+
+    out: list[dict[str, Any]] = []
+    for ln in raw.get("over_under_lines") or []:
+        if ln.get("status") != "active":
+            continue
+        ou = ln.get("over_under") or {}
+        app_st = ou.get("appearance_stat") or {}
+        app = apps.get(app_st.get("appearance_id"), {})
+        pl = players.get(app.get("player_id"), {})
+        if str(pl.get("sport_id") or "").upper() != sp:
+            continue
+        pname = f"{pl.get('first_name', '')} {pl.get('last_name', '')}".strip()
+        if not pname:
+            continue
+        sv = ln.get("stat_value")
+        if sv is None:
+            continue
+        opts = ln.get("options") or []
+        mults = {str(o.get("choice") or "").lower(): o.get("payout_multiplier") for o in opts}
+        is_flat_1x = (
+            abs(float(mults.get("higher") or 0.0) - 1.0) < 1e-3
+            and abs(float(mults.get("lower") or 0.0) - 1.0) < 1e-3
+        )
+        gm = games.get(app.get("match_id"), {})
+        out.append(
+            {
+                "player": pname,
+                "player_norm": normalize_player_name(pname),
+                "pos": str(pl.get("position_name") or ""),
+                "matchup": str(gm.get("abbreviated_title") or ""),
+                "scheduled_at": str(gm.get("scheduled_at") or ""),
+                "stat_raw": str(app_st.get("display_stat") or app_st.get("stat") or ""),
+                "stat": canonical_stat(app_st.get("display_stat") or app_st.get("stat")),
+                "line": float(sv),
+                "is_flat_1x": is_flat_1x,
+                "mult_higher": mults.get("higher"),
+                "mult_lower": mults.get("lower"),
+            }
+        )
+    return "OK", out
+
+
+def fetch_pinnacle_arcadia_props(
+    sport: str, *, timeout: float = 12.0
+) -> tuple[str, list[dict[str, Any]]]:
+    """Fetch 2-sided sharp player props from Pinnacle's open Arcadia endpoint."""
+    league_id = 889 if sport.strip().upper() == "NFL" else 487
+    base = f"https://guest.api.arcadia.pinnacle.com/0.1/leagues/{league_id}"
+    try:
+        r_m = httpx.get(
+            f"{base}/matchups",
+            headers=BROWSER_HEADERS,
+            timeout=timeout,
+            trust_env=False,
+            follow_redirects=True,
+        )
+        if r_m.status_code != 200:
+            return f"HTTP_{r_m.status_code}", []
+        matchups = r_m.json()
+        r_mk = httpx.get(
+            f"{base}/markets/straight",
+            headers=BROWSER_HEADERS,
+            timeout=timeout,
+            trust_env=False,
+            follow_redirects=True,
+        )
+        markets = r_mk.json() if r_mk.status_code == 200 else []
+    except (OSError, ValueError, httpx.HTTPError) as exc:
+        return f"ERR:{exc}", []
+
+    # Build matchup lookup for player special/prop rows
+    mu_map = {m.get("id"): m for m in matchups if isinstance(m, Mapping)}
+    # Pinnacle stores player props as matchups with type="special" linked via parentId
+    # and prices indexed under markets/straight by matchupId.
+    mkt_by_mu: dict[Any, list[dict[str, Any]]] = {}
+    for mk in markets:
+        if isinstance(mk, Mapping):
+            mkt_by_mu.setdefault(mk.get("matchupId"), []).append(dict(mk))
+
+    out: list[dict[str, Any]] = []
+    for mu in matchups:
+        if not isinstance(mu, Mapping) or mu.get("type") != "special":
+            continue
+        spec = mu.get("special") or {}
+        cat_desc = str(spec.get("description") or mu.get("description") or "")
+        # Typically "Player Name (Stat)"
+        parent = mu_map.get(mu.get("parentId"), {})
+        parts = parent.get("participants") or []
+        matchup_lbl = (
+            " @ ".join(str(p.get("name") or "") for p in parts[:2]) if len(parts) >= 2 else ""
+        )
+        mk_list = mkt_by_mu.get(mu.get("id"), [])
+        for mk in mk_list:
+            prices = mk.get("prices") or []
+            over_p = next(
+                (p for p in prices if str(p.get("designation") or "").lower() == "over"), None
+            )
+            under_p = next(
+                (p for p in prices if str(p.get("designation") or "").lower() == "under"), None
+            )
+            if not over_p or not under_p or over_p.get("points") is None:
+                continue
+            p_over, p_under = devig_two_sided(int(over_p["price"]), int(under_p["price"]))
+            player_part = cat_desc.split("(")[0].strip()
+            stat_part = cat_desc.split("(")[1].rstrip(") ") if "(" in cat_desc else cat_desc
+            out.append(
+                {
+                    "player": player_part,
+                    "player_norm": normalize_player_name(player_part),
+                    "matchup": matchup_lbl,
+                    "stat_raw": stat_part,
+                    "stat": canonical_stat(stat_part),
+                    "line": float(over_p["points"]),
+                    "over_odds": int(over_p["price"]),
+                    "under_odds": int(under_p["price"]),
+                    "p_fair_over": p_over,
+                    "p_fair_under": p_under,
+                }
+            )
+    return "OK", out
+
+
+def match_sharp_edges(
+    ud_lines: Sequence[Mapping[str, Any]],
+    pin_lines: Sequence[Mapping[str, Any]],
+) -> list[dict[str, Any]]:
+    """Cross-match live Underdog 1.0x lines against sharp 2-sided Pinnacle props."""
+    pin_index: dict[tuple[str, str], Mapping[str, Any]] = {
+        (str(p["player_norm"]), str(p["stat"])): p for p in pin_lines
+    }
+    edges: list[dict[str, Any]] = []
+    for u in ud_lines:
+        if not u.get("is_flat_1x"):
+            continue
+        ref = pin_index.get((str(u["player_norm"]), str(u["stat"])))
+        if ref is None:
+            continue
+        u_line = float(u["line"])
+        p_line = float(ref["line"])
+        p_over = float(ref["p_fair_over"])
+        p_under = float(ref["p_fair_under"])
+
+        if u_line < p_line or (u_line == p_line and p_over >= p_under):
+            side = "HIGHER"
+            p_ref = p_over
+        else:
+            side = "LOWER"
+            p_ref = p_under
+
+        p_cal = estimate_calibrated_line_gap_prob(
+            p_ref_side=p_ref,
+            ref_line=p_line,
+            app_line=u_line,
+            side=side,
+            stat_key=str(u["stat"]),
+        )
+        edges.append(
+            {
+                "player": u["player"],
+                "player_norm": u["player_norm"],
+                "matchup": u.get("matchup") or ref.get("matchup"),
+                "scheduled_at": u.get("scheduled_at"),
+                "stat": u["stat"],
+                "side": side,
+                "ud_line": u_line,
+                "pinnacle_line": p_line,
+                "pinnacle_over_odds": ref["over_odds"],
+                "pinnacle_under_odds": ref["under_odds"],
+                "pinnacle_p_fair_side": p_ref,
+                "calibrated_p_est": p_cal,
+                "line_gap": round(p_line - u_line if side == "HIGHER" else u_line - p_line, 2),
+            }
+        )
+    edges.sort(key=lambda e: (-float(e["calibrated_p_est"]), -float(e["line_gap"])))
+    return edges
+
+
+def build_zero_overlap_slips(
+    ranked_edges: Sequence[Mapping[str, Any]],
+    slip_sizes: Sequence[int] = (4, 3, 2),
+    *,
+    max_ticket_exposure: int = 1,
+) -> list[dict[str, Any]]:
+    """Allocate top edges greedily into disjoint slips verified by Gate R7."""
+    tickets: list[dict[str, Any]] = []
+    used_counts: dict[str, int] = {}
+    for idx, sz in enumerate(slip_sizes):
+        chosen: list[Mapping[str, Any]] = []
+        for edge in ranked_edges:
+            pn = str(edge.get("player_norm") or normalize_player_name(edge.get("player")))
+            if used_counts.get(pn, 0) >= max_ticket_exposure:
+                continue
+            chosen.append(edge)
+            used_counts[pn] = used_counts.get(pn, 0) + 1
+            if len(chosen) == sz:
+                break
+        if chosen:
+            tickets.append({"ticket_id": f"slip_{idx + 1}", "legs": chosen})
+
+    violations = assert_zero_overlap_tickets(tickets, max_exposure=max_ticket_exposure)
+    if violations:
+        raise RuntimeError(f"Zero-overlap ticket invariant failed: {violations}")
+    return tickets
+
+
+def run_scan(
+    *,
+    sport: str = "both",
+    limit: int = 15,
+    max_ticket_exposure: int = 1,
+    timeout: float = 12.0,
+) -> dict[str, Any]:
+    """Run live Underdog v2 vs Pinnacle Arcadia comparison across selected sports."""
+    sports = ["NFL", "NBA"] if sport.lower() == "both" else [sport.upper()]
+    report: dict[str, Any] = {
+        "schema": "gse_live_sharp_pickem_scan_v1",
+        "generated_at_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "blocked_public_hosts_note": (
+            "PrizePicks/Pick6/DK-Nash skipped when HTTP 403; "
+            "open Underdog v2 + Pinnacle Arcadia used."
+        ),
+        "sports": {},
+    }
+    for sp in sports:
+        ud_status, ud_lines = fetch_underdog_v2_lines(sp, timeout=timeout)
+        pin_status, pin_lines = fetch_pinnacle_arcadia_props(sp, timeout=timeout)
+        edges = (
+            match_sharp_edges(ud_lines, pin_lines)
+            if (ud_status == "OK" and pin_status == "OK")
+            else []
+        )
+        slips = (
+            build_zero_overlap_slips(
+                edges, (4, 3, 2), max_ticket_exposure=max_ticket_exposure
+            )
+            if edges
+            else []
+        )
+        report["sports"][sp] = {
+            "underdog_status": ud_status,
+            "underdog_active_count": len(ud_lines),
+            "pinnacle_status": pin_status,
+            "pinnacle_props_count": len(pin_lines),
+            "matched_edges_count": len(edges),
+            "top_edges": edges[:limit],
+            "zero_overlap_slips": slips,
+        }
+    return report
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """CLI entrypoint for live sharp pick'em scanner."""
+    parser = argparse.ArgumentParser(
+        description="Live Sharp Pick'em Scanner (Underdog v2 vs Pinnacle Arcadia)"
+    )
+    parser.add_argument("--sport", choices=["nfl", "nba", "both"], default="both")
+    parser.add_argument("--limit", type=int, default=15)
+    parser.add_argument("--max-ticket-exposure", type=int, default=1)
+    parser.add_argument("--timeout", type=float, default=12.0)
+    parser.add_argument("--out", type=Path, default=None)
+    args = parser.parse_args(argv)
+
+    rep = run_scan(
+        sport=args.sport,
+        limit=args.limit,
+        max_ticket_exposure=args.max_ticket_exposure,
+        timeout=args.timeout,
+    )
+    txt = json.dumps(rep, indent=2, ensure_ascii=True) + "\n"
+    if args.out is not None:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_bytes(txt.encode("ascii"))
+    for sp, sec in rep["sports"].items():
+        print(
+            f"[{sp}] UD={sec['underdog_status']} ({sec['underdog_active_count']}) | "
+            f"PIN={sec['pinnacle_status']} ({sec['pinnacle_props_count']}) | "
+            f"MATCHED={sec['matched_edges_count']}",
+            flush=True,
+        )
+        for e in sec["top_edges"][:5]:
+            print(
+                f"  {e['player']} ({e['matchup']}) {e['stat']} {e['side']} {e['ud_line']} "
+                f"(Pin {e['pinnacle_line']} {e['pinnacle_over_odds']}/{e['pinnacle_under_odds']}, "
+                f"cal_p={e['calibrated_p_est']})",
+                flush=True,
+            )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

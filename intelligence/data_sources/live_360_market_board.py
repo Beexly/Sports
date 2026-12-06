@@ -405,7 +405,7 @@ def fetch_live_ngs_matchup_profiles(
     con = duckdb.connect()
     aliases_a = ("LA", "LAR") if away.upper() in ("LA", "LAR") else (away.upper(),)
     aliases_h = ("LA", "LAR") if home.upper() in ("LA", "LAR") else (home.upper(),)
-    alias_set = set(all_aliases)
+    alias_set = set(aliases_a + aliases_h)
     raw_rows = con.execute(
         "SELECT gsis_id, full_name, team, position FROM read_parquet(?) WHERE gsis_id IS NOT NULL",
         [roster_parquet.as_posix()],

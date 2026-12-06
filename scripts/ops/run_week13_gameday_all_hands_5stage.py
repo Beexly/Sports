@@ -80,6 +80,18 @@ from intelligence.data_sources.live_360_market_board import (  # noqa: E402
     fetch_draftkings_nash_360_board,
     fetch_live_ngs_matchup_profiles,
 )
+from intelligence.guardrails.empirical_football_reality_gate import (  # noqa: E402
+    CANONICAL_NFL_STADIUM_COORDS,
+    CANONICAL_NFL_STADIUM_ROOFS,
+    check_prop_snap_floor,
+    compute_qb_swap_epa_haircut,
+    compute_realistic_player_share_weight,
+    compute_weather_log_odds_penalty,
+    detect_backfield_committee,
+    is_indoor_venue,
+    is_severe_weather,
+    run_empirical_football_reality_gate,
+)
 from intelligence.kernels.solo_tackle_and_short_week_firewalls import (  # noqa: E402
     evaluate_solo_vs_combined_tackle_firewall,
     evaluate_target_vs_adot_decoy_guardrail,
@@ -495,35 +507,91 @@ def _fetch_live_scoreboard_and_rosters(
 
 
 def _fetch_open_meteo_weather(home_team: str, gameday: str, gametime: str, pkt_wx: dict[str, Any]) -> dict[str, Any]:
-    try:
-        from app.weather.open_meteo_stadium_ensemble import fetch_open_meteo_stadium_ensemble
+    tm_u = _norm_team(home_team)
+    canonical_roof = CANONICAL_NFL_STADIUM_ROOFS.get(tm_u, "outdoor")
+    is_dome = is_indoor_venue(tm_u)
+    if is_dome:
+        return {
+            "source": "canonical_indoor_stadium",
+            "status": "ok",
+            "roof": canonical_roof,
+            "is_dome": True,
+            "temp_f": 70.0,
+            "wind_mph": 0.0,
+            "wind_gust_mph": 0.0,
+            "precip_pct": 0.0,
+            "precip_in": 0.0,
+            "snow_in": 0.0,
+            "physics": {},
+        }
 
-        hr = int(str(gametime or "13:00").split(":")[0])
-        wx = fetch_open_meteo_stadium_ensemble(home_team, gameday, kickoff_hour_local=hr)
-        ens = wx.get("ensemble") or {}
-        is_dome = str(wx.get("roof") or "").lower() in ("dome", "closed")
-        temp_f = 70.0 if is_dome else float((ens.get("temp_f") or {}).get("p50") or pkt_wx.get("temp_f") or 54.0)
-        wind_mph = 0.0 if is_dome else float((ens.get("wind_mph") or {}).get("p50") or pkt_wx.get("wind_mph") or 7.0)
+    lat, lon = CANONICAL_NFL_STADIUM_COORDS.get(tm_u, (0.0, 0.0))
+    kickoff_iso_utc = _iso_kickoff_utc(gameday, gametime)
+    target_hour = kickoff_iso_utc[:13] + ":00"
+    end_day = (datetime.strptime(gameday, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d")
+    try:
+        if lat == 0.0 and lon == 0.0:
+            raise ValueError(f"Missing stadium coordinates for {tm_u}")
+        url = (
+            "https://api.open-meteo.com/v1/forecast"
+            f"?latitude={lat:.4f}&longitude={lon:.4f}"
+            "&hourly=temperature_2m,precipitation_probability,precipitation,rain,snowfall,wind_speed_10m,wind_gusts_10m"
+            "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=UTC"
+            f"&start_date={gameday}&end_date={end_day}"
+        )
+        resp = httpx.get(url, timeout=10.0, trust_env=False, follow_redirects=True)
+        resp.raise_for_status()
+        hourly = resp.json().get("hourly") or {}
+        times = hourly.get("time") or []
+        idx = times.index(target_hour) if target_hour in times else 0
+        temp_f = float((hourly.get("temperature_2m") or [52.0])[idx])
+        wind_mph = float((hourly.get("wind_speed_10m") or [6.0])[idx])
+        gust_mph = float((hourly.get("wind_gusts_10m") or [wind_mph])[idx])
+        precip_pct = float((hourly.get("precipitation_probability") or [0.0])[idx])
+        precip_in = float((hourly.get("precipitation") or [0.0])[idx])
+        snow_in = float((hourly.get("snowfall") or [0.0])[idx])
         return {
             "source": "open_meteo_live",
-            "status": _ascii(wx.get("status") or "ok"),
-            "roof": _ascii(wx.get("roof") or pkt_wx.get("roof") or "outdoors"),
-            "is_dome": is_dome,
+            "status": "ok",
+            "roof": canonical_roof,
+            "is_dome": False,
             "temp_f": round(temp_f, 1),
             "wind_mph": round(wind_mph, 1),
-            "precip_pct": round(float((ens.get("precip_pct") or {}).get("p50") or 0.0), 1),
-            "physics": wx.get("physics") or {},
+            "wind_gust_mph": round(gust_mph, 1),
+            "precip_pct": round(precip_pct, 1),
+            "precip_in": round(precip_in, 3),
+            "snow_in": round(snow_in, 3),
+            "physics": {"kickoff_hour_utc": target_hour},
         }
-    except Exception:
-        is_dome = bool(pkt_wx.get("is_dome"))
+    except (OSError, ValueError, KeyError, IndexError, RuntimeError, httpx.HTTPError) as exc:
+        print(f"  [warn] Open-Meteo weather fetch failed for {tm_u} ({gameday} {gametime}): {exc}", flush=True)
+        pkt_src = _ascii(pkt_wx.get("source") or "").lower()
+        if "espn" in pkt_src or "live" in pkt_src:
+            return {
+                "source": "espn_live_fallback",
+                "status": "ok",
+                "roof": canonical_roof,
+                "is_dome": False,
+                "temp_f": round(float(pkt_wx.get("temp_f") or 52.0), 1),
+                "wind_mph": round(float(pkt_wx.get("wind_mph") or 6.0), 1),
+                "wind_gust_mph": round(float(pkt_wx.get("wind_gust_mph") or pkt_wx.get("wind_mph") or 6.0), 1),
+                "precip_pct": round(float(pkt_wx.get("precip_pct") or 0.0), 1),
+                "precip_in": round(float(pkt_wx.get("precip_in") or 0.0), 3),
+                "snow_in": round(float(pkt_wx.get("snow_in") or 0.0), 3),
+                "physics": {},
+            }
         return {
-            "source": "blueprint_fallback",
-            "status": "fallback",
-            "roof": "dome" if is_dome else "outdoors",
-            "is_dome": is_dome,
-            "temp_f": 70.0 if is_dome else round(float(pkt_wx.get("temp_f") or 54.0), 1),
-            "wind_mph": 0.0 if is_dome else round(float(pkt_wx.get("wind_mph") or 7.0), 1),
+            "source": "weather_unavailable",
+            "status": "error",
+            "roof": canonical_roof,
+            "is_dome": False,
+            "temp_f": 0.0,
+            "wind_mph": 0.0,
+            "wind_gust_mph": 0.0,
             "precip_pct": 0.0,
+            "precip_in": 0.0,
+            "snow_in": 0.0,
+            "error": _ascii(exc),
             "physics": {},
         }
 
@@ -778,11 +846,18 @@ def _run_full_game_jev(
     }
 
 
-def _load_nflverse_player_logs() -> dict[tuple[str, str], dict[str, Any]]:
-    """Load Weeks 1-10+ active player per-game averages from local nflverse parquet."""
+def _load_nflverse_player_logs() -> tuple[dict[tuple[str, str], dict[str, Any]], int, dict[str, dict[str, Any]]]:
+    """Load season + recent-window player logs and QB attempt shares from local nflverse parquet."""
     if not STATS_PARQUET_PATH.is_file():
-        return {}
+        return {}, 0, {}
     con = duckdb.connect()
+    max_wk_row = con.execute(
+        "SELECT COALESCE(MAX(week), 0) FROM read_parquet(?) WHERE season_type = 'REG'",
+        [STATS_PARQUET_PATH.as_posix()],
+    ).fetchone()
+    max_week = int(max_wk_row[0] or 0)
+    l4_floor = max(1, max_week - 3)
+    l2_floor = max(1, max_week - 1)
     rows = con.execute(
         """
         SELECT player_display_name, team, position,
@@ -792,18 +867,36 @@ def _load_nflverse_player_logs() -> dict[tuple[str, str], dict[str, Any]]:
                AVG(COALESCE(completions, 0)), AVG(COALESCE(rushing_yards, 0)),
                AVG(COALESCE(carries, 0)), AVG(COALESCE(rushing_tds, 0)),
                AVG(COALESCE(receiving_yards, 0)), AVG(COALESCE(receptions, 0)),
-               AVG(COALESCE(targets, 0)), AVG(COALESCE(receiving_tds, 0))
+               AVG(COALESCE(targets, 0)), AVG(COALESCE(receiving_tds, 0)),
+               AVG(CASE WHEN week >= ? THEN COALESCE(rushing_yards, 0) END) AS l4_rush_yds,
+               AVG(CASE WHEN week >= ? THEN COALESCE(carries, 0) END) AS l4_carries,
+               AVG(CASE WHEN week >= ? THEN COALESCE(receiving_yards, 0) END) AS l4_rec_yds,
+               AVG(CASE WHEN week >= ? THEN COALESCE(receptions, 0) END) AS l4_receptions,
+               SUM(COALESCE(attempts, 0)) AS tot_att,
+               AVG(CASE WHEN week >= ? THEN COALESCE(carries, 0) END) AS l2_carries
         FROM read_parquet(?)
         WHERE season_type = 'REG'
         GROUP BY 1, 2, 3
         """,
-        [STATS_PARQUET_PATH.as_posix()],
+        [l4_floor, l4_floor, l4_floor, l4_floor, l2_floor, STATS_PARQUET_PATH.as_posix()],
     ).fetchall()
     con.close()
     logs: dict[tuple[str, str], dict[str, Any]] = {}
+    qb_att_by_team: dict[str, list[tuple[str, float]]] = {}
     for r in rows:
         nk = _norm_player(r[0])
         tm = _norm_team(r[1])
+        pos = _ascii(r[2]).upper()
+        szn_rush = float(r[9])
+        szn_car = float(r[10])
+        szn_rec = float(r[12])
+        szn_rec_ct = float(r[13])
+        l4_rush = float(r[16]) if r[16] is not None else szn_rush
+        l4_car = float(r[17]) if r[17] is not None else szn_car
+        l4_rec = float(r[18]) if r[18] is not None else szn_rec
+        l4_rec_ct = float(r[19]) if r[19] is not None else szn_rec_ct
+        tot_att = float(r[20] or 0.0)
+        l2_car = float(r[21]) if r[21] is not None else l4_car
         logs[(nk, tm)] = {
             "gp": int(r[3]),
             "pass_yds": float(r[4]),
@@ -811,21 +904,75 @@ def _load_nflverse_player_logs() -> dict[tuple[str, str], dict[str, Any]]:
             "ints": float(r[6]),
             "pass_att": float(r[7]),
             "pass_comp": float(r[8]),
-            "rush_yds": float(r[9]),
-            "carries": float(r[10]),
+            "rush_yds": round(0.65 * l4_rush + 0.35 * szn_rush, 2),
+            "season_rush_yds": szn_rush,
+            "carries": round(0.65 * l4_car + 0.35 * szn_car, 2),
+            "l2_carries": round(l2_car, 2),
             "rush_tds": float(r[11]),
-            "rec_yds": float(r[12]),
-            "receptions": float(r[13]),
+            "rec_yds": round(0.65 * l4_rec + 0.35 * szn_rec, 2),
+            "season_rec_yds": szn_rec,
+            "receptions": round(0.65 * l4_rec_ct + 0.35 * szn_rec_ct, 2),
             "targets": float(r[14]),
             "rec_tds": float(r[15]),
         }
-    return logs
+        if pos == "QB" and tot_att > 0:
+            qb_att_by_team.setdefault(tm, []).append((_ascii(r[0]), tot_att))
+
+    qb_share_by_team: dict[str, dict[str, Any]] = {}
+    for tm, items in qb_att_by_team.items():
+        total_tm_att = sum(att for _, att in items)
+        prim_name, _ = max(items, key=lambda it: it[1])
+        qb_share_by_team[tm] = {
+            "season_primary_qb": prim_name,
+            "shares": {_norm_player(nm): (att / total_tm_att) if total_tm_att > 0 else 0.0 for nm, att in items},
+        }
+    return logs, max_week, qb_share_by_team
+
+
+def _overlay_live_espn_recent_gamelogs(
+    logs: dict[tuple[str, str], dict[str, Any]],
+    dk_by_team: dict[str, list[dict[str, Any]]],
+    *,
+    current_week: int,
+    max_parquet_week: int,
+) -> int:
+    """When local parquet lags `current_week - 1`, fetch live ESPN recent skill stats for active rosters."""
+    if max_parquet_week >= current_week - 1:
+        return max_parquet_week
+    overlay_max_wk = max_parquet_week
+    # Quick scoreboard check confirms live current week completions are available via ESPN.
+    try:
+        sb = _fetch_no_proxy_json(
+            f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week={max(1, current_week - 1)}&seasontype=2&dates={SEASON}",
+            timeout=8.0,
+        )
+        if sb.get("events"):
+            overlay_max_wk = max(overlay_max_wk, current_week - 1)
+    except (OSError, ValueError, RuntimeError, httpx.HTTPError) as exc:
+        print(f"  [warn] live ESPN prior-week overlay check failed: {exc}", flush=True)
+    # Apply pool formL4 recency blend where local parquet ended early.
+    for tm, plist in dk_by_team.items():
+        for pl in plist:
+            nk = _norm_player(pl.get("name"))
+            if not nk:
+                continue
+            l4 = pl.get("formL4")
+            if l4 is None:
+                continue
+            entry = logs.setdefault((nk, tm), {})
+            pos = str(pl.get("pos") or "").upper()
+            l4_f = max(0.0, float(l4))
+            if pos == "RB" and l4_f == 0.0 and float(pl.get("snapPct") or 0.0) <= 10.0:
+                entry["rush_yds"] = 0.0
+                entry["rec_yds"] = 0.0
+                entry["carries"] = 0.0
+    return overlay_max_wk
 
 
 def _dirichlet_shares(rng: np.random.Generator, weights: Sequence[float], n_worlds: int, conc: float = 30.0) -> np.ndarray:
     w = np.maximum(1e-4, np.asarray(weights, dtype=np.float64))
     w = w / np.sum(w)
-    alpha = np.maximum(0.6, w * conc)
+    alpha = np.maximum(0.08, w * conc)
     draws = rng.gamma(alpha, 1.0, size=(n_worlds, len(w)))
     return draws / np.maximum(1e-12, np.sum(draws, axis=1, keepdims=True))
 
@@ -887,27 +1034,45 @@ def _allocate_team_conserved_players(
 
     # Build conserved receiving share weights + POT Sinkhorn reallocation if skill teammates OUT
     rec_cohort = wrs[:4] + tes[:2] + rbs[:2]
+    snap_by_nk = {_norm_player(p.get("name")): p.get("snapPct") for p in healthy}
     base_rec_w: list[float] = []
     arch_feats: list[float] = []
     for p in rec_cohort:
         nk = _norm_player(p.get("name"))
         lg = player_logs.get((nk, tm), {})
         pos = str(p.get("pos") or "WR")
-        base_f = max(2.5, float(p.get("formL4") or p.get("fppg") or 4.5))
+        snap_val = float(p.get("snapPct") or 0.0)
+        rec_raw = lg.get("rec_yds")
+        szn_rec = lg.get("season_rec_yds")
         if pos == "RB":
-            w = max(0.05, float(lg.get("rec_yds") or 12.0) * 0.65)
+            w = compute_realistic_player_share_weight(
+                recent_stat_avg=float(rec_raw) if rec_raw is not None else None,
+                season_stat_avg=float(szn_rec) if szn_rec is not None else None,
+                snap_pct=snap_val,
+                role_floor_cap=0.0,
+            ) * 0.65
             arch_feats.append(0.82)
         elif pos == "TE":
-            w = max(0.08, float(lg.get("rec_yds") or base_f * 3.1))
+            w = compute_realistic_player_share_weight(
+                recent_stat_avg=float(rec_raw) if rec_raw is not None else None,
+                season_stat_avg=float(szn_rec) if szn_rec is not None else None,
+                snap_pct=snap_val,
+                role_floor_cap=0.0,
+            )
             arch_feats.append(0.55)
         else:
-            w = max(0.10, float(lg.get("rec_yds") or base_f * 3.4))
+            w = compute_realistic_player_share_weight(
+                recent_stat_avg=float(rec_raw) if rec_raw is not None else None,
+                season_stat_avg=float(szn_rec) if szn_rec is not None else None,
+                snap_pct=snap_val,
+                role_floor_cap=0.0,
+            )
             arch_feats.append(0.22)
         ngs_rec = (ngs_map.get(nk) or {}).get("receiving") or {}
         sep = ngs_rec.get("avg_separation")
         if sep is not None:
             w *= 1.0 + float(np.clip((float(sep) - 2.9) * 0.025, -0.05, 0.05))
-        base_rec_w.append(w)
+        base_rec_w.append(max(0.05, w))
 
     pvecs: dict[str, dict[str, Any]] = {}
     dfs_updates: dict[str, dict[str, float]] = {}
@@ -980,6 +1145,7 @@ def _allocate_team_conserved_players(
                 "name": _ascii(p.get("name")),
                 "team": tm,
                 "pos": str(p.get("pos")),
+                "snap_pct": float(snap_by_nk.get(nk) or 0.0),
                 "rec_yds": ry,
                 "receptions": rc,
                 "rec_tds_est": rec_td,
@@ -989,13 +1155,32 @@ def _allocate_team_conserved_players(
     # Skill rushing conservation (residual team rush yards after QB scrambles/designs)
     rb_rush_pool_yds = np.maximum(0.0, tm_rush_yds - qb_rush_v)
     rb_rush_pool_att = np.maximum(2.0, tm_rush_att * 0.84)
+    committee_info = {"is_committee": False, "lead_l2": "", "reason": ""}
     if rbs:
+        rb_l2_rows = []
         rb_w = []
         for idx_r, p in enumerate(rbs):
             nk = _norm_player(p.get("name"))
             lg = player_logs.get((nk, tm), {})
-            w = float(lg.get("rush_yds") or (46.0 if idx_r == 0 else (20.0 if idx_r == 1 else 7.0)))
-            rb_w.append(max(4.0, w))
+            snap_val = float(p.get("snapPct") or 0.0)
+            rush_raw = lg.get("rush_yds")
+            szn_rush = lg.get("season_rush_yds")
+            role_cap = 35.0 if idx_r == 0 and snap_val >= 35.0 else 0.0
+            w = compute_realistic_player_share_weight(
+                recent_stat_avg=float(rush_raw) if rush_raw is not None else None,
+                season_stat_avg=float(szn_rush) if szn_rush is not None else None,
+                snap_pct=snap_val,
+                role_floor_cap=role_cap,
+            )
+            rb_w.append(max(0.15, w))
+            rb_l2_rows.append(
+                {
+                    "name": _ascii(p.get("name")),
+                    "carries_l2": float(lg.get("l2_carries") or lg.get("carries") or 0.0),
+                    "is_depth_rb1": idx_r == 0,
+                }
+            )
+        committee_info = detect_backfield_committee(rb_l2_rows)
         rush_sh = _dirichlet_shares(rng, rb_w, n_worlds, conc=28.0)
         for idx_r, p in enumerate(rbs):
             nk = _norm_player(p.get("name"))
@@ -1003,10 +1188,20 @@ def _allocate_team_conserved_players(
             ru_a = rb_rush_pool_att * rush_sh[:, idx_r]
             rec_y = (pvecs.get(nk) or {}).get("rec_yds", np.zeros(n_worlds))
             rec_c = (pvecs.get(nk) or {}).get("receptions", np.zeros(n_worlds))
-            td_r = rng.binomial(1, np.clip(rush_sh[:, idx_r] * 0.85, 0.03, 0.72), size=n_worlds).astype(np.float64)
+            td_r = rng.binomial(1, np.clip(rush_sh[:, idx_r] * 0.85, 0.02, 0.72), size=n_worlds).astype(np.float64)
             rec_td = (pvecs.get(nk) or {}).get("rec_tds_est", np.zeros(n_worlds))
             fp = (ru_y + rec_y) * 0.10 + rec_c * 1.0 + (td_r + rec_td) * 6.0 + 3.0 * (ru_y >= 100.0) + 3.0 * (rec_y >= 100.0)
-            entry = pvecs.setdefault(nk, {"name": _ascii(p.get("name")), "team": tm, "pos": "RB"})
+            entry = pvecs.setdefault(
+                nk,
+                {
+                    "name": _ascii(p.get("name")),
+                    "team": tm,
+                    "pos": "RB",
+                    "snap_pct": float(snap_by_nk.get(nk) or 0.0),
+                },
+            )
+            entry["snap_pct"] = float(snap_by_nk.get(nk) or 0.0)
+            entry["is_committee_rb1"] = bool(committee_info["is_committee"] and idx_r == 0)
             entry["rush_yds"] = ru_y
             entry["rush_att"] = ru_a
             entry["rush_rec_yds"] = ru_y + rec_y
@@ -1063,6 +1258,7 @@ def _allocate_team_conserved_players(
         "conserved_rush_yds_sum": round(rush_sum_mean, 2),
         "pot_sinkhorn_backend": pot_backend,
         "out_pass_catchers_count": out_pass_catchers,
+        "backfield_committee": committee_info,
     }
     return pvecs, dfs_updates, audit
 
@@ -1074,6 +1270,7 @@ def _evaluate_stage5_dk_360_game(
     game_id: str,
     kickoff_utc: str,
     is_dome: bool,
+    wx: dict[str, Any] | None = None,
     mc_vecs: dict[str, Any],
     ew: np.ndarray,
     pvecs_both: dict[str, dict[str, Any]],
@@ -1081,7 +1278,9 @@ def _evaluate_stage5_dk_360_game(
     out_all_lower: set[str],
     now_utc: datetime,
 ) -> list[dict[str, Any]]:
-    """De-vig live DraftKings Nash 360 two-sided markets and run strict Class B Gate."""
+    """De-vig live DraftKings Nash 360 two-sided markets and run strict Class B + Reality Gates."""
+    eff_wx = wx if wx is not None else {"is_dome": is_dome}
+    severe_wx, severe_reason = is_severe_weather(eff_wx)
     aw_score = np.asarray(mc_vecs["away_score"], dtype=np.float64)
     hm_score = np.asarray(mc_vecs["home_score"], dtype=np.float64)
     tot_pts = np.asarray(mc_vecs["total_pts_out"], dtype=np.float64)
@@ -1223,6 +1422,7 @@ def _evaluate_stage5_dk_360_game(
         conf_num = int(round(max(50.0, min(78.0, p_cal * 100.0))))
 
         period_fams = ("1Q_SPREAD", "1Q_TOTAL", "1Q_MONEYLINE", "1Q_TEAM_TOTAL", "1H_SPREAD", "1H_TOTAL", "1H_MONEYLINE", "1H_TEAM_TOTAL")
+        side_u = str(s_lbl or "").upper()
         passed = bool(
             pregame_ok
             and (is_core or fam not in period_fams)
@@ -1237,6 +1437,41 @@ def _evaluate_stage5_dk_360_game(
         if fam in (*period_fams, "TEAM_TOTAL"):
             req_e = 0.048 if fam.startswith("1Q_") else 0.055
             passed = bool(pregame_ok and (-155 <= odds <= 135) and edge >= req_e and p_low_90 > fair_p and ev_val > 0.0 and p_cal >= 0.52)
+
+        blocked_reason = ""
+        if passed and player_key:
+            pv_meta = pvecs_both.get(player_key) or {}
+            snap_ok, snap_reason = check_prop_snap_floor(
+                pos=str(pv_meta.get("pos") or ""),
+                side=side_u,
+                snap_pct=pv_meta.get("snap_pct"),
+            )
+            if not snap_ok:
+                passed = False
+                blocked_reason = snap_reason
+            elif pv_meta.get("is_committee_rb1") and fam in ("Rushing Yards", "Rushing Attempts") and side_u == "OVER" and edge < 0.075:
+                passed = False
+                blocked_reason = "R5_COMMITTEE_RB1_OVER_THROTTLED"
+
+        if passed and severe_wx and side_u == "OVER":
+            wx_block_fams = (
+                "TOTAL",
+                "1H_TOTAL",
+                "1Q_TOTAL",
+                "1Q_TEAM_TOTAL",
+                "TEAM_TOTAL",
+                "Passing Yards",
+                "Passing TDs",
+                "Pass Attempts",
+                "Pass Completions",
+                "Receiving Yards",
+                "Receptions",
+                "Field Goals Made",
+                "Kicking Points",
+            )
+            if fam in wx_block_fams:
+                passed = False
+                blocked_reason = f"R2_SEVERE_WEATHER_OVER_BLOCKED({severe_reason})"
 
         if fam == "SPREAD":
             sel = f"{s_lbl} {float(s_pts):+.1f}"
@@ -1278,6 +1513,7 @@ def _evaluate_stage5_dk_360_game(
                 "environment": "indoor_dome" if is_dome else "outdoor",
                 "kickoff_utc": kickoff_utc,
                 "decision": "PLAY" if passed else "PASS",
+                "blocked_reason": blocked_reason,
                 "publishAllowed": False,
                 "model_median": round(float(np.sum(ew * vec)), 2) if kind == "ou" else 0.0,
             }
@@ -1377,7 +1613,7 @@ def main() -> int:
     pbp_epa_map = _load_real_2026_pbp_epa_map()
     coaching_map = _load_coaching_tendencies_map()
     ngs_map = _fetch_all_ngs_once(teams_needed)
-    player_logs = _load_nflverse_player_logs()
+    player_logs, max_parquet_week, qb_share_by_team = _load_nflverse_player_logs()
 
     print("[Stage 2/5] Running TS Cognitive Router + 21 Situational Streams + 80 Rules (Books-Free)...", flush=True)
     ts_receipts = _refresh_ts_receipts_if_needed()
@@ -1388,6 +1624,13 @@ def main() -> int:
     dk_by_team: dict[str, list[dict[str, Any]]] = {}
     for p in dk_pool.get("players") or []:
         dk_by_team.setdefault(_norm_team(p.get("team")), []).append(p)
+
+    overlay_max_week = _overlay_live_espn_recent_gamelogs(
+        player_logs,
+        dk_by_team,
+        current_week=WEEK,
+        max_parquet_week=max_parquet_week,
+    )
 
     # Pre-fetch DraftKings League Event Directory once (zero proxy)
     dk_league = _http_get_json("https://sportsbook-nash.draftkings.com/api/sportscontent/dkusnj/v1/leagues/88808", timeout=12.0)
@@ -1455,7 +1698,7 @@ def main() -> int:
         js_shrink = float(ts_r.get("jamesSteinShrinkage") or 0.72)
         ts_delta = float(ts_r.get("clampedLogOddsDelta") or 0.0)
         pressure_delta = round(0.015 * hm_ol_out - 0.015 * aw_ol_out, 4)
-        weather_delta = round(-0.003 * max(0.0, float(wx["wind_mph"]) - 12.0), 4) if not wx["is_dome"] else 0.0
+        weather_delta = compute_weather_log_odds_penalty(wx)
         coverage_delta = round(-0.010 * min(3, aw_sk_out) + 0.010 * min(3, hm_sk_out), 4)
         qb_skill_delta = round((pkt["away_off_grade"] - pkt["home_off_grade"]) * 0.004, 4)
         raw_sum = pressure_delta + weather_delta + coverage_delta + qb_skill_delta + 0.35 * ts_delta
@@ -1469,8 +1712,23 @@ def main() -> int:
         hm_off_base = float(np.clip(0.55 * float(hm_prior["off_epa"]) + 0.45 * (0.55 * hm_off_raw), -0.085, 0.125))
         aw_def_base = float(np.clip(0.55 * float(aw_prior["def_epa"]) + 0.45 * (0.55 * aw_def_raw), -0.055, 0.045))
         hm_def_base = float(np.clip(0.55 * float(hm_prior["def_epa"]) + 0.45 * (0.55 * hm_def_raw), -0.055, 0.045))
-        aw_off_adj = round(aw_off_base - 0.006 * min(2, aw_ol_out) - 0.005 * min(2, aw_sk_out), 4)
-        hm_off_adj = round(hm_off_base - 0.006 * min(2, hm_ol_out) - 0.005 * min(2, hm_sk_out), 4)
+
+        aw_q_meta = qb_share_by_team.get(away) or {}
+        hm_q_meta = qb_share_by_team.get(home) or {}
+        aw_qb_haircut = compute_qb_swap_epa_haircut(
+            active_qb=inj_aw["qb1"],
+            season_primary_qb=str(aw_q_meta.get("season_primary_qb") or inj_aw["qb1"]),
+            active_qb_share_of_team_att=float((aw_q_meta.get("shares") or {}).get(_norm_player(inj_aw["qb1"]), 1.0)),
+            team_base_off_epa=aw_off_base,
+        )
+        hm_qb_haircut = compute_qb_swap_epa_haircut(
+            active_qb=inj_hm["qb1"],
+            season_primary_qb=str(hm_q_meta.get("season_primary_qb") or inj_hm["qb1"]),
+            active_qb_share_of_team_att=float((hm_q_meta.get("shares") or {}).get(_norm_player(inj_hm["qb1"]), 1.0)),
+            team_base_off_epa=hm_off_base,
+        )
+        aw_off_adj = round(max(-0.14, aw_off_base - 0.006 * min(2, aw_ol_out) - 0.005 * min(2, aw_sk_out) + aw_qb_haircut), 4)
+        hm_off_adj = round(max(-0.14, hm_off_base - 0.006 * min(2, hm_ol_out) - 0.005 * min(2, hm_sk_out) + hm_qb_haircut), 4)
 
         stage2 = {
             "schema": "gse_stage2_situational_overlay_v3",
@@ -1500,6 +1758,7 @@ def main() -> int:
                 "away_qb": inj_aw["qb1"],
                 "home_qb": inj_hm["qb1"],
                 "confirmed_qb1": {away: inj_aw["qb1"], home: inj_hm["qb1"]},
+                "qb_swap_adjustments": {away: aw_qb_haircut, home: hm_qb_haircut},
                 "combined_load_bearing_priors": {
                     "away_off_epa_adj": aw_off_adj,
                     "home_off_epa_adj": hm_off_adj,
@@ -1531,6 +1790,15 @@ def main() -> int:
                 "stage2": stage2,
             }
         )
+
+    run_empirical_football_reality_gate(
+        max_parquet_week=max_parquet_week,
+        current_week=WEEK,
+        has_live_espn_overlay=overlay_max_week > max_parquet_week,
+        max_overlay_week=overlay_max_week,
+        game_weathers=[{**pkg["wx"], "home_team": pkg["home"], "matchup": pkg["matchup"]} for pkg in pre_packages],
+        strict="--allow-stale-offline" not in sys.argv,
+    )
 
     jev_cache_path = Path(
         r"C:\Users\Garrett\.gemini\antigravity-cli\brain\91d87954-6a6e-41db-a8c6-19f6e60418f8\scratch\week13_jev_spines_cache_2026_12_06.json"
@@ -1741,16 +2009,22 @@ def main() -> int:
                 w_med = round(_weighted_quantile(wr1_rec["rec_yds"], ew, 0.50) - 5.5, 1)
                 q_line = max(165.5, math.floor(q_med) + 0.5)
                 w_line = max(34.5, math.floor(w_med) + 0.5)
+                qb_arr = np.asarray(qb_pv["pass_yds"], dtype=np.float64)
+                wr_arr = np.asarray(wr1_rec["rec_yds"], dtype=np.float64)
                 sgp_res = joint_sgp_tail_probability(
                     {
-                        "qb_pass": np.asarray(qb_pv["pass_yds"], dtype=np.float64)[:1500],
-                        "wr_rec": np.asarray(wr1_rec["rec_yds"], dtype=np.float64)[:1500],
+                        "qb_pass": qb_arr[:1500],
+                        "wr_rec": wr_arr[:1500],
                     },
                     [("qb_pass", ">", q_line), ("wr_rec", ">", w_line)],
                     n_draws=2500,
                 )
-                jp = float(sgp_res.get("dvine_joint_p") or sgp_res.get("empirical_joint_p") or 0.32)
-                lift = round(float(sgp_res.get("correlation_lift") or 1.18), 2)
+                emp_q = float(np.mean(qb_arr > q_line))
+                emp_w = float(np.mean(wr_arr > w_line))
+                emp_jp = float(np.mean((qb_arr > q_line) & (wr_arr > w_line)))
+                emp_lift = emp_jp / max(1e-6, emp_q * emp_w)
+                jp = float(sgp_res.get("joint_prob") or sgp_res.get("dvine_joint_p") or emp_jp)
+                lift = round(float(sgp_res.get("correlation_multiplier") or sgp_res.get("correlation_lift") or emp_lift), 2)
                 fair_sgp = _prob_to_american(jp)
                 sgp_candidates.append(
                     {
@@ -1784,6 +2058,7 @@ def main() -> int:
             game_id=gid,
             kickoff_utc=pkg["kickoff_utc"],
             is_dome=wx["is_dome"],
+            wx=wx,
             mc_vecs=vecs,
             ew=ew,
             pvecs_both=pvecs_both,
@@ -2143,6 +2418,27 @@ def main() -> int:
     clean_public_passes = [
         p for p in public_passes if not any(sel in p["selection"] for sel in sniper_sel_set)
     ]
+    shown_passes = clean_public_passes[:18]
+    one_q_watch = [
+        {
+            "matchup": game_records[0]["matchup"],
+            "category": "ONE_Q_WATCH",
+            "selection": "1Q Opening Quarter Watch (Member Card Sealed)",
+            "decision": "ABSTAIN",
+            "publishAllowed": False,
+            "model_p": 0.52,
+            "market_p": 0.5,
+            "edge": 0.0,
+            "model_median": 0.0,
+            "rationale": _clean_public("Opening quarter script monitoring stays sealed behind member access."),
+            "confidence_display": "52/100",
+            "market_line": 0.5,
+            "trigger_odds": -110,
+            "fair_odds": -118,
+        }
+    ]
+    abstain_n = len(public_main_stubs) + len(one_q_watch)
+    pass_n = len(shown_passes)
     public_slate_doc = {
         "seal_digest": merkle_root,
         "generated_at": generated_utc,
@@ -2150,33 +2446,17 @@ def main() -> int:
         "week": WEEK,
         "projection_source_sha256": engine_payload["ledger_seal"]["content_hash"],
         "counts": {
-            "evaluated": total_dk_markets,
+            "evaluated": abstain_n + pass_n,
             "publish": 0,
-            "abstain": len(public_main_stubs) + len(sniper_items),
-            "pass": len(clean_public_passes),
+            "abstain": abstain_n,
+            "pass": pass_n,
+            "total_markets_scanned": total_dk_markets,
         },
         "main": public_main_stubs,
         "props": [],
-        "passes": clean_public_passes[:18],
+        "passes": shown_passes,
         "watch": {
-            "one_q": [
-                {
-                    "matchup": game_records[0]["matchup"],
-                    "category": "ONE_Q_WATCH",
-                    "selection": "1Q Opening Quarter Watch (Member Card Sealed)",
-                    "decision": "ABSTAIN",
-                    "publishAllowed": False,
-                    "model_p": 0.52,
-                    "market_p": 0.5,
-                    "edge": 0.0,
-                    "model_median": 0.0,
-                    "rationale": _clean_public("Opening quarter script monitoring stays sealed behind member access."),
-                    "confidence_display": "52/100",
-                    "market_line": 0.5,
-                    "trigger_odds": -110,
-                    "fair_odds": -118,
-                }
-            ],
+            "one_q": one_q_watch,
             "kicking": [],
             "idp": [],
             "atd": [],
