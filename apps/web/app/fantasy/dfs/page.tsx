@@ -15,16 +15,16 @@ import {
 } from "@/lib/fantasy/dfs-preview";
 import { NflAnalyticsTabs } from "@/components/nfl/nfl-analytics-tabs";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
-import { LIVE_PACKAGE_CATALOG, getPackageBySlug } from "@/lib/packages/catalog";
-import { applyStorefrontPackCopy } from "@/lib/packages/slate-aware-copy";
+import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
+import { membershipCheckoutAvailability } from "@/lib/packages/two-door-offers";
+import { FREE_WAR_ROOM_WHOP_URL } from "@/lib/conversion/week12-primetime-config";
+import { MembershipPlans } from "@/app/packages/_components/two-door-checkout";
 import {
   formatWindowSlotLabel,
   getActiveUpcomingWriteups,
-  getRedactedTeasersForWindowSlot,
   sanitizePlainFootballText,
 } from "@/lib/writeups/coach-writeup-engine";
 import { upcomingOnly } from "@/components/packages/storefront-order";
-import { PaywallRevealCard } from "@/components/packages/paywall-reveal-card";
 
 export const dynamic = "force-dynamic";
 
@@ -45,9 +45,13 @@ export const metadata: Metadata = {
 };
 
 export default async function DfsSuitePage() {
-  const viewer = await getViewerEntitlements().catch(() => ({
-    canUseFantasyFull: false,
-  }));
+  const [viewer, gate] = await Promise.all([
+    getViewerEntitlements().catch(() => ({
+      canUseFantasyFull: false,
+    })),
+    getStage5GateStatus(),
+  ]);
+  const membershipAvailability = membershipCheckoutAvailability();
 
   const week = activeDkPoolData.week ?? 13;
   const season = activeDkPoolData.season ?? 2026;
@@ -87,20 +91,6 @@ export default async function DfsSuitePage() {
   const upcomingPreviews = upcomingOnly(getActiveUpcomingWriteups()).filter(
     (w) => w.windowSlot !== "TNF" && !/^\s*JAX\s*@\s*BAL\s*$/i.test(w.matchup),
   );
-
-  const dfsPackage =
-    applyStorefrontPackCopy([
-      getPackageBySlug("week8-all-access") ?? LIVE_PACKAGE_CATALOG[4]!,
-    ])[0]!;
-  const standaloneDfsPackage = applyStorefrontPackCopy([
-    LIVE_PACKAGE_CATALOG.find((p) => p.slug === "redzone-dfs-pro-pack") ??
-      getPackageBySlug("sgp-correlation-basket") ??
-      LIVE_PACKAGE_CATALOG[2]!,
-  ])[0]!;
-  const expandedSunMonDfsPackageRaw = getPackageBySlug("week8-sun-mon-dfs-expanded-pack");
-  const expandedSunMonDfsPackage = expandedSunMonDfsPackageRaw
-    ? applyStorefrontPackCopy([expandedSunMonDfsPackageRaw])[0]!
-    : null;
 
   return (
     <FantasyShell
@@ -286,39 +276,39 @@ export default async function DfsSuitePage() {
         </div>
       </section>
 
-      {/* -- SECTION 3: IN-PLACE PAYWALL REVEAL CARDS FOR DFS & ALL-ACCESS PACKS -- */}
-      <section className="mb-8">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      {/* -- SECTION 3: LIVE WHOP MEMBERSHIPS FOR DFS WORKBENCH & LINEUP CORES -- */}
+      <section className="mb-8 rounded-xl border border-mineral bg-eclipse p-6 sm:p-8">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-plasma">
-              Instant On-Screen Unlock | Cash Cores, Showdown Captains &amp; Tournament Stacks
+            <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.16em] text-plasma">
+              Instant Whop Checkout | Full 19-Slate DraftKings Workbench &amp; Lineup Cores
             </p>
             <h2 className="mt-1 font-display text-2xl font-semibold text-ion-white">
               Unlock Full DFS Lineup Cores &amp; Official Game Picks
             </h2>
           </div>
-          <Link href="/packages" className="font-mono text-xs text-orbital-cyan underline">
+          <Link href="/packages" className="font-mono text-xs text-signal-soft underline">
             View All Football Packs -&gt;
           </Link>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          <PaywallRevealCard
-            pkg={dfsPackage}
-            teasers={getRedactedTeasersForWindowSlot(dfsPackage.windowSlot)}
-          />
-          <PaywallRevealCard
-            pkg={standaloneDfsPackage}
-            teasers={getRedactedTeasersForWindowSlot(standaloneDfsPackage.windowSlot)}
-          />
-          {expandedSunMonDfsPackage && (
-            <div className="lg:col-span-2">
-              <PaywallRevealCard
-                pkg={expandedSunMonDfsPackage}
-                teasers={getRedactedTeasersForWindowSlot(expandedSunMonDfsPackage.windowSlot)}
-              />
-            </div>
-          )}
+        <MembershipPlans gate={gate} availability={membershipAvailability} />
+
+        <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-mineral pt-4">
+          <a
+            href={FREE_WAR_ROOM_WHOP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-mineral bg-obsidian px-4 py-2.5 text-sm font-semibold text-ion-white transition hover:border-caution hover:text-caution"
+          >
+            Join $0 Free Whop War Room -&gt;
+          </a>
+          <Link
+            href="/auth/signin?callbackUrl=/fantasy/dfs"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-mineral bg-obsidian px-4 py-2.5 text-sm font-semibold text-ion-1 transition hover:border-ion-white hover:text-ion-white"
+          >
+            Already a Pro/Elite member? Sign in -&gt;
+          </Link>
         </div>
       </section>
     </FantasyShell>

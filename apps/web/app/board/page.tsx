@@ -48,7 +48,41 @@ export default async function BoardPage(): Promise<JSX.Element> {
           <DoctrineBoardView board={board} />
         </div>
 
-        <section className="mt-10 flex flex-wrap gap-3">
+        <section className="mt-10 rounded-xl border border-mineral bg-eclipse p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="max-w-xl">
+              <p className="font-mono text-[13px] font-semibold text-caution">
+                Week 13 Live Tools &amp; Automatic Drops Open
+              </p>
+              <p className="mt-1 text-sm text-ion-1">
+                Start Pro for instant PrizePicks &amp; Underdog price gaps plus Week 13 DraftKings DFS
+                while upcoming NFL plays clear pre-kickoff checks.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-plasma px-5 py-3 text-sm font-semibold text-plasma-ink transition hover:bg-plasma-glow"
+              >
+                Start Pro Founding ($39/mo) -&gt;
+              </a>
+              <Link
+                href="/ev"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-mineral bg-obsidian px-5 py-3 text-sm font-semibold text-ion-white transition hover:border-signal"
+              >
+                Open Live Price Gaps (/ev)
+              </Link>
+              <Link
+                href="/fantasy/dfs"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-mineral bg-obsidian px-5 py-3 text-sm font-semibold text-ion-1 transition hover:border-ion-white hover:text-ion-white"
+              >
+                DraftKings Week 13 DFS
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-8 flex flex-wrap gap-3">
           <Link href="/picks" className="btn btn-primary">
             Official picks
           </Link>

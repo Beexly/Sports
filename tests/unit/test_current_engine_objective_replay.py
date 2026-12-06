@@ -131,6 +131,14 @@ def test_production_run_chronological_replay_is_strictly_outcome_invariant() -> 
         {k: row[k] for k in decision_keys} for row in flipped_rows
     ]
 
+    # Stage-5 weekly card selector is strictly pre-kickoff & outcome-invariant
+    stripped_orig = [mod._strip_for_stage5_selection(r) for r in orig_rows]
+    assert mod.select_stage5_weekly_card(stripped_orig) == mod.select_stage5_weekly_card(
+        [mod._strip_for_stage5_selection(r) for r in flipped_rows]
+    )
+    with pytest.raises(ValueError, match="never receive realized outcome"):
+        mod.select_stage5_weekly_card(orig_rows)
+
 
 def test_pre_kickoff_gates_security_bounds_and_deduplication(tmp_path: Path) -> None:
     """Enforce PASS, hold, quarantined markets, numeric & implied odds bounds, and safe cache paths."""
@@ -177,6 +185,20 @@ def test_pre_kickoff_gates_security_bounds_and_deduplication(tmp_path: Path) -> 
     d_long = mod.evaluate_play_under_current_process(mod._strip_outcome_fields(p_long), cal)
     assert d_long["would_pick"] is False
     assert d_long["reject_reason"] == "outside_odds_bounds"
+
+    # Sub-50% calibrated confidence is rejected strictly pre-kickoff
+    p_underdog = _make_pick(
+        key="p_underdog",
+        week=11,
+        market_family="moneyline",
+        odds=160,
+        raw_model_prob=0.52,
+        market_fair_prob=0.3846,
+        raw_edge=0.1354,
+    )
+    d_underdog = mod.evaluate_play_under_current_process(mod._strip_outcome_fields(p_underdog), cal)
+    assert d_underdog["would_pick"] is False
+    assert str(d_underdog["reject_reason"]).startswith("below_min_calibrated_confidence:")
 
     # Safe cache path traversal check
     with pytest.raises(ValueError, match="Unsafe ESPN cache tag"):
@@ -231,6 +253,10 @@ def test_committed_showcase_artifacts_byte_parity_separation_and_hygiene() -> No
     assert oos["nfl_props"]["wins"] is None
     assert oos["cfb_games"]["wins"] is None
     assert oos["nfl_games"]["wins"] == 74
+    assert oos["nhl_games"]["evaluated"] == 2809
+    assert oos["nfl_10season_top_conviction"]["top_5pct_accuracy_pct"] == 84.2
+    assert oos["nfl_hurdle_props"]["evaluated_legs"] == 21902
+    assert oos["total_oos_evaluations"] > 1_000_000
 
     # Paper-card quoted-odds isolation
     ms = payload["multisport_paper_cards"]
@@ -240,6 +266,8 @@ def test_committed_showcase_artifacts_byte_parity_separation_and_hygiene() -> No
     rc = payload["replay_comparison"]
     after_all = rc["after_current_process_all"]
     tiers = rc["by_calibrated_tier"]
+    assert all(t["tier"] != "Underdog (<50)" for t in tiers)
+    assert int(rc["after_current_process_stage5_card"]["total"]) > 0
     assert sum(int(t["total"]) for t in tiers) == int(after_all["total"])
     assert (
         int(rc["after_current_process_core_games"]["total"])

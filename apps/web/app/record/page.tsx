@@ -76,7 +76,7 @@ export default function RecordPage(): JSX.Element {
         >
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <p className="font-mono text-[13px] uppercase tracking-[0.14em] text-verify">
-              Active Release Baseline · Week 12 Sunday Slate Closed · MNF Final{" "}
+              Active Release Baseline · Week 13 Active · Prior Close:{" "}
               {WEEK12_MNF_FINAL_SCORELINE}
             </p>
             <span className="rounded border border-verify/40 bg-verify/10 px-3 py-1 font-mono text-[13px] font-semibold text-verify">
@@ -162,11 +162,11 @@ export default function RecordPage(): JSX.Element {
           </details>
         </section>
 
+        {/* Zone 1B: Non-Live Current-Engine Pre-Kickoff Replay & Multi-Sport Proof */}
+        <CurrentEngineWalkForwardShowcase />
+
         {/* Zone 2: Deepened 200-Bet Law & Settled Breakdown */}
         <CalibrationProgressCard ledger={ledger} />
-
-        {/* Zone 2B: Non-Live Current-Engine Pre-Kickoff Replay & Multi-Sport Proof */}
-        <CurrentEngineWalkForwardShowcase />
 
         {/* Zone 3: Three Separate Ledgers (Plain-English Main Cards + Collapsed Technical Proof) */}
         <ThreeLedgerEpochPanel epochs={threeLedgerEpochs} />

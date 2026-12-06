@@ -134,14 +134,18 @@ function isCheckoutRateLimited(ip: string, now = Date.now()): boolean {
 const SINGLE_SLATE_SLUG_ALIASES: Record<string, string> = {
   "tonight-nfl-primetime-card": "primetime-showdown-pack",
   "nfl-thanksgiving-week12": "thanksgiving-5game-pack",
+  "sunday-standard": "sunday-full-slate-pack",
+  "sunday-credit-back": "sunday-full-slate-pack",
 };
 
 const MEMBERSHIP_SLUG_ALIAS_PLAN: Record<string, MembershipPlanId> = {
   "gse-pro": "founding-monthly",
   "gse-pro-founding": "founding-monthly",
+  "gse-pro-monthly": "founding-monthly",
   "pro": "founding-monthly",
   "pro-monthly": "founding-monthly",
   "gse-elite": "standard-monthly",
+  "gse-elite-monthly": "standard-monthly",
   "elite": "standard-monthly",
   "elite-monthly": "standard-monthly",
   "gse-pro-rest-of-season": "rest-of-season",
@@ -186,7 +190,8 @@ export async function GET(req: Request) {
   // Legacy Stripe session creation MUST use POST, never GET (CF-32).
   const packageSlug = searchParams.get("packageSlug") || searchParams.get("package") || searchParams.get("slug") || "";
   const normalizedSlug = packageSlug.trim().toLowerCase();
-  const creditBack = searchParams.get("creditBack") === "true" || searchParams.get("creditBack") === "1";
+  const rawCreditBack = searchParams.get("creditBack") === "true" || searchParams.get("creditBack") === "1";
+  const creditBack = rawCreditBack || normalizedSlug === "sunday-credit-back";
   const rawPlan = searchParams.get("plan") || searchParams.get("planId") || undefined;
   const plan = rawPlan && rawPlan.trim() ? rawPlan.trim() : undefined;
   const origin = resolveSafeOrigin(req);

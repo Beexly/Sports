@@ -12,8 +12,11 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
   const before = rc.before_legacy_unfiltered;
   const after = rc.after_current_process_all;
   const core = rc.after_current_process_core_games;
+  const gameAndHalf = rc.after_current_process_game_and_half_lines;
+  const stage5 = rc.after_current_process_stage5_card;
   const props = rc.after_current_process_props;
   const oos = s.oos_benchmarks;
+  const topConv = oos.nfl_10season_top_conviction;
   const gateAudit = oos.legacy_release_gate_audit;
 
   const weekEntries = Object.entries(rc.by_week).sort(
@@ -27,7 +30,7 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
     {
       sport: oos.nfl_games.sport,
       title: "NFL Full-Game Sides",
-      scope: "Weeks 4-11 replay",
+      scope: "Weeks 4-11 tested",
       primaryStat: formatReplayRate(oos.nfl_games.accuracy_pct),
       line1: `${oos.nfl_games.wins}-${oos.nfl_games.losses} across ${oos.nfl_games.evaluated.toLocaleString("en-US")} games`,
       line2: `Avg probability gap ${oos.nfl_games.calibration_error_pct.toFixed(1)}%`,
@@ -37,8 +40,8 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
       title: "NFL Player Props",
       scope: "9 prop markets",
       primaryStat: formatReplayRate(oos.nfl_props.accuracy_pct),
-      line1: `${oos.nfl_props.evaluated.toLocaleString("en-US")} props across 9 markets`,
-      line2: `Avg probability gap ${oos.nfl_props.calibration_error_pct.toFixed(1)}%`,
+      line1: `${oos.nfl_props.evaluated.toLocaleString("en-US")} props · ${oos.nfl_props.calibration_error_pct.toFixed(1)}% gap`,
+      line2: `${oos.nfl_hurdle_props.evaluated_legs.toLocaleString("en-US")} multi-season legs · ${oos.nfl_hurdle_props.calibration_error_pct.toFixed(2)}% gap`,
     },
     {
       sport: oos.cfb_games.sport,
@@ -56,6 +59,14 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
       line1: `${oos.nba_games_and_props.evaluated_games.toLocaleString("en-US")} games (${oos.nba_games_and_props.game_calibration_error_pct.toFixed(2)}% gap)`,
       line2: `${formatReplayRate(oos.nba_games_and_props.prop_accuracy_pct)} · ${oos.nba_games_and_props.evaluated_props.toLocaleString("en-US")} props (${oos.nba_games_and_props.prop_calibration_error_pct.toFixed(2)}%)`,
     },
+    {
+      sport: oos.nhl_games.sport,
+      title: "NHL Full-Game Sides",
+      scope: "Multi-season",
+      primaryStat: formatReplayRate(oos.nhl_games.winner_accuracy_pct),
+      line1: `${oos.nhl_games.evaluated.toLocaleString("en-US")} tested games (${formatReplayRate(oos.nhl_games.accuracy_pct)} priced)`,
+      line2: `Avg probability gap ${oos.nhl_games.calibration_error_pct.toFixed(2)}%`,
+    },
   ];
 
   return (
@@ -64,12 +75,13 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
       data-testid="current-engine-walkforward-showcase"
       aria-labelledby="current-engine-showcase-heading"
     >
-      {/* Header + Honest Scope Tag (strictly caution/signal FIELD palette so Live verify mint stays separate) */}
+      {/* Header + Honest Scope Tag (caution/signal FIELD palette so Live verify mint stays separate) */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="inline-flex items-center rounded-full border border-caution/45 bg-caution/10 px-3.5 py-1 font-mono text-[13px] font-semibold text-caution">
           Non-Live Pre-Kickoff Replay
         </span>
         <span className="font-mono text-[13px] tabular-nums text-ion-1">
+          {oos.total_oos_evaluations.toLocaleString("en-US")}+ walk-forward evaluations ·{" "}
           {s.recovery_summary.deduplicated_recovered_total.toLocaleString("en-US")} recovered plays audited
         </span>
       </div>
@@ -84,9 +96,68 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
         {s.disclosure_banner}
       </p>
 
-      {/* Zone A: 4-Sport Untested Replay Proof Strip */}
+      {/* Lead Selective Edge Row */}
+      <div className="mt-6 grid gap-4 lg:grid-cols-3" data-testid="selective-proof-lead-row">
+        <div className="rounded-xl border border-signal/45 bg-titanium/75 p-5">
+          <div className="text-[13px] font-semibold text-signal-soft">
+            Core game lines (spreads, totals &amp; moneylines)
+          </div>
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-display text-3xl tabular-nums text-signal-soft">{core.wlp}</span>
+            <span className="font-mono text-base font-semibold tabular-nums text-signal-soft">
+              {formatReplayRate(core.hit_rate_pct)}
+            </span>
+            <span className="font-mono text-sm tabular-nums text-ion-1">
+              {formatSignedUnits(core.flat_1u_units)} flat
+            </span>
+          </div>
+          <p className="mt-2 text-[13px] leading-relaxed text-ion-1">
+            {core.total.toLocaleString("en-US")} pre-kickoff core releases after screening out 1Q
+            clutter and sub-50% longshots.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-signal/45 bg-titanium/75 p-5">
+          <div className="text-[13px] font-semibold text-signal-soft">
+            Stage-5 weekly cap (max 8/wk, 1/game)
+          </div>
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-display text-3xl tabular-nums text-signal-soft">{stage5.wlp}</span>
+            <span className="font-mono text-base font-semibold tabular-nums text-signal-soft">
+              {formatReplayRate(stage5.hit_rate_pct)}
+            </span>
+            <span className="font-mono text-sm tabular-nums text-ion-1">
+              {formatSignedUnits(stage5.flat_1u_units)} ({formatSignedUnits(stage5.scaled_units)} sized)
+            </span>
+          </div>
+          <p className="mt-2 text-[13px] leading-relaxed text-ion-1">
+            Top {stage5.total.toLocaleString("en-US")} pre-kickoff edges under our live weekly card
+            limit, prioritizing core game spots first.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-caution/45 bg-titanium/75 p-5">
+          <div className="text-[13px] font-semibold text-caution">
+            NFL 10-season top 5% conviction
+          </div>
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-display text-3xl tabular-nums text-caution">
+              {formatReplayRate(topConv.top_5pct_accuracy_pct)}
+            </span>
+            <span className="font-mono text-sm font-semibold tabular-nums text-ion-white">
+              top {topConv.top_5pct_evaluated} of {topConv.evaluated_games.toLocaleString("en-US")} games
+            </span>
+          </div>
+          <p className="mt-2 text-[13px] leading-relaxed text-ion-1">
+            Strictly out-of-sample NFL accuracy across {topConv.seasons_span.replace("_", " ")} with
+            zero sportsbook market lines used as inputs.
+          </p>
+        </div>
+      </div>
+
+      {/* Zone A: 5-Sport Walk-Forward Proof Strip */}
       <div
-        className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5"
         data-testid="multisport-oos-proof-strip"
       >
         {sportProofCards.map((card) => (
@@ -160,23 +231,26 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
         </div>
       </div>
 
-      {/* Core Game Lines vs Approved Player Props */}
+      {/* Game/Half Lines vs Approved Player Props */}
       <div className="mt-4 grid gap-4 sm:grid-cols-2" data-testid="replay-core-vs-props-grid">
         <div className="rounded-xl border border-mineral bg-titanium/55 p-5">
           <div className="text-[13px] font-semibold text-ion-1">
-            Core game lines (spreads, totals &amp; moneylines)
+            Game, first-half &amp; team total lines
           </div>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span className="font-display text-2xl tabular-nums text-signal-soft">{core.wlp}</span>
+            <span className="font-display text-2xl tabular-nums text-signal-soft">
+              {gameAndHalf.wlp}
+            </span>
             <span className="font-mono text-sm font-semibold tabular-nums text-signal-soft">
-              {formatReplayRate(core.hit_rate_pct)}
+              {formatReplayRate(gameAndHalf.hit_rate_pct)}
             </span>
             <span className="font-mono text-sm tabular-nums text-ion-1">
-              {formatSignedUnits(core.flat_1u_units)}
+              {formatSignedUnits(gameAndHalf.flat_1u_units)}
             </span>
           </div>
           <p className="mt-1.5 text-[13px] text-ion-2">
-            {core.total.toLocaleString("en-US")} core game releases after removing 1Q/longshot clutter.
+            {gameAndHalf.total.toLocaleString("en-US")} core spreads, totals, moneylines, 1H, and team
+            totals (core full-game lines alone: {core.wlp} at {formatReplayRate(core.hit_rate_pct)}).
           </p>
         </div>
 
@@ -194,7 +268,8 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
             </span>
           </div>
           <p className="mt-1.5 text-[13px] text-ion-2">
-            {props.total.toLocaleString("en-US")} approved player props, 1H, and team lines filtered by price bounds, exclusions, and recorded snap checks.
+            {props.total.toLocaleString("en-US")} approved player props, 1H, and team lines filtered
+            by price bounds, exclusions, 50/100 floor, and recorded snap checks.
           </p>
         </div>
       </div>
@@ -248,6 +323,47 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
               </div>
             );
           })}
+        </div>
+      </div>
+
+      {/* Direct Pay & Play Week 13 Action Band */}
+      <div
+        className="mt-8 rounded-xl border border-mineral bg-obsidian/70 p-5 sm:p-6"
+        data-testid="showcase-pay-and-play-cta"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="max-w-xl">
+            <div className="font-mono text-[13px] font-semibold text-caution">
+              Week 13 Live Now · Immediate Tool Access
+            </div>
+            <p className="mt-1 text-sm leading-relaxed text-ion-1">
+              Get immediate access to Live Price Gaps (/ev), all 19 DraftKings Week 13 DFS slates,
+              and automatic Week 13 drops. Use code <strong className="text-ion-white">SHARP20</strong>{" "}
+              for 20% off your first payment.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-plasma px-5 py-3 text-sm font-semibold text-plasma-ink transition hover:bg-plasma-glow"
+            >
+              Start GSE Pro Founding ($39/mo) -&gt;
+            </a>
+            <a
+              href="/api/packages/checkout?packageSlug=season-membership&plan=rest-of-season"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-mineral bg-eclipse px-5 py-3 text-sm font-semibold text-ion-white transition hover:border-signal"
+            >
+              $149 Rest-of-Season + Playoffs -&gt;
+            </a>
+            <a
+              href="https://whop.com/checkout/plan_vrJX4trKVp9Qs"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-mineral bg-obsidian px-5 py-3 text-sm font-semibold text-ion-1 transition hover:border-caution hover:text-caution"
+            >
+              $0 Free War Room -&gt;
+            </a>
+          </div>
         </div>
       </div>
 

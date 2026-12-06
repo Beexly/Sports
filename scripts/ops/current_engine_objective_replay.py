@@ -92,7 +92,9 @@ MAX_AMERICAN_ODDS = 260
 MIN_CORE_EDGE = 0.025
 MIN_VOLATILE_PROP_EDGE = 0.060
 PRIOR_SHRINKAGE_WEIGHT = 0.55
+MIN_CALIBRATED_CONFIDENCE = 50.0
 MAX_UNPROVEN_CONFIDENCE = 79.0
+GAME_AND_HALF_MARKETS = CORE_GAME_MARKETS | {"period_1h", "team_total"}
 
 
 def _resolve_market_family(raw_mkt: str, selection: str = "") -> str:
@@ -1719,7 +1721,11 @@ def evaluate_play_under_current_process(
     if reject_reason is None:
         if cal_edge is None or cal_conf is None:
             raise RuntimeError("Calibrated probability calculation unexpectedly omitted edge/confidence")
-        if cal_edge < min_edge:
+        if cal_conf < MIN_CALIBRATED_CONFIDENCE:
+            reject_reason = (
+                f"below_min_calibrated_confidence:{cal_conf:.1f}<{MIN_CALIBRATED_CONFIDENCE:.1f}"
+            )
+        elif cal_edge < min_edge:
             reject_reason = f"insufficient_calibrated_edge:{cal_edge:.4f}<{min_edge:.4f}"
         elif mkt_fam in VOLATILE_PROP_MARKETS:
             w_prior, n_prior = prefit_calibrator.get("prior_market_counts", {}).get(mkt_fam, (0, 0))
@@ -1761,6 +1767,63 @@ def _strip_outcome_fields(pick: CanonicalPick) -> dict[str, Any]:
         "market_fair_prob": pick.market_fair_prob,
         "raw_edge": pick.raw_edge,
     }
+
+
+def _strip_for_stage5_selection(row: Mapping[str, Any]) -> dict[str, Any]:
+    """Explicit pre-kickoff projection for weekly Stage-5 card selection."""
+    return {
+        "pick_key": row["pick_key"],
+        "week": row["week"],
+        "matchup": row["matchup"],
+        "market_family": row["market_family"],
+        "would_pick": bool(row["would_pick"]),
+        "calibrated_edge": float(row.get("calibrated_edge") or 0.0),
+        "calibrated_confidence": float(row.get("calibrated_confidence") or 0.0),
+    }
+
+
+def select_stage5_weekly_card(
+    candidate_rows: Sequence[Mapping[str, Any]],
+    max_per_week: int = 8,
+    max_per_game: int = 1,
+) -> list[str]:
+    """Select the weekly flagship Stage-5 card (max 8/wk, 1/game) purely from pre-kickoff fields.
+
+    Security & Anti-Leakage Contract:
+    - Refuses outcome or pnl fields on inputs so ranking uses zero post-game information.
+    """
+    for row in candidate_rows:
+        if "outcome" in row or "original_unit_pnl" in row or "replay_scaled_unit_pnl" in row:
+            raise ValueError("Stage-5 weekly selector must never receive realized outcome or pnl")
+
+    by_week: dict[int, list[Mapping[str, Any]]] = defaultdict(list)
+    for row in candidate_rows:
+        if row.get("would_pick"):
+            by_week[int(row["week"])].append(row)
+
+    selected_keys: list[str] = []
+    for wk in sorted(by_week):
+        ordered = sorted(
+            by_week[wk],
+            key=lambda x: (
+                0 if str(x["market_family"]) in CORE_GAME_MARKETS else 1,
+                -float(x.get("calibrated_edge") or 0.0),
+                -float(x.get("calibrated_confidence") or 0.0),
+                str(x["pick_key"]),
+            ),
+        )
+        per_game_counts: dict[str, int] = defaultdict(int)
+        wk_selected = 0
+        for row in ordered:
+            game_key = str(row["matchup"])
+            if per_game_counts[game_key] >= max_per_game:
+                continue
+            selected_keys.append(str(row["pick_key"]))
+            per_game_counts[game_key] += 1
+            wk_selected += 1
+            if wk_selected >= max_per_week:
+                break
+    return selected_keys
 
 
 def run_chronological_replay(all_picks: Sequence[CanonicalPick]) -> list[dict[str, Any]]:
@@ -1862,8 +1925,15 @@ def build_showcase_payload(
     approved_all = _summarize_group(approved_rows, "replay_scaled_unit_pnl")
     core_rows = [r for r in approved_rows if r["market_family"] in CORE_GAME_MARKETS]
     approved_core = _summarize_group(core_rows, "replay_scaled_unit_pnl")
+    game_half_rows = [r for r in approved_rows if r["market_family"] in GAME_AND_HALF_MARKETS]
+    approved_game_and_half = _summarize_group(game_half_rows, "replay_scaled_unit_pnl")
     prop_rows = [r for r in approved_rows if r["market_family"] not in CORE_GAME_MARKETS]
     approved_props = _summarize_group(prop_rows, "replay_scaled_unit_pnl")
+    stage5_keys = set(
+        select_stage5_weekly_card([_strip_for_stage5_selection(r) for r in evaluated_rows])
+    )
+    stage5_rows = [r for r in evaluated_rows if r["pick_key"] in stage5_keys]
+    approved_stage5 = _summarize_group(stage5_rows, "replay_scaled_unit_pnl")
 
     rejected_rows = [r for r in evaluated_rows if not r["would_pick"]]
     blocked_losses = sum(1 for r in rejected_rows if r["outcome"] == "LOSS")
@@ -1927,6 +1997,9 @@ def build_showcase_payload(
     ncaaf_cal = _read_json_required("data/ncaaf/ncaaf_walkforward_calibration_2026.json")
     nba_cal = _read_json_required("data/calibration/nba_walkforward_calibration_report.json")
     epoch1_audit = _read_json_required("data/audits/epoch1_counterfactual_vs_v6_audit_2026_11_28.json")
+    phase128_nfl = _read_json_required("data/engine/phase128_v56_2927game_21pillar_w11_oos_report.json")
+    multisport_heads = _read_json_required("data/calibration/multisport_walkforward_heads_2026.json")
+    hurdle_props = _read_json_required("data/calibration/hurdle_props_oos_backtest_2022_2026.json")
 
     vg_winner = v66_games["candidate_oos_metrics"]["v66_fwl_cross_venn_abers"]
     vp_winner = v66_props["pooled_head_to_head"]["v66_props_4block_fwl_bll"]
@@ -1935,8 +2008,29 @@ def build_showcase_payload(
     nba_p = nba_cal["prop_calibration"]["aggregate_recalibrated"]
     l1 = epoch1_audit["ledger_1_epoch1_legacy_archive"]
     l2 = epoch1_audit["ledger_2_v6_counterfactual_backtest"]
+    nhl_h = multisport_heads["sports"]["NHL"]
+
+    total_oos_evaluations = (
+        int(phase128_nfl["settled_games_evaluated"])
+        + int(vg_winner["n_games"])
+        + int(vp_winner["n_props"])
+        + int(hurdle_props["oos_legs_evaluated"])
+        + int(fbs["n_oos_games"])
+        + int(nba_g["n"])
+        + int(nba_p["n"])
+        + int(nhl_h["n_oos"])
+    )
 
     oos_benchmarks = {
+        "total_oos_evaluations": total_oos_evaluations,
+        "nfl_10season_top_conviction": {
+            "sport": "NFL",
+            "title": "NFL 10-Season Top-5% Conviction",
+            "seasons_span": str(phase128_nfl["seasons_span"]),
+            "evaluated_games": int(phase128_nfl["settled_games_evaluated"]),
+            "top_5pct_evaluated": int(phase128_nfl["top_5pct_sniper_n"]),
+            "top_5pct_accuracy_pct": round(100.0 * float(phase128_nfl["top_5pct_sniper_accuracy"]), 1),
+        },
         "nfl_games": {
             "sport": "NFL",
             "title": "NFL Full-Game Sides",
@@ -1956,6 +2050,11 @@ def build_showcase_payload(
             "losses": None,
             "accuracy_pct": round(100.0 * float(vp_winner["accuracy"]), 1),
             "calibration_error_pct": round(100.0 * float(vp_winner["smooth_ece"]), 1),
+        },
+        "nfl_hurdle_props": {
+            "sport": "NFL",
+            "evaluated_legs": int(hurdle_props["oos_legs_evaluated"]),
+            "calibration_error_pct": round(100.0 * float(hurdle_props["overall"]["ece_4bin_hurdle"]), 2),
         },
         "cfb_games": {
             "sport": "CFB",
@@ -1977,6 +2076,15 @@ def build_showcase_payload(
             "evaluated_props": int(nba_p["n"]),
             "prop_accuracy_pct": round(100.0 * float(nba_p["accuracy"]), 1),
             "prop_calibration_error_pct": round(100.0 * float(nba_p["ece_10bin"]), 2),
+        },
+        "nhl_games": {
+            "sport": "NHL",
+            "title": "NHL Full-Game Sides",
+            "model_label": "Causal Walk-Forward",
+            "evaluated": int(nhl_h["n_oos"]),
+            "accuracy_pct": round(100.0 * float(nhl_h["walkforward_accuracy"]), 1),
+            "winner_accuracy_pct": round(100.0 * float(nhl_h["winner_accuracy"]), 1),
+            "calibration_error_pct": round(100.0 * float(nhl_h["walkforward_ece"]), 2),
         },
         "legacy_release_gate_audit": {
             "evaluated_legacy_sides": int(l1["n_settled"]),
@@ -2016,6 +2124,8 @@ def build_showcase_payload(
             "before_legacy_unfiltered": legacy_all,
             "after_current_process_all": approved_all,
             "after_current_process_core_games": approved_core,
+            "after_current_process_game_and_half_lines": approved_game_and_half,
+            "after_current_process_stage5_card": approved_stage5,
             "after_current_process_props": approved_props,
             "rejected_count": len(rejected_rows),
             "blocked_losses_count": blocked_losses,
@@ -2075,6 +2185,8 @@ def main() -> int:
     print("LEGACY_UNFILTERED:", rc["before_legacy_unfiltered"])
     print("CURRENT_PROCESS_ALL:", rc["after_current_process_all"])
     print("CURRENT_PROCESS_CORE_GAMES:", rc["after_current_process_core_games"])
+    print("CURRENT_PROCESS_GAME_HALF:", rc["after_current_process_game_and_half_lines"])
+    print("CURRENT_PROCESS_STAGE5_CARD:", rc["after_current_process_stage5_card"])
     print("CURRENT_PROCESS_PROPS:", rc["after_current_process_props"])
     print("BLOCKED:", rc["rejected_count"], "blocked_losses=", rc["blocked_losses_count"], "blocked_wins=", rc["blocked_wins_count"])
     print("BY_WEEK:", json.dumps(rc["by_week"], indent=2))
