@@ -96,7 +96,7 @@ describe("Members-Only DFS Optimizer Gate & QB4/RB4/WR4/TE4 Preview", () => {
 
     const gateCard = screen.getByTestId("dfs-members-only-gate");
     expect(gateCard.querySelector('a[href="/packages"]')).not.toBeNull();
-    expect(gateCard.querySelector('a[href="/auth/signin"]')).not.toBeNull();
+    expect(gateCard.querySelector('a[href="/auth/signin?callbackUrl=/fantasy/dfs"]')).not.toBeNull();
     expect(screen.queryByRole("button", { name: /build \d+ sim lineups/i })).toBeNull();
     expect(screen.queryByText(/Custom CSV Import/i)).toBeNull();
   });

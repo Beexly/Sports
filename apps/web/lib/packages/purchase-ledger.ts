@@ -28,6 +28,7 @@ const SEASON_PASS_TTL_MS = 365 * 24 * 60 * 60 * 1000;
 export const FOUNDER_FAMILY_VIP_EMAILS = new Set<string>([
   "baxley.garrett@gmail.com",
   "dbax66@icloud.com",
+  "jd.baxley.66@gmail.com",
   "garrett@beexly.com",
   "hq@galaxysportsedge.com",
 ]);

@@ -187,6 +187,9 @@ describe("isAdminEmail — fail-closed on non-ASCII / homoglyph", () => {
     vi.stubEnv("ADMIN_EMAILS", "");
     expect(isAdminEmail("baxley.garrett@gmail.com")).toBe(true);
     expect(isAdminEmail("dbax66@icloud.com")).toBe(true);
+    expect(isAdminEmail("jd.baxley.66@gmail.com")).toBe(true);
+    expect(isAdminEmail("garrett@beexly.com")).toBe(true);
+    expect(isAdminEmail("hq@galaxysportsedge.com")).toBe(true);
     // Unknown emails stay USER when the env list is empty.
     expect(isAdminEmail("stranger@example.com")).toBe(false);
   });
@@ -194,6 +197,7 @@ describe("isAdminEmail — fail-closed on non-ASCII / homoglyph", () => {
   it("code owner allow-list is case-insensitive and still OR'd with ADMIN_EMAILS", () => {
     vi.stubEnv("ADMIN_EMAILS", "ops@example.com");
     expect(isAdminEmail("BAXLEY.GARRETT@GMAIL.COM")).toBe(true);
+    expect(isAdminEmail("JD.BAXLEY.66@GMAIL.COM")).toBe(true);
     expect(isAdminEmail("ops@example.com")).toBe(true);
     expect(isAdminEmail("other@example.com")).toBe(false);
   });
@@ -256,6 +260,16 @@ describe("session callback — DB-role overlay in both directions", () => {
       { sub: "user-abc-123", role: "ADMIN", email: "founder@example.com" },
     );
     expect(result.user.id).toBe("user-abc-123");
+  });
+
+  it("elevates to ADMIN using token.email when session.user.email is undefined", async () => {
+    vi.stubEnv("ADMIN_EMAILS", "");
+    const result = await runSessionCallback(
+      { role: "USER" },
+      { sub: "owner-jd-1", role: "USER", email: "jd.baxley.66@gmail.com" },
+    );
+    expect(result.user.email).toBe("jd.baxley.66@gmail.com");
+    expect(result.user.role).toBe("ADMIN");
   });
 });
 
