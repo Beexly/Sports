@@ -57,7 +57,13 @@ function isDatabaseUnreachable(error: unknown): boolean {
   return code === "P1001" || message.includes("Can't reach database server");
 }
 
-const OWNER_EMAILS = ["baxley.garrett@gmail.com", "dbax66@icloud.com"];
+const OWNER_EMAILS = [
+  "baxley.garrett@gmail.com",
+  "garrett@beexly.com",
+  "hq@galaxysportsedge.com",
+  "dbax66@icloud.com",
+  "jd.baxley.66@gmail.com",
+];
 
 /** Founder/admin sees the full board even with no Stripe subscription. */
 function ownerBypassesPaywall(role: string | null | undefined, email: string | null | undefined): boolean {
