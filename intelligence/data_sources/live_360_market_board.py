@@ -13,12 +13,11 @@ Clean-room connectors fetching strictly live public endpoints:
 from __future__ import annotations
 
 import concurrent.futures
-import json
 from pathlib import Path
 from typing import Any, Sequence
-import urllib.request
 
 import duckdb
+import httpx
 
 from intelligence.props.gse_prop_composite_and_edge_engine import (
     detect_consensus_line_outliers,
@@ -30,9 +29,40 @@ BROWSER_HEADERS = {
 }
 
 TEAM_SYNONYMS: dict[str, tuple[str, ...]] = {
-    "KC": ("KC", "CHIEFS", "KANSAS CITY"),
-    "LA": ("LA", "LAR", "RAMS", "LOS ANGELES RAMS"),
-    "LAR": ("LA", "LAR", "RAMS", "LOS ANGELES RAMS"),
+    "ARI": ("ARI CARDINALS", "ARIZONA CARDINALS", "CARDINALS"),
+    "ATL": ("ATL FALCONS", "ATLANTA FALCONS", "FALCONS"),
+    "BAL": ("BAL RAVENS", "BALTIMORE RAVENS", "RAVENS"),
+    "BUF": ("BUF BILLS", "BUFFALO BILLS", "BILLS"),
+    "CAR": ("CAR PANTHERS", "CAROLINA PANTHERS", "PANTHERS"),
+    "CHI": ("CHI BEARS", "CHICAGO BEARS", "BEARS"),
+    "CIN": ("CIN BENGALS", "CINCINNATI BENGALS", "BENGALS"),
+    "CLE": ("CLE BROWNS", "CLEVELAND BROWNS", "BROWNS"),
+    "DAL": ("DAL COWBOYS", "DALLAS COWBOYS", "COWBOYS"),
+    "DEN": ("DEN BRONCOS", "DENVER BRONCOS", "BRONCOS"),
+    "DET": ("DET LIONS", "DETROIT LIONS", "LIONS"),
+    "GB": ("GB PACKERS", "GREEN BAY PACKERS", "PACKERS"),
+    "HOU": ("HOU TEXANS", "HOUSTON TEXANS", "TEXANS"),
+    "IND": ("IND COLTS", "INDIANAPOLIS COLTS", "COLTS"),
+    "JAX": ("JAX JAGUARS", "JAC JAGUARS", "JACKSONVILLE JAGUARS", "JAGUARS"),
+    "KC": ("KC CHIEFS", "KANSAS CITY CHIEFS", "CHIEFS"),
+    "LA": ("LA RAMS", "LOS ANGELES RAMS", "RAMS"),
+    "LAR": ("LA RAMS", "LOS ANGELES RAMS", "RAMS"),
+    "LAC": ("LA CHARGERS", "LOS ANGELES CHARGERS", "CHARGERS"),
+    "LV": ("LV RAIDERS", "LAS VEGAS RAIDERS", "RAIDERS"),
+    "MIA": ("MIA DOLPHINS", "MIAMI DOLPHINS", "DOLPHINS"),
+    "MIN": ("MIN VIKINGS", "MINNESOTA VIKINGS", "VIKINGS"),
+    "NE": ("NE PATRIOTS", "NEW ENGLAND PATRIOTS", "PATRIOTS"),
+    "NO": ("NO SAINTS", "NEW ORLEANS SAINTS", "SAINTS"),
+    "NYG": ("NY GIANTS", "NEW YORK GIANTS", "GIANTS"),
+    "NYJ": ("NY JETS", "NEW YORK JETS", "JETS"),
+    "PHI": ("PHI EAGLES", "PHILADELPHIA EAGLES", "EAGLES"),
+    "PIT": ("PIT STEELERS", "PITTSBURGH STEELERS", "STEELERS"),
+    "SEA": ("SEA SEAHAWKS", "SEATTLE SEAHAWKS", "SEAHAWKS"),
+    "SF": ("SF 49ERS", "SAN FRANCISCO 49ERS", "49ERS"),
+    "TB": ("TB BUCCANEERS", "TAMPA BAY BUCCANEERS", "BUCCANEERS"),
+    "TEN": ("TEN TITANS", "TENNESSEE TITANS", "TITANS"),
+    "WAS": ("WAS COMMANDERS", "WSH COMMANDERS", "WASHINGTON COMMANDERS", "COMMANDERS"),
+    "WSH": ("WAS COMMANDERS", "WSH COMMANDERS", "WASHINGTON COMMANDERS", "COMMANDERS"),
 }
 
 
@@ -56,15 +86,29 @@ def _parse_dk_american(raw: Any) -> int | None:
 
 
 def _http_get_json(url: str, *, headers: dict[str, str] | None = None, timeout: float = 12.0) -> dict[str, Any]:
-    req = urllib.request.Request(url, headers=headers or BROWSER_HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    resp = httpx.get(
+        url,
+        headers=headers or BROWSER_HEADERS,
+        timeout=timeout,
+        trust_env=False,
+        follow_redirects=True,
+    )
+    resp.raise_for_status()
+    return resp.json()
 
 
-def _resolve_dk_event_id(away: str, home: str, *, timeout: float = 12.0) -> tuple[str, str]:
+def _resolve_dk_event_id(
+    away: str,
+    home: str,
+    *,
+    timeout: float = 12.0,
+    league_data: dict[str, Any] | None = None,
+) -> tuple[str, str]:
     """Resolve DraftKings NFL league event ID matching `(away, home)`."""
-    url = "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusnj/v1/leagues/88808"
-    data = _http_get_json(url, timeout=timeout)
+    data = league_data or _http_get_json(
+        "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusnj/v1/leagues/88808",
+        timeout=timeout,
+    )
     away_syns = TEAM_SYNONYMS.get(away.upper(), (away.upper(),))
     home_syns = TEAM_SYNONYMS.get(home.upper(), (home.upper(),))
     for ev in data.get("events") or []:
@@ -361,14 +405,13 @@ def fetch_live_ngs_matchup_profiles(
     con = duckdb.connect()
     aliases_a = ("LA", "LAR") if away.upper() in ("LA", "LAR") else (away.upper(),)
     aliases_h = ("LA", "LAR") if home.upper() in ("LA", "LAR") else (home.upper(),)
-    all_aliases = tuple(sorted(set(aliases_a + aliases_h)))
-    in_sql = ", ".join(f"'{a}'" for a in all_aliases)
-    rows = con.execute(
-        f"SELECT gsis_id, full_name, team, position "
-        f"FROM read_parquet('{roster_parquet.as_posix()}') "
-        f"WHERE team IN ({in_sql}) AND gsis_id IS NOT NULL"
+    alias_set = set(all_aliases)
+    raw_rows = con.execute(
+        "SELECT gsis_id, full_name, team, position FROM read_parquet(?) WHERE gsis_id IS NOT NULL",
+        [roster_parquet.as_posix()],
     ).fetchall()
     con.close()
+    rows = [r for r in raw_rows if str(r[2] or "").upper() in alias_set]
 
     gsis_map: dict[str, dict[str, str]] = {
         str(gid): {"name": str(nm), "team": ("LA" if str(tm).upper() == "LAR" else str(tm).upper()), "pos": str(pos)}
