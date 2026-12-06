@@ -1,10 +1,11 @@
 /**
- * Gaussian copula CDF from arXiv:2611.10152v2
- * page https://arxiv.org/html/2611.10152v2 eq (2):
- *   C_R(u1,...,ud) = Phi_R(Phi^{-1}(u1),...,Phi^{-1}(ud))
- * Bivariate specialization: C_rho(u,v) = Phi_2(Phi^{-1}(u), Phi^{-1}(v); rho)
- * Fail closed on domain violation. Independence (rho=0) reduces to product.
- * Full bivariate normal CDF not implemented here; only independence path and guards.
+ * Gaussian copula CDF printed as eq (2) in arXiv:2611.10152v1
+ * page https://arxiv.org/html/2611.10152v1 (Section Gaussian Copulas):
+ *   C_R(u1,...,ud) = Φ_R(Φ^{-1}(u1), ..., Φ^{-1}(ud))
+ * For bivariate: C_rho(u,v) = Φ_2(Φ^{-1}(u), Φ^{-1}(v); rho)
+ * Domain: u,v in (0,1), rho in (-1,1).
+ * Fail closed outside domain.
+ * For rho=0 (independence) reduces to u*v.
  * Picks settled stay 0; this does not score picks.
  */
 export function gaussianCopulaCdf(u, v, rho) {
@@ -14,17 +15,14 @@ export function gaussianCopulaCdf(u, v, rho) {
   if (typeof v !== "number" || !Number.isFinite(v) || v <= 0 || v >= 1) {
     return { ok: false, reason: "v_outside_open_unit_interval" };
   }
-  if (typeof rho !== "number" || !Number.isFinite(rho) || rho < -1 || rho > 1) {
-    return { ok: false, reason: "rho_outside_correlation_range" };
+  if (typeof rho !== "number" || !Number.isFinite(rho) || rho <= -1 || rho >= 1) {
+    return { ok: false, reason: "rho_outside_open_interval" };
   }
-  // Independence case implements the equation exactly when R = I
+  // Independence case matches the printed definition exactly when R = I
   if (rho === 0) {
-    const c = u * v;
-    if (!Number.isFinite(c) || c < 0 || c > 1) {
-      return { ok: false, reason: "product_invalid" };
-    }
-    return { ok: true, c, rho, eq: "2", note: "independence" };
+    return { ok: true, c: u * v, rho, eq: "2" };
   }
-  // Non-zero correlation requires bivariate normal CDF (not wired in this guard)
-  return { ok: false, reason: "bivariate_normal_cdf_not_implemented", eq: "2" };
+  // For nonzero rho, require a full bivariate normal CDF implementation;
+  // fail closed until that is wired to avoid incorrect numerical results.
+  return { ok: false, reason: "nonzero_rho_not_implemented" };
 }
