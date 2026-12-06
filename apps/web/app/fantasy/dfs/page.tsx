@@ -15,7 +15,7 @@ import {
 } from "@/lib/fantasy/dfs-preview";
 import { NflAnalyticsTabs } from "@/components/nfl/nfl-analytics-tabs";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
-import { getStage5GateStatus } from "@/lib/packages/stage5-gate";
+import { getStage5GateStatus, type Stage5GateStatus } from "@/lib/packages/stage5-gate";
 import { membershipCheckoutAvailability } from "@/lib/packages/two-door-offers";
 import { FREE_WAR_ROOM_WHOP_URL } from "@/lib/conversion/week12-primetime-config";
 import { MembershipPlans } from "@/app/packages/_components/two-door-checkout";
@@ -44,12 +44,35 @@ export const metadata: Metadata = {
   },
 };
 
+async function getBoundedStage5GateStatus(timeoutMs = 2500): Promise<Stage5GateStatus> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const fallback = (): Stage5GateStatus => ({
+    officialPlayCount: 0,
+    databaseOfficialPlayCount: 0,
+    sealedMemberCardOfficialPlayCount: 0,
+    source: "none",
+    checkoutEnabled: false,
+    reason: "Pre-kickoff verification in progress.",
+    evaluatedAt: new Date().toISOString(),
+  });
+  try {
+    return await Promise.race([
+      getStage5GateStatus().catch(() => fallback()),
+      new Promise<Stage5GateStatus>((resolve) => {
+        timer = setTimeout(() => resolve(fallback()), timeoutMs);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
+
 export default async function DfsSuitePage() {
   const [viewer, gate] = await Promise.all([
     getViewerEntitlements().catch(() => ({
       canUseFantasyFull: false,
     })),
-    getStage5GateStatus(),
+    getBoundedStage5GateStatus(),
   ]);
   const membershipAvailability = membershipCheckoutAvailability();
 

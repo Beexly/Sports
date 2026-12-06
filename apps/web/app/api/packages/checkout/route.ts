@@ -301,13 +301,22 @@ export async function POST(req: Request) {
         { status: 400, headers: corsHeaders },
       );
     }
-    void trackConversionFunnelEvent("checkout_started", { packageSlug, creditBack, plan });
+    const normalizedSlug = packageSlug.trim().toLowerCase();
+    const resolvedCreditBack = creditBack || normalizedSlug === "sunday-credit-back";
+    void trackConversionFunnelEvent("checkout_started", {
+      packageSlug,
+      creditBack: resolvedCreditBack,
+      plan,
+    });
 
     const origin = resolveSafeOrigin(req);
 
     // -- Free Proof Room ($0 Open Field Whop door) --
-    const normalizedSlug = packageSlug.trim().toLowerCase();
-    if (normalizedSlug === "open-field-pass" || normalizedSlug === "free-proof-room") {
+    if (
+      normalizedSlug === "open-field-pass" ||
+      normalizedSlug === "free-proof-room" ||
+      normalizedSlug === "free-war-room"
+    ) {
       const freeProofUrl =
         resolveWhopCheckoutUrl("WHOP_CHECKOUT_FREE_PROOF_ROOM") ??
         "https://whop.com/checkout/plan_vrJX4trKVp9Qs";
@@ -344,7 +353,7 @@ export async function POST(req: Request) {
     if (isSingleSlateOfferSlug(resolvedSingleSlateSlug)) {
       return handleSingleSlateCheckout({
         packageSlug: resolvedSingleSlateSlug,
-        creditBack,
+        creditBack: resolvedCreditBack,
         isFormSubmit,
         origin,
         corsHeaders,

@@ -1787,7 +1787,7 @@ def select_stage5_weekly_card(
     max_per_week: int = 8,
     max_per_game: int = 1,
 ) -> list[str]:
-    """Select the weekly flagship Stage-5 card (max 8/wk, 1/game) purely from pre-kickoff fields.
+    """Select the weekly capped card (max 8/wk, 1/game) purely from pre-kickoff fields.
 
     Security & Anti-Leakage Contract:
     - Refuses outcome or pnl fields on inputs so ranking uses zero post-game information.
@@ -1795,6 +1795,9 @@ def select_stage5_weekly_card(
     for row in candidate_rows:
         if "outcome" in row or "original_unit_pnl" in row or "replay_scaled_unit_pnl" in row:
             raise ValueError("Stage-5 weekly selector must never receive realized outcome or pnl")
+
+    if max_per_week <= 0 or max_per_game <= 0:
+        return []
 
     by_week: dict[int, list[Mapping[str, Any]]] = defaultdict(list)
     for row in candidate_rows:
@@ -1927,7 +1930,7 @@ def build_showcase_payload(
     approved_core = _summarize_group(core_rows, "replay_scaled_unit_pnl")
     game_half_rows = [r for r in approved_rows if r["market_family"] in GAME_AND_HALF_MARKETS]
     approved_game_and_half = _summarize_group(game_half_rows, "replay_scaled_unit_pnl")
-    prop_rows = [r for r in approved_rows if r["market_family"] not in CORE_GAME_MARKETS]
+    prop_rows = [r for r in approved_rows if r["market_family"] not in GAME_AND_HALF_MARKETS]
     approved_props = _summarize_group(prop_rows, "replay_scaled_unit_pnl")
     stage5_keys = set(
         select_stage5_weekly_card([_strip_for_stage5_selection(r) for r in evaluated_rows])

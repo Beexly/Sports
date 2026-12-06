@@ -7,6 +7,7 @@ import { getUserEntitlements } from "@/lib/entitlements";
 import { loadDoctrineBoard } from "@/lib/board/doctrine-loader";
 import { DoctrineBoardView } from "@/components/board/doctrine-board";
 import { MatchupAndToolDirectory } from "@/components/seo/MatchupAndToolDirectory";
+import { ACTIVE_SLATE_META } from "@/lib/packages/current-slate-meta";
 
 export const dynamic = "force-dynamic";
 
@@ -52,11 +53,11 @@ export default async function BoardPage(): Promise<JSX.Element> {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="max-w-xl">
               <p className="font-mono text-[13px] font-semibold text-caution">
-                Week 13 Live Tools &amp; Automatic Drops Open
+                {ACTIVE_SLATE_META.slateLabel} Live Tools &amp; Automatic Drops Open
               </p>
               <p className="mt-1 text-sm text-ion-1">
-                Start Pro for instant PrizePicks &amp; Underdog price gaps plus Week 13 DraftKings DFS
-                while upcoming NFL plays clear pre-kickoff checks.
+                Start Pro for instant PrizePicks &amp; Underdog price gaps plus {ACTIVE_SLATE_META.slateLabel}{" "}
+                DraftKings DFS while upcoming NFL plays clear pre-kickoff checks.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -76,7 +77,7 @@ export default async function BoardPage(): Promise<JSX.Element> {
                 href="/fantasy/dfs"
                 className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-mineral bg-obsidian px-5 py-3 text-sm font-semibold text-ion-1 transition hover:border-ion-white hover:text-ion-white"
               >
-                DraftKings Week 13 DFS
+                DraftKings {ACTIVE_SLATE_META.slateLabel} DFS
               </Link>
             </div>
           </div>

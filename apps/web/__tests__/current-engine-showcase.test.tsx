@@ -41,6 +41,10 @@ describe("Current-engine calibration replay & multi-sport showcase", () => {
     expect(currentEngineShowcase.oos_benchmarks.total_oos_evaluations).toBeGreaterThan(1_000_000);
     expect(currentEngineShowcase.replay_comparison.by_calibrated_tier.every((t) => t.tier !== "Underdog (<50)")).toBe(true);
     expect(currentEngineShowcase.replay_comparison.after_current_process_stage5_card.total).toBeGreaterThan(0);
+    expect(
+      currentEngineShowcase.replay_comparison.after_current_process_game_and_half_lines.total +
+        currentEngineShowcase.replay_comparison.after_current_process_props.total,
+    ).toBe(currentEngineShowcase.replay_comparison.after_current_process_all.total);
     expect(currentEngineShowcase.multisport_paper_cards.quoted_odds_count).toBe(3);
 
     const componentSrc = readFileSync(
@@ -73,11 +77,13 @@ describe("Current-engine calibration replay & multi-sport showcase", () => {
       expect(html).toContain(getSportBadgeClass("CFB"));
       expect(html).toContain(getSportBadgeClass("NBA"));
       expect(html).toContain(getSportBadgeClass("NHL"));
-      expect(html).toContain("Stage-5 weekly cap (max 8/wk, 1/game)");
+      expect(html).toContain("Selective weekly cap (max 8/wk, 1/game)");
       expect(html).toContain("NFL 10-season top 5% conviction");
       expect(html).toContain("84.2%");
-      expect(html).toContain("Approved player props &amp; specialty lines");
-      expect(html).toContain("approved player props, 1H, and team lines filtered by price bounds, exclusions, 50/100 floor, and recorded snap checks.");
+      expect(html).toContain("Approved player props");
+      expect(html).toContain(
+        "approved player props filtered by price bounds, exclusions, 50/100 floor, and recorded snap checks.",
+      );
       expect(html).toContain("/api/packages/checkout?packageSlug=season-membership&amp;plan=founding-monthly");
       expect(html).toContain("2-1-0 across 3 quoted-odds NBA card plays (+2.21u flat 1u)");
       expect(html).not.toContain("Underdog (&lt;50)");

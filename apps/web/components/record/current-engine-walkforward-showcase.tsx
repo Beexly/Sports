@@ -4,6 +4,7 @@ import {
   formatReplayRate,
   formatSignedUnits,
 } from "@/lib/ledger/current-engine-showcase-view";
+import { ACTIVE_SLATE_META } from "@/lib/packages/current-slate-meta";
 import { getSportBadgeClass } from "@/lib/ui/sport-colors";
 
 export function CurrentEngineWalkForwardShowcase(): JSX.Element {
@@ -119,7 +120,7 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
 
         <div className="rounded-xl border border-signal/45 bg-titanium/75 p-5">
           <div className="text-[13px] font-semibold text-signal-soft">
-            Stage-5 weekly cap (max 8/wk, 1/game)
+            Selective weekly cap (max 8/wk, 1/game)
           </div>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="font-display text-3xl tabular-nums text-signal-soft">{stage5.wlp}</span>
@@ -131,8 +132,8 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
             </span>
           </div>
           <p className="mt-2 text-[13px] leading-relaxed text-ion-1">
-            Top {stage5.total.toLocaleString("en-US")} pre-kickoff edges under our live weekly card
-            limit, prioritizing core game spots first.
+            Top {stage5.total.toLocaleString("en-US")} pre-kickoff edges under our max-8/week,
+            1/game volume cap, prioritizing core game spots first.
           </p>
         </div>
 
@@ -149,7 +150,7 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
             </span>
           </div>
           <p className="mt-2 text-[13px] leading-relaxed text-ion-1">
-            Strictly out-of-sample NFL accuracy across {topConv.seasons_span.replace("_", " ")} with
+            10-season NFL historical backtest across {topConv.seasons_span.replace("_", " ")} with
             zero sportsbook market lines used as inputs.
           </p>
         </div>
@@ -256,7 +257,7 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
 
         <div className="rounded-xl border border-mineral bg-titanium/55 p-5">
           <div className="text-[13px] font-semibold text-ion-1">
-            Approved player props &amp; specialty lines
+            Approved player props
           </div>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="font-display text-2xl tabular-nums text-ion-white">{props.wlp}</span>
@@ -268,8 +269,8 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
             </span>
           </div>
           <p className="mt-1.5 text-[13px] text-ion-2">
-            {props.total.toLocaleString("en-US")} approved player props, 1H, and team lines filtered
-            by price bounds, exclusions, 50/100 floor, and recorded snap checks.
+            {props.total.toLocaleString("en-US")} approved player props filtered by price bounds,
+            exclusions, 50/100 floor, and recorded snap checks.
           </p>
         </div>
       </div>
@@ -334,11 +335,12 @@ export function CurrentEngineWalkForwardShowcase(): JSX.Element {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-xl">
             <div className="font-mono text-[13px] font-semibold text-caution">
-              Week 13 Live Now · Immediate Tool Access
+              {ACTIVE_SLATE_META.slateLabel} Live Now · Immediate Tool Access
             </div>
             <p className="mt-1 text-sm leading-relaxed text-ion-1">
-              Get immediate access to Live Price Gaps (/ev), all 19 DraftKings Week 13 DFS slates,
-              and automatic Week 13 drops. Use code <strong className="text-ion-white">SHARP20</strong>{" "}
+              Get immediate access to Live Price Gaps (/ev), all live DraftKings DFS slates,
+              and automatic {ACTIVE_SLATE_META.slateLabel} drops. Use code{" "}
+              <strong className="text-ion-white">SHARP20</strong>{" "}
               for 20% off your first payment.
             </p>
           </div>

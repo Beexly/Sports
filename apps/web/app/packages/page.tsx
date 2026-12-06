@@ -286,7 +286,16 @@ export default async function PackagesPage(): Promise<JSX.Element> {
             </section>
           );
 
-          return gate.checkoutEnabled ? (
+          const hasAnyAvailableSingleSlate =
+            gate.checkoutEnabled &&
+            orderedOffers.some((offer) => {
+              const availability = slateAvailability.find((a) => a.offerSlug === offer.slug);
+              return Boolean(
+                availability?.standardConfigured || availability?.creditBackConfigured,
+              );
+            });
+
+          return hasAnyAvailableSingleSlate ? (
             <>
               {singleSlateSection}
               {membershipSection}

@@ -80,7 +80,7 @@ export default async function PropsPage(): Promise<JSX.Element> {
           <div className="space-y-4 border-y border-[#31353F] py-6">
             <p className="text-sm text-[#C4BFB6]">
               No standalone player prop cleared our public release gate for the active primetime
-              window. Pass discipline holds bankroll; Pro members get 21+ live PrizePicks &amp;
+              window. Pass discipline holds bankroll; Pro members get live PrizePicks &amp;
               Underdog price gaps right now while watchlist triggers and passed markets stay open
               below.
             </p>

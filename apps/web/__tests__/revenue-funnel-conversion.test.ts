@@ -48,7 +48,7 @@ vi.mock("@/app/api/ev/route", () => ({
   loadEvBoard: () => loadEvBoardMock(),
 }));
 
-import { GET as checkoutGet } from "@/app/api/packages/checkout/route";
+import { GET as checkoutGet, POST as checkoutPost } from "@/app/api/packages/checkout/route";
 import { MatchupAndToolDirectory } from "@/components/seo/MatchupAndToolDirectory";
 import LinksPage from "@/app/links/page";
 import EvScannerPage from "@/app/ev/page";
@@ -129,6 +129,53 @@ describe("Week 13 revenue funnel conversion paths", () => {
     const res = await checkoutGet(req);
     expect(res.status).toBe(303);
     expect(res.headers.get("location")).toBe("https://whop.com/checkout/plan_vrJX4trKVp9Qs");
+  });
+
+  it("treats sunday-credit-back identically across POST and GET and handles POST free-war-room", async () => {
+    const prevStd = process.env.WHOP_CHECKOUT_SUNDAY_STANDARD;
+    const prevCb = process.env.WHOP_CHECKOUT_SUNDAY_CREDIT_BACK;
+    process.env.WHOP_CHECKOUT_SUNDAY_STANDARD = "https://whop.com/checkout/plan_sunday_std_test";
+    process.env.WHOP_CHECKOUT_SUNDAY_CREDIT_BACK = "https://whop.com/checkout/plan_sunday_cb_test";
+    try {
+      getStage5GateStatusMock.mockResolvedValue(makeGate(true));
+
+      const postRes = await checkoutPost(
+        new Request("https://www.galaxysportsedge.com/api/packages/checkout", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ packageSlug: "sunday-credit-back" }),
+        }),
+      );
+      expect(postRes.status).toBe(200);
+      const postBody = (await postRes.json()) as { tier?: string; url?: string };
+      expect(postBody.tier).toBe("credit-back");
+      expect(postBody.url).toBe("https://whop.com/checkout/plan_sunday_cb_test");
+
+      const getRes = await checkoutGet(
+        new Request(
+          "https://www.galaxysportsedge.com/api/packages/checkout?packageSlug=sunday-credit-back",
+        ),
+      );
+      expect(getRes.status).toBe(303);
+      expect(getRes.headers.get("location")).toBe("https://whop.com/checkout/plan_sunday_cb_test");
+
+      const freePostRes = await checkoutPost(
+        new Request("https://www.galaxysportsedge.com/api/packages/checkout", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ packageSlug: "free-war-room" }),
+        }),
+      );
+      expect(freePostRes.status).toBe(200);
+      const freeBody = (await freePostRes.json()) as { tier?: string; url?: string };
+      expect(freeBody.tier).toBe("free");
+      expect(freeBody.url).toBe("https://whop.com/checkout/plan_vrJX4trKVp9Qs");
+    } finally {
+      if (prevStd === undefined) delete process.env.WHOP_CHECKOUT_SUNDAY_STANDARD;
+      else process.env.WHOP_CHECKOUT_SUNDAY_STANDARD = prevStd;
+      if (prevCb === undefined) delete process.env.WHOP_CHECKOUT_SUNDAY_CREDIT_BACK;
+      else process.env.WHOP_CHECKOUT_SUNDAY_CREDIT_BACK = prevCb;
+    }
   });
 
   it("renders Week 13 NFL matchup links on MatchupAndToolDirectory and excludes Week 12 stale links", () => {

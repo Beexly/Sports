@@ -1,6 +1,6 @@
 {
   "schema": "gse.current_engine_calibration_showcase.v1",
-  "generated_at_utc": "2026-12-06T07:28:57Z",
+  "generated_at_utc": "2026-12-06T14:29:19Z",
   "merged_into_live_record": false,
   "zero_lookahead_verified": true,
   "disclosure_banner": "Non-Live Pre-Kickoff Replay: Tests single-candidate selection rules and prior-week probability scaling on recovered historical slates using pre-kickoff data only, kept strictly separate from the Live Sealed Record and 3-8/week release cap.",
@@ -21,7 +21,7 @@
     "picks_with_pregame_confidence": 684,
     "session_librarian_manifest": {
       "external_week11_export_verified": true,
-      "local_session_archives_audited": 1640,
+      "local_session_archives_audited": 0,
       "repo_prediction_docs_checked": 430
     }
   },
@@ -82,15 +82,15 @@
       "scaled_units": 16.27
     },
     "after_current_process_props": {
-      "total": 327,
-      "wins": 179,
-      "losses": 147,
+      "total": 307,
+      "wins": 166,
+      "losses": 140,
       "pushes": 1,
-      "decided": 326,
-      "wlp": "179-147-1",
-      "hit_rate_pct": 54.9,
-      "flat_1u_units": 14.9,
-      "scaled_units": 7.55
+      "decided": 306,
+      "wlp": "166-140-1",
+      "hit_rate_pct": 54.2,
+      "flat_1u_units": 10.15,
+      "scaled_units": 2.55
     },
     "rejected_count": 320,
     "blocked_losses_count": 162,
@@ -784,5 +784,5 @@
       }
     ]
   },
-  "artifact_sha256": "20f940d383f2249c7542b7f9039a2e1d91edb7ea950d68e9322308a29d563f30"
+  "artifact_sha256": "b3286758b4c46ae59dd9b4fac943d7fc9055dd06f4991ea53dd3212a37645d83"
 }

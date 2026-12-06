@@ -136,6 +136,8 @@ def test_production_run_chronological_replay_is_strictly_outcome_invariant() -> 
     assert mod.select_stage5_weekly_card(stripped_orig) == mod.select_stage5_weekly_card(
         [mod._strip_for_stage5_selection(r) for r in flipped_rows]
     )
+    assert mod.select_stage5_weekly_card(stripped_orig, max_per_week=0) == []
+    assert mod.select_stage5_weekly_card(stripped_orig, max_per_game=0) == []
     with pytest.raises(ValueError, match="never receive realized outcome"):
         mod.select_stage5_weekly_card(orig_rows)
 
@@ -270,7 +272,7 @@ def test_committed_showcase_artifacts_byte_parity_separation_and_hygiene() -> No
     assert int(rc["after_current_process_stage5_card"]["total"]) > 0
     assert sum(int(t["total"]) for t in tiers) == int(after_all["total"])
     assert (
-        int(rc["after_current_process_core_games"]["total"])
+        int(rc["after_current_process_game_and_half_lines"]["total"])
         + int(rc["after_current_process_props"]["total"])
         == int(after_all["total"])
     )
