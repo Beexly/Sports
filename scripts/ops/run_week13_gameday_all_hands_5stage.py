@@ -83,6 +83,7 @@ from intelligence.data_sources.live_360_market_board import (  # noqa: E402
 from intelligence.guardrails.empirical_football_reality_gate import (  # noqa: E402
     CANONICAL_NFL_STADIUM_COORDS,
     CANONICAL_NFL_STADIUM_ROOFS,
+    check_extreme_model_disagreement,
     check_prop_snap_floor,
     compute_qb_swap_epa_haircut,
     compute_realistic_player_share_weight,
@@ -1472,6 +1473,16 @@ def _evaluate_stage5_dk_360_game(
             if fam in wx_block_fams:
                 passed = False
                 blocked_reason = f"R2_SEVERE_WEATHER_OVER_BLOCKED({severe_reason})"
+
+        if passed:
+            r8_ok, r8_reason = check_extreme_model_disagreement(
+                raw_model_prob=p_raw,
+                fair_market_prob=fair_p,
+                is_core_market=is_core,
+            )
+            if not r8_ok:
+                passed = False
+                blocked_reason = r8_reason
 
         if fam == "SPREAD":
             sel = f"{s_lbl} {float(s_pts):+.1f}"

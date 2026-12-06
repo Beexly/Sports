@@ -404,6 +404,28 @@ def assert_zero_overlap_tickets(
     return violations
 
 
+def check_extreme_model_disagreement(
+    *,
+    raw_model_prob: float,
+    fair_market_prob: float,
+    is_core_market: bool = False,
+    max_core_gap: float = 0.20,
+    max_prop_gap: float = 0.24,
+) -> tuple[bool, str]:
+    """Gate R8: quarantine extreme raw model vs market gaps instead of clamping to #1."""
+    raw_p = float(raw_model_prob)
+    mkt_p = float(fair_market_prob)
+    gap = abs(raw_p - mkt_p)
+    limit = float(max_core_gap) if is_core_market else float(max_prop_gap)
+    if gap > limit:
+        return (
+            False,
+            f"R8_EXTREME_DISAGREEMENT(raw={raw_p:.3f} vs mkt={mkt_p:.3f}, "
+            f"gap={gap:.3f}>{limit:.2f})",
+        )
+    return True, ""
+
+
 def run_empirical_football_reality_gate(
     *,
     max_parquet_week: int,

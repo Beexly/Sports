@@ -11,6 +11,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
@@ -63,6 +64,10 @@ STAT_ALIASES: dict[str, str] = {
     "completions": "pass_comp",
     "passing_tds": "pass_tds",
     "pass_tds": "pass_tds",
+    "touchdown_passes": "pass_tds",
+    "pass_touchdowns": "pass_tds",
+    "passing_touchdowns": "pass_tds",
+    "interceptions": "interceptions",
     "rushing_receiving_yds": "rush_rec_yds",
     "rush_rec_yds": "rush_rec_yds",
     "points": "pts",
@@ -254,8 +259,147 @@ def fetch_underdog_v2_lines(
     return "OK", out
 
 
+def _parse_pinnacle_description(cat_desc: str) -> tuple[str, str] | None:
+    desc = str(cat_desc or "").strip()
+    if not desc:
+        return None
+    m_total = re.match(r"^(.+?)\s+Total\s+(.+)$", desc, flags=re.IGNORECASE)
+    if m_total:
+        return m_total.group(1).strip(), m_total.group(2).strip()
+    if "(" in desc:
+        return desc.split("(")[0].strip(), desc.split("(")[1].rstrip(") ").strip()
+    m_td = re.match(r"^(.+?)\s+(?:Anytime\s+)?(Touchdowns?)$", desc, flags=re.IGNORECASE)
+    if m_td:
+        return m_td.group(1).strip(), m_td.group(2).strip()
+    return None
+
+
+def _build_pinnacle_matchup_label(parent: Mapping[str, Any]) -> str:
+    parts = [p for p in (parent.get("participants") or []) if isinstance(p, Mapping)]
+    away = next(
+        (str(p.get("name") or "").strip() for p in parts if p.get("alignment") == "away"),
+        "",
+    )
+    home = next(
+        (str(p.get("name") or "").strip() for p in parts if p.get("alignment") == "home"),
+        "",
+    )
+    if away and home:
+        return f"{away} @ {home}"
+    if len(parts) >= 2:
+        return " @ ".join(str(p.get("name") or "").strip() for p in parts[:2])
+    return ""
+
+
+def parse_pinnacle_arcadia_specials(
+    matchups: Sequence[Any],
+    markets: Sequence[Any],
+    *,
+    upcoming_only: bool = True,
+    now_utc: datetime | None = None,
+) -> list[dict[str, Any]]:
+    """Parse Pinnacle Arcadia player-prop specials with participantId side resolution."""
+    mu_map = {m.get("id"): m for m in matchups if isinstance(m, Mapping)}
+    mkt_by_mu: dict[Any, list[dict[str, Any]]] = {}
+    for mk in markets:
+        if isinstance(mk, Mapping):
+            mkt_by_mu.setdefault(mk.get("matchupId"), []).append(dict(mk))
+
+    ref_now = now_utc or datetime.now(UTC)
+    out: list[dict[str, Any]] = []
+    for mu in matchups:
+        if not isinstance(mu, Mapping) or mu.get("type") != "special":
+            continue
+        spec = mu.get("special") or {}
+        if not isinstance(spec, Mapping):
+            continue
+        if "player" not in str(spec.get("category") or "").lower():
+            continue
+        parsed = _parse_pinnacle_description(
+            str(spec.get("description") or mu.get("description") or "")
+        )
+        if not parsed:
+            continue
+        player_part, stat_part = parsed
+        units = str(mu.get("units") or "").strip()
+        if units:
+            raw_slug = stat_part.lower().replace("+", "_").replace(" ", "_").replace("-", "_")
+            unit_slug = units.lower().replace("+", "_").replace(" ", "_").replace("-", "_")
+            if canonical_stat(stat_part) == raw_slug and canonical_stat(units) != unit_slug:
+                stat_part = units
+
+        parent = (
+            mu.get("parent")
+            if isinstance(mu.get("parent"), Mapping)
+            else mu_map.get(mu.get("parentId"), {})
+        )
+        if not isinstance(parent, Mapping):
+            parent = {}
+        start_time = str(mu.get("startTime") or parent.get("startTime") or "")
+        if upcoming_only and start_time:
+            try:
+                dt_start = datetime.fromisoformat(start_time.replace("Z", "+00:00"))
+                if dt_start.tzinfo is None:
+                    dt_start = dt_start.replace(tzinfo=UTC)
+                if dt_start <= ref_now:
+                    continue
+            except ValueError:
+                pass
+
+        matchup_lbl = _build_pinnacle_matchup_label(parent)
+        pid_to_side = {
+            p.get("id"): str(p.get("name") or "").strip().lower()
+            for p in (mu.get("participants") or [])
+            if isinstance(p, Mapping)
+        }
+        for mk in mkt_by_mu.get(mu.get("id"), []):
+            if mk.get("type") != "total" or mk.get("isAlternate"):
+                continue
+            prices = mk.get("prices") or []
+            over_p = None
+            under_p = None
+            for pr in prices:
+                if not isinstance(pr, Mapping):
+                    continue
+                side = str(
+                    pr.get("designation") or pid_to_side.get(pr.get("participantId")) or ""
+                ).lower()
+                if side == "over":
+                    over_p = pr
+                elif side == "under":
+                    under_p = pr
+            if (
+                not over_p
+                or not under_p
+                or over_p.get("points") is None
+                or over_p.get("price") is None
+                or under_p.get("price") is None
+            ):
+                continue
+            p_over, p_under = devig_two_sided(int(over_p["price"]), int(under_p["price"]))
+            out.append(
+                {
+                    "player": player_part,
+                    "player_norm": normalize_player_name(player_part),
+                    "matchup": matchup_lbl,
+                    "start_time": start_time,
+                    "stat_raw": stat_part,
+                    "stat": canonical_stat(stat_part),
+                    "line": float(over_p["points"]),
+                    "over_odds": int(over_p["price"]),
+                    "under_odds": int(under_p["price"]),
+                    "p_fair_over": p_over,
+                    "p_fair_under": p_under,
+                }
+            )
+    return out
+
+
 def fetch_pinnacle_arcadia_props(
-    sport: str, *, timeout: float = 12.0
+    sport: str,
+    *,
+    timeout: float = 12.0,
+    upcoming_only: bool = True,
 ) -> tuple[str, list[dict[str, Any]]]:
     """Fetch 2-sided sharp player props from Pinnacle's open Arcadia endpoint."""
     league_id = 889 if sport.strip().upper() == "NFL" else 487
@@ -282,56 +426,9 @@ def fetch_pinnacle_arcadia_props(
     except (OSError, ValueError, httpx.HTTPError) as exc:
         return f"ERR:{exc}", []
 
-    # Build matchup lookup for player special/prop rows
-    mu_map = {m.get("id"): m for m in matchups if isinstance(m, Mapping)}
-    # Pinnacle stores player props as matchups with type="special" linked via parentId
-    # and prices indexed under markets/straight by matchupId.
-    mkt_by_mu: dict[Any, list[dict[str, Any]]] = {}
-    for mk in markets:
-        if isinstance(mk, Mapping):
-            mkt_by_mu.setdefault(mk.get("matchupId"), []).append(dict(mk))
-
-    out: list[dict[str, Any]] = []
-    for mu in matchups:
-        if not isinstance(mu, Mapping) or mu.get("type") != "special":
-            continue
-        spec = mu.get("special") or {}
-        cat_desc = str(spec.get("description") or mu.get("description") or "")
-        # Typically "Player Name (Stat)"
-        parent = mu_map.get(mu.get("parentId"), {})
-        parts = parent.get("participants") or []
-        matchup_lbl = (
-            " @ ".join(str(p.get("name") or "") for p in parts[:2]) if len(parts) >= 2 else ""
-        )
-        mk_list = mkt_by_mu.get(mu.get("id"), [])
-        for mk in mk_list:
-            prices = mk.get("prices") or []
-            over_p = next(
-                (p for p in prices if str(p.get("designation") or "").lower() == "over"), None
-            )
-            under_p = next(
-                (p for p in prices if str(p.get("designation") or "").lower() == "under"), None
-            )
-            if not over_p or not under_p or over_p.get("points") is None:
-                continue
-            p_over, p_under = devig_two_sided(int(over_p["price"]), int(under_p["price"]))
-            player_part = cat_desc.split("(")[0].strip()
-            stat_part = cat_desc.split("(")[1].rstrip(") ") if "(" in cat_desc else cat_desc
-            out.append(
-                {
-                    "player": player_part,
-                    "player_norm": normalize_player_name(player_part),
-                    "matchup": matchup_lbl,
-                    "stat_raw": stat_part,
-                    "stat": canonical_stat(stat_part),
-                    "line": float(over_p["points"]),
-                    "over_odds": int(over_p["price"]),
-                    "under_odds": int(under_p["price"]),
-                    "p_fair_over": p_over,
-                    "p_fair_under": p_under,
-                }
-            )
-    return "OK", out
+    return "OK", parse_pinnacle_arcadia_specials(
+        matchups, markets, upcoming_only=upcoming_only
+    )
 
 
 def match_sharp_edges(
@@ -423,6 +520,7 @@ def run_scan(
     limit: int = 15,
     max_ticket_exposure: int = 1,
     timeout: float = 12.0,
+    upcoming_only: bool = True,
 ) -> dict[str, Any]:
     """Run live Underdog v2 vs Pinnacle Arcadia comparison across selected sports."""
     sports = ["NFL", "NBA"] if sport.lower() == "both" else [sport.upper()]
@@ -437,7 +535,9 @@ def run_scan(
     }
     for sp in sports:
         ud_status, ud_lines = fetch_underdog_v2_lines(sp, timeout=timeout)
-        pin_status, pin_lines = fetch_pinnacle_arcadia_props(sp, timeout=timeout)
+        pin_status, pin_lines = fetch_pinnacle_arcadia_props(
+            sp, timeout=timeout, upcoming_only=upcoming_only
+        )
         edges = (
             match_sharp_edges(ud_lines, pin_lines)
             if (ud_status == "OK" and pin_status == "OK")
@@ -471,6 +571,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=15)
     parser.add_argument("--max-ticket-exposure", type=int, default=1)
     parser.add_argument("--timeout", type=float, default=12.0)
+    parser.add_argument("--include-started", action="store_true")
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args(argv)
 
@@ -479,6 +580,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         limit=args.limit,
         max_ticket_exposure=args.max_ticket_exposure,
         timeout=args.timeout,
+        upcoming_only=not args.include_started,
     )
     txt = json.dumps(rep, indent=2, ensure_ascii=True) + "\n"
     if args.out is not None:

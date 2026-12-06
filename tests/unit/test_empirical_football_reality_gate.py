@@ -1,11 +1,14 @@
 """Regression tests for Empirical Football Reality Gates (R1-R7), NGS alias, and scanner."""
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 import pytest
 from intelligence.guardrails.empirical_football_reality_gate import (
     EmpiricalRealityGateError,
     assert_zero_overlap_tickets,
     check_data_freshness,
+    check_extreme_model_disagreement,
     check_prop_snap_floor,
     check_weather_integrity,
     compute_qb_swap_epa_haircut,
@@ -16,7 +19,10 @@ from intelligence.guardrails.empirical_football_reality_gate import (
     is_severe_weather,
     run_empirical_football_reality_gate,
 )
-from scripts.ops.live_sharp_pickem_scanner import estimate_calibrated_line_gap_prob
+from scripts.ops.live_sharp_pickem_scanner import (
+    estimate_calibrated_line_gap_prob,
+    parse_pinnacle_arcadia_specials,
+)
 
 
 def test_r1_stale_week10_parquet_fails_unless_live_espn_overlay_covers_week12() -> None:
@@ -200,3 +206,108 @@ def test_calibrated_line_gap_prob_avoids_naive_ratio_inflation() -> None:
         stat_key="rush_yds",
     )
     assert 0.50 < p < 0.65
+
+
+def test_r8_extreme_model_disagreement_quarantines_simulator_bugs() -> None:
+    """Gate R8 quarantines huge raw model vs market gaps instead of clamping to +0.092 #1."""
+    ok_core, reason_core = check_extreme_model_disagreement(
+        raw_model_prob=0.94, fair_market_prob=0.72, is_core_market=True
+    )
+    assert ok_core is False
+    assert "R8_EXTREME_DISAGREEMENT" in reason_core
+
+    ok_prop, reason_prop = check_extreme_model_disagreement(
+        raw_model_prob=0.95, fair_market_prob=0.50, is_core_market=False
+    )
+    assert ok_prop is False
+    assert "R8_EXTREME_DISAGREEMENT" in reason_prop
+
+    ok_good, reason_good = check_extreme_model_disagreement(
+        raw_model_prob=0.58, fair_market_prob=0.50, is_core_market=False
+    )
+    assert ok_good is True
+    assert reason_good == ""
+
+
+def test_pinnacle_arcadia_participant_id_and_total_stat_parser() -> None:
+    """Verify Arcadia specials resolve participantId Over/Under, embedded parents, and futures."""
+    matchups = [
+        {
+            "id": 1001,
+            "type": "special",
+            "special": {
+                "category": "Player Props",
+                "description": "Mason Rudolph Total Passing Yards",
+            },
+            "units": "Passing Yards",
+            "startTime": "2026-12-07T01:20:00Z",
+            "parent": {
+                "participants": [
+                    {"alignment": "away", "name": "Houston Texans"},
+                    {"alignment": "home", "name": "Pittsburgh Steelers"},
+                ]
+            },
+            "participants": [{"id": 11, "name": "Over"}, {"id": 12, "name": "Under"}],
+        },
+        {
+            "id": 1002,
+            "type": "special",
+            "special": {
+                "category": "Player Props",
+                "description": "Started Player Total Rush Yards",
+            },
+            "units": "Rushing Yards",
+            "startTime": "2026-12-06T18:00:00Z",
+            "parent": {
+                "participants": [
+                    {"alignment": "away", "name": "Detroit Lions"},
+                    {"alignment": "home", "name": "Atlanta Falcons"},
+                ]
+            },
+            "participants": [{"id": 21, "name": "Over"}, {"id": 22, "name": "Under"}],
+        },
+        {
+            "id": 1003,
+            "type": "special",
+            "special": {"category": "Futures", "description": "AFC West Winner"},
+            "startTime": "2026-12-07T01:20:00Z",
+            "participants": [{"id": 31, "name": "Denver Broncos"}],
+        },
+    ]
+    markets = [
+        {
+            "matchupId": 1001,
+            "type": "total",
+            "isAlternate": False,
+            "prices": [
+                {"participantId": 11, "points": 158.5, "price": -107},
+                {"participantId": 12, "points": 158.5, "price": -113},
+            ],
+        },
+        {
+            "matchupId": 1002,
+            "type": "total",
+            "isAlternate": False,
+            "prices": [
+                {"participantId": 21, "points": 75.5, "price": -110},
+                {"participantId": 22, "points": 75.5, "price": -110},
+            ],
+        },
+        {
+            "matchupId": 1003,
+            "type": "moneyline",
+            "prices": [{"participantId": 31, "price": -120}],
+        },
+    ]
+    now = datetime(2026, 12, 6, 20, 0, 0, tzinfo=UTC)
+    upcoming = parse_pinnacle_arcadia_specials(matchups, markets, upcoming_only=True, now_utc=now)
+    assert len(upcoming) == 1
+    assert upcoming[0]["player"] == "Mason Rudolph"
+    assert upcoming[0]["stat"] == "pass_yds"
+    assert upcoming[0]["line"] == 158.5
+    assert upcoming[0]["matchup"] == "Houston Texans @ Pittsburgh Steelers"
+    assert upcoming[0]["over_odds"] == -107
+    assert upcoming[0]["under_odds"] == -113
+
+    all_rows = parse_pinnacle_arcadia_specials(matchups, markets, upcoming_only=False, now_utc=now)
+    assert len(all_rows) == 2
