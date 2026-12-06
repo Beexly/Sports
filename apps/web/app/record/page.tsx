@@ -15,6 +15,7 @@ import { loadThreeLedgerEpochs } from "@/lib/proof/three-ledger-epochs";
 import { ThreeLedgerEpochPanel } from "@/components/proof/three-ledger-epoch-panel";
 import { ExternalVerifiersPanel } from "@/components/proof/external-verifiers-panel";
 import { CalibrationProgressCard } from "@/components/record/calibration-progress-card";
+import { CurrentEngineWalkForwardShowcase } from "@/components/record/current-engine-walkforward-showcase";
 import { TechnicalReceiptAccordion } from "@/components/record/technical-receipt-accordion";
 import { WEEK12_MNF_FINAL_SCORELINE } from "@/lib/nfl-postgame/public-feed";
 
@@ -163,6 +164,9 @@ export default function RecordPage(): JSX.Element {
 
         {/* Zone 2: Deepened 200-Bet Law & Settled Breakdown */}
         <CalibrationProgressCard ledger={ledger} />
+
+        {/* Zone 2B: Non-Live Current-Engine Pre-Kickoff Replay & Multi-Sport Proof */}
+        <CurrentEngineWalkForwardShowcase />
 
         {/* Zone 3: Three Separate Ledgers (Plain-English Main Cards + Collapsed Technical Proof) */}
         <ThreeLedgerEpochPanel epochs={threeLedgerEpochs} />
