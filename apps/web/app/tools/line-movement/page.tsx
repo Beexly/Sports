@@ -56,7 +56,7 @@ export default function LineMovementPage(): JSX.Element {
   const usingWeek13Board = activeSlate.week === 13 && week13Board.games.length > 0;
   const consensusBoard = usingWeek13Board ? week13Board : week12Board;
   const isArchivedPreWeek13Fallback =
-    !usingWeek13Board && activeSlate.week >= 13 && week12Board.games.length > 0;
+    !usingWeek13Board && activeSlate.week === 13 && week12Board.games.length > 0;
 
   return (
     <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-obsidian">

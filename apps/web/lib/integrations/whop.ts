@@ -7,6 +7,7 @@
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 import {
+  extractWhopPlanAndProductIds,
   WHOP_PLAN_ID_TO_PACK_SLUG,
   WHOP_PRODUCT_ID_TO_PACK_SLUG,
 } from "./whop-v1-entitlements";
@@ -30,14 +31,16 @@ function whopRecordMatchesExpectedSlug(
     return true;
   }
 
-  const planObj = record?.plan as Record<string, unknown> | undefined;
-  const prodObj = record?.product as Record<string, unknown> | undefined;
+  const extracted = extractWhopPlanAndProductIds(record);
+  const planId = extracted.planId ?? "";
+  const prodId = extracted.productId ?? "";
   const metaObj = record?.metadata as Record<string, unknown> | undefined;
-
-  const planId = String(record?.plan_id || planObj?.id || "").trim();
-  const prodId = String(record?.product_id || prodObj?.id || "").trim();
   const metaSlug = String(
-    metaObj?.gse_pack_slug || metaObj?.packageSlug || "",
+    extracted.metadata?.gse_pack_slug ||
+      extracted.metadata?.packageSlug ||
+      metaObj?.gse_pack_slug ||
+      metaObj?.packageSlug ||
+      "",
   )
     .trim()
     .toLowerCase();
