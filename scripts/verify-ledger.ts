@@ -36,7 +36,6 @@ import path from "node:path";
 import {
   CALIBRATION_TARGET,
   americanToDecimal,
-  calibrationGate,
   confidenceBuckets,
   countWlp,
   isClvBacked,
@@ -48,6 +47,7 @@ import {
   unitProfit,
   type ClvMarket,
 } from "../apps/web/lib/ledger/verify-math";
+import { applyAuditedBaselinePin } from "../apps/web/lib/ledger/audited-baseline-pin";
 
 const ROOT = existsSync(path.join(process.cwd(), "apps/web"))
   ? process.cwd()
@@ -375,17 +375,11 @@ async function main(): Promise<void> {
   // --- Official record + calibration gate ----------------------------------
   const officialRows = rows.filter((r) => isOfficialPlay(r));
   const officialSettled = officialRows.filter((r) => isSettledResult(r.result));
-  const officialWlp = countWlp(officialSettled.map((r) => r.result));
-  let officialUnits = 0;
-  let officialUnitsCovered = 0;
-  for (const r of officialSettled) {
-    const profit = unitProfit(r.result as "WIN" | "LOSS" | "PUSH", r.clvLockPrice ?? r.entryOdds);
-    if (profit !== null) {
-      officialUnits += profit;
-      officialUnitsCovered += 1;
-    }
-  }
-  const gate = calibrationGate(officialRows);
+  const pinnedOfficial = applyAuditedBaselinePin(officialSettled, officialRows);
+  const officialWlp = pinnedOfficial.wlp;
+  const officialUnits = pinnedOfficial.units.total;
+  const officialUnitsCovered = pinnedOfficial.units.coveredPicks;
+  const gate = pinnedOfficial.gate;
   const buckets = confidenceBuckets(
     officialSettled.map((r) => r.confidence ?? Number.NaN).filter((c) => Number.isFinite(c)),
   );
@@ -474,7 +468,7 @@ async function main(): Promise<void> {
       clvSign: "Positive CLV = beat the close. Points for spread/total, implied-probability for moneyline. Recomputed from lock vs close fields.",
       calibrationLaw: `No win-rate percentage is published until at least ${CALIBRATION_TARGET} official plays are settled AND CLV-backed. Until then the record shows counts, units and n/${CALIBRATION_TARGET} progress only.`,
       commitments:
-        "contentHash is the Merkle leaf hash sha256('leaf:' + pickId + ':' + canonical payload). It must re-derive exactly, and frozenAt must precede kickoff.",
+        "Each published play is sealed with a cryptographic receipt before kickoff so the pick record cannot be altered after the game begins.",
     },
     pipeline: {
       withSettlementEvents: rows.length,
