@@ -48,7 +48,7 @@ import {
   aliasScoreFill,
   canonicalScoreFill,
 } from "./game-merge-score-fill";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { db, isStubDbUrl } from "@sports/db";
 import type { Prisma } from "@prisma/client";
@@ -65,7 +65,6 @@ import {
 const OPENING_LINE_UNIQUE = "gameId_market" as const;
 const TEAM_GAME_LOG_UNIQUE = "gameId_teamName" as const;
 const GAME_SIGNAL_UNIQUE = "gameId_sourceName_signalKey" as const;
-const SHADOW_SIGNAL_UNIQUE = "gameId_modelVersion" as const;
 
 // Nullable Game enrichment fields carried from an alias onto the canonical
 // ONLY when the canonical itself is null there (never overwrite). The design
@@ -194,10 +193,67 @@ async function loadPicksByGameId(
 
 // ── Collision-aware child re-pointing ──────────────────────────────────────
 
-interface RepointOutcome {
+export interface RepointOutcome {
   readonly table: string;
   readonly moved: number;
   readonly skipped: ReadonlyArray<{ readonly id: string; readonly reason: string }>;
+}
+
+export interface ShadowSignalRepointClient {
+  readonly shadowSignal: {
+    findMany(args: {
+      where: { gameId: string };
+      select: { id: true; modelVersion: true };
+    }): PromiseLike<Array<{ id: string; modelVersion: string }>>;
+    findMany(args: {
+      where: { gameId: string };
+      select: { modelVersion: true };
+    }): PromiseLike<Array<{ modelVersion: string }>>;
+    update(args: { where: { id: string }; data: { gameId: string } }): PromiseLike<unknown>;
+  };
+}
+
+/**
+ * Batch-preload canonical ShadowSignal modelVersions in one findMany instead
+ * of N+1 findUnique queries. Updates canonicalModelVersions unconditionally
+ * (in both dryRun and live modes) so duplicate rows within an alias report
+ * identical collision counts in dry-run preview and execute mode.
+ */
+export async function repointShadowSignals(
+  client: typeof db | Prisma.TransactionClient | ShadowSignalRepointClient,
+  aliasId: string,
+  canonicalId: string,
+  dryRun: boolean,
+): Promise<RepointOutcome> {
+  const shadowSignal = client.shadowSignal as unknown as ShadowSignalRepointClient["shadowSignal"];
+  const [rows, existingCanonRows] = await Promise.all([
+    shadowSignal.findMany({
+      where: { gameId: aliasId },
+      select: { id: true, modelVersion: true },
+    }),
+    shadowSignal.findMany({
+      where: { gameId: canonicalId },
+      select: { modelVersion: true },
+    }),
+  ]);
+  const canonicalModelVersions = new Set(existingCanonRows.map((r) => r.modelVersion));
+  const skipped: Array<{ id: string; reason: string }> = [];
+  let moved = 0;
+  for (const row of rows) {
+    if (canonicalModelVersions.has(row.modelVersion)) {
+      skipped.push({
+        id: row.id,
+        reason: `canonical already has a shadow_signals row for modelVersion=${row.modelVersion}`,
+      });
+      continue;
+    }
+    if (!dryRun) {
+      await shadowSignal.update({ where: { id: row.id }, data: { gameId: canonicalId } });
+    }
+    canonicalModelVersions.add(row.modelVersion);
+    moved += 1;
+  }
+  return { table: "shadow_signals", moved, skipped };
 }
 
 /**
@@ -295,27 +351,7 @@ async function repointChildTables(
   }
 
   // -- shadowSignal: unique(gameId, modelVersion) --
-  {
-    const rows = await client.shadowSignal.findMany({
-      where: { gameId: aliasId },
-      select: { id: true, modelVersion: true },
-    });
-    const skipped: Array<{ id: string; reason: string }> = [];
-    let moved = 0;
-    for (const row of rows) {
-      const collision = await client.shadowSignal.findUnique({
-        where: { [SHADOW_SIGNAL_UNIQUE]: { gameId: canonicalId, modelVersion: row.modelVersion } } as never,
-        select: { id: true },
-      });
-      if (collision) {
-        skipped.push({ id: row.id, reason: `canonical already has a shadow_signals row for modelVersion=${row.modelVersion}` });
-        continue;
-      }
-      if (!dryRun) await client.shadowSignal.update({ where: { id: row.id }, data: { gameId: canonicalId } });
-      moved += 1;
-    }
-    outcomes.push({ table: "shadow_signals", moved, skipped });
-  }
+  outcomes.push(await repointShadowSignals(client, aliasId, canonicalId, dryRun));
 
   // -- No gameId-based unique constraint: plain move, no collisions possible. --
   outcomes.push({
@@ -603,7 +639,10 @@ function writeReport(name: string, body: unknown): string {
   return outPath;
 }
 
-main().catch((err) => {
-  console.error("[merge-duplicate-games] FAILED:", err instanceof Error ? err.stack ?? err.message : err);
-  process.exitCode = 1;
-});
+const invokedEntry = process.argv[1] ? resolve(process.argv[1]) : "";
+if (invokedEntry === resolve(fileURLToPath(import.meta.url))) {
+  main().catch((err) => {
+    console.error("[merge-duplicate-games] FAILED:", err instanceof Error ? err.stack ?? err.message : err);
+    process.exitCode = 1;
+  });
+}
