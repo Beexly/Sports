@@ -100,11 +100,11 @@ function useWhopCheckout() {
   return { state, message, startCheckout };
 }
 
-const eyebrow = "font-numerals text-[11px] uppercase tracking-[0.22em]";
+const eyebrow = "font-numerals text-[13px] font-semibold uppercase tracking-[0.12em]";
 
 function DisabledNote({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mt-3 border-t border-mineral pt-3 text-sm leading-6 text-ion-2">
+    <p className="mt-3 border-t border-mineral pt-3 text-sm leading-6 text-ion-1">
       {children}
     </p>
   );
@@ -118,7 +118,7 @@ export function PassReasoningPanel({ slateLabel }: { slateLabel: string }) {
       className="pt-2"
     >
       <div className="flex flex-wrap items-center gap-3">
-        <span className={`${eyebrow} border border-plasma px-2.5 py-1 text-plasma`}>
+        <span className={`${eyebrow} rounded border border-plasma-text/50 bg-obsidian px-2.5 py-1 text-plasma-text`}>
           Pass | free reasoning
         </span>
         <span className={`${eyebrow} text-ion-2`}>Badge of honor, not a hidden state</span>
@@ -128,17 +128,17 @@ export function PassReasoningPanel({ slateLabel }: { slateLabel: string }) {
       </p>
       <ul className="mt-4 space-y-2.5 text-sm leading-6 text-ion-1">
         <li className="flex gap-3">
-          <span aria-hidden className="mt-0.5 font-numerals text-plasma">01</span>
+          <span aria-hidden className="mt-0.5 font-numerals text-plasma-text">01</span>
           Every matchup failed at least one pre-game check: fresh injury news, real price edge, or
           final release safety.
         </li>
         <li className="flex gap-3">
-          <span aria-hidden className="mt-0.5 font-numerals text-plasma">02</span>
+          <span aria-hidden className="mt-0.5 font-numerals text-plasma-text">02</span>
           When oddsmakers already took away the good number, sitting out saves bankroll. We never
           force a pick just to sell a pack.
         </li>
         <li className="flex gap-3">
-          <span aria-hidden className="mt-0.5 font-numerals text-plasma">03</span>
+          <span aria-hidden className="mt-0.5 font-numerals text-plasma-text">03</span>
           Checkout opens only when a play clears all five checks. Reading why we passed stays free
           right here.
         </li>
@@ -185,21 +185,27 @@ export function SingleSlateCard({
     <article
       id={offer.slug}
       data-testid={`single-slate-card-${offer.slateKey}`}
-      className="flex h-full flex-col rounded-xl border border-mineral bg-eclipse"
+      className={`flex h-full flex-col rounded-[14px] border bg-eclipse ${
+        isSundayFeatured ? "border-mineral-hi border-t-2 border-t-plasma" : "border-mineral"
+      }`}
     >
       <header className="border-b border-mineral p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className={`${eyebrow} text-plasma`}>{offer.badge}</span>
+          <span className={`${eyebrow} text-plasma-text`}>{offer.badge}</span>
           {isSundayFeatured && (
             <span
               data-testid="sharp20-promo-badge"
-              className={`${eyebrow} rounded border border-plasma/60 bg-plasma/10 px-2 py-0.5 font-semibold text-plasma`}
+              className={`${eyebrow} rounded-md border px-2.5 py-1 ${
+                tier === "credit-back"
+                  ? "border-signal/50 bg-obsidian text-signal-soft"
+                  : "border-caution/50 bg-caution/10 text-caution"
+              }`}
             >
               {tier === "credit-back" ? "7-Day Free Replacement" : "Code SHARP20 - $29 -> $23.20"}
             </span>
           )}
         </div>
-        <h3 className="mt-2.5 font-display text-2xl text-ion-white sm:text-3xl">
+        <h3 className="mt-2.5 font-display text-2xl leading-[1.08] tracking-[-0.02em] text-ion-white sm:text-3xl">
           {offer.title}
         </h3>
         <p className="mt-1.5 text-sm leading-6 text-ion-1">{offer.subtitle}</p>
@@ -219,14 +225,14 @@ export function SingleSlateCard({
                 price_cents: offer.standardPriceCents,
               });
             }}
-            className={`min-h-[48px] rounded-lg border px-3 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma ${
+            className={`min-h-[56px] rounded-md border px-3.5 py-3 text-left transition-[background-color,border-color,color] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-eclipse ${
               tier === "standard"
-                ? "border-plasma bg-obsidian text-ion-white"
-                : "border-mineral bg-transparent text-ion-2 hover:border-mineral-hi"
+                ? "border-signal bg-signal text-signal-ink"
+                : "border-mineral-hi bg-obsidian text-ion-1 hover:border-signal/60 hover:text-ion-white"
             }`}
           >
             <span className={`${eyebrow} block`}>Standard</span>
-            <span className="mt-1 block font-numerals text-xl tabular-nums">
+            <span className="mt-1 block font-numerals text-xl font-bold tabular-nums">
               ${(offer.standardPriceCents / 100).toFixed(0)}
             </span>
           </button>
@@ -241,29 +247,29 @@ export function SingleSlateCard({
                 price_cents: offer.creditBackPriceCents,
               });
             }}
-            className={`min-h-[48px] rounded-lg border px-3 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma ${
+            className={`min-h-[56px] rounded-md border px-3.5 py-3 text-left transition-[background-color,border-color,color] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-eclipse ${
               tier === "credit-back"
-                ? "border-plasma bg-obsidian text-ion-white"
-                : "border-mineral bg-transparent text-ion-2 hover:border-mineral-hi"
+                ? "border-signal bg-signal text-signal-ink"
+                : "border-mineral-hi bg-obsidian text-ion-1 hover:border-signal/60 hover:text-ion-white"
             }`}
           >
             <span className={`${eyebrow} block`}>Credit-Back</span>
-            <span className="mt-1 block font-numerals text-xl tabular-nums">
+            <span className="mt-1 block font-numerals text-xl font-bold tabular-nums">
               ${(offer.creditBackPriceCents / 100).toFixed(0)}
             </span>
           </button>
         </div>
 
         {/* Plain-language protection terms */}
-        <p className="mt-4 border-l-2 border-l-plasma pl-3 text-xs leading-5 text-ion-1">
+        <p className="mt-4 border-l-2 border-l-mineral-hi pl-3.5 text-[13px] leading-5 text-ion-1">
           <strong className="text-ion-white">Credit-Back (7 Days):</strong> {offer.protectionCopy}
         </p>
 
         {/* What's inside */}
-        <ul className="mt-4 space-y-1.5 text-sm leading-6 text-ion-1">
+        <ul className="mt-5 space-y-2 text-sm leading-6 text-ion-1">
           {offer.highlights.map((h) => (
             <li key={h} className="flex gap-2">
-              <span aria-hidden className="text-plasma">-</span>
+              <span aria-hidden className="font-bold text-signal-soft">-</span>
               <span>{h}</span>
             </li>
           ))}
@@ -271,9 +277,23 @@ export function SingleSlateCard({
 
         {/* PASS-only state: collapsible reasoning so cards stay clean and easy to scan */}
         {!gate.checkoutEnabled && (
-          <details className="mt-4 border-t border-mineral pt-3">
-            <summary className="cursor-pointer select-none py-1 text-sm font-semibold text-ion-white hover:text-plasma">
-              Why is single-slate checkout paused right now?
+          <details className="group mt-4 border-t border-mineral pt-3">
+            <summary className="flex min-h-[44px] cursor-pointer list-none select-none items-center justify-between gap-2 py-2 text-sm font-semibold text-ion-white transition-colors hover:text-plasma-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma [&::-webkit-details-marker]:hidden">
+              <span>Why is single-slate checkout paused right now?</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 16 16"
+                fill="none"
+                className="h-4 w-4 shrink-0 text-ion-2 transition-transform duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-180"
+              >
+                <path
+                  d="M4 6l4 4 4-4"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </summary>
             <PassReasoningPanel slateLabel={slateLabel} />
           </details>
@@ -301,10 +321,10 @@ export function SingleSlateCard({
                 { packageName: offer.title, price: priceCents / 100 },
               )
             }
-            className={`mt-4 min-h-[48px] w-full rounded-lg px-5 py-3 font-numerals text-sm uppercase tracking-[0.18em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma ${
+            className={`mt-4 min-h-[48px] w-full rounded-md px-5 py-3 font-numerals text-sm font-bold uppercase tracking-[0.12em] transition-[background-color,border-color,color] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-eclipse ${
               checkoutOpen
                 ? "bg-plasma text-plasma-ink hover:bg-plasma-glow"
-                : "cursor-not-allowed border border-mineral bg-transparent text-ion-2"
+                : "cursor-not-allowed border border-mineral-hi bg-obsidian text-ion-2"
             }`}
           >
             {state === "loading"
@@ -401,7 +421,7 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
 
   return (
     <div>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-3">
         {MEMBERSHIP_PLANS.map((plan) => {
           const configured = availability[plan.id];
           const enabled = configured;
@@ -423,12 +443,12 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
                   { packageName: plan.id, price: plan.priceCents / 100 },
                 );
               }}
-              className={`min-h-[120px] rounded-lg border px-5 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma ${
+              className={`min-h-[132px] rounded-[10px] border px-5 py-5 text-left transition-[background-color,border-color,color] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-eclipse ${
                 enabled
                   ? isFounding
                     ? "border-plasma bg-plasma text-plasma-ink hover:bg-plasma-glow"
-                    : "border-mineral-hi bg-obsidian text-ion-white hover:border-plasma"
-                  : "cursor-not-allowed border-mineral bg-transparent text-ion-2"
+                    : "border-mineral-hi bg-obsidian text-ion-white hover:border-plasma hover:bg-titanium"
+                  : "cursor-not-allowed border-mineral bg-obsidian/50 text-ion-2"
               }`}
             >
               <span className={`${eyebrow} block ${enabled && isFounding ? "text-plasma-ink" : "text-ion-2"}`}>
@@ -444,7 +464,7 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
                   <span className="text-sm font-normal">/mo</span>
                 )}
               </span>
-              <span className={`mt-1.5 block text-xs leading-5 ${enabled && isFounding ? "text-plasma-ink/90" : "text-ion-1"}`}>
+              <span className={`mt-2 block text-[13px] leading-5 ${enabled && isFounding ? "font-medium text-plasma-ink" : "text-ion-1"}`}>
                 {plan.id === "founding-monthly"
                   ? "Live Price Gaps + Galaxy Picks + DraftKings DFS"
                   : plan.id === "standard-monthly"
@@ -452,7 +472,7 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
                     : "$149 Rest-of-Season one-time through Playoffs"}
               </span>
               {state === "loading" && activePlan === plan.id && (
-                <span className="mt-1 block text-xs">Opening checkout...</span>
+                <span className="mt-1.5 block text-[13px] font-semibold">Opening checkout...</span>
               )}
             </button>
           );

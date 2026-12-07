@@ -76,7 +76,7 @@ export function PackagesHeadline({
   }, [checkoutEnabled, defaultHeadline, officialPlayCount, slateLabel, week]);
 
   return (
-    <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] text-ion-white sm:text-6xl">
+    <h1 className="mt-4 max-w-3xl text-balance font-display text-4xl leading-[1.02] tracking-[-0.02em] text-ion-white sm:text-6xl">
       {headline}
     </h1>
   );

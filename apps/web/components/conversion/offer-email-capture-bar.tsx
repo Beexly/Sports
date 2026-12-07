@@ -74,16 +74,16 @@ export function OfferEmailCaptureBar({
     <section
       data-testid={`offer-email-capture-bar-${surface}`}
       aria-label="Week 13 Injury Alerts and Offer Sign-Up"
-      className={`w-full rounded-2xl border border-mineral-hi bg-eclipse p-5 text-ion-white shadow-xl sm:p-6 ${className}`.trim()}
+      className={`w-full rounded-[14px] border border-mineral-hi bg-eclipse p-5 text-ion-white sm:p-6 ${className}`.trim()}
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-xl">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-plasma">
+          <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-plasma-text">
             Pre-Inactives Alerts &amp; Instant Offer Access
           </p>
           <p className="mt-1.5 text-sm font-medium leading-6 text-ion-white sm:text-base">
             Get Week 13 pre-inactives injury alerts + instant{" "}
-            <strong className="text-plasma">SHARP20</strong> ($23.20 Standard Pack; Credit-Back
+            <strong className="text-caution">SHARP20</strong> ($23.20 Standard Pack; Credit-Back
             excluded) &amp; live +EV drop notifications.
           </p>
         </div>
@@ -92,26 +92,26 @@ export function OfferEmailCaptureBar({
           <div
             role="status"
             aria-live="polite"
-            className="flex flex-col gap-2 rounded-xl border border-plasma/50 bg-plasma/10 px-4 py-3 text-sm text-ion-white lg:max-w-md"
+            className="flex flex-col gap-2 rounded-[10px] border border-signal/50 bg-obsidian px-4 py-3.5 text-sm text-ion-white lg:max-w-md"
           >
-            <p className="font-semibold text-plasma">
+            <p className="font-semibold text-signal-soft">
               You are on the Week 13 alert list.
             </p>
-            <p className="text-xs leading-5 text-ion-1">
-              Use code <strong className="text-plasma">SHARP20</strong> at checkout on Standard
+            <p className="text-[13px] leading-5 text-ion-1">
+              Use code <strong className="text-caution">SHARP20</strong> at checkout on Standard
               Packs ($23.20) &amp; Pro/Elite Memberships (Credit-Back excluded), or inspect free
               live edges now.
             </p>
-            <div className="mt-1 flex flex-wrap gap-3 text-xs font-semibold">
+            <div className="mt-1 flex flex-wrap gap-3 text-[13px] font-semibold">
               <Link
                 href="/packages#sunday-full-slate-pack"
-                className="inline-flex min-h-[36px] items-center text-plasma underline underline-offset-4 hover:text-ion-white"
+                className="inline-flex min-h-[44px] items-center text-signal-soft underline underline-offset-4 hover:text-ion-white"
               >
                 Open Sunday Packs ($23.20 Std / $39 CB) -&gt;
               </Link>
               <Link
                 href="/ev"
-                className="inline-flex min-h-[36px] items-center text-ion-1 underline underline-offset-4 hover:text-ion-white"
+                className="inline-flex min-h-[44px] items-center text-ion-white underline underline-offset-4 hover:text-signal-soft"
               >
                 Open Free /ev Scanner -&gt;
               </Link>
@@ -132,12 +132,12 @@ export function OfferEmailCaptureBar({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@domain.com"
-                className="min-h-[46px] flex-1 rounded-xl border border-mineral bg-carbon px-4 py-2.5 text-sm text-ion-white placeholder:text-ion-2 focus:border-plasma focus:outline-none focus:ring-2 focus:ring-plasma/40"
+                className="min-h-[48px] flex-1 rounded-md border border-mineral-hi bg-obsidian px-4 py-2.5 text-sm text-ion-white placeholder:text-ion-2 focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/40"
               />
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex min-h-[46px] shrink-0 items-center justify-center rounded-xl bg-plasma px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-plasma-ink transition hover:bg-plasma-glow disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-md bg-plasma px-5 py-2.5 font-numerals text-[13px] font-bold uppercase tracking-[0.12em] text-plasma-ink transition-[background-color,border-color,color] duration-[180ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-plasma-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-eclipse disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? "Sending..." : "Get Alerts + SHARP20"}
               </button>
@@ -145,7 +145,7 @@ export function OfferEmailCaptureBar({
 
             <label
               htmlFor={consentId}
-              className="flex min-h-[44px] cursor-pointer items-start gap-2.5 text-xs leading-5 text-ion-2"
+              className="flex min-h-[44px] cursor-pointer items-start gap-3 py-1 text-[13px] leading-5 text-ion-1"
             >
               <input
                 id={consentId}
@@ -153,7 +153,7 @@ export function OfferEmailCaptureBar({
                 type="checkbox"
                 checked={consented}
                 onChange={(e) => setConsented(e.target.checked)}
-                className="mt-0.5 h-5 w-5 shrink-0 rounded border-mineral bg-carbon accent-plasma"
+                className="mt-0.5 h-5 w-5 shrink-0 rounded border-mineral-hi bg-obsidian accent-plasma"
               />
               <span>
                 Yes, email me Week 13 pre-inactives injury alerts, SHARP20 Standard Pack offers, and
@@ -162,7 +162,7 @@ export function OfferEmailCaptureBar({
             </label>
 
             {errorMsg ? (
-              <p role="alert" aria-live="polite" className="text-xs font-medium text-alert">
+              <p role="alert" aria-live="polite" className="text-[13px] font-medium text-alert">
                 {errorMsg}
               </p>
             ) : null}
