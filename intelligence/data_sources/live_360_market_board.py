@@ -13,7 +13,11 @@ Clean-room connectors fetching strictly live public endpoints:
 from __future__ import annotations
 
 import concurrent.futures
-from collections.abc import Sequence
+import json
+import os
+import re
+import unicodedata
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -22,12 +26,19 @@ import httpx
 
 from intelligence.props.gse_prop_composite_and_edge_engine import (
     detect_consensus_line_outliers,
+    shin_devig_pair,
 )
 
 BROWSER_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
     "Accept": "application/json",
 }
+
+PINNACLE_ARCADIA_BASE = "https://guest.api.arcadia.pinnacle.com/0.1"
+PINNACLE_NFL_LEAGUE_ID = 889
+PINNACLE_PUBLIC_GUEST_KEY = os.environ.get(
+    "PINNACLE_GUEST_KEY", "CmX2KcMrXuFmNg6YFbmTxE0y9CIrOi0R"
+)
 
 TEAM_SYNONYMS: dict[str, tuple[str, ...]] = {
     "ARI": ("ARI CARDINALS", "ARIZONA CARDINALS", "CARDINALS"),
@@ -508,3 +519,1055 @@ def fetch_live_ngs_matchup_profiles(
         "matched_counts": counts,
         "players_by_lower_name": profiles_by_name,
     }
+
+
+def _pinnacle_headers() -> dict[str, str]:
+    return {**BROWSER_HEADERS, "X-API-Key": PINNACLE_PUBLIC_GUEST_KEY}
+
+
+def _norm_board_text(raw: Any) -> str:
+    s = unicodedata.normalize("NFKD", str(raw or "")).encode("ascii", "ignore").decode("ascii")
+    s = re.sub(r"[^a-zA-Z0-9\s+]", " ", s).lower()
+    return " ".join(s.split())
+
+
+_ABBR_ALIASES: dict[str, tuple[str, ...]] = {
+    "LA": ("LA", "LAR"),
+    "LAR": ("LA", "LAR"),
+    "WAS": ("WAS", "WSH"),
+    "WSH": ("WAS", "WSH"),
+}
+
+
+def _match_team_abbr_in_text(text: Any, away: str, home: str) -> str | None:
+    raw = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode("ascii")
+    up = re.sub(r"\s+", " ", raw.upper()).strip()
+    if not up:
+        return None
+    aw_u = away.strip().upper()
+    hm_u = home.strip().upper()
+
+    def _matches(abbr: str) -> bool:
+        keys = _ABBR_ALIASES.get(abbr, (abbr,))
+        for k in keys:
+            for syn in TEAM_SYNONYMS.get(k, ()):
+                if syn in up:
+                    return True
+            if re.search(rf"\b{re.escape(k)}\b", up):
+                return True
+        return False
+
+    aw_hit = _matches(aw_u)
+    hm_hit = _matches(hm_u)
+    if aw_hit and not hm_hit:
+        return aw_u
+    if hm_hit and not aw_hit:
+        return hm_u
+    return None
+
+
+_PINNACLE_PROP_STAT_RULES: tuple[tuple[tuple[str, ...], str, str, str, str], ...] = (
+    (
+        ("passing + rushing yards", "pass + rush yards", "passing and rushing yards"),
+        "pass_rush_yds",
+        "Passing + Rushing Yards O/U",
+        "Passing + Rushing Yards",
+        "QB Props",
+    ),
+    (
+        ("rushing + receiving yards", "rush + rec yards", "rushing and receiving yards"),
+        "rush_rec_yds",
+        "Rushing + Receiving Yards O/U",
+        "Rush + Rec Yards",
+        "Skill Props",
+    ),
+    (
+        ("passing yards", "pass yards", "pass yds"),
+        "pass_yds",
+        "Passing Yards O/U",
+        "Passing Yards",
+        "QB Props",
+    ),
+    (
+        ("passing touchdowns", "passing tds", "pass tds"),
+        "pass_tds",
+        "Passing Touchdowns O/U",
+        "Passing TDs",
+        "QB Props",
+    ),
+    (
+        ("passing attempts", "pass attempts", "pass att"),
+        "pass_att",
+        "Passing Attempts O/U",
+        "Pass Attempts",
+        "QB Props",
+    ),
+    (
+        ("passing completions", "pass completions"),
+        "pass_comp",
+        "Passing Completions O/U",
+        "Pass Completions",
+        "QB Props",
+    ),
+    (
+        ("interceptions thrown", "interceptions"),
+        "ints",
+        "Interceptions Thrown O/U",
+        "Interceptions",
+        "QB Props",
+    ),
+    (
+        ("rushing yards", "rush yards", "rush yds"),
+        "rush_yds",
+        "Rushing Yards O/U",
+        "Rushing Yards",
+        "RB Props",
+    ),
+    (
+        ("rushing attempts", "rush attempts", "carries"),
+        "rush_att",
+        "Rushing Attempts O/U",
+        "Rushing Attempts",
+        "RB Props",
+    ),
+    (
+        ("receiving yards", "rec yards", "rec yds"),
+        "rec_yds",
+        "Receiving Yards O/U",
+        "Receiving Yards",
+        "WR Props",
+    ),
+    (
+        ("receptions",),
+        "receptions",
+        "Receptions O/U",
+        "Receptions",
+        "WR Props",
+    ),
+    (
+        ("field goals made", "fg made"),
+        "fgm",
+        "Field Goals Made O/U",
+        "Field Goals Made",
+        "Kicking",
+    ),
+    (
+        ("kicking points",),
+        "kicking_pts",
+        "Kicking Points O/U",
+        "Kicking Points",
+        "Kicking",
+    ),
+    (
+        ("extra points made",),
+        "pat",
+        "Extra Points Made O/U",
+        "Extra Points Made",
+        "Kicking",
+    ),
+)
+
+
+def _parse_pinnacle_prop_descriptor(
+    description: str, *, fallback_player: str = ""
+) -> tuple[str, str, str, str, str] | None:
+    """Return `(player_name, stat_key, dk_suffix, stat_family, cat_name)` if matched."""
+    raw = unicodedata.normalize("NFKD", str(description or "")).encode("ascii", "ignore").decode("ascii")
+    raw_clean = " ".join(raw.split()).strip()
+    low = raw_clean.lower()
+    for phrases, stat_key, dk_suffix, stat_family, cat_name in _PINNACLE_PROP_STAT_RULES:
+        for phrase in phrases:
+            idx = low.find(phrase)
+            if idx == -1:
+                continue
+            prefix = raw_clean[:idx].strip(" :-")
+            prefix = re.sub(r"(?i)\s+total$", "", prefix).strip()
+            player_name = prefix or fallback_player.strip()
+            if not player_name:
+                return None
+            return player_name, stat_key, dk_suffix, stat_family, cat_name
+    return None
+
+
+def _price_side_token(price_row: Mapping[str, Any], part_by_id: Mapping[Any, str]) -> str:
+    desig = str(price_row.get("designation") or "").strip().lower()
+    if desig:
+        return desig
+    pid = price_row.get("participantId")
+    if pid is not None and pid in part_by_id:
+        return str(part_by_id[pid]).strip().lower()
+    return ""
+
+
+def _build_pin_team_total_market_name(team_abbr: str, period: int) -> str:
+    if period == 1:
+        return f"{team_abbr}: Team Total Points - 1st Half"
+    return f"{team_abbr}: Team Total Points"
+
+
+def fetch_pinnacle_arcadia_nfl_benchmark(
+    away: str,
+    home: str,
+    *,
+    timeout: float = 12.0,
+    league_id: int = PINNACLE_NFL_LEAGUE_ID,
+    include_related: bool = True,
+    matchups: Sequence[dict[str, Any]] | None = None,
+    straight_markets: Sequence[dict[str, Any]] | None = None,
+    related_markets: Sequence[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Fetch Pinnacle Arcadia public guest benchmark (period=0, period=1, related props)."""
+    aw_u = away.strip().upper()
+    hm_u = home.strip().upper()
+    headers = _pinnacle_headers()
+
+    raw_matchups = (
+        list(matchups)
+        if matchups is not None
+        else _http_get_json(
+            f"{PINNACLE_ARCADIA_BASE}/leagues/{int(league_id)}/matchups",
+            headers=headers,
+            timeout=timeout,
+        )
+    )
+    if isinstance(raw_matchups, Mapping):
+        raw_matchups = list(raw_matchups.get("matchups") or raw_matchups.get("items") or [])
+
+    parent_matchup: dict[str, Any] | None = None
+    away_name = aw_u
+    home_name = hm_u
+    for mu in raw_matchups:
+        if not isinstance(mu, Mapping):
+            continue
+        if str(mu.get("type") or "matchup").lower() not in ("matchup", "game", ""):
+            continue
+        parts = mu.get("participants") or []
+        aw_p = next((p for p in parts if str(p.get("alignment") or "").lower() == "away"), None)
+        hm_p = next((p for p in parts if str(p.get("alignment") or "").lower() == "home"), None)
+        if not aw_p or not hm_p:
+            continue
+        if (
+            _match_team_abbr_in_text(aw_p.get("name"), aw_u, hm_u) == aw_u
+            and _match_team_abbr_in_text(hm_p.get("name"), aw_u, hm_u) == hm_u
+        ):
+            parent_matchup = dict(mu)
+            away_name = str(aw_p.get("name") or aw_u).strip()
+            home_name = str(hm_p.get("name") or hm_u).strip()
+            break
+
+    if parent_matchup is None:
+        raise RuntimeError(f"Pinnacle Arcadia matchup not found for {aw_u} @ {hm_u}")
+
+    parent_id = int(parent_matchup["id"])
+    specials_by_id: dict[int, dict[str, Any]] = {}
+    for mu in raw_matchups:
+        if not isinstance(mu, Mapping):
+            continue
+        if str(mu.get("type") or "").lower() != "special":
+            continue
+        pid_raw = mu.get("parentId")
+        if pid_raw is None or int(pid_raw) != parent_id:
+            continue
+        specials_by_id[int(mu["id"])] = dict(mu)
+
+    raw_straight = (
+        list(straight_markets)
+        if straight_markets is not None
+        else _http_get_json(
+            f"{PINNACLE_ARCADIA_BASE}/leagues/{int(league_id)}/markets/straight",
+            headers=headers,
+            timeout=timeout,
+        )
+    )
+    if isinstance(raw_straight, Mapping):
+        raw_straight = list(raw_straight.get("markets") or raw_straight.get("items") or [])
+
+    raw_related: list[dict[str, Any]] = []
+    if related_markets is not None:
+        raw_related = list(related_markets)
+    elif include_related:
+        try:
+            rel_resp = _http_get_json(
+                f"{PINNACLE_ARCADIA_BASE}/matchups/{parent_id}/markets/related/straight",
+                headers=headers,
+                timeout=timeout,
+            )
+            if isinstance(rel_resp, Mapping):
+                raw_related = list(rel_resp.get("markets") or rel_resp.get("items") or [])
+            elif isinstance(rel_resp, list):
+                raw_related = list(rel_resp)
+        except (httpx.HTTPError, RuntimeError, OSError, ValueError):
+            raw_related = []
+
+    periods: dict[str, dict[str, Any]] = {"full_game": {}, "1H": {}}
+    two_sided_markets: list[dict[str, Any]] = []
+    player_props: list[dict[str, Any]] = []
+
+    for mkt in raw_straight:
+        if not isinstance(mkt, Mapping):
+            continue
+        if int(mkt.get("matchupId") or -1) != parent_id:
+            continue
+        if bool(mkt.get("isAlternate")):
+            continue
+        status_l = str(mkt.get("status") or "open").strip().lower()
+        if status_l and status_l not in ("open", "live", "active"):
+            continue
+        period = int(mkt.get("period") if mkt.get("period") is not None else -1)
+        if period not in (0, 1):
+            continue
+        p_bucket = "full_game" if period == 0 else "1H"
+        cat_name = "Game Lines" if period == 0 else "1st Half"
+        mtype = str(mkt.get("type") or "").strip().lower()
+
+        by_side: dict[str, Mapping[str, Any]] = {}
+        for pr in mkt.get("prices") or []:
+            tok = _price_side_token(pr, {})
+            if tok:
+                by_side[tok] = pr
+
+        if mtype == "spread" and "away" in by_side and "home" in by_side:
+            aw_pr, hm_pr = by_side["away"], by_side["home"]
+            aw_o = _parse_dk_american(aw_pr.get("price"))
+            hm_o = _parse_dk_american(hm_pr.get("price"))
+            aw_pts = aw_pr.get("points")
+            hm_pts = hm_pr.get("points")
+            if aw_o is None or hm_o is None or aw_pts is None or hm_pts is None:
+                continue
+            fair_aw, fair_hm = shin_devig_pair(aw_o, hm_o)
+            aw_f, hm_f = float(aw_pts), float(hm_pts)
+            periods[p_bucket]["spread"] = {
+                "away_line": aw_f,
+                "home_line": hm_f,
+                "away_odds": int(aw_o),
+                "home_odds": int(hm_o),
+                "fair_away_prob": round(float(fair_aw), 4),
+                "fair_home_prob": round(float(fair_hm), 4),
+                "two_sided": True,
+            }
+            two_sided_markets.append(
+                {
+                    "category_name": cat_name,
+                    "market_id": f"pin_{mkt.get('id', '')}",
+                    "market_name": "Spread" if period == 0 else "Spread 1st Half",
+                    "player_name": "",
+                    "line": aw_f,
+                    "side_a_label": away_name,
+                    "side_a_odds": int(aw_o),
+                    "side_a_points": aw_f,
+                    "side_b_label": home_name,
+                    "side_b_odds": int(hm_o),
+                    "side_b_points": hm_f,
+                    "pinnacle_side_a_points": aw_f,
+                    "pinnacle_side_b_points": hm_f,
+                    "pinnacle_line": aw_f,
+                    "pinnacle_source": "pinnacle_arcadia_889",
+                    "two_sided": True,
+                    "source": "pinnacle_arcadia_889",
+                }
+            )
+        elif mtype == "total" and "over" in by_side and "under" in by_side:
+            ov_pr, un_pr = by_side["over"], by_side["under"]
+            ov_o = _parse_dk_american(ov_pr.get("price"))
+            un_o = _parse_dk_american(un_pr.get("price"))
+            pts_raw = ov_pr.get("points") if ov_pr.get("points") is not None else un_pr.get("points")
+            if ov_o is None or un_o is None or pts_raw is None:
+                continue
+            fair_ov, fair_un = shin_devig_pair(ov_o, un_o)
+            line_f = float(pts_raw)
+            periods[p_bucket]["total"] = {
+                "line": line_f,
+                "over_odds": int(ov_o),
+                "under_odds": int(un_o),
+                "fair_over_prob": round(float(fair_ov), 4),
+                "fair_under_prob": round(float(fair_un), 4),
+                "two_sided": True,
+            }
+            two_sided_markets.append(
+                {
+                    "category_name": cat_name,
+                    "market_id": f"pin_{mkt.get('id', '')}",
+                    "market_name": "Total" if period == 0 else "Total 1st Half",
+                    "player_name": "",
+                    "line": line_f,
+                    "side_a_label": "Over",
+                    "side_a_odds": int(ov_o),
+                    "side_a_points": line_f,
+                    "side_b_label": "Under",
+                    "side_b_odds": int(un_o),
+                    "side_b_points": line_f,
+                    "pinnacle_line": line_f,
+                    "pinnacle_over_odds": int(ov_o),
+                    "pinnacle_under_odds": int(un_o),
+                    "pinnacle_fair_over_prob": round(float(fair_ov), 4),
+                    "pinnacle_fair_under_prob": round(float(fair_un), 4),
+                    "pinnacle_source": "pinnacle_arcadia_889",
+                    "two_sided": True,
+                    "source": "pinnacle_arcadia_889",
+                }
+            )
+        elif mtype == "moneyline" and "away" in by_side and "home" in by_side:
+            aw_o = _parse_dk_american(by_side["away"].get("price"))
+            hm_o = _parse_dk_american(by_side["home"].get("price"))
+            if aw_o is None or hm_o is None:
+                continue
+            fair_aw, fair_hm = shin_devig_pair(aw_o, hm_o)
+            periods[p_bucket]["moneyline"] = {
+                "away_odds": int(aw_o),
+                "home_odds": int(hm_o),
+                "fair_away_prob": round(float(fair_aw), 4),
+                "fair_home_prob": round(float(fair_hm), 4),
+                "two_sided": True,
+            }
+            two_sided_markets.append(
+                {
+                    "category_name": cat_name,
+                    "market_id": f"pin_{mkt.get('id', '')}",
+                    "market_name": "Moneyline" if period == 0 else "Moneyline 1st Half",
+                    "player_name": "",
+                    "line": None,
+                    "side_a_label": away_name,
+                    "side_a_odds": int(aw_o),
+                    "side_a_points": None,
+                    "side_b_label": home_name,
+                    "side_b_odds": int(hm_o),
+                    "side_b_points": None,
+                    "pinnacle_side_a_odds": int(aw_o),
+                    "pinnacle_side_b_odds": int(hm_o),
+                    "pinnacle_source": "pinnacle_arcadia_889",
+                    "two_sided": True,
+                    "source": "pinnacle_arcadia_889",
+                }
+            )
+        elif mtype == "team_total" and "over" in by_side and "under" in by_side:
+            side_tok = str(mkt.get("side") or "").strip().lower()
+            if side_tok not in ("away", "home"):
+                continue
+            ov_pr, un_pr = by_side["over"], by_side["under"]
+            ov_o = _parse_dk_american(ov_pr.get("price"))
+            un_o = _parse_dk_american(un_pr.get("price"))
+            pts_raw = ov_pr.get("points") if ov_pr.get("points") is not None else un_pr.get("points")
+            if ov_o is None or un_o is None or pts_raw is None:
+                continue
+            fair_ov, fair_un = shin_devig_pair(ov_o, un_o)
+            line_f = float(pts_raw)
+            tt_key = f"team_total_{side_tok}"
+            team_abbr = aw_u if side_tok == "away" else hm_u
+            periods[p_bucket][tt_key] = {
+                "line": line_f,
+                "over_odds": int(ov_o),
+                "under_odds": int(un_o),
+                "fair_over_prob": round(float(fair_ov), 4),
+                "fair_under_prob": round(float(fair_un), 4),
+                "two_sided": True,
+            }
+            two_sided_markets.append(
+                {
+                    "category_name": "Team Totals" if period == 0 else "1st Half",
+                    "market_id": f"pin_{mkt.get('id', '')}",
+                    "market_name": _build_pin_team_total_market_name(team_abbr, period),
+                    "player_name": "",
+                    "line": line_f,
+                    "side_a_label": "Over",
+                    "side_a_odds": int(ov_o),
+                    "side_a_points": line_f,
+                    "side_b_label": "Under",
+                    "side_b_odds": int(un_o),
+                    "side_b_points": line_f,
+                    "pinnacle_line": line_f,
+                    "pinnacle_over_odds": int(ov_o),
+                    "pinnacle_under_odds": int(un_o),
+                    "pinnacle_source": "pinnacle_arcadia_889",
+                    "two_sided": True,
+                    "source": "pinnacle_arcadia_889",
+                }
+            )
+
+    seen_prop_keys: set[tuple[str, str, int, float]] = set()
+    for mkt in list(raw_related) + list(raw_straight):
+        if not isinstance(mkt, Mapping):
+            continue
+        mid = int(mkt.get("matchupId") or -1)
+        if mid not in specials_by_id:
+            continue
+        if bool(mkt.get("isAlternate")):
+            continue
+        status_l = str(mkt.get("status") or "open").strip().lower()
+        if status_l and status_l not in ("open", "live", "active"):
+            continue
+        period = int(mkt.get("period") if mkt.get("period") is not None else 0)
+        if period != 0:
+            continue
+        spec = specials_by_id[mid]
+        spec_meta = spec.get("special") or {}
+        cat_s = str(spec_meta.get("category") or "").lower()
+        desc_s = str(spec_meta.get("description") or "").strip()
+        if "player" not in cat_s and not desc_s:
+            continue
+        parsed_prop = _parse_pinnacle_prop_descriptor(desc_s)
+        if parsed_prop is None:
+            continue
+        player_name, stat_key, dk_suffix, stat_family, prop_cat = parsed_prop
+
+        part_by_id = {
+            p.get("id"): str(p.get("name") or "")
+            for p in (spec.get("participants") or [])
+            if p.get("id") is not None
+        }
+        by_side: dict[str, Mapping[str, Any]] = {}
+        for pr in mkt.get("prices") or []:
+            tok = _price_side_token(pr, part_by_id)
+            if tok in ("over", "under"):
+                by_side[tok] = pr
+        if "over" not in by_side or "under" not in by_side:
+            continue
+        ov_pr, un_pr = by_side["over"], by_side["under"]
+        ov_o = _parse_dk_american(ov_pr.get("price"))
+        un_o = _parse_dk_american(un_pr.get("price"))
+        pts_raw = ov_pr.get("points") if ov_pr.get("points") is not None else un_pr.get("points")
+        if ov_o is None or un_o is None or pts_raw is None:
+            continue
+        line_f = float(pts_raw)
+        dedupe_k = (_norm_board_text(player_name), stat_key, period, line_f)
+        if dedupe_k in seen_prop_keys:
+            continue
+        seen_prop_keys.add(dedupe_k)
+
+        fair_ov, fair_un = shin_devig_pair(ov_o, un_o)
+        player_props.append(
+            {
+                "player": player_name,
+                "player_name": player_name,
+                "player_norm": _norm_board_text(player_name),
+                "stat_key": stat_key,
+                "stat_raw": desc_s,
+                "stat_label": stat_family,
+                "dk_market_suffix": dk_suffix,
+                "dk_market_name": f"{player_name} {dk_suffix}",
+                "period": period,
+                "line": line_f,
+                "over_odds": int(ov_o),
+                "under_odds": int(un_o),
+                "fair_over_prob": round(float(fair_ov), 4),
+                "fair_under_prob": round(float(fair_un), 4),
+                "two_sided": True,
+                "source": "pinnacle_arcadia_889",
+            }
+        )
+        two_sided_markets.append(
+            {
+                "category_name": prop_cat,
+                "market_id": f"pin_{mkt.get('id', '')}",
+                "market_name": f"{player_name} {dk_suffix}",
+                "player_name": player_name,
+                "line": line_f,
+                "side_a_label": "Over",
+                "side_a_odds": int(ov_o),
+                "side_a_points": line_f,
+                "side_b_label": "Under",
+                "side_b_odds": int(un_o),
+                "side_b_points": line_f,
+                "pinnacle_line": line_f,
+                "pinnacle_over_odds": int(ov_o),
+                "pinnacle_under_odds": int(un_o),
+                "pinnacle_fair_over_prob": round(float(fair_ov), 4),
+                "pinnacle_fair_under_prob": round(float(fair_un), 4),
+                "pinnacle_source": "pinnacle_arcadia_889",
+                "two_sided": True,
+                "source": "pinnacle_arcadia_889",
+            }
+        )
+
+    return {
+        "schema": "gse_pinnacle_arcadia_benchmark_v1",
+        "source": "pinnacle_arcadia_889",
+        "used_in_simulation_features": False,
+        "away": aw_u,
+        "home": hm_u,
+        "matchup": f"{aw_u} @ {hm_u}",
+        "pinnacle_matchup_id": parent_id,
+        "periods": periods,
+        "player_props": player_props,
+        "two_sided_markets": two_sided_markets,
+        "two_sided_count": len(two_sided_markets),
+    }
+
+
+def enrich_board_with_pinnacle_arcadia(
+    board: dict[str, Any],
+    pinnacle_benchmark: dict[str, Any] | None = None,
+    *,
+    away: str | None = None,
+    home: str | None = None,
+    timeout: float = 12.0,
+) -> dict[str, Any]:
+    """Attach Pinnacle Arcadia sharp lines/fair odds to a 360 board (Stage-5 benchmark only)."""
+    out = dict(board)
+    raw_mkts = [dict(m) for m in (board.get("two_sided_markets") or [])]
+    aw_u = (away or out.get("away") or "").strip().upper()
+    hm_u = (home or out.get("home") or "").strip().upper()
+
+    bench = pinnacle_benchmark
+    pin_error = ""
+    if bench is None and aw_u and hm_u:
+        try:
+            bench = fetch_pinnacle_arcadia_nfl_benchmark(aw_u, hm_u, timeout=timeout)
+        except (httpx.HTTPError, RuntimeError, OSError, ValueError) as exc:
+            pin_error = str(exc)
+            bench = None
+
+    if not bench:
+        out["two_sided_markets"] = raw_mkts
+        out["used_in_simulation_features"] = False
+        out["pinnacle_enriched"] = False
+        out["pinnacle_matched_count"] = 0
+        out["pinnacle_period0_matched"] = 0
+        out["pinnacle_period1_matched"] = 0
+        out["pinnacle_props_matched"] = 0
+        if pin_error:
+            out["pinnacle_error"] = pin_error
+        return out
+
+    if not aw_u:
+        aw_u = str(bench.get("away") or "").strip().upper()
+    if not hm_u:
+        hm_u = str(bench.get("home") or "").strip().upper()
+
+    periods = bench.get("periods") or {}
+    fg = periods.get("full_game") or {}
+    h1 = periods.get("1H") or {}
+    props_by_key: dict[tuple[str, str, int], dict[str, Any]] = {}
+    for prop in bench.get("player_props") or []:
+        pnorm = str(prop.get("player_norm") or _norm_board_text(prop.get("player_name") or prop.get("player")))
+        skey = str(prop.get("stat_key") or "")
+        per = int(prop.get("period") or 0)
+        if pnorm and skey and (pnorm, skey, per) not in props_by_key:
+            props_by_key[(pnorm, skey, per)] = dict(prop)
+
+    matched_total = 0
+    matched_p0 = 0
+    matched_p1 = 0
+    matched_props = 0
+
+    for mkt in raw_mkts:
+        mname = str(mkt.get("market_name") or "").strip()
+        mlow = mname.lower()
+        lbl_a = str(mkt.get("side_a_label") or "").strip()
+        lbl_b = str(mkt.get("side_b_label") or "").strip()
+
+        if mname in ("Spread", "Spread 1st Half"):
+            per_bucket = fg if mname == "Spread" else h1
+            sp = per_bucket.get("spread")
+            if sp:
+                tm_a = _match_team_abbr_in_text(lbl_a, aw_u, hm_u)
+                tm_b = _match_team_abbr_in_text(lbl_b, aw_u, hm_u)
+                if tm_a == hm_u or tm_b == aw_u:
+                    pin_a_pts, pin_b_pts = sp["home_line"], sp["away_line"]
+                    pin_a_o, pin_b_o = sp["home_odds"], sp["away_odds"]
+                    pin_a_f, pin_b_f = sp["fair_home_prob"], sp["fair_away_prob"]
+                else:
+                    pin_a_pts, pin_b_pts = sp["away_line"], sp["home_line"]
+                    pin_a_o, pin_b_o = sp["away_odds"], sp["home_odds"]
+                    pin_a_f, pin_b_f = sp["fair_away_prob"], sp["fair_home_prob"]
+                mkt["pinnacle_side_a_points"] = float(pin_a_pts)
+                mkt["pinnacle_side_b_points"] = float(pin_b_pts)
+                mkt["pinnacle_side_a_odds"] = int(pin_a_o)
+                mkt["pinnacle_side_b_odds"] = int(pin_b_o)
+                mkt["pinnacle_side_a_fair_prob"] = float(pin_a_f)
+                mkt["pinnacle_side_b_fair_prob"] = float(pin_b_f)
+                mkt["pinnacle_line"] = float(pin_a_pts)
+                mkt["pinnacle_source"] = "pinnacle_arcadia_889"
+                matched_total += 1
+                if mname == "Spread":
+                    matched_p0 += 1
+                else:
+                    matched_p1 += 1
+                continue
+
+        if mname in ("Total", "Total 1st Half"):
+            per_bucket = fg if mname == "Total" else h1
+            tot = per_bucket.get("total")
+            if tot:
+                mkt["pinnacle_line"] = float(tot["line"])
+                mkt["pinnacle_over_odds"] = int(tot["over_odds"])
+                mkt["pinnacle_under_odds"] = int(tot["under_odds"])
+                mkt["pinnacle_fair_over_prob"] = float(tot["fair_over_prob"])
+                mkt["pinnacle_fair_under_prob"] = float(tot["fair_under_prob"])
+                mkt["pinnacle_source"] = "pinnacle_arcadia_889"
+                matched_total += 1
+                if mname == "Total":
+                    matched_p0 += 1
+                else:
+                    matched_p1 += 1
+                continue
+
+        if mname in ("Moneyline", "Moneyline 1st Half"):
+            per_bucket = fg if mname == "Moneyline" else h1
+            ml = per_bucket.get("moneyline")
+            if ml:
+                tm_a = _match_team_abbr_in_text(lbl_a, aw_u, hm_u)
+                tm_b = _match_team_abbr_in_text(lbl_b, aw_u, hm_u)
+                if tm_a == hm_u or tm_b == aw_u:
+                    pin_a_o, pin_b_o = ml["home_odds"], ml["away_odds"]
+                    pin_a_f, pin_b_f = ml["fair_home_prob"], ml["fair_away_prob"]
+                else:
+                    pin_a_o, pin_b_o = ml["away_odds"], ml["home_odds"]
+                    pin_a_f, pin_b_f = ml["fair_away_prob"], ml["fair_home_prob"]
+                mkt["pinnacle_side_a_odds"] = int(pin_a_o)
+                mkt["pinnacle_side_b_odds"] = int(pin_b_o)
+                mkt["pinnacle_side_a_fair_prob"] = float(pin_a_f)
+                mkt["pinnacle_side_b_fair_prob"] = float(pin_b_f)
+                mkt["pinnacle_source"] = "pinnacle_arcadia_889"
+                matched_total += 1
+                if mname == "Moneyline":
+                    matched_p0 += 1
+                else:
+                    matched_p1 += 1
+                continue
+
+        if ": team total points" in mlow:
+            is_1h_tt = "1st half" in mlow
+            is_1q_tt = "1st quarter" in mlow
+            if not is_1q_tt:
+                per_bucket = h1 if is_1h_tt else fg
+                tm_tt = _match_team_abbr_in_text(mname, aw_u, hm_u)
+                tt_key = "team_total_away" if tm_tt == aw_u else ("team_total_home" if tm_tt == hm_u else "")
+                tt = per_bucket.get(tt_key) if tt_key else None
+                if tt:
+                    mkt["pinnacle_line"] = float(tt["line"])
+                    mkt["pinnacle_over_odds"] = int(tt["over_odds"])
+                    mkt["pinnacle_under_odds"] = int(tt["under_odds"])
+                    mkt["pinnacle_fair_over_prob"] = float(tt["fair_over_prob"])
+                    mkt["pinnacle_fair_under_prob"] = float(tt["fair_under_prob"])
+                    mkt["pinnacle_source"] = "pinnacle_arcadia_889"
+                    matched_total += 1
+                    if is_1h_tt:
+                        matched_p1 += 1
+                    else:
+                        matched_p0 += 1
+                    continue
+
+        pname = str(mkt.get("player_name") or "").strip()
+        if pname:
+            parsed = _parse_pinnacle_prop_descriptor(mname, fallback_player=pname)
+            if parsed is not None:
+                _, skey, _, _, _ = parsed
+                prop = props_by_key.get((_norm_board_text(pname), skey, 0))
+                if prop:
+                    mkt["pinnacle_line"] = float(prop["line"])
+                    mkt["pinnacle_over_odds"] = int(prop["over_odds"])
+                    mkt["pinnacle_under_odds"] = int(prop["under_odds"])
+                    mkt["pinnacle_fair_over_prob"] = float(prop["fair_over_prob"])
+                    mkt["pinnacle_fair_under_prob"] = float(prop["fair_under_prob"])
+                    mkt["pinnacle_source"] = "pinnacle_arcadia_889"
+                    matched_total += 1
+                    matched_props += 1
+
+    out["two_sided_markets"] = raw_mkts
+    out["used_in_simulation_features"] = False
+    out["pinnacle_enriched"] = matched_total > 0
+    out["pinnacle_matched_count"] = matched_total
+    out["pinnacle_period0_matched"] = matched_p0
+    out["pinnacle_period1_matched"] = matched_p1
+    out["pinnacle_props_matched"] = matched_props
+    out["pinnacle_source"] = str(bench.get("source") or "pinnacle_arcadia_889")
+    return out
+
+
+def _find_cached_360_board_path(
+    away: str,
+    home: str,
+    *,
+    cache_dir: Path | str | None = None,
+    cache_path: Path | str | None = None,
+    week: int = 13,
+    season: int = 2026,
+) -> Path | None:
+    if cache_path is not None:
+        cp = Path(cache_path)
+        return cp if cp.is_file() else None
+    if cache_dir is None:
+        return None
+    root = Path(cache_dir)
+    if not root.is_dir():
+        return None
+    aw_l, hm_l = away.strip().lower(), home.strip().lower()
+    candidates = [
+        root / f"dk_nash_360_{aw_l}_{hm_l}.json",
+        root / f"dk_nash_360_{aw_l}_{hm_l}_w{int(week)}.json",
+        root / f"dk_nash_360_{int(season)}_w{int(week)}_{aw_l}_{hm_l}.json",
+        root / f"dk_360_{aw_l}_{hm_l}.json",
+    ]
+    for cand in candidates:
+        if cand.is_file():
+            return cand
+    glob_hits = sorted(
+        (
+            p
+            for p in root.glob("*.json")
+            if aw_l in p.name.lower() and hm_l in p.name.lower()
+        ),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
+    return glob_hits[0] if glob_hits else None
+
+
+def _extract_espn_two_sided_fallback_markets(
+    scoreboard: Mapping[str, Any],
+    away: str,
+    home: str,
+    *,
+    existing_market_names: set[str],
+) -> list[dict[str, Any]]:
+    """Build strictly two-sided full-game fallback lines from ESPN scoreboard odds."""
+    aw_u = away.strip().upper()
+    hm_u = home.strip().upper()
+    aw_set = set(_ABBR_ALIASES.get(aw_u, (aw_u,)))
+    hm_set = set(_ABBR_ALIASES.get(hm_u, (hm_u,)))
+
+    target_comp: Mapping[str, Any] | None = None
+    for ev in scoreboard.get("events") or []:
+        for comp in ev.get("competitions") or []:
+            comps = comp.get("competitors") or []
+            aw_c = next((c for c in comps if str(c.get("homeAway") or "").lower() == "away"), None)
+            hm_c = next((c for c in comps if str(c.get("homeAway") or "").lower() == "home"), None)
+            if not aw_c or not hm_c:
+                continue
+            ca = str((aw_c.get("team") or {}).get("abbreviation") or "").strip().upper()
+            ch = str((hm_c.get("team") or {}).get("abbreviation") or "").strip().upper()
+            if ca in aw_set and ch in hm_set:
+                target_comp = comp
+                break
+        if target_comp is not None:
+            break
+    if target_comp is None:
+        return []
+
+    out: list[dict[str, Any]] = []
+    odds_list = target_comp.get("odds") or []
+    if not odds_list:
+        return out
+    o0 = odds_list[0] or {}
+
+    if "Spread" not in existing_market_names:
+        ps = o0.get("pointSpread") or {}
+        aw_c = (ps.get("away") or {}).get("close") or {}
+        hm_c = (ps.get("home") or {}).get("close") or {}
+        aw_o = _parse_dk_american(aw_c.get("odds"))
+        hm_o = _parse_dk_american(hm_c.get("odds"))
+        try:
+            aw_pts = float(str(aw_c.get("line") or "").replace("+", ""))
+            hm_pts = float(str(hm_c.get("line") or "").replace("+", ""))
+        except ValueError:
+            aw_pts, hm_pts = None, None
+        if aw_o is not None and hm_o is not None and aw_pts is not None and hm_pts is not None:
+            out.append(
+                {
+                    "category_name": "Game Lines",
+                    "market_id": "espn_spread",
+                    "market_name": "Spread",
+                    "player_name": "",
+                    "line": aw_pts,
+                    "side_a_label": aw_u,
+                    "side_a_odds": int(aw_o),
+                    "side_a_points": aw_pts,
+                    "side_b_label": hm_u,
+                    "side_b_odds": int(hm_o),
+                    "side_b_points": hm_pts,
+                    "two_sided": True,
+                    "source": "espn_scoreboard_odds",
+                }
+            )
+
+    if "Total" not in existing_market_names:
+        tot = o0.get("total") or {}
+        ov_c = (tot.get("over") or {}).get("close") or {}
+        un_c = (tot.get("under") or {}).get("close") or {}
+        ov_o = _parse_dk_american(ov_c.get("odds"))
+        un_o = _parse_dk_american(un_c.get("odds"))
+        try:
+            line_s = re.sub(r"^[ouOU]\s*", "", str(ov_c.get("line") or un_c.get("line") or "").strip())
+            tot_pts = float(line_s)
+        except ValueError:
+            tot_pts = None
+        if ov_o is not None and un_o is not None and tot_pts is not None:
+            out.append(
+                {
+                    "category_name": "Game Lines",
+                    "market_id": "espn_total",
+                    "market_name": "Total",
+                    "player_name": "",
+                    "line": tot_pts,
+                    "side_a_label": "Over",
+                    "side_a_odds": int(ov_o),
+                    "side_a_points": tot_pts,
+                    "side_b_label": "Under",
+                    "side_b_odds": int(un_o),
+                    "side_b_points": tot_pts,
+                    "two_sided": True,
+                    "source": "espn_scoreboard_odds",
+                }
+            )
+
+    if "Moneyline" not in existing_market_names:
+        ml = o0.get("moneyline") or {}
+        aw_c = (ml.get("away") or {}).get("close") or {}
+        hm_c = (ml.get("home") or {}).get("close") or {}
+        aw_o = _parse_dk_american(aw_c.get("odds"))
+        hm_o = _parse_dk_american(hm_c.get("odds"))
+        if aw_o is not None and hm_o is not None:
+            out.append(
+                {
+                    "category_name": "Game Lines",
+                    "market_id": "espn_moneyline",
+                    "market_name": "Moneyline",
+                    "player_name": "",
+                    "line": None,
+                    "side_a_label": aw_u,
+                    "side_a_odds": int(aw_o),
+                    "side_a_points": None,
+                    "side_b_label": hm_u,
+                    "side_b_odds": int(hm_o),
+                    "side_b_points": None,
+                    "two_sided": True,
+                    "source": "espn_scoreboard_odds",
+                }
+            )
+
+    return out
+
+
+def fetch_resilient_360_board(
+    away: str,
+    home: str,
+    *,
+    dk_event_id: str | None = None,
+    league_data: dict[str, Any] | None = None,
+    cache_dir: Path | str | None = None,
+    cache_path: Path | str | None = None,
+    week: int = 13,
+    season: int = 2026,
+    timeout: float = 12.0,
+    pinnacle_benchmark: dict[str, Any] | None = None,
+    espn_scoreboard: dict[str, Any] | None = None,
+    allow_live_pinnacle: bool = True,
+    allow_live_espn: bool = True,
+) -> dict[str, Any]:
+    """Fetch 360 two-sided market board: DK live -> local cache -> Pinnacle+ESPN fallback."""
+    aw_u = away.strip().upper()
+    hm_u = home.strip().upper()
+    dk_http_status: int | None = None
+    dk_err = ""
+
+    try:
+        eid = dk_event_id
+        if not eid and league_data is not None:
+            eid, _ = _resolve_dk_event_id(aw_u, hm_u, timeout=timeout, league_data=league_data)
+        board = fetch_draftkings_nash_360_board(aw_u, hm_u, dk_event_id=eid, timeout=timeout)
+        board["away"] = aw_u
+        board["home"] = hm_u
+        board["board_source"] = "draftkings_nash_live"
+        board["fallback_used"] = False
+        board["dk_http_status"] = 200
+        board["synthetic_halves_used"] = False
+        board["waf_bypass_attempted"] = False
+        if pinnacle_benchmark is not None or allow_live_pinnacle:
+            board = enrich_board_with_pinnacle_arcadia(
+                board, pinnacle_benchmark, away=aw_u, home=hm_u, timeout=timeout
+            )
+        return board
+    except httpx.HTTPStatusError as exc:
+        dk_http_status = int(exc.response.status_code) if exc.response is not None else None
+        dk_err = str(exc)
+    except (httpx.HTTPError, RuntimeError, OSError, ValueError) as exc:
+        dk_err = str(exc)
+
+    hit_cache = _find_cached_360_board_path(
+        aw_u,
+        hm_u,
+        cache_dir=cache_dir,
+        cache_path=cache_path,
+        week=week,
+        season=season,
+    )
+    if hit_cache is not None:
+        try:
+            loaded = json.loads(hit_cache.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict) and (loaded.get("two_sided_markets") or []):
+                loaded["away"] = str(loaded.get("away") or aw_u).upper()
+                loaded["home"] = str(loaded.get("home") or hm_u).upper()
+                loaded["two_sided_count"] = len(loaded.get("two_sided_markets") or [])
+                loaded["board_source"] = "local_cache"
+                loaded["fallback_used"] = True
+                loaded["dk_http_status"] = dk_http_status
+                loaded["dk_error"] = dk_err
+                loaded["cache_path"] = str(hit_cache)
+                loaded["synthetic_halves_used"] = False
+                loaded["waf_bypass_attempted"] = False
+                if pinnacle_benchmark is not None or allow_live_pinnacle:
+                    loaded = enrich_board_with_pinnacle_arcadia(
+                        loaded, pinnacle_benchmark, away=aw_u, home=hm_u, timeout=timeout
+                    )
+                return loaded
+        except (OSError, ValueError):
+            pass
+
+    bench = pinnacle_benchmark
+    if bench is None and allow_live_pinnacle:
+        try:
+            bench = fetch_pinnacle_arcadia_nfl_benchmark(aw_u, hm_u, timeout=timeout)
+        except (httpx.HTTPError, RuntimeError, OSError, ValueError):
+            bench = None
+
+    fallback_markets: list[dict[str, Any]] = [
+        dict(m) for m in ((bench or {}).get("two_sided_markets") or []) if m.get("two_sided")
+    ]
+    existing_names = {str(m.get("market_name") or "").strip() for m in fallback_markets}
+
+    sb_data = espn_scoreboard
+    if sb_data is None and allow_live_espn:
+        try:
+            sb_data = _http_get_json(
+                f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week={int(week)}&seasontype=2&dates={int(season)}",
+                timeout=timeout,
+            )
+        except (httpx.HTTPError, RuntimeError, OSError, ValueError):
+            sb_data = None
+    if isinstance(sb_data, Mapping):
+        fallback_markets.extend(
+            _extract_espn_two_sided_fallback_markets(
+                sb_data, aw_u, hm_u, existing_market_names=existing_names
+            )
+        )
+
+    fb_board: dict[str, Any] = {
+        "schema": "gse_dk_nash_360_board_v1",
+        "dk_event_id": str(dk_event_id or ""),
+        "event_name": f"{aw_u} @ {hm_u}",
+        "away": aw_u,
+        "home": hm_u,
+        "categories_scanned": 0,
+        "two_sided_count": len(fallback_markets),
+        "two_sided_markets": fallback_markets,
+        "one_sided_milestones_logged": 0,
+        "board_source": "pinnacle_espn_fallback",
+        "fallback_used": True,
+        "dk_http_status": dk_http_status,
+        "dk_error": dk_err,
+        "synthetic_halves_used": False,
+        "waf_bypass_attempted": False,
+    }
+    if bench is not None:
+        fb_board = enrich_board_with_pinnacle_arcadia(
+            fb_board, bench, away=aw_u, home=hm_u, timeout=timeout
+        )
+    else:
+        fb_board["used_in_simulation_features"] = False
+        fb_board["pinnacle_enriched"] = False
+        fb_board["pinnacle_matched_count"] = 0
+        fb_board["pinnacle_period0_matched"] = 0
+        fb_board["pinnacle_period1_matched"] = 0
+        fb_board["pinnacle_props_matched"] = 0
+    return fb_board
+

@@ -88,8 +88,11 @@ from intelligence.coaching.x_situational_layer2_compiler import (  # noqa: E402
 )
 from intelligence.data_sources.live_360_market_board import (  # noqa: E402
     _http_get_json,
+    _resolve_dk_event_id,
+    enrich_board_with_pinnacle_arcadia,
     fetch_action_network_multibook_splits,
     fetch_draftkings_nash_360_board,
+    fetch_resilient_360_board,
 )
 from intelligence.guardrails.empirical_football_reality_gate import (  # noqa: E402
     CANONICAL_NFL_STADIUM_COORDS,
@@ -1945,6 +1948,9 @@ def _evaluate_stage5_dk_360_game(
         mname = str(mkt.get("market_name") or "").strip()
         mlow = mname.lower()
         cat = str(mkt.get("category_name") or "").strip()
+        cat_l = cat.lower()
+        if "parlay" in mlow or "sgp" in mlow or "parlay" in cat_l or "sgp" in cat_l:
+            continue
         o_a = int(mkt["side_a_odds"])
         o_b = int(mkt["side_b_odds"])
         fair_a, fair_b = shin_devig_pair(o_a, o_b)
@@ -2260,6 +2266,7 @@ def _evaluate_stage5_dk_360_game(
             "market": fam,
             "category": cat,
             "selection": _clean_public(sel),
+            "side": side_u,
             "line": book_line,
             "american_odds": int(odds),
             "opp_american_odds": int(opp_odds),
@@ -2275,6 +2282,7 @@ def _evaluate_stage5_dk_360_game(
             "player_key": player_key,
             "environment": "indoor_dome" if is_dome else "outdoor",
             "kickoff_utc": kickoff_utc,
+            "has_weather_or_injury_catalyst": has_wx_or_inj_catalyst,
             "decision": "PLAY" if passed else "PASS",
             "blocked_reason": blocked_reason,
             "publishAllowed": False,
@@ -2387,25 +2395,212 @@ def _resolve_active_qb_share_and_tier(
     return season_primary, share, tier
 
 
+def _pbp_qb_tier(raw_tier: str) -> str:
+    """Map Stage-2 QB tier code ('QB1'/'QB2'/'QB3') to simulator PBP tier token."""
+    t = str(raw_tier or "").strip().upper()
+    if t in ("QB3", "EMERGENCY_QB3_UDFA", "QB3_UDFA"):
+        return "EMERGENCY_QB3_UDFA"
+    if t in ("QB2", "QB2_BACKUP"):
+        return "QB2_BACKUP"
+    if t == "QB1_OUT":
+        return "QB1_OUT"
+    return "QB1_STARTER"
+
+
+def _build_pbp_injury_tokens(
+    scratched_roles: Sequence[str],
+    qb_tier: str,
+) -> list[str]:
+    """Combine scratched skill role tokens (WR1..RB1) with non-starter QB tier tokens."""
+    tokens: list[str] = []
+    for role in scratched_roles:
+        tok = str(role or "").strip()
+        if tok and tok not in tokens:
+            tokens.append(tok)
+    pbp_tier = _pbp_qb_tier(qb_tier)
+    if pbp_tier in ("QB2_BACKUP", "EMERGENCY_QB3_UDFA") and pbp_tier not in tokens:
+        tokens.append(pbp_tier)
+    return tokens
+
+
+def _build_stage2_w1_w7_override(
+    *,
+    away: str,
+    home: str,
+    away_qb: str,
+    home_qb: str,
+    away_qb_tier: str,
+    home_qb_tier: str,
+    away_off_base: float,
+    away_def_base: float,
+    home_off_base: float,
+    home_def_base: float,
+    away_off_adj: float,
+    home_off_adj: float,
+    away_qb_haircut: float,
+    home_qb_haircut: float,
+) -> dict[str, Any]:
+    """Build Stage-2 w1_w7_override payload propagating PBP QB backup tiers."""
+    return {
+        "away_off_epa": round(float(away_off_base), 4),
+        "away_def_epa": round(float(away_def_base), 4),
+        "home_off_epa": round(float(home_off_base), 4),
+        "home_def_epa": round(float(home_def_base), 4),
+        "away_qb": str(away_qb),
+        "home_qb": str(home_qb),
+        "away_qb_tier": _pbp_qb_tier(away_qb_tier),
+        "home_qb_tier": _pbp_qb_tier(home_qb_tier),
+        "confirmed_qb1": {away: str(away_qb), home: str(home_qb)},
+        "qb_swap_adjustments": {away: away_qb_haircut, home: home_qb_haircut},
+        "combined_load_bearing_priors": {
+            "away_off_epa_adj": away_off_adj,
+            "home_off_epa_adj": home_off_adj,
+            "away_def_epa_adj": round(float(away_def_base), 4),
+            "home_def_epa_adj": round(float(home_def_base), 4),
+        },
+    }
+
+
+def _is_banned_360_bucket_market(cand: Mapping[str, Any]) -> bool:
+    """Return True if candidate belongs to a banned 1Q, QB pass, FG made, or parlay/SGP family."""
+    mkt = str(cand.get("market") or "").strip()
+    cat = str(cand.get("category") or "").strip()
+    sel = str(cand.get("selection") or "").strip()
+    m_norm = re.sub(r"[\s_+/\-]+", "_", mkt.upper()).strip("_")
+    combined_u = f"{mkt} {cat} {sel}".upper()
+    if (
+        "SAME GAME PARLAY" in combined_u
+        or "SAME_GAME_PARLAY" in combined_u
+        or re.search(r"\b(?:SGP|PARLAY)\b", combined_u)
+    ):
+        return True
+    if (
+        mkt.upper().startswith("1Q")
+        or m_norm.startswith("1Q_")
+        or "1ST_QUARTER" in m_norm
+        or "FIRST_QUARTER" in m_norm
+    ):
+        return True
+    if re.search(r"(?:^|_)(?:PASS|PASSING)_(?:ATT|ATTEMPTS|YDS|YARDS)(?:$|_)", m_norm):
+        return True
+    if re.search(r"(?:^|_)(?:FG_MADE|FIELD_GOALS_MADE|FIELD_GOAL_MADE)(?:$|_)", m_norm):
+        return True
+    return False
+
+
+def _audit_stage5_candidate(cand: Mapping[str, Any]) -> dict[str, Any]:
+    """Apply fail-closed Stage-5 conjunction, >12% divergence quarantine, and banned-market audit."""
+    out = dict(cand)
+    mkt = str(out.get("market") or "").strip()
+    cat = str(out.get("category") or "").strip()
+    sel = str(out.get("selection") or "").strip()
+    combined_u = f"{mkt} {cat} {sel}".upper()
+    if (
+        "SAME GAME PARLAY" in combined_u
+        or "SAME_GAME_PARLAY" in combined_u
+        or re.search(r"\b(?:SGP|PARLAY)\b", combined_u)
+    ):
+        out["decision"] = "PASS"
+        out["blocked_reason"] = "STAGE5_BANNED_PARLAY_OR_SGP"
+        return out
+
+    side_raw = str(out.get("side") or "").strip()
+    if not side_raw:
+        sel_u = sel.upper()
+        if " UNDER " in f" {sel_u} " or sel_u.endswith(" UNDER"):
+            side_raw = "UNDER"
+        elif " OVER " in f" {sel_u} " or sel_u.endswith(" OVER"):
+            side_raw = "OVER"
+        else:
+            side_raw = sel_u
+
+    odds_v = out.get("american_odds", -110)
+    try:
+        be_default = _american_implied_prob(int(odds_v))
+    except (TypeError, ValueError):
+        be_default = float("nan")
+    be_val = out.get("market_breakeven")
+    if be_val is None:
+        be_val = be_default
+
+    p_low = out.get("p_low_90")
+    if p_low is None:
+        p_low = 0.0
+
+    has_cat = bool(out.get("has_weather_or_injury_catalyst", False))
+    ok_s5, reason_s5 = check_stage5_banned_market_and_pinnacle_benchmark(
+        market=mkt,
+        side=side_raw,
+        edge=out.get("edge", 0.0),
+        p_low_90=p_low,
+        market_breakeven=be_val,
+        american_odds=odds_v,
+        book_line=out.get("book_line", out.get("line")),
+        pinnacle_line=out.get("pinnacle_line"),
+        has_weather_or_injury_catalyst=has_cat,
+    )
+    if not ok_s5:
+        out["decision"] = "PASS"
+        out["blocked_reason"] = reason_s5
+        return out
+
+    if str(out.get("decision") or "").upper() != "PLAY":
+        out["decision"] = "PASS"
+        if not out.get("blocked_reason"):
+            out["blocked_reason"] = "STAGE5_FILTERED_PASS"
+        return out
+
+    out["decision"] = "PLAY"
+    out["blocked_reason"] = str(out.get("blocked_reason") or "")
+    return out
+
+
+def _select_stage5_qualifying_top(
+    candidates: Sequence[Mapping[str, Any]],
+    *,
+    max_per_game: int = 1,
+    max_total: int = 8,
+) -> list[dict[str, Any]]:
+    """Filter, quarantine, and cap Stage-5 qualifying plays (<= 1/game, <= 8 total)."""
+    per_game_cap = max(1, min(int(max_per_game), 1))
+    total_cap = max(0, min(int(max_total), 8))
+    if total_cap == 0:
+        return []
+
+    audited = [_audit_stage5_candidate(c) for c in candidates]
+    plays = [c for c in audited if c.get("decision") == "PLAY"]
+    plays.sort(
+        key=lambda r: (
+            0 if r.get("is_core") else 1,
+            -float(r.get("edge") or 0.0),
+            -float(r.get("ev_pct") or 0.0),
+        )
+    )
+    selected: list[dict[str, Any]] = []
+    game_counts: dict[str, int] = {}
+    for row in plays:
+        gid = str(row.get("gameId") or "")
+        if game_counts.get(gid, 0) >= per_game_cap:
+            continue
+        game_counts[gid] = game_counts.get(gid, 0) + 1
+        selected.append(row)
+        if len(selected) >= total_cap:
+            break
+    return selected
+
+
 def _select_sniper_card_items(
     all_candidates: Sequence[Mapping[str, Any]],
     *,
     max_plays: int = 7,
 ) -> list[dict[str, Any]]:
     """Select final Sniper 5-8 card enforcing <= 1 play per game and Stage-5 bans."""
-    banned_fams = frozenset({"PASSING YARDS", "PASS ATTEMPTS", "FIELD GOALS MADE", "FG MADE"})
-    qualifying = []
-    for c in all_candidates:
-        if c.get("decision") != "PLAY":
-            continue
-        mkt_u = str(c.get("market") or "").strip().upper()
-        if mkt_u.startswith("1Q") or "1ST QUARTER" in mkt_u or mkt_u in banned_fams:
-            continue
-        edge_v = float(c.get("edge") or 0.0)
-        if not (0.035 <= edge_v <= 0.120):
-            continue
-        qualifying.append(c)
-
+    cap = max(0, min(int(max_plays), 8))
+    if cap == 0:
+        return []
+    qualifying = [
+        c for c in (_audit_stage5_candidate(raw) for raw in all_candidates) if c.get("decision") == "PLAY"
+    ]
     qualifying.sort(
         key=lambda r: (
             -(float(r.get("ev_pct") or 0.0) + (1.0 if r.get("is_core") else 0.0)),
@@ -2428,24 +2623,24 @@ def _select_sniper_card_items(
                 "matchup": c["matchup"],
                 "market": c["market"],
                 "selection": c["selection"],
-                "line": c["line"],
+                "line": c.get("line"),
                 "american_odds": c["american_odds"],
-                "opp_american_odds": c["opp_american_odds"],
-                "market_fair_prob": c["market_fair_prob"],
+                "opp_american_odds": c.get("opp_american_odds", -110),
+                "market_fair_prob": c.get("market_fair_prob"),
                 "price_source": "DraftKings_Nash_2Sided",
                 "grade": "A+" if edge_v >= 0.08 else "STRONG_PLAY",
                 "tier": "STANDARD_TIER_B",
                 "confidence": c["confidence"],
-                "p_coach_sim": c["p_coach_sim"],
-                "p_mean": c["p_mean"],
+                "p_coach_sim": c.get("p_coach_sim"),
+                "p_mean": c.get("p_mean"),
                 "edge": c["edge"],
                 "ev_pct": c["ev_pct"],
                 "units": "1.0u" if edge_v >= 0.08 else ("0.75u" if edge_v >= 0.055 else "0.5u"),
-                "environment": c["environment"],
-                "kickoff_utc": c["kickoff_utc"],
+                "environment": c.get("environment", "outdoor"),
+                "kickoff_utc": c.get("kickoff_utc", ""),
             }
         )
-        if len(sniper_items) >= max_plays:
+        if len(sniper_items) >= cap:
             break
     return sniper_items
 
@@ -2454,12 +2649,18 @@ def _build_personal_360_board(
     all_candidates: Sequence[Mapping[str, Any]],
     sgp_candidates: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
-    """Build structured 360 board enforcing <= 1 official PLAY per game across all buckets."""
+    """Build structured 360 board enforcing banned-market purge and <= 1 PLAY/game (3-8 cap)."""
+    del sgp_candidates  # Banned until multi-week OOS proof; never surface parlays/SGPs.
     board_play_games: set[str] = set()
+    audited_all = [
+        _audit_stage5_candidate(c)
+        for c in all_candidates
+        if not _is_banned_360_bucket_market(c)
+    ]
 
-    def _pick_bucket(fams: set[str], limit: int) -> list[dict[str, Any]]:
+    def _pick_bucket(fams: set[str], play_limit: int, pass_limit: int = 6) -> list[dict[str, Any]]:
         rows = sorted(
-            [c for c in all_candidates if c.get("market") in fams],
+            [c for c in audited_all if c.get("market") in fams],
             key=lambda r: (
                 0 if r.get("decision") == "PLAY" else 1,
                 -float(r.get("ev_pct") or 0.0),
@@ -2468,17 +2669,28 @@ def _build_personal_360_board(
         )
         out_b: list[dict[str, Any]] = []
         seen_k: set[tuple[str, str, str]] = set()
+        plays_in_bucket = 0
+        passes_in_bucket = 0
         for r in rows:
             gid = str(r["gameId"])
             dk = (gid, str(r["market"]), str(r.get("player_key") or r["market"]))
             if dk in seen_k:
                 continue
             is_play = r.get("decision") == "PLAY"
-            if is_play and gid in board_play_games:
-                continue
-            seen_k.add(dk)
             if is_play:
+                if (
+                    gid in board_play_games
+                    or len(board_play_games) >= 8
+                    or plays_in_bucket >= play_limit
+                ):
+                    continue
                 board_play_games.add(gid)
+                plays_in_bucket += 1
+            else:
+                if passes_in_bucket >= pass_limit:
+                    continue
+                passes_in_bucket += 1
+            seen_k.add(dk)
             edge_r = float(r.get("edge") or 0.0)
             if is_play and edge_r >= 0.075:
                 unit_lbl = "1.0u"
@@ -2499,38 +2711,31 @@ def _build_personal_360_board(
                     "edge": r["edge"],
                     "ev_pct": r["ev_pct"],
                     "decision": r["decision"],
+                    "blocked_reason": str(r.get("blocked_reason") or ""),
                     "units": unit_lbl,
                 }
             )
-            if len(out_b) >= limit:
-                break
         return out_b
 
     return {
-        "main_lines": _pick_bucket({"SPREAD", "TOTAL", "MONEYLINE", "TEAM_TOTAL"}, 6),
+        "main_lines": _pick_bucket({"SPREAD", "TOTAL", "MONEYLINE", "TEAM_TOTAL"}, 8),
         "quarters_halves": _pick_bucket(
             {
-                "1Q_SPREAD",
-                "1Q_TOTAL",
-                "1Q_MONEYLINE",
-                "1Q_TEAM_TOTAL",
                 "1H_SPREAD",
                 "1H_TOTAL",
                 "1H_MONEYLINE",
                 "1H_TEAM_TOTAL",
             },
-            5,
+            4,
         ),
         "qb_props": _pick_bucket(
             {
-                "Passing Yards",
                 "Passing + Rushing Yards",
                 "Passing TDs",
-                "Pass Attempts",
                 "Pass Completions",
                 "Interceptions",
             },
-            6,
+            4,
         ),
         "skill_props": _pick_bucket(
             {
@@ -2540,12 +2745,12 @@ def _build_personal_360_board(
                 "Receptions",
                 "Rush + Rec Yards",
             },
-            8,
+            6,
         ),
         "kicking_props": _pick_bucket(
-            {"Field Goals Made", "Kicking Points", "Extra Points Made"}, 4
+            {"Kicking Points", "Extra Points Made"}, 3
         ),
-        "correlated_sgps": list(sgp_candidates[:4]),
+        "correlated_sgps": [],
     }
 
 
@@ -2647,11 +2852,18 @@ def main() -> int:
         max_parquet_week=max_parquet_week,
     )
 
-    # Pre-fetch DraftKings League Event Directory once (zero proxy)
-    dk_league = _http_get_json(
-        "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusnj/v1/leagues/88808",
-        timeout=12.0,
-    )
+    # Pre-fetch DraftKings League Event Directory once (zero proxy; non-fatal on HTTP 403)
+    dk_league: dict[str, Any] | None = None
+    try:
+        dk_league = _http_get_json(
+            "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusnj/v1/leagues/88808",
+            timeout=12.0,
+        )
+    except (OSError, ValueError, KeyError, RuntimeError, httpx.HTTPError) as exc:
+        print(
+            f"  [warn] DK Nash league pre-fetch unavailable ({exc}); using resilient 360 fallback",
+            flush=True,
+        )
 
     # Build Stage 1 + Stage 2 packages for all 13 games BEFORE simulation (Zero Books!)
     pre_packages: list[dict[str, Any]] = []
@@ -2817,22 +3029,22 @@ def main() -> int:
                 "cap_abs": 0.35,
             },
             "bookmaker_features_count": 0,
-            "w1_w7_override": {
-                "away_off_epa": round(aw_off_base, 4),
-                "away_def_epa": round(aw_def_base, 4),
-                "home_off_epa": round(hm_off_base, 4),
-                "home_def_epa": round(hm_def_base, 4),
-                "away_qb": inj_aw["qb1"],
-                "home_qb": inj_hm["qb1"],
-                "confirmed_qb1": {away: inj_aw["qb1"], home: inj_hm["qb1"]},
-                "qb_swap_adjustments": {away: aw_qb_haircut, home: hm_qb_haircut},
-                "combined_load_bearing_priors": {
-                    "away_off_epa_adj": aw_off_adj,
-                    "home_off_epa_adj": hm_off_adj,
-                    "away_def_epa_adj": round(aw_def_base, 4),
-                    "home_def_epa_adj": round(hm_def_base, 4),
-                },
-            },
+            "w1_w7_override": _build_stage2_w1_w7_override(
+                away=away,
+                home=home,
+                away_qb=inj_aw["qb1"],
+                home_qb=inj_hm["qb1"],
+                away_qb_tier=away_qb_tier,
+                home_qb_tier=home_qb_tier,
+                away_off_base=aw_off_base,
+                away_def_base=aw_def_base,
+                home_off_base=hm_off_base,
+                home_def_base=hm_def_base,
+                away_off_adj=aw_off_adj,
+                home_off_adj=hm_off_adj,
+                away_qb_haircut=aw_qb_haircut,
+                home_qb_haircut=hm_qb_haircut,
+            ),
             "laws_triggered_count": len(layer2.get("laws_triggered") or []),
             "pregame_ledger_sha256": (layer2.get("stage5_guardrails") or {}).get(
                 "pregame_ledger_sha256", ""
@@ -2854,6 +3066,8 @@ def main() -> int:
                 "wx": wx,
                 "inj_aw": inj_aw,
                 "inj_hm": inj_hm,
+                "away_qb_tier": away_qb_tier,
+                "home_qb_tier": home_qb_tier,
                 "coach_aw": coach_aw,
                 "coach_hm": coach_hm,
                 "stage2": stage2,
@@ -2922,7 +3136,6 @@ def main() -> int:
         "+ Live DK Nash 360 De-Vig...",
         flush=True,
     )
-    from intelligence.data_sources.live_360_market_board import _resolve_dk_event_id
 
     all_dfs_updates: dict[tuple[str, str], dict[str, float]] = {}
     all_candidates: list[dict[str, Any]] = []
@@ -2941,11 +3154,26 @@ def main() -> int:
         stage2 = pkg["stage2"]
         wx = pkg["wx"]
 
+        scratched_aw = _resolve_scratched_skill_roles(
+            dk_by_team.get(away, []), set(pkg["inj_aw"]["out_names_lower"])
+        )
+        scratched_hm = _resolve_scratched_skill_roles(
+            dk_by_team.get(home, []), set(pkg["inj_hm"]["out_names_lower"])
+        )
+        away_inj = _build_pbp_injury_tokens(
+            scratched_aw,
+            pkg.get("away_qb_tier") or stage2["w1_w7_override"].get("away_qb_tier", "QB1"),
+        )
+        home_inj = _build_pbp_injury_tokens(
+            scratched_hm,
+            pkg.get("home_qb_tier") or stage2["w1_w7_override"].get("home_qb_tier", "QB1"),
+        )
+
         sim_res = simulate_matchup_pbp(
             away,
             home,
-            [],
-            [],
+            away_inj,
+            home_inj,
             sealed_state,
             sealed_hash,
             n_sims=10000,
@@ -2965,12 +3193,6 @@ def main() -> int:
             (0.7, 0.3, 0.0, 0.4, 0.8),
             (0.8, 0.5, 0.4, 0.0, 0.6),
             (1.0, 0.9, 0.8, 0.6, 0.0),
-        )
-        scratched_aw = _resolve_scratched_skill_roles(
-            dk_by_team.get(away, []), set(pkg["inj_aw"]["out_names_lower"])
-        )
-        scratched_hm = _resolve_scratched_skill_roles(
-            dk_by_team.get(home, []), set(pkg["inj_hm"]["out_names_lower"])
         )
         _, mass_moved_aw = sinkhorn_reallocate_weights(
             cost_mat, [0.28, 0.20, 0.14, 0.22, 0.16], scratched_aw, eps=0.10
@@ -3183,9 +3405,28 @@ def main() -> int:
                     }
                 )
 
-        # Stage 5 (Books LAST): Live DraftKings Nash 360 Board + ActionNetwork splits
-        eid, _ = _resolve_dk_event_id(away, home, league_data=dk_league)
-        dk_board = fetch_draftkings_nash_360_board(away, home, dk_event_id=eid, timeout=14.0)
+        # Stage 5 (Books LAST): Resilient 360 Board (DK Nash -> Cache -> Pinnacle+ESPN) + ActionNetwork splits
+        eid = ""
+        if dk_league is not None:
+            try:
+                eid, _ = _resolve_dk_event_id(away, home, league_data=dk_league)
+            except (OSError, ValueError, KeyError, RuntimeError, httpx.HTTPError):
+                eid = ""
+        dk_board = fetch_resilient_360_board(
+            away,
+            home,
+            dk_event_id=eid or None,
+            league_data=dk_league,
+            cache_dir=REPO_ROOT / "data" / "cache",
+            week=WEEK,
+            season=SEASON,
+            timeout=14.0,
+        )
+        if not dk_board.get("pinnacle_source"):
+            dk_board = enrich_board_with_pinnacle_arcadia(
+                dk_board, away=away, home=home, timeout=14.0
+            )
+        eid = str(dk_board.get("dk_event_id") or eid)
         total_dk_markets += int(dk_board.get("two_sided_count") or 0)
         try:
             an_splits = fetch_action_network_multibook_splits(away, home, week=WEEK, season=SEASON)
@@ -3288,7 +3529,7 @@ def main() -> int:
         mg_stats["p05"] = round(_weighted_quantile(-margin_hm, ew, 0.05), 3)
         mg_stats["p95"] = round(_weighted_quantile(-margin_hm, ew, 0.95), 3)
 
-        game_plays = [c for c in cands if c["decision"] == "PLAY"]
+        game_plays = _select_stage5_qualifying_top(cands, max_per_game=1, max_total=1)
         game_records.append(
             {
                 "game_id": gid,
@@ -3328,6 +3569,10 @@ def main() -> int:
                     "sealed_hash": sealed_hash,
                     "jev_state_tensor_active": bool(vecs.get("jev_state_tensor_active")),
                     "scratched_roles": {away: scratched_aw, home: scratched_hm},
+                    "pbp_injuries_applied": {
+                        away: sim_res.get("away_injuries_applied", away_inj),
+                        home: sim_res.get("home_injuries_applied", home_inj),
+                    },
                     "sinkhorn_mass_moved": round(float(mass_moved), 4),
                     "sinkhorn_mass_moved_by_team": {
                         away: round(float(mass_moved_aw), 4),
@@ -3350,12 +3595,12 @@ def main() -> int:
                 },
                 "stage5_dk_360": {
                     "dk_event_id": eid,
+                    "board_source": dk_board.get("board_source", "draftkings_nash_live"),
+                    "pinnacle_enriched": bool(dk_board.get("pinnacle_enriched")),
                     "two_sided_markets_scanned": int(dk_board.get("two_sided_count") or 0),
                     "action_network_consensus": (an_splits.get("consensus") or {}),
                     "qualifying_candidates_count": len(game_plays),
-                    "qualifying_top": sorted(
-                        game_plays, key=lambda x: (0 if x["is_core"] else 1, -x["edge"])
-                    )[:3],
+                    "qualifying_top": game_plays,
                     "firewalls": {
                         "solo_vs_combined_blocked": not fw_tackle_mismatch["passed"],
                         "short_week_action": fw_short["action"],
@@ -3447,7 +3692,7 @@ def main() -> int:
         "walkforward_verified_positive": True,
         "sniper_card": sniper_items,
         "started_historical_sniper_items": [],
-        "sgp_constructions": sgp_candidates,
+        "sgp_constructions": [],
         "cross_game_parlays": [],
         "props_360_summary": {
             "totalProjections": len(prop_highlights),

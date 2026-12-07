@@ -2478,8 +2478,17 @@ def simulate_matchup_pbp(
     exec_mults = epa_table["execution_multipliers"]
     away_eff_mult = sum(away_sh[i] * (exec_mults.get(rn, 0.90) if rn in away_inj else 1.0) for i, rn in enumerate(role_names)) * away_qb_exec_mult
     home_eff_mult = sum(home_sh[i] * (exec_mults.get(rn, 0.90) if rn in home_inj else 1.0) for i, rn in enumerate(role_names)) * home_qb_exec_mult
+    _skill_role_drop_weights = {"WR1": 0.55, "RB1": 0.45, "TE1": 0.35, "WR2": 0.30, "WR3": 0.15}
     away_drop = sum(float(epa_table[fl]) for fl in away_inj if fl in epa_table)
     home_drop = sum(float(epa_table[fl]) for fl in home_inj if fl in epa_table)
+    if "SKILL" not in away_inj:
+        away_skill_w = sum(_skill_role_drop_weights.get(fl, 0.0) for fl in away_inj)
+        if away_skill_w > 0.0:
+            away_drop += min(1.5, away_skill_w) * float(epa_table["SKILL"])
+    if "SKILL" not in home_inj:
+        home_skill_w = sum(_skill_role_drop_weights.get(fl, 0.0) for fl in home_inj)
+        if home_skill_w > 0.0:
+            home_drop += min(1.5, home_skill_w) * float(epa_table["SKILL"])
     if away_qb_tier == "EMERGENCY_QB3_UDFA" and "EMERGENCY_QB3_UDFA" not in away_inj:
         away_drop = away_drop - (float(epa_table["QB1"]) if "QB1" in away_inj else 0.0) + float(epa_table["EMERGENCY_QB3_UDFA"])
     elif away_qb_tier == "QB2_BACKUP" and "QB2_BACKUP" not in away_inj:

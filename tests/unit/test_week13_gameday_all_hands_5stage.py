@@ -872,3 +872,725 @@ def test_evaluate_stage5_r10_heavy_juice_and_player_status_reachable() -> None:
     assert "R10_HEAVY_JUICE_FIREWALL" in by_market["SPREAD"]["blocked_reason"]
     assert "R10_UNCONFIRMED_T90M_INJURY_OVER" in by_market["Rushing Yards"]["blocked_reason"]
 
+
+def _sample_pinnacle_arcadia_fixtures() -> tuple[
+    list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]
+]:
+    matchups = [
+        {
+            "id": 900100,
+            "type": "matchup",
+            "startTime": "2026-12-08T01:15:00Z",
+            "participants": [
+                {"id": 1001, "name": "Dallas Cowboys", "alignment": "away"},
+                {"id": 1002, "name": "Seattle Seahawks", "alignment": "home"},
+            ],
+        },
+        {
+            "id": 900101,
+            "parentId": 900100,
+            "type": "special",
+            "startTime": "2026-12-08T01:15:00Z",
+            "special": {
+                "category": "Player Props",
+                "description": "CeeDee Lamb Total Receiving Yards",
+            },
+            "participants": [
+                {"id": 2001, "name": "Over"},
+                {"id": 2002, "name": "Under"},
+            ],
+        },
+        {
+            "id": 900102,
+            "parentId": 900100,
+            "type": "special",
+            "startTime": "2026-12-08T01:15:00Z",
+            "special": {
+                "category": "Player Props",
+                "description": "Jaxon Smith-Njigba Total Receptions",
+            },
+            "participants": [
+                {"id": 2003, "name": "Under"},
+                {"id": 2004, "name": "Over"},
+            ],
+        },
+    ]
+    straight_markets = [
+        {
+            "id": 5001,
+            "matchupId": 900100,
+            "type": "spread",
+            "period": 0,
+            "isAlternate": False,
+            "status": "open",
+            "prices": [
+                {"designation": "away", "points": 3.5, "price": -108},
+                {"designation": "home", "points": -3.5, "price": -106},
+            ],
+        },
+        {
+            "id": 5002,
+            "matchupId": 900100,
+            "type": "total",
+            "period": 0,
+            "isAlternate": False,
+            "status": "open",
+            "prices": [
+                {"designation": "over", "points": 48.5, "price": -105},
+                {"designation": "under", "points": 48.5, "price": -110},
+            ],
+        },
+        {
+            "id": 5003,
+            "matchupId": 900100,
+            "type": "moneyline",
+            "period": 0,
+            "isAlternate": False,
+            "status": "open",
+            "prices": [
+                {"designation": "away", "price": 152},
+                {"designation": "home", "price": -172},
+            ],
+        },
+        {
+            "id": 5004,
+            "matchupId": 900100,
+            "type": "team_total",
+            "period": 0,
+            "side": "away",
+            "isAlternate": False,
+            "status": "open",
+            "prices": [
+                {"designation": "over", "points": 22.5, "price": -108},
+                {"designation": "under", "points": 22.5, "price": -108},
+            ],
+        },
+        {
+            "id": 5005,
+            "matchupId": 900100,
+            "type": "spread",
+            "period": 1,
+            "isAlternate": False,
+            "status": "open",
+            "prices": [
+                {"designation": "away", "points": 1.5, "price": -104},
+                {"designation": "home", "points": -1.5, "price": -112},
+            ],
+        },
+        {
+            "id": 5006,
+            "matchupId": 900100,
+            "type": "total",
+            "period": 1,
+            "isAlternate": False,
+            "status": "open",
+            "prices": [
+                {"designation": "over", "points": 24.5, "price": -110},
+                {"designation": "under", "points": 24.5, "price": -106},
+            ],
+        },
+    ]
+    related_markets = [
+        {
+            "id": 6001,
+            "matchupId": 900101,
+            "type": "total",
+            "period": 0,
+            "isAlternate": False,
+            "status": "open",
+            "prices": [
+                {"participantId": 2001, "points": 82.5, "price": -114},
+                {"participantId": 2002, "points": 82.5, "price": -112},
+            ],
+        },
+        {
+            "id": 6002,
+            "matchupId": 900102,
+            "type": "total",
+            "period": 0,
+            "isAlternate": False,
+            "status": "open",
+            "prices": [
+                {"participantId": 2003, "points": 6.5, "price": 108},
+                {"participantId": 2004, "points": 6.5, "price": -138},
+            ],
+        },
+    ]
+    return matchups, straight_markets, related_markets
+
+
+def test_pinnacle_arcadia_nfl_benchmark_and_board_enrichment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify period=0, period=1, related straight parsing and DK board enrichment."""
+    from intelligence.data_sources import live_360_market_board as board_mod
+
+    matchups, straight_markets, related_markets = _sample_pinnacle_arcadia_fixtures()
+
+    def _fake_http(
+        url: str, *, headers: dict[str, str] | None = None, timeout: float = 12.0
+    ) -> Any:
+        if url.endswith("/leagues/889/matchups"):
+            return matchups
+        if url.endswith("/leagues/889/markets/straight"):
+            return straight_markets
+        if url.endswith("/matchups/900100/markets/related/straight"):
+            return related_markets
+        raise AssertionError(f"Unexpected URL: {url}")
+
+    monkeypatch.setattr(board_mod, "_http_get_json", _fake_http)
+
+    bench = board_mod.fetch_pinnacle_arcadia_nfl_benchmark("DAL", "SEA")
+    assert bench["used_in_simulation_features"] is False
+    assert bench["away"] == "DAL"
+    assert bench["home"] == "SEA"
+    assert bench["periods"]["full_game"]["spread"]["away_line"] == 3.5
+    assert bench["periods"]["full_game"]["spread"]["home_line"] == -3.5
+    assert bench["periods"]["full_game"]["total"]["line"] == 48.5
+    assert bench["periods"]["full_game"]["moneyline"]["away_odds"] == 152
+    assert bench["periods"]["1H"]["spread"]["home_line"] == -1.5
+    assert bench["periods"]["1H"]["total"]["line"] == 24.5
+    assert len(bench["player_props"]) == 2
+    jsn_prop = next(p for p in bench["player_props"] if p["stat_key"] == "receptions")
+    assert jsn_prop["over_odds"] == -138
+    assert jsn_prop["under_odds"] == 108
+    assert jsn_prop["fair_over_prob"] > jsn_prop["fair_under_prob"]
+
+    dk_board = {
+        "schema": "gse_dk_nash_360_board_v1",
+        "two_sided_count": 3,
+        "two_sided_markets": [
+            {
+                "category_name": "Game Lines",
+                "market_name": "Spread",
+                "side_a_label": "SEA Seahawks",
+                "side_b_label": "DAL Cowboys",
+                "side_a_points": -4.5,
+                "side_b_points": 4.5,
+                "side_a_odds": -105,
+                "side_b_odds": -105,
+            },
+            {
+                "category_name": "1st Half",
+                "market_name": "Total 1st Half",
+                "line": 24.5,
+                "side_a_label": "Over",
+                "side_b_label": "Under",
+                "side_a_odds": -110,
+                "side_b_odds": -110,
+            },
+            {
+                "category_name": "WR Props",
+                "market_name": "CeeDee Lamb Receiving Yards O/U",
+                "player_name": "CeeDee Lamb",
+                "line": 84.5,
+                "side_a_label": "Over",
+                "side_b_label": "Under",
+                "side_a_odds": -110,
+                "side_b_odds": -110,
+            },
+        ],
+    }
+    enriched = board_mod.enrich_board_with_pinnacle_arcadia(
+        dk_board, bench, away="DAL", home="SEA"
+    )
+    assert enriched["pinnacle_enriched"] is True
+    assert enriched["pinnacle_matched_count"] == 3
+    sp = enriched["two_sided_markets"][0]
+    assert sp["pinnacle_side_a_points"] == -3.5
+    assert sp["pinnacle_side_b_points"] == 3.5
+    tot_1h = enriched["two_sided_markets"][1]
+    assert tot_1h["pinnacle_line"] == 24.5
+    lamb_prop = enriched["two_sided_markets"][2]
+    assert lamb_prop["pinnacle_line"] == 82.5
+
+    # Verify Stage-5 evaluator rejects SEA -4.5 vs enriched Pinnacle SEA -3.5.
+    n = 400
+    ew = np.full(n, 1.0 / n, dtype=np.float64)
+    mc_vecs = {
+        "away_score": np.concatenate([np.full(120, 27.0), np.full(280, 17.0)]),
+        "home_score": np.concatenate([np.full(120, 20.0), np.full(280, 27.0)]),
+        "total_pts_out": np.full(n, 45.0),
+        "away_1h_score": np.full(n, 10.0),
+        "home_1h_score": np.full(n, 14.0),
+        "away_1q_score": np.full(n, 3.0),
+        "home_1q_score": np.full(n, 7.0),
+    }
+    cands = runner._evaluate_stage5_dk_360_game(
+        away="DAL",
+        home="SEA",
+        game_id="2026_13_DAL_SEA",
+        kickoff_utc="2026-12-08T01:15:00Z",
+        is_dome=False,
+        wx={"is_dome": False, "wind_mph": 5.0, "wind_gust_mph": 8.0, "precip_pct": 0.0},
+        mc_vecs=mc_vecs,
+        ew=ew,
+        pvecs_both={},
+        dk_board=enriched,
+        out_all_lower=set(),
+        now_utc=datetime(2026, 12, 7, 20, 0, 0, tzinfo=UTC),
+    )
+    spread_cand = next(c for c in cands if c["market"] == "SPREAD")
+    assert spread_cand["decision"] == "PASS"
+    assert spread_cand["blocked_reason"] == "R12_WORSE_THAN_PINNACLE_LINE"
+
+
+def test_fetch_resilient_360_board_dk_403_cache_and_pinnacle_espn_fallback(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """DK Nash HTTP 403 falls back cleanly to local cache, then Pinnacle+ESPN without 0.55x halves."""
+    import httpx
+    from intelligence.data_sources import live_360_market_board as board_mod
+
+    matchups, straight_markets, related_markets = _sample_pinnacle_arcadia_fixtures()
+
+    def _raise_dk_403(*_args: Any, **_kwargs: Any) -> Any:
+        req = httpx.Request("GET", "https://sportsbook-nash.draftkings.com/api/sportscontent/dkusnj/v1/leagues/88808")
+        resp = httpx.Response(403, request=req)
+        raise httpx.HTTPStatusError("403 Forbidden", request=req, response=resp)
+
+    monkeypatch.setattr(board_mod, "fetch_draftkings_nash_360_board", _raise_dk_403)
+
+    def _fake_http(
+        url: str, *, headers: dict[str, str] | None = None, timeout: float = 12.0
+    ) -> Any:
+        if "draftkings.com" in url:
+            return _raise_dk_403()
+        if url.endswith("/leagues/889/matchups"):
+            return matchups
+        if url.endswith("/leagues/889/markets/straight"):
+            return straight_markets
+        if url.endswith("/matchups/900100/markets/related/straight"):
+            return related_markets
+        if "site.api.espn.com" in url:
+            return {
+                "events": [
+                    {
+                        "id": "401873110",
+                        "competitions": [
+                            {
+                                "competitors": [
+                                    {"homeAway": "away", "team": {"abbreviation": "DAL"}},
+                                    {"homeAway": "home", "team": {"abbreviation": "SEA"}},
+                                ],
+                                "odds": [
+                                    {
+                                        "pointSpread": {
+                                            "away": {"close": {"line": "+3.5", "odds": "-110"}},
+                                            "home": {"close": {"line": "-3.5", "odds": "-110"}},
+                                        },
+                                        "total": {
+                                            "over": {"close": {"line": "o48.5", "odds": "-108"}},
+                                            "under": {"close": {"line": "u48.5", "odds": "-112"}},
+                                        },
+                                        "moneyline": {
+                                            "away": {"close": {"odds": "+150"}},
+                                            "home": {"close": {"odds": "-170"}},
+                                        },
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ]
+            }
+        raise AssertionError(f"Unexpected URL: {url}")
+
+    monkeypatch.setattr(board_mod, "_http_get_json", _fake_http)
+
+    # 1. DK 403 -> local cache hit
+    cache_file = tmp_path / "dk_nash_360_dal_sea.json"
+    cache_file.write_text(
+        json.dumps(
+            {
+                "schema": "gse_dk_nash_360_board_v1",
+                "dk_event_id": "34119999",
+                "event_name": "DAL Cowboys @ SEA Seahawks",
+                "two_sided_count": 1,
+                "two_sided_markets": [
+                    {
+                        "category_name": "Game Lines",
+                        "market_name": "Total",
+                        "line": 48.5,
+                        "side_a_label": "Over",
+                        "side_b_label": "Under",
+                        "side_a_odds": -108,
+                        "side_b_odds": -112,
+                        "two_sided": True,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    cached_board = board_mod.fetch_resilient_360_board(
+        "DAL", "SEA", cache_dir=tmp_path
+    )
+    assert cached_board["board_source"] == "local_cache"
+    assert cached_board["fallback_used"] is True
+    assert cached_board["dk_http_status"] == 403
+    assert cached_board["pinnacle_enriched"] is True
+    assert cached_board["two_sided_markets"][0]["pinnacle_line"] == 48.5
+
+    # 2. DK 403 + empty cache -> Pinnacle + ESPN two-sided fallback (no 1H if Pinnacle lacks period=1)
+    empty_cache = tmp_path / "empty"
+    empty_cache.mkdir()
+    no_1h_straight = [m for m in straight_markets if m["period"] == 0]
+
+    def _fake_http_no_1h(
+        url: str, *, headers: dict[str, str] | None = None, timeout: float = 12.0
+    ) -> Any:
+        if url.endswith("/leagues/889/markets/straight"):
+            return no_1h_straight
+        return _fake_http(url, headers=headers, timeout=timeout)
+
+    monkeypatch.setattr(board_mod, "_http_get_json", _fake_http_no_1h)
+    fb_board = board_mod.fetch_resilient_360_board(
+        "DAL", "SEA", cache_dir=empty_cache
+    )
+    assert fb_board["board_source"] == "pinnacle_espn_fallback"
+    assert fb_board["fallback_used"] is True
+    assert fb_board["dk_http_status"] == 403
+    assert fb_board["synthetic_halves_used"] is False
+    assert fb_board["waf_bypass_attempted"] is False
+    assert fb_board["two_sided_count"] >= 5
+    mkts = fb_board["two_sided_markets"]
+    assert all(m.get("two_sided") is True for m in mkts)
+    assert not any("1st half" in m["market_name"].lower() for m in mkts)
+    assert any(m.get("player_name") == "CeeDee Lamb" for m in mkts)
+
+
+def test_pbp_injury_tokens_resolved_before_sim_and_qb_tier_propagated() -> None:
+    """Resolve scratched skill roles + QB backup tokens before simulate_matchup_pbp and propagate tiers."""
+    assert runner._pbp_qb_tier("QB1") == "QB1_STARTER"
+    assert runner._pbp_qb_tier("QB2") == "QB2_BACKUP"
+    assert runner._pbp_qb_tier("QB3") == "EMERGENCY_QB3_UDFA"
+
+    tokens_bkp = runner._build_pbp_injury_tokens(["WR1", "RB1"], "QB2")
+    assert tokens_bkp == ["WR1", "RB1", "QB2_BACKUP"]
+
+    tokens_emg = runner._build_pbp_injury_tokens(["TE1"], "QB3")
+    assert tokens_emg == ["TE1", "EMERGENCY_QB3_UDFA"]
+
+    ovr = runner._build_stage2_w1_w7_override(
+        away="DAL",
+        home="SEA",
+        away_qb="Dak Prescott",
+        home_qb="Jalen Milroe",
+        away_qb_tier="QB1",
+        home_qb_tier="QB3",
+        away_off_base=0.05,
+        away_def_base=-0.01,
+        home_off_base=0.04,
+        home_def_base=-0.02,
+        away_off_adj=0.045,
+        home_off_adj=-0.06,
+        away_qb_haircut=0.0,
+        home_qb_haircut=-0.08,
+    )
+    assert ovr["away_qb_tier"] == "QB1_STARTER"
+    assert ovr["home_qb_tier"] == "EMERGENCY_QB3_UDFA"
+
+    # Also verify main() source calls _resolve_scratched_skill_roles BEFORE simulate_matchup_pbp
+    # and does not pass literal empty injury lists [], [] into simulate_matchup_pbp.
+    src = (REPO_ROOT / "scripts" / "ops" / "run_week13_gameday_all_hands_5stage.py").read_text(
+        encoding="utf-8"
+    )
+    main_body = src.split("def main() -> int:", 1)[1]
+    scratch_pos = main_body.index("scratched_aw = _resolve_scratched_skill_roles(")
+    sim_pos = main_body.index("sim_res = simulate_matchup_pbp(")
+    assert scratch_pos < sim_pos
+    sim_call = main_body[sim_pos : sim_pos + 320]
+    assert "away_inj" in sim_call and "home_inj" in sim_call
+    assert "fetch_resilient_360_board(" in main_body
+    assert "enrich_board_with_pinnacle_arcadia(" in main_body
+
+
+def test_stage5_hard_purge_qualifying_top_and_personal_360_board() -> None:
+    """Purge banned markets/SGPs, >12% divergence, low CI, and >1/game + 3-8 cap in Stage 5."""
+    bad_and_good: list[dict[str, Any]] = [
+        {
+            "gameId": "2026_13_G1",
+            "matchup": "DAL@SEA",
+            "market": "1Q_SPREAD",
+            "category": "1st Quarter",
+            "selection": "DAL Cowboys 1Q +0.5",
+            "side": "DAL +0.5",
+            "line": 0.5,
+            "american_odds": -105,
+            "opp_american_odds": -115,
+            "market_fair_prob": 0.50,
+            "market_breakeven": 0.5122,
+            "p_coach_sim": 0.59,
+            "p_mean": 0.59,
+            "p_low_90": 0.56,
+            "edge": 0.09,
+            "ev_pct": 12.0,
+            "confidence": "59/100",
+            "is_core": False,
+            "decision": "PLAY",
+        },
+        {
+            "gameId": "2026_13_G1",
+            "matchup": "DAL@SEA",
+            "market": "Pass Yds",
+            "category": "QB Props",
+            "selection": "Dak Prescott Pass Yds OVER 245.5",
+            "side": "OVER",
+            "line": 245.5,
+            "american_odds": -105,
+            "opp_american_odds": -115,
+            "market_fair_prob": 0.50,
+            "market_breakeven": 0.5122,
+            "p_coach_sim": 0.59,
+            "p_mean": 0.59,
+            "p_low_90": 0.56,
+            "edge": 0.09,
+            "ev_pct": 11.5,
+            "confidence": "59/100",
+            "is_core": False,
+            "decision": "PLAY",
+        },
+        {
+            "gameId": "2026_13_G1",
+            "matchup": "DAL@SEA",
+            "market": "Pass Attempts",
+            "category": "QB Props",
+            "selection": "Dak Prescott Pass Attempts OVER 33.5",
+            "side": "OVER",
+            "line": 33.5,
+            "american_odds": -105,
+            "opp_american_odds": -115,
+            "market_fair_prob": 0.50,
+            "market_breakeven": 0.5122,
+            "p_coach_sim": 0.59,
+            "p_mean": 0.59,
+            "p_low_90": 0.56,
+            "edge": 0.09,
+            "ev_pct": 11.4,
+            "confidence": "59/100",
+            "is_core": False,
+            "decision": "PLAY",
+        },
+        {
+            "gameId": "2026_13_G1",
+            "matchup": "DAL@SEA",
+            "market": "FG Made",
+            "category": "Kicking",
+            "selection": "Brandon Aubrey FG Made OVER 1.5",
+            "side": "OVER",
+            "line": 1.5,
+            "american_odds": -105,
+            "opp_american_odds": -115,
+            "market_fair_prob": 0.50,
+            "market_breakeven": 0.5122,
+            "p_coach_sim": 0.59,
+            "p_mean": 0.59,
+            "p_low_90": 0.56,
+            "edge": 0.09,
+            "ev_pct": 11.3,
+            "confidence": "59/100",
+            "is_core": False,
+            "decision": "PLAY",
+        },
+        {
+            "gameId": "2026_13_G1",
+            "matchup": "DAL@SEA",
+            "market": "MONEYLINE",
+            "category": "Game Lines",
+            "selection": "SEA Seahawks Moneyline",
+            "side": "SEA",
+            "line": None,
+            "american_odds": -185,
+            "opp_american_odds": 155,
+            "market_fair_prob": 0.63,
+            "market_breakeven": 0.6491,
+            "p_coach_sim": 0.70,
+            "p_mean": 0.70,
+            "p_low_90": 0.67,
+            "edge": 0.07,
+            "ev_pct": 8.0,
+            "confidence": "70/100",
+            "is_core": True,
+            "decision": "PLAY",
+        },
+        {
+            "gameId": "2026_13_G1",
+            "matchup": "DAL@SEA",
+            "market": "TOTAL",
+            "category": "Game Lines",
+            "selection": "Total UNDER 48.5",
+            "side": "UNDER",
+            "line": 48.5,
+            "american_odds": -105,
+            "opp_american_odds": -115,
+            "market_fair_prob": 0.50,
+            "market_breakeven": 0.5122,
+            "p_coach_sim": 0.58,
+            "p_mean": 0.58,
+            "p_low_90": 0.55,
+            "edge": 0.08,
+            "ev_pct": 9.0,
+            "confidence": "58/100",
+            "is_core": True,
+            "has_weather_or_injury_catalyst": False,
+            "decision": "PLAY",
+        },
+        {
+            "gameId": "2026_13_G1",
+            "matchup": "DAL@SEA",
+            "market": "SPREAD",
+            "category": "Game Lines",
+            "selection": "SEA Seahawks -3.5",
+            "side": "SEA -3.5",
+            "line": -3.5,
+            "american_odds": -105,
+            "opp_american_odds": -115,
+            "market_fair_prob": 0.50,
+            "market_breakeven": 0.5122,
+            "p_coach_sim": 0.64,
+            "p_mean": 0.64,
+            "p_low_90": 0.61,
+            "edge": 0.14,
+            "ev_pct": 18.0,
+            "confidence": "64/100",
+            "is_core": True,
+            "decision": "PLAY",
+        },
+        {
+            "gameId": "2026_13_G1",
+            "matchup": "DAL@SEA",
+            "market": "Rushing Yards",
+            "category": "RB Props",
+            "selection": "Zach Charbonnet Rushing Yards OVER 58.5",
+            "side": "OVER",
+            "line": 58.5,
+            "american_odds": -110,
+            "opp_american_odds": -110,
+            "market_fair_prob": 0.50,
+            "market_breakeven": 0.5238,
+            "p_coach_sim": 0.56,
+            "p_mean": 0.56,
+            "p_low_90": 0.53,
+            "edge": 0.06,
+            "ev_pct": 6.9,
+            "confidence": "56/100",
+            "is_core": False,
+            "decision": "PLAY",
+        },
+        {
+            "gameId": "2026_13_G1",
+            "matchup": "DAL@SEA",
+            "market": "SGP",
+            "category": "Same Game Parlay",
+            "selection": "DAL/SEA 2-leg SGP",
+            "side": "OVER",
+            "line": 1.5,
+            "american_odds": 140,
+            "opp_american_odds": -170,
+            "market_fair_prob": 0.39,
+            "market_breakeven": 0.4167,
+            "p_coach_sim": 0.47,
+            "p_mean": 0.47,
+            "p_low_90": 0.44,
+            "edge": 0.08,
+            "ev_pct": 12.8,
+            "confidence": "50/100",
+            "is_core": False,
+            "decision": "PLAY",
+        },
+    ]
+
+    # Add 10 valid distinct games (two valid markets in G2 to assert <=1/game and 3-8 cap).
+    for g_idx in range(2, 12):
+        bad_and_good.append(
+            {
+                "gameId": f"2026_13_G{g_idx}",
+                "matchup": f"A{g_idx}@H{g_idx}",
+                "market": "SPREAD",
+                "category": "Game Lines",
+                "selection": f"A{g_idx} +3.5",
+                "side": f"A{g_idx} +3.5",
+                "line": 3.5,
+                "american_odds": -105,
+                "opp_american_odds": -115,
+                "market_fair_prob": 0.50,
+                "market_breakeven": 0.5122,
+                "p_coach_sim": 0.585,
+                "p_mean": 0.585,
+                "p_low_90": 0.555,
+                "edge": 0.085,
+                "ev_pct": 10.5 + g_idx * 0.1,
+                "confidence": "59/100",
+                "is_core": True,
+                "environment": "outdoor",
+                "kickoff_utc": "2026-12-06T18:00:00Z",
+                "decision": "PLAY",
+            }
+        )
+    bad_and_good.append(
+        {
+            "gameId": "2026_13_G2",
+            "matchup": "A2@H2",
+            "market": "Receiving Yards",
+            "category": "WR Props",
+            "selection": "Star WR Receiving Yards OVER 65.5",
+            "side": "OVER",
+            "line": 65.5,
+            "american_odds": -105,
+            "opp_american_odds": -115,
+            "market_fair_prob": 0.50,
+            "market_breakeven": 0.5122,
+            "p_coach_sim": 0.58,
+            "p_mean": 0.58,
+            "p_low_90": 0.55,
+            "edge": 0.08,
+            "ev_pct": 9.8,
+            "confidence": "58/100",
+            "is_core": False,
+            "player_key": "star wr",
+            "environment": "outdoor",
+            "kickoff_utc": "2026-12-06T18:00:00Z",
+            "decision": "PLAY",
+        }
+    )
+
+    q_top = runner._select_stage5_qualifying_top(bad_and_good, max_total=12)
+    assert 3 <= len(q_top) <= 8
+    assert len({x["gameId"] for x in q_top}) == len(q_top)
+    assert "2026_13_G1" not in {x["gameId"] for x in q_top}
+
+    board = runner._build_personal_360_board(
+        bad_and_good, [{"id": "sgp1", "title": "Banned SGP"}]
+    )
+    assert board["correlated_sgps"] == []
+    board_rows = [
+        r for bkt, rows in board.items() if bkt != "correlated_sgps" for r in rows
+    ]
+    board_plays = [r for r in board_rows if r["decision"] == "PLAY"]
+    assert 3 <= len(board_plays) <= 8
+    assert len({r["gameId"] for r in board_plays}) == len(board_plays)
+    for r in board_rows:
+        assert not r["market"].startswith("1Q")
+        assert r["market"] not in {
+            "Pass Yds",
+            "Passing Yards",
+            "Pass Attempts",
+            "Pass Att",
+            "FG Made",
+            "Field Goals Made",
+            "SGP",
+            "Parlay",
+        }
+    g1_spread = next(
+        r for r in board["main_lines"] if r["gameId"] == "2026_13_G1" and r["market"] == "SPREAD"
+    )
+    assert g1_spread["decision"] == "PASS"
+    assert g1_spread["blocked_reason"] == "PASS_MODEL_DIVERGENCE_AUDIT"
+
+    sniper = runner._select_sniper_card_items(bad_and_good, max_plays=12)
+    assert 3 <= len(sniper) <= 8
+    assert len({s["gameId"] for s in sniper}) == len(sniper)
+    assert "2026_13_G1" not in {s["gameId"] for s in sniper}
+
+
