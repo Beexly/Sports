@@ -2,6 +2,15 @@ name: ops-seed-member-card-v2
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "seed (write packet) or verify (read-back only)"
+        required: true
+        default: "seed"
+        type: choice
+        options:
+          - seed
+          - verify
 
 permissions:
   contents: read
@@ -17,6 +26,7 @@ jobs:
       - name: Install driver
         run: pip install "psycopg[binary]"
       - name: Seed v2 member packet to Neon
+        if: inputs.mode == 'seed'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
@@ -60,9 +70,9 @@ jobs:
                           if r is not None:
                               return r
               return None
-          commitment = find(payload, ["publicCommitment", "public_commitment", "commitment"])
-          plays = find(payload, ["plays", "selections", "picks"])
-          salts = find(payload, ["salts", "saltMap", "pickSalts"])
+          commitment = payload.get("commitment")
+          plays = payload.get("sniper_card")
+          salts = payload.get("salts")
           out["found"] = {"commitment": commitment is not None, "plays": plays is not None, "salts": salts is not None}
           try:
               from intelligence.verification.salted_merkle import verify_salted_merkle_commitment
