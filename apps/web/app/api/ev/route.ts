@@ -114,6 +114,8 @@ const HARD_SCRATCHED_PLAYERS = new Set(["tee higgins"]);
 function loadStage0NflScratchedSet(): Set<string> {
   const out = new Set<string>(HARD_SCRATCHED_PLAYERS);
   const candidates = [
+    path.resolve(process.cwd(), "data", "published", "stage0_truth_active.json"),
+    path.resolve(process.cwd(), "..", "..", "data", "published", "stage0_truth_active.json"),
     path.resolve(process.cwd(), "data", "nflverse", "stage0_truth_s2026_w13.json"),
     path.resolve(process.cwd(), "..", "..", "data", "nflverse", "stage0_truth_s2026_w13.json"),
     path.resolve(process.cwd(), "data", "nflverse", "stage0_truth_s2026_w12.json"),
@@ -124,14 +126,17 @@ function loadStage0NflScratchedSet(): Set<string> {
       if (!fs.existsSync(p)) continue;
       const parsed = JSON.parse(fs.readFileSync(p, "utf-8")) as {
         excluded_players?: Array<string | { player_name?: string; name?: string }>;
+        excluded_players_union?: Array<string | { player_name?: string; name?: string }>;
       };
-      for (const entry of parsed.excluded_players ?? []) {
-        const raw =
-          typeof entry === "string"
-            ? entry
-            : entry?.player_name || entry?.name || "";
-        const norm = normalizeName(raw);
-        if (norm) out.add(norm);
+      for (const list of [parsed.excluded_players ?? [], parsed.excluded_players_union ?? []]) {
+        for (const entry of list) {
+          const raw =
+            typeof entry === "string"
+              ? entry
+              : entry?.player_name || entry?.name || "";
+          const norm = normalizeName(raw);
+          if (norm) out.add(norm);
+        }
       }
       break;
     } catch {
@@ -842,6 +847,8 @@ async function fetchSharpPinnacleArcadiaProps(
       }>;
       const markets = (await mkRes.json()) as Array<{
         matchupId?: number;
+        key?: string;
+        period?: number;
         type?: string;
         isAlternate?: boolean | null;
         cutoffAt?: string;
@@ -852,6 +859,57 @@ async function fetchSharpPinnacleArcadiaProps(
       const muById = new Map<number, (typeof matchups)[number]>();
       for (const m of matchups) {
         if (typeof m.id === "number") muById.set(m.id, m);
+      }
+
+      const coveredPropIds = new Set<number>();
+      for (const mk of markets) {
+        if (mk.type === "total" && mk.isAlternate !== true && typeof mk.matchupId === "number") {
+          coveredPropIds.add(mk.matchupId);
+        }
+      }
+      const relatedParentIds: number[] = [];
+      const seenParents = new Set<number>();
+      for (const mu of matchups) {
+        if (mu.special?.category !== "Player Props" || typeof mu.id !== "number") continue;
+        if (coveredPropIds.has(mu.id)) continue;
+        if (typeof mu.parentId !== "number" || seenParents.has(mu.parentId)) continue;
+        const parentMu = muById.get(mu.parentId);
+        const startIso = parentMu?.startTime || mu.startTime || "";
+        const startMs = startIso ? Date.parse(startIso) : Number.NaN;
+        if (Number.isFinite(startMs) && startMs <= nowMs) continue;
+        seenParents.add(mu.parentId);
+        relatedParentIds.push(mu.parentId);
+        if (relatedParentIds.length >= 8) break;
+      }
+
+      if (relatedParentIds.length > 0) {
+        const seenMarketKeys = new Set<string>(
+          markets.map((mk) => `${mk.matchupId ?? ""}|${mk.key ?? ""}|${mk.period ?? ""}|${Boolean(mk.isAlternate)}`),
+        );
+        const relResults = await Promise.allSettled(
+          relatedParentIds.map(async (parentId) => {
+            const relRes = await fetch(
+              `https://guest.api.arcadia.pinnacle.com/0.1/matchups/${parentId}/markets/related/straight`,
+              {
+                headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" },
+                signal: AbortSignal.timeout(3500),
+              },
+            );
+            if (!relRes.ok) return [];
+            const payload = (await relRes.json()) as unknown;
+            return Array.isArray(payload) ? (payload as (typeof markets)) : [];
+          }),
+        );
+        for (const r of relResults) {
+          if (r.status !== "fulfilled") continue;
+          for (const rmk of r.value) {
+            const dedupKey = `${rmk.matchupId ?? ""}|${rmk.key ?? ""}|${rmk.period ?? ""}|${Boolean(rmk.isAlternate)}`;
+            if (!seenMarketKeys.has(dedupKey)) {
+              seenMarketKeys.add(dedupKey);
+              markets.push(rmk);
+            }
+          }
+        }
       }
 
       for (const mk of markets) {

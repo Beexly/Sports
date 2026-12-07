@@ -206,18 +206,36 @@ def normalize_stat(raw_stat: str, sport: str = "") -> str:
 
 def load_stage0_excluded_players(repo_root: Path = REPO_ROOT) -> Set[str]:
     out: Set[str] = set(HARD_EXCLUDED_PLAYERS)
-    stage0_path = repo_root / "data" / "nflverse" / "stage0_truth_s2026_w12.json"
-    if not stage0_path.is_file():
-        return out
-    try:
-        doc = json.loads(stage0_path.read_text(encoding="utf-8"))
-        for item in doc.get("excluded_players") or []:
-            raw = item if isinstance(item, str) else (item.get("player_name") or item.get("name") or "")
-            nk = normalize_name(str(raw))
-            if nk:
-                out.add(nk)
-    except (OSError, ValueError) as exc:
-        logging.getLogger(__name__).warning("stage0 excluded players load failed: %s", exc)
+    candidates: List[Path] = [repo_root / "data" / "published" / "stage0_truth_active.json"]
+    nfl_dir = repo_root / "data" / "nflverse"
+    if nfl_dir.is_dir():
+        def _week_num(p: Path) -> int:
+            m = re.search(r"_w(\d+)\.json$", p.name)
+            return int(m.group(1)) if m else -1
+
+        week_files = sorted(nfl_dir.glob("stage0_truth_s2026_w*.json"), key=_week_num, reverse=True)
+        candidates.extend(week_files)
+    else:
+        candidates.append(nfl_dir / "stage0_truth_s2026_w12.json")
+
+    for stage0_path in candidates:
+        if not stage0_path.is_file():
+            continue
+        try:
+            doc = json.loads(stage0_path.read_text(encoding="utf-8"))
+            for key in ("excluded_players", "excluded_players_union"):
+                for item in doc.get(key) or []:
+                    raw = (
+                        item
+                        if isinstance(item, str)
+                        else (item.get("player_name") or item.get("name") or "")
+                    )
+                    nk = normalize_name(str(raw))
+                    if nk:
+                        out.add(nk)
+            break
+        except (OSError, ValueError) as exc:
+            logging.getLogger(__name__).warning("stage0 excluded players load failed (%s): %s", stage0_path, exc)
     return out
 
 
@@ -723,6 +741,65 @@ def fetch_live_pinnacle_arcadia_consensus(
         mu_by_id: Dict[Any, Dict[str, Any]] = {
             m.get("id"): m for m in matchups if isinstance(m, dict) and m.get("id") is not None
         }
+        covered_prop_ids: Set[Any] = {
+            mk.get("matchupId")
+            for mk in markets
+            if isinstance(mk, dict) and mk.get("type") == "total" and not mk.get("isAlternate")
+        }
+        parent_ids_to_fetch: List[int] = []
+        seen_parents: Set[int] = set()
+        for mu in matchups:
+            if not isinstance(mu, dict):
+                continue
+            sp_meta = mu.get("special") or {}
+            if sp_meta.get("category") != "Player Props":
+                continue
+            mu_id = mu.get("id")
+            if mu_id in covered_prop_ids:
+                continue
+            parent_id = mu.get("parentId")
+            if not isinstance(parent_id, int) or parent_id in seen_parents:
+                continue
+            parent_obj = mu_by_id.get(parent_id) or {}
+            start_iso = parent_obj.get("startTime") or mu.get("startTime")
+            start_ts = _parse_iso_ts(start_iso)
+            if start_ts is not None and start_ts <= now_ts:
+                continue
+            seen_parents.add(parent_id)
+            parent_ids_to_fetch.append(parent_id)
+
+        related_parents_fetched = 0
+        if parent_ids_to_fetch:
+            parent_ids_to_fetch = sorted(parent_ids_to_fetch)[:16]
+            seen_market_keys: Set[Tuple[Any, Any, Any, bool]] = {
+                (
+                    mk.get("matchupId"),
+                    mk.get("key"),
+                    mk.get("period"),
+                    bool(mk.get("isAlternate")),
+                )
+                for mk in markets
+                if isinstance(mk, dict)
+            }
+            for pid in parent_ids_to_fetch:
+                rel_url = f"https://guest.api.arcadia.pinnacle.com/0.1/matchups/{pid}/markets/related/straight"
+                rel_mk, _ = fetch_json_with_timestamp(rel_url)
+                if not isinstance(rel_mk, list):
+                    continue
+                related_parents_fetched += 1
+                for rmk in rel_mk:
+                    if not isinstance(rmk, dict):
+                        continue
+                    dedup_key = (
+                        rmk.get("matchupId"),
+                        rmk.get("key"),
+                        rmk.get("period"),
+                        bool(rmk.get("isAlternate")),
+                    )
+                    if dedup_key not in seen_market_keys:
+                        seen_market_keys.add(dedup_key)
+                        markets.append(rmk)
+
         sport_count = 0
         for mk in markets:
             if not isinstance(mk, dict):
@@ -802,7 +879,12 @@ def fetch_live_pinnacle_arcadia_consensus(
             }
             sport_count += 1
 
-        status[sp] = {"ok": True, "props": sport_count, "snapshot_age_minutes": age_min}
+        status[sp] = {
+            "ok": True,
+            "props": sport_count,
+            "snapshot_age_minutes": age_min,
+            "related_parents_fetched": related_parents_fetched,
+        }
 
     return lookup, status
 
