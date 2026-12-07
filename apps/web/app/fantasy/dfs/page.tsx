@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   description:
     "Live NFL DraftKings player pool, game-script simulation optimizer, lineup repair doctor, and tournament stack blueprints.",
   alternates: { canonical: "/fantasy/dfs" },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   openGraph: {
     title: "DFS Command Center & Sim Lineup Builder | Galaxy Sports Edge",
     description:

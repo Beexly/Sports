@@ -46,7 +46,6 @@ const PUBLIC_CRAWL_TARGETS = [
   "/tools/promo-ev",
   "/rewards",
   "/ev",
-  "/llms.txt",
 ] as const;
 
 describe("SEO crawler unblock, Speculation Rules & PostHog 9-event funnel", () => {
@@ -65,7 +64,7 @@ describe("SEO crawler unblock, Speculation Rules & PostHog 9-event funnel", () =
     vi.useRealTimers();
   });
 
-  it("keeps all 8 public conversion/proof surfaces crawler-accessible in robots, sitemap, llms.txt, and middleware while protecting operator routes", async () => {
+  it("keeps all 7 public conversion/proof surfaces in sitemap.xml and /llms.txt crawler-accessible via robots and middleware while protecting operator routes", async () => {
     const robotsConfig = robots();
     const rules = Array.isArray(robotsConfig.rules) ? robotsConfig.rules : [robotsConfig.rules];
     const starRule = rules.find((r) => r.userAgent === "*");
@@ -108,6 +107,10 @@ describe("SEO crawler unblock, Speculation Rules & PostHog 9-event funnel", () =
     const sitemapPaths = new Set(
       sitemapEntries.map((entry) => entry.url.replace(SITE_URL, "") || "/"),
     );
+
+    expect(sitemapPaths.has("/llms.txt")).toBe(false);
+    expect(isPublicStorefrontOrPreviewRoute("/llms.txt")).toBe(true);
+    expect(middleware(new NextRequest(`https://www.galaxysportsedge.com/llms.txt`)).status).toBe(200);
 
     for (const publicPath of PUBLIC_CRAWL_TARGETS) {
       expect(sitemapPaths.has(publicPath), `${publicPath} must be in sitemap.xml`).toBe(true);

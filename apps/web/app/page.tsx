@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { jsonLdScript } from "@/lib/seo/json-ld";
+import { SITE_URL } from "@/lib/seo/site-url";
+import { buildGlobalSearchAndAiJsonLd } from "@/lib/seo/ai-agent-and-search-seo";
 import { RedlineWorld } from "@/components/redline/redline-world";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { Footer } from "@/components/ui/footer";
@@ -17,11 +20,11 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: { absolute: "Galaxy Sports Edge | Week 13 NFL Board & Live Price Gaps" },
   description:
-    "Week 13 opening board (TNF KC @ LA, Sunday main slate 12 games, SNF HOU @ PIT, MNF DAL @ SEA), Week 13 Matchups, $0 Free Whop War Room, and public graded record.",
+    "Live +EV PrizePicks & Underdog scanner, selective Week 13 NFL Sniper card (3-8 plays/wk), DraftKings DFS lineups, stadium weather, and public ledger.",
   openGraph: {
     title: "Galaxy Sports Edge | Week 13 NFL Board & Live Price Gaps",
     description:
-      "$29 Standard & $39 Credit-Back Sunday Slate (7-day free same-tier replacement), $149 Rest-of-Season, $39/mo Pro Founding (code SHARP20: 20% off your first payment, new users, all products), $0 Free Whop War Room, and Week 13 Matchups.",
+      "Live +EV PrizePicks & Underdog scanner, Week 13 NFL Sniper card, DraftKings DFS lineups, and public graded record.",
     url: "https://www.galaxysportsedge.com",
     siteName: "Galaxy Sports Edge",
     type: "website",
@@ -38,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Galaxy Sports Edge | Week 13 NFL Board & Live Price Gaps",
     description:
-      "$29 Standard & $39 Credit-Back Sunday Slate, Pro Founding ($39/mo, code SHARP20: 20% off your first payment, new users, all products), $0 Free Whop War Room, and Week 13 Matchups on /matchups.",
+      "Live +EV PrizePicks & Underdog scanner, Week 13 NFL Sniper card, DraftKings DFS lineups, and public graded record.",
     images: ["https://www.galaxysportsedge.com/api/og?page=home&v=20261203-sun"],
   },
 };
@@ -68,8 +71,15 @@ export default async function HomePage(): Promise<JSX.Element> {
   // STALENESS_LAW (WP-5): the front door carries the same two-doctrines board
   // as /board and /picks. PASS-only is a proud state, never an error page.
   const doctrine = await loadDoctrineBoard();
+  const homeJsonLd = jsonLdScript(
+    buildGlobalSearchAndAiJsonLd(SITE_URL, { omitOrganization: true, omitFaq: true }),
+  );
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: homeJsonLd }}
+      />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:border focus:border-plasma focus:bg-carbon focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-ion-white focus:outline-none focus:ring-2 focus:ring-plasma"

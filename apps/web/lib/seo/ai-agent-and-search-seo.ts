@@ -44,32 +44,37 @@ export const AI_CRAWLER_USER_AGENTS: string[] = [
   "CCBot",
 ];
 
-export function buildGlobalSearchAndAiJsonLd(siteUrl: string = SITE_URL) {
+export function buildGlobalSearchAndAiJsonLd(
+  siteUrl: string = SITE_URL,
+  options?: { readonly omitOrganization?: boolean; readonly omitFaq?: boolean },
+) {
   const activeSlate = getActiveSlateMeta();
 
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": ["Organization", "OnlineBusiness", "SportsOrganization"],
-        "@id": `${siteUrl}/#organization`,
-        name: "Galaxy Sports Edge",
-        legalName: "Galaxy Sports Network LLC",
-        alternateName: ["GSE", "Galaxy Sports Edge Analytics Desk"],
-        url: siteUrl,
-        description:
-          "Sports market data, multi-sport PrizePicks/Underdog +EV discrepancy software, ultra-selective NFL Sniper analysis (strict 3-8 official plays/week max), and DraftKings DFS lineups.",
-        sameAs: [SOCIAL.x, SOCIAL.instagram],
-        knowsAbout: [
-          "Sportsbook +EV Discrepancy Scanning",
-          "PrizePicks and Underdog Pick'em Fair Odds",
-          "NFL Sniper Picks Against the Spread",
-          "NFL Over/Under Totals",
-          "DraftKings NFL DFS",
-          "Sportsbook Odds De-Vigging",
-          "Closing Line Value (CLV)",
-        ],
-      },
+  const graph = [
+    ...(options?.omitOrganization
+      ? []
+      : [
+          {
+            "@type": ["Organization", "OnlineBusiness", "SportsOrganization"],
+            "@id": `${siteUrl}/#organization`,
+            name: "Galaxy Sports Edge",
+            legalName: "Galaxy Sports Network LLC",
+            alternateName: ["GSE", "Galaxy Sports Edge Analytics Desk"],
+            url: siteUrl,
+            description:
+              "Sports market data, multi-sport PrizePicks/Underdog +EV discrepancy software, ultra-selective NFL Sniper analysis (strict 3-8 official plays/week max), and DraftKings DFS lineups.",
+            sameAs: [SOCIAL.x, SOCIAL.instagram],
+            knowsAbout: [
+              "Sportsbook +EV Discrepancy Scanning",
+              "PrizePicks and Underdog Pick'em Fair Odds",
+              "NFL Sniper Picks Against the Spread",
+              "NFL Over/Under Totals",
+              "DraftKings NFL DFS",
+              "Sportsbook Odds De-Vigging",
+              "Closing Line Value (CLV)",
+            ],
+          },
+        ]),
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
@@ -146,36 +151,44 @@ export function buildGlobalSearchAndAiJsonLd(siteUrl: string = SITE_URL) {
           },
         ],
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${siteUrl}/#faq`,
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "How does Galaxy Sports Edge find +EV Pick'em and sportsbook discrepancies?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Galaxy Sports Edge compares live PrizePicks and Underdog lines against de-vigged sharp two-sided market consensus across NFL, NBA, NHL, and CFB, surfacing only plays whose fair win probability clears pick'em breakeven thresholds.",
+      ...(options?.omitFaq
+        ? []
+        : [
+            {
+              "@type": "FAQPage",
+              "@id": `${siteUrl}/#faq`,
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: "How does Galaxy Sports Edge find +EV Pick'em and sportsbook discrepancies?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Galaxy Sports Edge compares live PrizePicks and Underdog lines against de-vigged sharp two-sided market consensus across NFL, NBA, NHL, and CFB, surfacing only plays whose fair win probability clears pick'em breakeven thresholds.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "How selective is the NFL Sniper Card?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Instead of forcing volume, the Sniper desk caps official releases at 3-8 plays per week (max 1 per game) with strict divergence audits and pre-kickoff injury checks. Passed games ship with free transparent reasoning.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Where can I find DraftKings NFL Showdown and Main-Slate DFS cores?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Galaxy Sports Edge builds DraftKings Showdown and Sunday Classic cash cores and tournament stacks after verifying active 90-minute injury reports.",
+                  },
+                },
+              ],
             },
-          },
-          {
-            "@type": "Question",
-            name: "How selective is the NFL Sniper Card?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Instead of forcing volume, the Sniper desk caps official releases at 3-8 plays per week (max 1 per game) with strict divergence audits and pre-kickoff injury checks. Passed games ship with free transparent reasoning.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Where can I find DraftKings NFL Showdown and Main-Slate DFS cores?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Galaxy Sports Edge builds DraftKings Showdown and Sunday Classic cash cores and tournament stacks after verifying active 90-minute injury reports.",
-            },
-          },
-        ],
-      },
-    ],
+          ]),
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
   };
 }

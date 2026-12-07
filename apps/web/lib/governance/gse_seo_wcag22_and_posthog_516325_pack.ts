@@ -365,7 +365,8 @@ export function buildFaqPageJsonLdNode(
 }
 
 export function buildRouteJsonLdGraph(
-  routePath: "/parlay-mri" | "/packages"
+  routePath: "/parlay-mri" | "/packages",
+  options?: { readonly includeGlobalNodes?: boolean; readonly includeFaq?: boolean },
 ): JsonLdGraphDocument {
   const canonicalUrl =
     routePath === "/parlay-mri"
@@ -373,14 +374,17 @@ export function buildRouteJsonLdGraph(
       : GSE_LEGAL_ENTITY.packagesUrl;
   const faqItems =
     routePath === "/parlay-mri" ? PARLAY_MRI_FAQ_ITEMS : PACKAGES_FAQ_ITEMS;
+  const includeGlobalNodes = options?.includeGlobalNodes ?? true;
+  const includeFaq = options?.includeFaq ?? true;
 
   const doc: JsonLdGraphDocument = {
     "@context": "https://schema.org",
     "@graph": [
-      buildOrganizationJsonLdNode(),
-      buildWebSiteJsonLdNode(),
+      ...(includeGlobalNodes
+        ? [buildOrganizationJsonLdNode(), buildWebSiteJsonLdNode()]
+        : []),
       buildSoftwareApplicationJsonLdNode(routePath),
-      buildFaqPageJsonLdNode(canonicalUrl, faqItems),
+      ...(includeFaq ? [buildFaqPageJsonLdNode(canonicalUrl, faqItems)] : []),
     ],
   };
 
