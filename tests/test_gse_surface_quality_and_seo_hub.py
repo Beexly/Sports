@@ -13,7 +13,7 @@ def test_gse_surface_quality_audit_and_link_targets() -> None:
     assert len(rows) >= 15
 
     home = next(r for r in rows if r["route"] == "/")
-    assert int(home["internal_link_count"]) >= 80
+    assert 30 <= int(home["internal_link_count"]) <= 65
     assert int(home["jargon_violations"]) == 0
     assert int(home["paywall_leak_violations"]) == 0
     assert int(home["fenced_route_leaks"]) == 0

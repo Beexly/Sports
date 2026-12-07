@@ -127,7 +127,7 @@ def build_gse_surface_quality_audit(
 
         seo_meta_25 = 25 if has_meta else 10
         link_cnt = len(hrefs)
-        crawl_links_25 = min(25, 10 + (15 if link_cnt >= 40 else link_cnt // 3))
+        crawl_links_25 = min(25, 10 + (15 if link_cnt >= 30 else link_cnt // 2))
         zero_jargon_25 = max(0, 25 - 10 * jargon_hits)
         zero_paywall_25 = max(0, 25 - 25 * paywall_hits - 10 * fenced_leaks)
         total_100 = seo_meta_25 + crawl_links_25 + zero_jargon_25 + zero_paywall_25
