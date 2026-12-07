@@ -121,15 +121,15 @@ describe("Task 4: Week 11 sealed slate, bridge, catalog, two-door offers, and pr
     expect(twoDoorSource).not.toMatch(/\b(lock|locked|locks|guaranteed|risk[- ]free)\b/i);
   });
 
-  it("removes banned Locked copy from props/page.tsx and uses bounded cache + revalidate", () => {
+  it("removes banned Locked copy from props/page.tsx and uses bounded cache + viewer entitlements", () => {
     const propsSource = readWebFile("app/props/page.tsx");
     expect(propsSource).not.toMatch(/\blocked\b/i);
     expect(propsSource).toContain("Sealed props");
     expect(propsSource).toContain("@/lib/ledger/public-record");
     expect(propsSource).toContain("PUBLIC_RECORD_LINE");
     expect(propsSource).toContain("loadActiveSealedSlate");
-    expect(propsSource).not.toContain('dynamic = "force-dynamic"');
-    expect(propsSource).toMatch(/export\s+const\s+revalidate\s*=\s*\d+/);
+    expect(propsSource).toContain('dynamic = "force-dynamic"');
+    expect(propsSource).toContain("getViewerEntitlements");
     expect(propsSource).toContain("Promise.all");
   });
 
