@@ -530,7 +530,7 @@ export function RedlineWorld({
 
           <div className="plate-copy plate-b" data-active={stage === 1} data-no-camera>
             <p className="plate-kicker">LINE OF SCRIMMAGE · {slateWindowLine}</p>
-            <h1>{headline?.matchup ?? activeSlate.slateLabel}</h1>
+            <h2>{headline?.matchup ?? activeSlate.slateLabel}</h2>
             <p>{headline ? sanitizePlainFootballText(headline.schemeMatchup.coverageShell) : "Official game calls, player props, Same-Game Parlays, and optimal DFS lineups."}</p>
             <div className="scrimmage-rule"><span>LINE OF SCRIMMAGE</span><b /></div>
             <div
@@ -568,7 +568,7 @@ export function RedlineWorld({
             <div className="overhead-header">
               <div>
                 <p className="plate-kicker">PUBLIC LEDGER {LEDGER_LINE} - {activeSlate.slateLabel.toUpperCase()}</p>
-                <h1>Choose your plan.</h1>
+                <h2>Choose your plan.</h2>
                 <p className="plate-deck">{activeSlate.slateLabel} ({activeSlate.matchupsSummary}) - Pro Founding live now ($39/mo) or choose a single-slate pack below.</p>
               </div>
               <div className="overhead-quick-links">

@@ -16,6 +16,17 @@ import { AI_CRAWLER_USER_AGENTS } from "@/lib/seo/ai-agent-and-search-seo";
  * Search Console reports "Submitted URL blocked by robots.txt" for every one.
  */
 
+const TRAINING_SCRAPER_AGENTS = [
+  "CCBot",
+  "GPTBot",
+  "Google-Extended",
+  "ClaudeBot",
+  "Applebot-Extended",
+  "anthropic-ai",
+];
+
+const TRAINING_SCRAPER_SET = new Set(TRAINING_SCRAPER_AGENTS);
+
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = SITE_URL;
   const disallowed = [
@@ -37,6 +48,10 @@ export default function robots(): MetadataRoute.Robots {
     ...(isStatsPublic() ? [] : ["/stats", "/stats/"]),
   ];
 
+  const searchAndAnswerAgents = AI_CRAWLER_USER_AGENTS.filter(
+    (agent) => !TRAINING_SCRAPER_SET.has(agent),
+  );
+
   return {
     rules: [
       {
@@ -52,7 +67,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: disallowed,
       },
       {
-        userAgent: AI_CRAWLER_USER_AGENTS,
+        userAgent: searchAndAnswerAgents,
         allow: [
           "/",
           "/api/og/",
@@ -63,8 +78,11 @@ export default function robots(): MetadataRoute.Robots {
         ],
         disallow: disallowed,
       },
+      {
+        userAgent: TRAINING_SCRAPER_AGENTS,
+        disallow: "/",
+      },
     ],
-    sitemap: [`${baseUrl}/sitemap.xml`, `${baseUrl}/news-sitemap.xml`],
-    host: baseUrl,
+    sitemap: [`${baseUrl}/sitemap.xml`],
   };
 }

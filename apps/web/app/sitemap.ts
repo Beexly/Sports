@@ -117,7 +117,6 @@ const ROUTES: ReadonlyArray<{
   { path: "/track/platform", priority: 0.5, changeFrequency: "daily" },
   { path: "/trends", priority: 0.6, changeFrequency: "daily" },
   { path: "/parlay-mri", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/academy", priority: 0.7, changeFrequency: "weekly" },
   // The /intelligence hub was removed from the product (Garrett-ordered,
   // 239fb0143). Its surviving children are gated internal surfaces
   // (/intelligence/metrics behind METRICS_PUBLIC) or an under-construction
@@ -130,15 +129,8 @@ const ROUTES: ReadonlyArray<{
   { path: "/nhl", priority: 0.5, changeFrequency: "weekly" },
   { path: "/weather", priority: 0.5, changeFrequency: "daily" },
   { path: "/fantasy", priority: 0.6, changeFrequency: "weekly" },
-  { path: "/fantasy/props", priority: 0.65, changeFrequency: "daily" },
-  { path: "/fantasy/lineup", priority: 0.6, changeFrequency: "weekly" },
-  { path: "/fantasy/waivers", priority: 0.6, changeFrequency: "weekly" },
-  { path: "/fantasy/trade", priority: 0.6, changeFrequency: "weekly" },
   { path: "/fantasy/showdown", priority: 0.65, changeFrequency: "daily" },
   { path: "/fantasy/touchdowns", priority: 0.65, changeFrequency: "daily" },
-  { path: "/fantasy/bestball", priority: 0.55, changeFrequency: "weekly" },
-  { path: "/fantasy/academy", priority: 0.55, changeFrequency: "weekly" },
-  { path: "/fantasy/gm-ledger", priority: 0.55, changeFrequency: "weekly" },
   { path: "/promotions", priority: 0.72, changeFrequency: "weekly" },
   { path: "/rewards", priority: 0.68, changeFrequency: "weekly" },
   { path: "/the-beat", priority: 0.6, changeFrequency: "weekly" },
@@ -157,8 +149,6 @@ const ROUTES: ReadonlyArray<{
   { path: "/cipher", priority: 0.5, changeFrequency: "weekly" },
   { path: "/data", priority: 0.5, changeFrequency: "monthly" },
   { path: "/content-lab", priority: 0.4, changeFrequency: "monthly" },
-  { path: "/llms.txt", priority: 0.9, changeFrequency: "daily" },
-  { path: "/llms-full.txt", priority: 0.85, changeFrequency: "daily" },
 ];
 
 function buildCanonicalNflPreviews(baseUrl: string): MetadataRoute.Sitemap {

@@ -2,10 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { jsonLdScript } from "@/lib/seo/json-ld";
 import { SITE_URL } from "@/lib/seo/site-url";
-import {
-  HIGH_INTENT_SEARCH_KEYWORDS,
-  buildGlobalSearchAndAiJsonLd,
-} from "@/lib/seo/ai-agent-and-search-seo";
+import { HIGH_INTENT_SEARCH_KEYWORDS } from "@/lib/seo/ai-agent-and-search-seo";
 import { Big_Shoulders_Display, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import {
@@ -164,6 +161,7 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
   name: BRAND_NAME,
   alternateName: "GSE",
   url: SITE_URL,
@@ -182,15 +180,6 @@ const organizationJsonLd = {
     email: SUPPORT_EMAIL,
     availableLanguage: ["en"],
   },
-};
-
-// No SearchAction: we do not ship a site-wide search endpoint. Pointing Google
-// at /picks would be dishonest while PUBLIC_PICKS is gated (503 feature_gate).
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: BRAND_NAME,
-  url: SITE_URL,
 };
 
 export default function RootLayout({
@@ -218,18 +207,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: jsonLdScript(organizationJsonLd),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: jsonLdScript(websiteJsonLd),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: jsonLdScript(buildGlobalSearchAndAiJsonLd(SITE_URL)),
           }}
         />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="Search & Answer Engine Discovery Guide" />

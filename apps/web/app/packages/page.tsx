@@ -29,16 +29,16 @@ import { SingleSlateCard, MembershipPlans } from "./_components/two-door-checkou
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: { absolute: "Pro Membership & Auto-Rotating Slate Packs | Galaxy Sports Edge" },
+  title: { absolute: "Slate Packs & Pro Membership | Galaxy Sports Edge" },
   description:
-    "Simple Whop checkout for Galaxy Sports Edge: $39 Credit-Back Sunday Slate (7-day free same-tier replacement if it finishes even or down), $149 Rest-of-Season Pass, +EV Scanner, and Free Whop War Room.",
+    "Simple Whop checkout for Sunday Slate Credit-Back packs, Rest-of-Season Pass, +EV Scanner, and Free War Room. Public ledger at /record.",
   alternates: {
     canonical: "/packages",
   },
   openGraph: {
-    title: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
+    title: "Slate Packs & Pro Membership | Galaxy Sports Edge",
     description:
-      "Simple Whop checkout for $39 Credit-Back Sunday Slate (free same-tier replacement valid 7 days), $149 Rest-of-Season Pass, code SHARP20 takes the $29 Standard pack to $23.20 on your first payment (new users, all products), and public record at /record.",
+      "Simple Whop checkout for Sunday Slate Credit-Back packs, Rest-of-Season Pass, and code SHARP20 for new users. Public graded ledger at /record.",
     url: "https://www.galaxysportsedge.com/packages",
     siteName: "Galaxy Sports Edge",
     type: "website",
@@ -53,9 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "$39 Credit-Back Sunday Slate & $149 Rest-of-Season | Galaxy Sports Edge",
+    title: "Slate Packs & Pro Membership | Galaxy Sports Edge",
     description:
-      "1-click Whop checkout, code SHARP20 takes the $29 Standard pack to $23.20 on your first payment (new users, all products), 7-day same-tier Credit-Back rule, and public graded ledger at /record.",
+      "1-click Whop checkout, code SHARP20 for new users, 7-day same-tier Credit-Back rule, and public graded ledger at /record.",
     images: ["https://www.galaxysportsedge.com/api/og?page=packages"],
   },
 };
@@ -94,7 +94,9 @@ export default async function PackagesPage(): Promise<JSX.Element> {
     );
   const slateAvailability = singleSlateCheckoutAvailability();
   const membershipAvailability = membershipCheckoutAvailability();
-  const packagesJsonLd = serializeJsonLdForScriptTag(buildRouteJsonLdGraph("/packages"));
+  const packagesJsonLd = serializeJsonLdForScriptTag(
+    buildRouteJsonLdGraph("/packages", { includeGlobalNodes: false, includeFaq: false })
+  );
 
   return (
     <div className="relative min-h-screen bg-carbon text-ion-white">

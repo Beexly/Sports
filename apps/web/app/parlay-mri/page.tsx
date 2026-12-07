@@ -33,7 +33,9 @@ export default async function ParlayMriPage() {
   const viewer = await getViewerEntitlements();
   const showGenome = genomeSurfacePublic && viewer.canUseParlayMri;
   const plate = getPlate("no-bet-stillness");
-  const parlayMriJsonLd = serializeJsonLdForScriptTag(buildRouteJsonLdGraph("/parlay-mri"));
+  const parlayMriJsonLd = serializeJsonLdForScriptTag(
+    buildRouteJsonLdGraph("/parlay-mri", { includeGlobalNodes: false, includeFaq: false })
+  );
 
   return (
     <div className="flex min-h-screen flex-col bg-obsidian">

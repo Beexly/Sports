@@ -94,22 +94,24 @@ describe("canonical site URL — single source of truth (lib/seo/site-url.ts)", 
 });
 
 describe("robots.txt emits the canonical www host by default", () => {
-  it("points host + sitemap at the www host (not the apex) when env is unset", async () => {
+  it("points sitemap at the www host (not the apex) without empty news-sitemap or host directive", async () => {
     setAppUrl(undefined);
     const robots = (await import("@/app/robots")).default;
     const out = robots();
-    expect(out.host).toBe(WWW);
-    // Both the general sitemap and the Google News sitemap are advertised,
-    // each on the canonical www host (never the apex).
-    expect(out.sitemap).toEqual([`${WWW}/sitemap.xml`, `${WWW}/news-sitemap.xml`]);
-    expect(out.host).not.toBe(APEX);
+    expect(out.host).toBeUndefined();
+    expect(out.sitemap).toEqual([`${WWW}/sitemap.xml`]);
+    const rules = Array.isArray(out.rules) ? out.rules : [out.rules];
+    const trainerRule = rules.find(
+      (r) => Array.isArray(r.userAgent) && r.userAgent.includes("CCBot"),
+    );
+    expect(trainerRule?.disallow).toBe("/");
   });
 
   it("honors NEXT_PUBLIC_APP_URL when set", async () => {
     setAppUrl("https://staging.example.com");
     const robots = (await import("@/app/robots")).default;
     const out = robots();
-    expect(out.host).toBe("https://staging.example.com");
+    expect(out.sitemap).toEqual(["https://staging.example.com/sitemap.xml"]);
   });
 });
 
