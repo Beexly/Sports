@@ -1,0 +1,178 @@
+{
+  "schema": "gse.gcp_cron_migration_manifest.v1",
+  "project_id": "galaxysportsedge",
+  "region": "us-central1",
+  "sleep_window_utc": "08:30-12:30",
+  "sleep_window_ct": "02:30-06:30 America/Chicago",
+  "image": "gcr.io/galaxysportsedge/gse-ev-scanner-job:latest",
+  "scheduler_timezone": "Etc/UTC",
+  "jobs": [
+    {
+      "id": "ev-live-snapshot-publisher",
+      "workflow_file": ".github/workflows/ev-live-snapshot-publisher.yml",
+      "cloud_run_job": "gse-ev-live-snapshot-publisher",
+      "command": [
+        "python",
+        "scripts/ops/gse_ev_pickem_scanner.py",
+        "--upload-cloud",
+        "--persist-neon"
+      ],
+      "script_paths": [
+        "scripts/ops/gse_ev_pickem_scanner.py"
+      ],
+      "schedules": [
+        {
+          "name": "gse-ev-live-peak-window",
+          "cron": "*/12 16-23,0-5 * * *",
+          "purpose": "Peak afternoon/evening multi-sport +EV snapshot & Neon/R2 publish"
+        },
+        {
+          "name": "gse-ev-live-offpeak-window",
+          "cron": "0 13-15,6-7 * * *",
+          "purpose": "Hourly awake off-peak +EV refresh outside 08:30-12:30 UTC sleep window"
+        }
+      ],
+      "memory": "1Gi",
+      "cpu": "1",
+      "task_timeout": "600s",
+      "max_retries": 1
+    },
+    {
+      "id": "nba-pinnacle-487-paper-loop",
+      "workflow_file": ".github/workflows/nba-pinnacle-487-paper-loop.yml",
+      "cloud_run_job": "gse-nba-pinnacle-487-paper-loop",
+      "command": [
+        "python",
+        "scripts/ops/capture_nba_pinnacle_closing_and_settle.py",
+        "--mode",
+        "capture"
+      ],
+      "script_paths": [
+        "scripts/ops/capture_nba_pinnacle_closing_and_settle.py"
+      ],
+      "schedules": [
+        {
+          "name": "gse-nba-487-closing-capture",
+          "cron": "*/10 22-23,0-4 * * *",
+          "purpose": "Pre-tipoff T-20m closing capture window"
+        },
+        {
+          "name": "gse-nba-487-morning-settle",
+          "cron": "25 7 * * *",
+          "command_override": [
+            "python",
+            "scripts/ops/capture_nba_pinnacle_closing_and_settle.py",
+            "--mode",
+            "settle"
+          ],
+          "purpose": "07:25 UTC free-first ESPN settlement ahead of Neon sleep window"
+        }
+      ],
+      "memory": "1Gi",
+      "cpu": "1",
+      "task_timeout": "900s",
+      "max_retries": 1
+    },
+    {
+      "id": "nfl-nba-hands-off-automation",
+      "workflow_file": ".github/workflows/nfl-nba-hands-off-automation.yml",
+      "cloud_run_job": "gse-nfl-nba-hands-off-automation",
+      "command": [
+        "python",
+        "scripts/ops/run_nfl_nba_hands_off_automation.py",
+        "--mode",
+        "health-audit",
+        "--allow-missing-ml-service"
+      ],
+      "script_paths": [
+        "scripts/ops/run_nfl_nba_hands_off_automation.py"
+      ],
+      "schedules": [
+        {
+          "name": "gse-hands-off-0700-ct-settle",
+          "cron": "0 13 * * *",
+          "purpose": "07:00 CT daily NBA/NFL postgame settlement"
+        },
+        {
+          "name": "gse-hands-off-0800-ct-health",
+          "cron": "0 14 * * *",
+          "purpose": "08:00 CT daily hygiene & cron health audit"
+        },
+        {
+          "name": "gse-hands-off-1000-ct-pretip",
+          "cron": "0 16 * * *",
+          "purpose": "10:00 CT morning NBA pretip & Sunday NFL pregame sync"
+        },
+        {
+          "name": "gse-hands-off-fri-injury",
+          "cron": "0 20 * * 5",
+          "purpose": "Friday 14:00 CT NFL injury designation sweep"
+        },
+        {
+          "name": "gse-hands-off-monthu-primetime",
+          "cron": "0 22 * * 1,4",
+          "purpose": "Mon/Thu 16:00 CT primetime NFL pregame sync"
+        },
+        {
+          "name": "gse-hands-off-nba-pretip-lock",
+          "cron": "30 22 * * *",
+          "purpose": "16:30 CT daily NBA pretip lock sweep"
+        }
+      ],
+      "memory": "1Gi",
+      "cpu": "1",
+      "task_timeout": "900s",
+      "max_retries": 0
+    },
+    {
+      "id": "nba-daily-slate-refresh",
+      "workflow_file": ".github/workflows/nba-daily-slate-refresh.yml",
+      "cloud_run_job": "gse-nba-daily-slate-refresh",
+      "command": [
+        "sh",
+        "-c",
+        "python scripts/ops/sync_nba_live_cup_and_boxscores.py && python scripts/data/export_nba_player_l10_logs.py && python scripts/ops/publish_nba_slate_to_neon.py --refresh-local"
+      ],
+      "script_paths": [
+        "scripts/ops/sync_nba_live_cup_and_boxscores.py",
+        "scripts/data/export_nba_player_l10_logs.py",
+        "scripts/ops/publish_nba_slate_to_neon.py"
+      ],
+      "schedules": [
+        {
+          "name": "gse-nba-daily-slate-4x",
+          "cron": "0 14,18,22,2 * * *",
+          "purpose": "Awake-hour NBA slate refresh & Neon packet publish"
+        }
+      ],
+      "memory": "2Gi",
+      "cpu": "1",
+      "task_timeout": "900s",
+      "max_retries": 1
+    },
+    {
+      "id": "self-site-security-audit",
+      "workflow_file": ".github/workflows/self-site-security-audit.yml",
+      "cloud_run_job": "gse-self-site-security-audit",
+      "command": [
+        "sh",
+        "-c",
+        "katana -u https://www.galaxysportsedge.com -d 2 -jc -fs fqdn -cs '^https://(www\\.)?galaxysportsedge\\.com(/|$)' -silent -rl 10 -c 5 -o /tmp/katana.txt && nuclei -l /tmp/katana.txt -t http/misconfiguration,http/exposures,ssl,dns,http/technologies -etags dos,fuzz,intrusive,bruteforce -rl 15 -c 5 -nc -silent"
+      ],
+      "script_paths": [
+        ".github/workflows/self-site-security-audit.yml"
+      ],
+      "schedules": [
+        {
+          "name": "gse-weekly-self-dast",
+          "cron": "0 14 * * 1",
+          "purpose": "Weekly Monday 14:00 UTC non-destructive self-site crawl/DAST audit"
+        }
+      ],
+      "memory": "1Gi",
+      "cpu": "1",
+      "task_timeout": "1800s",
+      "max_retries": 0
+    }
+  ]
+}

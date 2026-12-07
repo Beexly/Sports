@@ -20,6 +20,9 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { db, isStubMode } from "@sports/db";
+import { isNeonSleepWindow } from "@/lib/cron/neon-sleep-window";
+import { verifySaltedMerkleCommitment } from "./salted-merkle";
 import {
   buildMemberSlateAccessPayload,
   type MemberSlateAccessPayload,
@@ -252,6 +255,115 @@ function mapRawParlayList(rawList: unknown, prefix: string): MemberParlayConstru
     });
   }
   return out;
+}
+
+export async function loadVerifiedMemberSniperCardAsync(
+  unlocked: boolean,
+  opts?: { readonly now?: Date; readonly forceNeon?: boolean },
+): Promise<VerifiedMemberSniperDelivery> {
+  if (!unlocked) {
+    return failClosedResult();
+  }
+
+  const sleepBlocked = !opts?.forceNeon && isNeonSleepWindow(opts?.now);
+  const canQueryNeon = !isStubMode() && !sleepBlocked && typeof db.nbaSealedSlatePacket?.findUnique === "function";
+
+  if (canQueryNeon) {
+    try {
+      const row = await db.nbaSealedSlatePacket.findUnique({
+        where: { id: "member_sniper_card_v1_latest" },
+      });
+      if (row && row.payloadJson && typeof row.payloadJson === "object" && !Array.isArray(row.payloadJson)) {
+        const pkt = row.payloadJson as Record<string, unknown>;
+        const rawPlays = Array.isArray(pkt.sniper_card) ? pkt.sniper_card : [];
+        const rawCommitment =
+          pkt.commitment && typeof pkt.commitment === "object" && !Array.isArray(pkt.commitment)
+            ? (pkt.commitment as Record<string, unknown>)
+            : null;
+        const rawSalts =
+          pkt.salts && typeof pkt.salts === "object" && !Array.isArray(pkt.salts)
+            ? (pkt.salts as Record<string, unknown>)
+            : null;
+
+        if (!rawCommitment || rawPlays.length === 0) {
+          return failClosedResult();
+        }
+
+        const verified = verifySaltedMerkleCommitment(
+          rawCommitment,
+          rawPlays.filter((p): p is Record<string, unknown> => Boolean(p && typeof p === "object" && !Array.isArray(p))),
+          rawSalts,
+        );
+        if (!verified.valid) {
+          return failClosedResult();
+        }
+
+        const sniperPlays: MemberSniperPlay[] = [];
+        for (const item of rawPlays) {
+          const mapped = mapRawPlay(item);
+          if (mapped) sniperPlays.push(mapped);
+        }
+        const sgpConstructions = mapRawParlayList(pkt.sgp_constructions, "sgp");
+        const crossGameParlays = mapRawParlayList(pkt.cross_game_parlays, "cgp");
+        const props360Summary = buildProps360Summary(pkt, pkt);
+        const slateKey =
+          typeof pkt.slate_key === "string" && pkt.slate_key.trim()
+            ? pkt.slate_key.trim()
+            : typeof rawCommitment.slateKey === "string" && rawCommitment.slateKey.trim()
+              ? rawCommitment.slateKey.trim()
+              : "w13_sunday_13game_sniper";
+
+        const access: MemberSlateAccessPayload = buildMemberSlateAccessPayload({
+          unlocked: true,
+          publicSlate: {
+            slateKey,
+            merkleRoot: verified.merkle_root ?? null,
+          },
+          memberData: {
+            season: typeof pkt.season === "number" ? pkt.season : undefined,
+            week: typeof pkt.week === "number" ? pkt.week : undefined,
+            sniperCard: sniperPlays.map((p) => ({
+              pickId: p.pickId,
+              gameId: p.gameId,
+              matchup: p.matchup,
+              market: p.market,
+              selection: p.selection,
+              line: p.line,
+              american_odds: p.americanOdds,
+              grade: p.grade,
+              confidence: p.confidence,
+              units: p.units,
+              environment: p.environment,
+              kickoff_utc: p.kickoffUtc,
+            })),
+          },
+        });
+
+        return {
+          unlocked: true,
+          generatedAtUtc:
+            typeof pkt.frozen_at_utc === "string" && pkt.frozen_at_utc.trim()
+              ? pkt.frozen_at_utc.trim()
+              : typeof rawCommitment.frozenAtUtc === "string" && rawCommitment.frozenAtUtc.trim()
+                ? rawCommitment.frozenAtUtc.trim()
+                : new Date().toISOString(),
+          publicSlate: access.publicSlate,
+          dfsCsvExports: access.dfsCsvExports,
+          sniperCard: access.sniperCard,
+          sniperPlays,
+          sgpConstructions,
+          crossGameParlays,
+          props360Summary,
+          merkleRoot: verified.merkle_root ?? null,
+          slateKey,
+        };
+      }
+    } catch {
+      // Fall through cleanly to local transition loader on transient DB error
+    }
+  }
+
+  return loadVerifiedMemberSniperCard(true);
 }
 
 const HUMAN_PROP_MARKET_LABELS: Readonly<Record<string, string>> = {

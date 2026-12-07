@@ -1,20 +1,30 @@
-# STATE - Sovereign One-Page Operational Truth (updated 2026-11-25 UTC)
+# STATE.md - Galaxy Sports Edge (GSE) Current Operational State
 
-**Read this first.** Full dated wave trail lives in `docs/strategy/HANDOFF.md`; standing operating contract lives in `AGENTS.md`.
+Updated: 2026-12-07 UTC (Post-Overnight Waves 1-5 + Daytime Sprint Waves 6-10)
 
-> Terms & Clean-Room Notices: Scholarly metadata retrieved in compliance with the OpenAlex Terms of Use (https://help.openalex.org/) and arXiv API Terms of Use (https://info.arxiv.org/help/api/index.html; thank you to arXiv for open-access interoperability). Kaggle Big Data Bowl competition datasets (CC BY-NC 4.0) and copyleft/unlicensed repositories are strictly quarantined to clean-room mathematical study (commercial_runtime_allowed: false).
+## 1. Repository & Visibility Status
+- **Primary Repo:** `Beexly/Sports` (`visibility: PUBLIC`, privacy & 5-cron GCP cutover foundation ready on `main`; operator cutover pending per `docs/ops/PRIVACY-AND-CRON-MIGRATION-CHECKLIST-2026-12-06.md`).
+- **Public Feed Repo:** `Beexly/gse-public-nfl-feed` (MIT, clean-room post-game tables only).
+- **Public Feature Flags:** Unchanged (`LIVE_BOARD`, `PUBLISH_LEDGER`, `PUBLIC_PICKS_ENABLED`, `PERFORMANCE_STATS` untouched by automation).
+- **Sacred Files:** Untouched (`data/nflverse/pbp_2026_w1_w10.parquet`, `data/nflverse/pbp_2026_w1_w11.parquet`, `brain/mind.jsonl`).
 
-## 1. Live Engine & Data Spine (`GSE_SOVEREIGN_MASTER_ENGINE_V59`)
-- **Engine Promotion:** `GSE_SOVEREIGN_MASTER_ENGINE_V59` (`Phases 141-145`, `540` verified kernels `BK-01..BK-540`, `19` unified execution surfaces, `94` JSON-RPC 2.0 MCP tools, `122` Mem0 episodic rules, `122/122` on-disk proof artifacts, `2,673` synced LanceDB `gse_intelligence_corpus` records).
-- **Zero-None Equation Matrix & 288-Bit Router:** `data/engine/thousand_equation_matrix_2026.json` holds `10,414` SHA-256 verified equations with **`0` `None` verification statuses** (`matrix_sha256 = 0241b18e2c16d08153ac942367c2d1d693d7610a2c65be8ee32b3f913de1cc45`), including `EQ-SOV-V59-001..024` routed directly via the `< 50ms` 288-bit cognitive router.
-- **NFL 2026 Season Spine & 24-Pillar Causal OOS:** Weeks `1-11` completely settled (`163/163` games through Week 11 MNF `WAS 22, CIN 20`, `0` `PENDING` autopsy rows). Causal `24`-Pillar walk-forward retraining (`gse_v59_split_opp_adj_epa_asymmetric_rest_pillar24`) across `2,791` settled `2016-2026 W11` REG non-tie games (`0` market columns, `0.0` `2022` raw truncation diff) achieved **`0.221767` OOS Brier** (beating V58 Pillar `#23` `0.221832` and V57 Pillar `#22` `0.222985`), with all `22/22` `22x8` hand-in-hand coupled perturbation & simplex conservation laws passing (`0.0` target & drive simplex error).
-- **Week 12 Thanksgiving Eve Stage-0 & Full-Board Readiness:** Sheaf-reconciled `data/nflverse/stage0_truth_s2026_w12.json` + `week12_live_roster_transactions_and_starters_2026.json` cover all `16` Week 12 games (`32` teams, `0` overlap between `confirmed_qb1` and `excluded_players`). `data/engine/week12_2026_v59_thanksgiving_16games_5surface_master_pack.json` enriches all `16` games across `5` surfaces with `24` Credal Pillars and `0` `> 12.0%` over-band leaks.
-
-## 2. Out-of-the-Box NFL Mechanisms, Pick'em Multinomial DP & Multi-Sport Closure (`BK-517..BK-534`)
-- **Zero `IMPLEMENTED_NOT_WIRED` Signal Gaps (`BK-517`, `BK-529`):** Pre-registered `opponent-adjusted-epa.ts` kill lines `(a)` dropback `r = +0.34954` vs rush `r = +0.08075` (`4.33x`) and `(b)` `2026` OOS MAE (`9.77686 -> 9.75820`) + Brier (`0.218495 -> 0.216631`, `-186.4 bps`) both survived across `419` games; wired via `opponent-adjusted-epa-diff.ts` (`OPP_ADJ_EPA_ENABLED`, default `false`, `implementedNotWired: 2 -> 0`).
-- **Hidden NFL Mechanisms (`BK-518..BK-522`):** Spot-Foul DPI Yardage Cannibalization Paradox (`173` `2026` DPIs -> `60.24%` drive TD & `2.90x` rush TD rate vs `0.0` official QB/WR air yards), In-Season Trade Playbook Acclimation (`75.61%` Game-1 usage bottleneck across `45` NFL stints), Deconfounded Asymmetric Rest (`+2.878` pt swing across `5,578` team-games while canceling mutual Thursday rest), `2026` Dynamic Kickoff Wind (`Own 31.41` windy vs `30.48` calm across `1,555` kickoffs), and W13-W18 Elimination Rookie Pivot (`1,214` team-weeks).
-- **Engine A (`/ev`) Exact Pick'em DP & Multi-Sport Laws (`BK-523..BK-528`):** Upgraded `gse_ev_pickem_scanner.py` with Shin (`1993`) heavy-juice devigging, 40-step bisection NegBin discrete 1-unit jump pricing (`63.98%` Receptions vs `50.66%` Pass Yds) + exact integer `.0` push mass (`16.89%` NHL SOG), `(Win, Push, DNP-Reboot)` Multinomial `6-Flex` DP (`+40.23%` ROI at `58%`), signed anti-cannibalization pair firewall (`rho <= -0.15` blocked), NCAA CFB sack-deducted QB rushing (`-23.26` yd sack deduction), NBA blowout Q4 star truncation (`-8.61` PRA), and NHL score-effects SOG + `6v5` empty-net hazard (`13.68%`).
-
-## 3. TypeScript `packages/prediction-engine` Parity & Protected Boundaries
-- **Bridges (`BK-529..BK-534`):** `sovereign-v59-out-of-box-multisport.ts` + `signals/opponent-adjusted-epa-diff.ts` + `sovereign-v58-cmsac-cmu-statthink.ts` + `sovereign-v57-universal-solutions.ts` + `sovereign-v55-master-bridge.ts` bridge all `V44..V59` operators with `< 1e-9` Python parity and **`0` failing executable tests across all `9,628+` tests in `packages/prediction-engine`** (`200` model-registry modules, `179` wireable-dispatch modules, `MODEL_VERSION = "v5.3.1"` frozen).
-- **Protected Boundaries:** Sacred files (`pbp_2026_w1_w10.parquet`, `pbp_2026_w1_w11.parquet`, `brain/mind.jsonl`, `candidates/sealed-center.json`, `MODEL_VERSION`, `opponent-adjusted-epa.ts`, `2502-16313-snap-timing-multilevel.ts`, public flags), `7` Garrett-gated items, `3` Hermes items, `statking` `computeLiveFeeds`, and Neon sleep window (`08:30-12:30 UTC`) untouched.
+## 2. Verified Milestones on `main` (2026-12-07)
+- **Overnight Waves 1-5 (`overnight-2026-12-07`, pre-push base `38ed98ef2`):**
+  - Wave 1 (`6e8f2cbc6`, PR `#1388`): entitlement parity (`global-multisport-pro` -> `PRO`), pinned deterministic web test clocks, mobile lint, guardrails.
+  - Wave 2 (`66a1c3943`): Pinnacle Arcadia 5-stage benchmark enrichment, DK Nash fallback parity, pre-sim role/QB tier propagation, Stage-5 banned-market purge.
+  - Wave 3 Python (`98dea9756`): 13 lawful public adapters + circuit breakers + Polymarket read-only lock.
+  - Wave 4 (`789b48ca4`, `804d55b90`): PyG `HeteroMatchupRedistributionGNN` (causal walk-forward `n=2160`, OOS gate `production_weight=0.0`) + BigQuery `galaxysportsedge` / `TimesFM` + BigFrames suite.
+  - Wave 5 (`32e2db6ef`, `d48cf3d07`): SEO link audit threshold + PR `#1264` `ShadowSignal` batching + morning report & feed.
+- **Wave 6 (`252588c8f`, `a2f3276a5`, `db0be8eba`):**
+  - Cherry-picked Wave 3 TS clearance parity + PR `#1377` FIELD `/packages` accessibility onto `main`, closed PR `#1377`, removed `= {}` defaults in `/packages` and `/links` (`TS2344` Next `PageProps` fix).
+- **Wave 7 (`44cfff980`):**
+  - Added Pinnacle Arcadia `/matchups/{parentId}/markets/related/straight` prop fallback and dynamic `data/published/stage0_truth_active.json` + newest week scratch lookup across both `scripts/ops/gse_ev_pickem_scanner.py` and `apps/web/app/api/ev/route.ts`.
+- **Wave 8 (`8b1d4b226`):**
+  - Added `SF` (`Levi's Stadium`, `37.403, -121.9698`) across both `apps/web/lib/weather/game-weather.ts` and `apps/web/lib/weather/weathernext-adapter.ts` (`20/20` outdoor NFL venues) and rendered `"This Week's Outdoor Matchups"` via `loadActiveOutdoorMatchups()` on `/weather`.
+- **Wave 9 (PR Burndown `#1253`, `#1219`, `#1220`):**
+  - Closed PR `#1253` after landing `tests/test_run_monte_carlo.py` (`a874a05d4`, 21/21 pytest).
+  - Closed PR `#1219` as superseded by `e12509bf8` + cross-cycle upsert hardening in `packages/ingestion-pipeline/src/gate-decision-sink.ts` (1708 passed in `@sports/ingestion-pipeline`).
+  - Closed PR `#1220` after landing causal point-in-time walk-forward `tau_hat` swap (`4202514e8`, verified across tau contract/gate/coaching/Week-13/axis5 tests).
+- **Wave 10 (Repo Privacy & 5-Cron GCP Migration Foundation):**
+  - Salted Merkle v2 cross-language parity libraries (`apps/web/lib/packages/salted-merkle.ts` + `intelligence/verification/salted_merkle.py`), `scripts/ops/publish_member_card_to_neon.py`, and async Neon fail-closed loader `loadVerifiedMemberSniperCardAsync` in `apps/web/lib/packages/member-sniper-card-server.ts`.
+  - 5-cron GCP `galaxysportsedge` (`us-central1`) Cloud Run + Cloud Scheduler migration IaC (`infra/gcp/cron-migration/jobs-manifest.json`, `deploy-5-cron-jobs.sh`) honoring `08:30-12:30 UTC` Neon sleep window.
