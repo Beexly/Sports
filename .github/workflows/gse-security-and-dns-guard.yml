@@ -6,7 +6,7 @@
 name: GSE Defensive Audit & DNS Guardrail
 
 on:
-  # Paused: reserve 3,000-min cap for private-repo cutover; public feed sync runs on Beexly/gse-public-nfl-feed
+  # Paused 2026-11-23: reserve 3,000-min cap for private-repo cutover; public feed sync runs on Beexly/gse-public-nfl-feed
   # schedule:
   #   - cron: "0 14 * * 1" # Weekly Monday 14:00 UTC (outside 08:30-12:30 UTC Neon sleep window)
   workflow_dispatch:

@@ -86,16 +86,34 @@ function robotsBlocks(disallow: readonly string[], path: string): boolean {
   return disallow.some((rule) => path.startsWith(rule));
 }
 
-type RobotsLike = { rules?: unknown };
+type RobotsRuleLike = { userAgent?: string | string[]; disallow?: string | string[] };
+type RobotsLike = { rules?: RobotsRuleLike | RobotsRuleLike[] };
 
-/** Flatten robots() output (rules may be one object or an array) to its disallow paths. */
+const TRAINING_ONLY_AGENTS = new Set([
+  "CCBot",
+  "GPTBot",
+  "Google-Extended",
+  "ClaudeBot",
+  "Applebot-Extended",
+  "anthropic-ai",
+]);
+
+function isTrainingScraperOnlyRule(rule: RobotsRuleLike | undefined): boolean {
+  if (!rule?.userAgent) return false;
+  const agents = Array.isArray(rule.userAgent) ? rule.userAgent : [rule.userAgent];
+  return agents.length > 0 && agents.every((agent) => TRAINING_ONLY_AGENTS.has(agent));
+}
+
+/** Flatten search-crawler robots() rules (excluding AI training-scraper blocks) to disallow paths. */
 function disallowList(out: RobotsLike): string[] {
   const rules = Array.isArray(out.rules) ? out.rules : [out.rules];
-  return rules.flatMap((rule) => {
-    const d = (rule as { disallow?: string | string[] } | undefined)?.disallow;
-    if (d === undefined) return [];
-    return Array.isArray(d) ? d : [d];
-  });
+  return rules
+    .filter((rule) => !isTrainingScraperOnlyRule(rule))
+    .flatMap((rule) => {
+      const d = rule?.disallow;
+      if (d === undefined) return [];
+      return Array.isArray(d) ? d : [d];
+    });
 }
 
 describe("FIX 1 — /blog/[slug] emits a self-referencing canonical + OG card", () => {
@@ -251,6 +269,18 @@ describe("FIX 3 — robots.txt and sitemap.xml AGREE about /stats in both flag s
       expect(disallow).toContain("/admin");
       expect(disallow).toContain("/api/");
       expect(disallow).toContain("/dashboard");
+    }
+  });
+
+  it("blocks AI training scrapers with root disallow while keeping search crawlers open", async () => {
+    setStatsPublic(undefined);
+    const robots = (await import("@/app/robots")).default;
+    const out = robots();
+    const rules = Array.isArray(out.rules) ? out.rules : [out.rules];
+    const scraperRules = rules.filter((r) => isTrainingScraperOnlyRule(r as RobotsRuleLike));
+    expect(scraperRules.length).toBeGreaterThan(0);
+    for (const rule of scraperRules) {
+      expect(rule?.disallow).toBe("/");
     }
   });
 });

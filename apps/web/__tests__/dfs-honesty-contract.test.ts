@@ -58,8 +58,9 @@ describe("the DFS page discloses the pool state as a function of that state", ()
     expect(PAGE).toMatch(/Modeled field ownership uses calibrated salary\/value bands/i);
   });
 
-  it("keeps the page out of the index while ownership bands are modeled", () => {
-    expect(PAGE).toMatch(/robots:\s*\{\s*index:\s*false/);
+  it("marks the live-snapshot DFS command center indexable with self-canonical to match sitemap.ts", () => {
+    expect(PAGE).toMatch(/alternates:\s*\{\s*canonical:\s*"\/fantasy\/dfs"\s*\}/);
+    expect(PAGE).toMatch(/robots:\s*\{\s*index:\s*true,\s*follow:\s*true\s*\}/);
   });
 
   it("never ships the hand-written fixture as the board", () => {

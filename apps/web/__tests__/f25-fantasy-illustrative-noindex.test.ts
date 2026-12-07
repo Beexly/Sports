@@ -15,7 +15,6 @@ const FANTASY_TOOL_PAGES = [
   "autopilot",
   "bestball",
   "connect",
-  "dfs",
   "draft",
   "gm-ledger",
   "league-twin",
@@ -37,4 +36,10 @@ describe("F-25: illustrative /fantasy sub-tool pages are noindexed", () => {
       expect(src).toMatch(/robots:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/);
     });
   }
+
+  it("/fantasy/dfs is live-pool backed and sets robots index:true to match sitemap.ts", () => {
+    const src = readFileSync(join(process.cwd(), "app/fantasy/dfs/page.tsx"), "utf8");
+    expect(src).toMatch(/active-dk-nfl-pool\.json/);
+    expect(src).toMatch(/robots:\s*\{\s*index:\s*true,\s*follow:\s*true\s*\}/);
+  });
 });

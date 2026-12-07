@@ -45,11 +45,13 @@ import { POST as postDfsV2Route } from "@/app/api/fantasy/dfs-v2/route";
 
 describe("Free-tier caps: 3 lineups max in optimizer & 3 distinct-player props max", () => {
   beforeEach(() => {
+    vi.useFakeTimers({ now: new Date("2026-12-06T15:00:00Z"), toFake: ["Date"] });
     cleanup();
     mocks.viewer = getEntitlements("FREE");
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     cleanup();
     vi.restoreAllMocks();
   });

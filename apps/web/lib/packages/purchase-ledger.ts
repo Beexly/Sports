@@ -73,8 +73,7 @@ function tierForPackageSlug(slug: string): SubscriptionTier {
   if (
     slug === "vip-season-pass" ||
     slug === "week8-all-access" ||
-    slug === "season-membership" ||
-    slug === "global-multisport-pro"
+    slug === "season-membership"
   ) {
     return "ELITE";
   }
