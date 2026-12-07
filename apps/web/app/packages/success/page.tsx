@@ -67,8 +67,13 @@ export default async function PackageCheckoutSuccessPage({
   const rawPkg = getPackageBySlug(requestedSlug) ?? fallbackPkg;
   const cleanPkg = scrubOfferingCopy(resolveStorefrontPackCopy(rawPkg));
 
-  const cookieStore = await cookies();
-  const rawUnlockCookie = cookieStore.get(`gse_unlock_${cleanPkg.slug}`)?.value ?? null;
+  let rawUnlockCookie: string | null = null;
+  try {
+    const cookieStore = await cookies();
+    rawUnlockCookie = cookieStore.get(`gse_unlock_${cleanPkg.slug}`)?.value ?? null;
+  } catch {
+    rawUnlockCookie = null;
+  }
   const verifiedCookie = verifyUnlockCookie(rawUnlockCookie, cleanPkg.slug);
   const cookieToken = verifiedCookie.valid ? verifiedCookie.sessionId : null;
   const effectiveSessionId =
