@@ -40,9 +40,15 @@ vi.mock("stripe", () => {
   return { default: MockStripe };
 });
 
+import { GET as unlockRoute } from "@/app/api/packages/unlock/route";
 import { POST, GET } from "@/app/api/packages/checkout/route";
+import { getPackageBySlug } from "@/lib/packages/catalog";
 import { containsBannedRecordCopy, containsBannedWords } from "@/lib/packages/copy-fence";
-import { FOUNDING_SEAT_COPY, getSingleSlateOffer } from "@/lib/packages/two-door-offers";
+import {
+  FOUNDING_SEAT_COPY,
+  SEASON_MEMBERSHIP_SLUG,
+  getSingleSlateOffer,
+} from "@/lib/packages/two-door-offers";
 import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 import { getStage5GateStatus, loadSealedSniperArtifactRows } from "@/lib/packages/stage5-gate";
 
@@ -220,5 +226,28 @@ describe("checkout route — legacy backward compatibility", () => {
   it("still 400s on missing slug and 404s on unknown slugs", async () => {
     expect((await post({})).status).toBe(400);
     expect((await post({ packageSlug: "non-existent-pack" })).status).toBe(404);
+  });
+
+  it("resolves season-membership via Door 1 Whop unlock without 404 and preserves fail-closed invalid token 401", async () => {
+    const pkg = getPackageBySlug(SEASON_MEMBERSHIP_SLUG);
+    expect(pkg?.slug).toBe("season-membership");
+
+    const validRes = await unlockRoute(
+      new Request(
+        "http://localhost/api/packages/unlock?package=season-membership&whop_token=whop_test_valid_member",
+      ),
+    );
+    expect(validRes.status).toBe(200);
+    const validBody = await validRes.json();
+    expect(validBody.unlocked).toBe(true);
+    expect(validBody.authSource).toBe("whop");
+    expect(validBody.package?.slug).toBe("season-membership");
+
+    const invalidRes = await unlockRoute(
+      new Request(
+        "http://localhost/api/packages/unlock?package=season-membership&whop_token=whop_test_invalid",
+      ),
+    );
+    expect(invalidRes.status).toBe(401);
   });
 });

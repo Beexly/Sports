@@ -54,6 +54,8 @@ interface PaywallRevealCardProps {
   featured?: boolean;
   /** "solid" for the one ember action on screen; "line" for the rest. */
   ctaTone?: "solid" | "line";
+  /** Stage-5 gate status for single-slate packs; defaults to true for standalone renders. */
+  checkoutEnabled?: boolean;
 }
 
 function formatConfidenceStrict(raw: string | number): string {
@@ -86,6 +88,7 @@ export function PaywallRevealCard({
   initialSessionId,
   featured = false,
   ctaTone = "solid",
+  checkoutEnabled = true,
 }: PaywallRevealCardProps): JSX.Element {
   const [unlockedWriteups, setUnlockedWriteups] = useState<CoachGameWriteup[] | null>(
     initialUnlockedWriteups,
@@ -101,6 +104,7 @@ export function PaywallRevealCard({
 
   const isUnlocked = Boolean(unlockedWriteups && unlockedWriteups.length > 0);
   const forSale = pkg.forSale !== false;
+  const singleSlatePaused = checkoutEnabled === false && pkg.slug !== "season-membership";
   // Whop two-door packs carry no Stripe product/price IDs: their buyers hold a
   // Whop membership ID (mem_...), never a Stripe receipt (cs_...). The receipt
   // box copy follows the pack's actual checkout rail.
@@ -330,13 +334,26 @@ export function PaywallRevealCard({
 
               <button
                 type="button"
-                disabled={loadingCheckout}
+                disabled={loadingCheckout || singleSlatePaused}
                 aria-busy={loadingCheckout}
                 onClick={() => void handleOneClickCheckout(creditBack)}
-                className={`rl-btn rl-figure mt-7 w-full ${ctaTone === "solid" ? "rl-btn-solid" : "rl-btn-line"}`}
+                className={`rl-btn rl-figure mt-7 w-full ${ctaTone === "solid" ? "rl-btn-solid" : "rl-btn-line"}${singleSlatePaused ? " cursor-not-allowed opacity-60" : ""}`}
               >
-                {loadingCheckout ? "Opening secure checkout…" : `Unlock Picks Now · $${activePrice}`}
+                {singleSlatePaused
+                  ? "Single-slate checkout paused on PASS"
+                  : loadingCheckout
+                    ? "Opening secure checkout…"
+                    : `Unlock Picks Now · $${activePrice}`}
               </button>
+
+              {singleSlatePaused && (
+                <a
+                  href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                  className="rl-btn rl-btn-solid rl-figure mt-3 inline-flex w-full items-center justify-center"
+                >
+                  Get Pro tools - $39/mo -&gt;
+                </a>
+              )}
 
               <button
                 type="button"

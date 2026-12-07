@@ -16,6 +16,7 @@
  * - Preserve honest PASS decisions ("Market efficient — no forced bet") and only throw when PLAY claims expectedClv < 0.
  */
 
+import { resolveActiveNflSlate } from "@/lib/packages/current-slate-meta";
 import { LIVE_WEEK8_2026_BOARD } from "./week8-2026-board";
 import { WEEK12_SUNDAY_COACH_WRITEUPS } from "./week12-sunday-writeups";
 import { WEEK13_SUNDAY_COACH_WRITEUPS } from "./week13-sunday-writeups";
@@ -3976,17 +3977,22 @@ export function getActiveUpcomingWriteups(now: Date = new Date()): CoachGameWrit
     const kMs = Date.parse(w.kickoff);
     return Number.isNaN(kMs) || kMs >= cutoffMs;
   };
-  const activeWeek12 = WEEK12_SUNDAY_COACH_WRITEUPS.filter(isUpcoming);
-  if (activeWeek12.length > 0) {
-    return activeWeek12;
+  const activeSlate = resolveActiveNflSlate(now);
+  if (activeSlate.week <= 12) {
+    const activeWeek12 = WEEK12_SUNDAY_COACH_WRITEUPS.filter(isUpcoming);
+    if (activeWeek12.length > 0) {
+      return activeWeek12;
+    }
   }
   const activeWeek13 = WEEK13_SUNDAY_COACH_WRITEUPS.filter(isUpcoming);
   if (activeWeek13.length > 0) {
     return activeWeek13;
   }
-  const activeLegacy = LIVE_SLATE_COACH_WRITEUPS.filter(isUpcoming);
-  if (activeLegacy.length > 0) {
-    return activeLegacy;
+  if (activeSlate.week <= 12) {
+    const activeLegacy = LIVE_SLATE_COACH_WRITEUPS.filter(isUpcoming);
+    if (activeLegacy.length > 0) {
+      return activeLegacy;
+    }
   }
   // Fall back to the active Week 13 Sunday/SNF/MNF slate when all games have kicked off,
   // ensuring the live storefront never wipes to 0 or regresses to older weeks.

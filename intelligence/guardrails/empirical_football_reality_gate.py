@@ -6,7 +6,9 @@ conservation check (`assert_nba_filipe_conservation`).
 """
 from __future__ import annotations
 
+import math
 import re
+import unicodedata
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from typing import Any
@@ -40,12 +42,15 @@ CANONICAL_NFL_STADIUM_ROOFS: dict[str, str] = {
     "GB": "outdoor",
     "HOU": "retractable_closed",
     "IND": "retractable_closed",
+    "JAC": "outdoor",
     "JAX": "outdoor",
     "KC": "outdoor",
     "LA": "dome",
     "LAR": "dome",
     "LAC": "dome",
     "LV": "dome",
+    "LVR": "dome",
+    "OAK": "dome",
     "MIA": "outdoor",
     "MIN": "dome",
     "NE": "outdoor",
@@ -77,12 +82,15 @@ CANONICAL_NFL_STADIUM_COORDS: dict[str, tuple[float, float]] = {
     "GB": (44.5013, -88.0622),
     "HOU": (29.6847, -95.4107),
     "IND": (39.7601, -86.1639),
+    "JAC": (30.3239, -81.6373),
     "JAX": (30.3239, -81.6373),
     "KC": (39.0489, -94.4839),
     "LA": (33.9535, -118.3390),
     "LAR": (33.9535, -118.3390),
     "LAC": (33.9535, -118.3390),
     "LV": (36.0909, -115.1833),
+    "LVR": (36.0909, -115.1833),
+    "OAK": (36.0909, -115.1833),
     "MIA": (25.9580, -80.2389),
     "MIN": (44.9736, -93.2575),
     "NE": (42.0909, -71.2643),
@@ -108,9 +116,13 @@ def normalize_team_abbr(team: Any) -> str:
 
 def normalize_player_name(raw: Any) -> str:
     """Normalize a player display name for cross-source matching."""
-    s = str(raw or "").strip().lower()
+    ascii_s = (
+        unicodedata.normalize("NFKD", str(raw or "")).encode("ascii", "ignore").decode("ascii")
+    )
+    s = ascii_s.strip().lower()
     s = re.sub(r"\s*\([^)]*\)", " ", s)
-    s = re.sub(r"\b([a-z])\.([a-z])\.?", r"\1\2", s).replace("-", " ").replace("_", " ")
+    s = re.sub(r"\b([a-z])\.\s*([a-z])\.?\b", r"\1\2", s)
+    s = s.replace("-", " ").replace("_", " ")
     s = re.sub(r"['.,]", "", s)
     s = re.sub(r"\b(?:jr|sr|ii|iii|iv|v)\b", " ", s)
     return re.sub(r"\s+", " ", s).strip()
@@ -150,20 +162,39 @@ def check_data_freshness(
     return []
 
 
+def _finite_float(val: Any, default: float = 0.0) -> tuple[bool, float]:
+    if val is None:
+        return True, float(default)
+    try:
+        fv = float(val)
+    except (TypeError, ValueError):
+        return False, float("nan")
+    return math.isfinite(fv), fv
+
+
 def check_weather_integrity(game_weathers: Sequence[Mapping[str, Any]]) -> list[str]:
     """Gate R2: catch silent fallback weather, collapsed placeholders, and dome/outdoor drift."""
     violations: list[str] = []
     outdoor_readings: list[tuple[float, float]] = []
 
     for idx, entry in enumerate(game_weathers):
-        home_team = str(entry.get("home_team") or entry.get("home") or "").strip().upper()
+        home_team = (
+            str(entry.get("home_team") or entry.get("home") or entry.get("homeTeam") or "")
+            .strip()
+            .upper()
+        )
         matchup = str(entry.get("matchup") or home_team or f"game_{idx}")
         roof = str(entry.get("roof") or "").strip().lower()
         is_dome = bool(entry.get("is_dome"))
         source = str(entry.get("source") or "").strip().lower()
         status = str(entry.get("status") or "").strip().lower()
 
-        if home_team:
+        if not home_team:
+            violations.append(
+                f"R2_MISSING_HOME_TEAM({matchup}): home_team missing for roof verification"
+            )
+            canonical_indoor = is_dome
+        else:
             canonical_indoor = is_indoor_venue(home_team, explicit_roof=roof or None)
             if canonical_indoor != is_dome and roof != "retractable_open":
                 violations.append(
@@ -171,16 +202,34 @@ def check_weather_integrity(game_weathers: Sequence[Mapping[str, Any]]) -> list[
                     f"canonical roof for {home_team} (expected indoor={canonical_indoor})"
                 )
 
-        if not is_dome:
-            if source in ("blueprint_fallback", "placeholder", "weather_unavailable") or status in (
-                "fallback",
-                "error",
+        non_finite = False
+        for wf in ("temp_f", "wind_mph", "wind_gust_mph", "gust_mph", "precip_pct", "precip_prob"):
+            ok_f, _ = _finite_float(entry.get(wf), 0.0)
+            if not ok_f:
+                violations.append(f"R2_NON_FINITE_INPUT({matchup}): {wf}={entry.get(wf)!r}")
+                non_finite = True
+                break
+        if non_finite:
+            continue
+
+        if not canonical_indoor:
+            raw_temp = entry.get("temp_f")
+            raw_wind = entry.get("wind_mph")
+            temp_f = round(float(raw_temp or 0.0), 1)
+            wind_mph = round(float(raw_wind or 0.0), 1)
+            espn_default = source == "espn_live_fallback" and (
+                raw_temp is None
+                or raw_wind is None
+                or (temp_f, wind_mph) in ((52.0, 6.0), (54.0, 7.0), (0.0, 0.0))
+            )
+            if (
+                source in ("blueprint_fallback", "placeholder", "weather_unavailable")
+                or status in ("fallback", "error")
+                or espn_default
             ):
                 violations.append(
                     f"R2_WEATHER_FALLBACK({matchup}): outdoor weather came from {source}/{status}"
                 )
-            temp_f = round(float(entry.get("temp_f") or 0.0), 1)
-            wind_mph = round(float(entry.get("wind_mph") or 0.0), 1)
             outdoor_readings.append((temp_f, wind_mph))
 
     if len(outdoor_readings) >= 3:
@@ -199,11 +248,13 @@ def is_severe_weather(wx: Mapping[str, Any]) -> tuple[bool, str]:
     if bool(wx.get("is_dome")):
         return False, ""
 
-    precip_pct = float(wx.get("precip_pct") or wx.get("precip_prob") or 0.0)
-    precip_in = float(wx.get("precip_in") or wx.get("rain_in") or 0.0)
-    snow_in = float(wx.get("snow_in") or wx.get("snowfall_in") or 0.0)
-    wind_mph = float(wx.get("wind_mph") or 0.0)
-    gust_mph = float(wx.get("wind_gust_mph") or wx.get("gust_mph") or 0.0)
+    ok_pp, precip_pct = _finite_float(wx.get("precip_pct") or wx.get("precip_prob"), 0.0)
+    ok_pi, precip_in = _finite_float(wx.get("precip_in") or wx.get("rain_in"), 0.0)
+    ok_sn, snow_in = _finite_float(wx.get("snow_in") or wx.get("snowfall_in"), 0.0)
+    ok_wi, wind_mph = _finite_float(wx.get("wind_mph"), 0.0)
+    ok_gu, gust_mph = _finite_float(wx.get("wind_gust_mph") or wx.get("gust_mph"), 0.0)
+    if not (ok_pp and ok_pi and ok_sn and ok_wi and ok_gu):
+        return True, "R2_NON_FINITE_INPUT"
     cond = str(wx.get("condition") or wx.get("display") or "").lower()
 
     reasons: list[str] = []
@@ -221,11 +272,24 @@ def compute_weather_log_odds_penalty(wx: Mapping[str, Any]) -> float:
     """Compute Stage-2 situational log-odds penalty for outdoor rain, wind, gusts, and snow."""
     if bool(wx.get("is_dome")):
         return 0.0
-    wind_mph = float(wx.get("wind_mph") or 0.0)
-    gust_mph = float(wx.get("wind_gust_mph") or wx.get("gust_mph") or 0.0)
-    precip_pct = float(wx.get("precip_pct") or wx.get("precip_prob") or 0.0)
-    precip_in = float(wx.get("precip_in") or wx.get("rain_in") or 0.0)
-    snow_in = float(wx.get("snow_in") or wx.get("snowfall_in") or 0.0)
+
+    def _safe_nonneg(val: Any) -> float:
+        ok_v, f_v = _finite_float(val, 0.0)
+        return max(0.0, f_v) if ok_v else 0.0
+
+    wind_mph = _safe_nonneg(wx.get("wind_mph"))
+    gust_mph = _safe_nonneg(
+        wx.get("wind_gust_mph") if wx.get("wind_gust_mph") is not None else wx.get("gust_mph")
+    )
+    precip_pct = _safe_nonneg(
+        wx.get("precip_pct") if wx.get("precip_pct") is not None else wx.get("precip_prob")
+    )
+    precip_in = _safe_nonneg(
+        wx.get("precip_in") if wx.get("precip_in") is not None else wx.get("rain_in")
+    )
+    snow_in = _safe_nonneg(
+        wx.get("snow_in") if wx.get("snow_in") is not None else wx.get("snowfall_in")
+    )
     cond = str(wx.get("condition") or "").lower()
 
     eff_wind = max(wind_mph, gust_mph * 0.68)
@@ -248,9 +312,16 @@ def compute_realistic_player_share_weight(
     Low-snap backups with 0.0 historical yards receive a tiny snap-scaled weight (<= 1.0
     for snap <= 10%), never an arbitrary 20.0 RB2 fallback.
     """
+    for raw_v in (recent_stat_avg, season_stat_avg, snap_pct, role_floor_cap):
+        if raw_v is not None:
+            ok_v, _ = _finite_float(raw_v, 0.0)
+            if not ok_v:
+                return 0.05
+
     rec = None if recent_stat_avg is None else max(0.0, float(recent_stat_avg))
     szn = None if season_stat_avg is None else max(0.0, float(season_stat_avg))
     snap = max(0.0, min(100.0, float(snap_pct))) if snap_pct is not None else 0.0
+    cap_val = max(0.0, float(role_floor_cap))
 
     if rec is not None and szn is not None:
         blended = 0.65 * rec + 0.35 * szn
@@ -262,13 +333,16 @@ def compute_realistic_player_share_weight(
         blended = 0.0
 
     if blended > 0.0:
-        return round(max(blended, max(0.0, float(role_floor_cap))), 3)
+        return round(max(blended, cap_val), 3)
 
     # Zero recorded volume: bound residual strictly by observed snap share.
     snap_scaled = (snap / 10.0) * 0.85
     if snap <= 10.0:
         snap_scaled = min(1.0, snap_scaled)
-    return round(max(0.05, min(6.0, max(snap_scaled, float(role_floor_cap)))), 3)
+    return round(
+        max(0.05, max(min(6.0, snap_scaled), cap_val if snap >= 25.0 else 0.0)),
+        3,
+    )
 
 
 def check_prop_snap_floor(
@@ -280,19 +354,29 @@ def check_prop_snap_floor(
     pass_catcher_min_snap: float = 42.0,
 ) -> tuple[bool, str]:
     """Gate R4: block OVER/MORE/HIGHER props for low-snap backups while permitting UNDER."""
+    if snap_pct is not None:
+        ok_snap, snap = _finite_float(snap_pct, 0.0)
+        if not ok_snap:
+            return False, "R4_NON_FINITE_INPUT(snap_pct is non-finite)"
+    else:
+        snap = 0.0
+    ok_rb, rb_min_f = _finite_float(rb_min_snap, 30.0)
+    ok_pc, pc_min_f = _finite_float(pass_catcher_min_snap, 42.0)
+    if not (ok_rb and ok_pc):
+        return False, "R4_NON_FINITE_INPUT(snap threshold is non-finite)"
+
     side_u = str(side or "").strip().upper()
-    if side_u not in ("OVER", "MORE", "HIGHER", "O"):
+    if not (side_u.startswith(("OVER", "MORE", "HIGHER")) or side_u in ("O", "YES")):
         return True, ""
 
     pos_u = str(pos or "").strip().upper()
     if pos_u in ("QB", "K", "DST"):
         return True, ""
 
-    snap = 0.0 if snap_pct is None else float(snap_pct)
-    if pos_u == "RB" and snap < rb_min_snap:
-        return False, f"R4_LOW_SNAP_RB_OVER(snap={snap:.1f}% < {rb_min_snap:.1f}%)"
-    if pos_u in ("WR", "TE") and snap < pass_catcher_min_snap:
-        return False, f"R4_LOW_SNAP_{pos_u}_OVER(snap={snap:.1f}% < {pass_catcher_min_snap:.1f}%)"
+    if pos_u == "RB" and snap < rb_min_f:
+        return False, f"R4_LOW_SNAP_RB_OVER(snap={snap:.1f}% < {rb_min_f:.1f}%)"
+    if pos_u in ("WR", "TE") and snap < pc_min_f:
+        return False, f"R4_LOW_SNAP_{pos_u}_OVER(snap={snap:.1f}% < {pc_min_f:.1f}%)"
     return True, ""
 
 
@@ -303,11 +387,30 @@ def detect_backfield_committee(team_rbs_l2: Sequence[Mapping[str, Any]]) -> dict
         lead = str(rbs[0].get("name")) if rbs else ""
         return {"is_committee": False, "lead_l2": lead, "reason": ""}
 
+    def _safe_nonneg(val: Any) -> float:
+        ok_v, f_v = _finite_float(val, 0.0)
+        return max(0.0, f_v) if ok_v else 0.0
+
     def _carries_list(row: Mapping[str, Any]) -> list[float]:
         raw = row.get("carries_l2")
+        if isinstance(raw, Mapping):
+            return [_safe_nonneg(raw[k]) for k in sorted(raw.keys())]
         if isinstance(raw, (list, tuple)):
-            return [float(v or 0.0) for v in raw]
-        return [float(raw or 0.0)]
+            return [_safe_nonneg(v) for v in raw]
+        return [_safe_nonneg(raw)]
+
+    def _align_pairs(a: Mapping[str, Any], b: Mapping[str, Any]) -> tuple[list[float], list[float]]:
+        ra, rb = a.get("carries_l2"), b.get("carries_l2")
+        if isinstance(ra, Mapping) and isinstance(rb, Mapping):
+            all_keys = sorted(set(ra.keys()) | set(rb.keys()))
+            return [_safe_nonneg(ra.get(k)) for k in all_keys], [
+                _safe_nonneg(rb.get(k)) for k in all_keys
+            ]
+        la, lb = _carries_list(a), _carries_list(b)
+        width = max(len(la), len(lb), 1)
+        pad_a = [0.0] * (width - len(la)) + la
+        pad_b = [0.0] * (width - len(lb)) + lb
+        return pad_a, pad_b
 
     rb1 = next((r for r in rbs if bool(r.get("is_depth_rb1"))), rbs[0])
     rb1_cars = _carries_list(rb1)
@@ -318,11 +421,11 @@ def detect_backfield_committee(team_rbs_l2: Sequence[Mapping[str, Any]]) -> dict
 
     others = [r for r in rbs if r is not rb1]
     max_other = max(others, key=lambda r: sum(_carries_list(r)))
-    other_cars = _carries_list(max_other)
-    other_sum = sum(other_cars)
+    other_aligned, rb1_aligned = _align_pairs(max_other, rb1)
+    other_sum = sum(other_aligned)
 
     out_carried_any_game = any(
-        o_c > r_c for o_c, r_c in zip(other_cars, rb1_cars, strict=False)
+        o_c > r_c for o_c, r_c in zip(other_aligned, rb1_aligned, strict=True)
     )
     ratio = (other_sum / rb1_sum) if rb1_sum > 0 else (1.0 if other_sum > 0 else 0.0)
     is_committee = bool(out_carried_any_game or (ratio >= 0.85 and other_sum >= 8.0))
@@ -352,21 +455,25 @@ def compute_qb_swap_epa_haircut(
     backup_qb_tier: str = "backup",
 ) -> float:
     """Gate R6: penalize offense EPA when a backup QB replaces the season starter."""
+    tier_scale = {"elite_backup": 0.45, "bridge": 0.70, "backup": 1.0, "emergency": 1.25}.get(
+        str(backup_qb_tier or "backup").lower(),
+        1.0,
+    )
+    ok_sh, share_raw = _finite_float(active_qb_share_of_team_att, 0.0)
+    ok_epa, off_epa = _finite_float(team_base_off_epa, 0.0)
+    if not (ok_sh and ok_epa):
+        return round(min(-0.04, -min(0.11, 0.055 * tier_scale)), 4)
+
     a_norm = normalize_player_name(active_qb)
     s_norm = normalize_player_name(season_primary_qb)
-    share = max(0.0, min(1.0, float(active_qb_share_of_team_att)))
+    share = max(0.0, min(1.0, share_raw))
 
     if not a_norm or (a_norm == s_norm and share >= 0.50):
         return 0.0
     if share >= 0.65:
         return 0.0
 
-    tier_scale = {"elite_backup": 0.45, "bridge": 0.70, "backup": 1.0, "emergency": 1.25}.get(
-        str(backup_qb_tier or "backup").lower(),
-        1.0,
-    )
     missing_share = max(0.25, 1.0 - share)
-    off_epa = float(team_base_off_epa)
     base_drop = 0.055 if off_epa <= 0.0 else min(0.095, 0.055 + 0.35 * off_epa)
     haircut = -min(0.11, base_drop * missing_share * tier_scale)
     return round(min(-0.04, haircut), 4)
@@ -413,10 +520,17 @@ def check_extreme_model_disagreement(
     max_prop_gap: float = 0.24,
 ) -> tuple[bool, str]:
     """Gate R8: quarantine extreme raw model vs market gaps instead of clamping to #1."""
-    raw_p = float(raw_model_prob)
-    mkt_p = float(fair_market_prob)
+    ok_raw, raw_p = _finite_float(raw_model_prob, float("nan"))
+    ok_mkt, mkt_p = _finite_float(fair_market_prob, float("nan"))
+    ok_cg, cg_lim = _finite_float(max_core_gap, float("nan"))
+    ok_pg, pg_lim = _finite_float(max_prop_gap, float("nan"))
+    if not (ok_raw and ok_mkt and ok_cg and ok_pg):
+        return (
+            False,
+            "R8_NON_FINITE_INPUT(raw_model_prob or fair_market_prob is non-finite)",
+        )
     gap = abs(raw_p - mkt_p)
-    limit = float(max_core_gap) if is_core_market else float(max_prop_gap)
+    limit = cg_lim if is_core_market else pg_lim
     if gap > limit:
         return (
             False,

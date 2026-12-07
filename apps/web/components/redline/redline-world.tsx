@@ -230,10 +230,6 @@ export function RedlineWorld({
   const stageRef = useRef<Stage>(initialStage);
   const staticMode = userStatic || systemReduced;
   const selectedPack = activePacks.find((pack) => pack.slug === selectedSlug) ?? activePacks[0];
-  const dfsPack =
-    activePacks.find((pack) => pack.slug === "redzone-dfs-pro-pack") ??
-    activePacks.find((pack) => pack.includesDfs) ??
-    activePacks[0];
 
   const [emailInput, setEmailInput] = useState("");
   const [emailCaptured, setEmailCaptured] = useState(false);
@@ -244,20 +240,24 @@ export function RedlineWorld({
     e.preventDefault();
     if (!emailInput || !emailInput.includes("@")) return;
     setEmailLoading(true);
+    setEmailMsg("");
     try {
       const res = await fetch("/api/email-capture", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: emailInput }),
       });
-      const data = await res.json();
-      if (data.ok) {
+      await res.json().catch(() => null);
+      if (res.ok) {
         setEmailCaptured(true);
-        setEmailMsg("✓ Email registered for weekly NFL matchup & injury notes.");
+        setEmailMsg("Email registered for weekly NFL matchup & injury notes.");
+      } else {
+        setEmailCaptured(false);
+        setEmailMsg("We could not save your email right now -- please try again shortly.");
       }
     } catch {
-      setEmailCaptured(true);
-      setEmailMsg("✓ Email registered for weekly NFL matchup & injury notes.");
+      setEmailCaptured(false);
+      setEmailMsg("We could not save your email right now -- please try again shortly.");
     } finally {
       setEmailLoading(false);
     }
@@ -804,25 +804,45 @@ export function RedlineWorld({
 
             <div className="email-capture-gate">
               <div className="email-capture-title">Instant DFS Leverage Sheet</div>
-              <p className="email-capture-desc">
+              <p id="dfs-email-capture-desc" className="email-capture-desc">
                 Enter your email to receive our weekly free DFS cash-game blueprint &amp; injury replacement notes.
               </p>
               {!emailCaptured ? (
-                <form onSubmit={handleEmailSubmit} className="email-capture-form">
-                  <input
-                    type="email"
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                    placeholder="your.email@domain.com"
-                    required
-                    className="email-capture-input"
-                  />
-                  <button type="submit" disabled={emailLoading} className="email-capture-btn">
-                    {emailLoading ? "Unlocking…" : "Get Free Sheet →"}
-                  </button>
-                </form>
+                <>
+                  <form onSubmit={handleEmailSubmit} className="email-capture-form">
+                    <label htmlFor="dfs-email-capture-input" className="email-capture-label">
+                      Email address
+                    </label>
+                    <input
+                      id="dfs-email-capture-input"
+                      type="email"
+                      value={emailInput}
+                      onChange={(e) => setEmailInput(e.target.value)}
+                      placeholder="your.email@domain.com"
+                      aria-describedby={
+                        emailMsg
+                          ? "dfs-email-capture-desc dfs-email-capture-error"
+                          : "dfs-email-capture-desc"
+                      }
+                      required
+                      className="email-capture-input"
+                    />
+                    <button type="submit" disabled={emailLoading} className="email-capture-btn">
+                      {emailLoading ? "Unlocking…" : "Get Free Sheet →"}
+                    </button>
+                  </form>
+                  {emailMsg && (
+                    <p
+                      id="dfs-email-capture-error"
+                      role="alert"
+                      style={{ color: "#FF4D2E", fontWeight: 700, marginTop: 10 }}
+                    >
+                      {emailMsg}
+                    </p>
+                  )}
+                </>
               ) : (
-                <p style={{ color: "#FF4D2E", fontWeight: 700, marginTop: 10 }}>{emailMsg}</p>
+                <p role="status" style={{ color: "#FF4D2E", fontWeight: 700, marginTop: 10 }}>{emailMsg}</p>
               )}
             </div>
 
@@ -870,15 +890,23 @@ export function RedlineWorld({
                 </div>
               </div>
               <div className="locked-paywall-modal">
-                <h4>🔒 Unlocked with Standalone DFS Pack</h4>
+                <h4>Unlocked with Pro &amp; DFS Access</h4>
                 <p>
                   2 {activeSlate.slateLabel} Sunday Optimal Lineups (Cash High-Floor &amp; GPP Tournament Stack) plus SNF/MNF Primetime builds and full 14-player core allocations.
                 </p>
-                {dfsPack && (
-                  <button type="button" className="unlock-action-btn" onClick={() => openPurchase(dfsPack)}>
-                    Unlock Standalone DFS · {price(dfsPack)} →
-                  </button>
-                )}
+                <TrackedCheckoutLink
+                  href="/api/packages/checkout?packageSlug=season-membership&plan=founding-monthly"
+                  surface="redline_dfs_panel"
+                  packageSlug="season-membership"
+                  packageName="GSE Pro Founding"
+                  plan="founding-monthly"
+                  price={39}
+                  ctaLabel="unlock_pro_dfs_tools_39"
+                  className="unlock-action-btn"
+                  style={{ display: "inline-block", textDecoration: "none" }}
+                >
+                  Unlock Pro &amp; DFS Tools - $39/mo -&gt;
+                </TrackedCheckoutLink>
               </div>
             </div>
           </PanelFrame>
@@ -909,25 +937,45 @@ export function RedlineWorld({
 
             <div className="email-capture-gate">
               <div className="email-capture-title">Get Daily Trench &amp; Injury Matchup Notes</div>
-              <p className="email-capture-desc">
+              <p id="slate-email-capture-desc" className="email-capture-desc">
                 Enter your email for weekly offensive/defensive line protection notes and active injury updates before kickoff.
               </p>
               {!emailCaptured ? (
-                <form onSubmit={handleEmailSubmit} className="email-capture-form">
-                  <input
-                    type="email"
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                    placeholder="your.email@domain.com"
-                    required
-                    className="email-capture-input"
-                  />
-                  <button type="submit" disabled={emailLoading} className="email-capture-btn">
-                    {emailLoading ? "Unlocking…" : "Get Matchup Notes →"}
-                  </button>
-                </form>
+                <>
+                  <form onSubmit={handleEmailSubmit} className="email-capture-form">
+                    <label htmlFor="slate-email-capture-input" className="email-capture-label">
+                      Email address
+                    </label>
+                    <input
+                      id="slate-email-capture-input"
+                      type="email"
+                      value={emailInput}
+                      onChange={(e) => setEmailInput(e.target.value)}
+                      placeholder="your.email@domain.com"
+                      aria-describedby={
+                        emailMsg
+                          ? "slate-email-capture-desc slate-email-capture-error"
+                          : "slate-email-capture-desc"
+                      }
+                      required
+                      className="email-capture-input"
+                    />
+                    <button type="submit" disabled={emailLoading} className="email-capture-btn">
+                      {emailLoading ? "Unlocking…" : "Get Matchup Notes →"}
+                    </button>
+                  </form>
+                  {emailMsg && (
+                    <p
+                      id="slate-email-capture-error"
+                      role="alert"
+                      style={{ color: "#FF4D2E", fontWeight: 700, marginTop: 10 }}
+                    >
+                      {emailMsg}
+                    </p>
+                  )}
+                </>
               ) : (
-                <p style={{ color: "#FF4D2E", fontWeight: 700, marginTop: 10 }}>{emailMsg}</p>
+                <p role="status" style={{ color: "#FF4D2E", fontWeight: 700, marginTop: 10 }}>{emailMsg}</p>
               )}
             </div>
 
@@ -968,7 +1016,7 @@ export function RedlineWorld({
               </div>
 
               <div className="locked-paywall-modal">
-                <h4>🔒 Official Sealed Board</h4>
+                <h4>Official Sealed Board</h4>
                 <p>
                   Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock {activeSlate.slateLabel} ({activeSlate.matchupsSummary}) sides, totals, player props, and correlated 2-leg parlays when pre-game verification checks clear.
                 </p>
@@ -1007,7 +1055,7 @@ export function RedlineWorld({
 
         {panel === "purchase" && selectedPack && (
           <PanelFrame eyebrow="Whop checkout · receipt unlock" title="Review your pack" close={closePanel} className="purchase-panel">
-            <PaywallRevealCard pkg={selectedPack} teasers={[]} featured ctaTone="solid" />
+            <PaywallRevealCard pkg={selectedPack} teasers={[]} featured ctaTone="solid" checkoutEnabled={checkoutEnabled} />
           </PanelFrame>
         )}
 

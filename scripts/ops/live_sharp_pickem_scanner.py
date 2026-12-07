@@ -33,6 +33,13 @@ from intelligence.guardrails.empirical_football_reality_gate import (  # noqa: E
     normalize_player_name,
 )
 
+try:
+    from intelligence.props.gse_prop_composite_and_edge_engine import (  # noqa: E402
+        shin_devig_pair,
+    )
+except ImportError:
+    shin_devig_pair = None
+
 BROWSER_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -42,10 +49,13 @@ BROWSER_HEADERS = {
 }
 
 STAT_ALIASES: dict[str, str] = {
-    "passing_yds": "pass_yds",
-    "passing_yards": "pass_yds",
-    "pass_yards": "pass_yds",
-    "pass_yds": "pass_yds",
+    "passing_yds": "pass_yds",  # nosec B105
+    "passing_yards": "pass_yds",  # nosec B105
+    "pass_yards": "pass_yds",  # nosec B105
+    "pass_yds": "pass_yds",  # nosec B105
+    "pass_rush_yards": "pass_rush_yds",  # nosec B105
+    "passing_rushing_yards": "pass_rush_yds",  # nosec B105
+    "passing_rushing_yds": "pass_rush_yds",  # nosec B105
     "rushing_yds": "rush_yds",
     "rushing_yards": "rush_yds",
     "rush_yards": "rush_yds",
@@ -57,31 +67,61 @@ STAT_ALIASES: dict[str, str] = {
     "rush_attempts": "rush_att",
     "rushing_attempts": "rush_att",
     "rush_att": "rush_att",
-    "pass_attempts": "pass_att",
-    "passing_attempts": "pass_att",
-    "pass_att": "pass_att",
-    "pass_completions": "pass_comp",
-    "completions": "pass_comp",
-    "passing_tds": "pass_tds",
-    "pass_tds": "pass_tds",
-    "touchdown_passes": "pass_tds",
-    "pass_touchdowns": "pass_tds",
-    "passing_touchdowns": "pass_tds",
+    "pass_attempts": "pass_att",  # nosec B105
+    "passing_attempts": "pass_att",  # nosec B105
+    "pass_att": "pass_att",  # nosec B105
+    "pass_completions": "pass_comp",  # nosec B105
+    "passing_completions": "pass_comp",  # nosec B105
+    "completions": "pass_comp",  # nosec B105
+    "passing_tds": "pass_tds",  # nosec B105
+    "pass_tds": "pass_tds",  # nosec B105
+    "touchdown_passes": "pass_tds",  # nosec B105
+    "pass_touchdowns": "pass_tds",  # nosec B105
+    "passing_touchdowns": "pass_tds",  # nosec B105
     "interceptions": "interceptions",
+    "ints_thrown": "interceptions",
+    "interceptions_thrown": "interceptions",
     "rushing_receiving_yds": "rush_rec_yds",
+    "rush_rec_yards": "rush_rec_yds",
+    "rushing_receiving_yards": "rush_rec_yds",
     "rush_rec_yds": "rush_rec_yds",
+    "field_goals": "fg_made",
+    "fg_made": "fg_made",
+    "kicking_points": "kicking_pts",
     "points": "pts",
     "rebounds": "reb",
     "assists": "ast",
+    "pts_&_rebs_&_asts": "pra",
     "pts_rebs_asts": "pra",
     "three_pointers_made": "threes",
+    "3_pointers_made": "threes",
+    "threes_made": "threes",
     "3_pt_made": "threes",
 }
+
+_DISCRETE_POISSON_STATS = frozenset(
+    {"pass_tds", "interceptions", "receptions", "threes", "fg_made"}  # nosec B105
+)
+
+_EXCLUDED_SPECIAL_RE = re.compile(
+    r"1st\s+quarter|2nd\s+quarter|3rd\s+quarter|4th\s+quarter|"
+    r"1st\s+half|2nd\s+half|\b1q\b|\b1h\b|\blongest\b|\bshortest\b|"
+    r"odd\s*/\s*even|odd\s+or\s+even",
+    re.IGNORECASE,
+)
 
 
 def canonical_stat(raw: Any) -> str:
     """Normalize stat display labels into canonical GSE stat keys."""
-    s = str(raw or "").strip().lower().replace("+", "_").replace(" ", "_").replace("-", "_")
+    s = (
+        str(raw or "")
+        .strip()
+        .lower()
+        .replace("&", "_")
+        .replace("+", "_")
+        .replace(" ", "_")
+        .replace("-", "_")
+    )
     while "__" in s:
         s = s.replace("__", "_")
     s = s.strip("_")
@@ -97,7 +137,10 @@ def american_to_implied(american: int | float) -> float:
 
 
 def devig_two_sided(over_odds: int | float, under_odds: int | float) -> tuple[float, float]:
-    """Proportional two-way de-vig returning (p_over, p_under)."""
+    """Two-way Shin de-vig (falling back to proportional) returning (p_over, p_under)."""
+    if shin_devig_pair is not None and float(over_odds) != 0.0 and float(under_odds) != 0.0:
+        p_o, p_u = shin_devig_pair(over_odds, under_odds)
+        return round(float(p_o), 4), round(float(p_u), 4)
     p_o = american_to_implied(over_odds)
     p_u = american_to_implied(under_odds)
     tot = max(1e-9, p_o + p_u)
@@ -158,6 +201,52 @@ def _norm_ppf(p: float) -> float:
     return num / den
 
 
+def _poisson_pmf(lam: float, k: int) -> float:
+    if k < 0 or lam <= 0.0:
+        return 0.0
+    term = math.exp(-lam)
+    for i in range(1, k + 1):
+        term *= lam / float(i)
+    return term
+
+
+def _poisson_tail_gt(lam: float, k: int) -> float:
+    """Compute P(X > k) for X ~ Poisson(lam)."""
+    if k < 0:
+        return 1.0
+    if lam <= 0.0:
+        return 0.0
+    term = math.exp(-lam)
+    cdf = term
+    for i in range(1, k + 1):
+        term *= lam / float(i)
+        cdf += term
+    return max(0.0, min(1.0, 1.0 - cdf))
+
+
+def _poisson_over_prob(lam: float, line: float) -> float:
+    """Return P(X > line) + 0.5 * P(X == line) for integer lines, else P(X > floor(line))."""
+    line_f = float(line)
+    if abs(line_f - round(line_f)) < 1e-9:
+        k = int(round(line_f))
+        if k < 0:
+            return 1.0
+        return _poisson_tail_gt(lam, k) + 0.5 * _poisson_pmf(lam, k)
+    return _poisson_tail_gt(lam, math.floor(line_f))
+
+
+def _solve_poisson_lambda(p_ref_over: float, ref_line: float) -> float:
+    target = max(0.01, min(0.99, float(p_ref_over)))
+    lo, hi = 0.001, 35.0
+    for _ in range(50):
+        mid = 0.5 * (lo + hi)
+        if _poisson_over_prob(mid, ref_line) < target:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
 def estimate_calibrated_line_gap_prob(
     *,
     p_ref_side: float,
@@ -168,16 +257,26 @@ def estimate_calibrated_line_gap_prob(
 ) -> float:
     """Calibrated variance-aware probability shift when app_line differs from sharp ref_line.
 
-    Never applies naive ratio arithmetic that blows up small yardage gaps to 75%+.
+    Uses implied Poisson count distributions for discrete stats (`pass_tds`,
+    `interceptions`, `receptions`, `threes`, `fg_made`) and conservative normal
+    scaling for continuous props.
     """
     side_u = str(side).strip().upper()
     stat_c = canonical_stat(stat_key)
+    is_over = side_u in ("HIGHER", "OVER", "MORE")
+
+    if stat_c in _DISCRETE_POISSON_STATS:
+        p_ref_over = float(p_ref_side) if is_over else (1.0 - float(p_ref_side))
+        lam = _solve_poisson_lambda(p_ref_over, float(ref_line))
+        p_app_over = _poisson_over_prob(lam, float(app_line))
+        p_raw_side = p_app_over if is_over else (1.0 - p_app_over)
+        p_shrunk = 0.5 + 0.80 * (p_raw_side - 0.5)
+        return round(max(0.05, min(0.72, p_shrunk)), 4)
+
     ref_abs = max(1.5, abs(float(ref_line)))
 
     # Realistic dispersion scale by market family (std dev in stat units).
-    if stat_c in ("receptions", "threes", "pass_tds"):
-        sigma = max(1.6, math.sqrt(ref_abs * 1.15))
-    elif stat_c in ("rush_att", "pass_att", "pass_comp"):
+    if stat_c in ("rush_att", "pass_att", "pass_comp"):  # nosec B105
         sigma = max(3.5, ref_abs * 0.28)
     elif stat_c in ("pts", "reb", "ast", "pra"):
         sigma = max(3.2, math.sqrt(ref_abs * 2.2))
@@ -185,7 +284,7 @@ def estimate_calibrated_line_gap_prob(
         # NFL yardage props carry high skew/variance (e.g. std ~ 10-28 yds).
         sigma = max(9.5, math.sqrt(ref_abs) * 3.1)
 
-    if side_u in ("HIGHER", "OVER", "MORE"):
+    if is_over:
         favorable_gap = float(ref_line) - float(app_line)
     else:
         favorable_gap = float(app_line) - float(ref_line)
@@ -199,7 +298,11 @@ def estimate_calibrated_line_gap_prob(
 
 
 def fetch_underdog_v2_lines(
-    sport: str, *, timeout: float = 12.0
+    sport: str,
+    *,
+    timeout: float = 12.0,
+    upcoming_only: bool = True,
+    now_utc: datetime | None = None,
 ) -> tuple[str, list[dict[str, Any]]]:
     """Fetch open Underdog v2 pick'em lines and filter standard 1.0x vs boosted payouts."""
     sp = sport.strip().upper()
@@ -217,6 +320,7 @@ def fetch_underdog_v2_lines(
     apps = {a["id"]: a for a in raw.get("appearances") or [] if isinstance(a, Mapping)}
     players = {p["id"]: p for p in raw.get("players") or [] if isinstance(p, Mapping)}
     games = {g["id"]: g for g in raw.get("games") or [] if isinstance(g, Mapping)}
+    ref_now = now_utc or datetime.now(UTC)
 
     out: list[dict[str, Any]] = []
     for ln in raw.get("over_under_lines") or []:
@@ -234,22 +338,47 @@ def fetch_underdog_v2_lines(
         sv = ln.get("stat_value")
         if sv is None:
             continue
+        gm = games.get(app.get("match_id"), {})
+        scheduled_at = str(gm.get("scheduled_at") or "").strip()
+        if upcoming_only and scheduled_at:
+            try:
+                dt_sched = datetime.fromisoformat(scheduled_at.replace("Z", "+00:00"))
+                if dt_sched.tzinfo is None:
+                    dt_sched = dt_sched.replace(tzinfo=UTC)
+                if dt_sched <= ref_now:
+                    continue
+            except ValueError:
+                pass
+
+        raw_stat_str = str(app_st.get("display_stat") or app_st.get("stat") or "")
+        raw_slug = (
+            raw_stat_str.strip()
+            .lower()
+            .replace("&", "_")
+            .replace("+", "_")
+            .replace(" ", "_")
+            .replace("-", "_")
+        )
+        stat_c = canonical_stat(raw_stat_str)
+        bad_pfx = ("1q_", "1h_", "first_quarter", "first_half", "longest_")
+        if stat_c.startswith(bad_pfx) or raw_slug.startswith(bad_pfx):
+            continue
+
         opts = ln.get("options") or []
         mults = {str(o.get("choice") or "").lower(): o.get("payout_multiplier") for o in opts}
         is_flat_1x = (
             abs(float(mults.get("higher") or 0.0) - 1.0) < 1e-3
             and abs(float(mults.get("lower") or 0.0) - 1.0) < 1e-3
         )
-        gm = games.get(app.get("match_id"), {})
         out.append(
             {
                 "player": pname,
                 "player_norm": normalize_player_name(pname),
                 "pos": str(pl.get("position_name") or ""),
                 "matchup": str(gm.get("abbreviated_title") or ""),
-                "scheduled_at": str(gm.get("scheduled_at") or ""),
-                "stat_raw": str(app_st.get("display_stat") or app_st.get("stat") or ""),
-                "stat": canonical_stat(app_st.get("display_stat") or app_st.get("stat")),
+                "scheduled_at": scheduled_at,
+                "stat_raw": raw_stat_str,
+                "stat": stat_c,
                 "line": float(sv),
                 "is_flat_1x": is_flat_1x,
                 "mult_higher": mults.get("higher"),
@@ -263,11 +392,20 @@ def _parse_pinnacle_description(cat_desc: str) -> tuple[str, str] | None:
     desc = str(cat_desc or "").strip()
     if not desc:
         return None
-    m_total = re.match(r"^(.+?)\s+Total\s+(.+)$", desc, flags=re.IGNORECASE)
+    m_total = re.match(
+        r"^([^()]+(?:\([^()]+\))?)\s+Total\s+([^()]+)$", desc, flags=re.IGNORECASE
+    )
     if m_total:
-        return m_total.group(1).strip(), m_total.group(2).strip()
-    if "(" in desc:
-        return desc.split("(")[0].strip(), desc.split("(")[1].rstrip(") ").strip()
+        pl_clean = re.sub(r"\s*\([^()]*\)", " ", m_total.group(1)).strip()
+        return re.sub(r"\s+", " ", pl_clean), m_total.group(2).strip()
+    parens = re.findall(r"\(([^()]+)\)", desc)
+    if parens:
+        stat_part = re.sub(r"^total\s+", "", parens[-1].strip(), flags=re.IGNORECASE)
+        last_open = desc.rfind("(")
+        pl_clean = re.sub(r"\s*\([^()]*\)", " ", desc[:last_open]).strip()
+        pl_clean = re.sub(r"\s+", " ", pl_clean)
+        if pl_clean and stat_part:
+            return pl_clean, stat_part
     m_td = re.match(r"^(.+?)\s+(?:Anytime\s+)?(Touchdowns?)$", desc, flags=re.IGNORECASE)
     if m_td:
         return m_td.group(1).strip(), m_td.group(2).strip()
@@ -313,11 +451,13 @@ def parse_pinnacle_arcadia_specials(
         spec = mu.get("special") or {}
         if not isinstance(spec, Mapping):
             continue
-        if "player" not in str(spec.get("category") or "").lower():
+        raw_cat = str(spec.get("category") or "")
+        if "player" not in raw_cat.lower():
             continue
-        parsed = _parse_pinnacle_description(
-            str(spec.get("description") or mu.get("description") or "")
-        )
+        raw_desc = str(spec.get("description") or mu.get("description") or "")
+        if _EXCLUDED_SPECIAL_RE.search(raw_desc) or _EXCLUDED_SPECIAL_RE.search(raw_cat):
+            continue
+        parsed = _parse_pinnacle_description(raw_desc)
         if not parsed:
             continue
         player_part, stat_part = parsed
@@ -354,6 +494,8 @@ def parse_pinnacle_arcadia_specials(
         }
         for mk in mkt_by_mu.get(mu.get("id"), []):
             if mk.get("type") != "total" or mk.get("isAlternate"):
+                continue
+            if int(mk.get("period") or 0) != 0:
                 continue
             prices = mk.get("prices") or []
             over_p = None
@@ -434,6 +576,8 @@ def fetch_pinnacle_arcadia_props(
 def match_sharp_edges(
     ud_lines: Sequence[Mapping[str, Any]],
     pin_lines: Sequence[Mapping[str, Any]],
+    *,
+    min_leg_prob: float = 0.545,
 ) -> list[dict[str, Any]]:
     """Cross-match live Underdog 1.0x lines against sharp 2-sided Pinnacle props."""
     pin_index: dict[tuple[str, str], Mapping[str, Any]] = {
@@ -450,21 +594,34 @@ def match_sharp_edges(
         p_line = float(ref["line"])
         p_over = float(ref["p_fair_over"])
         p_under = float(ref["p_fair_under"])
+        stat_s = str(u["stat"])
 
-        if u_line < p_line or (u_line == p_line and p_over >= p_under):
+        p_cal_hi = estimate_calibrated_line_gap_prob(
+            p_ref_side=p_over,
+            ref_line=p_line,
+            app_line=u_line,
+            side="HIGHER",
+            stat_key=stat_s,
+        )
+        p_cal_lo = estimate_calibrated_line_gap_prob(
+            p_ref_side=p_under,
+            ref_line=p_line,
+            app_line=u_line,
+            side="LOWER",
+            stat_key=stat_s,
+        )
+        if p_cal_hi >= p_cal_lo:
             side = "HIGHER"
             p_ref = p_over
+            p_cal = p_cal_hi
         else:
             side = "LOWER"
             p_ref = p_under
+            p_cal = p_cal_lo
 
-        p_cal = estimate_calibrated_line_gap_prob(
-            p_ref_side=p_ref,
-            ref_line=p_line,
-            app_line=u_line,
-            side=side,
-            stat_key=str(u["stat"]),
-        )
+        if p_cal < float(min_leg_prob):
+            continue
+
         edges.append(
             {
                 "player": u["player"],
@@ -521,6 +678,7 @@ def run_scan(
     max_ticket_exposure: int = 1,
     timeout: float = 12.0,
     upcoming_only: bool = True,
+    min_leg_prob: float = 0.545,
 ) -> dict[str, Any]:
     """Run live Underdog v2 vs Pinnacle Arcadia comparison across selected sports."""
     sports = ["NFL", "NBA"] if sport.lower() == "both" else [sport.upper()]
@@ -534,12 +692,14 @@ def run_scan(
         "sports": {},
     }
     for sp in sports:
-        ud_status, ud_lines = fetch_underdog_v2_lines(sp, timeout=timeout)
+        ud_status, ud_lines = fetch_underdog_v2_lines(
+            sp, timeout=timeout, upcoming_only=upcoming_only
+        )
         pin_status, pin_lines = fetch_pinnacle_arcadia_props(
             sp, timeout=timeout, upcoming_only=upcoming_only
         )
         edges = (
-            match_sharp_edges(ud_lines, pin_lines)
+            match_sharp_edges(ud_lines, pin_lines, min_leg_prob=min_leg_prob)
             if (ud_status == "OK" and pin_status == "OK")
             else []
         )
@@ -572,6 +732,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--max-ticket-exposure", type=int, default=1)
     parser.add_argument("--timeout", type=float, default=12.0)
     parser.add_argument("--include-started", action="store_true")
+    parser.add_argument("--min-leg-prob", type=float, default=0.545)
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args(argv)
 
@@ -581,6 +742,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         max_ticket_exposure=args.max_ticket_exposure,
         timeout=args.timeout,
         upcoming_only=not args.include_started,
+        min_leg_prob=args.min_leg_prob,
     )
     txt = json.dumps(rep, indent=2, ensure_ascii=True) + "\n"
     if args.out is not None:

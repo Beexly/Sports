@@ -3,6 +3,7 @@ import { getPackageBySlug } from "@/lib/packages/catalog";
 import {
   LIVE_SLATE_COACH_WRITEUPS,
   WEEK12_SUNDAY_COACH_WRITEUPS,
+  WEEK13_SUNDAY_COACH_WRITEUPS,
   filterWriteupsForWindowSlot,
   getActiveUpcomingWriteups,
   type CoachGameWriteup,
@@ -117,15 +118,19 @@ export async function GET(req: Request) {
       );
     }
 
-    // Match relevant active upcoming writeups for package window (falling back to Week 12 Sunday/MNF writeups, then archived slot writeups)
+    // Match relevant active upcoming writeups for package window (falling back to Week 13, then Week 12 Sunday/MNF writeups, then archived slot writeups)
     const activePool = getActiveUpcomingWriteups();
     const filteredWriteups = filterWriteupsForWindowSlot(
-      activePool.length > 0 ? activePool : WEEK12_SUNDAY_COACH_WRITEUPS,
+      activePool.length > 0 ? activePool : WEEK13_SUNDAY_COACH_WRITEUPS,
       pkg.windowSlot,
     );
-    const sundayFallback =
+    const week13Fallback =
       filteredWriteups.length > 0
         ? filteredWriteups
+        : filterWriteupsForWindowSlot(WEEK13_SUNDAY_COACH_WRITEUPS, pkg.windowSlot);
+    const sundayFallback =
+      week13Fallback.length > 0
+        ? week13Fallback
         : filterWriteupsForWindowSlot(WEEK12_SUNDAY_COACH_WRITEUPS, pkg.windowSlot);
     const writeups: CoachGameWriteup[] =
       sundayFallback.length > 0

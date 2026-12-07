@@ -12,6 +12,7 @@ import { checkPurchaseLedgerAccess } from "@/lib/packages/purchase-ledger";
 import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
 import {
   WEEK12_SUNDAY_COACH_WRITEUPS,
+  WEEK13_SUNDAY_COACH_WRITEUPS,
   filterWriteupsForWindowSlot,
   getActiveUpcomingWriteups,
   type CoachGameWriteup,
@@ -23,7 +24,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: "Order Confirmation & Member Unlock | Galaxy Sports Edge" },
   description:
-    "Instant access to your unlocked Week 12 Sniper releases, 360 player prop projections, correlated parlay constructions, and game-by-game coach writeups.",
+    "Instant access to your unlocked current NFL slate Sniper releases, 360 player prop projections, correlated parlay constructions, and game-by-game coach writeups.",
   robots: { index: false, follow: false },
 };
 
@@ -107,12 +108,16 @@ export default async function PackageCheckoutSuccessPage({
   if (initialUnlocked) {
     const activePool = getActiveUpcomingWriteups();
     const filtered = filterWriteupsForWindowSlot(
-      activePool.length > 0 ? activePool : WEEK12_SUNDAY_COACH_WRITEUPS,
+      activePool.length > 0 ? activePool : WEEK13_SUNDAY_COACH_WRITEUPS,
       cleanPkg.windowSlot,
     );
-    initialWriteups =
+    const week13Fallback =
       filtered.length > 0
         ? filtered
+        : filterWriteupsForWindowSlot(WEEK13_SUNDAY_COACH_WRITEUPS, cleanPkg.windowSlot);
+    initialWriteups =
+      week13Fallback.length > 0
+        ? week13Fallback
         : filterWriteupsForWindowSlot(WEEK12_SUNDAY_COACH_WRITEUPS, cleanPkg.windowSlot);
   }
 

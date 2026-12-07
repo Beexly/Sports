@@ -379,7 +379,7 @@ export async function POST(req: Request) {
         {
           checkoutEnabled: false,
           error: `Package '${pkg.slug}' is closed and no longer for sale.`,
-          reason: "This slate window is final and closed. Active Thanksgiving, Sunday, and Pro passes remain open.",
+          reason: "This slate window is final and closed. Active Sunday and Pro passes remain open.",
         },
         { status: 410, headers: corsHeaders },
       );

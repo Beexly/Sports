@@ -1,10 +1,14 @@
 """Regression tests for Empirical Football Reality Gates (R1-R7), NGS alias, and scanner."""
 from __future__ import annotations
 
+import math
 from datetime import UTC, datetime
 
+import httpx
 import pytest
 from intelligence.guardrails.empirical_football_reality_gate import (
+    CANONICAL_NFL_STADIUM_COORDS,
+    CANONICAL_NFL_STADIUM_ROOFS,
     EmpiricalRealityGateError,
     assert_zero_overlap_tickets,
     check_data_freshness,
@@ -17,11 +21,19 @@ from intelligence.guardrails.empirical_football_reality_gate import (
     detect_backfield_committee,
     is_indoor_venue,
     is_severe_weather,
+    normalize_player_name,
     run_empirical_football_reality_gate,
 )
+from scripts.ops import live_sharp_pickem_scanner as scanner_mod
 from scripts.ops.live_sharp_pickem_scanner import (
+    _parse_pinnacle_description,
+    canonical_stat,
+    devig_two_sided,
     estimate_calibrated_line_gap_prob,
+    fetch_underdog_v2_lines,
+    match_sharp_edges,
     parse_pinnacle_arcadia_specials,
+    run_scan,
 )
 
 
@@ -311,3 +323,331 @@ def test_pinnacle_arcadia_participant_id_and_total_stat_parser() -> None:
 
     all_rows = parse_pinnacle_arcadia_specials(matchups, markets, upcoming_only=False, now_utc=now)
     assert len(all_rows) == 2
+
+
+def test_nan_inf_inputs_fail_closed_across_reality_gates() -> None:
+    nan = float("nan")
+    inf = float("inf")
+    assert any(
+        "R2_NON_FINITE_INPUT" in v
+        for v in check_weather_integrity(
+            [{"home_team": "BUF", "is_dome": False, "temp_f": nan, "wind_mph": 12.0}]
+        )
+    )
+    assert compute_realistic_player_share_weight(
+        recent_stat_avg=nan, season_stat_avg=10.0, snap_pct=60.0
+    ) == 0.05
+    ok_r4, reason_r4 = check_prop_snap_floor(pos="WR", side="OVER", snap_pct=inf)
+    assert not ok_r4
+    assert "R4_NON_FINITE_INPUT" in reason_r4
+    assert compute_qb_swap_epa_haircut(
+        active_qb="Backup",
+        season_primary_qb="Starter",
+        active_qb_share_of_team_att=nan,
+        team_base_off_epa=0.05,
+    ) <= -0.04
+    ok_r8, reason_r8 = check_extreme_model_disagreement(
+        raw_model_prob=nan, fair_market_prob=0.5, is_core_market=True
+    )
+    assert not ok_r8
+    assert "R8_NON_FINITE_INPUT" in reason_r8
+
+
+def test_normalize_player_name_accents_and_spaced_initials() -> None:
+    assert normalize_player_name("A. J. Brown") == "aj brown"
+    assert normalize_player_name("A.J. Brown") == "aj brown"
+    assert normalize_player_name("\u00c9ric S\u00e1enz Jr.") == "eric saenz"
+
+
+def test_weather_integrity_aliases_missing_home_false_dome_and_espn_fallback() -> None:
+    for abbr in ("JAC", "LVR", "OAK"):
+        assert abbr in CANONICAL_NFL_STADIUM_ROOFS
+        assert abbr in CANONICAL_NFL_STADIUM_COORDS
+
+    errs = check_weather_integrity(
+        [
+            {"matchup": "Missing Home", "is_dome": False, "temp_f": 45.0, "wind_mph": 8.0},
+            {
+                "homeTeam": "BUF",
+                "is_dome": True,
+                "source": "espn_live_fallback",
+                "temp_f": 52.0,
+                "wind_mph": 6.0,
+            },
+            {"home": "LVR", "is_dome": True, "source": "open_meteo", "temp_f": 70.0},
+        ]
+    )
+    assert any("R2_MISSING_HOME_TEAM" in e for e in errs)
+    assert any("R2_ROOF_MISMATCH" in e for e in errs)
+    assert any("R2_WEATHER_FALLBACK" in e for e in errs)
+    assert not any("LVR" in e for e in errs)
+
+
+def test_r3_role_floor_cap_requires_25_pct_snap_and_r4_matches_more_higher_yes() -> None:
+    assert (
+        compute_realistic_player_share_weight(
+            recent_stat_avg=0.0, season_stat_avg=0.0, snap_pct=15.0, role_floor_cap=5.0
+        )
+        < 2.0
+    )
+    assert (
+        compute_realistic_player_share_weight(
+            recent_stat_avg=0.0, season_stat_avg=0.0, snap_pct=30.0, role_floor_cap=5.0
+        )
+        == 5.0
+    )
+    for side in ("OVER 12.5", "MORE 4.5", "HIGHER", "YES"):
+        ok, reason = check_prop_snap_floor(pos="WR", side=side, snap_pct=18.0)
+        assert not ok
+        assert "R4_LOW_SNAP_WR_OVER" in reason
+
+
+def test_scanner_aliases_shin_devig_pinnacle_parser_and_period_exotic_filters() -> None:
+    assert canonical_stat("Pts & Rebs & Asts") == "pra"
+    assert canonical_stat("Ints Thrown") == "interceptions"
+    assert canonical_stat("3-Pointers Made") == "threes"
+    assert canonical_stat("Passing + Rushing Yards") == "pass_rush_yds"  # nosec B105
+
+    p_o, p_u = devig_two_sided(-120, -102)
+    assert math.isclose(p_o + p_u, 1.0, abs_tol=1e-3)
+    assert p_o > p_u
+
+    assert _parse_pinnacle_description("Patrick Mahomes (KC) (Passing Yards)") == (
+        "Patrick Mahomes",
+        "Passing Yards",
+    )
+
+    now = datetime(2026, 12, 6, 18, 0, 0, tzinfo=UTC)
+    matchups = [
+        {
+            "id": 1,
+            "type": "special",
+            "special": {
+                "category": "Player Props",
+                "description": "Patrick Mahomes Total 1st Quarter Passing Yards",
+            },
+            "units": "Passing Yards",
+            "startTime": "2026-12-07T01:20:00Z",
+            "participants": [{"id": 11, "name": "Over"}, {"id": 12, "name": "Under"}],
+        },
+        {
+            "id": 2,
+            "type": "special",
+            "special": {
+                "category": "Player Props",
+                "description": "Josh Allen (BUF) (Passing Touchdowns)",
+            },
+            "units": "Passing Touchdowns",
+            "startTime": "2026-12-07T01:20:00Z",
+            "participants": [{"id": 21, "name": "Over"}, {"id": 22, "name": "Under"}],
+        },
+    ]
+    markets = [
+        {
+            "matchupId": 1,
+            "type": "total",
+            "isAlternate": False,
+            "period": 0,
+            "prices": [
+                {"participantId": 11, "points": 60.5, "price": -110},
+                {"participantId": 12, "points": 60.5, "price": -110},
+            ],
+        },
+        {
+            "matchupId": 2,
+            "type": "total",
+            "isAlternate": False,
+            "period": 1,
+            "prices": [
+                {"participantId": 21, "points": 0.5, "price": -120},
+                {"participantId": 22, "points": 0.5, "price": -110},
+            ],
+        },
+        {
+            "matchupId": 2,
+            "type": "total",
+            "isAlternate": False,
+            "period": 0,
+            "prices": [
+                {"participantId": 21, "points": 1.5, "price": -115},
+                {"participantId": 22, "points": 1.5, "price": -115},
+            ],
+        },
+    ]
+    parsed = parse_pinnacle_arcadia_specials(matchups, markets, upcoming_only=True, now_utc=now)
+    assert len(parsed) == 1
+    assert parsed[0]["player"] == "Josh Allen"
+    assert parsed[0]["stat"] == "pass_tds"  # nosec B105
+    assert parsed[0]["line"] == 1.5
+
+
+def test_scanner_underdog_filter_poisson_discrete_gap_and_both_side_scan(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    payload = {
+        "appearances": [
+            {"id": "a1", "player_id": "p1", "match_id": "g_future"},
+            {"id": "a2", "player_id": "p1", "match_id": "g_past"},
+            {"id": "a3", "player_id": "p1", "match_id": "g_future"},
+        ],
+        "players": [{"id": "p1", "sport_id": "NFL", "first_name": "Josh", "last_name": "Allen"}],
+        "games": [
+            {
+                "id": "g_future",
+                "abbreviated_title": "BUF @ LA",
+                "scheduled_at": "2026-12-07T01:20:00Z",
+            },
+            {
+                "id": "g_past",
+                "abbreviated_title": "BUF @ LA",
+                "scheduled_at": "2026-12-06T17:00:00Z",
+            },
+        ],
+        "over_under_lines": [
+            {
+                "status": "active",
+                "stat_value": 1.0,
+                "over_under": {"appearance_stat": {"appearance_id": "a1", "stat": "passing_tds"}},
+                "options": [
+                    {"choice": "higher", "payout_multiplier": 1.0},
+                    {"choice": "lower", "payout_multiplier": 1.0},
+                ],
+            },
+            {
+                "status": "active",
+                "stat_value": 55.5,
+                "over_under": {
+                    "appearance_stat": {"appearance_id": "a3", "stat": "1q_passing_yards"}
+                },
+                "options": [
+                    {"choice": "higher", "payout_multiplier": 1.0},
+                    {"choice": "lower", "payout_multiplier": 1.0},
+                ],
+            },
+            {
+                "status": "active",
+                "stat_value": 245.5,
+                "over_under": {
+                    "appearance_stat": {"appearance_id": "a2", "stat": "passing_yards"}
+                },
+                "options": [
+                    {"choice": "higher", "payout_multiplier": 1.0},
+                    {"choice": "lower", "payout_multiplier": 1.0},
+                ],
+            },
+        ],
+    }
+
+    class _Resp:
+        status_code = 200
+
+        def json(self) -> dict[str, object]:
+            return payload
+
+    monkeypatch.setattr(httpx, "get", lambda *args, **kwargs: _Resp())
+    now = datetime(2026, 12, 6, 18, 0, 0, tzinfo=UTC)
+    status, lines = fetch_underdog_v2_lines("NFL", upcoming_only=True, now_utc=now)
+    assert status == "OK"
+    assert len(lines) == 1
+    assert lines[0]["stat"] == "pass_tds"  # nosec B105
+
+    p_discrete = estimate_calibrated_line_gap_prob(
+        p_ref_side=0.58, ref_line=0.5, app_line=1.0, side="LOWER", stat_key="interceptions"
+    )
+    assert 0.05 <= p_discrete <= 0.72
+    assert p_discrete < 0.70
+
+    edges = match_sharp_edges(
+        [
+            {
+                "player": "Josh Allen",
+                "player_norm": "josh allen",
+                "stat": "pass_tds",  # nosec B105
+                "line": 2.0,
+                "is_flat_1x": True,
+                "matchup": "BUF @ LA",
+            }
+        ],
+        [
+            {
+                "player": "Josh Allen",
+                "player_norm": "josh allen",
+                "stat": "pass_tds",  # nosec B105
+                "line": 1.5,
+                "over_odds": 115,
+                "under_odds": -145,
+                "p_fair_over": 0.44,
+                "p_fair_under": 0.56,
+            }
+        ],
+        min_leg_prob=0.545,
+    )
+    assert len(edges) == 1
+    assert edges[0]["side"] == "LOWER"
+    assert edges[0]["calibrated_p_est"] >= 0.545
+
+    monkeypatch.setattr(
+        scanner_mod, "fetch_underdog_v2_lines", lambda *a, **k: ("OK", list(lines))
+    )
+    monkeypatch.setattr(
+        scanner_mod,
+        "fetch_pinnacle_arcadia_props",
+        lambda *a, **k: (
+            "OK",
+            [
+                {
+                    "player": "Josh Allen",
+                    "player_norm": "josh allen",
+                    "stat": "pass_tds",  # nosec B105
+                    "line": 1.5,
+                    "over_odds": -145,
+                    "under_odds": 115,
+                    "p_fair_over": 0.58,
+                    "p_fair_under": 0.42,
+                }
+            ],
+        ),
+    )
+    strict_res = run_scan(sport="nfl", min_leg_prob=0.90)
+    assert strict_res["sports"]["NFL"]["matched_edges_count"] == 0
+
+
+def test_poisson_zero_gap_symmetry_unequal_r5_carries_and_nan_weather_penalty() -> None:
+    p_even = estimate_calibrated_line_gap_prob(
+        p_ref_side=0.50,
+        ref_line=5.0,
+        app_line=5.0,
+        side="OVER",
+        stat_key="receptions",
+    )
+    assert math.isclose(p_even, 0.50, abs_tol=1e-4)
+
+    p_better = estimate_calibrated_line_gap_prob(
+        p_ref_side=0.50,
+        ref_line=5.0,
+        app_line=4.5,
+        side="OVER",
+        stat_key="receptions",
+    )
+    assert p_better > 0.52
+
+    r5_unequal = detect_backfield_committee(
+        [
+            {"name": "Starter RB1", "carries_l2": [4.0, 20.0], "is_depth_rb1": True},
+            {"name": "Late Backup", "carries_l2": [8.0], "is_depth_rb1": False},
+        ]
+    )
+    assert r5_unequal["is_committee"] is False
+
+    r5_week_map = detect_backfield_committee(
+        [
+            {"name": "Starter RB1", "carries_l2": {11: 4.0, 12: 20.0}, "is_depth_rb1": True},
+            {"name": "Late Backup", "carries_l2": {11: 0.0, 12: 8.0}, "is_depth_rb1": False},
+        ]
+    )
+    assert r5_week_map["is_committee"] is False
+
+    pen = compute_weather_log_odds_penalty(
+        {"is_dome": False, "wind_mph": float("nan"), "precip_pct": float("inf"), "snow_in": "bad"}
+    )
+    assert pen == 0.0

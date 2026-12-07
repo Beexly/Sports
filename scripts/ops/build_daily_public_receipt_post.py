@@ -42,16 +42,27 @@ _VOIDED_LEGACY_RE = re.compile(
     re.IGNORECASE,
 )
 
+_WX_UNIT_LA = r"(?!\s*(?:mph|km/h|kts|in\b|inches\b|mm\b|cm\b|f\b|c\b|deg\b))"
+
 _PAYWALL_LEAK_RE = re.compile(
-    r"\b(?:over|under)\s+\d+(?:\.\d+)?\b"
-    r"|\bml\s*[+-]\d{3}\b"
-    r"|\block\s+of\s+the\s+(?:day|week)\b"
-    r"|\bguaranteed\b"
-    r"|\bfree\s+pick\b",
+    rf"\b(?:over|under)\s+\d+(?:\.\d+)?\b{_WX_UNIT_LA}"
+    r"|\bml\s*[+-]\d{1,4}\b"
+    rf"|(?:(?<!\w)|(?<=[A-Za-z]))[+-]\d{{1,4}}(?:\.\d+)?\b{_WX_UNIT_LA}"
+    rf"|\b\d{{1,3}}\.5\b{_WX_UNIT_LA}"
+    rf"|\bo/u\s*\d+(?:\.\d+)?\b{_WX_UNIT_LA}"
+    rf"|\b[ou]\s*\d{{1,3}}(?:\.\d+)?\b{_WX_UNIT_LA}"
+    r"|\b(?:higher|lower|more|less)\b(?:\s+\w+){0,3}\s+\d+(?:\.\d+)?\b"
+    r"|\b\d+(?:\.\d+)?(?:\s+\w+){0,3}\s+(?:higher|lower|more|less)\b"
+    r"|\b(?:hammer|tail|fade|free\s+pick|lock(?:ed|s)?|guaranteed|"
+    r"sharp\s+money|smart\s+money|ai[- ]picks?)\b"
+    r"|(?<!\w)[+-]?\d+(?:\.\d+)?\s*u(?:nits?)?\b"
+    r"|(?<![\d-])\b\d{1,3}-\d{1,3}(?:-\d{1,2})?\b"
+    r"(?!(?:-\d|\s*(?:mph|km/h|kts|in\b|inches\b|mm\b|cm\b|f\b|c\b|deg\b)))",
     re.IGNORECASE,
 )
 
 _CONFIDENCE_PCT_RE = re.compile(r"\bconfidence[:\s]+\d{1,3}%", re.IGNORECASE)
+_ANY_PCT_RE = re.compile(r"\d+(?:\.\d+)?%")
 
 
 def lint_public_post_text(text: str) -> list[str]:
@@ -71,6 +82,8 @@ def lint_public_post_text(text: str) -> list[str]:
         violations.append("PAYWALL_PICK_OR_HYPE_LEAK")
     if _CONFIDENCE_PCT_RE.search(text):
         violations.append("CONFIDENCE_AS_PERCENTAGE_BANNED")
+    if _ANY_PCT_RE.search(text):
+        violations.append("PERCENTAGE_BANNED")
     return violations
 
 
@@ -144,7 +157,7 @@ def build_daily_receipt_draft(
     else:
         post_2 = (
             f"Live market tool pulse: {scanner_line} Updated injury inactives and "
-            f"stadium weather environments run before every kickoff lock."
+            f"stadium weather environments run before every kickoff."
         )
 
     post_3 = (

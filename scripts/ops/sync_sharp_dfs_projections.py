@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import math
 import os
 import sys
 from collections.abc import Mapping, Sequence
@@ -45,13 +46,16 @@ from live_sharp_pickem_scanner import (  # noqa: E402
 DEFAULT_POOL_PATH = _REPO_ROOT / "apps" / "web" / "lib" / "fantasy" / "active-dk-nfl-pool.json"
 
 _STAT_STD_DEVS: dict[str, float] = {
-    "pass_yds": 62.0,
-    "pass_tds": 0.95,
+    "pass_yds": 62.0,  # nosec B105
+    "pass_tds": 0.95,  # nosec B105
+    "pass_rush_yds": 66.0,  # nosec B105
     "interceptions": 0.72,
     "rush_yds": 24.0,
     "rec_yds": 24.0,
     "receptions": 1.8,
     "rush_rec_yds": 29.0,
+    "kicking_pts": 2.9,
+    "fg_made": 0.85,
 }
 
 _INACTIVE_STATUSES = {"OUT", "INJURED RESERVE", "INACTIVE", "SUSPENDED", "PUP", "NFI", "O", "IR"}
@@ -88,6 +92,21 @@ def _milestone_bonus_prob(mean_val: float, threshold: float, std_dev: float) -> 
     return max(0.0, min(1.0, 1.0 - _norm_cdf(z)))
 
 
+def _has_required_core_props(pos_u: str, stats: Mapping[str, float]) -> bool:
+    """Return True only when stats contain the primary volume prop for `pos_u`."""
+    pos = str(pos_u or "").strip().upper()
+    keys = {str(k) for k, v in stats.items() if v is not None and float(v) > 0.0}
+    if pos == "QB":
+        return "pass_yds" in keys or "pass_rush_yds" in keys  # nosec B105
+    if pos == "RB":
+        return "rush_yds" in keys or "rush_rec_yds" in keys
+    if pos in ("WR", "TE"):
+        return "rec_yds" in keys or "rush_rec_yds" in keys
+    if pos == "K":
+        return bool(keys & {"kicking_points", "kicking_pts", "fg_made", "field_goals"})
+    return bool(keys)
+
+
 def compute_dk_ppr_from_sharp_props(
     pos: str,
     stats: Mapping[str, float],
@@ -96,27 +115,65 @@ def compute_dk_ppr_from_sharp_props(
 ) -> dict[str, Any]:
     """Compute DraftKings Classic NFL PPR expectation from sharp prop expectations."""
     pos_u = str(pos or "").strip().upper()
-    pass_yds = max(0.0, float(stats.get("pass_yds", 0.0)))
-    pass_tds = max(0.0, float(stats.get("pass_tds", 0.0)))
+    matched_keys = [k for k in stats if k != "anytime_td" or stats[k] > 0]
+
+    if pos_u == "K":
+        k_pts = max(
+            0.0,
+            float(stats.get("kicking_points", stats.get("kicking_pts", 0.0))),
+        )
+        fg_m = max(
+            0.0,
+            float(stats.get("fg_made", stats.get("field_goals", 0.0))),
+        )
+        pat_m = max(0.0, float(stats.get("pat", stats.get("extra_points_made", 0.0))))
+        if k_pts > 0.0:
+            total_proj = round(k_pts * 1.08, 2)
+        elif fg_m > 0.0:
+            pat_est = (
+                pat_m
+                if pat_m > 0.0
+                else max(1.0, ((implied_pts or 21.0) - fg_m * 3.0) / 7.0)
+            )
+            total_proj = round(fg_m * 3.45 + pat_est, 2)
+        else:
+            total_proj = 0.0
+        return {
+            "sharp_proj": total_proj,
+            "bonus_pts": 0.0,
+            "matched_stats": sorted(set(matched_keys)),
+            "coverage_ratio": round(min(1.0, float(len(matched_keys))), 2),
+        }
+
+    pass_yds = max(0.0, float(stats.get("pass_yds", 0.0)))  # nosec B105
+    pass_tds = max(0.0, float(stats.get("pass_tds", 0.0)))  # nosec B105
+    pass_rush_yds = max(0.0, float(stats.get("pass_rush_yds", 0.0)))  # nosec B105
     ints = max(0.0, float(stats.get("interceptions", 0.0)))
     rush_yds = max(0.0, float(stats.get("rush_yds", 0.0)))
     rec_yds = max(0.0, float(stats.get("rec_yds", 0.0)))
     receptions = max(0.0, float(stats.get("receptions", 0.0)))
     rush_rec_yds = max(0.0, float(stats.get("rush_rec_yds", 0.0)))
 
-    matched_keys = [k for k in stats if k != "anytime_td" or stats[k] > 0]
-    if rush_rec_yds > 0.0 and rush_yds == 0.0 and rec_yds == 0.0:
-        if pos_u == "RB":
-            rush_yds = 0.72 * rush_rec_yds
-            rec_yds = 0.28 * rush_rec_yds
-        else:
-            rec_yds = rush_rec_yds
+    if pos_u == "QB" and pass_yds == 0.0 and pass_rush_yds > 0.0:
+        pass_yds = max(0.0, pass_rush_yds - rush_yds)
+
+    if rush_rec_yds > 0.0:
+        if rush_yds == 0.0 and rec_yds == 0.0:
+            if pos_u == "RB":
+                rush_yds = 0.72 * rush_rec_yds
+                rec_yds = 0.28 * rush_rec_yds
+            else:
+                rec_yds = rush_rec_yds
+        elif rush_yds == 0.0 and rec_yds > 0.0:
+            rush_yds = max(0.0, rush_rec_yds - rec_yds)
+        elif rec_yds == 0.0 and rush_yds > 0.0:
+            rec_yds = max(0.0, rush_rec_yds - rush_yds)
 
     if rec_yds > 0.0 and receptions == 0.0 and pos_u in ("WR", "TE", "RB"):
         ypr = 12.2 if pos_u == "WR" else (10.5 if pos_u == "TE" else 8.0)
         receptions = rec_yds / ypr
 
-    if pass_yds > 0.0 and "pass_tds" not in stats:
+    if pass_yds > 0.0 and "pass_tds" not in stats:  # nosec B105
         team_scale = max(0.75, min(1.30, (implied_pts or 22.0) / 22.0))
         pass_tds = round((pass_yds / 160.0) * team_scale, 3)
 
@@ -135,7 +192,7 @@ def compute_dk_ppr_from_sharp_props(
         td_expected = round(min(1.15, total_scrim * rate * team_scale), 3)
 
     p300_pass = (
-        _milestone_bonus_prob(pass_yds, 299.5, _STAT_STD_DEVS["pass_yds"])
+        _milestone_bonus_prob(pass_yds, 299.5, _STAT_STD_DEVS["pass_yds"])  # nosec B105
         if pass_yds > 0
         else 0.0
     )
@@ -264,7 +321,7 @@ def _build_player_stat_index(
             continue
         if stat_k == "anytime_td":
             val = (
-                float(p_over)
+                -math.log(max(0.05, 1.0 - min(0.85, float(p_over))))
                 if float(line) <= 0.6
                 else devigged_expected_stat(float(line), float(p_over), 0.75)
             )
@@ -305,10 +362,15 @@ def sync_pool_projections(
     weather_by_home_team: Mapping[str, Mapping[str, float]] | None = None,
     *,
     slate_id: int | None = None,
+    include_started: bool = False,
+    now_utc: datetime | None = None,
 ) -> dict[str, Any]:
     """Compare and anchor DK DFS pool projections without mutating the input document."""
     games_by_home: dict[str, Mapping[str, Any]] = {}
     games_by_away: dict[str, Mapping[str, Any]] = {}
+    started_teams: set[str] = set()
+    ref_now = now_utc or datetime.now(UTC)
+
     for gm in pool_doc.get("games") or []:
         if not isinstance(gm, Mapping):
             continue
@@ -318,6 +380,21 @@ def sync_pool_projections(
             games_by_home[hm] = gm
         if aw:
             games_by_away[aw] = gm
+        kickoff_raw = str(
+            gm.get("kickoffUtc") or gm.get("kickoff_utc") or gm.get("scheduled_at") or ""
+        ).strip()
+        if not include_started and kickoff_raw:
+            try:
+                dt_k = datetime.fromisoformat(kickoff_raw.replace("Z", "+00:00"))
+                if dt_k.tzinfo is None:
+                    dt_k = dt_k.replace(tzinfo=UTC)
+                if dt_k <= ref_now:
+                    if hm:
+                        started_teams.add(hm)
+                    if aw:
+                        started_teams.add(aw)
+            except ValueError:
+                pass
 
     stat_index, src_index = _build_player_stat_index(sharp_props, ud_lines)
     norm_inactives = {normalize_player_name(n) for n in inactive_names if str(n).strip()}
@@ -330,6 +407,8 @@ def sync_pool_projections(
         "underdog_fallback": 0,
         "dst_dual": 0,
         "pool_only": 0,
+        "partial_props_kept_pool": 0,
+        "locked_or_bye": 0,
         "inactive_zeroed": 0,
         "divergences_5plus": 0,
     }
@@ -348,7 +427,12 @@ def sync_pool_projections(
         team_u = normalize_team_abbr(pl.get("team"))
         pool_proj = round(float(pl.get("proj") or 0.0), 2)
         status_u = str(pl.get("status") or "").strip().upper()
-        is_out = status_u in _INACTIVE_STATUSES or pnorm in norm_inactives
+        is_locked_or_bye = status_u in {"BYE", "TNF"} or (
+            not include_started and team_u in started_teams
+        )
+        is_out = (not is_locked_or_bye) and (
+            status_u in _INACTIVE_STATUSES or pnorm in norm_inactives
+        )
 
         entry: dict[str, Any] = {
             "name": name,
@@ -360,7 +444,18 @@ def sync_pool_projections(
             "inactive_flag": is_out,
         }
 
-        if is_out:
+        if is_locked_or_bye:
+            counts["locked_or_bye"] += 1
+            entry.update(
+                {
+                    "sharp_proj": pool_proj,
+                    "sharp_source": "locked_or_bye",
+                    "delta_pts": 0.0,
+                    "divergence_flag": False,
+                    "matched_stats": [],
+                }
+            )
+        elif is_out:
             counts["inactive_zeroed"] += 1
             entry.update(
                 {
@@ -379,8 +474,11 @@ def sync_pool_projections(
             raw_spread = float(gm.get("spread") or 0.0)
             team_spread = raw_spread if is_home else -raw_spread
             gm_opp_pts = gm.get("awayImpliedPts") if is_home else gm.get("homeImpliedPts")
-            opp_pts = float(pl.get("oppImpliedPts") or gm_opp_pts or 20.0)
-            indoor = bool(gm.get("isIndoor")) if "isIndoor" in gm else is_indoor_venue(
+            raw_opp_pts = pl.get("oppImpliedPts")
+            if raw_opp_pts is None:
+                raw_opp_pts = gm_opp_pts
+            opp_pts = float(raw_opp_pts) if raw_opp_pts is not None else 20.0
+            indoor = bool(gm.get("isIndoor")) or is_indoor_venue(
                 home_u or team_u, CANONICAL_NFL_STADIUM_ROOFS.get(home_u or team_u)
             )
             wx = wx_lookup.get(home_u or team_u, {})
@@ -404,23 +502,36 @@ def sync_pool_projections(
                 }
             )
         elif pnorm in stat_index:
-            src = src_index[pnorm]
-            counts[src] += 1
-            res = compute_dk_ppr_from_sharp_props(
-                pos_u, stat_index[pnorm], implied_pts=float(pl.get("impliedPts") or 21.5)
-            )
-            delta = round(float(res["sharp_proj"]) - pool_proj, 2)
-            entry.update(
-                {
-                    "sharp_proj": res["sharp_proj"],
-                    "bonus_pts": res["bonus_pts"],
-                    "coverage_ratio": res["coverage_ratio"],
-                    "sharp_source": src,
-                    "delta_pts": delta,
-                    "divergence_flag": abs(delta) >= 5.0,
-                    "matched_stats": res["matched_stats"],
-                }
-            )
+            pstats = stat_index[pnorm]
+            if not _has_required_core_props(pos_u, pstats):
+                counts["partial_props_kept_pool"] += 1
+                entry.update(
+                    {
+                        "sharp_proj": pool_proj,
+                        "sharp_source": "partial_props_kept_pool",
+                        "delta_pts": 0.0,
+                        "divergence_flag": False,
+                        "matched_stats": sorted(pstats.keys()),
+                    }
+                )
+            else:
+                src = src_index[pnorm]
+                counts[src] += 1
+                res = compute_dk_ppr_from_sharp_props(
+                    pos_u, pstats, implied_pts=float(pl.get("impliedPts") or 21.5)
+                )
+                delta = round(float(res["sharp_proj"]) - pool_proj, 2)
+                entry.update(
+                    {
+                        "sharp_proj": res["sharp_proj"],
+                        "bonus_pts": res["bonus_pts"],
+                        "coverage_ratio": res["coverage_ratio"],
+                        "sharp_source": src,
+                        "delta_pts": delta,
+                        "divergence_flag": abs(delta) >= 5.0,
+                        "matched_stats": res["matched_stats"],
+                    }
+                )
         else:
             counts["pool_only"] += 1
             entry.update(
@@ -453,15 +564,41 @@ def _apply_sync_to_pool_doc(
 ) -> dict[str, Any]:
     out_doc = copy.deepcopy(dict(pool_doc))
     by_key = {(r["name"], r["team"]): r for r in sync_report.get("players") or []}
+    quantile_keys = ("floor", "median", "p85", "p95", "ceiling")
     for pl in out_doc.get("players") or []:
-        match = by_key.get((str(pl.get("name") or "").strip(), normalize_team_abbr(pl.get("team"))))
+        match = by_key.get(
+            (str(pl.get("name") or "").strip(), normalize_team_abbr(pl.get("team")))
+        )
         if not match:
             continue
+        salary_val = float(pl.get("salary") or 0.0)
+        raw_sharp = match.get("sharp_proj")
+        if (
+            not match.get("inactive_flag")
+            and salary_val >= 5500.0
+            and raw_sharp is not None
+            and str(raw_sharp).strip() != ""
+            and float(raw_sharp) < 3.0
+        ):
+            raise RuntimeError(
+                f"Guardrail triggered: active player {pl.get('name')} "
+                f"(salary={salary_val:.0f}) sharp_proj={raw_sharp} < 3.0"
+            )
+
+        old_proj = float(pl.get("proj") or 0.0)
         pl["poolProj"] = pl.get("proj")
-        pl["proj"] = match["sharp_proj"]
+        new_proj = float(match["sharp_proj"])
+        pl["proj"] = new_proj
         pl["sharpSource"] = match["sharp_source"]
         if match.get("inactive_flag"):
             pl["status"] = "O"
+            for qk in quantile_keys:
+                pl[qk] = 0.0
+        elif old_proj > 0.1:
+            scale = new_proj / old_proj
+            for qk in quantile_keys:
+                if pl.get(qk) is not None:
+                    pl[qk] = round(max(0.0, float(pl[qk]) * scale), 2)
         if "dst_vegas_pure" in match:
             pl["dstVegasPure"] = match["dst_vegas_pure"]
             pl["dstWxAdj"] = match["dst_wx_adj"]
@@ -475,10 +612,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--pool", type=Path, default=DEFAULT_POOL_PATH)
     parser.add_argument("--out", type=Path, default=None, help="Optional JSON report path.")
-    parser.add_argument(
+    mode_group = parser.add_mutually_exclusive_group()
+    mode_group.add_argument(
         "--dry-run", action="store_true", default=True, help="Default safe mode."
     )
-    parser.add_argument(
+    mode_group.add_argument(
         "--write-pool", action="store_true", help="Write sharp projections back to --pool."
     )
     parser.add_argument(
@@ -495,13 +633,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     pin_status, pin_props = fetch_pinnacle_arcadia_props(
         "NFL", timeout=args.timeout, upcoming_only=not args.include_started
     )
-    ud_status, ud_lines = fetch_underdog_v2_lines("NFL", timeout=args.timeout)
+    ud_status, ud_lines = fetch_underdog_v2_lines(
+        "NFL", timeout=args.timeout, upcoming_only=not args.include_started
+    )
     if args.no_espn:
         espn_status, inactives = "SKIPPED", set()
     else:
         espn_status, inactives = fetch_espn_live_inactives(timeout=args.timeout)
 
-    report = sync_pool_projections(pool_doc, pin_props, ud_lines, inactives, slate_id=args.slate_id)
+    report = sync_pool_projections(
+        pool_doc,
+        pin_props,
+        ud_lines,
+        inactives,
+        slate_id=args.slate_id,
+        include_started=args.include_started,
+    )
     report["feeds"] = {
         "pinnacle_status": pin_status,
         "pinnacle_props": len(pin_props),
@@ -526,11 +673,15 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.out is not None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        out_tmp = args.out.with_suffix(args.out.suffix + ".tmp")
+        out_tmp.write_text(json.dumps(report, indent=2), encoding="utf-8")
+        os.replace(out_tmp, args.out)
 
     if args.write_pool:
         updated = _apply_sync_to_pool_doc(pool_doc, report)
-        args.pool.write_text(json.dumps(updated, indent=2), encoding="utf-8")
+        pool_tmp = args.pool.with_suffix(args.pool.suffix + ".tmp")
+        pool_tmp.write_text(json.dumps(updated, indent=2), encoding="utf-8")
+        os.replace(pool_tmp, args.pool)
 
     return 0
 

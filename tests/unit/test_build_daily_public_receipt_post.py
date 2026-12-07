@@ -98,6 +98,80 @@ def test_lint_rejects_oversized_post() -> None:
 
     with pytest.raises(ValueError):
         build_daily_receipt_draft(
-            {"week": 13, "counts": {"evaluated": 1, "publish": 0, "abstain": 0, "pass": 1}},
+            {
+                "week": 13,
+                "counts": {"evaluated": 1, "publish": 0, "abstain": 0, "pass": 1},  # nosec B105
+            },
             weather_notes=["a" * 300],
         )
+
+
+def test_lint_blocks_spreads_odds_halves_directions_hype_units_records_and_pct() -> None:
+    leaks = (
+        "Bills -3.5 looks good",
+        "Lions +7.5 spot",
+        "Price is -110 right now",
+        "Dog at +145 value",
+        "Total sitting at 46.5 today",
+        "Line o/u 44.5 is soft",
+        "Bet o46.5 early",
+        "Play u218 tonight",
+        "Higher than 245 yards",
+        "Less 4.5 catches",
+        "Hammer this board now",
+        "Tail our slate card",
+        "Fade public side",
+        "Already locked in",
+        "Following sharp money",
+        "Tracking smart money",
+        "Top AI picks today",
+        "Up +2.5u on TNF",
+        "Risk 3 units here",
+        "Hot 11-4 run",
+        "Run of 9-2-1 lately",
+    )
+    for txt in leaks:
+        assert "PAYWALL_PICK_OR_HYPE_LEAK" in lint_public_post_text(txt), txt
+
+    assert "PERCENTAGE_BANNED" in lint_public_post_text("58.2% win rate")
+    clean_date = "Slate log for 2026-12-06 covers five pregame checks cleanly."
+    assert lint_public_post_text(clean_date) == []
+
+
+def test_draft_post_two_uses_before_every_kickoff_without_lock_word() -> None:
+    slate = {
+        "week": 13,
+        "counts": {
+            "evaluated": 10,
+            "publish": 0,
+            "abstain": 2,
+            "pass": 8,  # nosec B105
+            "total_markets_scanned": 500,
+        },
+    }
+    draft = build_daily_receipt_draft(slate)
+    post_two = draft["posts"][1]["text"]
+    assert "before every kickoff." in post_two
+    assert "lock" not in post_two.lower()
+
+
+def test_lint_blocks_short_ou_whole_spreads_and_permits_decimal_range_weather() -> None:
+    for bad in ("o5.5 catches today", "Bills -3 looks crisp", "KC O 45 total"):
+        assert "PAYWALL_PICK_OR_HYPE_LEAK" in lint_public_post_text(bad), bad
+
+    draft = build_daily_receipt_draft(
+        {
+            "week": 13,
+            "counts": {
+                "evaluated": 12,
+                "publish": 0,
+                "abstain": 2,
+                "pass": 10,  # nosec B105
+                "total_markets_scanned": 1200,
+            },
+        },
+        weather_notes=["20.5 mph winds at BUF", "20-25 mph gusts at PIT"],
+    )
+    assert draft["lint_passed"] is True
+    assert "20.5 mph" in draft["posts"][1]["text"]
+    assert "20-25 mph" in draft["posts"][1]["text"]

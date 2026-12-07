@@ -726,6 +726,8 @@
   .overhead-quick-links { width: 100%; }
   .overhead-quick-links > * { width: 100%; justify-content: center; }
   .world-preview-links > * { width: 100%; justify-content: center; }
+  .plate-actions > * { width: 100%; justify-content: center; }
+  .world-controls { flex-wrap: wrap; gap: 6px; }
 }
 
 /* Reduced motion / static view: natural page flow, zero inner scrollbar, zero bottom HUD clutter. */
@@ -878,9 +880,16 @@
   margin-top: 14px;
   flex-wrap: wrap;
 }
+.email-capture-label {
+  flex-basis: 100%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #EDE8E0;
+}
 .email-capture-input {
   flex: 1;
   min-width: 220px;
+  min-height: 48px;
   padding: 10px 14px;
   background: #08090C;
   border: 1px solid rgba(237, 232, 224, 0.3);
@@ -889,9 +898,13 @@
 }
 .email-capture-input:focus {
   border-color: #FF4D2E;
-  outline: none;
+}
+.email-capture-input:focus-visible {
+  outline: 2px solid #FF4D2E;
+  outline-offset: 2px;
 }
 .email-capture-btn {
+  min-height: 48px;
   padding: 10px 18px;
   background: #FF4D2E;
   color: #08090C;

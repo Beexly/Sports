@@ -8,17 +8,21 @@ import { FormulaPlaque } from "@/components/tools/formula-plaque";
 import { HonestyNote } from "@/components/tools/honesty-note";
 import { CalculatorUpgradeCta } from "@/components/tools/calculator-upgrade-cta";
 import { OfferEmailCaptureBar } from "@/components/conversion/offer-email-capture-bar";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 import { loadPublicWeek12Board } from "@/lib/slate/week12-public-board-loader";
+import { loadPublicWeek13Board } from "@/lib/slate/week13-public-board-loader";
 import { LineMovementClient } from "./line-movement-client";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Line Movement Calculator & Week 12 Book Consensus Lines",
-  description:
-    "Free line-movement calculator plus Week 12 NFL Book Consensus Lines and stadium weather watch. Pure arithmetic and public market context - no sharp/public split claims.",
-  alternates: { canonical: "/tools/line-movement" },
-};
+export function generateMetadata(): Metadata {
+  const activeSlate = getActiveSlateMeta();
+  return {
+    title: `Line Movement Calculator & ${activeSlate.slateLabel} Book Consensus Lines`,
+    description: `Free line-movement calculator plus ${activeSlate.slateLabel} NFL Book Consensus Lines and stadium weather watch. Pure arithmetic and public market context - no sharp/public split claims.`,
+    alternates: { canonical: "/tools/line-movement" },
+  };
+}
 
 function formatHomeSpread(homeTeam: string, spread: number | null): string {
   if (spread === null) return "N/A";
@@ -46,7 +50,13 @@ function formatKickoffEt(iso: string, fallbackWeekday: string): string {
 }
 
 export default function LineMovementPage(): JSX.Element {
+  const activeSlate = getActiveSlateMeta();
+  const week13Board = loadPublicWeek13Board();
   const week12Board = loadPublicWeek12Board();
+  const usingWeek13Board = activeSlate.week >= 13 && week13Board.games.length > 0;
+  const consensusBoard = usingWeek13Board ? week13Board : week12Board;
+  const isArchivedPreWeek13Fallback =
+    !usingWeek13Board && activeSlate.week >= 13 && week12Board.games.length > 0;
 
   return (
     <div className="flex min-h-screen w-full flex-col overflow-x-hidden bg-obsidian">
@@ -90,7 +100,7 @@ export default function LineMovementPage(): JSX.Element {
           </div>
         </section>
 
-        {/* Week 12 Sunday Book Consensus Lines & Stadium Weather Watch */}
+        {/* Active Slate Book Consensus Lines & Stadium Weather Watch */}
         <section
           aria-labelledby="week12-consensus-weather-heading"
           className="px-4 py-10 sm:px-6 lg:px-8"
@@ -105,13 +115,14 @@ export default function LineMovementPage(): JSX.Element {
                   id="week12-consensus-weather-heading"
                   className="mt-2 font-display text-2xl font-bold text-ion-white sm:text-3xl"
                 >
-                  Week 12 Sunday Book Consensus Lines &amp; Stadium Weather Watch
+                  {activeSlate.slateLabel} Book Consensus Lines &amp; Stadium Weather Watch
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-ion-1">
-                  Public multi-book consensus home spreads, totals, stadium roof settings, and
-                  forecast wind conditions across upcoming Week 12 Sunday and MNF matchups.
-                  Informational market context only - zero picks, zero win probabilities, and no
-                  betting-split claims.
+                  {usingWeek13Board
+                    ? `Public ${activeSlate.slateLabel} schedule, stadium roof settings, and forecast wind conditions across Sunday, SNF, and MNF matchups. Reference spreads and totals display N/A where static venue snapshots omit live odds -- open /ev or check your sportsbook for current prices. Zero picks, zero win probabilities, and no betting-split claims.`
+                    : isArchivedPreWeek13Fallback
+                      ? `Public multi-book consensus home spreads, totals, stadium roof settings, and forecast wind conditions (archived pre-Week 13 reference snapshot shown while ${activeSlate.slateLabel} odds refresh). Informational market context only - zero picks, zero win probabilities, and no betting-split claims.`
+                      : `Public multi-book consensus home spreads, totals, stadium roof settings, and forecast wind conditions across upcoming ${activeSlate.slateLabel} Sunday and MNF matchups. Informational market context only - zero picks, zero win probabilities, and no betting-split claims.`}
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 text-xs font-semibold">
@@ -119,7 +130,7 @@ export default function LineMovementPage(): JSX.Element {
                   href="/stats/injuries"
                   className="inline-flex min-h-[38px] items-center rounded-lg border border-mineral bg-eclipse px-3 py-1.5 text-ion-1 transition hover:border-orbital-cyan hover:text-ion-white"
                 >
-                  Week 12 Injury Report -&gt;
+                  {activeSlate.slateLabel} Injury Report -&gt;
                 </Link>
                 <Link
                   href="/ev"
@@ -130,14 +141,14 @@ export default function LineMovementPage(): JSX.Element {
               </div>
             </div>
 
-            {week12Board.games.length > 0 ? (
+            {consensusBoard.games.length > 0 ? (
               <div
                 data-testid="week12-book-consensus-table"
                 className="overflow-x-auto rounded-xl border border-mineral bg-eclipse/70"
               >
                 <table className="w-full min-w-[700px] text-left text-xs sm:text-sm">
                   <caption className="sr-only">
-                    Week 12 Sunday and Monday Night Book Consensus Lines and stadium weather watch
+                    {activeSlate.slateLabel} Sunday and Monday Night Book Consensus Lines and stadium weather watch
                   </caption>
                   <thead className="border-b border-mineral bg-carbon/80 font-mono text-[11px] uppercase tracking-[0.14em] text-ion-2">
                     <tr>
@@ -151,7 +162,7 @@ export default function LineMovementPage(): JSX.Element {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-mineral/70 text-ion-1">
-                    {week12Board.games.map((game) => {
+                    {consensusBoard.games.map((game) => {
                       const isIndoor = game.environment === "indoor_dome" || game.roof === "dome";
                       const wind = game.windMph ?? 0;
                       const isElevatedWind = !isIndoor && wind >= 12;
@@ -212,14 +223,18 @@ export default function LineMovementPage(): JSX.Element {
               </div>
             ) : (
               <p className="rounded-xl border border-mineral bg-eclipse/40 px-4 py-4 text-sm text-ion-1">
-                Week 12 Book Consensus Lines are refreshing. Enter any open and current prices in
+                {activeSlate.slateLabel} Book Consensus Lines are refreshing. Enter any open and current prices in
                 the calculator above to inspect implied probability shifts immediately.
               </p>
             )}
 
             <p className="text-xs text-ion-3">
-              Book Consensus Lines reflect multi-book reference pricing at snapshot time
-              {week12Board.generatedAtUtc ? ` (${week12Board.generatedAtUtc})` : ""}. Always verify
+              {usingWeek13Board
+                ? `${activeSlate.slateLabel} schedule and stadium weather snapshot`
+                : isArchivedPreWeek13Fallback
+                  ? "Archived pre-Week 13 reference board snapshot"
+                  : "Book Consensus Lines reflect multi-book reference pricing at snapshot time"}
+              {consensusBoard.generatedAtUtc ? ` (${consensusBoard.generatedAtUtc})` : ""}. Always verify
               live numbers directly at your sportsbook before placing a wager.
             </p>
 
