@@ -96,6 +96,7 @@ from intelligence.guardrails.empirical_football_reality_gate import (  # noqa: E
     CANONICAL_NFL_STADIUM_ROOFS,
     check_extreme_model_disagreement,
     check_prop_snap_floor,
+    check_t90m_inactive_and_heavy_juice_gate,
     compute_qb_swap_epa_haircut,
     compute_realistic_player_share_weight,
     compute_weather_log_odds_penalty,
@@ -1569,6 +1570,7 @@ def _evaluate_stage5_dk_360_game(
     dk_board: dict[str, Any],
     out_all_lower: set[str],
     now_utc: datetime,
+    player_status_by_name: Mapping[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """De-vig live DraftKings Nash 360 two-sided markets and run strict Class B + Reality Gates."""
     eff_wx = wx if wx is not None else {"is_dome": is_dome}
@@ -1587,6 +1589,7 @@ def _evaluate_stage5_dk_360_game(
     hm_prefixes = tuple(s.lower() for s in DK_TEAM_PREFIXES.get(home, (home,)))
 
     kickoff_dt = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
+    minutes_to_kickoff = (kickoff_dt - now_utc).total_seconds() / 60.0
     pregame_ok = kickoff_dt > (now_utc + timedelta(minutes=8))
 
     candidates: list[dict[str, Any]] = []
@@ -1821,6 +1824,20 @@ def _evaluate_stage5_dk_360_game(
             if fam in wx_block_fams:
                 passed = False
                 blocked_reason = f"R2_SEVERE_WEATHER_OVER_BLOCKED({severe_reason})"
+
+        if passed:
+            inj_stat = (
+                (player_status_by_name or {}).get(player_key, "") if player_key else ""
+            )
+            r10_ok, r10_reason = check_t90m_inactive_and_heavy_juice_gate(
+                minutes_to_kickoff=minutes_to_kickoff,
+                injury_status=inj_stat,
+                side=side_u,
+                american_odds=odds,
+            )
+            if not r10_ok:
+                passed = False
+                blocked_reason = r10_reason
 
         if passed:
             r8_ok, r8_reason = check_extreme_model_disagreement(

@@ -540,6 +540,69 @@ def check_extreme_model_disagreement(
     return True, ""
 
 
+HEAVY_JUICE_MAX_PRICE: int = -250
+UNCONFIRMED_INJURY_STATUSES: frozenset[str] = frozenset(
+    {"QUESTIONABLE", "DOUBTFUL", "GTD", "GAME_TIME_DECISION", "Q", "D"}
+)
+INACTIVE_BLOCKED_STATUSES: frozenset[str] = frozenset(
+    {"OUT", "O", "IR", "INACTIVE", "SUSPENDED", "BOOK_PULLED_LIKELY_OUT"}
+)
+
+
+def check_book_pulled_prop_canary(
+    *,
+    player_name: str,
+    side: str,
+    expected_starter_or_core: bool,
+    has_live_sharp_two_sided_prop: bool,
+) -> tuple[bool, str]:
+    """Gate R9 (NBA->NFL): block OVER props when sharp books pull a starter's primary prop."""
+    side_u = str(side or "").strip().upper()
+    if not (side_u.startswith(("OVER", "MORE", "HIGHER")) or side_u in ("O", "YES")):
+        return True, ""
+    if expected_starter_or_core and not has_live_sharp_two_sided_prop:
+        pname = normalize_player_name(player_name) or str(player_name or "unknown")
+        return False, f"R9_BOOK_PULLED_PROP_CANARY({pname}: missing sharp two-sided prop)"
+    return True, ""
+
+
+def check_t90m_inactive_and_heavy_juice_gate(
+    *,
+    minutes_to_kickoff: float | None,
+    injury_status: str | None,
+    side: str,
+    american_odds: int | float | None,
+    heavy_juice_floor: int = HEAVY_JUICE_MAX_PRICE,
+) -> tuple[bool, str]:
+    """Gate R10 (NBA->NFL): enforce -250 heavy-juice firewall and T-90m injury lock."""
+    if american_odds is not None:
+        ok_odds, odds_v = _finite_float(american_odds, 0.0)
+        if not ok_odds:
+            return False, "R10_NON_FINITE_ODDS(american_odds is non-finite)"
+        if odds_v <= float(heavy_juice_floor):
+            return (
+                False,
+                f"R10_HEAVY_JUICE_FIREWALL(odds={int(round(odds_v))} <= {heavy_juice_floor})",
+            )
+
+    status_u = str(injury_status or "").strip().upper()
+    if status_u in INACTIVE_BLOCKED_STATUSES:
+        return False, f"R10_INACTIVE_PLAYER_BLOCKED(status={status_u})"
+
+    side_u = str(side or "").strip().upper()
+    is_over = side_u.startswith(("OVER", "MORE", "HIGHER")) or side_u in ("O", "YES")
+    if is_over and minutes_to_kickoff is not None:
+        ok_mtk, mtk = _finite_float(minutes_to_kickoff, 999.0)
+        if not ok_mtk:
+            return False, "R10_NON_FINITE_INPUT(minutes_to_kickoff is non-finite)"
+        if mtk <= 90.0 and status_u in UNCONFIRMED_INJURY_STATUSES:
+            return (
+                False,
+                f"R10_UNCONFIRMED_T90M_INJURY_OVER(status={status_u}, mtk={mtk:.0f}m)",
+            )
+    return True, ""
+
+
 def run_empirical_football_reality_gate(
     *,
     max_parquet_week: int,
