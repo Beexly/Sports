@@ -124,3 +124,27 @@ def test_deploy_script_syntax_and_dry_run_pass():
     assert dry.returncode == 0, dry.stderr
     assert "[dry-run] gcloud run jobs deploy gse-ev-live-snapshot-publisher" in dry.stdout
     assert "[dry-run] gcloud scheduler jobs create http gse-weekly-self-dast" in dry.stdout
+    for neon_job in (
+        "gse-ev-live-snapshot-publisher",
+        "gse-nba-pinnacle-487-paper-loop",
+        "gse-nba-pinnacle-487-paper-loop-settle",
+        "gse-nfl-nba-hands-off-automation",
+        "gse-nba-daily-slate-refresh",
+    ):
+        line = next((row for row in dry.stdout.splitlines() if f"gcloud run jobs deploy {neon_job} " in row), "")
+        assert line, f"Missing deploy line for {neon_job}"
+        assert "--set-secrets DATABASE_URL=DATABASE_URL:latest" in line
+    dast_line = next(
+        (row for row in dry.stdout.splitlines() if "gcloud run jobs deploy gse-self-site-security-audit " in row),
+        "",
+    )
+    assert dast_line
+    assert "--set-secrets" not in dast_line
+
+
+def test_dockerfile_contains_all_runtime_deps_and_packages():
+    dockerfile = (REPO_ROOT / "infra" / "gcp" / "Dockerfile.gse-jobs").read_text(encoding="utf-8")
+    for pkg in ("psycopg[binary]", "polars", "duckdb", "pymupdf", "scipy", "boto3", "pyarrow"):
+        assert pkg in dockerfile, f"Missing pip package {pkg} in Dockerfile.gse-jobs"
+    for asset in ("scripts/ops/", "scripts/data/", "intelligence/nba/", "data/nba/lake/*.parquet"):
+        assert asset in dockerfile, f"Missing COPY path {asset} in Dockerfile.gse-jobs"

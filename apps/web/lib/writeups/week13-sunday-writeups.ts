@@ -784,14 +784,14 @@ export const WEEK13_SUNDAY_COACH_WRITEUPS: readonly CoachGameWriteup[] = [
       "passEpaPlay": 0.02,
       "rushEpaPlay": 0.017,
       "noHuddleRate": 0.08,
-      "notes": "Dallas Cowboys at Seattle Seahawks projects around 51.5 total points under Outdoor conditions (54.0F, 7.0 mph wind)."
+      "notes": "Dallas Cowboys at Seattle Seahawks projects around 51.5 total points under Outdoor conditions (48-49F, 10-13 mph wind, gusts 29-32 mph)."
     },
     "schemeMatchup": {
-      "coverageShell": "Expected QB pairing: Dak Prescott at Sam Darnold. Venue weather: Outdoor conditions (54.0F, 7.0 mph wind).",
+      "coverageShell": "Expected QB pairing: Dak Prescott at Sam Darnold. Venue weather: Outdoor conditions (48-49F, 10-13 mph wind, gusts 29-32 mph).",
       "blitzRateVsPressureToSack": "Defense grades: DAL 42/100 vs SEA 88/100 with 18 DAL and 18 SEA active designations tracked.",
       "personnelTendencies": "Offensive profiles: DAL 85/100 vs SEA 63/100 adjusted for active availability.",
       "coachingEdge": "Game script simulations complete ahead of Monday kickoff.",
-      "notes": "Kickoff 2026-12-08T01:15Z | Outdoor conditions (54.0F, 7.0 mph wind) | Full member ticket and DFS projections live."
+      "notes": "Kickoff 2026-12-08T01:15Z | Outdoor conditions (48-49F, 10-13 mph wind, gusts 29-32 mph) | Full member ticket and DFS projections live."
     },
     "sideTotalCall": {
       "sideSelection": "Sealed in Sunday Slate Member Release",

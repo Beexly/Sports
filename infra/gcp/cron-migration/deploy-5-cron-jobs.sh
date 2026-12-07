@@ -46,6 +46,10 @@ run_or_echo gcloud services enable \
 
 while IFS=$'\t' read -r job_id cr_job memory cpu timeout retries image cmd_spec sched_name cron_expr; do
   run_uri="https://${REGION}-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/${PROJECT_ID}/jobs/${cr_job}:run"
+  secret_args=()
+  if [ "$job_id" != "self-site-security-audit" ]; then
+    secret_args=(--set-secrets "DATABASE_URL=DATABASE_URL:latest")
+  fi
   run_or_echo gcloud run jobs deploy "$cr_job" \
     --project "$PROJECT_ID" \
     --region "$REGION" \
@@ -54,6 +58,7 @@ while IFS=$'\t' read -r job_id cr_job memory cpu timeout retries image cmd_spec 
     --cpu "$cpu" \
     --task-timeout "$timeout" \
     --max-retries "$retries" \
+    "${secret_args[@]}" \
     --args "$cmd_spec"
 
   if [ "$APPLY_MODE" = "true" ] && gcloud scheduler jobs describe "$sched_name" --project "$PROJECT_ID" --location "$REGION" >/dev/null 2>&1; then

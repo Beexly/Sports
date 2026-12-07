@@ -148,10 +148,24 @@ export const WEEK12_FINAL_RESULTS: Readonly<Record<string, Week12FinalResult>> =
 /**
  * Completed Week 13 finals recorded after game settlement.
  * Week 13 TNF KC @ LAR closed 2026-12-03: KC 17 @ LAR 10.
+ * Sunday Week 13 (12 games) verified against ESPN 2026 Week 13 scoreboard
+ * and post-Sunday Week 13 delta (DAL @ SEA MNF remains scheduled for 2026-12-08T01:15Z).
  */
 export const WEEK13_FINAL_RESULTS: Readonly<Record<string, Week12FinalResult>> = {
   "KC @ LAR": { scoreLine: "KC 17 @ LAR 10", margin: "Kansas City Chiefs +7" },
   "KC @ LA": { scoreLine: "KC 17 @ LAR 10", margin: "Kansas City Chiefs +7" },
+  "CIN @ CLE": { scoreLine: "CIN 10 @ CLE 27", margin: "Cleveland Browns +17" },
+  "DET @ ATL": { scoreLine: "DET 20 @ ATL 12", margin: "Detroit Lions +8" },
+  "LAC @ TB": { scoreLine: "LAC 12 @ TB 20", margin: "Tampa Bay Buccaneers +8" },
+  "GB @ NO": { scoreLine: "GB 33 @ NO 20", margin: "Green Bay Packers +13" },
+  "JAX @ CHI": { scoreLine: "JAX 9 @ CHI 27", margin: "Chicago Bears +18" },
+  "WAS @ TEN": { scoreLine: "WAS 20 @ TEN 27", margin: "Tennessee Titans +7" },
+  "SF @ NYG": { scoreLine: "SF 33 @ NYG 23", margin: "San Francisco 49ers +10" },
+  "PHI @ ARI": { scoreLine: "PHI 38 @ ARI 39", margin: "Arizona Cardinals +1" },
+  "MIA @ DEN": { scoreLine: "MIA 10 @ DEN 41", margin: "Denver Broncos +31" },
+  "BUF @ NE": { scoreLine: "BUF 24 @ NE 26", margin: "New England Patriots +2" },
+  "CAR @ MIN": { scoreLine: "CAR 17 @ MIN 30", margin: "Minnesota Vikings +13" },
+  "HOU @ PIT": { scoreLine: "HOU 10 @ PIT 13", margin: "Pittsburgh Steelers +3" },
 };
 
 /**
@@ -232,6 +246,46 @@ const STATIC_NFC_ROWS: readonly RawStandingsTuple[] = [
   ["Seattle Seahawks", "NFC West", "6", "4", "0", ".600", "223", "175", "48"],
   ["Los Angeles Rams", "NFC West", "6", "4", "0", ".600", "248", "187", "61"],
   ["Arizona Cardinals", "NFC West", "3", "8", "0", ".273", "191", "323", "-132"],
+] as const;
+
+export const POST_WEEK13_SUNDAY_STANDINGS_AS_OF = "2026-12-07T05:20:00Z";
+
+const POST_WEEK13_SUNDAY_AFC_ROWS: readonly RawStandingsTuple[] = [
+  ["Buffalo Bills", "AFC East", "10", "2", "0", ".833", "350", "244", "106"],
+  ["New England Patriots", "AFC East", "7", "5", "0", ".583", "282", "276", "6"],
+  ["New York Jets", "AFC East", "4", "8", "0", ".333", "244", "290", "-46"],
+  ["Miami Dolphins", "AFC East", "1", "11", "0", ".083", "179", "314", "-135"],
+  ["Cincinnati Bengals", "AFC North", "8", "4", "0", ".667", "327", "251", "76"],
+  ["Pittsburgh Steelers", "AFC North", "8", "4", "0", ".667", "254", "216", "38"],
+  ["Cleveland Browns", "AFC North", "7", "5", "0", ".583", "228", "246", "-18"],
+  ["Baltimore Ravens", "AFC North", "4", "8", "0", ".333", "265", "320", "-55"],
+  ["Jacksonville Jaguars", "AFC South", "8", "4", "0", ".667", "333", "214", "119"],
+  ["Houston Texans", "AFC South", "5", "7", "0", ".417", "295", "258", "37"],
+  ["Indianapolis Colts", "AFC South", "3", "9", "0", ".250", "241", "331", "-90"],
+  ["Tennessee Titans", "AFC South", "2", "10", "0", ".167", "244", "347", "-103"],
+  ["Kansas City Chiefs", "AFC West", "9", "3", "0", ".750", "298", "186", "112"],
+  ["Denver Broncos", "AFC West", "9", "3", "0", ".750", "282", "247", "35"],
+  ["Las Vegas Raiders", "AFC West", "5", "7", "0", ".417", "291", "340", "-49"],
+  ["Los Angeles Chargers", "AFC West", "1", "11", "0", ".083", "190", "321", "-131"],
+] as const;
+
+const POST_WEEK13_SUNDAY_NFC_ROWS: readonly RawStandingsTuple[] = [
+  ["New York Giants", "NFC East", "7", "4", "1", ".625", "283", "277", "6"],
+  ["Washington Commanders", "NFC East", "5", "6", "1", ".458", "265", "287", "-22"],
+  ["Dallas Cowboys", "NFC East", "5", "7", "0", ".417", "375", "351", "24"],
+  ["Philadelphia Eagles", "NFC East", "4", "8", "0", ".333", "244", "314", "-70"],
+  ["Chicago Bears", "NFC North", "10", "2", "0", ".833", "328", "241", "87"],
+  ["Detroit Lions", "NFC North", "9", "3", "0", ".750", "343", "271", "72"],
+  ["Minnesota Vikings", "NFC North", "9", "3", "0", ".750", "244", "192", "52"],
+  ["Green Bay Packers", "NFC North", "7", "5", "0", ".583", "272", "267", "5"],
+  ["Carolina Panthers", "NFC South", "6", "6", "0", ".500", "309", "319", "-10"],
+  ["Tampa Bay Buccaneers", "NFC South", "4", "8", "0", ".333", "263", "259", "4"],
+  ["New Orleans Saints", "NFC South", "3", "9", "0", ".250", "244", "309", "-65"],
+  ["Atlanta Falcons", "NFC South", "3", "9", "0", ".250", "227", "306", "-79"],
+  ["San Francisco 49ers", "NFC West", "11", "1", "0", ".917", "369", "246", "123"],
+  ["Los Angeles Rams", "NFC West", "7", "5", "0", ".583", "284", "217", "67"],
+  ["Seattle Seahawks", "NFC West", "6", "5", "0", ".545", "240", "195", "45"],
+  ["Arizona Cardinals", "NFC West", "4", "9", "0", ".308", "247", "388", "-141"],
 ] as const;
 
 type RawWeek11Tuple = readonly [
@@ -1011,15 +1065,22 @@ function buildStaticFeed(
   const mnfFinal = isMnfComplete(rawGames);
   const week11Games = normaliseWeek11Games(rawGames, now, mnfFinal);
   const activeSlate = resolveActiveNflSlateBanner(now, mnfFinal);
+  const usePostW13Sun = now.getTime() >= WEEK13_SNF_FINAL_UTC_MS;
   return {
-    schemaVersion: "2026.11.23-post-wk11-sunday-v2",
-    generatedAtUtc: "2026-11-23T16:30:00Z",
-    asOf: "2026-11-23T09:01:00-05:00",
+    schemaVersion: usePostW13Sun ? "2026.12.07-post-wk13-sunday-v1" : "2026.11.23-post-wk11-sunday-v2",
+    generatedAtUtc: usePostW13Sun ? POST_WEEK13_SUNDAY_STANDINGS_AS_OF : "2026-11-23T16:30:00Z",
+    asOf: usePostW13Sun ? POST_WEEK13_SUNDAY_STANDINGS_AS_OF : "2026-11-23T09:01:00-05:00",
     season: 2026,
     activeWeek: activeSlate.week,
     sourceMode,
-    afcStandings: mapStandingsRows(STATIC_AFC_ROWS, "AFC"),
-    nfcStandings: mapStandingsRows(STATIC_NFC_ROWS, "NFC"),
+    afcStandings: mapStandingsRows(
+      usePostW13Sun ? POST_WEEK13_SUNDAY_AFC_ROWS : STATIC_AFC_ROWS,
+      "AFC",
+    ),
+    nfcStandings: mapStandingsRows(
+      usePostW13Sun ? POST_WEEK13_SUNDAY_NFC_ROWS : STATIC_NFC_ROWS,
+      "NFC",
+    ),
     week11Games,
     week12HolidayGames: WEEK12_HOLIDAY_SCHEDULE,
     week12SundayGames: WEEK12_SUNDAY_SCHEDULE,
@@ -1126,21 +1187,32 @@ export async function loadPublicNflPostgameFeed(options?: {
         ? { ...baseSlate, games: resolved.week12Games }
         : baseSlate;
 
+    const postW13Ms = Date.parse(POST_WEEK13_SUNDAY_STANDINGS_AS_OF);
+    const remoteAsOfMs = Date.parse(resolved.asOf);
+    const upgradeStandings =
+      now.getTime() >= WEEK13_SNF_FINAL_UTC_MS &&
+      (!Number.isFinite(remoteAsOfMs) || remoteAsOfMs < postW13Ms);
+    const generatedAtFallback =
+      typeof parsed.generated_at_utc === "string"
+        ? parsed.generated_at_utc
+        : "2026-11-23T16:30:00Z";
+
     return {
       schemaVersion:
         typeof parsed.schema_version === "string"
           ? parsed.schema_version
           : "2026.11.23-post-wk11-sunday-v2",
-      generatedAtUtc:
-        typeof parsed.generated_at_utc === "string"
-          ? parsed.generated_at_utc
-          : "2026-11-23T16:30:00Z",
-      asOf: resolved.asOf,
+      generatedAtUtc: upgradeStandings ? POST_WEEK13_SUNDAY_STANDINGS_AS_OF : generatedAtFallback,
+      asOf: upgradeStandings ? POST_WEEK13_SUNDAY_STANDINGS_AS_OF : resolved.asOf,
       season: typeof parsed.nfl_season === "number" ? parsed.nfl_season : 2026,
       activeWeek: activeSlate.week,
       sourceMode: "remote-feed",
-      afcStandings: resolved.afc,
-      nfcStandings: resolved.nfc,
+      afcStandings: upgradeStandings
+        ? mapStandingsRows(POST_WEEK13_SUNDAY_AFC_ROWS, "AFC")
+        : resolved.afc,
+      nfcStandings: upgradeStandings
+        ? mapStandingsRows(POST_WEEK13_SUNDAY_NFC_ROWS, "NFC")
+        : resolved.nfc,
       week11Games,
       week12HolidayGames: resolved.week12Games,
       week12SundayGames: WEEK12_SUNDAY_SCHEDULE,
