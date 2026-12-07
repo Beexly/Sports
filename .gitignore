@@ -302,3 +302,8 @@ brain/mind_*.jsonl
 
 # Raw live NBA HTTP response cache (ephemeral)
 data/nba/cache/
+
+# Ephemeral agent runtime state (never commit)
+.agentdb/
+.skill-librarian/
+

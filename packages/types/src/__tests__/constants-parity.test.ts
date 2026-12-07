@@ -23,7 +23,9 @@ function readVersion(relPath: string, exportName: string): string {
     `export\\s+const\\s+${exportName}\\s*(?::\\s*string\\s*)?=\\s*["'\`]([^"'\`]+)["'\`]`,
   );
   const m = src.match(re);
-  if (!m) throw new Error(`${exportName} not found as a string literal in ${relPath}`);
+  if (!m || m[1] === undefined) {
+    throw new Error(`${exportName} not found as a string literal in ${relPath}`);
+  }
   return m[1];
 }
 

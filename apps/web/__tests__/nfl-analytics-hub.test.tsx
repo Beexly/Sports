@@ -1,9 +1,9 @@
 /**
  * @vitest-environment jsdom
  */
-import { describe, it, expect, vi } from "vitest";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/fantasy/touchdowns",
@@ -20,6 +20,15 @@ import { SnapCountsBoard } from "@/components/nfl/snap-counts-board";
 import { StartingLineupsBoard } from "@/components/nfl/starting-lineups-board";
 
 describe("Wave 3 NFL Analytics 6-Tab Ecosystem", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ now: new Date("2026-12-06T15:00:00Z"), toFake: ["Date"] });
+    cleanup();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    cleanup();
+  });
   it("renders all 7 horizontal hub tabs and marks the active route", () => {
     render(<NflAnalyticsTabs activeHref="/fantasy/dvp" />);
     const nav = screen.getByTestId("nfl-analytics-tabs");

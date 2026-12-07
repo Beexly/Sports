@@ -129,4 +129,48 @@ describe("entitlements bridge for one-time package purchases", () => {
       }
     }
   });
+
+  it("maps global-multisport-pro purchases to PRO tier (never ELITE) for non-VIP buyers", async () => {
+    await recordPurchaseLedgerEntry({
+      sessionId: "cs_test_pro_buyer_01",
+      packageSlug: "global-multisport-pro",
+      customerEmail: "pro-buyer@example.com",
+      userId: "user_pro_buyer_1",
+      amountCents: 3900,
+      currency: "usd",
+    });
+
+    const ent = await getUserEntitlements("user_pro_buyer_1", "pro-buyer@example.com");
+    expect(ent.tier).toBe("PRO");
+    expect(ent.canSeePremiumPicks).toBe(true);
+    expect(ent.canSeeConfidence).toBe(true);
+    expect(ent.dailyPickLimit).toBeNull();
+
+    const packTier = await resolvePackEntitlementTier({
+      userId: "user_pro_buyer_1",
+      email: "pro-buyer@example.com",
+    });
+    expect(packTier).toBe("PRO");
+
+    const access = await checkPurchaseLedgerAccess({
+      slug: "global-multisport-pro",
+      email: "pro-buyer@example.com",
+    });
+    expect(access.unlocked).toBe(true);
+
+    await recordPurchaseLedgerEntry({
+      sessionId: "cs_test_season_elite_01",
+      packageSlug: "season-membership",
+      customerEmail: "elite-season@example.com",
+      userId: "user_elite_season_1",
+      amountCents: 14900,
+      currency: "usd",
+    });
+    expect(
+      await resolvePackEntitlementTier({
+        userId: "user_elite_season_1",
+        email: "elite-season@example.com",
+      }),
+    ).toBe("ELITE");
+  });
 });
