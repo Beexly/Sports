@@ -34,7 +34,7 @@ jobs:
           import psycopg
           conn = psycopg.connect(os.environ["DATABASE_URL"])
           row = conn.execute(
-              'SELECT payload FROM "nba_sealed_slate_packets" WHERE id = %s',
+              'SELECT "payloadJson" FROM "nba_sealed_slate_packets" WHERE id = %s',
               ("member_sniper_card_v1_latest",),
           ).fetchone()
           if row is None:
@@ -43,26 +43,47 @@ jobs:
           payload = row[0] if isinstance(row[0], dict) else json.loads(row[0])
           out = {
               "row_present": True,
+              "top_level_keys": sorted(payload.keys()),
               "lockVersion": payload.get("lockVersion"),
               "sealedAt": payload.get("sealedAt"),
               "sha256Receipt": payload.get("sha256Receipt"),
           }
+          # locate commitment / plays / salts wherever they sit (one level deep too)
+          def find(d, names):
+              for n in names:
+                  if isinstance(d, dict) and d.get(n) not in (None, "", [], {}):
+                      return d[n]
+              if isinstance(d, dict):
+                  for v in d.values():
+                      if isinstance(v, dict):
+                          r = find(v, names)
+                          if r is not None:
+                              return r
+              return None
+          commitment = find(payload, ["publicCommitment", "public_commitment", "commitment"])
+          plays = find(payload, ["plays", "selections", "picks"])
+          salts = find(payload, ["salts", "saltMap", "pickSalts"])
+          out["found"] = {"commitment": commitment is not None, "plays": plays is not None, "salts": salts is not None}
           try:
               from intelligence.verification.salted_merkle import verify_salted_merkle_commitment
-              plays = payload.get("plays") or payload.get("selections") or []
-              salts = payload.get("salts") or {}
-              res = verify_salted_merkle_commitment(payload.get("publicCommitment") or payload.get("public_commitment"), plays, salts)
+              res = verify_salted_merkle_commitment(commitment, plays, salts)
               out["commitment_valid"] = bool(res.get("valid")) if isinstance(res, dict) else bool(res)
+              if isinstance(res, dict):
+                  out["verify_detail"] = {k: res.get(k) for k in ("schema", "committed_count")}
           except Exception as e:
               out["commitment_valid"] = None
-              out["verify_note"] = type(e).__name__
+              out["verify_note"] = type(e).__name__ + ": " + str(e)[:200]
           print(json.dumps(out))
+          with open("verify_result.json", "w") as f:
+              json.dump(out, f, indent=2)
           PYEOF
-      - name: Upload commitment + result
+      - name: Upload commitment + results
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: member-card-v2-seed
           path: |
             data/published/active_member_commitment_v2.json
             seed_result.json
+            verify_result.json
           if-no-files-found: warn
