@@ -51,6 +51,10 @@ vi.mock("@/components/ui/nav-auth", () => ({
   NavAuthFallback: () => <div data-testid="nav-auth-fallback" />,
 }));
 
+vi.mock("@/components/ui/nav-auth-client", () => ({
+  NavAuthClient: () => <div data-testid="nav-auth-client" />,
+}));
+
 import { Nav } from "@/components/ui/nav";
 
 beforeEach(() => {
@@ -69,6 +73,8 @@ describe("P16-03 — Nav does not block on auth() in the static shell", () => {
 
     // The static nav links render from the static nav-left, not from auth.
     expect(container.querySelector('a[href="/ev"]')).not.toBeNull();
+    expect(container.querySelector('a[href="/picks"]')).not.toBeNull();
+    expect(container.querySelector('a[href="/weather"]')).not.toBeNull();
     expect(container.querySelector('a[href="/pricing"]')).not.toBeNull();
     expect(container.querySelector('a[href="/record"]')).not.toBeNull();
     expect(container.querySelector('a[href="/fantasy/dfs"]')).not.toBeNull();
@@ -85,12 +91,14 @@ describe("P16-03 — Nav does not block on auth() in the static shell", () => {
     const { container } = render(<Nav />);
 
     // The static shell should render identically regardless of auth state.
-    // Auth state lives in the stubbed NavAuth, which Nav() does NOT resolve.
+    // Auth state lives in the stubbed NavAuthClient, which Nav() does NOT resolve.
     const hrefs = Array.from(container.querySelectorAll("a"))
       .map((a) => a.getAttribute("href"))
       .filter(Boolean);
 
     expect(hrefs).toContain("/ev");
+    expect(hrefs).toContain("/picks");
+    expect(hrefs).toContain("/weather");
     expect(hrefs).toContain("/pricing");
     expect(hrefs).toContain("/record");
     expect(hrefs).toContain("/fantasy/dfs");

@@ -26,11 +26,15 @@ vi.mock("@/components/ui/nav-auth", () => ({
   NavAuthFallback: () => <div data-testid="nav-auth-fallback" />,
 }));
 
+vi.mock("@/components/ui/nav-auth-client", () => ({
+  NavAuthClient: () => <div data-testid="nav-auth-client" />,
+}));
+
 import { Nav, NavSkeleton, FIVE_REVENUE_PILLARS } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 
 describe("Desktop Navigation & Footer IA", () => {
-  it("Nav renders only GALAXY PICKS (PAID) and DFS in primary bar and clean quick-jump links with zero Telegram", () => {
+  it("Nav renders single concise 6-door bar with Weather and zero Telegram or duplicate row", () => {
     const { container } = render(<Nav />);
 
     const primaryNav = container.querySelector('nav[aria-label="Primary"]') as HTMLElement;
@@ -43,22 +47,15 @@ describe("Desktop Navigation & Footer IA", () => {
 
     expect(primaryLinks).toEqual([
       { label: "PRICE GAPS", href: "/ev" },
-      { label: "PLANS & PACKS", href: "/pricing" },
+      { label: "PICKS", href: "/picks" },
+      { label: "DFS", href: "/fantasy/dfs" },
+      { label: "WEATHER", href: "/weather" },
       { label: "RECORD", href: "/record" },
+      { label: "PRICING", href: "/pricing" },
     ]);
 
-    const pillarsNav = container.querySelector(
-      'nav[aria-label="This week’s packs"]',
-    ) as HTMLElement;
-    expect(pillarsNav).not.toBeNull();
-    const pillarLinks = Array.from(pillarsNav.querySelectorAll("a")).map((a) => ({
-      label: a.textContent?.trim(),
-      href: a.getAttribute("href"),
-    }));
-
-    expect(pillarLinks).toEqual(
-      FIVE_REVENUE_PILLARS.map((p) => ({ label: p.label, href: p.href })),
-    );
+    expect(FIVE_REVENUE_PILLARS).toHaveLength(6);
+    expect(container.querySelector('[data-testid="five-revenue-pillars-bar"]')).toBeNull();
     expect(container.textContent).not.toMatch(/Telegram/i);
 
     // Ensure retired doors are absent
@@ -70,12 +67,15 @@ describe("Desktop Navigation & Footer IA", () => {
     }
   });
 
-  it("NavSkeleton renders identical primary and 5-pillar links without invoking auth", () => {
+  it("NavSkeleton renders identical 6-door primary bar without invoking auth", () => {
     const { container } = render(<NavSkeleton />);
     const primaryNav = container.querySelector('nav[aria-label="Primary"]') as HTMLElement;
     expect(within(primaryNav).getByText("PRICE GAPS").getAttribute("href")).toBe("/ev");
-    expect(within(primaryNav).getByText("PLANS & PACKS").getAttribute("href")).toBe("/pricing");
+    expect(within(primaryNav).getByText("PICKS").getAttribute("href")).toBe("/picks");
+    expect(within(primaryNav).getByText("DFS").getAttribute("href")).toBe("/fantasy/dfs");
+    expect(within(primaryNav).getByText("WEATHER").getAttribute("href")).toBe("/weather");
     expect(within(primaryNav).getByText("RECORD").getAttribute("href")).toBe("/record");
+    expect(within(primaryNav).getByText("PRICING").getAttribute("href")).toBe("/pricing");
   });
 
   it("Footer exposes Picks, Props, Packs, and DFS alongside disclosures", () => {

@@ -18,12 +18,10 @@ const SECTIONS: readonly Section[] = [
     links: [
       { label: "Live Price Gaps", href: "/ev" },
       { label: "Galaxy Picks", href: "/picks" },
+      { label: "DraftKings DFS", href: "/fantasy/dfs" },
+      { label: "Stadium Weather", href: "/weather" },
       { label: "Public Record", href: "/record" },
     ],
-  },
-  {
-    heading: "DFS",
-    links: [{ label: "DraftKings DFS", href: "/fantasy/dfs" }],
   },
   {
     heading: "Plans & Account",

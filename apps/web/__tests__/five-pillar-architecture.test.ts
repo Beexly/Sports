@@ -9,11 +9,12 @@ import {
 } from "@/lib/writeups/coach-writeup-engine";
 
 describe("Storefront & honest settled-record architecture", () => {
-  it("exposes the five storefront doors with zero Telegram", () => {
+  it("exposes the six unified navigation doors with Weather and zero Telegram", () => {
     expect(FIVE_REVENUE_PILLARS).toEqual([
       { label: "Price Gaps", href: "/ev", desc: "Live PrizePicks and Underdog line gaps across NFL, NBA, NHL, and CFB" },
-      { label: "Galaxy Picks", href: "/picks", desc: "Selective weekly picks with clear pass notes" },
-      { label: "DraftKings DFS", href: "/fantasy/dfs", desc: "DraftKings cash and tournament lineups" },
+      { label: "Picks", href: "/picks", desc: "Selective weekly picks with clear pass notes" },
+      { label: "DFS", href: "/fantasy/dfs", desc: "DraftKings cash and tournament lineups" },
+      { label: "Weather", href: "/weather", desc: "Live NFL stadium wind, rain, and dome conditions" },
       { label: "Record", href: "/record", desc: "Public settled record" },
       { label: "Pricing", href: "/pricing", desc: "Simple plans and weekend packs" },
     ]);
