@@ -18,6 +18,10 @@ vi.mock("@/components/ui/nav-auth", () => ({
   NavAuthFallback: () => <div data-testid="nav-auth-fallback" />,
 }));
 
+vi.mock("@/components/ui/nav-auth-client", () => ({
+  NavAuthClient: () => <div data-testid="nav-auth-client" />,
+}));
+
 vi.mock("@/components/motion/reveal", () => ({
   Reveal: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
@@ -31,7 +35,7 @@ import { LIVE_PACKAGE_CATALOG } from "@/lib/packages/catalog";
 import { LIVE_SLATE_COACH_WRITEUPS } from "@/lib/writeups/coach-writeup-engine";
 
 describe("Fantasy & DFS Storefront IA", () => {
-  it("FantasyShell renders global GALAXY PICKS (PAID) and DFS navigation and footer chrome", () => {
+  it("FantasyShell renders global 6-door navigation and footer chrome", () => {
     const { container } = render(
       <FantasyShell
         eyebrow="DFS Intelligence Dossier"
@@ -53,8 +57,11 @@ describe("Fantasy & DFS Storefront IA", () => {
     );
     expect(navHrefs).toEqual([
       "/ev",
-      "/pricing",
+      "/picks",
+      "/fantasy/dfs",
+      "/weather",
       "/record",
+      "/pricing",
     ]);
 
     const footerNav = container.querySelector('nav[aria-label="Footer"]') as HTMLElement;

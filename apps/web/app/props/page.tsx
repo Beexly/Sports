@@ -6,13 +6,14 @@ import { CardStaleNotice } from "@/components/week8/card-stale-notice";
 import { cardFreshness } from "@/lib/week8/card-freshness";
 import { loadActiveSealedSlate, type LoadedSealedSlate } from "@/lib/slate/sealed-slate-store";
 import { PUBLIC_RECORD_COUNTS, PUBLIC_RECORD_LINE } from "@/lib/ledger/public-record";
+import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 import { PropsSportTabs } from "@/components/props/NbaPropCheatsheet";
 import {
   buildNbaPropsPayload,
   redactNbaPropsPayloadForFreeViewer,
 } from "@/app/api/props/nba/route";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 const BOUNDED_CACHE_MAX_ENTRIES = 8;
 const PROPS_CACHE_TTL_MS = 60_000;
@@ -48,10 +49,15 @@ export const metadata: Metadata = {
 };
 
 export default async function PropsPage(): Promise<JSX.Element> {
-  const [{ board: card }, nbaInitialData] = await Promise.all([
+  const [{ board: card }, nbaInitialData, entitlements] = await Promise.all([
     loadPropsSlateCached(),
     Promise.resolve(buildNbaPropsPayload()),
+    getViewerEntitlements(),
   ]);
+  const isUnlockedViewer =
+    entitlements.canSeePremiumPicks ||
+    entitlements.tier === "PRO" ||
+    entitlements.tier === "ELITE";
   const props = card.props.filter((row) => row.publishAllowed && row.decision === "PUBLISH");
   const watch = [
     ...(card.watch?.one_q ?? []),
@@ -75,7 +81,7 @@ export default async function PropsPage(): Promise<JSX.Element> {
       <h1 className="mt-3 font-display text-5xl uppercase sm:text-7xl">Sealed props</h1>
       <div className="mt-10">
         {props.length > 0 ? (
-          <SealedTable rows={props} freeLimit={3} />
+          <SealedTable rows={props} freeLimit={isUnlockedViewer ? undefined : 3} />
         ) : (
           <div className="space-y-4 border-y border-[#31353F] py-6">
             <p className="text-sm text-[#C4BFB6]">
@@ -127,7 +133,11 @@ export default async function PropsPage(): Promise<JSX.Element> {
       <main id="main-content" className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
         <PropsSportTabs
           nflContent={nflContent}
-          nbaInitialData={redactNbaPropsPayloadForFreeViewer(nbaInitialData)}
+          nbaInitialData={
+            isUnlockedViewer
+              ? nbaInitialData
+              : redactNbaPropsPayloadForFreeViewer(nbaInitialData)
+          }
         />
       </main>
       <Footer />

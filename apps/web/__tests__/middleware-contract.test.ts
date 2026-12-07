@@ -217,4 +217,25 @@ describe("middleware route protection", () => {
     // lookup) is covered by the tests above never hitting a role check.
     expect(src).toMatch(/role check|page level|page-level/i);
   });
+
+  it("reassembles chunked NextAuth v5 session tokens (.0 + .1) across protected routes", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    const jwe = `eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..${"a".repeat(24)}.${"b".repeat(60)}.${"c".repeat(22)}`;
+    const splitAt = Math.floor(jwe.length / 2);
+    const chunkCookie = `authjs.session-token.0=${jwe.slice(0, splitAt)}; authjs.session-token.1=${jwe.slice(splitAt)}`;
+
+    for (const path of ["/cockpit", "/dashboard", "/admin", "/account"]) {
+      const okRes = middleware(reqTo(path, { cookie: chunkCookie, accept: "application/json" }));
+      expect(okRes.status, `${path} with valid chunked JWE must not return 401`).toBe(200);
+      expect(isUnauthorizedChallenge(okRes)).toBe(false);
+    }
+
+    const bogusChunkRes = middleware(
+      reqTo("/cockpit", {
+        cookie: "authjs.session-token.0=bogus; authjs.session-token.1=token",
+        accept: "application/json",
+      }),
+    );
+    expect(isUnauthorizedChallenge(bogusChunkRes)).toBe(true);
+  });
 });

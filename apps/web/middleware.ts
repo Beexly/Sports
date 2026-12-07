@@ -86,6 +86,29 @@ function isPlausibleSessionCookie(raw: string | undefined): boolean {
   return UUID_V4_RE.test(val);
 }
 
+function resolveSessionCookieValue(
+  cookies: NextRequest["cookies"],
+  baseName: string,
+): string | undefined {
+  const direct = cookies.get(baseName)?.value;
+  if (direct && direct.trim().length > 0) {
+    return direct;
+  }
+
+  const chunks: string[] = [];
+  for (let i = 0; i < 32; i += 1) {
+    const chunk = cookies.get(`${baseName}.${i}`)?.value;
+    if (!chunk) {
+      break;
+    }
+    chunks.push(chunk);
+  }
+  if (chunks.length === 0) {
+    return undefined;
+  }
+  return chunks.join("");
+}
+
 export function middleware(req: NextRequest): NextResponse {
   const { pathname } = req.nextUrl;
 
@@ -160,9 +183,10 @@ export function middleware(req: NextRequest): NextResponse {
       return NextResponse.next();
     }
 
-    // Check for session cookie (lightweight — actual auth + role validation happens at page level)
+    // Check for session cookie (including chunked NextAuth v5 .0/.1/... cookies;
+    // actual cryptographic verification + role validation still happens at page level)
     const hasSession = AUTH_COOKIE_NAMES.some((name) =>
-      isPlausibleSessionCookie(req.cookies.get(name)?.value),
+      isPlausibleSessionCookie(resolveSessionCookieValue(req.cookies, name)),
     );
 
     if (!hasSession) {

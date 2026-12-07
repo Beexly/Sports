@@ -15,6 +15,10 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/auth", () => ({
   auth: mocks.auth,
+  isAdminEmail: (email: string | null | undefined) =>
+    ["baxley.garrett@gmail.com", "jd.baxley.66@gmail.com"].includes(
+      (email ?? "").trim().toLowerCase(),
+    ),
 }));
 
 vi.mock("@sports/prediction-engine", () => ({
@@ -106,5 +110,54 @@ describe("NavAuthFallback  -  signed-out mirror for Suspense loading state", () 
     expect(container.querySelector('a[href="/auth/signin"]')).not.toBeNull();
     expect(container.querySelector('a[href="/packages"]')).not.toBeNull();
     expect(container.querySelector('a[href="/dashboard"]')).toBeNull();
+  });
+});
+
+describe("Founder cockpit badge in NavAuth & GET /api/auth/whoami", () => {
+  it("routes signed-in founder accounts directly to /cockpit in NavAuth", async () => {
+    mocks.auth.mockResolvedValue({
+      user: {
+        id: "owner-1",
+        name: "Garrett",
+        email: "baxley.garrett@gmail.com",
+        image: null,
+        role: "ADMIN",
+      },
+    } as never);
+
+    const { container, getByText } = render(await NavAuth());
+    expect(container.querySelector('a[href="/cockpit"]')).not.toBeNull();
+    expect(getByText("FOUNDER · COCKPIT")).toBeInTheDocument();
+  });
+
+  it("GET /api/auth/whoami returns ELITE founder status when signed in as owner and anonymous otherwise", async () => {
+    const { GET: whoamiGet } = await import("@/app/api/auth/whoami/route");
+
+    mocks.auth.mockResolvedValueOnce(null);
+    const anonRes = await whoamiGet();
+    expect(anonRes.status).toBe(200);
+    expect(await anonRes.json()).toEqual({
+      authenticated: false,
+      isFounder: false,
+      role: "ANON",
+      tier: "FREE",
+      user: null,
+    });
+
+    mocks.auth.mockResolvedValueOnce({
+      user: {
+        id: "owner-2",
+        name: "Garrett",
+        email: "jd.baxley.66@gmail.com",
+        image: null,
+      },
+    } as never);
+    const founderRes = await whoamiGet();
+    expect(founderRes.status).toBe(200);
+    const founderBody = await founderRes.json();
+    expect(founderBody.authenticated).toBe(true);
+    expect(founderBody.isFounder).toBe(true);
+    expect(founderBody.role).toBe("ADMIN");
+    expect(founderBody.tier).toBe("ELITE");
   });
 });

@@ -28,6 +28,7 @@ import { STAGE0_VERIFIED_DFS_CORE_POOL } from "@/lib/engine/engine-live-bridge";
 import { capturePostHogEvent } from "@/lib/telemetry/posthog-client";
 import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import { FREE_WAR_ROOM_WHOP_URL } from "@/lib/conversion/week12-primetime-config";
+import { NavAuthClient } from "@/components/ui/nav-auth-client";
 import "./redline-world.css";
 
 type Panel = "packs" | "compare" | "board" | "detail" | "purchase" | "dfs" | "slate" | null;
@@ -693,18 +694,18 @@ export function RedlineWorld({
             <BrandLockup kinetic={false} />
             <nav className="world-header-nav" aria-label="Primary field navigation">
               <Link href="/ev">PRICE GAPS</Link>
-              <Link href="/matchups">MATCHUPS</Link>
-              <Link href="/pricing">PLANS &amp; PACKS</Link>
+              <Link href="/picks">PICKS</Link>
+              <Link href="/fantasy/dfs">DFS</Link>
+              <Link href="/weather">WEATHER</Link>
               <Link href="/record">RECORD</Link>
+              <Link href="/pricing">PRICING</Link>
             </nav>
           </div>
           <div className="world-header-right">
             <div className="header-state">
               <span className="live-dot" /> LEDGER: {LEDGER_LINE}
             </div>
-            <Link href="/packages" className="world-header-cta">
-              Get Picks -&gt;
-            </Link>
+            <NavAuthClient compact />
           </div>
         </header>
 

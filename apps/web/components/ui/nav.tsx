@@ -1,13 +1,14 @@
 import React, { type ReactNode } from "react";
 import { BrandLockup } from "@/components/brand/brand-lockup";
 import { NavAuthFallback } from "@/components/ui/nav-auth";
+import { NavAuthClient } from "@/components/ui/nav-auth-client";
 
 /**
- * Field IA — one door per job. Board is THE board.
+ * Field IA — one concise top bar, one door per job.
  *
- * The desktop bar mirrors components/ui/mobile-nav.tsx section for section.
- * Keep them in step: a door added or removed here is added or removed there
- * in the same change.
+ * The desktop bar mirrors components/ui/mobile-nav.tsx cleanly:
+ * Price Gaps (/ev), Picks (/picks), DFS (/fantasy/dfs), Weather (/weather),
+ * Record (/record), Pricing (/pricing).
  */
 export interface RevenuePillar {
   label: string;
@@ -16,22 +17,23 @@ export interface RevenuePillar {
 }
 
 /**
- * The 5 Revenue Pillars of Galaxy Sports Edge.
- * Exact routes representing core commercial and tactical value streams.
+ * Six unified public navigation doors (no duplicate stacked nav rows).
  */
 export const FIVE_REVENUE_PILLARS: readonly RevenuePillar[] = [
   { label: "Price Gaps", href: "/ev", desc: "Live PrizePicks and Underdog line gaps across NFL, NBA, NHL, and CFB" },
-  { label: "Galaxy Picks", href: "/picks", desc: "Selective weekly picks with clear pass notes" },
-  { label: "DraftKings DFS", href: "/fantasy/dfs", desc: "DraftKings cash and tournament lineups" },
+  { label: "Picks", href: "/picks", desc: "Selective weekly picks with clear pass notes" },
+  { label: "DFS", href: "/fantasy/dfs", desc: "DraftKings cash and tournament lineups" },
+  { label: "Weather", href: "/weather", desc: "Live NFL stadium wind, rain, and dome conditions" },
   { label: "Record", href: "/record", desc: "Public settled record" },
   { label: "Pricing", href: "/pricing", desc: "Simple plans and weekend packs" },
 ];
 
+export const CORE_NAV_DOORS = FIVE_REVENUE_PILLARS;
 export const COMMERCIAL_REVENUE_PILLARS = FIVE_REVENUE_PILLARS;
 
 /**
  * NavChrome — the shared static shell of the global bar: brand lockup and
- * the top-bar doors on the left, the caller's right rail in the slot.
+ * six unified top-bar doors on the left, auth/founder rail on the right.
  */
 function NavChrome({ right }: { readonly right: ReactNode }) {
   return (
@@ -41,45 +43,15 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
           <BrandLockup />
 
           <nav className="nav-links" aria-label="Primary">
-            <a href="/ev">PRICE GAPS</a>
-            <a href="/pricing">PLANS &amp; PACKS</a>
-            <a href="/record">RECORD</a>
+            {CORE_NAV_DOORS.map((door) => (
+              <a key={door.href} href={door.href} title={door.desc}>
+                {door.label.toUpperCase()}
+              </a>
+            ))}
           </nav>
         </div>
 
         {right}
-      </div>
-
-      {/* This week's packs — quiet secondary bar; scrolls sideways on phones. */}
-      <div
-        className="nav-pillars-bar border-t border-mineral/70 bg-carbon"
-        data-testid="five-revenue-pillars-bar"
-      >
-        <div className="container flex items-center gap-5">
-          <nav
-            className="flex min-w-0 flex-1 items-center gap-5 overflow-x-auto whitespace-nowrap py-0 text-[13px] font-semibold uppercase tracking-[0.06em] sm:gap-7"
-            aria-label="This week’s packs"
-          >
-            {FIVE_REVENUE_PILLARS.map((pillar) => (
-              <a
-                key={pillar.href}
-                href={pillar.href}
-                title={pillar.desc}
-                className="inline-flex min-h-[44px] shrink-0 items-center text-[13px] font-semibold text-ion-1 underline-offset-4 transition-colors hover:text-ion-white hover:underline focus-visible:text-ion-white focus-visible:underline"
-              >
-                {pillar.label}
-              </a>
-            ))}
-          </nav>
-          <a
-            href="/fantasy/nba"
-            title="NBA DraftKings DFS slate and player projections"
-            className="hidden min-h-[44px] shrink-0 items-center gap-1.5 border-l border-mineral/70 pl-4 text-[13px] font-semibold uppercase tracking-[0.06em] text-caution underline-offset-4 transition-colors hover:text-ion-white hover:underline focus-visible:text-ion-white focus-visible:underline sm:inline-flex"
-          >
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-caution" />
-            <span>NBA DFS</span>
-          </a>
-        </div>
       </div>
     </header>
   );
@@ -88,13 +60,13 @@ function NavChrome({ right }: { readonly right: ReactNode }) {
 /**
  * Nav — the Galaxy Sports Edge global navigation bar.
  *
- * CORRECTION (next@14.2.35 without PPR): calling cookies()/auth() inside a
- * Suspense child still marks the parent route dynamic (ƒ) and forces a Lambda
- * per page. Rendering NavAuthFallback directly keeps all storefront and
- * marketing pages 100% static CDN routes with zero SSR cookie/session faults.
+ * CORRECTION (next@14.2.35 without PPR): calling cookies()/auth() inside Nav or
+ * a Suspense child marks the parent route dynamic. Keeping server auth() out
+ * of Nav preserves static CDN routes while <NavAuthClient /> hydrates signed-in
+ * founder / member state cleanly on the client via /api/auth/whoami.
  */
 export function Nav() {
-  return <NavChrome right={<NavAuthFallback />} />;
+  return <NavChrome right={<NavAuthClient />} />;
 }
 
 /**

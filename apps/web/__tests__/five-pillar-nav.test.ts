@@ -37,18 +37,22 @@ vi.mock("@/components/ui/nav-auth", () => ({
   NavAuthFallback: () => React.createElement("div", { "data-testid": "nav-auth-fallback" }),
 }));
 
+vi.mock("@/components/ui/nav-auth-client", () => ({
+  NavAuthClient: () => React.createElement("div", { "data-testid": "nav-auth-client" }),
+}));
+
 vi.mock("@/components/ui/nav-menu", () => ({
   NavMenu: ({ label, href }: { label: string; href: string }) =>
     React.createElement("a", { href, "data-testid": `navmenu-${label.toLowerCase()}` }, label),
 }));
 
-describe("Storefront navigation  -  four weekly doors over the sealed Week 8 board", () => {
-  it("exports FIVE_REVENUE_PILLARS with the five current routes", () => {
+describe("Storefront navigation  -  six concise doors including Weather", () => {
+  it("exports FIVE_REVENUE_PILLARS with the six current routes", () => {
     expect(FIVE_REVENUE_PILLARS).toBeDefined();
-    expect(FIVE_REVENUE_PILLARS.length).toBe(5);
+    expect(FIVE_REVENUE_PILLARS.length).toBe(6);
 
     const hrefs = FIVE_REVENUE_PILLARS.map((p) => p.href);
-    const expectedRoutes = ["/ev", "/picks", "/fantasy/dfs", "/record", "/pricing"];
+    const expectedRoutes = ["/ev", "/picks", "/fantasy/dfs", "/weather", "/record", "/pricing"];
 
     expect(hrefs).toEqual(expectedRoutes);
 
@@ -58,14 +62,14 @@ describe("Storefront navigation  -  four weekly doors over the sealed Week 8 boa
     }
   });
 
-  it("Nav component renders the five pillar links in the bar", () => {
+  it("Nav component renders the six core doors in the bar", () => {
     const { container } = render(React.createElement(Nav));
 
     const renderedHrefs = Array.from(container.querySelectorAll("a"))
       .map((a) => a.getAttribute("href"))
       .filter(Boolean);
 
-    for (const route of ["/ev", "/picks", "/fantasy/dfs", "/record", "/pricing"]) {
+    for (const route of ["/ev", "/picks", "/fantasy/dfs", "/weather", "/record", "/pricing"]) {
       expect(renderedHrefs).toContain(route);
     }
 

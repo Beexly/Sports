@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { auth } from "@/lib/auth";
+import { auth, isAdminEmail } from "@/lib/auth";
 import { MobileNav } from "@/components/ui/mobile-nav";
 import { getReadinessGates } from "@sports/prediction-engine";
 
@@ -21,28 +21,20 @@ export function shouldShowLiveBoardChip(): boolean {
 
 /**
  * NavAuth — the session-aware right rail of the Nav bar.
- *
- * This component is the ONLY part of the Nav that depends on `auth()`, which
- * reads cookies and would otherwise force the entire page (and all 86+ pages
- * that render <Nav />) out of static generation. By isolating it behind its
- * own Suspense boundary in nav.tsx, the static nav-left (brand, menu, mobile
- * nav) can prerender independently while the auth-dependent user avatar /
- * sign-in links stream in lazily.
- *
- * P16-03: extract auth-dependent markup so marketing pages like /pricing can
- * stay static.
  */
 export async function NavAuth() {
   const session = await auth().catch(() => null);
   const user = session?.user ?? null;
+  const role = (user as { role?: string } | null | undefined)?.role;
+  const isFounder = Boolean(user && (role === "ADMIN" || (isAdminEmail?.(user.email) ?? false)));
 
   return (
     <div className="nav-right">
       <div className="desktop-auth">
         {user ? (
           <Link
-            href="/packages"
-            className="btn btn-ghost btn-sm"
+            href={isFounder ? "/cockpit" : "/packages"}
+            className={isFounder ? "btn btn-primary btn-sm" : "btn btn-ghost btn-sm"}
             style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
           >
             <span
@@ -80,7 +72,7 @@ export async function NavAuth() {
                 </span>
               )}
             </span>
-            <span>{user.name ?? user.email}</span>
+            <span>{isFounder ? "FOUNDER · COCKPIT" : (user.name ?? user.email)}</span>
           </Link>
         ) : (
           <>
