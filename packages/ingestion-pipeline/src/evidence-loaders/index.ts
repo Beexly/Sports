@@ -21,6 +21,7 @@ import { loadRest } from "./rest.js";
 import { loadInjuries } from "./injuries.js";
 import { loadInjuriesFromDb } from "./injuries-db.js";
 import { loadWeather } from "./weather.js";
+import { loadWeatherNextLayer } from "./weathernext.js";
 import { loadTeamForm } from "./team-form.js";
 import { loadCharting } from "./charting.js";
 import { loadCoaching } from "./coaching.js";
@@ -128,10 +129,14 @@ export async function buildBundle(opts: BuildBundleOptions): Promise<GameEvidenc
 
   // INGEST-EVERYTHING layers at emission weight 0. Each loader returns MISSING
   // on failure, never throws into the bundle and never substitutes zeros.
-  const [homeNgs, awayNgs, premiseCatalog] = await Promise.all([
+  const [homeNgs, awayNgs, premiseCatalog, weatherNext] = await Promise.all([
     loadNgsTeam(opts.db, home, { season: identity.season, week: identity.week, asOf: now }),
     loadNgsTeam(opts.db, away, { season: identity.season, week: identity.week, asOf: now }),
     loadPremiseCatalog(opts.db, now),
+    // WeatherNext ensemble (weekly cycle layer 5: venues/weather/refs). An
+    // input to the reasoning trace for totals/passing/kicking — never a
+    // standalone pick generator. Stale or failed pulls arrive as MISSING.
+    loadWeatherNextLayer(home, identity.commenceTime, { now }),
   ]);
 
   return {
@@ -147,6 +152,7 @@ export async function buildBundle(opts: BuildBundleOptions): Promise<GameEvidenc
     homeCoaching,
     awayCoaching,
     corpus,
+    extendedLayers: { weathernext: weatherNext },
     // JEV is DERIVED classifier output with emission weight 0. A missing file
     // is MISSING, never last month's spine.
     jev: loadJevSpine(opts.gameId, opts.jevPath ?? null),
