@@ -20,7 +20,7 @@ import type { CoachGameWriteup } from "@/lib/writeups/coach-writeup-engine";
 import { loadActiveSealedSlate } from "@/lib/slate/sealed-slate-store";
 import { cardFreshness } from "@/lib/week8/card-freshness";
 import { SingleSlateCard } from "../_components/two-door-checkout";
-import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
+import { loadVerifiedMemberSniperCardAsync } from "@/lib/packages/member-sniper-card-server";
 
 // Live Stage-5 state must never be cached into a stale checkout snapshot.
 export const dynamic = "force-dynamic";
@@ -95,7 +95,7 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
     }
 
     const gate = await getStage5GateStatus();
-    const memberDelivery = memberUnlocked ? loadVerifiedMemberSniperCard(true) : null;
+    const memberDelivery = memberUnlocked ? await loadVerifiedMemberSniperCardAsync(true) : null;
     const availability = singleSlateCheckoutAvailability().find(
       (a) => a.offerSlug === singleSlateOffer.slug,
     );

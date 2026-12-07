@@ -11,7 +11,7 @@ import { verifyUnlockCookie } from "@/lib/packages/unlock-cookie";
 import { auth } from "@/lib/auth";
 import { getUserEntitlements } from "@/lib/entitlements";
 import { checkPurchaseLedgerAccess } from "@/lib/packages/purchase-ledger";
-import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
+import { loadVerifiedMemberSniperCardAsync } from "@/lib/packages/member-sniper-card-server";
 import {
   WEEK12_SUNDAY_COACH_WRITEUPS,
   WEEK13_SUNDAY_COACH_WRITEUPS,
@@ -119,7 +119,7 @@ export default async function PackageCheckoutSuccessPage({
     initialUnlocked = false;
   }
 
-  const initialMemberSlate = initialUnlocked ? loadVerifiedMemberSniperCard(true) : null;
+  const initialMemberSlate = initialUnlocked ? await loadVerifiedMemberSniperCardAsync(true) : null;
   let initialWriteups: CoachGameWriteup[] = [];
   if (initialUnlocked) {
     const activePool = getActiveUpcomingWriteups();

@@ -22,7 +22,7 @@ import {
   slateHasLaterWindows,
 } from "@/lib/slate/sealed-pack-freshness";
 import { checkPurchaseLedgerAccess } from "@/lib/packages/purchase-ledger";
-import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
+import { loadVerifiedMemberSniperCardAsync } from "@/lib/packages/member-sniper-card-server";
 import {
   ACTIVE_PRE_KICKOFF_PROMO_CODE,
   FREE_WAR_ROOM_WHOP_URL,
@@ -101,7 +101,7 @@ export default async function PicksPage(): Promise<JSX.Element> {
       viewerEntitlements?.canUseFantasyFull ||
       ledgerUnlocked,
   );
-  const memberDelivery = memberUnlocked ? loadVerifiedMemberSniperCard(true) : null;
+  const memberDelivery = memberUnlocked ? await loadVerifiedMemberSniperCardAsync(true) : null;
 
   const [board, gateStatus, sealedSlate] = await Promise.all([
     loadDoctrineBoard(viewerEntitlements),

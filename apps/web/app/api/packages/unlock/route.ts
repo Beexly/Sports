@@ -10,7 +10,7 @@ import {
 } from "@/lib/writeups/coach-writeup-engine";
 import { verifyPackagePurchase } from "@/lib/packages/verify-purchase";
 import { signUnlockCookie, verifyUnlockCookie } from "@/lib/packages/unlock-cookie";
-import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
+import { loadVerifiedMemberSniperCardAsync } from "@/lib/packages/member-sniper-card-server";
 import { auth } from "@/lib/auth";
 
 const CANONICAL_ORIGIN = "https://www.galaxysportsedge.com";
@@ -147,7 +147,7 @@ async function handleUnlockRequest(
       sundayFallback.length > 0
         ? sundayFallback
         : filterWriteupsForWindowSlot(LIVE_SLATE_COACH_WRITEUPS, pkg.windowSlot);
-    const memberSlate = loadVerifiedMemberSniperCard(true);
+    const memberSlate = await loadVerifiedMemberSniperCardAsync(true);
 
     const res = NextResponse.json(
       {
