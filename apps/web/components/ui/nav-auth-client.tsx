@@ -107,7 +107,10 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
             >
               {displayName}
             </Link>
-            <Link href="/packages" className="btn btn-primary btn-sm">
+            <Link
+              href={state?.tier === "FREE" ? "/packages" : "/dashboard"}
+              className="btn btn-primary btn-sm"
+            >
               {state?.tier === "FREE" ? "Get Today's Picks" : `${state?.tier ?? "MEMBER"} DESK`}
             </Link>
           </>
@@ -123,7 +126,7 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
         )}
       </div>
 
-      <MobileNav />
+      <MobileNav isFounder={isFounder} />
     </div>
   );
 }

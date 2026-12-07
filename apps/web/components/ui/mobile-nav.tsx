@@ -85,7 +85,7 @@ function MobileSection({ section, onNavigate }: { section: Section; onNavigate: 
 // Focusable elements considered part of the trap — links and enabled buttons.
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled])';
 
-export function MobileNav() {
+export function MobileNav({ isFounder = false }: { readonly isFounder?: boolean } = {}) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -158,6 +158,18 @@ export function MobileNav() {
       </button>
       {open && (
         <div id="mobile-nav-panel" className="mobile-nav-panel" ref={panelRef}>
+          {isFounder && (
+            <div className="mobile-nav-section">
+              <p className="mobile-nav-heading">Founder</p>
+              <Link
+                href="/cockpit"
+                onClick={() => setOpen(false)}
+                className="mobile-nav-link"
+              >
+                Founder Cockpit
+              </Link>
+            </div>
+          )}
           {SECTIONS.map((section) => (
             <MobileSection key={section.heading} section={section} onNavigate={() => setOpen(false)} />
           ))}
