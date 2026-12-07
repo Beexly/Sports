@@ -14,13 +14,14 @@ Zero sacred file mutations. Zero unsealed bets or picks emitted.
 """
 from __future__ import annotations
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 import urllib.request
 
 import pandas as pd
@@ -180,7 +181,13 @@ def _fetch_json(url: str, retries: int = 3, timeout: int = 20) -> Dict[str, Any]
         try:
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "GSE-FilmRoom-Research/1.0"},
+                headers={
+                    "User-Agent": (
+                        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                    ),
+                    "Accept": "application/json",
+                },
             )
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
@@ -188,6 +195,16 @@ def _fetch_json(url: str, retries: int = 3, timeout: int = 20) -> Dict[str, Any]
             last_err = exc
             time.sleep(0.4 * (attempt + 1))
     raise RuntimeError(f"Failed ESPN fetch {url}: {last_err}")
+
+
+def resolve_latest_nfl_week(default_week: int = 13) -> int:
+    """Detect current active 2026 NFL regular-season week via ESPN scoreboard (clamped 11..18)."""
+    try:
+        sb = _fetch_json("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard")
+        wk = int((sb.get("week") or {}).get("number") or default_week)
+        return max(11, min(18, wk))
+    except Exception:
+        return default_week
 
 
 def _infer_espn_play_type(raw_type: str, text: str) -> str:
@@ -584,11 +601,27 @@ def _espn_dk_fantasy_pts(pstats: Dict[str, Any]) -> Tuple[float, str]:
     return round(pts, 2), ", ".join(notes) if notes else "no stat"
 
 
-def build_season_w1_w13_film_room() -> Dict[str, Any]:
-    df_w1_w10 = load_and_normalize_w1_w10_pbp()
-    df_w11_w13, w11_w13_games, upcoming_games, w11_w13_pstats = fetch_espn_w11_w13_snaps()
+def build_season_w1_w13_film_room(
+    as_of_date: Optional[str] = None,
+    through_week: Optional[int] = None,
+    auto_latest_week: bool = False,
+) -> Dict[str, Any]:
+    eff_as_of = as_of_date or (
+        datetime.now(timezone.utc).strftime("%Y-%m-%d") if auto_latest_week else "2026-12-07"
+    )
+    eff_max_week = int(
+        through_week
+        if through_week is not None
+        else (resolve_latest_nfl_week() if auto_latest_week else 13)
+    )
+    weeks_tuple = tuple(range(11, max(11, eff_max_week) + 1))
 
-    # Save W11-W13 normalized snaps parquet strictly separately (sacred W1-W10 / W1-W11 untouched)
+    df_w1_w10 = load_and_normalize_w1_w10_pbp()
+    df_w11_w13, w11_w13_games, upcoming_games, w11_w13_pstats = fetch_espn_w11_w13_snaps(
+        weeks=weeks_tuple
+    )
+
+    # Save W11+ normalized snaps parquet strictly separately (sacred W1-W10 / W1-W11 untouched)
     W11_W13_PARQUET_PATH.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(pa.Table.from_pandas(df_w11_w13, preserve_index=False), W11_W13_PARQUET_PATH)
 
@@ -597,7 +630,8 @@ def build_season_w1_w13_film_room() -> Dict[str, Any]:
     w11_cnt = len([g for g in w11_w13_games if g["week"] == 11])
     w12_cnt = len([g for g in w11_w13_games if g["week"] == 12])
     w13_cnt = len([g for g in w11_w13_games if g["week"] == 13])
-    total_completed_games = w1_w10_games + w11_cnt + w12_cnt + w13_cnt
+    w14_plus_cnt = len([g for g in w11_w13_games if g["week"] >= 14])
+    total_completed_games = w1_w10_games + w11_cnt + w12_cnt + w13_cnt + w14_plus_cnt
 
     team_summaries = _summarize_team_splits(df_all)
 
@@ -673,6 +707,8 @@ def build_season_w1_w13_film_room() -> Dict[str, Any]:
 
     master = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "as_of_date": eff_as_of,
+        "through_week": eff_max_week,
         "total_completed_games": total_completed_games,
         "total_plays_analyzed": int(len(df_all)),
         "games_by_source": {
@@ -680,6 +716,7 @@ def build_season_w1_w13_film_room() -> Dict[str, Any]:
             "w11_espn": w11_cnt,
             "w12_espn": w12_cnt,
             "w13_espn_completed": w13_cnt,
+            "w14_plus_espn": w14_plus_cnt,
         },
         "upcoming_games": upcoming_games,
         "season_distortion_totals": {
@@ -701,15 +738,32 @@ def build_season_w1_w13_film_room() -> Dict[str, Any]:
     MASTER_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
     MASTER_JSON_PATH.write_text(to_pure_ascii(json.dumps(master, indent=2) + "\n"), encoding="utf-8")
 
-    # Emit pure 7-bit ASCII reports & trainer feed
-    _write_film_room_markdown(master)
-    _write_failure_autopsy_markdown(master)
-    _write_trainer_feed_jsonl(master)
+    # Emit pure 7-bit ASCII reports & trainer feed (dated folder, default filenames for 2026-12-07)
+    date_slug = eff_as_of.replace("-", "_")
+    film_md_path = (
+        FILM_ROOM_MD_PATH
+        if eff_as_of == "2026-12-07"
+        else REPO_ROOT / "docs" / "predictions" / "research" / eff_as_of / f"SEASON-2026-W1-W{eff_max_week}-EVERY-SNAP-CONTEXTUAL-FILM-ROOM.md"
+    )
+    autopsy_md_path = (
+        AUTOPSY_MD_PATH
+        if eff_as_of == "2026-12-07"
+        else REPO_ROOT / "docs" / "predictions" / "research" / eff_as_of / "WEEK12-WEEK13-DFS-AND-BETTING-FAILURE-AUTOPSY.md"
+    )
+    feed_jsonl_path = (
+        FEED_JSONL_PATH
+        if eff_as_of == "2026-12-07"
+        else REPO_ROOT / "brain" / "feeds" / eff_as_of / f"snap_film_room_w1_w{eff_max_week}_feed_{date_slug}.jsonl"
+    )
+
+    _write_film_room_markdown(master, out_path=film_md_path)
+    _write_failure_autopsy_markdown(master, out_path=autopsy_md_path)
+    _write_trainer_feed_jsonl(master, out_path=feed_jsonl_path)
     return master
 
 
-def _write_film_room_markdown(master: Dict[str, Any]) -> None:
-    FILM_ROOM_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
+def _write_film_room_markdown(master: Dict[str, Any], out_path: Path = FILM_ROOM_MD_PATH) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     dtot = master["season_distortion_totals"]
     teams = master["teams"]
     lines: List[str] = [
@@ -766,11 +820,13 @@ def _write_film_room_markdown(master: Dict[str, Any]) -> None:
             f"| W{g['week']} | `{g['away_team']} @ {g['home_team']}` | `{g['away_score']}-{g['home_score']}` | {g['play_count']} | {g['wiped_explosives']} ({g['wiped_yards']}y) | {g['dpi_hidden_count']} ({g['dpi_hidden_yards']}y) | {g['vulture_run_tds']} | {g['garbage_q4_plays']} | {g['short_field_tds']} | {g['fourth_down_fails']} |"
         )
 
-    FILM_ROOM_MD_PATH.write_text(to_pure_ascii("\n".join(lines) + "\n"), encoding="utf-8")
+    out_path.write_text(to_pure_ascii("\n".join(lines) + "\n"), encoding="utf-8")
 
 
-def _write_failure_autopsy_markdown(master: Dict[str, Any]) -> None:
-    AUTOPSY_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
+def _write_failure_autopsy_markdown(
+    master: Dict[str, Any], out_path: Path = AUTOPSY_MD_PATH
+) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     teams = master["teams"]
     big_shifts = sorted(
         [(tm, t["w1_10_pass_rate"], t["w11_13_pass_rate"], t["w11_13_pass_shift"]) for tm, t in teams.items()],
@@ -817,11 +873,13 @@ def _write_failure_autopsy_markdown(master: Dict[str, Any]) -> None:
         "5. **Corrective Action Locked:** Every projection pipeline MUST query up-to-the-minute W1-W13 ESPN snap logs (`pbp_2026_w11_w13_espn_snaps.parquet`), weight strictly by neutral score state (`abs(diff)<=6`, Q1-Q3), separate solo vs T+A markets, and discount W1-10 priors whenever W11-13 pass-rate/snap-share shift exceeds `>= 5.0%`.",
     ])
 
-    AUTOPSY_MD_PATH.write_text(to_pure_ascii("\n".join(lines) + "\n"), encoding="utf-8")
+    out_path.write_text(to_pure_ascii("\n".join(lines) + "\n"), encoding="utf-8")
 
 
-def _write_trainer_feed_jsonl(master: Dict[str, Any]) -> None:
-    FEED_JSONL_PATH.parent.mkdir(parents=True, exist_ok=True)
+def _write_trainer_feed_jsonl(
+    master: Dict[str, Any], out_path: Path = FEED_JSONL_PATH
+) -> None:
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     rows: List[str] = []
     rows.append(json.dumps({
         "kind": "season_film_room_summary",
@@ -841,13 +899,35 @@ def _write_trainer_feed_jsonl(master: Dict[str, Any]) -> None:
             "kind": "game_snap_inflections",
             **g,
         }))
-    FEED_JSONL_PATH.write_text(to_pure_ascii("\n".join(rows) + "\n"), encoding="utf-8")
+    out_path.write_text(to_pure_ascii("\n".join(rows) + "\n"), encoding="utf-8")
 
 
-def main() -> int:
-    master = build_season_w1_w13_film_room()
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Build 2026 NFL Every-Game Every-Snap Contextual Film Room & Trainer Feed."
+    )
+    parser.add_argument("--as-of-date", default=None, help="ISO date YYYY-MM-DD for dated report/feed outputs")
+    parser.add_argument("--through-week", type=int, default=None, help="Explicit max NFL week (11..18)")
+    parser.add_argument(
+        "--auto-latest-week",
+        action="store_true",
+        help="Auto-detect current active NFL regular-season week from ESPN scoreboard",
+    )
+    return parser
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = build_arg_parser()
+    args = parser.parse_args(argv)
+    master = build_season_w1_w13_film_room(
+        as_of_date=args.as_of_date,
+        through_week=args.through_week,
+        auto_latest_week=bool(args.auto_latest_week),
+    )
     print(json.dumps({
         "status": "OK",
+        "as_of_date": master["as_of_date"],
+        "through_week": master["through_week"],
         "total_completed_games": master["total_completed_games"],
         "total_plays_analyzed": master["total_plays_analyzed"],
         "games_by_source": master["games_by_source"],

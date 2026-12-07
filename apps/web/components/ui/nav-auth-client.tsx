@@ -56,6 +56,7 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
           >
             FOUNDER · COCKPIT
           </Link>
+          <MobileNav isFounder={isFounder} />
         </div>
       );
     }
@@ -68,6 +69,7 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
           >
             {displayName}
           </Link>
+          <MobileNav isFounder={isFounder} />
         </div>
       );
     }
@@ -79,6 +81,7 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
         <Link href="/packages" className="world-header-cta">
           Get Picks -&gt;
         </Link>
+        <MobileNav isFounder={isFounder} />
       </div>
     );
   }

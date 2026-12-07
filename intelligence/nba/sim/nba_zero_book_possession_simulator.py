@@ -1362,7 +1362,7 @@ def simulate_nba_game_10k_worlds(
         z_f = w @ arr["zone_freq"]
         z_a = np.sum(w[:, None] * arr["zone_freq"] * arr["zone_acc"], axis=0) / np.maximum(1e-6, z_f)
         pts_per_fga = float(np.sum(z_f * z_a * ZONE_PTS_ARR))
-        p_ft_trip = _clip(0.50 * ftr * fta_mult, 0.07, 0.22)
+        p_ft_trip = _clip(0.42 * ftr * (1.0 - tov_p) * fta_mult, 0.05, 0.19)
         p_fga = max(0.45, 1.0 - tov_p - p_ft_trip)
         ft_mean = float(np.sum(w * arr["ft_pct"]))
         ppp_single = p_fga * pts_per_fga + p_ft_trip * (2.0 * ft_mean) + p_fga * 0.08 * ft_mean
@@ -1600,7 +1600,7 @@ def simulate_nba_game_10k_worlds(
 
         # Outcome split: Turnover vs FT trip vs FGA
         p_tov = _clip(tov_p_base * (0.65 if is_putback else 1.0), 0.04, 0.22)
-        p_ft_trip = _clip(0.50 * ftr_base * priors["fta_per_48_mult"], 0.06, 0.24)
+        p_ft_trip = _clip(0.42 * ftr_base * (1.0 - p_tov) * priors["fta_per_48_mult"], 0.05, 0.19)
         is_tov = u_outcome < p_tov
         is_ft_trip = (u_outcome >= p_tov) & (u_outcome < p_tov + p_ft_trip)
         is_fga = ~(is_tov | is_ft_trip)

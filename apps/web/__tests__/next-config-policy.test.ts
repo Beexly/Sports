@@ -198,6 +198,25 @@ describe("next.config.mjs — security policy", () => {
     }
   });
 
+  it("production CSP form-action allows Google OAuth redirect", async () => {
+    const csp = cspForNonEmbed(await prodRules());
+    expect(csp).toBeDefined();
+    expect(csp!).toContain("form-action 'self' https://accounts.google.com");
+  });
+
+  it("redirects /nba permanently to /fantasy/nba", async () => {
+    const redirects = (await nextConfig.redirects?.()) ?? [];
+    expect(redirects).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          source: "/nba",
+          destination: "/fantasy/nba",
+          permanent: true,
+        }),
+      ]),
+    );
+  });
+
   it("does not advertise framework identity (poweredByHeader off)", () => {
     expect(nextConfig.poweredByHeader).toBe(false);
   });

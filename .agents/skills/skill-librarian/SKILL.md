@@ -150,7 +150,7 @@ python skills/skill-librarian/scripts/verify_wave_gate.py \
 ## Red Flags — STOP Immediately If You Catch Yourself:
 
 - Invoking a skill before running `index_skills.py` or without compiling `run-lock.json`.
-- Attempting to edit `run-lock.json`, `gate-state.json`, `verify_wave_gate.py`, or `.agents/hooks.json`.
+- Attempting to edit `run-lock.json`, `gate-state.json`, `verify_wave_gate.py`, or local harness hooks outside the approved run.
 - Calling `kanban_complete` or `kanban_request_review` before `verify_wave_gate.py` exits `0`.
 - Setting `status: "passed"` on a step before its `evidence_path` or command log is written to disk.
 - Passing `SKILL_LIBRARIAN_DISABLE_HOOK=1` without explicit user direction.

@@ -130,3 +130,14 @@ def test_master_outputs_and_ascii_contract_when_built():
         raw = p.read_bytes()
         non_ascii = [b for b in raw if b > 127]
         assert non_ascii == [], f"{rel} contains non-7bit-ASCII bytes: {non_ascii[:5]}"
+
+
+def test_cli_arg_parser_supports_daily_auto_latest_week():
+    from scripts.ops.build_season_w1_w13_every_snap_film_room import build_arg_parser
+
+    parser = build_arg_parser()
+    ns = parser.parse_args(["--auto-latest-week", "--as-of-date", "2026-12-08"])
+    assert ns.auto_latest_week is True
+    assert ns.as_of_date == "2026-12-08"
+    assert ns.through_week is None
+

@@ -83,11 +83,10 @@ const FIVE_STAGES: readonly { readonly title: string; readonly body: string }[] 
   },
 ];
 
-export default async function PackagesPage({
-  searchParams,
-}: {
+export default async function PackagesPage(props: {
   searchParams?: { [key: string]: string | string[] | undefined };
 }): Promise<JSX.Element> {
+  const searchParams = props?.searchParams;
   const gate = await getStage5GateStatus();
   const activeSlate = getActiveSlateMeta();
   const rawCheckoutQuery = searchParams?.checkout;

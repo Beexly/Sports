@@ -27,7 +27,7 @@ import sys
 import time
 import unicodedata
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 from zoneinfo import ZoneInfo
@@ -277,42 +277,60 @@ def load_stage0_nba_excluded_players(
     return out
 
 
-def load_nba_situational_context(repo_root: Path = REPO_ROOT) -> Dict[str, Dict[str, Any]]:
-    """Loads per-team NBA Stage-0 / situational tags (b2b, altitude, blowout_risk) from workflow dossiers and 26-layer packet."""
-    team_ctx: Dict[str, Dict[str, Any]] = {}
+def _parse_iso_date(raw: Any) -> Optional[date]:
+    txt = str(raw or "").strip()[:10]
+    if not txt:
+        return None
+    try:
+        return date.fromisoformat(txt)
+    except ValueError:
+        return None
 
-    packet_path = repo_root / "data" / "nba" / "nba_26_layer_sample_packet.json"
-    if packet_path.is_file():
+
+def _has_fresh_nba_stage0_truth(
+    repo_root: Path = REPO_ROOT,
+    current_slate_date: Optional[str] = None,
+    max_date_delta_days: int = 1,
+) -> bool:
+    target_date = _parse_iso_date(current_slate_date or _current_us_slate_date())
+    if target_date is None:
+        return False
+    nba_dir = repo_root / "data" / "nba"
+    candidates: List[Path] = [nba_dir / f"stage0_truth_{target_date.isoformat()}.json", nba_dir / "stage0_truth_latest.json"]
+    for cand in candidates:
+        if not cand.is_file():
+            continue
         try:
-            pkt = json.loads(packet_path.read_text(encoding="utf-8"))
-            home = str(pkt.get("home_team") or "").upper()
-            away = str(pkt.get("away_team") or "").upper()
-            layers = pkt.get("layers") or {}
-            l01 = (layers.get("L01_nba_schedule_and_tipoff") or {}).get("signals") or {}
-            l06 = (layers.get("L06_nba_altitude_travel_and_dcap") or {}).get("signals") or {}
-            l24 = (layers.get("L24_nba_bench_stints_and_garbage_upside") or {}).get("signals") or {}
-            is_alt = bool(l06.get("is_high_altitude_venue")) or home in HIGH_ALTITUDE_NBA_TEAMS
-            blowout_prob = float(l24.get("blowout_mop_up_prob") or 0.0)
-            matchup = f"{away}@{home}" if away and home else ""
-            for side, tm in (("home", home), ("away", away)):
-                if not tm:
-                    continue
-                team_ctx[tm] = {
-                    "b2b": bool(l01.get(f"{side}_is_b2b")),
-                    "altitude": is_alt,
-                    "blowout_risk": blowout_prob >= 0.15,
-                    "blowout_prob": round(blowout_prob, 4),
-                    "effective_spot": str(l01.get(f"{side}_effective_spot") or "NORMAL_REST"),
-                    "matchup": matchup,
-                }
-        except (OSError, ValueError, TypeError) as exc:
-            logging.getLogger(__name__).warning("nba_26_layer packet context load failed: %s", exc)
+            doc = json.loads(cand.read_text(encoding="utf-8"))
+            doc_date = _parse_iso_date(doc.get("slate_date"))
+            if doc_date is not None and abs((target_date - doc_date).days) <= max_date_delta_days:
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def load_nba_situational_context(
+    repo_root: Path = REPO_ROOT,
+    current_slate_date: Optional[str] = None,
+    max_date_delta_days: int = 1,
+) -> Dict[str, Dict[str, Any]]:
+    """Loads per-team NBA Stage-0 / situational tags strictly from date-fresh workflow dossiers."""
+    team_ctx: Dict[str, Dict[str, Any]] = {}
+    target_date = _parse_iso_date(current_slate_date or _current_us_slate_date())
 
     engine_nba_dir = repo_root / "data" / "engine" / "nba"
-    if engine_nba_dir.is_dir():
+    if engine_nba_dir.is_dir() and target_date is not None:
         for dossier_path in sorted(engine_nba_dir.glob("nba_workflow_dossier_*.json")):
             try:
                 doc = json.loads(dossier_path.read_text(encoding="utf-8"))
+                doc_date = _parse_iso_date(doc.get("slate_date"))
+                if doc_date is None:
+                    m = re.search(r"nba_workflow_dossier_(\d{4}-\d{2}-\d{2})_", dossier_path.name)
+                    doc_date = _parse_iso_date(m.group(1)) if m else None
+                if doc_date is None or abs((target_date - doc_date).days) > max_date_delta_days:
+                    continue
+
                 home = str(doc.get("home_team") or "").upper()
                 away = str(doc.get("away_team") or "").upper()
                 matchup = str(doc.get("matchup") or (f"{away}@{home}" if away and home else ""))
@@ -327,19 +345,14 @@ def load_nba_situational_context(repo_root: Path = REPO_ROOT) -> Dict[str, Dict[
                 for side, tm in (("home", home), ("away", away)):
                     if not tm:
                         continue
-                    prev = team_ctx.get(tm) or {}
-                    prev_prob = prev.get("blowout_prob")
-                    blow_flag = (
-                        abs(expected_margin) >= 8.0
-                        or (prev_prob is not None and float(prev_prob) >= 0.15)
-                        or b2b_alt_blow >= 0.20
-                    )
+                    blow_flag = abs(expected_margin) >= 8.0 or b2b_alt_blow >= 0.20
                     team_ctx[tm] = {
+                        "slate_date": doc_date.isoformat(),
                         "b2b": bool(l01.get(f"{side}_is_b2b")),
-                        "altitude": bool(prev.get("altitude") or is_alt),
+                        "altitude": is_alt,
                         "blowout_risk": blow_flag,
                         "expected_margin": round(expected_margin, 2),
-                        "effective_spot": str(l01.get(f"{side}_effective_spot") or prev.get("effective_spot") or "NORMAL_REST"),
+                        "effective_spot": str(l01.get(f"{side}_effective_spot") or "NORMAL_REST"),
                         "matchup": matchup,
                         "stage0_verified": bool(s0.get("stage0_receipt_sha256")),
                     }
@@ -351,12 +364,14 @@ def load_nba_situational_context(repo_root: Path = REPO_ROOT) -> Dict[str, Dict[
 def _attach_nba_situational_context(
     edges: List[Dict[str, Any]],
     repo_root: Path = REPO_ROOT,
+    current_slate_date: Optional[str] = None,
 ) -> None:
     nba_edges = [e for e in edges if str(e.get("sport") or "").upper() == "NBA"]
     if not nba_edges:
         return
-    team_ctx = load_nba_situational_context(repo_root=repo_root)
-    stage0_ok = (repo_root / "data" / "nba" / "stage0_truth_latest.json").is_file()
+    effective_slate_date = current_slate_date or _current_us_slate_date()
+    team_ctx = load_nba_situational_context(repo_root=repo_root, current_slate_date=effective_slate_date)
+    stage0_ok = _has_fresh_nba_stage0_truth(repo_root=repo_root, current_slate_date=effective_slate_date)
     for e in nba_edges:
         tm = str(e.get("team") or "").upper()
         ctx = team_ctx.get(tm)

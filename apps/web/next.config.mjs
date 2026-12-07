@@ -388,6 +388,7 @@ const nextConfig = {
       { source: "/subscribe", destination: "/pricing", permanent: false },
       { source: "/packs", destination: "/packages", permanent: true },
       { source: "/dfs", destination: "/fantasy/dfs", permanent: true },
+      { source: "/nba", destination: "/fantasy/nba", permanent: true },
       { source: "/injuries", destination: "/stats/injuries", permanent: false },
       { source: "/injury-report", destination: "/stats/injuries", permanent: false },
       { source: "/depth-chart", destination: "/stats/depth", permanent: false },
@@ -450,7 +451,7 @@ const nextConfig = {
     const baseCsp = [
       "default-src 'self'",
       "base-uri 'self'",
-      "form-action 'self'",
+      "form-action 'self' https://accounts.google.com",
       "object-src 'none'",
       "frame-ancestors 'self'",
       `script-src ${isDev ? scriptSrcDev : scriptSrcProd}`,

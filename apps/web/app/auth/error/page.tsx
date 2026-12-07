@@ -15,11 +15,10 @@ export const metadata: Metadata = {
   title: "Sign-in error",
 };
 
-export default function AuthErrorPage({
-  searchParams,
-}: {
-  searchParams: { error?: string };
+export default function AuthErrorPage(props: {
+  searchParams?: { error?: string };
 }) {
+  const searchParams = props?.searchParams;
   const errorMessages: Record<string, string> = {
     Configuration:
       "Something's misconfigured on my side. Try again in a minute, or email hq@galaxysportsedge.com if it sticks.",
@@ -29,7 +28,7 @@ export default function AuthErrorPage({
   };
 
   const message =
-    errorMessages[searchParams.error ?? "Default"] ??
+    errorMessages[searchParams?.error ?? "Default"] ??
     errorMessages["Default"]!;
 
   return (

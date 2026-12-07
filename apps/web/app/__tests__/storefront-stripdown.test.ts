@@ -133,7 +133,7 @@ describe("storefront stripdown: surfaces render", () => {
   });
 
   it("renders PackagesPage with the two-door storefront hero and Stage-5 gate band", async () => {
-    const { container } = render(await PackagesPage());
+    const { container } = render(await PackagesPage({}));
 
     expect(container.textContent).toContain("Two doors. One standard.");
     expect(container.textContent).toContain("Choose Your Football Pack");

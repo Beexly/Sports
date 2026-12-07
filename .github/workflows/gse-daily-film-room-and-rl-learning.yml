@@ -1,0 +1,96 @@
+name: GSE Daily Film Room and RL Learning
+
+on:
+  schedule:
+    # Daily at 13:30 UTC (7:30 AM CT), outside 08:30-12:30 UTC Neon sleep window
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gse-daily-film-room-and-rl-learning
+  cancel-in-progress: false
+
+env:
+  PUBLIC_PICKS_ENABLED: "false"
+  LIVE_BOARD: "false"
+  PUBLISH_LEDGER: "false"
+  PERFORMANCE_STATS: "false"
+  GSE_GLOBAL_KILL_SWITCH: ${{ vars.GSE_GLOBAL_KILL_SWITCH || 'false' }}
+  GSE_MAX_COST_USD: "0.0"
+  GSE_MAX_LOOP_TURNS: "20"
+
+jobs:
+  daily-film-room-and-rl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Runtime Kill-Switch & Neon Sleep Window Guard (08:30-12:30 UTC)
+        id: sleep_guard
+        shell: bash
+        run: |
+          KILL_LOWER="$(printf '%s' "${GSE_GLOBAL_KILL_SWITCH:-false}" | tr '[:upper:]' '[:lower:]')"
+          if [ "$KILL_LOWER" = "true" ] || [ "$KILL_LOWER" = "1" ] || [ "$KILL_LOWER" = "on" ]; then
+            echo "GSE_GLOBAL_KILL_SWITCH is active; skipping job cleanly."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          UTC_HM="$(date -u +%H%M)"
+          UTC_INT="$((10#$UTC_HM))"
+          if [ "$UTC_INT" -ge 830 ] && [ "$UTC_INT" -lt 1230 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Skipping inside Neon sleep window (UTC=${UTC_HM}, window=0830-1230)."
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repository
+        if: steps.sleep_guard.outputs.skip != 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        if: steps.sleep_guard.outputs.skip != 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        if: steps.sleep_guard.outputs.skip != 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas pyarrow requests
+
+      - name: Run Daily NFL & NBA Every-Snap / Every-Game Film Rooms
+        if: steps.sleep_guard.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          TODAY_UTC="$(date -u +%Y-%m-%d)"
+          python scripts/ops/build_season_w1_w13_every_snap_film_room.py --auto-latest-week --as-of-date "$TODAY_UTC"
+          python scripts/ops/build_nba_contextual_film_room_and_rl_autopsy.py --as-of-date "$TODAY_UTC"
+
+      - name: Commit updated Film Room reports and trainer feeds (never sacred files)
+        if: steps.sleep_guard.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "gse-automation-bot"
+          git config user.email "bot@galaxysportsedge.com"
+          git add \
+            brain/feeds/ \
+            data/engine/ \
+            data/nba/lake/espn_2026_27_recent_film_room_pbp.parquet \
+            data/nba/lake/espn_2026_27_recent_film_room_player_box.parquet \
+            data/nflverse/pbp_2026_w11_w13_espn_snaps.parquet \
+            docs/predictions/research/ || true
+          if git diff --cached --quiet; then
+            echo "No new film-room updates to commit."
+            exit 0
+          fi
+          TODAY_UTC="$(date -u +%Y-%m-%d)"
+          git commit -m "chore(film-room): daily NFL+NBA contextual film room & RL feeds (${TODAY_UTC})"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main

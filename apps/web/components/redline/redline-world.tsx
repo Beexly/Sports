@@ -565,6 +565,14 @@ export function RedlineWorld({
                 All Slate Packs -&gt;
               </Link>
             </div>
+            <div className="world-fast-doors" data-testid="world-fast-doors" aria-label="Direct 1-click platform doors">
+              <Link href="/ev" className="preview-chip preview-chip-accent">Live Price Gaps</Link>
+              <Link href="/picks" className="preview-chip">Tonight&apos;s Picks</Link>
+              <Link href="/fantasy/dfs" className="preview-chip">NFL DFS</Link>
+              <Link href="/fantasy/nba" className="preview-chip">NBA Board</Link>
+              <Link href="/weather" className="preview-chip">Stadium Weather</Link>
+              <Link href="/record" className="preview-chip">Public Record</Link>
+            </div>
           </div>
 
           <div className="plate-copy plate-b" data-active={stage === 1} data-no-camera>
@@ -695,6 +703,10 @@ export function RedlineWorld({
               <button type="button" className="preview-chip" onClick={() => setPanel("slate")}>Preview Sealed Calls &amp; Props</button>
               <button type="button" className="preview-chip" onClick={() => setPanel("board")}>Browse {activeSlate.slateLabel} Matchups{displayWriteups.length > 0 ? ` (${displayWriteups.length})` : ""}</button>
               <Link href="/ev" className="preview-chip preview-chip-accent">Open Live Price Gaps -&gt;</Link>
+              <Link href="/picks" className="preview-chip">Tonight&apos;s Picks</Link>
+              <Link href="/fantasy/nba" className="preview-chip">NBA Board</Link>
+              <Link href="/weather" className="preview-chip">Stadium Weather</Link>
+              <Link href="/record" className="preview-chip">Public Record</Link>
             </div>
             <div className="sideline">
               {displayWriteups.slice(0, 6).map((fixture) => (

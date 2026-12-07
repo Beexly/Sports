@@ -21,19 +21,20 @@ export const metadata: Metadata = {
 // ─────────────────────────────────────────────
 
 interface SignInPageProps {
-  searchParams: { callbackUrl?: string; error?: string };
+  searchParams?: { callbackUrl?: string; error?: string };
 }
 
-export default async function SignInPage({ searchParams }: SignInPageProps) {
+export default async function SignInPage(props: SignInPageProps) {
+  const searchParams = props?.searchParams;
   const session = await auth();
 
   // Already signed in — redirect to callbackUrl or dashboard.
   // safeCallbackUrl() strips any absolute/external URL to prevent open redirects.
   if (session?.user) {
-    redirect(safeCallbackUrl(searchParams.callbackUrl));
+    redirect(safeCallbackUrl(searchParams?.callbackUrl));
   }
 
-  const errorMessage = getErrorMessage(searchParams.error);
+  const errorMessage = getErrorMessage(searchParams?.error);
 
   return (
     // <main id="main-content">, not a bare <div>: the root layout renders a
@@ -80,7 +81,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
           action={async () => {
             "use server";
             await signIn("google", {
-              redirectTo: safeCallbackUrl(searchParams.callbackUrl),
+              redirectTo: safeCallbackUrl(searchParams?.callbackUrl),
             });
           }}
         >
