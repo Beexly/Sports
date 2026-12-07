@@ -136,12 +136,27 @@ const config: NextAuthConfig = {
     GoogleProvider({
       clientId: googleOAuthCredential("GOOGLE_CLIENT_ID"),
       clientSecret: googleOAuthCredential("GOOGLE_CLIENT_SECRET"),
+      allowDangerousEmailAccountLinking: true,
     }),
   ],
   // Bound token lifetime so any stale claim (role, entitlement) self-heals within
   // a day even on the paths that don't re-resolve it — defense-in-depth for revocation.
   session: { strategy: "jwt", maxAge: 24 * 60 * 60 },
   callbacks: {
+    async signIn({ account, profile }) {
+      if (account?.provider === "google") {
+        const rawEmail =
+          typeof (profile as { email?: unknown } | undefined)?.email === "string"
+            ? ((profile as { email: string }).email)
+            : null;
+        const emailVerified =
+          (profile as { email_verified?: unknown } | undefined)?.email_verified === true;
+        if (!emailVerified || !isAsciiEmail(rawEmail)) {
+          return false;
+        }
+      }
+      return true;
+    },
     /**
      * Post-sign-in / post-sign-out destination gate.
      *
@@ -164,7 +179,15 @@ const config: NextAuthConfig = {
     async jwt({ token, user, profile }) {
       if (user) {
         token.sub = user.id;
-        token.role = (user as unknown as { role?: UserRole }).role ?? "USER";
+        const initialEmail =
+          typeof token.email === "string"
+            ? token.email
+            : typeof user.email === "string"
+              ? user.email
+              : null;
+        token.role = isAdminEmail(initialEmail)
+          ? "ADMIN"
+          : ((user as unknown as { role?: UserRole }).role ?? "USER");
         // D-1: first sign-in — stamp emailVerified from Google's email_verified
         // claim (see stampEmailVerifiedFromProfile). `profile` carries the raw
         // OIDC ID-token claims. Fire-and-forget: a failed write must not break

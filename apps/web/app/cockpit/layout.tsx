@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth";
 import { Footer } from "@/components/ui/footer";
 import { CockpitNav, type CockpitNavGroup } from "@/components/cockpit/cockpit-nav";
 import { CockpitCommandPalette } from "@/components/cockpit/cockpit-command-palette";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 
 /**
  * Cockpit layout  -  admin-only, internal-only.
@@ -143,8 +144,11 @@ export default async function CockpitLayout({
               </span>
             )}
           </div>
-          <div className="text-xs text-ion-3">
-            Signed in as <span className="text-ion-1">{session.user.email}</span>
+          <div className="flex items-center gap-3 text-xs text-ion-3">
+            <span>
+              Signed in as <span className="text-ion-1">{session.user.email}</span>
+            </span>
+            <SignOutButton />
           </div>
         </div>
       </header>

@@ -85,7 +85,15 @@ function MobileSection({ section, onNavigate }: { section: Section; onNavigate: 
 // Focusable elements considered part of the trap — links and enabled buttons.
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled])';
 
-export function MobileNav({ isFounder = false }: { readonly isFounder?: boolean } = {}) {
+export function MobileNav({
+  isFounder = false,
+  isSignedIn = false,
+  onSignOut,
+}: {
+  readonly isFounder?: boolean;
+  readonly isSignedIn?: boolean;
+  readonly onSignOut?: () => void;
+} = {}) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -173,6 +181,21 @@ export function MobileNav({ isFounder = false }: { readonly isFounder?: boolean 
           {SECTIONS.map((section) => (
             <MobileSection key={section.heading} section={section} onNavigate={() => setOpen(false)} />
           ))}
+          {isSignedIn && onSignOut && (
+            <div className="mobile-nav-section">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  onSignOut();
+                }}
+                data-testid="mobile-nav-signout"
+                className="mobile-nav-link w-full text-left"
+              >
+                Sign out
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -204,6 +204,23 @@ describe("next.config.mjs — security policy", () => {
     expect(csp!).toContain("form-action 'self' https://accounts.google.com");
   });
 
+  it("production CSP and response headers satisfy Sign In With Google GIS and FedCM requirements", async () => {
+    const rules = await prodRules();
+    const nonEmbedRule = rules.find((r) => r.source.includes("?!"));
+    expect(nonEmbedRule).toBeDefined();
+    const headerMap = new Map(
+      (nonEmbedRule?.headers ?? []).map((h) => [h.key.toLowerCase(), h.value]),
+    );
+    const csp = headerMap.get("content-security-policy") ?? "";
+    expect(csp).toContain("https://accounts.google.com/gsi/client");
+    expect(csp).toContain("https://accounts.google.com/gsi/");
+    expect(csp).toContain("https://accounts.google.com/gsi/style");
+    expect(headerMap.get("cross-origin-opener-policy")).toBe("same-origin-allow-popups");
+    expect(headerMap.get("permissions-policy")).toContain(
+      'identity-credentials-get=(self "https://accounts.google.com")',
+    );
+  });
+
   it("redirects /nba permanently to /fantasy/nba", async () => {
     const redirects = (await nextConfig.redirects?.()) ?? [];
     expect(redirects).toEqual(

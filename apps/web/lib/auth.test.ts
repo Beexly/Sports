@@ -589,3 +589,40 @@ describe("NextAuth config — redirect callback (open-redirect gate)", () => {
     }
   });
 });
+
+describe("NextAuth config - signIn verified ASCII email gate", () => {
+  const signInCallback = () =>
+    (capturedConfig["callbacks"] as {
+      signIn?: (ctx: {
+        account?: { provider?: string } | null;
+        profile?: Record<string, unknown>;
+      }) => Promise<boolean>;
+    }).signIn;
+
+  it("permits verified plain-ASCII Google profile sign-in", async () => {
+    const cb = signInCallback();
+    expect(typeof cb).toBe("function");
+    await expect(
+      cb!({
+        account: { provider: "google" },
+        profile: { email: "baxley.garrett@gmail.com", email_verified: true },
+      }),
+    ).resolves.toBe(true);
+  });
+
+  it("rejects Google profile with email_verified !== true or non-ASCII homoglyph email", async () => {
+    const cb = signInCallback()!;
+    await expect(
+      cb({
+        account: { provider: "google" },
+        profile: { email: "baxley.garrett@gmail.com", email_verified: false },
+      }),
+    ).resolves.toBe(false);
+    await expect(
+      cb({
+        account: { provider: "google" },
+        profile: { email: "baxley.garrett\uff20gmail.com", email_verified: true },
+      }),
+    ).resolves.toBe(false);
+  });
+});

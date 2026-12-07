@@ -10,6 +10,7 @@ import { publicRateOrNull } from "@/lib/ledger/display-guard";
 import { RiskDisclosure } from "@/components/ui/risk-disclosure";
 import { BillingNoticeBanner } from "@/components/ui/billing-notice-banner";
 import { ManageSubscriptionButton } from "@/components/ui/manage-subscription-button";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { getBillingNotice } from "@/lib/billing/notice";
 import { getUserEntitlements } from "@/lib/entitlements";
 import { reconcileUserEntitlement } from "@/lib/billing/reconcile-entitlements";
@@ -126,7 +127,7 @@ export default async function DashboardPage({
 
   // Server-side tier gate (rule #3): FREE members see their 1 daily FREE
   // pick without confidence; PRO+ sees the full slate with confidence.
-  const entitlements = await getUserEntitlements(user.id);
+  const entitlements = await getUserEntitlements(user.id, user.email);
   const phaseName = getCurrentPricingPhase().name;
 
   const [
@@ -311,11 +312,20 @@ export default async function DashboardPage({
             {BRAND_NAME}
           </Link>
           <nav className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-xs text-ion-2">
+            {user.role === "ADMIN" && (
+              <Link
+                href="/cockpit"
+                className="inline-flex min-h-11 items-center py-2 font-semibold text-orbital-cyan hover:text-ion-white"
+              >
+                Founder Cockpit
+              </Link>
+            )}
             <Link href="/picks" className="inline-flex min-h-11 items-center py-2 hover:text-ion-white">Picks</Link>
             <Link href="/performance" className="inline-flex min-h-11 items-center py-2 hover:text-ion-white">Performance</Link>
             <Link href="/pricing" className="inline-flex min-h-11 items-center py-2 hover:text-ion-white">Pricing</Link>
             <span aria-hidden="true" className="hidden text-mineral-hi sm:inline">|</span>
             <span className="max-w-[45vw] truncate text-ion-2">{user.email}</span>
+            <SignOutButton />
           </nav>
         </div>
       </header>

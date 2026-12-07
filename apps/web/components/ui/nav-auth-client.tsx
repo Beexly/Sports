@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MobileNav } from "@/components/ui/mobile-nav";
+import { signOutWithGoogleCleanup } from "@/lib/auth/google-gsi-client";
 
 interface WhoAmIResponse {
   readonly authenticated?: boolean;
@@ -44,6 +45,9 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
   const isFounder = Boolean(isSignedIn && state?.isFounder);
   const displayName =
     state?.user?.name?.trim() || state?.user?.email?.trim() || "Member";
+  const handleSignOut = () => {
+    void signOutWithGoogleCleanup();
+  };
 
   if (compact) {
     if (isFounder) {
@@ -56,7 +60,7 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
           >
             FOUNDER · COCKPIT
           </Link>
-          <MobileNav isFounder={isFounder} />
+          <MobileNav isFounder={isFounder} isSignedIn={isSignedIn} onSignOut={handleSignOut} />
         </div>
       );
     }
@@ -69,7 +73,7 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
           >
             {displayName}
           </Link>
-          <MobileNav isFounder={isFounder} />
+          <MobileNav isFounder={isFounder} isSignedIn={isSignedIn} onSignOut={handleSignOut} />
         </div>
       );
     }
@@ -81,7 +85,7 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
         <Link href="/packages" className="world-header-cta">
           Get Picks -&gt;
         </Link>
-        <MobileNav isFounder={isFounder} />
+        <MobileNav isFounder={isFounder} isSignedIn={isSignedIn} onSignOut={handleSignOut} />
       </div>
     );
   }
@@ -101,6 +105,14 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
             <Link href="/dashboard" className="btn btn-ghost btn-sm">
               {displayName}
             </Link>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              data-testid="nav-signout-button"
+              className="btn btn-ghost btn-sm"
+            >
+              Sign out
+            </button>
           </>
         ) : isSignedIn ? (
           <>
@@ -116,6 +128,14 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
             >
               {state?.tier === "FREE" ? "Get Today's Picks" : `${state?.tier ?? "MEMBER"} DESK`}
             </Link>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              data-testid="nav-signout-button"
+              className="btn btn-ghost btn-sm"
+            >
+              Sign out
+            </button>
           </>
         ) : (
           <>
@@ -129,7 +149,7 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
         )}
       </div>
 
-      <MobileNav isFounder={isFounder} />
+      <MobileNav isFounder={isFounder} isSignedIn={isSignedIn} onSignOut={handleSignOut} />
     </div>
   );
 }

@@ -441,13 +441,13 @@ const nextConfig = {
     // (the production bundle has zero `eval(` / `new Function(` calls). Splitting
     // it out of the production `script-src` is the security fix — see P13-05.
     const scriptSrcProd =
-      "'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms https://js.stripe.com https://static.cloudflareinsights.com https://us-assets.i.posthog.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googletagservices.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://ep2.adtrafficquality.google";
+      "'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://www.clarity.ms https://scripts.clarity.ms https://js.stripe.com https://static.cloudflareinsights.com https://us-assets.i.posthog.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://www.googletagservices.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://ep2.adtrafficquality.google";
     const scriptSrcDev = `${scriptSrcProd} 'unsafe-eval'`;
     // Sentry + PostHog client-side telemetry: connect-src must allow Sentry ingest
     // and PostHog US cloud endpoints or client DSN / $pageview transport silently
     // fails in production (and triggers CSP rejections on Mobile Safari).
     const connectSrc =
-      "'self' https://www.clarity.ms https://*.clarity.ms https://*.vercel-insights.com https://api.stripe.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://cloudflareinsights.com https://us.i.posthog.com https://us-assets.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google";
+      "'self' https://accounts.google.com/gsi/ https://accounts.google.com https://www.clarity.ms https://*.clarity.ms https://*.vercel-insights.com https://api.stripe.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://cloudflareinsights.com https://us.i.posthog.com https://us-assets.i.posthog.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com https://pagead2.googlesyndication.com https://*.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google";
     const baseCsp = [
       "default-src 'self'",
       "base-uri 'self'",
@@ -455,11 +455,11 @@ const nextConfig = {
       "object-src 'none'",
       "frame-ancestors 'self'",
       `script-src ${isDev ? scriptSrcDev : scriptSrcProd}`,
-      "style-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https:",
       `connect-src ${connectSrc}`,
-      "frame-src https://js.stripe.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://ep2.adtrafficquality.google",
+      "frame-src https://accounts.google.com/gsi/ https://accounts.google.com https://js.stripe.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://ep2.adtrafficquality.google",
       "worker-src 'self' blob:",
     ];
     const cspValue = isDev
@@ -504,8 +504,13 @@ const nextConfig = {
           },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
+            key: "Cross-Origin-Opener-Policy",
+            value: "same-origin-allow-popups",
+          },
+          {
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
+            value:
+              'camera=(), microphone=(), geolocation=(), payment=(self "https://js.stripe.com"), identity-credentials-get=(self "https://accounts.google.com")',
           },
         ],
       },

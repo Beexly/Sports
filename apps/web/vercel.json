@@ -128,8 +128,12 @@
           "value": "strict-origin-when-cross-origin"
         },
         {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=(self \"https://js.stripe.com\")"
+          "value": "camera=(), microphone=(), geolocation=(), payment=(self \"https://js.stripe.com\"), identity-credentials-get=(self \"https://accounts.google.com\")"
         }
       ]
     },

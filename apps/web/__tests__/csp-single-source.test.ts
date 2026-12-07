@@ -319,4 +319,22 @@ describe("Content-Security-Policy single source of truth", () => {
         `beacon origins); keep it, and keep the CSP out of BOTH vercel.json copies.`,
     ).toHaveLength(1);
   });
+
+  it("keeps Sign In With Google GIS CSP origins and FedCM/COOP headers aligned across next.config.mjs and vercel.json", async () => {
+    const fromNext = cspValuesOnNonEmbedSource(await nextProductionHeaderRules());
+    const parsedNext = parseCsp(fromNext[0] as string);
+    expect(parsedNext.get("script-src")?.has("https://accounts.google.com/gsi/client")).toBe(true);
+    expect(parsedNext.get("frame-src")?.has("https://accounts.google.com/gsi/")).toBe(true);
+    expect(parsedNext.get("connect-src")?.has("https://accounts.google.com/gsi/")).toBe(true);
+    expect(parsedNext.get("style-src")?.has("https://accounts.google.com/gsi/style")).toBe(true);
+
+    const vercelNonEmbedHeaders = vercelHeaderRules(LIVE_VERCEL_CONFIG)
+      .filter((r) => r.source === NON_EMBED_SOURCE)
+      .flatMap((r) => r.headers);
+    const vercelHeaderMap = new Map(vercelNonEmbedHeaders.map((h) => [h.key.toLowerCase(), h.value]));
+    expect(vercelHeaderMap.get("cross-origin-opener-policy")).toBe("same-origin-allow-popups");
+    expect(vercelHeaderMap.get("permissions-policy")).toContain(
+      'identity-credentials-get=(self "https://accounts.google.com")',
+    );
+  });
 });

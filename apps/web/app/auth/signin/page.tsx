@@ -6,6 +6,7 @@ import Link from "next/link";
 import { BRAND_NAME } from "@/lib/brand";
 import { GeneratedPlate } from "@/components/immersive/generated-plate";
 import { BrandLockup } from "@/components/brand/brand-lockup";
+import { GoogleIdentitySignIn } from "@/components/auth/google-identity-signin";
 
 /**
  * C-330. Same gap as /auth/error: no metadata, so the page inherited the root
@@ -16,24 +17,35 @@ export const metadata: Metadata = {
   title: "Sign in",
 };
 
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 // Page
-// ─────────────────────────────────────────────
+// ---------------------------------------------
 
 interface SignInPageProps {
-  searchParams?: { callbackUrl?: string; error?: string };
+  searchParams?: { callbackUrl?: string; error?: string; signedOut?: string };
 }
 
 export default async function SignInPage(props: SignInPageProps) {
   const searchParams = props?.searchParams;
   const session = await auth();
 
-  // Already signed in — redirect to callbackUrl or dashboard.
+  // Already signed in - redirect to callbackUrl, /cockpit for founders, or /dashboard.
   // safeCallbackUrl() strips any absolute/external URL to prevent open redirects.
   if (session?.user) {
-    redirect(safeCallbackUrl(searchParams?.callbackUrl));
+    const destination =
+      !searchParams?.callbackUrl && session.user.role === "ADMIN"
+        ? "/cockpit"
+        : safeCallbackUrl(searchParams?.callbackUrl);
+    redirect(destination);
   }
 
+  const rawClientId = (
+    process.env["GOOGLE_CLIENT_ID"] ??
+    process.env["NEXT_PUBLIC_GOOGLE_CLIENT_ID"] ??
+    ""
+  ).trim();
+  const googleClientId =
+    rawClientId && rawClientId !== "dev-noop" ? rawClientId : null;
   const errorMessage = getErrorMessage(searchParams?.error);
 
   return (
@@ -47,10 +59,10 @@ export default async function SignInPage(props: SignInPageProps) {
       id="main-content"
       className="relative isolate flex min-h-screen flex-col items-center justify-center overflow-hidden bg-obsidian px-4 py-12"
     >
-      {/* Atmosphere — calm deep-space plate, truth rendered on top */}
+      {/* Atmosphere - calm deep-space plate, truth rendered on top */}
       <GeneratedPlate assetId="intro-galaxy" className="-z-10 opacity-20" />
 
-      {/* Logo — the official lockup (FE-18), not a generic placeholder mark */}
+      {/* Logo - the official lockup (FE-18), not a generic placeholder mark */}
       <div className="mb-10">
         <BrandLockup />
       </div>
@@ -76,7 +88,14 @@ export default async function SignInPage(props: SignInPageProps) {
           </div>
         )}
 
-        {/* Google OAuth form — server action */}
+        {/* Pattern A BFF Sign In With Google (GIS One Tap + FedCM button) */}
+        <GoogleIdentitySignIn
+          clientId={googleClientId}
+          callbackUrl={searchParams?.callbackUrl}
+          autoSelect={searchParams?.signedOut !== "1"}
+        />
+
+        {/* Google OAuth form - server action redirect fallback */}
         <form
           action={async () => {
             "use server";
