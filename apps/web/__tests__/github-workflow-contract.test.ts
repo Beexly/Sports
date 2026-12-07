@@ -267,9 +267,11 @@ describe("workflow schedule literals", () => {
     }
   });
 
-  it("only allowlisted NBA/security workflows have an ACTIVE (uncommented) `- cron:` line", () => {
+  it("only allowlisted NBA/security/daily-ops workflows have an ACTIVE (uncommented) `- cron:` line", () => {
     const allowedActiveCronWorkflows = new Set([
       "ev-live-snapshot-publisher.yml",
+      "gse-daily-film-room-and-rl-learning.yml",
+      "gse-daily-site-health-and-links.yml",
       "nba-daily-slate-refresh.yml",
       "nba-pinnacle-487-paper-loop.yml",
       "nfl-nba-hands-off-automation.yml",
