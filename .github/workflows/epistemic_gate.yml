@@ -14,7 +14,7 @@ concurrency:
 jobs:
   epistemic-gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 25
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -46,12 +46,33 @@ jobs:
         run: |
           python tests/verify_out_of_sample_calibration.py --enforce-gate
 
-      - name: Run Full Pytest Suite
+      - name: Run Deterministic Epistemic & Calibration Pytest Suite
         env:
           # src layout + in-repo packages the tests import by top-level name
           # (gse_engine, galaxy_conformal_ot). Make both resolvable explicitly.
-          PYTHONPATH: src:packages/galaxy-conformal-ot
+          PYTHONPATH: src:packages/galaxy-conformal-ot:.
           # Standalone typescript install from the step above (test_fabric_philox_cross_lang_parity).
           TYPESCRIPT_ROOT: ${{ runner.temp }}/tsdeps
         run: |
-          python -m pytest tests -q --ignore=tests/test_openai_10_repos_jules_and_opendots.py --ignore=tests/test_calibration_story.py --ignore=tests/test_gse_connected_workflow_v2_full_repo.py --ignore=tests/test_live_voice_app.py --ignore=tests/test_run_lock.py -k "not test_seat0 and not test_stage0_allowlist_and_confirmed_starters and not test_stage0_contamination_gate_raises_on_hallucinated_or_excluded_players and not test_19_workstreams_1_to_6 and not test_27_exhaustive_308 and not test_30_mega_sweep"
+          # Note: tests requiring gitignored local Windows parquets (data/nflverse/pbp/w11_w12_live/*),
+          # private ~/.lancedb stores, ~/.config/gse/alphaxiv.env, or external jevkit run on the trainer host.
+          python -m pytest \
+            tests/calibration/ \
+            tests/test_calibration_analysis.py \
+            tests/test_epistemic_gate_and_week9_sanity.py \
+            tests/test_mcp_v70_code_mode_epistemic_gateway.py \
+            tests/test_nba_walkforward_calibration.py \
+            tests/test_train_market_specific_calibration_heads.py \
+            tests/unit/test_gse_calibration_rlvr_reward.py \
+            tests/unit/test_neural_calibration_and_attention.py \
+            tests/unit/test_week13_gameday_all_hands_5stage.py \
+            tests/unit/test_empirical_football_reality_gate.py \
+            tests/unit/test_cross_sport_nba_nfl_reality_gates.py \
+            tests/unit/test_sync_sharp_dfs_projections.py \
+            tests/unit/test_live_sharp_pickem_scanner.py \
+            tests/unit/test_stage4_helpers_week13.py \
+            tests/unit/test_build_daily_public_receipt_post.py \
+            tests/unit/test_master_cross_stack_alignment_and_steam_regimes.py \
+            tests/test_sanitized_intel_plus_import.py \
+            tests/test_workflow_consolidation_invariants.py \
+            -q
