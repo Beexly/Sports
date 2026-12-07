@@ -36,7 +36,82 @@ export const OUTDOOR_NFL_VENUES: readonly NflVenue[] = [
   { team: "CAR", stadium: "Bank of America Stadium", lat: 35.2258, lon: -80.8528 },
   { team: "JAX", stadium: "EverBank Stadium", lat: 30.3239, lon: -81.6373 },
   { team: "TEN", stadium: "Nissan Stadium", lat: 36.1665, lon: -86.7713 },
+  { team: "SF", stadium: "Levi's Stadium", lat: 37.403, lon: -121.9698 },
 ];
+
+export interface ActiveOutdoorMatchup {
+  matchup: string;
+  awayTeam: string;
+  homeTeam: string;
+  kickoffUtc: string;
+  venue: string;
+  venueTeamKey: string;
+}
+
+function resolveOutdoorVenueTeamKey(homeTeam: string): string {
+  const code = homeTeam.trim().toUpperCase();
+  if (code === "NYJ" || code === "NYG") return "NYJ/NYG";
+  return code;
+}
+
+export async function loadActiveOutdoorMatchups(
+  searchRoots?: readonly string[],
+): Promise<{ season: number | null; week: number | null; matchups: ActiveOutdoorMatchup[] }> {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const roots =
+    searchRoots && searchRoots.length > 0
+      ? [...searchRoots]
+      : [process.cwd(), path.resolve(process.cwd(), ".."), path.resolve(process.cwd(), "../..")];
+  const outdoorTeams = new Set(OUTDOOR_NFL_VENUES.map((v) => v.team));
+
+  for (const root of roots) {
+    const candidate = path.join(root, "data", "published", "stage0_truth_active.json");
+    if (!fs.existsSync(candidate)) continue;
+    try {
+      const raw = JSON.parse(fs.readFileSync(candidate, "utf8")) as {
+        season?: unknown;
+        week?: unknown;
+        events?: unknown;
+      };
+      const events = Array.isArray(raw.events) ? raw.events : [];
+      const matchups: ActiveOutdoorMatchup[] = [];
+      for (const item of events) {
+        if (!item || typeof item !== "object") continue;
+        const ev = item as {
+          matchup?: unknown;
+          kickoff_utc?: unknown;
+          venue?: unknown;
+          is_indoor?: unknown;
+          teams?: unknown;
+        };
+        if (ev.is_indoor === true) continue;
+        const teams = Array.isArray(ev.teams) ? ev.teams.map((t) => String(t).trim().toUpperCase()) : [];
+        const homeTeam = teams[0] ?? "";
+        const awayTeam = teams[1] ?? "";
+        const venueTeamKey = resolveOutdoorVenueTeamKey(homeTeam);
+        if (!homeTeam || !outdoorTeams.has(venueTeamKey)) continue;
+        matchups.push({
+          matchup: typeof ev.matchup === "string" && ev.matchup ? ev.matchup : `${awayTeam} @ ${homeTeam}`,
+          awayTeam,
+          homeTeam,
+          kickoffUtc: typeof ev.kickoff_utc === "string" ? ev.kickoff_utc : "",
+          venue: typeof ev.venue === "string" ? ev.venue : "",
+          venueTeamKey,
+        });
+      }
+      matchups.sort((a, b) => a.kickoffUtc.localeCompare(b.kickoffUtc));
+      return {
+        season: typeof raw.season === "number" ? raw.season : null,
+        week: typeof raw.week === "number" ? raw.week : null,
+        matchups,
+      };
+    } catch {
+      return { season: null, week: null, matchups: [] };
+    }
+  }
+  return { season: null, week: null, matchups: [] };
+}
 
 export interface VenueWeather {
   readonly team: string;

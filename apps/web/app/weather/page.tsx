@@ -3,7 +3,12 @@ import Link from "next/link";
 import { Footer } from "@/components/ui/footer";
 import { Nav } from "@/components/ui/nav";
 import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
-import { loadNflGameWeather, type VenueWeather } from "@/lib/weather/game-weather";
+import {
+  loadActiveOutdoorMatchups,
+  loadNflGameWeather,
+  type ActiveOutdoorMatchup,
+  type VenueWeather,
+} from "@/lib/weather/game-weather";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +27,18 @@ function windClass(mph: number | null): string {
 }
 
 export default async function WeatherPage(): Promise<JSX.Element> {
-  const wx = await loadNflGameWeather();
+  const [wx, activeSlate] = await Promise.all([
+    loadNflGameWeather(),
+    loadActiveOutdoorMatchups(),
+  ]);
+  const venueByTeam = new Map<string, VenueWeather>(wx.venues.map((v) => [v.team, v]));
+  const highlightedMatchups: Array<{ info: ActiveOutdoorMatchup; venueWeather: VenueWeather }> =
+    activeSlate.matchups
+      .map((info) => {
+        const venueWeather = venueByTeam.get(info.venueTeamKey);
+        return venueWeather ? { info, venueWeather } : null;
+      })
+      .filter((x): x is { info: ActiveOutdoorMatchup; venueWeather: VenueWeather } => x !== null);
 
   return (
     <div className="min-h-screen bg-carbon text-ion">
@@ -75,6 +91,60 @@ export default async function WeatherPage(): Promise<JSX.Element> {
             </div>
           </div>
         </section>
+
+        {highlightedMatchups.length > 0 && (
+          <section className="mb-8 border border-mineral bg-eclipse/80 p-5">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-mineral pb-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-orbital-cyan">
+                  Active slate outdoor filter{activeSlate.week !== null ? ` - Week ${activeSlate.week}` : ""}
+                </p>
+                <h2 className="mt-1 text-2xl font-semibold text-ion-white">
+                  This Week&apos;s Outdoor Matchups
+                </h2>
+              </div>
+              <div className="flex flex-wrap gap-2 text-xs">
+                <Link
+                  href="/ev"
+                  className="inline-flex min-h-[44px] items-center border border-mineral bg-carbon px-3 font-mono uppercase tracking-[0.12em] text-ion-white hover:border-orbital-cyan"
+                >
+                  Live EV
+                </Link>
+                <Link
+                  href="/picks"
+                  className="inline-flex min-h-[44px] items-center border border-mineral bg-carbon px-3 font-mono uppercase tracking-[0.12em] text-ion-white hover:border-orbital-cyan"
+                >
+                  Sniper Card
+                </Link>
+              </div>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {highlightedMatchups.map(({ info, venueWeather }) => (
+                <div
+                  key={`${info.matchup}-${info.kickoffUtc}`}
+                  className="border border-mineral bg-carbon p-4"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-ion-white">{info.matchup}</span>
+                    <span className="border border-mineral px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-orbital-cyan">
+                      {venueWeather.team}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-ion-2">
+                    {info.venue || venueWeather.stadium}
+                  </p>
+                  <p className="mt-2 font-mono text-xs text-ion">
+                    {venueWeather.tempF === null ? "--" : `${venueWeather.tempF}F`}
+                    {" | "}
+                    {venueWeather.windMph === null ? "wind --" : `${venueWeather.windMph} mph ${venueWeather.windDirection}`.trim()}
+                    {" | "}
+                    {venueWeather.precipPct === null ? "precip --" : `${venueWeather.precipPct}% precip`}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {wx.status === "source-error" ? (
           <section className="border border-mineral bg-eclipse p-5">

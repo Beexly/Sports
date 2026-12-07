@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { loadNflGameWeather, resetGameWeatherCacheForTests, type NflVenue } from "@/lib/weather/game-weather";
+import {
+  loadActiveOutdoorMatchups,
+  loadNflGameWeather,
+  OUTDOOR_NFL_VENUES,
+  resetGameWeatherCacheForTests,
+  type NflVenue,
+} from "@/lib/weather/game-weather";
 
 const VENUES: NflVenue[] = [
   { team: "KC", stadium: "Arrowhead", lat: 39.05, lon: -94.48 },
@@ -88,5 +94,16 @@ describe("nfl game weather (NWS)", () => {
     const body = (await response.json()) as Record<string, unknown>;
     expect(response.status).toBe(200);
     expect(body["success"]).toBe(true);
+  });
+
+  it("includes all 20 outdoor NFL venues including SF Levi's Stadium and resolves active outdoor matchups", async () => {
+    expect(OUTDOOR_NFL_VENUES).toHaveLength(20);
+    expect(OUTDOOR_NFL_VENUES.some((v) => v.team === "SF" && v.stadium === "Levi's Stadium")).toBe(true);
+
+    const active = await loadActiveOutdoorMatchups();
+    expect(active.matchups.length).toBeGreaterThan(0);
+    for (const item of active.matchups) {
+      expect(OUTDOOR_NFL_VENUES.some((v) => v.team === item.venueTeamKey)).toBe(true);
+    }
   });
 });

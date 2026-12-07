@@ -26,6 +26,7 @@ export const OUTDOOR_NFL_VENUES: readonly NflVenue[] = [
   { team: "CAR", stadium: "Bank of America Stadium", lat: 35.2258, lon: -80.8528 },
   { team: "JAX", stadium: "EverBank Stadium", lat: 30.3239, lon: -81.6373 },
   { team: "TEN", stadium: "Nissan Stadium", lat: 36.1665, lon: -86.7713 },
+  { team: "SF", stadium: "Levi's Stadium", lat: 37.403, lon: -121.9698 },
 ];
 
 export interface WeatherEnsembleQuantiles {
