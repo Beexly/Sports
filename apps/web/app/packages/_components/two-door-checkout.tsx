@@ -371,23 +371,21 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
     setClaimLoading(true);
     setClaimError(null);
     try {
-      const res = await fetch(
-        `/api/packages/unlock?package=season-membership&whop_token=${encodeURIComponent(trimmed)}`,
-      );
+      const res = await fetch("/api/packages/unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          package: "season-membership",
+          whopToken: trimmed,
+        }),
+      });
       const data = (await res.json().catch(() => ({}))) as {
         unlocked?: boolean;
         error?: string;
       };
       if (res.ok && data.unlocked) {
-        try {
-          window.localStorage.setItem("gse_unlock_whop_global", trimmed);
-          window.localStorage.setItem("gse_unlock_season-membership", trimmed);
-        } catch {
-          // Ignore storage errors in restricted browser contexts.
-        }
-        window.location.assign(
-          `/packages/success?package=season-membership&whop_token=${encodeURIComponent(trimmed)}`,
-        );
+        window.location.assign("/packages/success?package=season-membership");
         return;
       }
       setClaimError(

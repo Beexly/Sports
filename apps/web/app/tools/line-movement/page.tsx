@@ -53,7 +53,7 @@ export default function LineMovementPage(): JSX.Element {
   const activeSlate = getActiveSlateMeta();
   const week13Board = loadPublicWeek13Board();
   const week12Board = loadPublicWeek12Board();
-  const usingWeek13Board = activeSlate.week >= 13 && week13Board.games.length > 0;
+  const usingWeek13Board = activeSlate.week === 13 && week13Board.games.length > 0;
   const consensusBoard = usingWeek13Board ? week13Board : week12Board;
   const isArchivedPreWeek13Fallback =
     !usingWeek13Board && activeSlate.week >= 13 && week12Board.games.length > 0;

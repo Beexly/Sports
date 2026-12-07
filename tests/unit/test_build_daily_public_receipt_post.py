@@ -25,7 +25,7 @@ def test_build_draft_for_zero_publish_pass_slate() -> None:
             "evaluated": 21,
             "publish": 0,
             "abstain": 3,
-            "pass": 18,
+            "pass": 18,  # nosec B105
             "total_markets_scanned": 3752,
         },
     }
@@ -47,7 +47,7 @@ def test_build_draft_for_live_publish_slate_never_leaks_selections() -> None:
             "evaluated": 14,
             "publish": 2,
             "abstain": 0,
-            "pass": 12,
+            "pass": 12,  # nosec B105
             "total_markets_scanned": 1950,
         },
         "main": [{"selection": "SECRET_PLAYER Over 64.5", "decision": "PLAY"}],

@@ -23,6 +23,7 @@ from .empirical_football_reality_gate import (
     check_data_freshness,
     check_extreme_model_disagreement,
     check_prop_snap_floor,
+    check_stage5_banned_market_and_pinnacle_benchmark,
     check_t90m_inactive_and_heavy_juice_gate,
     check_weather_integrity,
     compute_qb_swap_epa_haircut,
@@ -32,6 +33,7 @@ from .empirical_football_reality_gate import (
     is_indoor_venue,
     is_severe_weather,
     normalize_player_name,
+    reject_naive_combo_median_sum,
     run_empirical_football_reality_gate,
 )
 
@@ -51,6 +53,7 @@ __all__ = [
     "check_nba_minutes_floor",
     "check_nba_t30m_lineup_and_heavy_juice_gate",
     "check_prop_snap_floor",
+    "check_stage5_banned_market_and_pinnacle_benchmark",
     "check_t90m_inactive_and_heavy_juice_gate",
     "check_weather_integrity",
     "compute_nba_creator_out_ortg_haircut",
@@ -65,5 +68,6 @@ __all__ = [
     "is_severe_weather",
     "normalize_nba_player_name",
     "normalize_player_name",
+    "reject_naive_combo_median_sum",
     "run_empirical_football_reality_gate",
 ]

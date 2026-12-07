@@ -1,4 +1,4 @@
-"""Empirical Football Reality Gates (R1-R7).
+"""Empirical Football Reality Gates (R1-R12).
 
 Fail-closed domain sanity and freshness checks for NFL pregame/live pipelines
 and multi-ticket portfolios, matching the fail-loud discipline of the NBA
@@ -17,9 +17,9 @@ from typing import Any
 class EmpiricalRealityGateError(RuntimeError):
     """Raised when an NFL pipeline run violates an empirical reality gate."""
 
-    def __init__(self, violations: Sequence[str]) -> None:
+    def __init__(self, violations: Sequence[str] | str) -> None:
         """Initialize the gate error with all recorded violation messages."""
-        self.violations = list(violations)
+        self.violations = [violations] if isinstance(violations, str) else list(violations)
         summary = "; ".join(self.violations[:6])
         if len(self.violations) > 6:
             summary += f" (+{len(self.violations) - 6} more)"
@@ -146,14 +146,26 @@ def check_data_freshness(
     *,
     has_live_espn_overlay: bool,
     max_overlay_week: int | None = None,
+    overlay_player_rows: int | None = None,
 ) -> list[str]:
     """Gate R1: reject stale multi-week data gaps unless a live overlay covers week - 1."""
     if current_week <= 1:
         return []
+    required_min_week = int(current_week) - 1
+    if (
+        int(max_parquet_week) < required_min_week
+        and overlay_player_rows is not None
+        and int(overlay_player_rows) <= 0
+    ):
+        raise EmpiricalRealityGateError(
+            [
+                f"R1_EMPTY_ESPN_PLAYER_OVERLAY: max_parquet_week={max_parquet_week} "
+                f"< required={current_week - 1} with overlay_player_rows={overlay_player_rows}"
+            ]
+        )
     effective_week = int(max_parquet_week)
     if has_live_espn_overlay and max_overlay_week is not None:
         effective_week = max(effective_week, int(max_overlay_week))
-    required_min_week = int(current_week) - 1
     if effective_week < required_min_week:
         return [
             f"R1_STALE_DATA: effective_max_week={effective_week} < required={required_min_week} "
@@ -164,7 +176,11 @@ def check_data_freshness(
 
 def _finite_float(val: Any, default: float = 0.0) -> tuple[bool, float]:
     if val is None:
-        return True, float(default)
+        try:
+            d = float(default)
+        except (TypeError, ValueError):
+            return False, float("nan")
+        return math.isfinite(d), d
     try:
         fv = float(val)
     except (TypeError, ValueError):
@@ -450,7 +466,7 @@ def compute_qb_swap_epa_haircut(
     *,
     active_qb: str,
     season_primary_qb: str,
-    active_qb_share_of_team_att: float,
+    active_qb_share_of_team_att: float | None,
     team_base_off_epa: float,
     backup_qb_tier: str = "backup",
 ) -> float:
@@ -459,13 +475,15 @@ def compute_qb_swap_epa_haircut(
         str(backup_qb_tier or "backup").lower(),
         1.0,
     )
+    a_norm = normalize_player_name(active_qb)
+    s_norm = normalize_player_name(season_primary_qb)
+    if active_qb_share_of_team_att is None and a_norm and a_norm == s_norm:
+        return 0.0
     ok_sh, share_raw = _finite_float(active_qb_share_of_team_att, 0.0)
     ok_epa, off_epa = _finite_float(team_base_off_epa, 0.0)
     if not (ok_sh and ok_epa):
         return round(min(-0.04, -min(0.11, 0.055 * tier_scale)), 4)
 
-    a_norm = normalize_player_name(active_qb)
-    s_norm = normalize_player_name(season_primary_qb)
     share = max(0.0, min(1.0, share_raw))
 
     if not a_norm or (a_norm == s_norm and share >= 0.50):
@@ -603,12 +621,150 @@ def check_t90m_inactive_and_heavy_juice_gate(
     return True, ""
 
 
+_COMBO_PROP_KEYS: frozenset[str] = frozenset(
+    {
+        "pass_rush_yds",
+        "pass_rush_yards",
+        "passing_rush_yds",
+        "passing_rush_yards",
+        "passing_rushing_yds",
+        "passing_rushing_yards",
+        "pass_rushing_yds",
+        "pass_rushing_yards",
+        "passing_and_rushing_yards",
+        "rush_rec_yds",
+        "rush_rec_yards",
+        "rushing_rec_yds",
+        "rushing_rec_yards",
+        "rush_receiving_yds",
+        "rush_receiving_yards",
+        "rushing_receiving_yds",
+        "rushing_receiving_yards",
+        "rushing_and_receiving_yards",
+    }
+)
+_SUMMED_MEDIAN_BENCHMARKS: frozenset[str] = frozenset(
+    {"summed_medians", "pinnacle_summed_medians", "naive_sum"}
+)
+
+
+def reject_naive_combo_median_sum(
+    *,
+    market: str,
+    benchmark_source: str,
+) -> tuple[bool, str]:
+    """Gate R11: reject naive summed component medians as a combo-prop benchmark."""
+    m_norm = re.sub(r"[\s_+&/\-]+", "_", str(market or "").strip().lower()).strip("_")
+    is_combo = m_norm in _COMBO_PROP_KEYS or any(
+        tok in m_norm
+        for tok in (
+            "pass_rush",
+            "passing_rushing",
+            "passing_rush",
+            "pass_rushing",
+            "rush_rec",
+            "rushing_receiving",
+            "rushing_rec",
+            "rush_receiving",
+        )
+    )
+    src_norm = re.sub(r"[\s\-]+", "_", str(benchmark_source or "").strip().lower()).strip("_")
+    is_summed = src_norm in _SUMMED_MEDIAN_BENCHMARKS or (
+        "summed_median" in src_norm or "naive_sum" in src_norm
+    )
+    if is_combo and is_summed:
+        return False, "R11_NAIVE_COMBO_MEDIAN_SUM_FORBIDDEN"
+    return True, "OK"
+
+
+def check_stage5_banned_market_and_pinnacle_benchmark(
+    *,
+    market: str,
+    side: str,
+    edge: float,
+    p_low_90: float,
+    market_breakeven: float,
+    american_odds: int | float,
+    book_line: float | None = None,
+    pinnacle_line: float | None = None,
+    has_weather_or_injury_catalyst: bool = False,
+) -> tuple[bool, str]:
+    """Gate R12: enforce Stage-5 banned markets, heavy-ML cap, edge/CI gate, and Pinnacle line."""
+    m_upper = str(market or "").strip().upper()
+    m_norm = re.sub(r"[\s_+/\-]+", "_", m_upper).strip("_")
+    side_u = str(side or "").strip().upper()
+
+    is_1q = (
+        m_upper.startswith("1Q")
+        or m_norm.startswith("1Q_")
+        or "_1Q_" in f"_{m_norm}_"
+        or "1ST_QUARTER" in m_norm
+        or "1ST QUARTER" in m_upper
+        or "FIRST_QUARTER" in m_norm
+    )
+    is_pass_att_or_yds = bool(
+        re.search(r"(?:^|_)(?:PASS|PASSING)_(?:ATT|ATTEMPTS|YDS|YARDS)(?:$|_)", m_norm)
+    )
+    is_fg_made = bool(
+        re.search(r"(?:^|_)(?:FG_MADE|FIELD_GOALS_MADE|FIELD_GOAL_MADE)(?:$|_)", m_norm)
+    )
+    is_game_total = m_norm in {"TOTAL", "GAME_TOTAL", "FULL_GAME_TOTAL"}
+    is_under_side = (
+        side_u == "UNDER"
+        or side_u.startswith(("UNDER_", "UNDER "))
+        or side_u == "U"
+    )
+    is_uncatalyzed_total_under = (
+        is_game_total and is_under_side and not has_weather_or_injury_catalyst
+    )
+    if is_1q or is_pass_att_or_yds or is_fg_made or is_uncatalyzed_total_under:
+        return False, f"STAGE5_BANNED_MARKET:{market}"
+
+    ok_odds, odds_v = _finite_float(american_odds, float("nan"))
+    ok_edge, edge_v = _finite_float(edge, float("nan"))
+    ok_plow, plow_v = _finite_float(p_low_90, float("nan"))
+    ok_be, be_v = _finite_float(market_breakeven, float("nan"))
+    if not (ok_odds and ok_edge and ok_plow and ok_be):
+        return False, "R12_NON_FINITE_INPUT"
+
+    is_moneyline = m_norm in {"MONEYLINE", "ML", "GAME_MONEYLINE"} or m_norm.endswith(
+        ("_MONEYLINE", "_ML")
+    )
+    if is_moneyline and odds_v < -175.0:
+        return False, "STAGE5_HEAVY_ML_BLOCKED"
+
+    if edge_v > 0.120 + 1e-9:
+        return False, "PASS_MODEL_DIVERGENCE_AUDIT"
+    if edge_v < 0.035 - 1e-9:
+        return False, "STAGE5_EDGE_BELOW_MIN"
+
+    if plow_v < be_v + 0.015 - 1e-9:
+        return False, "STAGE5_CREDIBLE_INTERVAL_BELOW_BREAKEVEN_MARGIN"
+
+    is_spread = m_norm in {
+        "SPREAD",
+        "GAME_SPREAD",
+        "1H_SPREAD",
+        "FIRST_HALF_SPREAD",
+        "HALF_SPREAD",
+        "2H_SPREAD",
+    }
+    if is_spread and book_line is not None and pinnacle_line is not None:
+        ok_bl, bl_v = _finite_float(book_line, float("nan"))
+        ok_pl, pl_v = _finite_float(pinnacle_line, float("nan"))
+        if ok_bl and ok_pl and bl_v < pl_v - 1e-6:
+            return False, "R12_WORSE_THAN_PINNACLE_LINE"
+
+    return True, "OK"
+
+
 def run_empirical_football_reality_gate(
     *,
     max_parquet_week: int,
     current_week: int,
     has_live_espn_overlay: bool,
     max_overlay_week: int | None = None,
+    overlay_player_rows: int | None = None,
     game_weathers: Sequence[Mapping[str, Any]] = (),
     tickets: Sequence[Mapping[str, Any]] = (),
     max_ticket_exposure: int = 1,
@@ -622,6 +778,7 @@ def run_empirical_football_reality_gate(
             current_week,
             has_live_espn_overlay=has_live_espn_overlay,
             max_overlay_week=max_overlay_week,
+            overlay_player_rows=overlay_player_rows,
         )
     )
     if game_weathers:

@@ -53,13 +53,15 @@ export function PackageSuccessUnlockViewer({
     setLoading(true);
     setStatusNote(null);
     try {
-      const params = new URLSearchParams({ package: packageSlug });
-      if (sessionId) params.set("session_id", sessionId);
-      if (whopToken) params.set("whop_token", whopToken);
-
-      const res = await fetch(`/api/packages/unlock?${params.toString()}`, {
-        method: "GET",
+      const res = await fetch("/api/packages/unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
+        body: JSON.stringify({
+          package: packageSlug,
+          ...(sessionId ? { sessionId } : {}),
+          ...(whopToken ? { whopToken } : {}),
+        }),
       });
       const body = (await res.json().catch(() => ({}))) as UnlockApiResponse;
       if (res.ok && body.unlocked === true) {

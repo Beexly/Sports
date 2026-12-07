@@ -249,5 +249,34 @@ describe("checkout route — legacy backward compatibility", () => {
       ),
     );
     expect(invalidRes.status).toBe(401);
+
+    const { POST: unlockPost } = await import("@/app/api/packages/unlock/route");
+    const postRes = await unlockPost(
+      new Request("http://localhost/api/packages/unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          package: "season-membership",
+          whopToken: "whop_test_valid_member",
+        }),
+      }),
+    );
+    expect(postRes.status).toBe(200);
+    const setCookie = postRes.headers.get("set-cookie") || "";
+    expect(setCookie).toContain("gse_unlock_season-membership=");
+    expect(setCookie.toLowerCase()).toContain("httponly");
+
+    const cookiePair = setCookie.split(";")[0];
+    const cookieUnlock = await unlockPost(
+      new Request("http://localhost/api/packages/unlock", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          cookie: cookiePair,
+        },
+        body: JSON.stringify({ package: "season-membership" }),
+      }),
+    );
+    expect(cookieUnlock.status).toBe(200);
   });
 });

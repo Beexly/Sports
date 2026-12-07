@@ -37,8 +37,8 @@ def test_qb_dk_ppr_scoring_no_pass_td_double_count() -> None:
     res = compute_dk_ppr_from_sharp_props(
         "QB",
         {
-            "pass_yds": 265.0,
-            "pass_tds": 1.9,
+            "pass_yds": 265.0,  # nosec B105
+            "pass_tds": 1.9,  # nosec B105
             "interceptions": 0.7,
             "rush_yds": 24.0,
         },
@@ -381,3 +381,398 @@ def test_partial_rush_rec_yds_split_uses_known_component() -> None:
     )
     assert rb_known_rec["sharp_proj"] > 17.0
     assert rb_known_rush["sharp_proj"] > 17.0
+
+
+def test_espn_partial_coverage_never_returns_ok_and_blocks_writeback(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import json
+
+    import httpx
+    import sync_sharp_dfs_projections as sync_mod
+
+    class _Resp:
+        def __init__(self, status_code: int, payload: object) -> None:
+            self.status_code = status_code
+            self._payload = payload
+
+        def json(self) -> object:
+            return self._payload
+
+    def _fake_get(url: str, *args: object, **kwargs: object) -> _Resp:
+        if "scoreboard" in url:
+            return _Resp(200, {"events": [{"id": "e1"}, {"id": "e2"}]})
+        if "event=e1" in url:
+            return _Resp(
+                200,
+                {
+                    "injuries": [
+                        {
+                            "injuries": [
+                                {"status": "Out", "athlete": {"displayName": "Tee Higgins"}}
+                            ]
+                        }
+                    ]
+                },
+            )
+        if "event=e2" in url:
+            return _Resp(503, {})
+        raise AssertionError(f"Unexpected URL: {url}")
+
+    monkeypatch.setattr(httpx, "get", _fake_get)
+    status, inactives = sync_mod.fetch_espn_live_inactives()
+    assert status == "PARTIAL_ESPN_COVERAGE"
+    assert "tee higgins" in inactives
+    assert sync_mod.is_live_inactive_writeback_authorized(status) is False
+    assert sync_mod.is_live_inactive_writeback_authorized("OK") is True
+
+    pool_doc = {
+        "games": [],
+        "players": [
+            {
+                "name": "Tee Higgins",
+                "pos": "WR",
+                "team": "CIN",
+                "opp": "CLE",
+                "salary": 7200,
+                "status": "Q",
+                "proj": 15.0,
+            }
+        ],
+    }
+    pool_path = tmp_path / "pool.json"
+    out_path = tmp_path / "report.json"
+    pool_path.write_text(json.dumps(pool_doc), encoding="utf-8")
+
+    monkeypatch.setattr(sync_mod, "fetch_pinnacle_arcadia_props", lambda *a, **k: ("OK", []))
+    monkeypatch.setattr(sync_mod, "fetch_underdog_v2_lines", lambda *a, **k: ("OK", []))
+
+    with pytest.raises(RuntimeError, match="PARTIAL_ESPN_COVERAGE"):
+        sync_main(["--pool", str(pool_path), "--write-pool"])
+    assert json.loads(pool_path.read_text(encoding="utf-8")) == pool_doc
+
+    rc = sync_main(["--pool", str(pool_path), "--out", str(out_path)])
+    assert rc == 0
+    written_report = json.loads(out_path.read_text(encoding="utf-8"))
+    assert written_report["feeds"]["espn_status"] == "PARTIAL_ESPN_COVERAGE"
+    assert written_report["feeds"]["espn_writeback_authorized"] is False
+
+
+def test_game_scoped_prop_matching_blocks_future_week_and_wrong_matchup() -> None:
+    pool_doc = {
+        "games": [
+            {
+                "homeTeam": "NYG",
+                "awayTeam": "SF",
+                "kickoffUtc": "2026-12-06T18:00:00Z",
+                "isIndoor": False,
+            }
+        ],
+        "players": [
+            {
+                "name": "Christian McCaffrey",
+                "pos": "RB",
+                "team": "SF",
+                "opp": "NYG",
+                "salary": 8800,
+                "status": "S",
+                "proj": 21.0,
+                "impliedPts": 26.0,
+            }
+        ],
+    }
+    sharp_props = [
+        {
+            "player_norm": "christian mccaffrey",
+            "stat": "rush_yds",
+            "line": 92.5,
+            "p_fair_over": 0.54,
+            "matchup": "San Francisco 49ers @ New York Giants",
+            "start_time": "2026-12-06T18:00:00Z",
+        },
+        {
+            "player_norm": "christian mccaffrey",
+            "stat": "rush_yds",
+            "line": 22.5,
+            "p_fair_over": 0.50,
+            "matchup": "San Francisco 49ers @ Los Angeles Rams",
+            "start_time": "2026-12-13T21:25:00Z",
+        },
+    ]
+    ud_lines = [
+        {
+            "player_norm": "christian mccaffrey",
+            "stat": "rec_yds",
+            "line": 42.5,
+            "is_flat_1x": True,
+            "matchup": "SF @ NYG",
+            "scheduled_at": "2026-12-06T18:00:00Z",
+        },
+        {
+            "player_norm": "christian mccaffrey",
+            "stat": "rec_yds",
+            "line": 5.5,
+            "is_flat_1x": True,
+            "matchup": "SF @ LA",
+            "scheduled_at": "2026-12-13T21:25:00Z",
+        },
+    ]
+    now = datetime(2026, 12, 6, 15, 0, 0, tzinfo=UTC)
+    report = sync_pool_projections(
+        pool_doc, sharp_props, ud_lines, inactive_names=set(), now_utc=now
+    )
+    cmc = report["players"][0]
+    assert cmc["sharp_source"] == "pinnacle"
+    # Week 13 (92.5 rush + 42.5 rec) produces > 22 pts; Week 14 (22.5 + 5.5) would be ~5 pts.
+    assert cmc["sharp_proj"] > 20.0
+
+    # Without pool context, earlier timestamp wins and later-week prop does not overwrite.
+    merged, _ = _build_player_stat_index(sharp_props, ud_lines)
+    assert merged["christian mccaffrey"]["rush_yds"] > 80.0
+    assert merged["christian mccaffrey"]["rec_yds"] == 42.5
+
+
+def test_non_finite_and_negative_market_values_rejected() -> None:
+    import math
+
+    merged, sources = _build_player_stat_index(
+        [
+            {
+                "player_norm": "bad pin nan",
+                "stat": "pass_yds",
+                "line": float("nan"),
+                "p_fair_over": 0.5,
+            },
+            {
+                "player_norm": "bad pin prob",
+                "stat": "pass_yds",
+                "line": 250.5,
+                "p_fair_over": float("inf"),
+            },
+            {"player_norm": "bad pin neg", "stat": "rush_yds", "line": -10.0, "p_fair_over": 0.5},
+            {"player_norm": "good qb", "stat": "pass_yds", "line": 245.5, "p_fair_over": 0.52},
+        ],
+        [
+            {
+                "player_norm": "bad ud nan",
+                "stat": "rush_yds",
+                "line": float("nan"),
+                "is_flat_1x": True,
+            },
+            {
+                "player_norm": "bad ud inf",
+                "stat": "rush_yds",
+                "line": float("inf"),
+                "is_flat_1x": True,
+            },
+            {"player_norm": "bad ud neg", "stat": "rec_yds", "line": -5.0, "is_flat_1x": True},
+            {"player_norm": "bad ud bool", "stat": "rec_yds", "line": True, "is_flat_1x": True},
+            {"player_norm": "good rb", "stat": "rush_yds", "line": 74.5, "is_flat_1x": True},
+        ],
+    )
+    assert "bad pin nan" not in merged
+    assert "bad pin prob" not in merged
+    assert "bad pin neg" not in merged
+    assert "bad ud nan" not in merged
+    assert "bad ud inf" not in merged
+    assert "bad ud neg" not in merged
+    assert "bad ud bool" not in merged
+    assert sources["good qb"] == "pinnacle"
+    assert sources["good rb"] == "underdog_fallback"
+    assert math.isfinite(merged["good qb"]["pass_yds"])
+
+    pool_doc = {
+        "games": [],
+        "players": [
+            {
+                "name": "Bad Line WR",
+                "pos": "WR",
+                "team": "BUF",
+                "opp": "NE",
+                "salary": 6000,
+                "status": "S",
+                "proj": 12.5,
+            }
+        ],
+    }
+    report = sync_pool_projections(
+        pool_doc,
+        [],
+        [
+            {
+                "player_norm": "bad line wr",
+                "stat": "rec_yds",
+                "line": float("nan"),
+                "is_flat_1x": True,
+            }
+        ],
+        inactive_names=set(),
+    )
+    assert report["players"][0]["sharp_source"] == "pool_only"
+    assert report["players"][0]["sharp_proj"] == 12.5
+
+    with pytest.raises(ValueError, match="Non-finite"):
+        compute_dk_ppr_from_sharp_props("WR", {"rec_yds": float("nan")})
+
+
+def test_low_projection_guard_skips_locked_or_bye_and_catches_computed() -> None:
+    pool_doc = {
+        "players": [
+            {
+                "name": "Bye Week Star",
+                "pos": "WR",
+                "team": "BYE",
+                "salary": 7200,
+                "status": "BYE",
+                "proj": 0.0,
+            },
+            {
+                "name": "Locked Low Backup",
+                "pos": "RB",
+                "team": "KC",
+                "salary": 5800,
+                "status": "TNF",
+                "proj": 1.4,
+            },
+        ]
+    }
+    report = {
+        "players": [
+            {
+                "name": "Bye Week Star",
+                "team": "BYE",
+                "sharp_proj": 0.0,
+                "sharp_source": "locked_or_bye",
+                "inactive_flag": False,
+            },
+            {
+                "name": "Locked Low Backup",
+                "team": "KC",
+                "sharp_proj": 1.4,
+                "sharp_source": "locked_or_bye",
+                "inactive_flag": False,
+            },
+        ]
+    }
+    updated = _apply_sync_to_pool_doc(pool_doc, report)
+    assert updated["players"][0]["proj"] == 0.0
+    assert updated["players"][1]["proj"] == 1.4
+
+    computed_bad = {
+        "players": [
+            {
+                "name": "Locked Low Backup",
+                "team": "KC",
+                "sharp_proj": 1.4,
+                "sharp_source": "underdog_fallback",
+                "inactive_flag": False,
+            }
+        ]
+    }
+    with pytest.raises(RuntimeError, match="Guardrail triggered"):
+        _apply_sync_to_pool_doc(pool_doc, computed_bad)
+
+
+def test_live_scratch_preserved_as_transient_field_without_overwriting_status() -> None:
+    pool_doc = {
+        "games": [
+            {"homeTeam": "NYG", "awayTeam": "SF", "kickoffUtc": "2026-12-06T21:00:00Z"}
+        ],
+        "players": [
+            {
+                "name": "Brandon Aiyuk",
+                "pos": "WR",
+                "team": "SF",
+                "opp": "NYG",
+                "salary": 6800,
+                "status": "Q",
+                "proj": 14.5,
+                "floor": 7.0,
+                "median": 14.0,
+                "p85": 20.0,
+                "p95": 24.0,
+                "ceiling": 28.0,
+            }
+        ],
+    }
+    now = datetime(2026, 12, 6, 18, 0, 0, tzinfo=UTC)
+    report = sync_pool_projections(
+        pool_doc, [], [], inactive_names={"brandon aiyuk"}, now_utc=now
+    )
+    assert report["players"][0]["inactive_flag"] is True
+    assert report["players"][0]["live_scratch"] is True
+
+    updated = _apply_sync_to_pool_doc(pool_doc, report)
+    pl_out = updated["players"][0]
+    assert pl_out["status"] == "Q"
+    assert pl_out["liveScratch"] is True
+    assert pl_out["proj"] == 0.0
+    assert pl_out["ceiling"] == 0.0
+
+    # When cleared in a subsequent run, transient liveScratch is removed.
+    cleared_report = sync_pool_projections(pool_doc, [], [], inactive_names=set(), now_utc=now)
+    reverted = _apply_sync_to_pool_doc(updated, cleared_report)
+    assert "liveScratch" not in reverted["players"][0]
+
+
+def test_cli_rejects_out_path_resolving_to_pool_path(tmp_path: Path) -> None:
+    import json
+
+    pool_file = tmp_path / "pool.json"
+    original = json.dumps({"players": [], "games": []})
+    pool_file.write_text(original, encoding="utf-8")
+
+    with pytest.raises(ValueError, match="Refusing unsafe overwrite"):
+        sync_main(["--pool", str(pool_file), "--out", str(pool_file)])
+
+    rel_alias = tmp_path / "." / "pool.json"
+    with pytest.raises(ValueError, match="Refusing unsafe overwrite"):
+        sync_main(["--pool", str(pool_file), "--out", str(rel_alias)])
+
+    assert pool_file.read_text(encoding="utf-8") == original
+
+
+def test_dst_nonpositive_opp_pts_fallback_and_explicit_outdoor_flag() -> None:
+    """Zero/negative oppImpliedPts falls back cleanly; isIndoor=False stays outdoor."""
+    assert (
+        compute_dst_dual_projections(0.0)["dst_vegas_pure"]
+        == compute_dst_dual_projections(20.0)["dst_vegas_pure"]
+    )
+
+    pool_doc = {
+        "games": [
+            {
+                "homeTeam": "ARI",
+                "awayTeam": "LAR",
+                "spread": 3.5,
+                "homeImpliedPts": 22.0,
+                "awayImpliedPts": 25.5,
+                "kickoffUtc": "2026-12-06T21:25:00Z",
+                "isIndoor": False,
+            }
+        ],
+        "players": [
+            {
+                "name": "Cardinals",
+                "pos": "DST",
+                "team": "ARI",
+                "opp": "LAR",
+                "salary": 2600,
+                "status": "S",
+                "proj": 5.5,
+                "oppImpliedPts": 0.0,
+            }
+        ],
+    }
+    report = sync_pool_projections(
+        pool_doc,
+        sharp_props=[],
+        ud_lines=[],
+        inactive_names=set(),
+        weather_by_home_team={"ARI": {"wind_mph": 20.0, "precip_prob": 60.0}},
+        now_utc=datetime(2026, 12, 6, 18, 0, 0, tzinfo=UTC),
+    )
+    row = report["players"][0]
+    assert row["dst_vegas_pure"] == compute_dst_dual_projections(25.5, spread=3.5)["dst_vegas_pure"]
+    assert row["dst_wx_adj"] > row["dst_vegas_pure"]
+

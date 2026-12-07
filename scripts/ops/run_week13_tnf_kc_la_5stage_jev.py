@@ -234,7 +234,7 @@ def _run_ts_stage1b_mcp_bridge() -> dict[str, Any]:
     matrix_path = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
     builder = REPO_ROOT / "scripts" / "ops" / "build_thousand_equation_matrix.py"
     if not matrix_path.is_file() and builder.is_file():
-        subprocess.run(  # noqa: S603
+        subprocess.run(  # noqa: S603  # nosec B603  # nosemgrep
             [sys.executable, str(builder)], cwd=str(REPO_ROOT), check=True, timeout=60
         )
 
@@ -244,7 +244,7 @@ def _run_ts_stage1b_mcp_bridge() -> dict[str, Any]:
     node_bin = shutil.which("node")
     if not node_bin or not tsx_cli.is_file() or not script_ts.is_file():
         return {"ok": False, "stage_d_shrinkage": 0.84, "reason": "ts_bridge_missing"}
-    proc = subprocess.run(  # noqa: S603
+    proc = subprocess.run(  # noqa: S603  # nosec B603  # nosemgrep
         [
             node_bin,
             str(tsx_cli),

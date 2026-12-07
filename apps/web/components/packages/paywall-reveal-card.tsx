@@ -170,21 +170,19 @@ export function PaywallRevealCard({
     setErrorMsg(null);
     try {
       const isStripeSession = token.startsWith("cs_");
-      const query = isStripeSession
-        ? `package=${encodeURIComponent(pkg.slug)}&session_id=${encodeURIComponent(token)}`
-        : `package=${encodeURIComponent(pkg.slug)}&session_id=${encodeURIComponent(token)}&whop_token=${encodeURIComponent(token)}`;
-      const res = await fetch(`/api/packages/unlock?${query}`);
+      const res = await fetch("/api/packages/unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          package: pkg.slug,
+          sessionId: token,
+          ...(!isStripeSession ? { whopToken: token } : {}),
+        }),
+      });
       const data = await res.json();
       if (res.ok && data.unlocked && Array.isArray(data.writeups)) {
         setUnlockedWriteups(data.writeups);
-        try {
-          window.localStorage.setItem(`gse_unlock_${pkg.slug}`, token);
-          if (!isStripeSession) {
-            window.localStorage.setItem("gse_unlock_whop_global", token);
-          }
-        } catch {
-          // ignore
-        }
       } else if (!silent) {
         setErrorMsg(data.error || "Receipt ID could not be verified.");
       }

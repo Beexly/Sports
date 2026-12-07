@@ -96,6 +96,7 @@ from intelligence.guardrails.empirical_football_reality_gate import (  # noqa: E
     CANONICAL_NFL_STADIUM_ROOFS,
     check_extreme_model_disagreement,
     check_prop_snap_floor,
+    check_stage5_banned_market_and_pinnacle_benchmark,
     check_t90m_inactive_and_heavy_juice_gate,
     compute_qb_swap_epa_haircut,
     compute_realistic_player_share_weight,
@@ -103,6 +104,7 @@ from intelligence.guardrails.empirical_football_reality_gate import (  # noqa: E
     detect_backfield_committee,
     is_indoor_venue,
     is_severe_weather,
+    reject_naive_combo_median_sum,
     run_empirical_football_reality_gate,
 )
 from intelligence.kernels.solo_tackle_and_short_week_firewalls import (  # noqa: E402
@@ -419,6 +421,15 @@ def _prob_to_american(prob: float) -> int:
 def _american_to_decimal(american: int | float) -> float:
     a = float(american)
     return 1.0 + (a / 100.0 if a > 0 else 100.0 / abs(a))
+
+
+def _american_implied_prob(american: int | float) -> float:
+    a = float(american)
+    if a < 0:
+        return abs(a) / (abs(a) + 100.0)
+    if a > 0:
+        return 100.0 / (a + 100.0)
+    return 0.5
 
 
 def _prob_gt(vec: np.ndarray, weights: np.ndarray, line: float) -> float:
@@ -1112,7 +1123,10 @@ def _load_nflverse_player_logs() -> tuple[
                SUM(CASE WHEN week = ? THEN COALESCE(carries, 0) ELSE 0 END)
                    AS l2_prev_wk_carries,
                SUM(CASE WHEN week = ? THEN COALESCE(carries, 0) ELSE 0 END)
-                   AS l2_curr_wk_carries
+                   AS l2_curr_wk_carries,
+               AVG(CASE WHEN week >= ? THEN COALESCE(targets, 0) END) AS l4_targets,
+               AVG(CASE WHEN week >= ? THEN COALESCE(receiving_yards, 0) END) AS l2_rec_yds,
+               AVG(CASE WHEN week >= ? THEN COALESCE(targets, 0) END) AS l2_targets
         FROM read_parquet(?)
         WHERE season_type = 'REG'
         GROUP BY 1, 2, 3
@@ -1125,10 +1139,54 @@ def _load_nflverse_player_logs() -> tuple[
             l2_floor,
             prev_wk,
             curr_wk,
+            l4_floor,
+            l2_floor,
+            l2_floor,
             STATS_PARQUET_PATH.as_posix(),
         ],
     ).fetchall()
+    recent_rows = con.execute(
+        """
+        SELECT player_display_name, team, week,
+               COALESCE(passing_yards, 0), COALESCE(attempts, 0),
+               COALESCE(rushing_yards, 0), COALESCE(carries, 0),
+               COALESCE(receiving_yards, 0), COALESCE(receptions, 0),
+               COALESCE(targets, 0)
+        FROM read_parquet(?)
+        WHERE season_type = 'REG' AND week >= ?
+        """,
+        [STATS_PARQUET_PATH.as_posix(), l4_floor],
+    ).fetchall()
     con.close()
+
+    weekly_by_key: dict[tuple[str, str], dict[int, dict[str, float]]] = {}
+    for rr in recent_rows:
+        r_nk = _norm_player(rr[0])
+        r_tm = _norm_team(rr[1])
+        r_wk = int(rr[2] or 0)
+        if not r_nk or not r_tm or r_wk <= 0:
+            continue
+        w_map = weekly_by_key.setdefault((r_nk, r_tm), {})
+        w_ent = w_map.setdefault(
+            r_wk,
+            {
+                "pass_yds": 0.0,
+                "pass_att": 0.0,
+                "rush_yds": 0.0,
+                "carries": 0.0,
+                "rec_yds": 0.0,
+                "rec": 0.0,
+                "targets": 0.0,
+            },
+        )
+        w_ent["pass_yds"] += float(rr[3] or 0.0)
+        w_ent["pass_att"] += float(rr[4] or 0.0)
+        w_ent["rush_yds"] += float(rr[5] or 0.0)
+        w_ent["carries"] += float(rr[6] or 0.0)
+        w_ent["rec_yds"] += float(rr[7] or 0.0)
+        w_ent["rec"] += float(rr[8] or 0.0)
+        w_ent["targets"] += float(rr[9] or 0.0)
+
     logs: dict[tuple[str, str], dict[str, Any]] = {}
     qb_att_by_team: dict[str, list[tuple[str, float]]] = {}
     for r in rows:
@@ -1139,6 +1197,7 @@ def _load_nflverse_player_logs() -> tuple[
         szn_car = float(r[10])
         szn_rec = float(r[12])
         szn_rec_ct = float(r[13])
+        szn_tgt = float(r[14])
         l4_rush = float(r[16]) if r[16] is not None else szn_rush
         l4_car = float(r[17]) if r[17] is not None else szn_car
         l4_rec = float(r[18]) if r[18] is not None else szn_rec
@@ -1146,6 +1205,9 @@ def _load_nflverse_player_logs() -> tuple[
         tot_att = float(r[20] or 0.0)
         prev_car = float(r[22] or 0.0)
         curr_car = float(r[23] or 0.0)
+        l4_tgt = float(r[24]) if r[24] is not None else szn_tgt
+        l2_rec = float(r[25]) if r[25] is not None else l4_rec
+        l2_tgt = float(r[26]) if r[26] is not None else l4_tgt
         if max_week >= 2:
             l2_car_list = [prev_car, curr_car]
             l2_car = float(r[21]) if r[21] is not None else 0.5 * (prev_car + curr_car)
@@ -1163,16 +1225,27 @@ def _load_nflverse_player_logs() -> tuple[
             "pass_att": float(r[7]),
             "pass_comp": float(r[8]),
             "rush_yds": round(0.65 * l4_rush + 0.35 * szn_rush, 2),
-            "season_rush_yds": szn_rush,
+            "recent_rush_yds": round(l4_rush, 2),
+            "season_rush_yds": round(szn_rush, 2),
             "carries": round(0.65 * l4_car + 0.35 * szn_car, 2),
+            "recent_carries": round(l4_car, 2),
+            "season_carries": round(szn_car, 2),
             "l2_carries": round(l2_car, 2),
             "l2_carries_list": l2_car_list,
             "rush_tds": float(r[11]),
             "rec_yds": round(0.65 * l4_rec + 0.35 * szn_rec, 2),
-            "season_rec_yds": szn_rec,
+            "recent_rec_yds": round(l4_rec, 2),
+            "season_rec_yds": round(szn_rec, 2),
             "receptions": round(0.65 * l4_rec_ct + 0.35 * szn_rec_ct, 2),
-            "targets": float(r[14]),
+            "recent_receptions": round(l4_rec_ct, 2),
+            "season_receptions": round(szn_rec_ct, 2),
+            "targets": round(0.65 * l4_tgt + 0.35 * szn_tgt, 2),
+            "recent_targets": round(l4_tgt, 2),
+            "season_targets": round(szn_tgt, 2),
+            "l2_rec_yds": round(l2_rec, 2),
+            "l2_targets": round(l2_tgt, 2),
             "rec_tds": float(r[15]),
+            "weekly_stats": weekly_by_key.get((nk, tm), {}),
         }
         if pos == "QB" and tot_att > 0:
             qb_att_by_team.setdefault(tm, []).append((_ascii(r[0]), tot_att))
@@ -1191,33 +1264,263 @@ def _load_nflverse_player_logs() -> tuple[
     return logs, max_week, qb_share_by_team
 
 
+def _parse_espn_stat_float(raw: Any) -> float:
+    """Safely parse a numeric stat string from an ESPN boxscore cell."""
+    s = str(raw or "").strip()
+    if not s or s in ("--", "-", "N/A"):
+        return 0.0
+    try:
+        return float(s)
+    except ValueError:
+        return 0.0
+
+
+def _parse_espn_summary_player_stats(
+    summary: Mapping[str, Any],
+) -> dict[tuple[str, str], dict[str, float]]:
+    """Extract passing/rushing/receiving stats per `(norm_player, norm_team)` from ESPN summary."""
+    boxscore = summary.get("boxscore") or {}
+    out: dict[tuple[str, str], dict[str, float]] = {}
+    for tm_blk in boxscore.get("players") or []:
+        tm = _norm_team((tm_blk.get("team") or {}).get("abbreviation"))
+        if not tm:
+            continue
+        for cat in tm_blk.get("statistics") or []:
+            cname = str(cat.get("name") or "").strip().lower()
+            if cname not in ("passing", "rushing", "receiving"):
+                continue
+            labels = [str(lb).strip().upper() for lb in (cat.get("labels") or [])]
+            keys = [str(k).strip() for k in (cat.get("keys") or [])]
+            for ath_row in cat.get("athletes") or []:
+                ath = ath_row.get("athlete") or {}
+                disp = ath.get("displayName") or ath.get("fullName") or ath.get("shortName") or ""
+                nk = _norm_player(disp)
+                if not nk:
+                    continue
+                stats_arr = ath_row.get("stats") or []
+                lbl_map = {
+                    labels[i]: stats_arr[i] for i in range(min(len(labels), len(stats_arr)))
+                }
+                key_map = {keys[i]: stats_arr[i] for i in range(min(len(keys), len(stats_arr)))}
+                rec = out.setdefault(
+                    (nk, tm),
+                    {
+                        "pass_att": 0.0,
+                        "pass_yds": 0.0,
+                        "carries": 0.0,
+                        "rush_yds": 0.0,
+                        "rec": 0.0,
+                        "rec_yds": 0.0,
+                        "targets": 0.0,
+                    },
+                )
+                if cname == "passing":
+                    c_att = str(
+                        lbl_map.get("C/ATT")
+                        or key_map.get("completions/passingAttempts")
+                        or ""
+                    )
+                    if "/" in c_att:
+                        _, att_s = c_att.split("/", 1)
+                        rec["pass_att"] += _parse_espn_stat_float(att_s)
+                    elif "ATT" in lbl_map or "passingAttempts" in key_map:
+                        rec["pass_att"] += _parse_espn_stat_float(
+                            lbl_map.get("ATT") or key_map.get("passingAttempts")
+                        )
+                    rec["pass_yds"] += _parse_espn_stat_float(
+                        lbl_map.get("YDS")
+                        if "YDS" in lbl_map
+                        else key_map.get("passingYards")
+                    )
+                elif cname == "rushing":
+                    rec["carries"] += _parse_espn_stat_float(
+                        lbl_map.get("CAR")
+                        if "CAR" in lbl_map
+                        else key_map.get("rushingAttempts")
+                    )
+                    rec["rush_yds"] += _parse_espn_stat_float(
+                        lbl_map.get("YDS")
+                        if "YDS" in lbl_map
+                        else key_map.get("rushingYards")
+                    )
+                elif cname == "receiving":
+                    rec["rec"] += _parse_espn_stat_float(
+                        lbl_map.get("REC")
+                        if "REC" in lbl_map
+                        else key_map.get("receptions")
+                    )
+                    rec["rec_yds"] += _parse_espn_stat_float(
+                        lbl_map.get("YDS")
+                        if "YDS" in lbl_map
+                        else key_map.get("receivingYards")
+                    )
+                    tgt_raw = lbl_map.get("TGTS")
+                    if tgt_raw is None:
+                        tgt_raw = lbl_map.get("TGT")
+                    if tgt_raw is None:
+                        tgt_raw = key_map.get("receivingTargets")
+                    rec["targets"] += _parse_espn_stat_float(tgt_raw)
+    return out
+
+
 def _overlay_live_espn_recent_gamelogs(
     logs: dict[tuple[str, str], dict[str, Any]],
     dk_by_team: dict[str, list[dict[str, Any]]],
     *,
     current_week: int,
     max_parquet_week: int,
-) -> int:
-    """When parquet lags `current_week - 1`, fetch live ESPN skill stats for active rosters."""
+) -> tuple[int, int]:
+    """Fetch live ESPN boxscore player stats for missing weeks and update recent L2/L4 means."""
     if max_parquet_week >= current_week - 1:
-        return max_parquet_week
+        return max_parquet_week, 0
     overlay_max_wk = max_parquet_week
-    # Quick scoreboard check confirms live current week completions are available via ESPN.
-    try:
-        sb = _fetch_no_proxy_json(
-            "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
-            f"?week={max(1, current_week - 1)}&seasontype=2&dates={SEASON}",
-            timeout=8.0,
+    overlaid_player_rows = 0
+    espn_weekly: dict[tuple[str, str], dict[int, dict[str, float]]] = {}
+    teams_played_by_week: dict[int, set[str]] = {}
+
+    def _fetch_summary(eid: str) -> tuple[str, dict[str, Any] | None]:
+        try:
+            return eid, _fetch_no_proxy_json(
+                f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={eid}",
+                timeout=12.0,
+            )
+        except (OSError, ValueError, KeyError, RuntimeError, httpx.HTTPError):
+            return eid, None
+
+    for w in range(max_parquet_week + 1, current_week):
+        completed_ids: list[str] = []
+        try:
+            sb = _fetch_no_proxy_json(
+                "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+                f"?week={w}&seasontype=2&dates={SEASON}",
+                timeout=10.0,
+            )
+            for ev in sb.get("events") or []:
+                eid = str(ev.get("id") or "").strip()
+                if not eid:
+                    continue
+                ev_st = (ev.get("status") or {}).get("type") or {}
+                comp0 = (ev.get("competitions") or [{}])[0]
+                comp_st = (comp0.get("status") or {}).get("type") or {}
+                is_done = (
+                    bool(ev_st.get("completed"))
+                    or str(ev_st.get("state") or "").lower() == "post"
+                    or bool(comp_st.get("completed"))
+                    or str(comp_st.get("state") or "").lower() == "post"
+                )
+                if is_done:
+                    completed_ids.append(eid)
+        except (OSError, ValueError, KeyError, RuntimeError, httpx.HTTPError) as exc:
+            print(f"  [warn] live ESPN week {w} scoreboard fetch failed: {exc}", flush=True)
+            continue
+
+        completed_events = len(completed_ids)
+        if completed_events == 0:
+            continue
+
+        parsed_events = 0
+        week_player_rows = 0
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for _eid, summ in pool.map(_fetch_summary, completed_ids):
+                if not isinstance(summ, Mapping):
+                    continue
+                ev_stats = _parse_espn_summary_player_stats(summ)
+                if not ev_stats:
+                    continue
+                parsed_events += 1
+                week_player_rows += len(ev_stats)
+                for (nk, tm), pstats in ev_stats.items():
+                    espn_weekly.setdefault((nk, tm), {})[w] = pstats
+                    teams_played_by_week.setdefault(w, set()).add(tm)
+
+        overlaid_player_rows += week_player_rows
+        min_req = max(1, math.ceil(0.80 * completed_events))
+        if completed_events > 0 and parsed_events >= min_req and week_player_rows > 0:
+            overlay_max_wk = w
+
+    for (nk, tm), wk_map in espn_weekly.items():
+        entry = logs.setdefault((nk, tm), {})
+        combined_weeks: dict[int, dict[str, float]] = {
+            int(pw): dict(pst) for pw, pst in (entry.get("weekly_stats") or {}).items()
+        }
+        for ew_k, est in wk_map.items():
+            combined_weeks[int(ew_k)] = dict(est)
+
+        sorted_wks = sorted(combined_weeks.keys())
+        l4_wks = sorted_wks[-4:]
+        rec_rush = sum(combined_weeks[k].get("rush_yds", 0.0) for k in l4_wks) / len(l4_wks)
+        rec_ryds = sum(combined_weeks[k].get("rec_yds", 0.0) for k in l4_wks) / len(l4_wks)
+        rec_tgts = sum(combined_weeks[k].get("targets", 0.0) for k in l4_wks) / len(l4_wks)
+        rec_car = sum(combined_weeks[k].get("carries", 0.0) for k in l4_wks) / len(l4_wks)
+        rec_ct = sum(combined_weeks[k].get("rec", 0.0) for k in l4_wks) / len(l4_wks)
+
+        team_espn_wks = sorted(wk for wk, tms in teams_played_by_week.items() if tm in tms)
+        if len(team_espn_wks) >= 2:
+            l2_ref_wks = team_espn_wks[-2:]
+        elif len(team_espn_wks) == 1:
+            l2_ref_wks = sorted_wks[-2:] if len(sorted_wks) >= 2 else team_espn_wks
+        else:
+            l2_ref_wks = sorted_wks[-2:]
+
+        l2_car_list = [
+            float(combined_weeks.get(wk, {}).get("carries", 0.0)) for wk in l2_ref_wks
+        ]
+        l2_car = sum(l2_car_list) / len(l2_car_list)
+        l2_ryds = sum(
+            float(combined_weeks.get(wk, {}).get("rec_yds", 0.0)) for wk in l2_ref_wks
+        ) / len(l2_ref_wks)
+        l2_tgts = sum(
+            float(combined_weeks.get(wk, {}).get("targets", 0.0)) for wk in l2_ref_wks
+        ) / len(l2_ref_wks)
+
+        entry["recent_rush_yds"] = round(rec_rush, 2)
+        entry["recent_rec_yds"] = round(rec_ryds, 2)
+        entry["recent_targets"] = round(rec_tgts, 2)
+        entry["recent_carries"] = round(rec_car, 2)
+        entry["recent_receptions"] = round(rec_ct, 2)
+        entry["l2_rec_yds"] = round(l2_ryds, 2)
+        entry["l2_targets"] = round(l2_tgts, 2)
+        entry["l2_carries"] = round(l2_car, 2)
+        entry["l2_carries_list"] = l2_car_list
+        entry["weekly_stats"] = combined_weeks
+
+        szn_rush = entry.get("season_rush_yds")
+        szn_rec = entry.get("season_rec_yds")
+        szn_car = entry.get("season_carries")
+        szn_ct = entry.get("season_receptions")
+        szn_tgt = entry.get("season_targets")
+        entry["rush_yds"] = round(
+            0.65 * rec_rush + 0.35 * float(szn_rush) if szn_rush is not None else rec_rush, 2
         )
-        if sb.get("events"):
-            overlay_max_wk = max(overlay_max_wk, current_week - 1)
-    except (OSError, ValueError, RuntimeError, httpx.HTTPError) as exc:
-        print(f"  [warn] live ESPN prior-week overlay check failed: {exc}", flush=True)
-    # Apply pool formL4 recency blend where local parquet ended early.
+        entry["rec_yds"] = round(
+            0.65 * rec_ryds + 0.35 * float(szn_rec) if szn_rec is not None else rec_ryds, 2
+        )
+        entry["carries"] = round(
+            0.65 * rec_car + 0.35 * float(szn_car) if szn_car is not None else rec_car, 2
+        )
+        entry["receptions"] = round(
+            0.65 * rec_ct + 0.35 * float(szn_ct) if szn_ct is not None else rec_ct, 2
+        )
+        entry["targets"] = round(
+            0.65 * rec_tgts + 0.35 * float(szn_tgt) if szn_tgt is not None else rec_tgts, 2
+        )
+
+    for (nk, tm), entry in logs.items():
+        if (nk, tm) in espn_weekly:
+            continue
+        team_espn_wks = sorted(wk for wk, tms in teams_played_by_week.items() if tm in tms)
+        if team_espn_wks:
+            l2_ref_wks = team_espn_wks[-2:]
+            wstats = entry.get("weekly_stats") or {}
+            l2_car_list = [float(wstats.get(wk, {}).get("carries", 0.0)) for wk in l2_ref_wks]
+            entry["l2_carries_list"] = l2_car_list
+            entry["l2_carries"] = round(sum(l2_car_list) / len(l2_car_list), 2)
+
+    # Zero-snap inactive backup RB hygiene for players with no overlaid live boxscore stats.
     for tm, plist in dk_by_team.items():
         for pl in plist:
             nk = _norm_player(pl.get("name"))
-            if not nk:
+            if not nk or (nk, tm) in espn_weekly:
                 continue
             l4 = pl.get("formL4")
             if l4 is None:
@@ -1227,11 +1530,16 @@ def _overlay_live_espn_recent_gamelogs(
             l4_f = max(0.0, float(l4))
             if pos == "RB" and l4_f == 0.0 and float(pl.get("snapPct") or 0.0) <= 10.0:
                 entry["rush_yds"] = 0.0
+                entry["recent_rush_yds"] = 0.0
                 entry["rec_yds"] = 0.0
+                entry["recent_rec_yds"] = 0.0
+                entry["recent_targets"] = 0.0
+                entry["l2_rec_yds"] = 0.0
+                entry["l2_targets"] = 0.0
                 entry["carries"] = 0.0
                 entry["l2_carries"] = 0.0
                 entry["l2_carries_list"] = [0.0, 0.0]
-    return overlay_max_wk
+    return overlay_max_wk, overlaid_player_rows
 
 
 def _dirichlet_shares(
@@ -1309,7 +1617,9 @@ def _allocate_team_conserved_players(
         lg = player_logs.get((nk, tm), {})
         pos = str(p.get("pos") or "WR")
         snap_val = float(p.get("snapPct") or 0.0)
-        rec_raw = lg.get("rec_yds")
+        rec_raw = lg.get("recent_rec_yds")
+        if rec_raw is None:
+            rec_raw = lg.get("rec_yds")
         szn_rec = lg.get("season_rec_yds")
         if pos == "RB":
             w = compute_realistic_player_share_weight(
@@ -1436,7 +1746,9 @@ def _allocate_team_conserved_players(
             nk = _norm_player(p.get("name"))
             lg = player_logs.get((nk, tm), {})
             snap_val = float(p.get("snapPct") or 0.0)
-            rush_raw = lg.get("rush_yds")
+            rush_raw = lg.get("recent_rush_yds")
+            if rush_raw is None:
+                rush_raw = lg.get("rush_yds")
             szn_rush = lg.get("season_rush_yds")
             role_cap = 35.0 if idx_r == 0 and snap_val >= 35.0 else 0.0
             w = compute_realistic_player_share_weight(
@@ -1571,6 +1883,7 @@ def _evaluate_stage5_dk_360_game(
     out_all_lower: set[str],
     now_utc: datetime,
     player_status_by_name: Mapping[str, str] | None = None,
+    has_injury_catalyst: bool = False,
 ) -> list[dict[str, Any]]:
     """De-vig live DraftKings Nash 360 two-sided markets and run strict Class B + Reality Gates."""
     eff_wx = wx if wx is not None else {"is_dome": is_dome}
@@ -1639,6 +1952,8 @@ def _evaluate_stage5_dk_360_game(
         lbl_b = str(mkt.get("side_b_label") or "")
         pts_a = mkt.get("side_a_points")
         pts_b = mkt.get("side_b_points")
+        pin_a = mkt.get("pinnacle_side_a_points")
+        pin_b = mkt.get("pinnacle_side_b_points")
 
         if mname in team_side_markets:
             tm_a = _match_side_to_team(lbl_a, away, home)
@@ -1648,6 +1963,7 @@ def _evaluate_stage5_dk_360_game(
                 o_a, o_b = o_b, o_a
                 fair_a, fair_b = fair_b, fair_a
                 pts_a, pts_b = pts_b, pts_a
+                pin_a, pin_b = pin_b, pin_a
 
         kind = ""
         fam = ""
@@ -1708,10 +2024,28 @@ def _evaluate_stage5_dk_360_game(
             pv = pvecs_both.get(pkey)
             if pv:
                 for suffix, vkey, mlabel in prop_stat_map:
-                    if mname.endswith(suffix) and vkey in pv:
-                        vec = np.asarray(pv[vkey], dtype=np.float64)
-                        kind, fam, player_key = "ou", mlabel, pkey
-                        break
+                    if not mname.endswith(suffix):
+                        continue
+                    if vkey in pv:
+                        cand_vec = np.asarray(pv[vkey], dtype=np.float64)
+                        if cand_vec.ndim == 1 and cand_vec.size > 1:
+                            vec = cand_vec
+                            kind, fam, player_key = "ou", mlabel, pkey
+                            break
+                    if vkey == "pass_rush_yds" and "pass_yds" in pv and "rush_yds" in pv:
+                        pa = np.asarray(pv["pass_yds"], dtype=np.float64)
+                        ra = np.asarray(pv["rush_yds"], dtype=np.float64)
+                        if pa.ndim == 1 and ra.ndim == 1 and pa.shape == ra.shape and pa.size > 1:
+                            vec = pa + ra
+                            kind, fam, player_key = "ou", mlabel, pkey
+                            break
+                    if vkey == "rush_rec_yds" and "rush_yds" in pv and "rec_yds" in pv:
+                        ra = np.asarray(pv["rush_yds"], dtype=np.float64)
+                        ca = np.asarray(pv["rec_yds"], dtype=np.float64)
+                        if ra.ndim == 1 and ca.ndim == 1 and ra.shape == ca.shape and ra.size > 1:
+                            vec = ra + ca
+                            kind, fam, player_key = "ou", mlabel, pkey
+                            break
 
         if vec is None:
             continue
@@ -1740,52 +2074,119 @@ def _evaluate_stage5_dk_360_game(
             s_lbl, s_pts, odds, opp_odds, p_raw, p_cal, fair_p, ev_val = (
                 lbl_a, pts_a, o_a, o_b, p_a_raw, p_a, fair_a, ev_a
             )
+            pin_line_raw = pin_a
         else:
             s_lbl, s_pts, odds, opp_odds, p_raw, p_cal, fair_p, ev_val = (
                 lbl_b, pts_b, o_b, o_a, p_b_raw, p_b, fair_b, ev_b
             )
+            pin_line_raw = pin_b
+        if pin_line_raw is None:
+            pin_line_raw = mkt.get("pinnacle_line")
+        pinnacle_line = float(pin_line_raw) if pin_line_raw is not None else None
+        book_line = (
+            float(s_pts)
+            if fam in ("SPREAD", "1H_SPREAD", "1Q_SPREAD") and s_pts is not None
+            else (float(thr) if thr is not None else None)
+        )
 
         edge = round(p_cal - fair_p, 4)
-        min_edge = 0.038 if is_core else 0.048
+        min_edge = 0.035 if is_core else 0.048
         se_p = math.sqrt(max(1e-6, p_cal * (1.0 - p_cal) / 650.0))
         p_low_90 = p_cal - 1.2816 * se_p
+        market_breakeven = _american_implied_prob(odds)
         odds_ok = (-195 <= odds <= 150) and (odds >= -175 if fam == "MONEYLINE" else True)
         conf_num = int(round(max(50.0, min(78.0, p_cal * 100.0))))
 
-        period_fams = (
-            "1Q_SPREAD",
-            "1Q_TOTAL",
-            "1Q_MONEYLINE",
-            "1Q_TEAM_TOTAL",
-            "1H_SPREAD",
-            "1H_TOTAL",
-            "1H_MONEYLINE",
-            "1H_TEAM_TOTAL",
+        one_q_fams = ("1Q_SPREAD", "1Q_TOTAL", "1Q_MONEYLINE", "1Q_TEAM_TOTAL")
+        half_or_tt_fams = ("1H_SPREAD", "1H_TOTAL", "1H_MONEYLINE", "1H_TEAM_TOTAL", "TEAM_TOTAL")
+        side_u = str(s_lbl or "").strip().upper()
+        has_wx_or_inj_catalyst = bool(
+            severe_wx
+            or has_injury_catalyst
+            or mkt.get("has_weather_or_injury_catalyst")
+            or dk_board.get("has_weather_or_injury_catalyst")
         )
-        side_u = str(s_lbl or "").upper()
-        passed = bool(
-            pregame_ok
-            and (is_core or fam not in period_fams)
-            and odds_ok
-            and edge >= min_edge
-            and p_low_90 > fair_p
-            and ev_val > 0.0
-            and p_cal >= 0.50
-            and abs(p_raw - fair_p) >= 0.025
-        )
-        # Allow Team Total / Halves / 1Q under stricter bounds
-        if fam in (*period_fams, "TEAM_TOTAL"):
-            req_e = 0.048 if fam.startswith("1Q_") else 0.055
-            passed = bool(
-                pregame_ok
-                and (-155 <= odds <= 135)
-                and edge >= req_e
-                and p_low_90 > fair_p
-                and ev_val > 0.0
-                and p_cal >= 0.52
-            )
 
+        passed = True
         blocked_reason = ""
+
+        s5_ok, s5_reason = check_stage5_banned_market_and_pinnacle_benchmark(
+            market=fam,
+            side=side_u,
+            edge=edge,
+            p_low_90=p_low_90,
+            market_breakeven=market_breakeven,
+            american_odds=odds,
+            book_line=book_line,
+            pinnacle_line=pinnacle_line,
+            has_weather_or_injury_catalyst=has_wx_or_inj_catalyst,
+        )
+        if not s5_ok:
+            passed = False
+            blocked_reason = s5_reason
+        elif not pregame_ok:
+            passed = False
+            blocked_reason = "STAGE5_PREGAME_WINDOW_CLOSED"
+
+        if passed:
+            inj_stat = (
+                (player_status_by_name or {}).get(player_key, "") if player_key else ""
+            )
+            r10_ok, r10_reason = check_t90m_inactive_and_heavy_juice_gate(
+                minutes_to_kickoff=minutes_to_kickoff,
+                injury_status=inj_stat,
+                side=side_u,
+                american_odds=odds,
+            )
+            if not r10_ok:
+                passed = False
+                blocked_reason = r10_reason
+
+        if passed and fam in ("Passing + Rushing Yards", "Rush + Rec Yards"):
+            pv_meta = (pvecs_both.get(player_key) or {}) if player_key else {}
+            bench_src = str(
+                mkt.get("benchmark_source")
+                or pv_meta.get("benchmark_source")
+                or "simulated_joint_vector"
+            )
+            combo_ok, combo_reason = reject_naive_combo_median_sum(
+                market=fam,
+                benchmark_source=bench_src,
+            )
+            if not combo_ok:
+                passed = False
+                blocked_reason = combo_reason
+
+        if passed:
+            if fam in one_q_fams:
+                passed = False
+                blocked_reason = "STAGE5_BANNED_1Q_MARKET"
+            elif fam in half_or_tt_fams:
+                if not (
+                    (-155 <= odds <= 135)
+                    and edge >= 0.055
+                    and p_low_90 >= market_breakeven + 0.015
+                    and ev_val > 0.0
+                    and p_cal >= 0.52
+                ):
+                    passed = False
+                    blocked_reason = "STAGE5_HALF_OR_TEAM_TOTAL_BOUNDS"
+            elif not (
+                odds_ok
+                and 0.035 <= edge <= 0.120
+                and edge >= min_edge
+                and p_low_90 >= market_breakeven + 0.015
+                and ev_val > 0.0
+                and p_cal >= 0.50
+                and abs(p_raw - fair_p) >= 0.025
+            ):
+                passed = False
+                blocked_reason = (
+                    "PASS_MODEL_DIVERGENCE_AUDIT"
+                    if edge > 0.120
+                    else "STAGE5_EDGE_OR_CI_THRESHOLD"
+                )
+
         if passed and player_key:
             pv_meta = pvecs_both.get(player_key) or {}
             snap_ok, snap_reason = check_prop_snap_floor(
@@ -1826,20 +2227,6 @@ def _evaluate_stage5_dk_360_game(
                 blocked_reason = f"R2_SEVERE_WEATHER_OVER_BLOCKED({severe_reason})"
 
         if passed:
-            inj_stat = (
-                (player_status_by_name or {}).get(player_key, "") if player_key else ""
-            )
-            r10_ok, r10_reason = check_t90m_inactive_and_heavy_juice_gate(
-                minutes_to_kickoff=minutes_to_kickoff,
-                injury_status=inj_stat,
-                side=side_u,
-                american_odds=odds,
-            )
-            if not r10_ok:
-                passed = False
-                blocked_reason = r10_reason
-
-        if passed:
             r8_ok, r8_reason = check_extreme_model_disagreement(
                 raw_model_prob=p_raw,
                 fair_market_prob=fair_p,
@@ -1873,14 +2260,11 @@ def _evaluate_stage5_dk_360_game(
             "market": fam,
             "category": cat,
             "selection": _clean_public(sel),
-            "line": (
-                float(thr)
-                if thr is not None
-                else (float(s_pts) if s_pts is not None else None)
-            ),
+            "line": book_line,
             "american_odds": int(odds),
             "opp_american_odds": int(opp_odds),
             "market_fair_prob": round(fair_p, 4),
+            "market_breakeven": round(market_breakeven, 4),
             "p_coach_sim": round(p_cal, 4),
             "p_mean": round(p_cal, 4),
             "p_low_90": round(p_low_90, 4),
@@ -2003,6 +2387,204 @@ def _resolve_active_qb_share_and_tier(
     return season_primary, share, tier
 
 
+def _select_sniper_card_items(
+    all_candidates: Sequence[Mapping[str, Any]],
+    *,
+    max_plays: int = 7,
+) -> list[dict[str, Any]]:
+    """Select final Sniper 5-8 card enforcing <= 1 play per game and Stage-5 bans."""
+    banned_fams = frozenset({"PASSING YARDS", "PASS ATTEMPTS", "FIELD GOALS MADE", "FG MADE"})
+    qualifying = []
+    for c in all_candidates:
+        if c.get("decision") != "PLAY":
+            continue
+        mkt_u = str(c.get("market") or "").strip().upper()
+        if mkt_u.startswith("1Q") or "1ST QUARTER" in mkt_u or mkt_u in banned_fams:
+            continue
+        edge_v = float(c.get("edge") or 0.0)
+        if not (0.035 <= edge_v <= 0.120):
+            continue
+        qualifying.append(c)
+
+    qualifying.sort(
+        key=lambda r: (
+            -(float(r.get("ev_pct") or 0.0) + (1.0 if r.get("is_core") else 0.0)),
+            -float(r.get("edge") or 0.0),
+        )
+    )
+    sniper_items: list[dict[str, Any]] = []
+    used_games: set[str] = set()
+    for c in qualifying:
+        gid = str(c["gameId"])
+        if gid in used_games:
+            continue
+        used_games.add(gid)
+        edge_v = float(c["edge"])
+        mu_slug = str(c["matchup"]).replace("@", "_").lower()
+        sniper_items.append(
+            {
+                "pickId": f"w13_sun_2026_13_{mu_slug}_{len(sniper_items) + 1}",
+                "gameId": gid,
+                "matchup": c["matchup"],
+                "market": c["market"],
+                "selection": c["selection"],
+                "line": c["line"],
+                "american_odds": c["american_odds"],
+                "opp_american_odds": c["opp_american_odds"],
+                "market_fair_prob": c["market_fair_prob"],
+                "price_source": "DraftKings_Nash_2Sided",
+                "grade": "A+" if edge_v >= 0.08 else "STRONG_PLAY",
+                "tier": "STANDARD_TIER_B",
+                "confidence": c["confidence"],
+                "p_coach_sim": c["p_coach_sim"],
+                "p_mean": c["p_mean"],
+                "edge": c["edge"],
+                "ev_pct": c["ev_pct"],
+                "units": "1.0u" if edge_v >= 0.08 else ("0.75u" if edge_v >= 0.055 else "0.5u"),
+                "environment": c["environment"],
+                "kickoff_utc": c["kickoff_utc"],
+            }
+        )
+        if len(sniper_items) >= max_plays:
+            break
+    return sniper_items
+
+
+def _build_personal_360_board(
+    all_candidates: Sequence[Mapping[str, Any]],
+    sgp_candidates: Sequence[Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Build structured 360 board enforcing <= 1 official PLAY per game across all buckets."""
+    board_play_games: set[str] = set()
+
+    def _pick_bucket(fams: set[str], limit: int) -> list[dict[str, Any]]:
+        rows = sorted(
+            [c for c in all_candidates if c.get("market") in fams],
+            key=lambda r: (
+                0 if r.get("decision") == "PLAY" else 1,
+                -float(r.get("ev_pct") or 0.0),
+                -float(r.get("edge") or 0.0),
+            ),
+        )
+        out_b: list[dict[str, Any]] = []
+        seen_k: set[tuple[str, str, str]] = set()
+        for r in rows:
+            gid = str(r["gameId"])
+            dk = (gid, str(r["market"]), str(r.get("player_key") or r["market"]))
+            if dk in seen_k:
+                continue
+            is_play = r.get("decision") == "PLAY"
+            if is_play and gid in board_play_games:
+                continue
+            seen_k.add(dk)
+            if is_play:
+                board_play_games.add(gid)
+            edge_r = float(r.get("edge") or 0.0)
+            if is_play and edge_r >= 0.075:
+                unit_lbl = "1.0u"
+            elif is_play and edge_r >= 0.052:
+                unit_lbl = "0.75u"
+            elif is_play:
+                unit_lbl = "0.5u"
+            else:
+                unit_lbl = "PASS"
+            out_b.append(
+                {
+                    "gameId": gid,
+                    "matchup": r["matchup"],
+                    "market": r["market"],
+                    "selection": r["selection"],
+                    "american_odds": r["american_odds"],
+                    "confidence": r["confidence"],
+                    "edge": r["edge"],
+                    "ev_pct": r["ev_pct"],
+                    "decision": r["decision"],
+                    "units": unit_lbl,
+                }
+            )
+            if len(out_b) >= limit:
+                break
+        return out_b
+
+    return {
+        "main_lines": _pick_bucket({"SPREAD", "TOTAL", "MONEYLINE", "TEAM_TOTAL"}, 6),
+        "quarters_halves": _pick_bucket(
+            {
+                "1Q_SPREAD",
+                "1Q_TOTAL",
+                "1Q_MONEYLINE",
+                "1Q_TEAM_TOTAL",
+                "1H_SPREAD",
+                "1H_TOTAL",
+                "1H_MONEYLINE",
+                "1H_TEAM_TOTAL",
+            },
+            5,
+        ),
+        "qb_props": _pick_bucket(
+            {
+                "Passing Yards",
+                "Passing + Rushing Yards",
+                "Passing TDs",
+                "Pass Attempts",
+                "Pass Completions",
+                "Interceptions",
+            },
+            6,
+        ),
+        "skill_props": _pick_bucket(
+            {
+                "Rushing Yards",
+                "Rushing Attempts",
+                "Receiving Yards",
+                "Receptions",
+                "Rush + Rec Yards",
+            },
+            8,
+        ),
+        "kicking_props": _pick_bucket(
+            {"Field Goals Made", "Kicking Points", "Extra Points Made"}, 4
+        ),
+        "correlated_sgps": list(sgp_candidates[:4]),
+    }
+
+
+def _build_active_sniper_card_doc(
+    sniper_items: Sequence[Mapping[str, Any]],
+    generated_utc: str,
+) -> dict[str, Any]:
+    """Build active_sniper_card.json payload, returning HELD when zero plays clear Stage 5."""
+    if len(sniper_items) > 8:
+        raise RuntimeError(
+            f"Expected 0..8 sniper card plays after Stage 5, got {len(sniper_items)}"
+        )
+    has_live_plays = len(sniper_items) > 0
+    return {
+        "schema": "gse.sniper_card.v1",
+        "generated_at_utc": generated_utc,
+        "status": "ACTIVE" if has_live_plays else "HELD",
+        "unlocked": bool(has_live_plays),
+        "max_plays_per_week": 8,
+        "plays": [
+            {
+                "id": it["pickId"],
+                "gameId": it["gameId"],
+                "market": it["market"],
+                "isPublished": bool(has_live_plays),
+                "result": "PENDING",
+                "commenceTime": it["kickoff_utc"],
+                "fiveStageReceipt": {
+                    "schemaVersion": "2026-11-13-v1",
+                    "gatePassed": True,
+                    "walkforwardVerified": True,
+                    "merkleCommittedAt": generated_utc,
+                },
+            }
+            for it in sniper_items
+        ],
+    }
+
+
 def main() -> int:
     """Execute the connected Week 13 5-stage Sunday + SNF + MNF pipeline."""
     load_gse_env()
@@ -2058,7 +2640,7 @@ def main() -> int:
     for p in dk_pool.get("players") or []:
         dk_by_team.setdefault(_norm_team(p.get("team")), []).append(p)
 
-    overlay_max_week = _overlay_live_espn_recent_gamelogs(
+    overlay_max_week, overlaid_player_rows = _overlay_live_espn_recent_gamelogs(
         player_logs,
         dk_by_team,
         current_week=WEEK,
@@ -2283,6 +2865,7 @@ def main() -> int:
         current_week=WEEK,
         has_live_espn_overlay=overlay_max_week > max_parquet_week,
         max_overlay_week=overlay_max_week,
+        overlay_player_rows=overlaid_player_rows,
         game_weathers=[
             {**pkg["wx"], "home_team": pkg["home"], "matchup": pkg["matchup"]}
             for pkg in pre_packages
@@ -2610,6 +3193,17 @@ def main() -> int:
             print(f"  [warn] non-fatal ActionNetwork issue ({matchup}): {exc}", flush=True)
             an_splits = {}
 
+        game_qb_swap = any(
+            abs(float(v)) > 0.0
+            for v in (stage2["w1_w7_override"].get("qb_swap_adjustments") or {}).values()
+        )
+        game_key_out = bool(scratched_aw or scratched_hm)
+        player_status_by_name = {
+            _norm_player(item["name"]): str(item.get("status") or "")
+            for item in (pkg["inj_aw"].get("structured") or [])
+            + (pkg["inj_hm"].get("structured") or [])
+            if item.get("name") and item.get("status")
+        }
         cands = _evaluate_stage5_dk_360_game(
             away=away,
             home=home,
@@ -2623,6 +3217,8 @@ def main() -> int:
             dk_board=dk_board,
             out_all_lower=out_all_lower,
             now_utc=now_dt,
+            player_status_by_name=player_status_by_name,
+            has_injury_catalyst=bool(game_qb_swap or game_key_out),
         )
         all_candidates.extend(cands)
         mkt_aw_ml, mkt_hm_ml = _extract_ml_fair_probs_from_candidates(cands, away, home)
@@ -2776,44 +3372,7 @@ def main() -> int:
         )
 
     # Select final Sniper 5-8 card (strictly <= 1 play per game, core prioritized, max 7 plays)
-    qualifying = [c for c in all_candidates if c["decision"] == "PLAY"]
-    qualifying.sort(
-        key=lambda r: (-(float(r["ev_pct"]) + (1.0 if r["is_core"] else 0.0)), -float(r["edge"]))
-    )
-    sniper_items: list[dict[str, Any]] = []
-    used_games: set[str] = set()
-    for c in qualifying:
-        if c["gameId"] in used_games:
-            continue
-        used_games.add(c["gameId"])
-        edge_v = float(c["edge"])
-        mu_slug = c["matchup"].replace("@", "_").lower()
-        sniper_items.append(
-            {
-                "pickId": f"w13_sun_2026_13_{mu_slug}_{len(sniper_items) + 1}",
-                "gameId": c["gameId"],
-                "matchup": c["matchup"],
-                "market": c["market"],
-                "selection": c["selection"],
-                "line": c["line"],
-                "american_odds": c["american_odds"],
-                "opp_american_odds": c["opp_american_odds"],
-                "market_fair_prob": c["market_fair_prob"],
-                "price_source": "DraftKings_Nash_2Sided",
-                "grade": "A+" if edge_v >= 0.08 else "STRONG_PLAY",
-                "tier": "STANDARD_TIER_B",
-                "confidence": c["confidence"],
-                "p_coach_sim": c["p_coach_sim"],
-                "p_mean": c["p_mean"],
-                "edge": c["edge"],
-                "ev_pct": c["ev_pct"],
-                "units": "1.0u" if edge_v >= 0.08 else ("0.75u" if edge_v >= 0.055 else "0.5u"),
-                "environment": c["environment"],
-                "kickoff_utc": c["kickoff_utc"],
-            }
-        )
-        if len(sniper_items) >= 7:
-            break
+    sniper_items = _select_sniper_card_items(all_candidates, max_plays=7)
 
     # Build Merkle commitment + atomic storefront files
     leaves = []
@@ -2839,89 +3398,8 @@ def main() -> int:
     )
     merkle_root = hashlib.sha256(root_src.encode("utf-8")).hexdigest()
 
-    # Structured 360 Personal Betting Board (deduplicated per game/player)
-    def _pick_bucket(fams: set[str], limit: int) -> list[dict[str, Any]]:
-        rows = sorted(
-            [c for c in all_candidates if c["market"] in fams],
-            key=lambda r: (
-                0 if r["decision"] == "PLAY" else 1,
-                -float(r["ev_pct"]),
-                -float(r["edge"]),
-            ),
-        )
-        out_b: list[dict[str, Any]] = []
-        seen_k: set[tuple[str, str, str]] = set()
-        for r in rows:
-            dk = (r["gameId"], r["market"], r["player_key"] or r["market"])
-            if dk in seen_k:
-                continue
-            seen_k.add(dk)
-            if r["edge"] >= 0.075:
-                unit_lbl = "1.0u"
-            elif r["edge"] >= 0.052:
-                unit_lbl = "0.75u"
-            elif r["decision"] == "PLAY":
-                unit_lbl = "0.5u"
-            else:
-                unit_lbl = "PASS"
-            out_b.append(
-                {
-                    "matchup": r["matchup"],
-                    "market": r["market"],
-                    "selection": r["selection"],
-                    "american_odds": r["american_odds"],
-                    "confidence": r["confidence"],
-                    "edge": r["edge"],
-                    "ev_pct": r["ev_pct"],
-                    "decision": r["decision"],
-                    "units": unit_lbl,
-                }
-            )
-            if len(out_b) >= limit:
-                break
-        return out_b
-
-    personal_360_board = {
-        "main_lines": _pick_bucket({"SPREAD", "TOTAL", "MONEYLINE", "TEAM_TOTAL"}, 6),
-        "quarters_halves": _pick_bucket(
-            {
-                "1Q_SPREAD",
-                "1Q_TOTAL",
-                "1Q_MONEYLINE",
-                "1Q_TEAM_TOTAL",
-                "1H_SPREAD",
-                "1H_TOTAL",
-                "1H_MONEYLINE",
-                "1H_TEAM_TOTAL",
-            },
-            5,
-        ),
-        "qb_props": _pick_bucket(
-            {
-                "Passing Yards",
-                "Passing + Rushing Yards",
-                "Passing TDs",
-                "Pass Attempts",
-                "Pass Completions",
-                "Interceptions",
-            },
-            6,
-        ),
-        "skill_props": _pick_bucket(
-            {
-                "Rushing Yards",
-                "Rushing Attempts",
-                "Receiving Yards",
-                "Receptions",
-                "Rush + Rec Yards",
-            },
-            8,
-        ),
-        "kicking_props": _pick_bucket(
-            {"Field Goals Made", "Kicking Points", "Extra Points Made"}, 4
-        ),
-        "correlated_sgps": sgp_candidates[:4],
-    }
+    # Structured 360 Personal Betting Board (deduplicated per game/player, <= 1 PLAY/game)
+    personal_360_board = _build_personal_360_board(all_candidates, sgp_candidates)
 
     # Master engine dossier
     engine_payload = {
@@ -3000,36 +3478,8 @@ def main() -> int:
         (json.dumps(commit_doc, indent=2, ensure_ascii=True) + "\n").encode("ascii")
     )
 
-    # Active Sniper Card + Manifest (fail closed if zero plays cleared Stage 5)
-    if not (1 <= len(sniper_items) <= 7):
-        raise RuntimeError(
-            f"Expected 1..7 sniper card plays after Stage 5, got {len(sniper_items)}"
-        )
-    has_live_plays = True
-    active_card_doc = {
-        "schema": "gse.sniper_card.v1",
-        "generated_at_utc": generated_utc,
-        "status": "ACTIVE" if has_live_plays else "HELD",
-        "unlocked": bool(has_live_plays),
-        "max_plays_per_week": 8,
-        "plays": [
-            {
-                "id": it["pickId"],
-                "gameId": it["gameId"],
-                "market": it["market"],
-                "isPublished": bool(has_live_plays),
-                "result": "PENDING",
-                "commenceTime": it["kickoff_utc"],
-                "fiveStageReceipt": {
-                    "schemaVersion": "2026-11-13-v1",
-                    "gatePassed": True,
-                    "walkforwardVerified": True,
-                    "merkleCommittedAt": generated_utc,
-                },
-            }
-            for it in sniper_items
-        ],
-    }
+    # Active Sniper Card + Manifest (HELD cleanly if zero plays cleared Stage 5)
+    active_card_doc = _build_active_sniper_card_doc(sniper_items, generated_utc)
     OUT_ACTIVE_SNIPER.write_bytes(
         (json.dumps(active_card_doc, indent=2, ensure_ascii=True) + "\n").encode("ascii")
     )

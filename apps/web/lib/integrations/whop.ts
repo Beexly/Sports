@@ -6,10 +6,64 @@
  */
 
 import { createHmac, timingSafeEqual } from "node:crypto";
+import {
+  WHOP_PLAN_ID_TO_PACK_SLUG,
+  WHOP_PRODUCT_ID_TO_PACK_SLUG,
+} from "./whop-v1-entitlements";
 
 /** Free-tier proof-room plan & slug must NEVER unlock paid storefronts. */
 const FREE_ONLY_PLAN_IDS = new Set(["plan_vrjx4trkvp9qs"]);
 const FREE_ONLY_SLUGS = new Set(["free-proof-room"]);
+const ALL_ACCESS_SLUGS = new Set([
+  "season-membership",
+  "global-multisport-pro",
+  "week8-all-access",
+  "vip-season-pass",
+]);
+
+function whopRecordMatchesExpectedSlug(
+  record: Record<string, unknown>,
+  expectedSlug?: string | null,
+): boolean {
+  const reqSlug = (expectedSlug || "").trim().toLowerCase();
+  if (!reqSlug) {
+    return true;
+  }
+
+  const planObj = record?.plan as Record<string, unknown> | undefined;
+  const prodObj = record?.product as Record<string, unknown> | undefined;
+  const metaObj = record?.metadata as Record<string, unknown> | undefined;
+
+  const planId = String(record?.plan_id || planObj?.id || "").trim();
+  const prodId = String(record?.product_id || prodObj?.id || "").trim();
+  const metaSlug = String(
+    metaObj?.gse_pack_slug || metaObj?.packageSlug || "",
+  )
+    .trim()
+    .toLowerCase();
+
+  const grantedSlugs = new Set<string>();
+  if (planId && WHOP_PLAN_ID_TO_PACK_SLUG[planId]) {
+    grantedSlugs.add(WHOP_PLAN_ID_TO_PACK_SLUG[planId].toLowerCase());
+  }
+  if (prodId && WHOP_PRODUCT_ID_TO_PACK_SLUG[prodId]) {
+    grantedSlugs.add(WHOP_PRODUCT_ID_TO_PACK_SLUG[prodId].toLowerCase());
+  }
+  if (metaSlug) {
+    grantedSlugs.add(metaSlug);
+  }
+
+  if (grantedSlugs.size === 0) {
+    return false;
+  }
+
+  for (const granted of grantedSlugs) {
+    if (ALL_ACCESS_SLUGS.has(granted)) {
+      return true;
+    }
+  }
+  return grantedSlugs.has(reqSlug);
+}
 
 function isFreeMembershipRecord(m: Record<string, unknown>): boolean {
   const planObj = m?.plan as Record<string, unknown> | undefined;
@@ -103,6 +157,7 @@ export function verifyWhopWebhookSignature(
  */
 export async function verifyWhopMembership(
   accessToken: string,
+  expectedSlug?: string | null,
 ): Promise<{ valid: boolean; tier: string }> {
   if (!accessToken || accessToken.trim().length === 0) {
     return { valid: false, tier: "none" };
@@ -149,7 +204,11 @@ export async function verifyWhopMembership(
         const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
         const membership = (data?.membership as Record<string, unknown> | undefined) ?? data;
         const status = String(membership?.status || "").toLowerCase();
-        if (validStatuses.has(status) && !isFreeMembershipRecord(membership)) {
+        if (
+          validStatuses.has(status) &&
+          !isFreeMembershipRecord(membership) &&
+          whopRecordMatchesExpectedSlug(membership, expectedSlug)
+        ) {
           const prod = membership?.product as Record<string, unknown> | undefined;
           const tier = prod?.title || membership?.plan_id || "standard";
           return { valid: true, tier: String(tier) };
@@ -169,7 +228,11 @@ export async function verifyWhopMembership(
         const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
         const payment = (data?.payment as Record<string, unknown> | undefined) ?? data;
         const status = String(payment?.status || payment?.substatus || "").toLowerCase();
-        if (paymentValidStatuses.has(status) && !isFreeMembershipRecord(payment)) {
+        if (
+          paymentValidStatuses.has(status) &&
+          !isFreeMembershipRecord(payment) &&
+          whopRecordMatchesExpectedSlug(payment, expectedSlug)
+        ) {
           const prod = payment?.product as Record<string, unknown> | undefined;
           const tier = prod?.title || payment?.plan_id || payment?.product_id || "standard";
           return { valid: true, tier: String(tier) };
@@ -208,11 +271,11 @@ export async function verifyWhopMembership(
       const id = String(m?.id || "").toLowerCase();
       const userId = String(m?.user_id || "").toLowerCase();
       const memberId = String(m?.member_id || "").toLowerCase();
-      return (
+      const identityMatch =
         (id.length > 0 && cleanLower === id) ||
         (userId.length > 0 && cleanLower === userId) ||
-        (memberId.length > 0 && cleanLower === memberId)
-      );
+        (memberId.length > 0 && cleanLower === memberId);
+      return identityMatch && whopRecordMatchesExpectedSlug(m, expectedSlug);
     });
 
     if (matched) {

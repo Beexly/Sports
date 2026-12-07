@@ -132,10 +132,10 @@ jobs:
         if: steps.runtime_guard.outputs.skip != 'true'
         run: python intelligence/dfs/conserved_nfl_projection_and_equation_optimizer.py
 
-      - name: Execute Permanent Week-${{ github.event.inputs.week || 'auto' }} Sequenced 7-Gate Pipeline
+      - name: Execute Permanent Week-${{ steps.runtime_guard.outputs.resolved_week }} Sequenced 7-Gate Pipeline
         if: steps.runtime_guard.outputs.skip != 'true'
         env:
-          GSE_NFL_WEEK: ${{ github.event.inputs.week || 'auto' }}
+          GSE_NFL_WEEK: "${{ steps.runtime_guard.outputs.resolved_week }}"
         run: >-
           python scripts/ops/run_permanent_sequenced_weekly_pipeline.py
           --week "$GSE_NFL_WEEK"

@@ -43,7 +43,7 @@ function buildUnlockCorsHeaders(req: Request): Record<string, string> {
   return {
     "Access-Control-Allow-Origin": resolveUnlockCorsOrigin(req),
     "Access-Control-Allow-Credentials": "true",
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     Vary: "Origin, Cookie",
   };
@@ -71,18 +71,28 @@ function extractCookieValue(cookieHeader: string, cookieName: string): string | 
   return null;
 }
 
-export async function GET(req: Request) {
+async function handleUnlockRequest(
+  req: Request,
+  input: {
+    slug: string | null;
+    sessionId: string | null;
+    whopToken: string | null;
+  },
+) {
   const corsHeaders = buildUnlockCorsHeaders(req);
   try {
-    const { searchParams } = new URL(req.url);
-    const slug = searchParams.get("package") || searchParams.get("slug");
-    const sessionId = searchParams.get("session_id");
-    const whopToken = searchParams.get("whop_token") || searchParams.get("token");
+    const { slug, sessionId, whopToken } = input;
 
     const cookieHeader = req.headers.get("cookie") || "";
     const rawSlugCookie = slug ? extractCookieValue(cookieHeader, `gse_unlock_${slug}`) : null;
-    const verifiedCookie = slug ? verifyUnlockCookie(rawSlugCookie, slug) : { valid: false, sessionId: null };
-    const effectiveSessionId = sessionId || (verifiedCookie.valid ? verifiedCookie.sessionId : null);
+    const verifiedCookie = slug
+      ? verifyUnlockCookie(rawSlugCookie, slug)
+      : { valid: false, sessionId: null };
+    const cookieToken = verifiedCookie.valid ? verifiedCookie.sessionId : null;
+    const effectiveSessionId =
+      sessionId || (cookieToken && cookieToken.startsWith("cs_") ? cookieToken : null);
+    const effectiveWhopToken =
+      whopToken || (cookieToken && !cookieToken.startsWith("cs_") ? cookieToken : null);
 
     if (!slug) {
       return NextResponse.json(
@@ -102,7 +112,7 @@ export async function GET(req: Request) {
     const session = await auth().catch(() => null);
     const verification = await verifyPackagePurchase({
       sessionId: effectiveSessionId,
-      whopToken,
+      whopToken: effectiveWhopToken,
       slug: pkg.slug,
       email: session?.user?.email ?? null,
       userId: session?.user?.id ?? null,
@@ -112,7 +122,8 @@ export async function GET(req: Request) {
       return NextResponse.json(
         {
           unlocked: false,
-          error: "Unauthorized. A verified paid Stripe session_id or active Whop membership token is required.",
+          error:
+            "Unauthorized. A verified paid Stripe session_id or active Whop membership token is required.",
         },
         { status: 401, headers: corsHeaders },
       );
@@ -149,9 +160,13 @@ export async function GET(req: Request) {
       { headers: corsHeaders },
     );
 
-    if (effectiveSessionId) {
+    const cookieSessionValue =
+      verification.authSource === "whop"
+        ? effectiveWhopToken || effectiveSessionId
+        : effectiveSessionId;
+    if (cookieSessionValue) {
       const signedCookieVal = signUnlockCookie({
-        sessionId: effectiveSessionId,
+        sessionId: cookieSessionValue,
         slug: pkg.slug,
       });
       if (signedCookieVal) {
@@ -175,4 +190,27 @@ export async function GET(req: Request) {
       { status: 500, headers: corsHeaders },
     );
   }
+}
+
+export async function GET(req: Request) {
+  const { searchParams } = new URL(req.url);
+  return handleUnlockRequest(req, {
+    slug: searchParams.get("package") || searchParams.get("slug"),
+    sessionId: searchParams.get("session_id"),
+    whopToken: searchParams.get("whop_token") || searchParams.get("token"),
+  });
+}
+
+export async function POST(req: Request) {
+  const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  const str = (key: string): string | null =>
+    typeof body[key] === "string" && body[key].trim().length > 0
+      ? body[key].trim()
+      : null;
+
+  return handleUnlockRequest(req, {
+    slug: str("package") || str("slug") || str("packageSlug"),
+    sessionId: str("sessionId") || str("session_id"),
+    whopToken: str("whopToken") || str("whop_token") || str("token"),
+  });
 }

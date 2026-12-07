@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
@@ -6,6 +7,7 @@ import { getPackageBySlug } from "@/lib/packages/catalog";
 import { resolveStorefrontPackCopy } from "@/lib/packages/slate-aware-copy";
 import { scrubOfferingCopy } from "@/lib/packages/copy-fence";
 import { verifyPackagePurchase } from "@/lib/packages/verify-purchase";
+import { verifyUnlockCookie } from "@/lib/packages/unlock-cookie";
 import { auth } from "@/lib/auth";
 import { getUserEntitlements } from "@/lib/entitlements";
 import { checkPurchaseLedgerAccess } from "@/lib/packages/purchase-ledger";
@@ -65,6 +67,15 @@ export default async function PackageCheckoutSuccessPage({
   const rawPkg = getPackageBySlug(requestedSlug) ?? fallbackPkg;
   const cleanPkg = scrubOfferingCopy(resolveStorefrontPackCopy(rawPkg));
 
+  const cookieStore = await cookies();
+  const rawUnlockCookie = cookieStore.get(`gse_unlock_${cleanPkg.slug}`)?.value ?? null;
+  const verifiedCookie = verifyUnlockCookie(rawUnlockCookie, cleanPkg.slug);
+  const cookieToken = verifiedCookie.valid ? verifiedCookie.sessionId : null;
+  const effectiveSessionId =
+    sessionId || (cookieToken && cookieToken.startsWith("cs_") ? cookieToken : null);
+  const effectiveWhopToken =
+    whopToken || (cookieToken && !cookieToken.startsWith("cs_") ? cookieToken : null);
+
   let initialUnlocked = false;
   try {
     const session = await auth().catch(() => null);
@@ -89,10 +100,10 @@ export default async function PackageCheckoutSuccessPage({
       }
     }
 
-    if (!initialUnlocked && (sessionId || whopToken)) {
+    if (!initialUnlocked && (effectiveSessionId || effectiveWhopToken)) {
       const verification = await verifyPackagePurchase({
-        sessionId,
-        whopToken,
+        sessionId: effectiveSessionId,
+        whopToken: effectiveWhopToken,
         slug: cleanPkg.slug,
         email: session?.user?.email ?? null,
         userId: session?.user?.id ?? null,

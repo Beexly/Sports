@@ -1,6 +1,6 @@
 ---
 name: higgsfield-generate
-description: 'Generate images/videos/3D assets/audio via Higgsfield AI. Defaults: GPT Image 2 for image/design/text, Seedance 2.0 for video, Nano Banana 2/Lite/Pro for character/reference images, Marketing Studio for ads, Seed Audio 1.0 for audio. Use when: "generate an image", "make a video", "animate this photo", "image-to-video", "edit/stylize/remix this image", "reframe this video", "edit this video from a sketch", "create a 3D model/GLB", "create a sound effect", "make music", "text-to-audio", "create an ad", "make a UGC video", "unboxing", "presenter video", "import product from URL", or "analyze video virality". Supports generic generation, workflows, Marketing Studio, and Virality Predictor. Chain with higgsfield-soul-id for face/identity consistency. NOT for: Soul training, brand systems/brandbooks (use higgsfield-brandkit), photoshoots, cards, YouTube thumbnails (use higgsfield-youtube-thumbnail), explainers (use higgsfield-video-explainer), explainers (use higgsfield-video-explainer), or full websites/games (use higgsfield-websites).'
+description: 'Generate images, videos, 3D assets, and audio via Higgsfield AI (GPT Image 2, Seedance 2.0, Nano Banana 2/Pro, Marketing Studio, Seed Audio 1.0) and Virality Predictor. Chain with higgsfield-soul-id for face consistency. NOT for Soul training, brand systems (higgsfield-brandkit), product photoshoots, marketplace cards, YouTube thumbnails, video explainers, or full websites/games (higgsfield-websites).'
 allowed-tools: Bash
 metadata:
   version: 0.12.0
