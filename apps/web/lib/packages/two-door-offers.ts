@@ -115,10 +115,10 @@ export const TWO_DOOR_PACK_OFFERS: readonly SingleSlatePackOffer[] = [
     slug: "primetime-showdown-pack",
     windowSlot: "PRIMETIME",
     title: "Primetime Showdown Pack",
-    subtitle: "Weekly Primetime Showdown (TNF / SNF / MNF) - $9 Standard / $19 Credit-Back",
+    subtitle: "Thursday Night Opener Showdown (TNF) - $9 Standard / $19 Credit-Back",
     badge: "Primetime Showdown - $9 / $19",
     description:
-      "Plain-English read for Week 13 primetime showdown games, player props, DraftKings Showdown core, and 7-day same-tier Credit-Back protection (use it or lose it; does not apply toward $149 Rest-of-Season).",
+      "Plain-English read for the weekly Thursday Night Football (TNF) opener, player props, DraftKings Showdown core, and 7-day same-tier Credit-Back protection (use it or lose it; does not apply toward $149 Rest-of-Season). Sunday Night and Monday Night games are included inside the Weekly Sunday Full-Slate Pack ($29 / $39) and GSE Pro Membership ($39/mo).",
     highlights: [
       "Max 1 clear play per primetime matchup",
       "Live PrizePicks and Underdog price gaps plus injury checks",
@@ -289,6 +289,7 @@ export const FOUNDING_SEAT_COPY = `Founding pricing - first ${FOUNDING_SEAT_LIMI
 export const WHOP_GENERIC_CHECKOUT_ENV = "WHOP_CHECKOUT_LINK";
 
 export const LIVE_WHOP_CHECKOUT_DEFAULTS: Readonly<Record<string, string>> = {
+  WHOP_CHECKOUT_FREE_PROOF_ROOM: "https://whop.com/checkout/plan_vrJX4trKVp9Qs",
   WHOP_CHECKOUT_PRIMETIME_STANDARD: "https://whop.com/checkout/plan_0hpAyNY6P0kCg",
   WHOP_CHECKOUT_PRIMETIME_CREDIT_BACK: "https://whop.com/checkout/plan_YSP45q7ambsFX",
   WHOP_CHECKOUT_THANKSGIVING_STANDARD: "https://whop.com/checkout/plan_7PAdKsKwd0I4e",
@@ -306,11 +307,11 @@ export function resolveWhopCheckoutUrl(
 ): string | null {
   const raw = (env[envKey] ?? "").trim();
   if (raw && /^https:\/\//i.test(raw)) return raw;
-  const generic = (env[WHOP_GENERIC_CHECKOUT_ENV] ?? "").trim();
-  if (generic && /^https:\/\//i.test(generic)) return generic;
   if (env === process.env && LIVE_WHOP_CHECKOUT_DEFAULTS[envKey]) {
     return LIVE_WHOP_CHECKOUT_DEFAULTS[envKey];
   }
+  const generic = (env[WHOP_GENERIC_CHECKOUT_ENV] ?? "").trim();
+  if (generic && /^https:\/\//i.test(generic)) return generic;
   return null;
 }
 

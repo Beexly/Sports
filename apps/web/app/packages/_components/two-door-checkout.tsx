@@ -313,7 +313,9 @@ export function SingleSlateCard({
                 ? isSundayFeatured && tier === "credit-back"
                   ? "Unlock Sunday Credit-Back - $39"
                   : `Get ${offer.title} - $${(priceCents / 100).toFixed(0)}`
-                : "Paused until plays clear"}
+                : gate.checkoutEnabled && (!windowOpen || offer.forSale === false)
+                  ? "Slate window closed"
+                  : "Paused until plays clear"}
           </button>
 
           {!gate.checkoutEnabled ? (
@@ -355,6 +357,47 @@ export interface MembershipPlansProps {
 export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
   const { state, message, startCheckout } = useWhopCheckout();
   const [activePlan, setActivePlan] = useState<MembershipPlanId | null>(null);
+  const [claimToken, setClaimToken] = useState("");
+  const [claimLoading, setClaimLoading] = useState(false);
+  const [claimError, setClaimError] = useState<string | null>(null);
+
+  async function handleMembershipClaim(e: React.FormEvent) {
+    e.preventDefault();
+    const trimmed = claimToken.trim();
+    if (!trimmed) {
+      setClaimError("Enter your Whop Membership ID (mem_...) to claim access.");
+      return;
+    }
+    setClaimLoading(true);
+    setClaimError(null);
+    try {
+      const res = await fetch("/api/packages/unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          package: "season-membership",
+          whopToken: trimmed,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        unlocked?: boolean;
+        error?: string;
+      };
+      if (res.ok && data.unlocked) {
+        window.location.assign("/packages/success?package=season-membership");
+        return;
+      }
+      setClaimError(
+        data.error ||
+          "We could not verify that Whop Membership ID. Check your mem_... receipt and try again.",
+      );
+    } catch {
+      setClaimError("We could not reach verification right now. Please try again shortly.");
+    } finally {
+      setClaimLoading(false);
+    }
+  }
 
   return (
     <div>
@@ -434,6 +477,41 @@ export function MembershipPlans({ gate, availability }: MembershipPlansProps) {
           {message}
         </p>
       )}
+
+      <details className="mt-4 border-t border-mineral pt-3">
+        <summary className="inline-flex min-h-[48px] cursor-pointer select-none items-center rounded text-sm font-semibold text-ion-white hover:text-plasma focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma">
+          Already purchased on Whop? Claim access with your Membership ID
+        </summary>
+        <form onSubmit={handleMembershipClaim} className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div className="flex-1">
+            <label htmlFor="whop-membership-claim-id" className="block text-sm font-medium text-ion-1">
+              Whop Membership ID
+            </label>
+            <input
+              id="whop-membership-claim-id"
+              type="text"
+              value={claimToken}
+              onChange={(e) => setClaimToken(e.target.value)}
+              placeholder="mem_..."
+              autoComplete="off"
+              aria-describedby={claimError ? "whop-membership-claim-error" : undefined}
+              className="mt-1.5 min-h-[48px] w-full rounded-lg border border-mineral-hi bg-obsidian px-4 text-sm text-ion-white placeholder:text-ion-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={claimLoading}
+            className="min-h-[48px] rounded-lg border border-plasma bg-plasma px-5 py-3 font-numerals text-sm font-semibold uppercase tracking-[0.14em] text-plasma-ink transition-colors hover:bg-plasma-glow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plasma disabled:opacity-60"
+          >
+            {claimLoading ? "Checking..." : "Claim Access"}
+          </button>
+        </form>
+        {claimError && (
+          <p id="whop-membership-claim-error" role="alert" className="mt-2.5 text-sm leading-6 text-plasma-glow">
+            {claimError}
+          </p>
+        )}
+      </details>
     </div>
   );
 }

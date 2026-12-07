@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
@@ -6,12 +7,14 @@ import { getPackageBySlug } from "@/lib/packages/catalog";
 import { resolveStorefrontPackCopy } from "@/lib/packages/slate-aware-copy";
 import { scrubOfferingCopy } from "@/lib/packages/copy-fence";
 import { verifyPackagePurchase } from "@/lib/packages/verify-purchase";
+import { verifyUnlockCookie } from "@/lib/packages/unlock-cookie";
 import { auth } from "@/lib/auth";
 import { getUserEntitlements } from "@/lib/entitlements";
 import { checkPurchaseLedgerAccess } from "@/lib/packages/purchase-ledger";
 import { loadVerifiedMemberSniperCard } from "@/lib/packages/member-sniper-card-server";
 import {
   WEEK12_SUNDAY_COACH_WRITEUPS,
+  WEEK13_SUNDAY_COACH_WRITEUPS,
   filterWriteupsForWindowSlot,
   getActiveUpcomingWriteups,
   type CoachGameWriteup,
@@ -23,7 +26,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: "Order Confirmation & Member Unlock | Galaxy Sports Edge" },
   description:
-    "Instant access to your unlocked Week 12 Sniper releases, 360 player prop projections, correlated parlay constructions, and game-by-game coach writeups.",
+    "Instant access to your unlocked current NFL slate Sniper releases, 360 player prop projections, correlated parlay constructions, and game-by-game coach writeups.",
   robots: { index: false, follow: false },
 };
 
@@ -64,6 +67,20 @@ export default async function PackageCheckoutSuccessPage({
   const rawPkg = getPackageBySlug(requestedSlug) ?? fallbackPkg;
   const cleanPkg = scrubOfferingCopy(resolveStorefrontPackCopy(rawPkg));
 
+  let rawUnlockCookie: string | null = null;
+  try {
+    const cookieStore = await cookies();
+    rawUnlockCookie = cookieStore.get(`gse_unlock_${cleanPkg.slug}`)?.value ?? null;
+  } catch {
+    rawUnlockCookie = null;
+  }
+  const verifiedCookie = verifyUnlockCookie(rawUnlockCookie, cleanPkg.slug);
+  const cookieToken = verifiedCookie.valid ? verifiedCookie.sessionId : null;
+  const effectiveSessionId =
+    sessionId || (cookieToken && cookieToken.startsWith("cs_") ? cookieToken : null);
+  const effectiveWhopToken =
+    whopToken || (cookieToken && !cookieToken.startsWith("cs_") ? cookieToken : null);
+
   let initialUnlocked = false;
   try {
     const session = await auth().catch(() => null);
@@ -88,10 +105,10 @@ export default async function PackageCheckoutSuccessPage({
       }
     }
 
-    if (!initialUnlocked && (sessionId || whopToken)) {
+    if (!initialUnlocked && (effectiveSessionId || effectiveWhopToken)) {
       const verification = await verifyPackagePurchase({
-        sessionId,
-        whopToken,
+        sessionId: effectiveSessionId,
+        whopToken: effectiveWhopToken,
         slug: cleanPkg.slug,
         email: session?.user?.email ?? null,
         userId: session?.user?.id ?? null,
@@ -107,12 +124,16 @@ export default async function PackageCheckoutSuccessPage({
   if (initialUnlocked) {
     const activePool = getActiveUpcomingWriteups();
     const filtered = filterWriteupsForWindowSlot(
-      activePool.length > 0 ? activePool : WEEK12_SUNDAY_COACH_WRITEUPS,
+      activePool.length > 0 ? activePool : WEEK13_SUNDAY_COACH_WRITEUPS,
       cleanPkg.windowSlot,
     );
-    initialWriteups =
+    const week13Fallback =
       filtered.length > 0
         ? filtered
+        : filterWriteupsForWindowSlot(WEEK13_SUNDAY_COACH_WRITEUPS, cleanPkg.windowSlot);
+    initialWriteups =
+      week13Fallback.length > 0
+        ? week13Fallback
         : filterWriteupsForWindowSlot(WEEK12_SUNDAY_COACH_WRITEUPS, cleanPkg.windowSlot);
   }
 

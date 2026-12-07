@@ -58,4 +58,58 @@ describe("Whop integration security boundaries", () => {
     );
     expect(verifyWhopWebhookSignature(body, hexSig, "")).toBe(false);
   });
+
+  it("blocks single-slate Whop memberships from unlocking season-membership while allowing all-access tiers", async () => {
+    delete process.env.VITEST;
+    (process.env as Record<string, string | undefined>).NODE_ENV = "production";
+    process.env.WHOP_API_KEY = "whop_live_test_key";
+
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = (async (url: string | URL) => {
+      const u = String(url);
+      if (u.endsWith("/mem_primetime_only")) {
+        return new Response(
+          JSON.stringify({
+            id: "mem_primetime_only",
+            status: "active",
+            plan_id: "plan_0hpAyNY6P0kCg",
+            product_id: "prod_gaOKwBQQcPLi2",
+            product: { title: "Primetime Showdown ($9)" },
+          }),
+          { status: 200 },
+        );
+      }
+      return new Response(
+        JSON.stringify({
+          id: "mem_pro_monthly",
+          status: "active",
+          plan_id: "plan_38ybjdK4BU88I",
+          product_id: "prod_nZCodleRfIA18",
+          product: { title: "Pro Founding Monthly ($39/mo)" },
+        }),
+        { status: 200 },
+      );
+    }) as typeof fetch;
+
+    try {
+      expect(await verifyWhopMembership("mem_primetime_only", "season-membership")).toEqual({
+        valid: false,
+        tier: "none",
+      });
+      expect(await verifyWhopMembership("mem_primetime_only", "primetime-showdown-pack")).toEqual({
+        valid: true,
+        tier: "Primetime Showdown ($9)",
+      });
+      expect(await verifyWhopMembership("mem_pro_monthly", "season-membership")).toEqual({
+        valid: true,
+        tier: "Pro Founding Monthly ($39/mo)",
+      });
+      expect(await verifyWhopMembership("mem_pro_monthly", "sunday-full-slate-pack")).toEqual({
+        valid: true,
+        tier: "Pro Founding Monthly ($39/mo)",
+      });
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
 });

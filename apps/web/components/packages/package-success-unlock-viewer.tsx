@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { CoachGameWriteup } from "@/lib/writeups/coach-writeup-engine";
 import { sanitizePlainFootballText } from "@/lib/writeups/coach-writeup-engine";
 import type { VerifiedMemberSniperDelivery } from "@/lib/packages/member-sniper-card-server";
+import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 import { capturePostHogFunnelEvent } from "@/lib/telemetry/posthog-client";
 
 export interface PackageSuccessUnlockViewerProps {
@@ -52,13 +53,15 @@ export function PackageSuccessUnlockViewer({
     setLoading(true);
     setStatusNote(null);
     try {
-      const params = new URLSearchParams({ package: packageSlug });
-      if (sessionId) params.set("session_id", sessionId);
-      if (whopToken) params.set("whop_token", whopToken);
-
-      const res = await fetch(`/api/packages/unlock?${params.toString()}`, {
-        method: "GET",
+      const res = await fetch("/api/packages/unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         credentials: "same-origin",
+        body: JSON.stringify({
+          package: packageSlug,
+          ...(sessionId ? { sessionId } : {}),
+          ...(whopToken ? { whopToken } : {}),
+        }),
       });
       const body = (await res.json().catch(() => ({}))) as UnlockApiResponse;
       if (res.ok && body.unlocked === true) {
@@ -161,6 +164,7 @@ export function PackageSuccessUnlockViewer({
   const sgpConstructions = memberSlate?.sgpConstructions ?? [];
   const crossGameParlays = memberSlate?.crossGameParlays ?? [];
   const props360 = memberSlate?.props360Summary ?? null;
+  const activeSlateLabel = getActiveSlateMeta().slateLabel;
 
   return (
     <div data-testid="package-success-unlocked" className="mt-8 space-y-8">
@@ -180,7 +184,7 @@ export function PackageSuccessUnlockViewer({
           ) : null}
         </div>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-ion-1">
-          Your device unlock cookie is saved and your Week 12 Sunday and MNF member card, 360 prop
+          Your device unlock cookie is saved and your {activeSlateLabel} member card, 360 prop
           projections, correlated parlay constructions, and game-by-game coach writeups are open
           below.
         </p>
@@ -212,13 +216,13 @@ export function PackageSuccessUnlockViewer({
         </div>
       </section>
 
-      {/* Section 1: Official Week 12 Sniper Plays */}
+      {/* Section 1: Official Member Sniper Plays */}
       <section className="border border-mineral bg-eclipse p-6 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-mineral pb-4">
           <div>
             <p className={`${eyebrow} text-plasma`}>Official Member Play Card</p>
             <h3 className="mt-1 font-display text-2xl text-ion-white">
-              Verified Week 12 Member Releases ({sniperPlays.length})
+              Verified {activeSlateLabel} Member Releases ({sniperPlays.length})
             </h3>
           </div>
           <span className="font-numerals text-xs uppercase tracking-[0.14em] text-ion-2">

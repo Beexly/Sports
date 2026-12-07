@@ -73,6 +73,7 @@ export async function verifyPackagePurchase(params: {
             (Boolean(purchasedSlug) &&
               (purchasedSlug === params.slug ||
                 purchasedSlug === "week8-all-access" ||
+                purchasedSlug === "season-membership" ||
                 purchasedSlug === "vip-season-pass"));
           const sessionOwnerId = (data.metadata?.userId || "").trim();
           const sessionOwnerEmail = (data.customer_details?.email || data.customer_email || "").trim().toLowerCase();
@@ -101,9 +102,9 @@ export async function verifyPackagePurchase(params: {
     }
   }
 
-  // 2. Verify Whop Membership Token
+  // 2. Verify Whop Membership Token (scoped to requested package slug)
   if (whopToken) {
-    const whopCheck = await verifyWhopMembership(whopToken);
+    const whopCheck = await verifyWhopMembership(whopToken, params.slug);
     if (whopCheck.valid) {
       return { authorized: true, authSource: "whop" };
     }

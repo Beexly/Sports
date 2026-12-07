@@ -88,8 +88,9 @@ describe("Galaxy Picks Storefront & Instant Checkout Suite", () => {
     expect(unlockedRes.status).toBe(200);
     const unlockedJson = await unlockedRes.json();
     expect(unlockedJson.unlocked).toBe(true);
-    expect(unlockedJson.writeups.length).toBeGreaterThanOrEqual(11);
+    expect(unlockedJson.writeups.length).toBeGreaterThanOrEqual(1);
     expect(unlockedJson.writeups.length).toBe(getActiveUpcomingWriteups().length);
+    expect(getActiveUpcomingWriteups(new Date("2026-12-06T15:00:00Z")).length).toBeGreaterThanOrEqual(11);
 
     // Check honest PASS decisions and XX/100 confidence in unlocked writeups
     const hasPassDecision = unlockedJson.writeups.some(

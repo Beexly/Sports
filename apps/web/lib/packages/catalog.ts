@@ -17,6 +17,7 @@ import {
   TWO_DOOR_PACK_OFFERS,
   POSITIVE_CLV_PLEDGE,
   MEMBERSHIP_PLANS,
+  SEASON_MEMBERSHIP_SLUG,
 } from "./two-door-offers";
 import { getActiveSlateMeta } from "./current-slate-meta";
 import { scrubPackageCopy } from "./copy-fence";
@@ -619,6 +620,31 @@ export function getActiveForSaleSpecialtyPacks(): SpecialtyPackTier[] {
   return WEEK8_SPECIALTY_PACK_TIERS.filter((pkg) => pkg.forSale !== false);
 }
 
+export const SEASON_MEMBERSHIP_OFFERING: PickPackageOffering = {
+  slug: SEASON_MEMBERSHIP_SLUG,
+  title: "GSE Season & Monthly Membership",
+  subtitle: "Live Price Gaps, Galaxy Picks, Connected Slips & DraftKings DFS",
+  description:
+    "Continuous member access across Pro ($39/mo), Elite ($79/mo), and Rest-of-Season ($149) covering every active NFL card, player projections, and live DraftKings DFS cores.",
+  windowSlot: "WEEKLY_PASS",
+  standardPriceCents: 3900,
+  creditBackPriceCents: null,
+  stripeProductId: "",
+  stripePriceId: "",
+  stripeLookupKey: "",
+  gamesCount: 16,
+  highlights: [
+    "Full current NFL slate official plays and game-by-game breakdowns",
+    "Multi-sport price-gap board, player projections, and correlated parlay cards",
+    "DraftKings DFS player cores updated continuously ahead of kickoff",
+  ],
+  badge: "PRO & ELITE MEMBERSHIP",
+  includesProps: true,
+  includesSgp: true,
+  includesDfs: true,
+  forSale: true,
+};
+
 const PACKAGE_SLUG_ALIASES: Record<string, string> = {
   "sunday-afternoon-slate-pack": "sunday-nfl-5pct-slate",
   "week-8-all-access-bundle": "week8-all-access",
@@ -629,9 +655,12 @@ const PACKAGE_SLUG_ALIASES: Record<string, string> = {
   "kicking-1q-1h-pack": "week8-kicking-1q-1h-pack",
 };
 
-/** Resolves legacy catalog + specialty packs AND the two-door Whop offers. */
+/** Resolves legacy catalog, specialty packs, two-door Whop offers, and membership unlock. */
 export function getPackageBySlug(slug: string): PickPackageOffering | undefined {
   const canonical = PACKAGE_SLUG_ALIASES[slug] ?? slug;
+  if (canonical === SEASON_MEMBERSHIP_SLUG) {
+    return SEASON_MEMBERSHIP_OFFERING;
+  }
   return (
     LIVE_PACKAGE_CATALOG.find((p) => p.slug === canonical) ??
     WEEK8_SPECIALTY_PACK_TIERS.find((p) => p.slug === canonical) ??

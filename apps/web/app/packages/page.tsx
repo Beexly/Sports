@@ -83,9 +83,15 @@ const FIVE_STAGES: readonly { readonly title: string; readonly body: string }[] 
   },
 ];
 
-export default async function PackagesPage(): Promise<JSX.Element> {
+export default async function PackagesPage({
+  searchParams,
+}: {
+  searchParams?: { [key: string]: string | string[] | undefined };
+} = {}): Promise<JSX.Element> {
   const gate = await getStage5GateStatus();
   const activeSlate = getActiveSlateMeta();
+  const rawCheckoutQuery = searchParams?.checkout;
+  const checkoutQuery = Array.isArray(rawCheckoutQuery) ? rawCheckoutQuery[0] : rawCheckoutQuery;
   // Closed offers (forSale: false, e.g. the finished Holiday slate) never render.
   const orderedOffers = [...TWO_DOOR_PACK_OFFERS]
     .filter((offer) => offer.forSale !== false)
@@ -104,6 +110,18 @@ export default async function PackagesPage(): Promise<JSX.Element> {
       />
       <Nav />
       <main id="main-content" className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pt-10 lg:px-8">
+        {(checkoutQuery === "closed" || checkoutQuery === "unavailable") && (
+          <div
+            data-testid="checkout-query-status-banner"
+            role="status"
+            aria-live="polite"
+            className="mb-6 rounded-lg border border-caution/60 bg-eclipse px-4 py-3 text-sm leading-6 text-ion-white"
+          >
+            {checkoutQuery === "closed"
+              ? "That single-slate checkout window is paused or closed. Pro ($39/mo), Elite ($79/mo), and Rest-of-Season ($149) memberships remain open below, and nothing has been charged."
+              : "Checkout for that tier is still being set up. Nothing has been charged -- choose an active membership plan below or join the Free Whop War Room."}
+          </div>
+        )}
         <header className="scroll-mt-32 border-b border-mineral pb-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="inline-flex items-center gap-2 font-numerals text-xs font-semibold uppercase tracking-[0.12em] text-signal-soft sm:text-sm">

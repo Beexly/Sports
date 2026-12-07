@@ -247,14 +247,24 @@ export default async function PackageDetailPage({ params, searchParams }: PagePr
 
     if (verification.authorized) {
       initialSessionId = sessionId;
-      const { getActiveUpcomingWriteups, WEEK12_SUNDAY_COACH_WRITEUPS } = await import(
-        "@/lib/writeups/coach-writeup-engine"
-      );
+      const {
+        getActiveUpcomingWriteups,
+        WEEK13_SUNDAY_COACH_WRITEUPS,
+        WEEK12_SUNDAY_COACH_WRITEUPS,
+      } = await import("@/lib/writeups/coach-writeup-engine");
       const pool = getActiveUpcomingWriteups();
-      initialUnlockedWriteups = filterWriteupsForWindowSlot(
-        pool.length > 0 ? pool : WEEK12_SUNDAY_COACH_WRITEUPS,
+      const filtered = filterWriteupsForWindowSlot(
+        pool.length > 0 ? pool : WEEK13_SUNDAY_COACH_WRITEUPS,
         pkg.windowSlot,
       );
+      const week13Fallback =
+        filtered.length > 0
+          ? filtered
+          : filterWriteupsForWindowSlot(WEEK13_SUNDAY_COACH_WRITEUPS, pkg.windowSlot);
+      initialUnlockedWriteups =
+        week13Fallback.length > 0
+          ? week13Fallback
+          : filterWriteupsForWindowSlot(WEEK12_SUNDAY_COACH_WRITEUPS, pkg.windowSlot);
     }
   }
 

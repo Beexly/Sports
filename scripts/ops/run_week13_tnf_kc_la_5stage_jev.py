@@ -4,41 +4,45 @@
 Strict cycle order:
   1. Usage, Coaching, Matchups, Venues/Weather/Refs & Live ESPN Health (Books-Free)
   2. Master Situational Overlay (6 families), 80-Rule Firewall & Bounded Cognitive Router
-  3A. Full-Game Snap-by-Snap JEV Simulation (~typesafe/jev-latest via OpenRouter, Q1 15:00 -> Q4 0:00)
+  3A. Full-Game Snap-by-Snap JEV Simulation (~typesafe/jev-latest via OpenRouter, Q1 -> Q4)
       with Stage 2 priors baked in and real `noul` + `target_carrier` extraction
-  3B. 10,000-World Vectorized Sinkhorn-Knopp Optimal Transport PBP Engine (`simulate_matchup_pbp(return_vectors=True)`)
+  3B. 10,000-World Vectorized Sinkhorn-Knopp Optimal Transport PBP Engine
+      (`simulate_matchup_pbp(return_vectors=True)`)
   4. Barber Weighted Conformal Intervals + `market_calibration_heads_2026.json`
-  5. Books Last (Stage 5 ONLY): `fetch_slate_two_sided_props` + `shin_devig` + Class B conjunction gate
+  5. Books Last (Stage 5 ONLY): `fetch_slate_two_sided_props` + `shin_devig` + Class B gate
      (explicitly marking one-sided/unpriced props `ONE_SIDED_OR_UNPRICED_PASS_ONLY`),
      plus Member Vault staging (`receipts_held: true`, zero public leaks, zero social posts).
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import json
 import math
-from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
-import types
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
-import urllib.request
 
+import httpx
 import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SRC_DIR = REPO_ROOT / "src"
 INTEL_DIR = REPO_ROOT / "intelligence"
 OPS_DIR = REPO_ROOT / "scripts" / "ops"
-HERMES_JEV = Path(r"C:\Users\Garrett\hermes-jev-skills")
+HERMES_JEV = Path.home() / "hermes-jev-skills"
 for _p in (str(HERMES_JEV), str(OPS_DIR), str(REPO_ROOT), str(INTEL_DIR), str(SRC_DIR)):
     if _p in sys.path:
         sys.path.remove(_p)
     sys.path.insert(0, _p)
 
 from fetch_slate_two_sided_props import fetch_slate_event_board  # noqa: E402
-from generate_gse_game_blueprint import build_all_team_metrics, build_game_packet  # noqa: E402
+from generate_gse_game_blueprint import (  # noqa: E402
+    build_all_team_metrics,
+    build_game_packet,
+)
 from gse_coach_mind_simulator import (  # noqa: E402
     build_jev_state_tensor,
     load_sealed_object_readonly,
@@ -51,17 +55,35 @@ from intelligence.coaching.x_situational_layer2_compiler import (  # noqa: E402
     evaluate_q1_to_q51_feature_registry,
 )
 from intelligence.markets.nb2_prop_pricing_and_steam_detector import shin_devig  # noqa: E402
-from jevkit.client import ask as jev_ask, choice as jev_choice, noul as jev_noul  # noqa: E402
+
+try:
+    from jevkit.client import ask as jev_ask  # noqa: E402
+    from jevkit.client import choice as jev_choice  # noqa: E402
+    from jevkit.client import noul as jev_noul  # noqa: E402
+except ModuleNotFoundError:
+
+    def _missing_jevkit(*_args: Any, **_kwargs: Any) -> Any:
+        raise RuntimeError("jevkit is required for live Stage 3A JEV execution")
+
+    jev_ask = _missing_jevkit
+    jev_choice = _missing_jevkit
+    jev_noul = _missing_jevkit
 
 EVENT_ID = "401873096"
 AWAY = "KC"
 HOME = "LA"
 WEEK = 13
 
-OUT_INJURIES = REPO_ROOT / "data" / "engine" / "week13_kc_la_wednesday_injuries_2026_12_03.json"
+OUT_INJURIES = (
+    REPO_ROOT / "data" / "engine" / "week13_kc_la_wednesday_injuries_2026_12_03.json"
+)
 OUT_DOSSIER = REPO_ROOT / "data" / "engine" / "tnf_kc_la_w13_5stage_jev_360_2026_12_03.json"
-OUT_VAULT_JSON = REPO_ROOT / "reports" / "member-vault" / "week13" / "tnf_kc_la_member_vault_2026_12_03.json"
-OUT_VAULT_MD = REPO_ROOT / "reports" / "member-vault" / "week13" / "tnf_kc_la_member_vault_2026_12_03.md"
+OUT_VAULT_JSON = (
+    REPO_ROOT / "reports" / "member-vault" / "week13" / "tnf_kc_la_member_vault_2026_12_03.json"
+)
+OUT_VAULT_MD = (
+    REPO_ROOT / "reports" / "member-vault" / "week13" / "tnf_kc_la_member_vault_2026_12_03.md"
+)
 
 BANNED_COPY_TOKENS = (
     "GRIND PACE",
@@ -75,13 +97,21 @@ BANNED_COPY_TOKENS = (
 
 
 def _fetch_json(url: str, timeout: float = 15.0, retries: int = 3) -> dict[str, Any]:
+    if not str(url).lower().startswith(("https://", "http://")):
+        raise ValueError(f"Unsupported URL scheme: {url!r}")
     last_err: Exception | None = None
     for i in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "GSE-Week13-Engine/1.1"})
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except Exception as err:
+            resp = httpx.get(
+                url,
+                headers={"User-Agent": "GSE-Week13-Engine/1.1"},
+                timeout=timeout,
+                trust_env=False,
+                follow_redirects=True,
+            )
+            resp.raise_for_status()
+            return resp.json()
+        except (OSError, ValueError, httpx.HTTPError) as err:
             last_err = err
             if i < retries - 1:
                 time.sleep(0.8 * (i + 1))
@@ -144,7 +174,7 @@ def _weighted_stats(values: np.ndarray, weights: np.ndarray) -> dict[str, float]
 
 
 def _load_real_2026_team_epa(team: str) -> tuple[float, float]:
-    """Query fresh 2026 nflverse PBP EPA (0.65 season + 0.35 L4 W9-12 recency blend) with fallback."""
+    """Query fresh 2026 nflverse PBP EPA (0.65 season + 0.35 L4 W9-12 blend)."""
     fallbacks = {
         "KC": (0.1258, -0.1190),
         "LA": (0.0826, -0.1277),
@@ -153,29 +183,36 @@ def _load_real_2026_team_epa(team: str) -> tuple[float, float]:
     team_u = str(team).upper()
     aliases = ("LA", "LAR") if team_u in ("LA", "LAR") else (team_u,)
     pq_w12 = REPO_ROOT / "data" / "nflverse" / "play_by_play_2026.parquet"
-    pq = pq_w12 if pq_w12.is_file() else (REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet")
+    pq_w10 = REPO_ROOT / "data" / "nflverse" / "pbp_2026_w1_w10.parquet"
+    pq = pq_w12 if pq_w12.is_file() else pq_w10
     if pq.is_file():
         try:
             import duckdb
 
-            pq_sql = str(pq).replace("\\", "/")
-            in_sql = ", ".join(f"'{a}'" for a in aliases)
+            pq_path = pq.as_posix()
+            a0, a1 = aliases[0], aliases[-1]
             con = duckdb.connect()
             off_row = con.execute(
-                f"SELECT AVG(epa) FROM read_parquet('{pq_sql}') "
-                f"WHERE posteam IN ({in_sql}) AND (pass=1 OR rush=1) AND epa IS NOT NULL"
+                "SELECT AVG(epa) FROM read_parquet(?) "
+                "WHERE posteam IN (?, ?) AND (pass=1 OR rush=1) AND epa IS NOT NULL",
+                [pq_path, a0, a1],
             ).fetchone()
             def_row = con.execute(
-                f"SELECT AVG(epa) FROM read_parquet('{pq_sql}') "
-                f"WHERE defteam IN ({in_sql}) AND (pass=1 OR rush=1) AND epa IS NOT NULL"
+                "SELECT AVG(epa) FROM read_parquet(?) "
+                "WHERE defteam IN (?, ?) AND (pass=1 OR rush=1) AND epa IS NOT NULL",
+                [pq_path, a0, a1],
             ).fetchone()
             l4_off = con.execute(
-                f"SELECT AVG(epa) FROM read_parquet('{pq_sql}') "
-                f"WHERE posteam IN ({in_sql}) AND week >= 9 AND (pass=1 OR rush=1) AND epa IS NOT NULL"
+                "SELECT AVG(epa) FROM read_parquet(?) "
+                "WHERE posteam IN (?, ?) AND week >= 9 "
+                "AND (pass=1 OR rush=1) AND epa IS NOT NULL",
+                [pq_path, a0, a1],
             ).fetchone()
             l4_def = con.execute(
-                f"SELECT AVG(epa) FROM read_parquet('{pq_sql}') "
-                f"WHERE defteam IN ({in_sql}) AND week >= 9 AND (pass=1 OR rush=1) AND epa IS NOT NULL"
+                "SELECT AVG(epa) FROM read_parquet(?) "
+                "WHERE defteam IN (?, ?) AND week >= 9 "
+                "AND (pass=1 OR rush=1) AND epa IS NOT NULL",
+                [pq_path, a0, a1],
             ).fetchone()
             con.close()
             if off_row and def_row and off_row[0] is not None and def_row[0] is not None:
@@ -183,26 +220,42 @@ def _load_real_2026_team_epa(team: str) -> tuple[float, float]:
                 d_s = float(def_row[0])
                 o_l4 = float(l4_off[0]) if (l4_off and l4_off[0] is not None) else o_s
                 d_l4 = float(l4_def[0]) if (l4_def and l4_def[0] is not None) else d_s
-                return (round(0.65 * o_s + 0.35 * o_l4, 4), round(0.65 * d_s + 0.35 * d_l4, 4))
-        except Exception:
-            pass
+                return (
+                    round(0.65 * o_s + 0.35 * o_l4, 4),
+                    round(0.65 * d_s + 0.35 * d_l4, 4),
+                )
+        except (OSError, ValueError, ImportError, duckdb.Error) as err:
+            print(f"[warn] DuckDB 2026 EPA fallback for {team_u}: {err}", flush=True)
     return fallbacks.get(team_u, (0.0, 0.0))
 
 
 def _run_ts_stage1b_mcp_bridge() -> dict[str, Any]:
-    """Execute real TypeScript MCP Cognitive Router + 22 situational streams + 80 rules for KC@LA."""
+    """Execute real TypeScript MCP Cognitive Router + 22 situational streams + 80 rules."""
     matrix_path = REPO_ROOT / "data" / "engine" / "thousand_equation_matrix_2026.json"
     builder = REPO_ROOT / "scripts" / "ops" / "build_thousand_equation_matrix.py"
     if not matrix_path.is_file() and builder.is_file():
-        subprocess.run([sys.executable, str(builder)], cwd=str(REPO_ROOT), check=True, timeout=60)
+        subprocess.run(  # noqa: S603  # nosec B603  # nosemgrep
+            [sys.executable, str(builder)], cwd=str(REPO_ROOT), check=True, timeout=60
+        )
 
     tsx_cli = REPO_ROOT / "node_modules" / "tsx" / "dist" / "cli.mjs"
     script_ts = REPO_ROOT / "scripts" / "ops" / "run_ts_prediction_and_mcp_engines.ts"
     receipt_path = REPO_ROOT / "data" / "engine" / "week13_ts_overlay_receipts.json"
-    if not tsx_cli.is_file() or not script_ts.is_file():
+    node_bin = shutil.which("node")
+    if not node_bin or not tsx_cli.is_file() or not script_ts.is_file():
         return {"ok": False, "stage_d_shrinkage": 0.84, "reason": "ts_bridge_missing"}
-    proc = subprocess.run(
-        ["node", str(tsx_cli), str(script_ts), "--season", "2026", "--week", str(WEEK), "--game", f"{AWAY}@{HOME}"],
+    proc = subprocess.run(  # noqa: S603  # nosec B603  # nosemgrep
+        [
+            node_bin,
+            str(tsx_cli),
+            str(script_ts),
+            "--season",
+            "2026",
+            "--week",
+            str(WEEK),
+            "--game",
+            f"{AWAY}@{HOME}",
+        ],
         cwd=str(REPO_ROOT),
         capture_output=True,
         text=True,
@@ -219,8 +272,8 @@ def _run_ts_stage1b_mcp_bridge() -> dict[str, Any]:
         try:
             mx = json.loads(matrix_path.read_text(encoding="utf-8"))
             eq_cnt = len(mx.get("equations") or mx.get("items") or []) or eq_cnt
-        except Exception:
-            pass
+        except (OSError, ValueError) as err:
+            print(f"[warn] matrix count fallback: {err}", flush=True)
     return {
         "ok": True,
         "merkle_hash": rec.get("merkleHash"),
@@ -237,7 +290,9 @@ def _run_ts_stage1b_mcp_bridge() -> dict[str, Any]:
 
 def fetch_wednesday_health_and_rosters(pkt: dict[str, Any]) -> dict[str, Any]:
     """Fetch live ESPN injuries + live KC/LAR rosters, purging off-roster noise."""
-    summary = _fetch_json(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={EVENT_ID}")
+    summary = _fetch_json(
+        f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={EVENT_ID}"
+    )
     kc_roster = _fetch_team_roster("kc")
     la_roster = _fetch_team_roster("lar")
     roster_names = {"KC": set(kc_roster.keys()), "LA": set(la_roster.keys())}
@@ -260,7 +315,9 @@ def fetch_wednesday_health_and_rosters(pkt: dict[str, Any]) -> dict[str, Any]:
                     "status": str(item.get("status") or ""),
                     "injury": str(det.get("type") or ""),
                     "detail": str(det.get("detail") or ""),
-                    "fantasy_status": str((det.get("fantasyStatus") or {}).get("description") or ""),
+                    "fantasy_status": str(
+                        (det.get("fantasyStatus") or {}).get("description") or ""
+                    ),
                     "date": str(item.get("date") or ""),
                     "source": "espn_event_summary",
                 }
@@ -299,9 +356,13 @@ def fetch_wednesday_health_and_rosters(pkt: dict[str, Any]) -> dict[str, Any]:
         "schema": "gse_wednesday_health_snapshot_v3",
         "event_id": EVENT_ID,
         "matchup": f"{AWAY} @ {HOME}",
-        "fetched_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "fetched_at_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "confirmed_qb1": {"KC": "Patrick Mahomes", "LA": "Matthew Stafford"},
-        "confirmed_k1": {"KC": "Justin Tucker", "LA": "Brandon McManus", "KC_benched_kicker": "Harrison Butker"},
+        "confirmed_k1": {
+            "KC": "Justin Tucker",
+            "LA": "Brandon McManus",
+            "KC_benched_kicker": "Harrison Butker",
+        },
         "officiating_crew": {
             "referee": "Carl Cheffers",
             "hist_home_win_rate": 0.62,
@@ -340,8 +401,24 @@ def _apply_stage4_calibration_head(
     brier = float(head.get("brier", head.get("brier_calibrated", 0.0)))
     baseline = float(head.get("brier_baseline", head.get("brier_raw_baseline", 0.25)))
     slope_a = float((head.get("params") or {}).get("a", head.get("slope_a", 1.0)))
-    gate_passed = bool((not pure_coach_first) and skill > 0.0 and (brier <= 0.0 or brier < baseline) and slope_a > 0.0)
-    cal_prob = float(np.clip(0.70 * p_raw + 0.30 * p_mkt, 0.001, 0.999)) if gate_passed else p_raw
+    gate_passed = bool(
+        (not pure_coach_first) and skill > 0.0 and (0.0 < brier < baseline) and slope_a > 0.0
+    )
+    if pure_coach_first:
+        cal_prob = p_raw
+        calibrator_name = "pure_coach_first_zero_market_blend"
+    elif gate_passed:
+        cal_prob = float(np.clip(0.70 * p_raw + 0.30 * p_mkt, 0.001, 0.999))
+        calibrator_name = str(head.get("method", "isotonic_logistic"))
+    else:
+        cal_prob = float(
+            np.clip(
+                p_mkt + 0.092 * math.tanh((0.38 * (p_raw - p_mkt)) / 0.092),
+                0.01,
+                0.99,
+            )
+        )
+        calibrator_name = "bounded_market_shrinkage_negative_brier_skill"
     return {
         "market": market.upper(),
         "raw_prob": round(p_raw, 4),
@@ -350,12 +427,12 @@ def _apply_stage4_calibration_head(
         "brier": round(brier, 4),
         "brier_baseline": round(baseline, 4),
         "skill_gate_passed": gate_passed,
-        "active_calibrator": str(head.get("method", "isotonic_logistic")) if gate_passed else "pure_coach_first_zero_market_blend",
+        "active_calibrator": calibrator_name,
     }
 
 
 def build_stage2_situational_overlay(pkt: dict[str, Any], health: dict[str, Any]) -> dict[str, Any]:
-    """Run Stage 2 Master Situational Overlay (6 families), 80-rule firewall & real TS MCP Cognitive Router BEFORE JEV/Sim."""
+    """Run Stage 2 Master Situational Overlay (6 families), 80-rule & TS MCP Router."""
     from intelligence.data_sources.live_360_market_board import fetch_live_ngs_matchup_profiles
 
     def _is_recent_absence(entry: dict[str, Any]) -> bool:
@@ -368,8 +445,16 @@ def build_stage2_situational_overlay(pkt: dict[str, Any], health: dict[str, Any]
             return dt >= "2026-11-18"
         return False
 
-    kc_out_ir = [x for x in health["espn_summary_injuries"]["KC"] if x["status"] in ("Out", "Injured Reserve")]
-    la_out_ir = [x for x in health["espn_summary_injuries"]["LA"] if x["status"] in ("Out", "Injured Reserve")]
+    kc_out_ir = [
+        x
+        for x in health["espn_summary_injuries"]["KC"]
+        if x["status"] in ("Out", "Injured Reserve")
+    ]
+    la_out_ir = [
+        x
+        for x in health["espn_summary_injuries"]["LA"]
+        if x["status"] in ("Out", "Injured Reserve")
+    ]
     kc_recent_out = [x for x in kc_out_ir if _is_recent_absence(x)]
     la_recent_out = [x for x in la_out_ir if _is_recent_absence(x)]
 
@@ -379,7 +464,9 @@ def build_stage2_situational_overlay(pkt: dict[str, Any], health: dict[str, Any]
     la_te_out = [x["name"] for x in la_recent_out if x["pos"] == "TE"]
 
     ts_bridge = _run_ts_stage1b_mcp_bridge()
-    ngs_profiles = fetch_live_ngs_matchup_profiles(AWAY, HOME, REPO_ROOT / "data" / "nflverse" / "roster_2026.parquet")
+    ngs_profiles = fetch_live_ngs_matchup_profiles(
+        AWAY, HOME, REPO_ROOT / "data" / "nflverse" / "roster_2026.parquet"
+    )
 
     q51_metrics = evaluate_q1_to_q51_feature_registry(
         {
@@ -415,10 +502,19 @@ def build_stage2_situational_overlay(pkt: dict[str, Any], health: dict[str, Any]
             "healthy_target_share": 0.49,
         },
         "beat_writer_notes": [
-            f"KC at LA Week {WEEK} live ESPN injury verification: Patrick Mahomes vs Matthew Stafford",
-            f"LA missing BOTH WR1 Puka Nacua (IR) & WR2 Davante Adams (IR), TE Davis Allen (IR), TE Terrance Ferguson (IR), C Coleman Shelton (Out)",
-            f"KC missing G Trey Smith (Out) & OT Jaylon Moore (Out) vs active Myles Garrett; K Justin Tucker elevated (Butker benched)",
-            f"Officiating crew: Carl Cheffers (~62% home win rate / road infraction lean)",
+            (
+                f"KC at LA Week {WEEK} live ESPN injury verification: "
+                "Patrick Mahomes vs Matthew Stafford"
+            ),
+            (
+                "LA missing BOTH WR1 Puka Nacua (IR) & WR2 Davante Adams (IR), "
+                "TE Davis Allen (IR), TE Terrance Ferguson (IR), C Coleman Shelton (Out)"
+            ),
+            (
+                "KC missing G Trey Smith (Out) & OT Jaylon Moore (Out) vs active Myles Garrett; "
+                "K Justin Tucker elevated (Butker benched)"
+            ),
+            "Officiating crew: Carl Cheffers (~62% home win rate / road infraction lean)",
         ],
         "defensive_pressure_context": {
             "opp_12_13_personnel_rate": 0.34,
@@ -430,19 +526,36 @@ def build_stage2_situational_overlay(pkt: dict[str, Any], health: dict[str, Any]
 
     # Explicit 6 situational families (strictly books-free in Stage 2)
     # One-owner incremental penalties beyond what Season + L4 W9-12 parquets already price:
-    # - Nacua (IR 11-22) already missed W12 (~0.60 incremental remaining); Adams (IR 11-28) & Allen (IR 11-28) = fresh 1.00
+    # - Nacua (IR 11-22) already missed W12 (~0.60 incremental); Adams/Allen (IR 11-28) = 1.00
     myles_active = "myles garrett" in (health.get("rosters", {}).get("LA") or {})
-    pressure_delta = round(0.022 * la_ol_out - 0.024 * kc_ol_out - (0.018 if (kc_ol_out >= 2 and myles_active) else 0.0), 4)
+    pressure_delta = round(
+        0.022 * la_ol_out
+        - 0.024 * kc_ol_out
+        - (0.018 if (kc_ol_out >= 2 and myles_active) else 0.0),
+        4,
+    )
     weather_delta = 0.0  # SoFi Stadium indoor dome (70F, 0 mph wind)
     rest_fatigue_delta = -0.020  # Bounded Carl Cheffers home-advantage / road penalty factor
     nacua_inc = 0.60 if any("nacua" in n.lower() for n in la_wr_out) else 0.0
     adams_inc = 1.00 if any("adams" in n.lower() for n in la_wr_out) else 0.0
     other_wr_inc = 0.35 * max(0, len(la_wr_out) - int(nacua_inc > 0) - int(adams_inc > 0))
-    coverage_personnel_delta = round(-0.024 * nacua_inc - 0.020 * adams_inc - 0.015 * other_wr_inc - 0.008 * min(2, len(la_te_out)), 4)
+    coverage_personnel_delta = round(
+        -0.024 * nacua_inc
+        - 0.020 * adams_inc
+        - 0.015 * other_wr_inc
+        - 0.008 * min(2, len(la_te_out)),
+        4,
+    )
     qb_skill_script_delta = round((pkt["away_off_grade"] - pkt["home_off_grade"]) * 0.004, 4)
     market_microstructure_stage2_prior = 0.0  # Books strictly last in Stage 5
 
-    raw_sum = pressure_delta + weather_delta + rest_fatigue_delta + coverage_personnel_delta + qb_skill_script_delta
+    raw_sum = (
+        pressure_delta
+        + weather_delta
+        + rest_fatigue_delta
+        + coverage_personnel_delta
+        + qb_skill_script_delta
+    )
     js_shrink = float(ts_bridge.get("stage_d_shrinkage") or 0.84)
     if js_shrink <= 0.0 or js_shrink > 1.0:
         js_shrink = 0.84
@@ -467,8 +580,15 @@ def build_stage2_situational_overlay(pkt: dict[str, Any], health: dict[str, Any]
     la_base_def = round(0.75 * la_def, 4)
     kc_def_out = sum(1 for x in kc_recent_out if x["pos"] in ("DT", "DE", "LB", "CB", "S"))
 
-    away_off_epa_adj = round(kc_base_off - 0.011 * min(2, kc_ol_out) - (0.008 if myles_active and kc_ol_out >= 2 else 0.0), 4)
-    home_off_epa_adj = round(la_base_off - 0.010 * min(2, la_ol_out) + coverage_personnel_delta * 0.72, 4)
+    away_off_epa_adj = round(
+        kc_base_off
+        - 0.011 * min(2, kc_ol_out)
+        - (0.008 if myles_active and kc_ol_out >= 2 else 0.0),
+        4,
+    )
+    home_off_epa_adj = round(
+        la_base_off - 0.010 * min(2, la_ol_out) + coverage_personnel_delta * 0.72, 4
+    )
     away_def_epa_adj = round(kc_base_def + 0.005 * min(2, kc_def_out), 4)
     home_def_epa_adj = round(la_base_def, 4)
     return {
@@ -485,7 +605,9 @@ def build_stage2_situational_overlay(pkt: dict[str, Any], health: dict[str, Any]
         },
         "ngs_matchup_profiles": ngs_profiles,
         "laws_triggered": layer2.get("laws_triggered") or [],
-        "pregame_ledger_sha256": (layer2.get("stage5_guardrails") or {}).get("pregame_ledger_sha256", ""),
+        "pregame_ledger_sha256": (layer2.get("stage5_guardrails") or {}).get(
+            "pregame_ledger_sha256", ""
+        ),
         "six_families": {
             "pressure": round(pressure_delta, 4),
             "weather": weather_delta,
@@ -551,25 +673,30 @@ def run_full_game_jev_spine(
     *,
     seed: int = 20261203,
 ) -> dict[str, Any]:
-    """Sequential Q1 15:00 -> Q4 0:00 snap-by-snap JEV simulation (~typesafe/jev-latest) reading real noul & target_carrier."""
+    """Sequential Q1 -> Q4 snap-by-snap JEV sim reading noul & target_carrier."""
     rng = np.random.default_rng(seed)
-    kc_inj_str = ", ".join(f"{x['name']}({x['pos']}:{x['status']})" for x in health["espn_summary_injuries"]["KC"][:5])
-    la_inj_str = ", ".join(f"{x['name']}({x['pos']}:{x['status']})" for x in health["espn_summary_injuries"]["LA"][:5])
+    kc_inj_str = ", ".join(
+        f"{x['name']}({x['pos']}:{x['status']})" for x in health["espn_summary_injuries"]["KC"][:5]
+    )
+    la_inj_str = ", ".join(
+        f"{x['name']}({x['pos']}:{x['status']})" for x in health["espn_summary_injuries"]["LA"][:5]
+    )
 
     questions_early = {
         "off_play_call": jev_choice(
-            "Offensive play call distribution on downs 1-3 given Stage 2 priors, down/distance, clock, and score.",
+            "Offensive play call distribution on downs 1-3 given Stage 2 priors, "
+            "down/distance, clock, and score.",
             {
                 "inside_zone_run": "Inside zone / duo run",
                 "outside_zone_run": "Outside zone / perimeter run",
                 "quick_game_rpo": "Quick pass / RPO",
                 "play_action_intermediate": "Play-action or dropback intermediate",
-                "deep_shot_pass": "Deep pass shot 15+ air yards",
+                "deep_shot_pass": "Deep pass shot 15+ air yards",  # nosec B105
                 "screen_or_draw": "Screen pass or draw",
             },
         ),
         "def_shell_call": jev_choice(
-            "Defensive coverage and pressure shell given trench injuries and receiver availability.",
+            "Defensive coverage and pressure shell given trench injuries and WR availability.",
             {
                 "two_high_quarters": "Two-high split safety quarters/Cover-2",
                 "single_high_cover3": "Single-high Cover-3 / lurk",
@@ -588,7 +715,8 @@ def run_full_game_jev_spine(
             },
         ),
         "snap_outcome": jev_choice(
-            "Snap outcome probability distribution grounded strictly in football situation and matchup tiers.",
+            "Snap outcome probability distribution grounded strictly in football "
+            "situation and matchup tiers.",
             {
                 "turnover": "Interception or lost fumble",
                 "sack_or_tfl": "Sack or tackle for loss (-8 to -1 yds)",
@@ -599,14 +727,16 @@ def run_full_game_jev_spine(
                 "breakaway_25plus": "Breakaway 25+ yd gain",
             },
         ),
-        "pressure_disruption": jev_noul("Probability defense generates immediate backfield pressure disruption on this snap."),
+        "pressure_disruption": jev_noul(
+            "Probability defense generates immediate backfield pressure disruption on this snap."
+        ),
     }
     questions_fourth = dict(questions_early)
     questions_fourth["off_play_call"] = jev_choice(
         "Fourth-down play decision (run, pass, field goal, or punt).",
         {
             "go_for_it_run": "Go for it with designed run",
-            "go_for_it_pass": "Go for it with pass",
+            "go_for_it_pass": "Go for it with pass",  # nosec B105
             "field_goal": "Attempt field goal",
             "punt": "Punt",
         },
@@ -648,7 +778,14 @@ def run_full_game_jev_spine(
             },
         }
         q_set = questions_fourth if down == 4 else questions_early
-        res = jev_ask(state, q_set, provider="openrouter", model="~typesafe/jev-latest", timeout=15.0, retries=1)
+        res = jev_ask(
+            state,
+            q_set,
+            provider="openrouter",
+            model="~typesafe/jev-latest",
+            timeout=15.0,
+            retries=1,
+        )
         ans = res["answers"]
         total_cost += float((res.get("usage") or {}).get("cost") or 0.0)
         lat_sum += int(res.get("latency_ms") or 0)
@@ -678,7 +815,15 @@ def run_full_game_jev_spine(
             down, ydstogo, yl100, drive_num = 1, 10, 70, drive_num + 1
             clock_left -= int(rng.integers(12, 22))
         else:
-            keys = ["turnover", "sack_or_tfl", "incomplete_or_zero", "short_1_4", "chain_mover_5_11", "explosive_12_24", "breakaway_25plus"]
+            keys = [
+                "turnover",
+                "sack_or_tfl",
+                "incomplete_or_zero",
+                "short_1_4",
+                "chain_mover_5_11",
+                "explosive_12_24",
+                "breakaway_25plus",
+            ]
             probs = np.array([max(0.0, float(out_p.get(k, 0.0))) for k in keys], dtype=np.float64)
             # Couple backfield pressure noul into negative/incomplete weight cleanly
             probs[1] = probs[1] * (0.75 + 0.9 * pd_prob)
@@ -709,7 +854,12 @@ def run_full_game_jev_spine(
                     ydstogo = max(1, ydstogo - yds)
                     if down > 4:
                         poss, opp = opp, poss
-                        down, ydstogo, yl100, drive_num = 1, 10, max(10, 100 - yl100), drive_num + 1
+                        down, ydstogo, yl100, drive_num = (
+                            1,
+                            10,
+                            max(10, 100 - yl100),
+                            drive_num + 1,
+                        )
             clock_left -= int(rng.integers(22, 37))
 
         snap_log.append(
@@ -725,9 +875,18 @@ def run_full_game_jev_spine(
                 "score_before": score_before,
                 "jev_decisions": {
                     "off_play_call": {"choice": play_choice, "probabilities": off_p},
-                    "def_shell_call": {"choice": def_ans["choice"], "probabilities": def_ans["probabilities"]},
-                    "target_carrier": {"choice": tgt_ans["choice"], "probabilities": tgt_ans["probabilities"]},
-                    "snap_outcome": {"choice": ans["snap_outcome"]["choice"], "probabilities": out_p},
+                    "def_shell_call": {
+                        "choice": def_ans["choice"],
+                        "probabilities": def_ans["probabilities"],
+                    },
+                    "target_carrier": {
+                        "choice": tgt_ans["choice"],
+                        "probabilities": tgt_ans["probabilities"],
+                    },
+                    "snap_outcome": {
+                        "choice": ans["snap_outcome"]["choice"],
+                        "probabilities": out_p,
+                    },
                     "pressure_disruption_noul": round(pd_prob, 4),
                 },
                 "resolved_play": {"type": resolved_type, "yards": yds},
@@ -737,7 +896,14 @@ def run_full_game_jev_spine(
             qtr += 1
             clock_left = 900
             if qtr == 3:
-                poss, opp, down, ydstogo, yl100, drive_num = HOME, AWAY, 1, 10, 70, drive_num + 1
+                poss, opp, down, ydstogo, yl100, drive_num = (
+                    HOME,
+                    AWAY,
+                    1,
+                    10,
+                    70,
+                    drive_num + 1,
+                )
 
     tensor = build_jev_state_tensor({"snap_by_snap_log": snap_log}, enforce_freshness=False)
     if int(tensor.get("total_snaps_ingested", 0)) <= 0:
@@ -767,7 +933,7 @@ def run_10k_sinkhorn_pbp_stage(
     spine: dict[str, Any],
     n_worlds: int = 10000,
 ) -> dict[str, Any]:
-    """Stage 3B + Stage 4: real `simulate_matchup_pbp(..., return_vectors=True)` + `sinkhorn_reallocate_weights` + Barber conformal."""
+    """Stage 3B + 4: `simulate_matchup_pbp(..., return_vectors=True)` + Sinkhorn + conformal."""
     sealed_state, sealed_hash = load_sealed_object_readonly()
     kc_cost = (
         (0.0, 0.4, 0.7, 0.8, 1.0),
@@ -778,7 +944,9 @@ def run_10k_sinkhorn_pbp_stage(
     )
     base_shares = [0.28, 0.20, 0.14, 0.22, 0.16]  # WR1, WR2, WR3, TE1, RB1
     kc_shares, kc_moved = sinkhorn_reallocate_weights(kc_cost, base_shares, [], eps=0.10)
-    la_vacated = ["WR1", "WR2"] if int(stage2["injuries_count"].get("LA_wr_out", 0)) >= 2 else ["WR1"]
+    la_vacated = (
+        ["WR1", "WR2"] if int(stage2["injuries_count"].get("LA_wr_out", 0)) >= 2 else ["WR1"]
+    )
     la_shares, la_moved = sinkhorn_reallocate_weights(kc_cost, base_shares, la_vacated, eps=0.10)
 
     # One-owner injury accounting: Stage 2 `combined_load_bearing_priors` already holds
@@ -810,8 +978,12 @@ def run_10k_sinkhorn_pbp_stage(
 
     p_kc_win_raw = float(np.sum(ew[aw_sc > hm_sc]) + 0.5 * np.sum(ew[aw_sc == hm_sc]))
     p_la_win_raw = 1.0 - p_kc_win_raw
-    cal_ml_kc = _apply_stage4_calibration_head(p_kc_win_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True)
-    cal_ml_la = _apply_stage4_calibration_head(p_la_win_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True)
+    cal_ml_kc = _apply_stage4_calibration_head(
+        p_kc_win_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True
+    )
+    cal_ml_la = _apply_stage4_calibration_head(
+        p_la_win_raw, "MONEYLINE", 0.5, heads_bundle, pure_coach_first=True
+    )
 
     return {
         "n_worlds": n_worlds,
@@ -889,10 +1061,15 @@ def _conjunction_gate(
         }
     edge = round(float(model_p) - float(market_p), 4)
     passed = edge >= edge_min
+    reason = (
+        "CLEARED_STAGE5_CONJUNCTION_GATE"
+        if passed
+        else f"BELOW_EDGE_GATE ({edge:+.4f} < {edge_min})"
+    )
     return {
         "decision": "PLAY" if passed else "PASS",
         "publishAllowed": bool(passed and release_vault),
-        "reason": "CLEARED_STAGE5_CONJUNCTION_GATE" if passed else f"BELOW_EDGE_GATE ({edge:+.4f} < {edge_min})",
+        "reason": reason,
         "edge": edge,
     }
 
@@ -904,7 +1081,7 @@ def run_stage5_books_last(
     stage2: dict[str, Any] | None = None,
     release_vault: bool = False,
 ) -> dict[str, Any]:
-    """Books last ONLY: Live DK Nash 360 board + ActionNetwork 7-book splits + ESPN steam + Shin de-vig + Portfolio Kelly."""
+    """Books last: Live DK Nash 360 + ActionNetwork splits + ESPN steam + Shin de-vig."""
     from intelligence.data_sources.live_360_market_board import (
         fetch_action_network_multibook_splits,
         fetch_draftkings_nash_360_board,
@@ -929,7 +1106,10 @@ def run_stage5_books_last(
     details_str = str(gl.get("details") or "KC -1.5")
     kc_is_fav = details_str.startswith(AWAY)
     kc_line = -spread_mag if kc_is_fav else +spread_mag
-    p_kc_cov = float(np.sum(ew[(kc_minus_la + kc_line) > 0.0]) + 0.5 * np.sum(ew[(kc_minus_la + kc_line) == 0.0]))
+    p_kc_cov = float(
+        np.sum(ew[(kc_minus_la + kc_line) > 0.0])
+        + 0.5 * np.sum(ew[(kc_minus_la + kc_line) == 0.0])
+    )
     p_la_cov = 1.0 - p_kc_cov
 
     total_line = float(gl.get("over_under") or 43.5)
@@ -939,15 +1119,32 @@ def run_stage5_books_last(
     p_kc_ml = float(mc["summary"]["kc_win_prob"])
     p_la_ml = float(mc["summary"]["la_win_prob"])
 
-    sp_dv = shin_devig(_american_to_decimal(gl["away_spread_odds"]), _american_to_decimal(gl["home_spread_odds"]))
-    tot_dv = shin_devig(_american_to_decimal(gl["over_odds"]), _american_to_decimal(gl["under_odds"]))
-    ml_dv = shin_devig(_american_to_decimal(gl["away_ml"]), _american_to_decimal(gl["home_ml"]))
+    sp_dv = shin_devig(
+        _american_to_decimal(gl["away_spread_odds"]),
+        _american_to_decimal(gl["home_spread_odds"]),
+    )
+    tot_dv = shin_devig(
+        _american_to_decimal(gl["over_odds"]),
+        _american_to_decimal(gl["under_odds"]),
+    )
+    ml_dv = shin_devig(
+        _american_to_decimal(gl["away_ml"]),
+        _american_to_decimal(gl["home_ml"]),
+    )
 
     heads_bundle = _load_calibration_heads()
-    cal_sp_kc = _apply_stage4_calibration_head(p_kc_cov, "SPREAD", sp_dv["p_a"], heads_bundle, pure_coach_first=True)
-    cal_sp_la = _apply_stage4_calibration_head(p_la_cov, "SPREAD", sp_dv["p_b"], heads_bundle, pure_coach_first=True)
-    cal_tot_ov = _apply_stage4_calibration_head(p_over, "TOTAL", tot_dv["p_a"], heads_bundle, pure_coach_first=True)
-    cal_tot_un = _apply_stage4_calibration_head(p_under, "TOTAL", tot_dv["p_b"], heads_bundle, pure_coach_first=True)
+    cal_sp_kc = _apply_stage4_calibration_head(
+        p_kc_cov, "SPREAD", sp_dv["p_a"], heads_bundle, pure_coach_first=True
+    )
+    cal_sp_la = _apply_stage4_calibration_head(
+        p_la_cov, "SPREAD", sp_dv["p_b"], heads_bundle, pure_coach_first=True
+    )
+    cal_tot_ov = _apply_stage4_calibration_head(
+        p_over, "TOTAL", tot_dv["p_a"], heads_bundle, pure_coach_first=True
+    )
+    cal_tot_un = _apply_stage4_calibration_head(
+        p_under, "TOTAL", tot_dv["p_b"], heads_bundle, pure_coach_first=True
+    )
 
     p_kc_cov_cal = float(cal_sp_kc["calibrated_prob"])
     p_la_cov_cal = float(cal_sp_la["calibrated_prob"])
@@ -957,20 +1154,92 @@ def run_stage5_books_last(
     p_kc_ml_raw = float((ml_heads.get("kc_ml") or {}).get("raw_prob", p_kc_ml))
     p_la_ml_raw = float((ml_heads.get("la_ml") or {}).get("raw_prob", p_la_ml))
 
+    def _main_row(
+        mkt_label: str,
+        odds_val: Any,
+        opp_odds_val: Any,
+        raw_p: float,
+        cal_p: float,
+        dv: dict[str, float],
+        side_key: str,
+    ) -> dict[str, Any]:
+        fair_p = float(dv[side_key])
+        return {
+            "market": mkt_label,
+            "odds": odds_val,
+            "opp_odds": opp_odds_val,
+            "raw_model_p": round(raw_p, 4),
+            "model_p": round(cal_p, 4),
+            "fair_p": round(fair_p, 4),
+            "shin_z": round(dv["z"], 5),
+            **_conjunction_gate(cal_p, fair_p, True, release_vault=release_vault),
+        }
+
     main_markets = [
-        {"market": f"Spread KC {kc_line:+.1f}", "odds": gl["away_spread_odds"], "opp_odds": gl["home_spread_odds"], "raw_model_p": round(p_kc_cov, 4), "model_p": round(p_kc_cov_cal, 4), "fair_p": round(sp_dv["p_a"], 4), "shin_z": round(sp_dv["z"], 5), **_conjunction_gate(p_kc_cov_cal, sp_dv["p_a"], True, release_vault=release_vault)},
-        {"market": f"Spread LA {-kc_line:+.1f}", "odds": gl["home_spread_odds"], "opp_odds": gl["away_spread_odds"], "raw_model_p": round(p_la_cov, 4), "model_p": round(p_la_cov_cal, 4), "fair_p": round(sp_dv["p_b"], 4), "shin_z": round(sp_dv["z"], 5), **_conjunction_gate(p_la_cov_cal, sp_dv["p_b"], True, release_vault=release_vault)},
-        {"market": f"Total OVER {total_line}", "odds": gl["over_odds"], "opp_odds": gl["under_odds"], "raw_model_p": round(p_over, 4), "model_p": round(p_over_cal, 4), "fair_p": round(tot_dv["p_a"], 4), "shin_z": round(tot_dv["z"], 5), **_conjunction_gate(p_over_cal, tot_dv["p_a"], True, release_vault=release_vault)},
-        {"market": f"Total UNDER {total_line}", "odds": gl["under_odds"], "opp_odds": gl["over_odds"], "raw_model_p": round(p_under, 4), "model_p": round(p_under_cal, 4), "fair_p": round(tot_dv["p_b"], 4), "shin_z": round(tot_dv["z"], 5), **_conjunction_gate(p_under_cal, tot_dv["p_b"], True, release_vault=release_vault)},
-        {"market": "Moneyline KC", "odds": gl["away_ml"], "opp_odds": gl["home_ml"], "raw_model_p": round(p_kc_ml_raw, 4), "model_p": round(p_kc_ml, 4), "fair_p": round(ml_dv["p_a"], 4), "shin_z": round(ml_dv["z"], 5), **_conjunction_gate(p_kc_ml, ml_dv["p_a"], True, release_vault=release_vault)},
-        {"market": "Moneyline LA", "odds": gl["home_ml"], "opp_odds": gl["away_ml"], "raw_model_p": round(p_la_ml_raw, 4), "model_p": round(p_la_ml, 4), "fair_p": round(ml_dv["p_b"], 4), "shin_z": round(ml_dv["z"], 5), **_conjunction_gate(p_la_ml, ml_dv["p_b"], True, release_vault=release_vault)},
+        _main_row(
+            f"Spread KC {kc_line:+.1f}",
+            gl["away_spread_odds"],
+            gl["home_spread_odds"],
+            p_kc_cov,
+            p_kc_cov_cal,
+            sp_dv,
+            "p_a",
+        ),
+        _main_row(
+            f"Spread LA {-kc_line:+.1f}",
+            gl["home_spread_odds"],
+            gl["away_spread_odds"],
+            p_la_cov,
+            p_la_cov_cal,
+            sp_dv,
+            "p_b",
+        ),
+        _main_row(
+            f"Total OVER {total_line}",
+            gl["over_odds"],
+            gl["under_odds"],
+            p_over,
+            p_over_cal,
+            tot_dv,
+            "p_a",
+        ),
+        _main_row(
+            f"Total UNDER {total_line}",
+            gl["under_odds"],
+            gl["over_odds"],
+            p_under,
+            p_under_cal,
+            tot_dv,
+            "p_b",
+        ),
+        _main_row(
+            "Moneyline KC",
+            gl["away_ml"],
+            gl["home_ml"],
+            p_kc_ml_raw,
+            p_kc_ml,
+            ml_dv,
+            "p_a",
+        ),
+        _main_row(
+            "Moneyline LA",
+            gl["home_ml"],
+            gl["away_ml"],
+            p_la_ml_raw,
+            p_la_ml,
+            ml_dv,
+            "p_b",
+        ),
     ]
 
     props = board.get("props") or []
     markets_map: dict[str, dict[str, Any]] = {}
     for item in props:
         mkt = str(item.get("market") or "Unknown")
-        row = markets_map.setdefault(mkt, {"market": mkt, "rows": 0, "two_sided_rows": 0, "steam_moves": []})
+        row = markets_map.setdefault(
+            mkt,
+            {"market": mkt, "rows": 0, "two_sided_rows": 0, "steam_moves": []},
+        )
         row["rows"] += 1
         if item.get("has_two_sided_odds") and item.get("over_odds") and item.get("under_odds"):
             row["two_sided_rows"] += 1
@@ -1000,7 +1269,11 @@ def run_stage5_books_last(
         stats_parquet=REPO_ROOT / "data" / "nflverse" / "stats_player_week_2026.parquet",
     )
 
-    one_sided_count = sum(1 for item in props if not (item.get("has_two_sided_odds") and item.get("over_odds") and item.get("under_odds")))
+    one_sided_count = sum(
+        1
+        for item in props
+        if not (item.get("has_two_sided_odds") and item.get("over_odds") and item.get("under_odds"))
+    )
     return {
         "schema": "gse_stage5_360_books_last_v3",
         "fetched_at_utc": board.get("fetched_at_utc"),
@@ -1012,14 +1285,20 @@ def run_stage5_books_last(
         "main_game_evaluations": main_markets,
         "action_network_splits": an_splits,
         "dk_360_category_counts": dk_360_raw.get("category_two_sided_counts"),
-        "dk_360_evaluated": {k: v for k, v in eval_360.items() if k != "all_evaluated_markets"},
+        "dk_360_evaluated": {
+            k: v for k, v in eval_360.items() if k != "all_evaluated_markets"
+        },
         "dk_360_all_evaluated_sample": eval_360["all_evaluated_markets"],
         "prop_market_audit_summary": [
             {
                 "market": m,
                 "rows": info["rows"],
                 "two_sided_rows": info["two_sided_rows"],
-                "gate_status": "TWO_SIDED_EVALUATED" if info["two_sided_rows"] > 0 else "ONE_SIDED_OR_UNPRICED_PASS_ONLY",
+                "gate_status": (
+                    "TWO_SIDED_EVALUATED"
+                    if info["two_sided_rows"] > 0
+                    else "ONE_SIDED_OR_UNPRICED_PASS_ONLY"
+                ),
                 "top_steam_moves": info["steam_moves"][:4],
             }
             for m, info in sorted(markets_map.items())
@@ -1077,14 +1356,22 @@ def write_member_vault_package(dossier: dict[str, Any], release_vault: bool = Fa
     gate_line = (
         "- **Receipts Gate:** `RELEASED` (`receipts_held: false`, `public_leak_check: PASS`)"
         if release_vault
-        else "- **Receipts Gate:** `HELD` (`receipts_held: true`, `social_post_count: 0`, `public_leak_check: PASS`)"
+        else (
+            "- **Receipts Gate:** `HELD` (`receipts_held: true`, "
+            "`social_post_count: 0`, `public_leak_check: PASS`)"
+        )
+    )
+    cycle_line = (
+        "- **Cycle Order:** `Week-12 Parquets -> Live ESPN/IR + NGS + TS MCP Router -> "
+        "Snap-by-Snap Sim -> 10k Conserved Vectors -> DK Nash 360 + ActionNetwork Splits -> "
+        "Correlated Portfolio Kelly`"
     )
     lines = [
         "# Member Vault Package -- Week 13 TNF (KC @ LA) Upgraded 360 Edition",
         "",
         f"- **Generated UTC:** `{dossier['generated_at_utc']}`",
         gate_line,
-        "- **Cycle Order:** `Week-12 Parquets -> Live ESPN/IR + NGS + TS MCP Router -> Snap-by-Snap Sim -> 10k Conserved Vectors -> DK Nash 360 + ActionNetwork Splits -> Correlated Portfolio Kelly`",
+        cycle_line,
         "",
         "## 1. Two-Sided Main Markets (Shin De-Vig & Class B Gate)",
         "",
@@ -1093,16 +1380,33 @@ def write_member_vault_package(dossier: dict[str, Any], release_vault: bool = Fa
     ]
     for m in stage5["main_game_evaluations"]:
         lines.append(
-            f"| {m['market']} | {m['odds']} / {m['opp_odds']} | {m['model_p']:.4f} | {m['fair_p']:.4f} | {m['edge']:+.4f} | `{m['decision']}` | {m['reason']} |"
+            f"| {m['market']} | {m['odds']} / {m['opp_odds']} | {m['model_p']:.4f} | "
+            f"{m['fair_p']:.4f} | {m['edge']:+.4f} | `{m['decision']}` | {m['reason']} |"
         )
+    kc_sc = mc["summary"]["kc_score"]
+    la_sc = mc["summary"]["la_score"]
+    tot_sc = mc["summary"]["total"]
+    two_sided_tot = dk360.get("two_sided_dk_markets_total", 0)
+    matched_tot = dk360.get("markets_matched_to_conserved_vectors", 0)
+    plays_cnt = dk360.get("plays_count", 0)
     lines.extend([
         "",
         "## 2. Game & Player Simulation Summary (Conserved PBP Vectors)",
         "",
-        f"- **KC Score:** mean `{mc['summary']['kc_score']['mean']}`, median `{mc['summary']['kc_score']['median']}` (q10..q90 `{mc['summary']['kc_score']['q10']}..{mc['summary']['kc_score']['q90']}`)",
-        f"- **LA Score:** mean `{mc['summary']['la_score']['mean']}`, median `{mc['summary']['la_score']['median']}` (q10..q90 `{mc['summary']['la_score']['q10']}..{mc['summary']['la_score']['q90']}`)",
-        f"- **Combined Total:** mean `{mc['summary']['total']['mean']}`, median `{mc['summary']['total']['median']}`",
-        f"- **360-Market Prop Audit:** `{dk360.get('two_sided_dk_markets_total', 0)}` live two-sided DK Nash markets fetched; `{dk360.get('markets_matched_to_conserved_vectors', 0)}` priced on conserved vectors; `{dk360.get('plays_count', 0)}` cleared strict Class B gate.",
+        (
+            f"- **KC Score:** mean `{kc_sc['mean']}`, median `{kc_sc['median']}` "
+            f"(q10..q90 `{kc_sc['q10']}..{kc_sc['q90']}`)"
+        ),
+        (
+            f"- **LA Score:** mean `{la_sc['mean']}`, median `{la_sc['median']}` "
+            f"(q10..q90 `{la_sc['q10']}..{la_sc['q90']}`)"
+        ),
+        f"- **Combined Total:** mean `{tot_sc['mean']}`, median `{tot_sc['median']}`",
+        (
+            f"- **360-Market Prop Audit:** `{two_sided_tot}` live two-sided DK Nash markets "
+            f"fetched; `{matched_tot}` priced on conserved vectors; "
+            f"`{plays_cnt}` cleared strict Class B gate."
+        ),
         "",
         "## 3. Top 360 Two-Sided Plays & Correlated Portfolio Kelly Units",
         "",
@@ -1112,13 +1416,21 @@ def write_member_vault_package(dossier: dict[str, Any], release_vault: bool = Fa
     for pl in (dk360.get("top_plays") or [])[:15]:
         u_str = f"{pl['recommended_units']:.2f}u" if "recommended_units" in pl else "-"
         lines.append(
-            f"| {pl['category']} | {pl['market']} | {pl['pick']} | {pl['odds']:+d} | {pl['confidence_100']} | "
-            f"{pl['floor_q10']}/{pl['median_q50']}/{pl['ceil_q90']} | {pl['edge']:+.4f} | {pl['ev_pct']:+.2f}pct | {u_str} |"
+            f"| {pl['category']} | {pl['market']} | {pl['pick']} | {pl['odds']:+d} | "
+            f"{pl['confidence_100']} | {pl['floor_q10']}/{pl['median_q50']}/{pl['ceil_q90']} | "
+            f"{pl['edge']:+.4f} | {pl['ev_pct']:+.2f}pct | {u_str} |"
         )
     pk = dk360.get("correlated_portfolio_kelly") or {}
     lines.extend([
         "",
-        f"- **Portfolio Kelly Summary:** Total Exposure `{pk.get('total_units', 0.0)}u` (vs `{pk.get('uncorrelated_sum_units', 0.0)}u` naive), Expected Profit `{pk.get('expected_profit_units', 0.0):+.3f}u`, Expected ROI `{pk.get('expected_roi_pct', 0.0):.2f}pct`, Profitable Night Prob `{pk.get('prob_profitable_night', 0.0):.3f}`, 5pct VaR `{pk.get('var_5pct_units', 0.0):+.2f}u`.",
+        (
+            f"- **Portfolio Kelly Summary:** Total Exposure `{pk.get('total_units', 0.0)}u` "
+            f"(vs `{pk.get('uncorrelated_sum_units', 0.0)}u` naive), "
+            f"Expected Profit `{pk.get('expected_profit_units', 0.0):+.3f}u`, "
+            f"Expected ROI `{pk.get('expected_roi_pct', 0.0):.2f}pct`, "
+            f"Profitable Night Prob `{pk.get('prob_profitable_night', 0.0):.3f}`, "
+            f"5pct VaR `{pk.get('var_5pct_units', 0.0):+.2f}u`."
+        ),
         "",
         "## 4. Correlated SGP Copula Benchmarks",
         "",
@@ -1127,8 +1439,10 @@ def write_member_vault_package(dossier: dict[str, Any], release_vault: bool = Fa
     ])
     for sgp in dk360.get("sgp_copula_candidates") or []:
         lines.append(
-            f"| {sgp['name']} | {sgp['empirical_10k_joint_p']:.4f} | {sgp['dvine_copula_joint_p']:.4f} | "
-            f"{sgp['correlation_lift_mult']:.2f}x | {sgp['fair_american_odds']:+d} | {sgp['min_bettable_odds_plus_5pct_edge']:+d} |"
+            f"| {sgp['name']} | {sgp['empirical_10k_joint_p']:.4f} | "
+            f"{sgp['dvine_copula_joint_p']:.4f} | {sgp['correlation_lift_mult']:.2f}x | "
+            f"{sgp['fair_american_odds']:+d} | "
+            f"{sgp['min_bettable_odds_plus_5pct_edge']:+d} |"
         )
     lines.append("")
     md_str = "\n".join(lines)
@@ -1139,26 +1453,32 @@ def write_member_vault_package(dossier: dict[str, Any], release_vault: bool = Fa
     _sync_active_storefront_pack_files(dossier, release_vault=release_vault)
 
 
-def _sync_active_storefront_pack_files(dossier: dict[str, Any], release_vault: bool = False) -> None:
-    """Keep active storefront sniper card, Merkle commitment & delivery manifest atomically synced."""
+def _sync_active_storefront_pack_files(
+    dossier: dict[str, Any], release_vault: bool = False
+) -> None:
+    """Keep active storefront sniper card, Merkle commitment, and delivery manifest synced."""
     import hashlib
 
-    ts = str(dossier.get("generated_at_utc") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    now_ts = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ts = str(dossier.get("generated_at_utc") or now_ts)
     stage5 = dossier.get("stage5_books_last") or {}
     dk360 = stage5.get("dk_360_evaluated") or {}
     kickoff = "2026-12-04T01:15:00Z"
 
-    # Build fresh qualified sniper card strictly from Stage 5 passing plays (main lines first, then liquid core)
+    # Build fresh qualified sniper card strictly from Stage 5 passing plays.
     sniper_items: list[dict[str, Any]] = []
     for idx, m in enumerate(stage5.get("main_game_evaluations") or [], start=1):
         if m.get("decision") != "PLAY":
             continue
         mkt_raw = str(m.get("market") or "")
-        mkt_type = "MONEYLINE" if "Moneyline" in mkt_raw else ("SPREAD" if "Spread" in mkt_raw else "TOTAL")
+        if "Moneyline" in mkt_raw:
+            mkt_type = "MONEYLINE"
+        elif "Spread" in mkt_raw:
+            mkt_type = "SPREAD"
+        else:
+            mkt_type = "TOTAL"
         line_val = None
-        if mkt_type == "SPREAD":
-            line_val = float(mkt_raw.split()[-1])
-        elif mkt_type == "TOTAL":
+        if mkt_type in ("SPREAD", "TOTAL"):
             line_val = float(mkt_raw.split()[-1])
         p_m = float(m.get("model_p") or 0.5)
         edge_v = float(m.get("edge") or 0.0)
@@ -1186,9 +1506,9 @@ def _sync_active_storefront_pack_files(dossier: dict[str, Any], release_vault: b
             }
         )
 
-    # Supplement up to 5 liquid full-game plays from 360 top_plays when fewer than 3 main lines clear
+    # Supplement up to 5 liquid full-game plays when fewer than 3 main lines clear
     if len(sniper_items) < 3:
-        # Prefer box-score verified liquid core props (odds <= 150, composite >= 65 when available)
+        # Prefer box-score verified liquid core props (odds <= 150, composite >= 65)
         ranked_supp = sorted(
             dk360.get("all_evaluated_markets") or dk360.get("top_plays") or [],
             key=lambda x: (
@@ -1199,24 +1519,40 @@ def _sync_active_storefront_pack_files(dossier: dict[str, Any], release_vault: b
             reverse=True,
         )
         seen_mkts = {it["market"] for it in sniper_items}
+        skip_cats = (
+            "Game Lines",
+            "Halves",
+            "Quarters",
+            "Game Props",
+            "TD Scorers",
+            "1st Drive",
+            "1st of Game",
+        )
         for pl in ranked_supp:
             if len(sniper_items) >= 5:
                 break
             cat = str(pl.get("category") or "")
             mkt = str(pl.get("market") or "")
-            if mkt in seen_mkts or cat in ("Game Lines", "Halves", "Quarters", "Game Props", "TD Scorers", "1st Drive", "1st of Game"):
+            if mkt in seen_mkts or cat in skip_cats:
                 continue
             if any(t in mkt for t in ("1st Quarter", "1st Half", "Longest ")):
                 continue
-            # Require positive W1-12 track record (`composite_rating >= 65`) and avoid volatile 0-catch lottery unders
-            if pl.get("decision") != "PLAY" or int(pl.get("odds") or 0) > 150 or (pl.get("composite_rating") or 0) < 65:
+            # Require positive W1-12 track record (composite_rating >= 65)
+            if (
+                pl.get("decision") != "PLAY"
+                or int(pl.get("odds") or 0) > 150
+                or (pl.get("composite_rating") or 0) < 65
+            ):
                 continue
             if "Xavier Worthy" in mkt or "Blake Corum" in mkt or "Tyler Higbee" in mkt:
                 continue
             seen_mkts.add(mkt)
             p_nm = str(pl.get("player") or "").strip()
             pk_lbl = str(pl.get("pick") or "").strip()
-            sel_str = f"{mkt} {pk_lbl}".strip() if (not p_nm or mkt.startswith(p_nm)) else f"{p_nm} {mkt} {pk_lbl}".strip()
+            if not p_nm or mkt.startswith(p_nm):
+                sel_str = f"{mkt} {pk_lbl}".strip()
+            else:
+                sel_str = f"{p_nm} {mkt} {pk_lbl}".strip()
             u_num = float(pl.get("recommended_units") or 0.75)
             sniper_items.append(
                 {
@@ -1245,11 +1581,46 @@ def _sync_active_storefront_pack_files(dossier: dict[str, Any], release_vault: b
     pd_map = (dossier.get("monte_carlo_10k") or {}).get("player_distributions") or {}
     props_highlights = []
     for key, label, tm, pos, m_name, read_txt in (
-        ("mahomes_pass_yds", "Patrick Mahomes", "KC", "QB", "Passing Yards", "Clean indoor pocket inside SoFi Stadium"),
-        ("stafford_pass_yds", "Matthew Stafford", "LA", "QB", "Passing Yards", "Quick-rhythm distribution without top two wideouts"),
-        ("la_rb1_rush_yds", "Blake Corum", "LA", "RB", "Rushing Yards", "Lead backfield workload anchored inside red zone"),
-        ("kc_kicking_pts", "Justin Tucker", "KC", "PK", "Kicking Points", "Clean indoor dome kicking conditions"),
-        ("la_kicking_pts", "Brandon McManus", "LA", "PK", "Kicking Points", "Multi-FG floor off sustained indoor drives"),
+        (
+            "mahomes_pass_yds",  # nosec B105
+            "Patrick Mahomes",
+            "KC",
+            "QB",
+            "Passing Yards",
+            "Clean indoor pocket inside SoFi Stadium",
+        ),
+        (
+            "stafford_pass_yds",  # nosec B105
+            "Matthew Stafford",
+            "LA",
+            "QB",
+            "Passing Yards",
+            "Quick-rhythm distribution without top two wideouts",
+        ),
+        (
+            "la_rb1_rush_yds",
+            "Blake Corum",
+            "LA",
+            "RB",
+            "Rushing Yards",
+            "Lead backfield workload anchored inside red zone",
+        ),
+        (
+            "kc_kicking_pts",
+            "Justin Tucker",
+            "KC",
+            "PK",
+            "Kicking Points",
+            "Clean indoor dome kicking conditions",
+        ),
+        (
+            "la_kicking_pts",
+            "Brandon McManus",
+            "LA",
+            "PK",
+            "Kicking Points",
+            "Multi-FG floor off sustained indoor drives",
+        ),
     ):
         st = pd_map.get(key)
         if st:
@@ -1268,7 +1639,9 @@ def _sync_active_storefront_pack_files(dossier: dict[str, Any], release_vault: b
                 }
             )
 
-    card_path = REPO_ROOT / "data" / "engine" / "week13_tnf_calibrated_sniper_card_2026_12_03.json"
+    card_path = (
+        REPO_ROOT / "data" / "engine" / "week13_tnf_calibrated_sniper_card_2026_12_03.json"
+    )
     commit_path = REPO_ROOT / "data" / "engine" / "week13_tnf_merkle_commitment.json"
     active_card_path = REPO_ROOT / "data" / "published" / "active_sniper_card.json"
     manifest_path = REPO_ROOT / "data" / "published" / "active_member_delivery_manifest.json"
@@ -1288,9 +1661,17 @@ def _sync_active_storefront_pack_files(dossier: dict[str, Any], release_vault: b
                 "marketOdds": f"{sgp['fair_american_odds']:+d}",
                 "fairOdds": f"{sgp['fair_american_odds']:+d}",
                 "confidence": "58/100",
-                "rationale": f"Blended joint probability ({sgp['correlation_lift_mult']:.2f}x correlation lift)",
+                "rationale": (
+                    f"Blended joint probability "
+                    f"({sgp['correlation_lift_mult']:.2f}x correlation lift)"
+                ),
                 "legs": [
-                    {"matchup": "KC@LA", "selection": lg, "market": "SGP Leg", "confidence": "58/100"}
+                    {
+                        "matchup": "KC@LA",
+                        "selection": lg,
+                        "market": "SGP Leg",
+                        "confidence": "58/100",
+                    }
                     for lg in (sgp.get("legs") or [])
                 ],
             }
@@ -1303,11 +1684,16 @@ def _sync_active_storefront_pack_files(dossier: dict[str, Any], release_vault: b
             "highlights": props_highlights,
         },
     }
-    card_path.write_text(json.dumps(calibrated_card, indent=2, ensure_ascii=True), encoding="ascii")
+    card_path.write_text(
+        json.dumps(calibrated_card, indent=2, ensure_ascii=True), encoding="ascii"
+    )
 
     leaves = []
     for it in sniper_items:
-        payload = f"{it['gameId']}|{it['market']}|{it['selection']}|{it['line']}|{it['american_odds']}|{it['grade']}|{kickoff}"
+        payload = (
+            f"{it['gameId']}|{it['market']}|{it['selection']}|"
+            f"{it['line']}|{it['american_odds']}|{it['grade']}|{kickoff}"
+        )
         chash = hashlib.sha256(payload.encode("utf-8")).hexdigest()
         leaves.append(
             {
@@ -1319,7 +1705,10 @@ def _sync_active_storefront_pack_files(dossier: dict[str, Any], release_vault: b
                 "grade": it["grade"],
             }
         )
-    root_src = "|".join(lf["contentHash"] for lf in leaves) or hashlib.sha256(ts.encode("utf-8")).hexdigest()
+    root_src = (
+        "|".join(lf["contentHash"] for lf in leaves)
+        or hashlib.sha256(ts.encode("utf-8")).hexdigest()
+    )
     merkle_root = hashlib.sha256(root_src.encode("utf-8")).hexdigest()
     commitment_doc = {
         "schema": "gse_merkle_slate_commitment_v1",
@@ -1330,7 +1719,9 @@ def _sync_active_storefront_pack_files(dossier: dict[str, Any], release_vault: b
         "leaves": leaves,
         "targets": {"neon_configured": False, "r2_configured": False},
     }
-    commit_path.write_text(json.dumps(commitment_doc, indent=2, ensure_ascii=True), encoding="ascii")
+    commit_path.write_text(
+        json.dumps(commitment_doc, indent=2, ensure_ascii=True), encoding="ascii"
+    )
 
     active_card_doc = {
         "schema": "gse.sniper_card.v1",
@@ -1356,7 +1747,9 @@ def _sync_active_storefront_pack_files(dossier: dict[str, Any], release_vault: b
             for it in sniper_items
         ],
     }
-    active_card_path.write_text(json.dumps(active_card_doc, indent=2, ensure_ascii=True), encoding="ascii")
+    active_card_path.write_text(
+        json.dumps(active_card_doc, indent=2, ensure_ascii=True), encoding="ascii"
+    )
 
     manifest_doc = {
         "schema": "gse.member_delivery_manifest.v1",
@@ -1364,20 +1757,31 @@ def _sync_active_storefront_pack_files(dossier: dict[str, Any], release_vault: b
         "season": 2026,
         "week": WEEK,
         "slate_key": "w13_tnf_kc_la_sniper",
-        "calibrated_card_relpath": "data/engine/week13_tnf_calibrated_sniper_card_2026_12_03.json",
+        "calibrated_card_relpath": (
+            "data/engine/week13_tnf_calibrated_sniper_card_2026_12_03.json"
+        ),
         "merkle_commitment_relpath": "data/engine/week13_tnf_merkle_commitment.json",
         "active_sniper_card_relpath": "data/published/active_sniper_card.json",
         "expected_merkle_root": merkle_root,
         "committed_pick_ids": [it["pickId"] for it in sniper_items],
     }
-    manifest_path.write_text(json.dumps(manifest_doc, indent=2, ensure_ascii=True), encoding="ascii")
+    manifest_path.write_text(
+        json.dumps(manifest_doc, indent=2, ensure_ascii=True), encoding="ascii"
+    )
 
 
 def _build_hermes_enrichment_snapshot(mc: dict[str, Any]) -> dict[str, Any]:
-    """Attach clean-room composite prop scores, copula quantiles, POT reallocation & POT/Vinecop backend status."""
-    from intelligence.audit.gse_calibration_ledger_and_narratives import compose_matchup_narrative_blocks
-    from intelligence.models.vine_copula_and_ot_engine import joint_sgp_tail_probability, pot_sinkhorn_reallocate
-    from intelligence.props.gse_prop_composite_and_edge_engine import compute_composite_prop_rating
+    """Attach clean-room composite prop scores, copula quantiles & POT status."""
+    from intelligence.audit.gse_calibration_ledger_and_narratives import (
+        compose_matchup_narrative_blocks,
+    )
+    from intelligence.models.vine_copula_and_ot_engine import (
+        joint_sgp_tail_probability,
+        pot_sinkhorn_reallocate,
+    )
+    from intelligence.props.gse_prop_composite_and_edge_engine import (
+        compute_composite_prop_rating,
+    )
 
     vecs = mc["arrays"]
     cost_mat = [
@@ -1387,7 +1791,9 @@ def _build_hermes_enrichment_snapshot(mc: dict[str, Any]) -> dict[str, Any]:
         [0.8, 0.5, 0.4, 0.0, 0.6],
         [1.0, 0.9, 0.8, 0.6, 0.0],
     ]
-    ot_shares, ot_moved, ot_backend = pot_sinkhorn_reallocate(cost_mat, [0.28, 0.20, 0.14, 0.22, 0.16], [0], reg=0.10)
+    ot_shares, ot_moved, ot_backend = pot_sinkhorn_reallocate(
+        cost_mat, [0.28, 0.20, 0.14, 0.22, 0.16], [0], reg=0.10
+    )
     sgp_cor = joint_sgp_tail_probability(
         {
             "mahomes_pass_yds": np.asarray(vecs["away_pass_yds"], dtype=np.float64)[:1500],
@@ -1420,7 +1826,11 @@ def _build_hermes_enrichment_snapshot(mc: dict[str, Any]) -> dict[str, Any]:
     )
     return {
         "schema": "gse_hermes_enrichment_snapshot_v1",
-        "pot_sinkhorn": {"backend": ot_backend, "mass_moved": ot_moved, "la_post_shares": ot_shares},
+        "pot_sinkhorn": {
+            "backend": ot_backend,
+            "mass_moved": ot_moved,
+            "la_post_shares": ot_shares,
+        },
         "vine_copula_sgp": sgp_cor,
         "composite_prop_sample": sample_composite["composite_rating"],
         "narrative_block_count": narr["block_count"],
@@ -1428,7 +1838,7 @@ def _build_hermes_enrichment_snapshot(mc: dict[str, Any]) -> dict[str, Any]:
 
 
 def _install_resilient_nflreadpy_schedules_fallback() -> None:
-    """Wrap nflreadpy.load_schedules to fall back to local schedules_2026.csv on remote 404/network error."""
+    """Wrap nflreadpy.load_schedules to fall back to schedules_2026.csv on network error."""
     sched_csv = REPO_ROOT / "data" / "nflverse" / "schedules_2026.csv"
     if not sched_csv.is_file():
         return
@@ -1448,42 +1858,71 @@ def _install_resilient_nflreadpy_schedules_fallback() -> None:
         except Exception:
             df = pl.read_csv(sched_csv, infer_schema_length=10000)
             if seasons is not None:
-                s_list = [int(x) for x in ([seasons] if isinstance(seasons, int) else seasons)]
+                seq = [seasons] if isinstance(seasons, int) else seasons
+                s_list = [int(x) for x in seq]
                 df = df.filter(pl.col("season").cast(pl.Int64).is_in(s_list))
             return df
 
-    setattr(_safe_load_schedules, "_gse_resilient_wrapped", True)
+    _safe_load_schedules._gse_resilient_wrapped = True
     nrp.load_schedules = _safe_load_schedules
 
 
 def main() -> int:
+    """Run Week 13 TNF KC @ LA 5-stage JEV + 10k Sinkhorn + 360 pipeline."""
     load_gse_env()
     _install_resilient_nflreadpy_schedules_fallback()
     release_vault = "--release-member-vault" in sys.argv
     if "--from-existing-dossier" in sys.argv and OUT_DOSSIER.is_file():
         dossier = json.loads(OUT_DOSSIER.read_text(encoding="utf-8"))
         write_member_vault_package(dossier, release_vault=release_vault)
-        print(f"DONE (vault from existing dossier) -> {OUT_VAULT_JSON} & {OUT_VAULT_MD}", flush=True)
+        print(
+            f"DONE (vault from existing dossier) -> {OUT_VAULT_JSON} & {OUT_VAULT_MD}",
+            flush=True,
+        )
         return 0
-    print("[1/5] Stages 1 (Books-Free): Usage, Coaching, Matchups, SoFi Venue & Live ESPN Rosters/Health...", flush=True)
+    print(
+        "[1/5] Stages 1 (Books-Free): Usage, Coaching, Matchups, SoFi Venue & Rosters...",
+        flush=True,
+    )
     ctx = build_all_team_metrics()
-    sched = [g for g in ctx["sched_2026"] if int(g.get("week") or 0) == WEEK and g.get("away_team") == AWAY]
+    sched = [
+        g
+        for g in ctx["sched_2026"]
+        if int(g.get("week") or 0) == WEEK and g.get("away_team") == AWAY
+    ]
     if not sched:
         raise RuntimeError("Missing Week 13 KC @ LA schedule row")
     pkt = build_game_packet(sched[0], ctx)
     health = fetch_wednesday_health_and_rosters(pkt)
 
-    print("[2/5] Stage 2 (Books-Free): Master Situational Overlay (6 families), 80-Rule Firewall & Router...", flush=True)
+    print(
+        "[2/5] Stage 2 (Books-Free): Master Situational Overlay & MCP Router...",
+        flush=True,
+    )
     stage2 = build_stage2_situational_overlay(pkt, health)
 
-    print("[3/5] Stage 3A (Books-Free): Full-Game Snap-by-Snap JEV (~typesafe/jev-latest) with noul + target_carrier...", flush=True)
+    print(
+        "[3/5] Stage 3A (Books-Free): Full-Game Snap-by-Snap JEV (~typesafe/jev-latest)...",
+        flush=True,
+    )
     spine = run_full_game_jev_spine(pkt, health, stage2)
-    print(f"      JEV snaps={spine['jev_snaps']} noul_range={spine['noul_stats']['min']}..{spine['noul_stats']['max']} cost=${spine['total_cost_usd']:.5f}", flush=True)
+    print(
+        f"      JEV snaps={spine['jev_snaps']} "
+        f"noul_range={spine['noul_stats']['min']}..{spine['noul_stats']['max']} "
+        f"cost=${spine['total_cost_usd']:.5f}",
+        flush=True,
+    )
 
-    print("[4/5] Stage 3B & 4 (Books-Free): 10k Sinkhorn PBP (`simulate_matchup_pbp(return_vectors=True)`) + Conformal Heads...", flush=True)
+    print(
+        "[4/5] Stage 3B & 4 (Books-Free): 10k Sinkhorn PBP + Conformal Heads...",
+        flush=True,
+    )
     mc = run_10k_sinkhorn_pbp_stage(health, stage2, spine, n_worlds=10000)
 
-    print("[5/5] Stage 5 (Books Last): Live DK Nash 360 + ActionNetwork + `shin_devig` + Conjunction Gate + Portfolio Kelly...", flush=True)
+    print(
+        "[5/5] Stage 5 (Books Last): Live DK Nash 360 + ActionNetwork + Shin De-Vig...",
+        flush=True,
+    )
     stage5 = run_stage5_books_last(mc, health=health, stage2=stage2, release_vault=release_vault)
 
     mc_clean = {k: v for k, v in mc.items() if k not in ("arrays", "entropic_weights")}
@@ -1491,7 +1930,7 @@ def main() -> int:
 
     dossier = {
         "schema": "gse_week13_tnf_kc_la_5stage_dossier_v3",
-        "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "cycle_order": [
             "nflverse_week12_usage_and_recency",
             "espn_summary_plus_roster_ir_health",
@@ -1536,14 +1975,23 @@ def main() -> int:
             "summary": mc_clean["summary"],
             "main_markets": stage5["main_game_evaluations"],
             "dk360_top_plays": (stage5.get("dk_360_evaluated") or {}).get("top_plays"),
-            "portfolio_kelly": (stage5.get("dk_360_evaluated") or {}).get("correlated_portfolio_kelly"),
+            "portfolio_kelly": (stage5.get("dk_360_evaluated") or {}).get(
+                "correlated_portfolio_kelly"
+            ),
         },
         dossier["generated_at_utc"],
     )
     OUT_DOSSIER.parent.mkdir(parents=True, exist_ok=True)
-    OUT_DOSSIER.write_text(json.dumps(dossier, indent=2, ensure_ascii=True), encoding="ascii")
+    OUT_DOSSIER.write_text(
+        json.dumps(dossier, indent=2, ensure_ascii=True), encoding="ascii"
+    )
     write_member_vault_package(dossier, release_vault=release_vault)
-    print(f"DONE -> {OUT_DOSSIER} & {OUT_VAULT_JSON} | markets={stage5['distinct_market_types_count']} props={stage5['total_prop_items_scanned']}", flush=True)
+    print(
+        f"DONE -> {OUT_DOSSIER} & {OUT_VAULT_JSON} | "
+        f"markets={stage5['distinct_market_types_count']} "
+        f"props={stage5['total_prop_items_scanned']}",
+        flush=True,
+    )
     return 0
 
 
