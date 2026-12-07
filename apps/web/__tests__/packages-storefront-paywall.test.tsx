@@ -246,7 +246,7 @@ describe("Packages Storefront & Paywall Reveal Vault", () => {
     expect(packagesSrc).toContain("/record");
     expect(packagesSrc).not.toMatch(/10,000|simulation|dropbacks/i);
 
-    const { container: pkgPageDom, unmount: unmountPkgPage } = render(await PackagesPage());
+    const { container: pkgPageDom, unmount: unmountPkgPage } = render(await PackagesPage({}));
     const pkgText = pkgPageDom.textContent ?? "";
     expect(pkgText).toContain("Two doors. One standard.");
     expect(pkgText).toContain("Single-Slate Packs");

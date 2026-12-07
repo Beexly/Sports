@@ -81,13 +81,13 @@ describe("WCAG 2.1 AA Storefront Accessibility & Landmark Hardening", () => {
 
   describe("PackagesPage (apps/web/app/packages/page.tsx)", () => {
     it("renders <main id=\"main-content\"> as the primary landmark", async () => {
-      const { container } = render(await PackagesPage());
+      const { container } = render(await PackagesPage({}));
       const main = container.querySelector("main#main-content");
       expect(main).not.toBeNull();
     });
 
     it("renders stage5-gate-band with role=\"status\" and aria-live=\"polite\"", async () => {
-      const { container } = render(await PackagesPage());
+      const { container } = render(await PackagesPage({}));
       const gateBand = container.querySelector('[data-testid="stage5-gate-band"]');
       expect(gateBand).not.toBeNull();
       expect(gateBand?.getAttribute("role")).toBe("status");
@@ -96,7 +96,7 @@ describe("WCAG 2.1 AA Storefront Accessibility & Landmark Hardening", () => {
     });
 
     it("verifies proper heading hierarchy and focus ring visibility on checkout actions", async () => {
-      const { container } = render(await PackagesPage());
+      const { container } = render(await PackagesPage({}));
       const h1 = container.querySelector("h1");
       expect(h1).not.toBeNull();
       expect(h1?.textContent).toContain("Two doors. One standard.");
@@ -110,7 +110,7 @@ describe("WCAG 2.1 AA Storefront Accessibility & Landmark Hardening", () => {
     });
 
     it("ensures zero '%' confidence strings on public storefront packages copy", async () => {
-      const { container } = render(await PackagesPage());
+      const { container } = render(await PackagesPage({}));
       const text = container.textContent ?? "";
       expect(text).not.toMatch(/\b\d{1,2}(?:\.\d+)?%\s*(?:confidence|conf)\b/i);
       expect(text).not.toMatch(/\bconfidence\s*:\s*\d{1,2}%\b/i);

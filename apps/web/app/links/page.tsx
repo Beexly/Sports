@@ -56,7 +56,7 @@ export default async function LinksPage({
   searchParams,
 }: {
   searchParams?: { utm_source?: string; src?: string; utm_campaign?: string };
-} = {}): Promise<JSX.Element> {
+}): Promise<JSX.Element> {
   const sourceChannel = normalizeChannel(searchParams?.utm_source ?? searchParams?.src);
   const campaign = normalizeChannel(searchParams?.utm_campaign) || "bio_hub";
   const activeSlate = getActiveSlateMeta();

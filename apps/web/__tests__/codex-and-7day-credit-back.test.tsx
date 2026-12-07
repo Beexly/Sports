@@ -66,7 +66,7 @@ describe("Plain-English /codex & 7-day same-tier Credit-Back rule", () => {
   });
 
   it("enforces 7-day same-tier use-it-or-lose-it copy on /packages, /pricing, and fast doors", async () => {
-    const pkgDom = render(await PackagesPage());
+    const pkgDom = render(await PackagesPage({}));
     const pkgText = pkgDom.container.textContent ?? "";
     expect(pkgText.toLowerCase()).toContain("7 days");
     expect(pkgText.toLowerCase()).toContain("use it or lose it");

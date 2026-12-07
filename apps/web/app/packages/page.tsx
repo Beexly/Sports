@@ -87,7 +87,7 @@ export default async function PackagesPage({
   searchParams,
 }: {
   searchParams?: { [key: string]: string | string[] | undefined };
-} = {}): Promise<JSX.Element> {
+}): Promise<JSX.Element> {
   const gate = await getStage5GateStatus();
   const activeSlate = getActiveSlateMeta();
   const rawCheckoutQuery = searchParams?.checkout;
