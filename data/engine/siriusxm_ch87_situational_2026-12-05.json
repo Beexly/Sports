@@ -1,0 +1,1747 @@
+{
+  "schema_version": "siriusxm_ch87_situational_intel_v1",
+  "generated_at": "2026-12-06T05:14:00Z",
+  "date_ct": "2026-12-05",
+  "shows": [
+    {
+      "show_name": "Fantasy House Calls",
+      "hosts": [
+        "Dr. Roto"
+      ],
+      "episode_title": "Surviving Week 13's Weather Nightmare: Start-Sit Advice, Injury Updates & Fantasy Playoff Strategies",
+      "transcript_status": "accessible",
+      "signal_count": 10
+    },
+    {
+      "show_name": "Fantistics Insider Football",
+      "hosts": [
+        "Dan Clasgens",
+        "James Adams"
+      ],
+      "episode_title": "Navigating Week 13 Fantasy Lineups: Injury Concerns, Weather Impacts, and Playoff Push Strategies",
+      "transcript_status": "accessible_duplicate_segment",
+      "signal_count": 0
+    },
+    {
+      "show_name": "FTN Fantasy",
+      "hosts": [
+        "Dane Martinez",
+        "LaQuan Jones"
+      ],
+      "episode_title": "Navigating Week 13 Running Back Injuries, Weather Concerns, and Playoff Implications in Fantasy Football",
+      "transcript_status": "accessible",
+      "signal_count": 15
+    },
+    {
+      "show_name": "RotoWire Fantasy Sports Today",
+      "hosts": [
+        "Joe Bartle",
+        "Jim Coventry"
+      ],
+      "episode_title": "Week 13 Weather Chaos & Rankings",
+      "transcript_status": "accessible",
+      "signal_count": 11
+    },
+    {
+      "show_name": "Football Diehards",
+      "hosts": [
+        "Mike Dempsey",
+        "Bob Harris"
+      ],
+      "episode_title": "Week 13 Fantasy Football: Injury Updates, Weather Concerns, and Critical Start-Sit Advice for Playoff Push",
+      "transcript_status": "accessible",
+      "signal_count": 11
+    },
+    {
+      "show_name": "Rosterwatch",
+      "hosts": [
+        "Alex Dunlap"
+      ],
+      "episode_title": "Week 13 NFL Slate Breakdown and Weather Concerns",
+      "transcript_status": "accessible",
+      "signal_count": 24
+    }
+  ],
+  "signals": [
+    {
+      "signal_id": "ch87-2026-12-05-001",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DET",
+        "ATL"
+      ],
+      "players_mentioned": [
+        "Michael Penix Jr.",
+        "Drake London",
+        "Kyle Pitts",
+        "Andy Dalton",
+        "Daniel Jones"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Penix questionable (back), Dalton is the backup",
+      "supporting_detail": "Penix took no passes in Friday practice and had an MRI. Daniel Jones is on the practice squad and was not elevated, so Andy Dalton backs up. London value hinges on Penix; with Dalton, targets spread more to Pitts.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-002",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DET",
+        "ATL"
+      ],
+      "players_mentioned": [
+        "Bijan Robinson"
+      ],
+      "signal_families": [
+        "market"
+      ],
+      "engine_wire_targets": [
+        "market_price_check"
+      ],
+      "summary": "Bijan Robinson longest-rush over is a model play",
+      "supporting_detail": "Over 16.5 yards (now 17.5/18.5) hit in 9 of 11 games, about 68 percent model rate. Detroit allowed a 17+ yard run in 7 of 11 games.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-003",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "JAX",
+        "CHI"
+      ],
+      "players_mentioned": [
+        "Caleb Williams",
+        "Trevor Lawrence"
+      ],
+      "signal_families": [
+        "weather",
+        "market"
+      ],
+      "engine_wire_targets": [
+        "market_price_check",
+        "venues_weather_refs"
+      ],
+      "summary": "Chicago wet and windy; total crashed to 43.5",
+      "supporting_detail": "Rain before and during, wetter first half; sustained winds about 15 mph, gusts 25-35. Total fell from 47.5/48.5 to 43.5 with 79 percent of tickets on the under. Both QBs rain splits are slightly above baseline - do not bench for weather alone.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-004",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "JAX",
+        "CHI"
+      ],
+      "players_mentioned": [
+        "Bhayshul Tuten",
+        "Parker Washington",
+        "Brenton Strange",
+        "Colston Loveland",
+        "Darnell Wright"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Five players out for JAX at CHI",
+      "supporting_detail": "Tuten, Washington, Strange, Loveland and Wright (right tackle) are all out.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-005",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "JAX",
+        "CHI"
+      ],
+      "players_mentioned": [
+        "Josh Cameron",
+        "Chris Rodriguez",
+        "Amir Abdullah",
+        "Luther Burden",
+        "Rome Odunze",
+        "DeAndre Swift"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Cameron playable; Rodriguez TD-dependent; Burden routes spike",
+      "supporting_detail": "Cameron: 20 percent target share, 2.64 yards per route run last week, about 15 expected points. Rodriguez is TD-dependent after a 3-TD game; Abdullah preferred over him. With Loveland out, Burden route rate spiked and Odunze had a big game; Swift a worry but still a play.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-006",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "JAX",
+        "CHI"
+      ],
+      "players_mentioned": [
+        "Jeffrey Simmons"
+      ],
+      "signal_families": [
+        "scheme"
+      ],
+      "engine_wire_targets": [
+        "matchup"
+      ],
+      "summary": "Chicago defense improved since Simmons arrived",
+      "supporting_detail": "Matchup rated middling for Jacksonville with Simmons in the Chicago front.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-007",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CIN",
+        "CLE"
+      ],
+      "players_mentioned": [
+        "Joe Burrow",
+        "Shedeur Sanders",
+        "Ja'Marr Chase",
+        "Tee Higgins"
+      ],
+      "signal_families": [
+        "weather",
+        "market"
+      ],
+      "engine_wire_targets": [
+        "market_price_check",
+        "venues_weather_refs"
+      ],
+      "summary": "Cleveland very wet and windy; total 40.5",
+      "supporting_detail": "Rain most or all game, heavy at times, slick field; winds 20 mph sustained, gusts 30-40+. Total 40.5; 66 percent of bets but only 51 percent of money on the under.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-008",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CIN",
+        "CLE"
+      ],
+      "players_mentioned": [
+        "Tee Higgins",
+        "Harold Fannin Jr."
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Higgins expected in; Fannin cleared concussion protocol",
+      "supporting_detail": "Higgins limited but coach feels good he plays. Fannin cleared protocol (entered Monday, limited Thu/Fri). Concepcion questionable tag lifted; Boston DNP all week, likely out.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-009",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CIN",
+        "CLE"
+      ],
+      "players_mentioned": [
+        "Shedeur Sanders",
+        "Joe Burrow"
+      ],
+      "signal_families": [
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "reasoning"
+      ],
+      "summary": "Rain-game QB splits: Sanders poor, Burrow near baseline",
+      "supporting_detail": "Sanders 4.7 PPR points in 2 rain games. Burrow averaged 19.34 in 17 rain games, about 0.5 below baseline.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-010",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CIN",
+        "CLE"
+      ],
+      "players_mentioned": [
+        "Harold Fannin Jr.",
+        "Shedeur Sanders"
+      ],
+      "signal_families": [
+        "role",
+        "market"
+      ],
+      "engine_wire_targets": [
+        "market_price_check",
+        "usage"
+      ],
+      "summary": "Fannin surges with Sanders; receiving over bet",
+      "supporting_detail": "With Sanders, Fannin is +4.3 PPR, 0.71 receiving TD/game vs 0.25, about 6.5 targets/game with red-zone work. Host bet over 38.5 receiving yards (now 36.5/37.5); rain is the concern.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-011",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CLE"
+      ],
+      "players_mentioned": [
+        "Quinshon Judkins",
+        "Dylan Sampson"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Judkins snap and route share collapsing since Sampson returned",
+      "supporting_detail": "Snap share 61 percent (Weeks 1-5) to 44 percent; route share 33 to 19 percent; targets 4 to 2 per game; expected points 15.1 to 11.6. TD-or-bust, but 82 percent of Cleveland carries inside the 5.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-012",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CIN"
+      ],
+      "players_mentioned": [
+        "Chase Brown",
+        "Samaje Perine"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Perine eating Brown design carry share",
+      "supporting_detail": "Design carry share: Brown 76 to 58 to 46 percent; Perine 18 to 32 to 45 percent. Brown has 61 targets (2nd among RBs) and 56 percent route share but is about 4 points under expected; ceiling is via receiving.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-013",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "GB",
+        "NO"
+      ],
+      "players_mentioned": [
+        "Josh Jacobs",
+        "Christian Watson",
+        "Matthew Golden",
+        "Spencer Rattler",
+        "Tyler Shough",
+        "Jordan Love",
+        "Tucker Kraft"
+      ],
+      "signal_families": [
+        "injury",
+        "scheme",
+        "market"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "market_price_check",
+        "matchup"
+      ],
+      "summary": "Packers -6 in the dome; Rattler starts; NO pass defense leaks explosives",
+      "supporting_detail": "GB -6 (86 percent tickets / 90 percent money); total 43.5. Jacobs projected in after full Thursday practice; Watson cleared concussion protocol; Golden limited, projected in; Shough out, Rattler starts. New Orleans bottom-8 pressure rate (20.9 percent), 12th-most 20+ yard completions and 8th-most 40+ yard pass plays allowed - good for Love deep shots. NO is the No. 7 matchup for opposing TEs.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-014",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "JAX"
+      ],
+      "players_mentioned": [
+        "Travis Etienne"
+      ],
+      "signal_families": [
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "reasoning"
+      ],
+      "summary": "Bench Etienne if possible",
+      "supporting_detail": "Model has Etienne as a low-end RB3 this week.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-015",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "NO"
+      ],
+      "players_mentioned": [
+        "Chris Olave",
+        "Spencer Rattler"
+      ],
+      "signal_families": [
+        "role",
+        "dfs"
+      ],
+      "engine_wire_targets": [
+        "dfs_leverage",
+        "usage"
+      ],
+      "summary": "Olave volume play with Rattler; Tyson a cheap DFS option",
+      "supporting_detail": "Olave averages 9.8 targets/game in 10 games with Rattler vs 7.3 with others. Jordan Tyson is a $4,800 DraftKings tournament play.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-016",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "SF",
+        "NYG"
+      ],
+      "players_mentioned": [
+        "Brock Purdy",
+        "Deebo Samuel",
+        "Malik Nabers",
+        "Cam Skattebo",
+        "Tyrone Tracy",
+        "Abdul Carter"
+      ],
+      "signal_families": [
+        "injury",
+        "market"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "market_price_check"
+      ],
+      "summary": "SF -7.5 at MetLife; Giants banged up; Purdy status contested across shows",
+      "supporting_detail": "SF -7.5 (68 percent bets / 74 percent money); total 47, 78-79 percent under. This show: Purdy cleared and traveling to meet the team. Samuel out; Skattebo and Tracy out; Nabers DNP all week and iffy; Carter likely out. See conflict note - other shows say Purdy did not travel.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-017",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "SF",
+        "NYG"
+      ],
+      "players_mentioned": [
+        "Devin Singletary"
+      ],
+      "signal_families": [
+        "scheme",
+        "market"
+      ],
+      "engine_wire_targets": [
+        "market_price_check",
+        "matchup"
+      ],
+      "summary": "Singletary a volume trap vs SF run defense",
+      "supporting_detail": "49ers allowed only 7 runs over 10 yards all season (fewest), 2.7 percent vs 9.2 percent league average. Longest-rush unders vs SF have cashed repeatedly.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-018",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "NYG",
+        "SF"
+      ],
+      "players_mentioned": [
+        "Malachi Fields",
+        "Mike Evans"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Play Fields if Nabers out; Evans elite per-route",
+      "supporting_detail": "Evans at 3.64 yards per route run, 2nd-highest among ranked WRs; JSN, Watson, DeVonta Smith and Drake London also over 3.0.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-019",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "LAC",
+        "TB"
+      ],
+      "players_mentioned": [
+        "Justin Herbert",
+        "Omarion Hampton",
+        "Ladd McConkey",
+        "Emeka Egbuka",
+        "Bucky Irving",
+        "Sean Tucker",
+        "Kenny Gainwell",
+        "Keaton Mitchell"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Herbert will go; Hampton/McConkey/Egbuka/Irving are plays",
+      "supporting_detail": "Herbert off the injury report. Gainwell out; Mitchell back (DNP-LP-full). Tucker is a deep-league desperation big-play option.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-020",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "WAS",
+        "TEN"
+      ],
+      "players_mentioned": [
+        "Jayden Daniels",
+        "Tony Pollard",
+        "Tyjae Spears",
+        "Cam Ward"
+      ],
+      "signal_families": [
+        "weather",
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "venues_weather_refs"
+      ],
+      "summary": "Tennessee severe weather; possible lightning delay",
+      "supporting_detail": "Pouring all morning, heavy rain, thunderstorms and lightning; best case lightning about 1pm delays the game, rain stops 2-3pm, then dry. Spears out; Tate questionable. If dry: play Pollard, Daniels and Diggs; Ward not playable here per this show.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-021",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "PHI",
+        "ARI"
+      ],
+      "players_mentioned": [
+        "Saquon Barkley",
+        "Will Shipley",
+        "Tank Bigsby",
+        "DeVonta Smith",
+        "Joe Milton"
+      ],
+      "signal_families": [
+        "injury",
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "reasoning"
+      ],
+      "summary": "Barkley keeps leaving games early - major reliability flag",
+      "supporting_detail": "Barkley not listed injured but 5 of 9 healthy games compromised (TEN stinger; Rams hamstring left Q1; Dallas 10 snaps; PIT stinger exited Q4; Thanksgiving 5 carries 7 yards no return). Shipley off injury report; Bigsby elevated off IR, practiced, now out. Smith questionable (pelvis/tailbone scare) but expected to play. Arizona: Kedon Slovis starts; no Bam Knight, no Jeremiah Love.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-022",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "MIA",
+        "DEN"
+      ],
+      "players_mentioned": [
+        "JK Dobbins",
+        "RJ Harvey",
+        "Jonah Coleman",
+        "Ollie Gordon",
+        "Caleb Douglas"
+      ],
+      "signal_families": [
+        "injury",
+        "weather",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage",
+        "venues_weather_refs"
+      ],
+      "summary": "Dobbins waived, Harvey back; DEN -16.5; Gordon the only Miami play",
+      "supporting_detail": "Snow possible in Denver but not a big deal. Play both Broncos RBs. Douglas avoid: 27 targets (9/game) but only 8 catches since McCord took over; catchable-target rates 71/66/60 percent.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-023",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CAR",
+        "MIN"
+      ],
+      "players_mentioned": [
+        "Chuba Hubbard",
+        "Jonathan Brooks"
+      ],
+      "signal_families": [
+        "analyst",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "reasoning",
+        "usage"
+      ],
+      "summary": "Brooks back but Hubbard is still the guy",
+      "supporting_detail": "Coach Canales said it is tough to get 3 RBs touches, but Hubbard is his guy; Hubbard matchup itself is brutal.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-024",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "BUF",
+        "NE"
+      ],
+      "players_mentioned": [
+        "James Cook"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Cook ill but will be fine",
+      "supporting_detail": "Play the Bills; Cook illness not expected to hold him out.",
+      "show_name": "Rosterwatch",
+      "timestamp_utc": "00:35"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-025",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "SEA"
+      ],
+      "players_mentioned": [
+        "Jedarian Price",
+        "Zach Charbonnet",
+        "Kenneth Walker III",
+        "Emmanuel Wilson"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Price torn ACL out; Charbonnet already leading SEA rushing",
+      "supporting_detail": "Price tore his ACL in Thursday practice (Brady Henderson segment). Wilson will see more work behind Charbonnet.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "01:00"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-026",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DET"
+      ],
+      "players_mentioned": [
+        "Isaiah Pacheco",
+        "Cioni Vaki"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Pacheco NOT elevated; Vaki is emergency RB",
+      "supporting_detail": "Vaki is the break-glass option in Detroit backfield.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "00:09"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-027",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "ATL"
+      ],
+      "players_mentioned": [
+        "Michael Penix Jr."
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Penix about 70/30 to play",
+      "supporting_detail": "Bob Harris puts Penix (back, questionable) at roughly 70/30.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "00:09"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-028",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CIN",
+        "CLE"
+      ],
+      "players_mentioned": [
+        "Joe Burrow",
+        "Tee Higgins",
+        "Sean Clifford",
+        "Joe Flacco"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Burrow and Higgins both questionable; Clifford elevated",
+      "supporting_detail": "Bengals elevated Sean Clifford from the practice squad; optimism on Higgins. Flacco willing but took no first-team reps.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "00:09"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-029",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "GB",
+        "NO"
+      ],
+      "players_mentioned": [
+        "Josh Jacobs",
+        "Christian Watson",
+        "Matthew Golden"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Jacobs RB2/borderline RB1 if he goes vs soft Saints run D",
+      "supporting_detail": "Watson cleared concussion protocol; Jacobs questionable.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "00:09"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-030",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "SF",
+        "NYG"
+      ],
+      "players_mentioned": [
+        "Brock Purdy",
+        "Deebo Samuel",
+        "Mike Evans",
+        "Mac Jones"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "This show: Purdy arrived in New Jersey and will play",
+      "supporting_detail": "Samuel out; Evans questionable; Mac Jones would start if Purdy could not. CONFLICTS with FTN/RotoWire/House Calls - see notes.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "00:09"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-031",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "HOU",
+        "PIT"
+      ],
+      "players_mentioned": [
+        "Kayshon Boutte"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Boutte ruled out for SNF",
+      "supporting_detail": "Houston at Pittsburgh Sunday night.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "00:09"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-032",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DAL",
+        "SEA"
+      ],
+      "players_mentioned": [
+        "Dak Prescott",
+        "George Pickens",
+        "CeeDee Lamb",
+        "Sam Darnold"
+      ],
+      "signal_families": [
+        "scheme"
+      ],
+      "engine_wire_targets": [
+        "matchup"
+      ],
+      "summary": "Seattle front is Dallas biggest problem on MNF",
+      "supporting_detail": "Cowboys defense also flagged as the issue. Show prediction: Seahawks 28, Cowboys 21. Jalen Milroe only plays if there is an injury.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "01:20"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-033",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Chris Rodriguez",
+        "Josh Cameron",
+        "Travis Etienne",
+        "Christian Watson",
+        "Nico Collins"
+      ],
+      "signal_families": [
+        "role",
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "reasoning",
+        "usage"
+      ],
+      "summary": "Start-sit consensus: Rodriguez pivot in weather, Etienne hard to play, Watson safe dome play, Collins ideal",
+      "supporting_detail": "Caller-segment consensus across the show.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "01:00"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-034",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "PHI"
+      ],
+      "players_mentioned": [
+        "Saquon Barkley"
+      ],
+      "signal_families": [
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "reasoning"
+      ],
+      "summary": "Barkley ranked RB30 by Bob Harris - sit consideration",
+      "supporting_detail": "Reinforces the cross-show Barkley caution.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "01:00"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-035",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Jahmyr Gibbs",
+        "Stefan Diggs",
+        "Jameson Williams",
+        "Tucker Kraft",
+        "Pat Freiermuth"
+      ],
+      "signal_families": [
+        "dfs"
+      ],
+      "engine_wire_targets": [
+        "dfs_leverage"
+      ],
+      "summary": "DFS clicks: Gibbs, Diggs, Jameson Williams; Kraft top TE spot",
+      "supporting_detail": "Jamie Calandro segment: Diggs super-favorable matchup; Williams loved at Atlanta; Kraft one spot ahead of the next TE; Freiermuth a play unhappily.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": "02:00"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-036",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "SEA"
+      ],
+      "players_mentioned": [
+        "Jedarian Price",
+        "Zach Charbonnet",
+        "Emmanuel Wilson"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Price out for season; Charbonnet backend RB1 about 20 touches/game",
+      "supporting_detail": "Price torn ACL in Thursday practice, 9-11 month recovery. Charbonnet RB12 rest of season; Wilson a pickup. Charbonnet is a free agent - Seattle may need to pay him.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "00:07"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-037",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "NYG"
+      ],
+      "players_mentioned": [
+        "Cam Skattebo",
+        "Tyrone Tracy",
+        "Devin Singletary"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Skattebo out (calf), Tracy doubtful; Singletary next man up",
+      "supporting_detail": "FTN split: worth a start on volume, but he has disappointed before and the SF matchup is tough.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "00:07"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-038",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DEN"
+      ],
+      "players_mentioned": [
+        "RJ Harvey",
+        "JK Dobbins",
+        "Jonah Coleman"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Dobbins released (suspended, conduct detrimental); Coleman is the lead",
+      "supporting_detail": "Coleman about 18 carries/game over last 3 games, 4 straight games with 4+ catches. Harvey returning, pass-catching, 1A/1B concern.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "00:07"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-039",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "LAC"
+      ],
+      "players_mentioned": [
+        "Kamani Vidal",
+        "Omarion Hampton",
+        "Keaton Mitchell",
+        "Justin Herbert"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Vidal out (knee); Hampton should consolidate past 60 percent snaps",
+      "supporting_detail": "Mitchell returning; Herbert cleared concussion.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "00:07"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-040",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "GB"
+      ],
+      "players_mentioned": [
+        "Josh Jacobs"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Jacobs questionable (finger, mechanical glove), trending to play",
+      "supporting_detail": "One host ranks Rodriguez over Jacobs this week.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "00:07"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-041",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "SF",
+        "NYG"
+      ],
+      "players_mentioned": [
+        "Deebo Samuel",
+        "Mike Evans",
+        "Brock Purdy",
+        "Mac Jones"
+      ],
+      "signal_families": [
+        "injury",
+        "scheme"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "matchup"
+      ],
+      "summary": "This show: Purdy did NOT travel (birth of 2nd child); Mac Jones expected, banged-up ankle",
+      "supporting_detail": "Samuel out (shoulder); Evans questionable (Achilles). Giants front is vicious; SF only east-coast 1pm loss was at Atlanta, so game closer than expected. CONFLICTS with Rosterwatch/Diehards.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "00:47"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-042",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "NYG"
+      ],
+      "players_mentioned": [
+        "Malik Nabers",
+        "Malachi Fields"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Nabers questionable (heel, DNP Friday); Fields high-volume play",
+      "supporting_detail": "Fields: 85 percent routes since McCarthy, 16 percent target share, a 140-yard game, rostered 34 percent.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "00:07"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-043",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "WAS"
+      ],
+      "players_mentioned": [
+        "Antonio Williams",
+        "Stefan Diggs",
+        "Chig Okonkwo"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Williams out (meniscus surgery); Diggs concentration up",
+      "supporting_detail": "Okonkwo TE9 vs Tennessee, which allows the most points/yards to TEs.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "00:07"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-044",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "WAS",
+        "TEN"
+      ],
+      "players_mentioned": [
+        "DK Metcalf",
+        "Carnell Tate",
+        "Calvin Ridley",
+        "Wan'Dale Robinson"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Metcalf out (shoulder, IR); Tate questionable (shoulder/neck)",
+      "supporting_detail": "Ridley desperation only; Robinson is a play.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "00:07"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-045",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "TEN",
+        "WAS"
+      ],
+      "players_mentioned": [
+        "Cam Ward",
+        "Jayden Daniels"
+      ],
+      "signal_families": [
+        "analyst",
+        "weather"
+      ],
+      "engine_wire_targets": [
+        "reasoning",
+        "venues_weather_refs"
+      ],
+      "summary": "Ward top-10 QB call on rushing floor despite weather",
+      "supporting_detail": "Ward: 135 rushing yards since Week 5, 6.2 yards per carry, top-5 fantasy QB over last 5 weeks. Daniels also has a rushing floor; Tennessee defense depleted, Jeffrey Simmons gone.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "01:09"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-046",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "HOU",
+        "PIT"
+      ],
+      "players_mentioned": [
+        "Kayshon Boutte",
+        "Tank Dell",
+        "Marvin Harrison Jr.",
+        "Nico Collins",
+        "CJ Stroud"
+      ],
+      "signal_families": [
+        "injury",
+        "weather"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "venues_weather_refs"
+      ],
+      "summary": "Boutte out (hip); Dell and Harrison Jr. questionable; Collins only safe WR1",
+      "supporting_detail": "Rain in Pittsburgh downgrades Dell/Harrison Jr. Stroud red hot, top-5 AFC, but pivot options named: Prescott, Darnold, Milton.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "01:09"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-047",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CIN",
+        "CLE"
+      ],
+      "players_mentioned": [
+        "Tee Higgins",
+        "Ja'Marr Chase",
+        "Chase Brown",
+        "Samaje Perine",
+        "Shedeur Sanders",
+        "Harold Fannin Jr."
+      ],
+      "signal_families": [
+        "weather",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage",
+        "venues_weather_refs"
+      ],
+      "summary": "Cleveland wind 20-25 mph rising into 4th quarter; downgrade deep shots",
+      "supporting_detail": "Higgins full practice Friday, Zach Taylor expects him to play, but LaQuan benches him with a replacement. Perine out-carried Brown 14-12 last week; Browns allow the most explosive run rate. Sanders superflex about 15 points, 7-10 runs, checkdowns to Fannin.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "00:47"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-048",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "JAX",
+        "CHI"
+      ],
+      "players_mentioned": [
+        "Caleb Williams",
+        "Trevor Lawrence",
+        "Josh Cameron"
+      ],
+      "signal_families": [
+        "weather",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage",
+        "venues_weather_refs"
+      ],
+      "summary": "Chicago heavy rain, wind 15-20; still start both QBs, Cameron a flex",
+      "supporting_detail": "Total 43.5. Lawrence downgraded (road rain lows 12-13 points). Cameron: 5 catches, 58 yards, 3 end-zone targets, 75 percent routes, 44 percent rostered.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "00:47"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-049",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CIN"
+      ],
+      "players_mentioned": [
+        "Chase Brown",
+        "Samaje Perine"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Brown RB22, Perine RB32 - both flex-able in the wind",
+      "supporting_detail": "Browns allow the 2nd-most explosive runs.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "01:23"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-050",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "MIN"
+      ],
+      "players_mentioned": [
+        "Aaron Jones",
+        "Jordan Mason"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Both MIN RBs eat vs Carolina worst run defense",
+      "supporting_detail": "Jones RB25 and PPR outlet; Mason a flex.",
+      "show_name": "FTN Fantasy",
+      "timestamp_utc": "01:23"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-051",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "WAS",
+        "TEN"
+      ],
+      "players_mentioned": [
+        "Antonio Williams",
+        "Stefan Diggs",
+        "Chig Okonkwo",
+        "Cam Ward",
+        "Jayden Daniels"
+      ],
+      "signal_families": [
+        "injury",
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "reasoning"
+      ],
+      "summary": "Williams out; Okonkwo No. 1 TE vs TEN; Ward must-start, Daniels top-5 option",
+      "supporting_detail": "Ward last 5 weeks: 17.5, 18.5, 15.5, 22.9, 30.1 points; 6.2 yards per carry. Washington has given up 6+ sacks in 4 straight games, helping Daniels.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": "00:01"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-052",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "SEA"
+      ],
+      "players_mentioned": [
+        "Jedarian Price",
+        "Zach Charbonnet",
+        "Kenneth Walker III",
+        "Emmanuel Wilson"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Price out for season; Charbonnet must-start RB1 about 20 touches",
+      "supporting_detail": "Walker RB40; Wilson a stash (3-4 carries last week).",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": "00:01"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-053",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "NYG"
+      ],
+      "players_mentioned": [
+        "Cam Skattebo",
+        "Tyrone Tracy",
+        "Devin Singletary"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Singletary RB18 but low-end RB2/flex vs SF",
+      "supporting_detail": "Skattebo out (calf); Tracy questionable.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": "00:01"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-054",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "ARI"
+      ],
+      "players_mentioned": [
+        "Tyler Algier",
+        "Bam Knight",
+        "Jeremiah Love"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Algier primary RB, must-start in this role",
+      "supporting_detail": "Last time in this role: 15 carries, 77 yards, 1 TD.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": "00:01"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-055",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DEN"
+      ],
+      "players_mentioned": [
+        "JK Dobbins",
+        "RJ Harvey",
+        "Jonah Coleman"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Hosts split Harvey vs Coleman",
+      "supporting_detail": "Dobbins released (suspended); Harvey returning RB36; Coleman the lead. One host starts Harvey over Coleman, the other sits Harvey.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": "00:01"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-056",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "LAC"
+      ],
+      "players_mentioned": [
+        "Omarion Hampton",
+        "Kamani Vidal",
+        "Keaton Mitchell"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Vidal out (knee) - get Hampton in",
+      "supporting_detail": "Mitchell returning from IR.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": "00:01"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-057",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "SF"
+      ],
+      "players_mentioned": [
+        "Deebo Samuel",
+        "Mike Evans",
+        "Brock Purdy",
+        "Mac Jones"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "This show: Purdy NOT traveling (baby), Mac Jones expected to start",
+      "supporting_detail": "Samuel out (shoulder); Evans questionable (Achilles). Mac Jones a top-10 QB option in this spot per one host if desperate. CONFLICT - see notes.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": "00:01"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-058",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "NYG"
+      ],
+      "players_mentioned": [
+        "Malik Nabers",
+        "Malachi Fields"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Fields must-start if Nabers out, flex even if he plays",
+      "supporting_detail": "Fields: 2.3 yards per route run, 15 percent target share, 6 catches for 140 yards last week. Nabers questionable (heel, DNP all week).",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": "00:01"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-059",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CIN",
+        "CLE"
+      ],
+      "players_mentioned": [
+        "Tee Higgins",
+        "Ja'Marr Chase"
+      ],
+      "signal_families": [
+        "weather"
+      ],
+      "engine_wire_targets": [
+        "venues_weather_refs"
+      ],
+      "summary": "Cleveland wind 20-25, rain, total about 40.5",
+      "supporting_detail": "Higgins must-start if he plays but a flex in the wind; Chase must-start.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": "00:18"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-060",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Chris Rodriguez",
+        "Josh Cameron",
+        "Malachi Fields",
+        "Carnell Tate",
+        "Stefan Diggs",
+        "Jalen Coker",
+        "Chig Okonkwo",
+        "Travis Etienne",
+        "Caleb Douglas"
+      ],
+      "signal_families": [
+        "analyst",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "reasoning",
+        "usage"
+      ],
+      "summary": "RotoWire start/sit board",
+      "supporting_detail": "Starts: Rodriguez, Cameron, Fields, Tate, Diggs, Coker, Okonkwo. Sits: Etienne, Douglas, Metcalf, Perine; Dell/Harrison Jr. conditional on the other playing.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": "01:30"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-061",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "PHI"
+      ],
+      "players_mentioned": [
+        "Saquon Barkley"
+      ],
+      "signal_families": [
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "reasoning"
+      ],
+      "summary": "Barkley ranked RB3 but hosts say do not start him there",
+      "supporting_detail": "Explicit get-him-out-of-there call despite the ranking slot.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": "01:30"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-062",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [],
+      "signal_families": [
+        "weather"
+      ],
+      "engine_wire_targets": [
+        "venues_weather_refs"
+      ],
+      "summary": "Three bad-weather games frame the slate",
+      "supporting_detail": "Jacksonville-Chicago, Cincinnati-Cleveland, Washington-Tennessee (Mike Johnson segment).",
+      "show_name": "Fantasy House Calls",
+      "timestamp_utc": "02:04"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-063",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Andy Dalton",
+        "Spencer Rattler",
+        "Joe Milton",
+        "Jared Goff"
+      ],
+      "signal_families": [
+        "dfs"
+      ],
+      "engine_wire_targets": [
+        "dfs_leverage"
+      ],
+      "summary": "Cheap-QB sims: Dalton fine chalk; expensive QBs are stay-aways except Goff",
+      "supporting_detail": "Dalton opens up salary; Rattler/Milton/Dalton are the cheap options in sims.",
+      "show_name": "Fantasy House Calls",
+      "timestamp_utc": "02:07"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-064",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DET",
+        "ATL"
+      ],
+      "players_mentioned": [
+        "Jahmyr Gibbs",
+        "Bijan Robinson",
+        "Bucky Irving",
+        "Christian McCaffrey",
+        "Josh Jacobs"
+      ],
+      "signal_families": [
+        "dfs"
+      ],
+      "engine_wire_targets": [
+        "dfs_leverage"
+      ],
+      "summary": "Sims want Gibbs AND Bijan AND Irving - forces cheap WRs",
+      "supporting_detail": "Gibbs underpriced on DraftKings. McCaffrey probably overlooked but warranted; Jacobs interesting in the same category.",
+      "show_name": "Fantasy House Calls",
+      "timestamp_utc": "02:14"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-065",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "NYG"
+      ],
+      "players_mentioned": [
+        "Malachi Fields",
+        "Malik Nabers"
+      ],
+      "signal_families": [
+        "dfs",
+        "market"
+      ],
+      "engine_wire_targets": [
+        "dfs_leverage",
+        "market_price_check"
+      ],
+      "summary": "Fields $4,100 at 40-50 percent rostered - fade unless TD",
+      "supporting_detail": "If Nabers out, Fields is a lock on value, but at that ownership you are better fading him unless he scores; he would need about 8 for 110 and a TD to separate. Still a play if Nabers plays.",
+      "show_name": "Fantasy House Calls",
+      "timestamp_utc": "02:12"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-066",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CAR",
+        "MIN"
+      ],
+      "players_mentioned": [
+        "Jalen Coker"
+      ],
+      "signal_families": [
+        "dfs",
+        "scheme"
+      ],
+      "engine_wire_targets": [
+        "dfs_leverage",
+        "matchup"
+      ],
+      "summary": "DFS pick of the week: Coker vs Minnesota blitz",
+      "supporting_detail": "Minnesota blitzes a lot and Bryce Young can hit Coker against it.",
+      "show_name": "Fantasy House Calls",
+      "timestamp_utc": "01:27"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-067",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "LAC",
+        "TB"
+      ],
+      "players_mentioned": [
+        "Justin Herbert",
+        "Omarion Hampton",
+        "Ladd McConkey",
+        "Emeka Egbuka",
+        "Bucky Irving",
+        "Sean Tucker"
+      ],
+      "signal_families": [
+        "role",
+        "market"
+      ],
+      "engine_wire_targets": [
+        "market_price_check",
+        "usage"
+      ],
+      "summary": "LAC-TB total jumped - play the core four",
+      "supporting_detail": "Play Hampton, McConkey, Egbuka, Irving; Tucker a desperation play.",
+      "show_name": "Fantasy House Calls",
+      "timestamp_utc": "01:04"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-068",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Bijan Robinson",
+        "Sam Darnold",
+        "Jaxon Smith-Njigba",
+        "Zay Flowers",
+        "Trey McBride",
+        "Chris Rodriguez",
+        "Bucky Irving"
+      ],
+      "signal_families": [
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "reasoning"
+      ],
+      "summary": "Dr. Roto stat predictions",
+      "supporting_detail": "Bijan 125 all-purpose yards and a TD; Darnold to JSN 100 yards and a TD; Flowers about 25 percent target share, first read on 31 percent of routes; McBride 95 yards and a TD; Rodriguez and Irving two TDs each (show special).",
+      "show_name": "Fantasy House Calls",
+      "timestamp_utc": "01:40"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-069",
+      "sport": "NFL",
+      "teams_mentioned": [],
+      "players_mentioned": [
+        "Sean Tucker"
+      ],
+      "signal_families": [
+        "market",
+        "dfs"
+      ],
+      "engine_wire_targets": [
+        "dfs_leverage",
+        "market_price_check"
+      ],
+      "summary": "Tucker two-TD longshot pricing discussed",
+      "supporting_detail": "Show cited plus 3000 for two TDs on DraftKings and a generational parlay framing ($100 pays $27,000) - treat as lottery pricing, not a core play.",
+      "show_name": "Fantasy House Calls",
+      "timestamp_utc": "01:28"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-070",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DEN"
+      ],
+      "players_mentioned": [
+        "Bo Nix",
+        "Jonah Coleman"
+      ],
+      "signal_families": [
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "reasoning"
+      ],
+      "summary": "Denver does not look like a Super Bowl team; Nix has regressed",
+      "supporting_detail": "Analyst takeaway segment.",
+      "show_name": "Fantasy House Calls",
+      "timestamp_utc": "53:18"
+    },
+    {
+      "signal_id": "ch87-2026-12-05-071",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "TB"
+      ],
+      "players_mentioned": [
+        "Todd Bowles",
+        "Bucky Irving"
+      ],
+      "signal_families": [
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "reasoning"
+      ],
+      "summary": "Tampa framed as Irving-dependent",
+      "supporting_detail": "Host: without Bucky Irving, Tampa is maybe the worst team in the league; Bowles seat-hot framing if Tampa loses this game.",
+      "show_name": "Fantasy House Calls",
+      "timestamp_utc": "54:00"
+    }
+  ],
+  "trainer_feed_staging": "pending_windows_trainer",
+  "notes": "All 6 Dec 5 episodes had accessible full transcripts (play-first, then Transcript, read to end); none audio-only. CONFLICT: Brock Purdy - Rosterwatch/Football Diehards/Fantistics say cleared and arrived in New Jersey; FTN/RotoWire/Fantasy House Calls say he did NOT travel (birth of 2nd child) and Mac Jones starts. Unresolved - check final inactives. DEDUPE: the Fantistics transcript presented the same Week 13 slate-breakdown segment as Rosterwatch; its signals are counted once, under Rosterwatch, and Fantistics signal_count is 0 for that reason. Show identity rule applied: episode 3 card artwork suggested Fantistics but the player identified it as FTN Fantasy. Auto-generated transcripts had garbled names; standard spellings used where identity was unambiguous. Fannin concussion status also conflicted in one caller segment (50/50) vs cleared on three shows."
+}
