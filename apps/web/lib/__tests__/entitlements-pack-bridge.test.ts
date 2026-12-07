@@ -100,8 +100,14 @@ describe("entitlements bridge for one-time package purchases", () => {
     expect(ent.canSeePremiumPicks).toBe(false);
   });
 
-  it("grants permanent ELITE and all-pack Whop access to founder (baxley.garrett@gmail.com) and dad (dbax66@icloud.com)", async () => {
-    for (const vipEmail of ["baxley.garrett@gmail.com", "dbax66@icloud.com"]) {
+  it("grants permanent ELITE and all-pack Whop access to founding owner and family VIP emails", async () => {
+    for (const vipEmail of [
+      "baxley.garrett@gmail.com",
+      "dbax66@icloud.com",
+      "jd.baxley.66@gmail.com",
+      "garrett@beexly.com",
+      "hq@galaxysportsedge.com",
+    ]) {
       const ent = await getUserEntitlements("user_any", vipEmail);
       expect(ent.tier).toBe("ELITE");
       expect(ent.canSeePremiumPicks).toBe(true);

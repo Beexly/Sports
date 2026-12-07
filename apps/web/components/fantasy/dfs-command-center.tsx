@@ -739,7 +739,7 @@ export function DfsCommandCenter({
                   Unlock DFS Optimizer
                 </Link>
                 <Link
-                  href="/auth/signin"
+                  href="/auth/signin?callbackUrl=/fantasy/dfs"
                   className="inline-flex items-center rounded border border-signal/50 bg-signal/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-signal-soft hover:border-signal"
                 >
                   Member Sign In

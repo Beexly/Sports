@@ -56,20 +56,26 @@ export async function stampEmailVerifiedFromProfile(
 
 /**
  * Code-level owner allow-list (2026-09-12). Always-admin, independent of the
- * ADMIN_EMAILS env var — so the founder can reach /cockpit even when the env
+ * ADMIN_EMAILS env var -- so the founder can reach /cockpit even when the env
  * slot is empty (which it has been; see docs/ops/OPERATOR_TASKS.md ADMIN_EMAILS).
  *
  * ADMIN_EMAILS still works and is still applied; this list is OR'd with it.
  * Removing a person from BOTH this list AND ADMIN_EMAILS revokes admin.
  *
- * baxley.garrett@gmail.com  — primary owner. Full admin. The only email that
- *                             should ever flip gates/env flags (law 3).
- * dbax66@icloud.com         — secondary admin. Cockpit, founder picks, ops
- *                             surfaces. Do NOT flip gates or env flags.
+ * baxley.garrett@gmail.com  -- primary owner. Full admin. The only email that
+ *                              should ever flip gates/env flags (law 3).
+ * garrett@beexly.com        -- founder workspace owner alias.
+ * hq@galaxysportsedge.com   -- founder HQ alias.
+ * dbax66@icloud.com         -- secondary admin. Cockpit, founder picks, ops
+ *                              surfaces. Do NOT flip gates or env flags.
+ * jd.baxley.66@gmail.com    -- secondary owner Google account.
  */
 const CODE_OWNER_ALLOWLIST: readonly string[] = [
   "baxley.garrett@gmail.com",
+  "garrett@beexly.com",
+  "hq@galaxysportsedge.com",
   "dbax66@icloud.com",
+  "jd.baxley.66@gmail.com",
 ];
 
 /**
@@ -196,7 +202,12 @@ const config: NextAuthConfig = {
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.sub ?? "";
-        session.user.role = isAdminEmail(session.user.email)
+        const resolvedEmail =
+          session.user.email ?? (typeof token.email === "string" ? token.email : null);
+        if (resolvedEmail && !session.user.email) {
+          session.user.email = resolvedEmail;
+        }
+        session.user.role = isAdminEmail(resolvedEmail)
           ? "ADMIN"
           : ((token.role as UserRole | undefined) ?? "USER");
       }
