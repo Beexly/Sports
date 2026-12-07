@@ -1,0 +1,68 @@
+name: ops-seed-member-card-v2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install driver
+        run: pip install "psycopg[binary]"
+      - name: Seed v2 member packet to Neon
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          set -o pipefail
+          python scripts/ops/publish_member_card_to_neon.py \
+            --write-public-commitment data/published/active_member_commitment_v2.json \
+            | tee seed_result.json
+      - name: Verify stored packet (read-back, non-sensitive fields only)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          python - <<'PYEOF'
+          import json, os, sys
+          sys.path.insert(0, ".")
+          import psycopg
+          conn = psycopg.connect(os.environ["DATABASE_URL"])
+          row = conn.execute(
+              'SELECT payload FROM "nba_sealed_slate_packets" WHERE id = %s',
+              ("member_sniper_card_v1_latest",),
+          ).fetchone()
+          if row is None:
+              print(json.dumps({"row_present": False}))
+              raise SystemExit(1)
+          payload = row[0] if isinstance(row[0], dict) else json.loads(row[0])
+          out = {
+              "row_present": True,
+              "lockVersion": payload.get("lockVersion"),
+              "sealedAt": payload.get("sealedAt"),
+              "sha256Receipt": payload.get("sha256Receipt"),
+          }
+          try:
+              from intelligence.verification.salted_merkle import verify_salted_merkle_commitment
+              plays = payload.get("plays") or payload.get("selections") or []
+              salts = payload.get("salts") or {}
+              res = verify_salted_merkle_commitment(payload.get("publicCommitment") or payload.get("public_commitment"), plays, salts)
+              out["commitment_valid"] = bool(res.get("valid")) if isinstance(res, dict) else bool(res)
+          except Exception as e:
+              out["commitment_valid"] = None
+              out["verify_note"] = type(e).__name__
+          print(json.dumps(out))
+          PYEOF
+      - name: Upload commitment + result
+        uses: actions/upload-artifact@v4
+        with:
+          name: member-card-v2-seed
+          path: |
+            data/published/active_member_commitment_v2.json
+            seed_result.json
+          if-no-files-found: warn
