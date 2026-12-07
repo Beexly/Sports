@@ -1,12 +1,12 @@
 # STATE.md - Galaxy Sports Edge (GSE) Current Operational State
 
-Updated: 2026-12-07 UTC (Post-Overnight Waves 1-5 + Daytime Sprint Waves 6-10)
+Updated: 2026-12-07 UTC (Post-Overnight Waves 1-5 + Daytime Sprint Waves 6-10 + All 186 Skills Alignment & W1-W13 Film Room)
 
 ## 1. Repository & Visibility Status
 - **Primary Repo:** `Beexly/Sports` (`visibility: PUBLIC`, privacy & 5-cron GCP cutover foundation ready on `main`; operator cutover pending per `docs/ops/PRIVACY-AND-CRON-MIGRATION-CHECKLIST-2026-12-06.md`).
 - **Public Feed Repo:** `Beexly/gse-public-nfl-feed` (MIT, clean-room post-game tables only).
 - **Public Feature Flags:** Unchanged (`LIVE_BOARD`, `PUBLISH_LEDGER`, `PUBLIC_PICKS_ENABLED`, `PERFORMANCE_STATS` untouched by automation).
-- **Sacred Files:** Untouched (`data/nflverse/pbp_2026_w1_w10.parquet`, `data/nflverse/pbp_2026_w1_w11.parquet`, `brain/mind.jsonl`).
+- **Sacred Files:** Untouched (`data/nflverse/pbp_2026_w1_w10.parquet` clean; `data/nflverse/pbp_2026_w1_w11.parquet` and `brain/mind.jsonl` absent on Linux VM).
 
 ## 2. Verified Milestones on `main` (2026-12-07)
 - **Overnight Waves 1-5 (`overnight-2026-12-07`, pre-push base `38ed98ef2`):**
@@ -28,3 +28,8 @@ Updated: 2026-12-07 UTC (Post-Overnight Waves 1-5 + Daytime Sprint Waves 6-10)
 - **Wave 10 (Repo Privacy & 5-Cron GCP Migration Foundation):**
   - Salted Merkle v2 cross-language parity libraries (`apps/web/lib/packages/salted-merkle.ts` + `intelligence/verification/salted_merkle.py`), `scripts/ops/publish_member_card_to_neon.py`, and async Neon fail-closed loader `loadVerifiedMemberSniperCardAsync` in `apps/web/lib/packages/member-sniper-card-server.ts`.
   - 5-cron GCP `galaxysportsedge` (`us-central1`) Cloud Run + Cloud Scheduler migration IaC (`infra/gcp/cron-migration/jobs-manifest.json`, `deploy-5-cron-jobs.sh`) honoring `08:30-12:30 UTC` Neon sleep window.
+- **All-186-Skills Alignment & 2026 W1-W13 Film Room (`wave0-wave1-registry-sync` + `all-skills-w2-w9-alignment`):**
+  - Reconciled all **186 / 186** active skills (`175` indexed on-disk + `4` platform built-ins + `7` connected OAuth plugins) in `docs/engine/research/2026-12-07/ALL-186-SKILLS-ALIGNMENT-SCORECARD.json` and `.md` with `CONSTRAINTS.md` (`5386` brand assertions, `42` guardrails, zero weakened gates).
+  - Built 2026 W1-W13 Every-Snap Contextual Film Room (`scripts/ops/build_season_w1_w13_every_snap_film_room.py`, `data/engine/snap_film_room_2026_w1_w13_master.json`) covering **192 completed games / 33,866 snaps / 32 teams** (`213` hidden DPI fouls / `3,324` yds, `96` wiped explosives / `2,384` yds, `247` `<=5y` vulture TDs, `1,366` garbage Q4 plays, `87` short-field gift TDs, `309` kneels, `246` failed 4th downs) + W12-W13 DFS & Betting Failure Autopsy.
+  - Hardened money/analytics/security paths: `free-ingest-consensus.mjs` (`5` pass), dynamic `/llms.txt` (`+21.55u`), PostHog `cta_clicked` leaf tracking + restored `doctrine-board.tsx` `Link` import (`next build` exit `0`), removed pre-existing non-constant-time early return in `apps/web/lib/integrations/whop.ts` (`timingSafeEqual`, `14/14` Vitest), Semgrep (`0` findings across `221` rules), and formal **HARD PASS / DECLINE** on incremental inbound Snowflake expansion past the existing `$400` trial expiring `2026-12-26`.
+  - Pre-push `Beexly/agent-bus` receipt staged at `outbox/from-antigravity/ALL-186-SKILLS-AND-W1-W13-FILM-ROOM-RECEIPT-2026-12-07.md`; Step 6 post-Wave-9 gate closure commits/pushes `Beexly/Sports` `main`, backfills the pushed `Sports` commit SHA into the `agent-bus` receipt, pushes `Beexly/agent-bus` `main`, and verifies live endpoints.

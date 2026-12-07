@@ -25,7 +25,7 @@ import {
 } from "@/lib/writeups/coach-writeup-engine";
 import { PaywallRevealCard } from "@/components/packages/paywall-reveal-card";
 import { STAGE0_VERIFIED_DFS_CORE_POOL } from "@/lib/engine/engine-live-bridge";
-import { capturePostHogEvent } from "@/lib/telemetry/posthog-client";
+import { capturePostHogCtaClick, capturePostHogEvent } from "@/lib/telemetry/posthog-client";
 import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import { FREE_WAR_ROOM_WHOP_URL } from "@/lib/conversion/week12-primetime-config";
 import { NavAuthClient } from "@/components/ui/nav-auth-client";
@@ -377,6 +377,12 @@ export function RedlineWorld({
   const openPurchase = (pack?: PickPackageOffering) => {
     if (pack) {
       setSelectedSlug(pack.slug);
+      capturePostHogCtaClick({
+        surface: "redline_gate_card",
+        cta_id: "open_pack_drawer",
+        destination: "/packages",
+        variant: pack.slug,
+      });
       capturePostHogEvent("checkout_cta_clicked", {
         surface: "redline_gate_card",
         package_slug: pack.slug,
@@ -485,14 +491,20 @@ export function RedlineWorld({
                 <a
                   href="/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true"
                   className="plate-ghost"
-                  onClick={() =>
+                  onClick={() => {
+                    capturePostHogCtaClick({
+                      surface: "redline_plate_a",
+                      cta_id: "credit_back_sunday_39",
+                      destination: "/api/packages/checkout?packageSlug=sunday-full-slate-pack&creditBack=true",
+                      variant: "credit-back",
+                    });
                     capturePostHogEvent("checkout_cta_clicked", {
                       surface: "redline_plate_a",
                       package_slug: "sunday-full-slate-pack",
                       plan: "credit-back",
                       cta_label: "credit_back_sunday_39",
-                    })
-                  }
+                    });
+                  }}
                 >
                   Credit-Back Sunday · $39
                 </a>
@@ -515,14 +527,20 @@ export function RedlineWorld({
                     target="_blank"
                     rel="noopener noreferrer"
                     className="plate-ghost"
-                    onClick={() =>
+                    onClick={() => {
+                      capturePostHogCtaClick({
+                        surface: "redline_plate_a",
+                        cta_id: "start_free_war_room",
+                        destination: FREE_WAR_ROOM_WHOP_URL,
+                        variant: "free",
+                      });
                       capturePostHogEvent("free_war_room_clicked", {
                         surface: "redline_plate_a",
                         package_slug: "free-war-room",
                         plan: "free",
                         cta_label: "start_free_war_room",
-                      })
-                    }
+                      });
+                    }}
                   >
                     Start Free · $0 War Room
                   </a>
@@ -531,12 +549,18 @@ export function RedlineWorld({
               <Link
                 href="/packages"
                 className="plate-ghost"
-                onClick={() =>
+                onClick={() => {
+                  capturePostHogCtaClick({
+                    surface: "redline_plate_a",
+                    cta_id: "all_slate_packs",
+                    destination: "/packages",
+                    variant: "ghost",
+                  });
                   capturePostHogEvent("packages_funnel_clicked", {
                     surface: "redline_plate_a",
                     cta_label: "all_slate_packs",
-                  })
-                }
+                  });
+                }}
               >
                 All Slate Packs -&gt;
               </Link>
@@ -602,12 +626,18 @@ export function RedlineWorld({
                 <Link
                   href="/packages#sunday-full-slate-pack"
                   className="plate-ghost"
-                  onClick={() =>
+                  onClick={() => {
+                    capturePostHogCtaClick({
+                      surface: "redline_plate_c",
+                      cta_id: "full_pack_catalog",
+                      destination: "/packages#sunday-full-slate-pack",
+                      variant: "ghost",
+                    });
                     capturePostHogEvent("packages_funnel_clicked", {
                       surface: "redline_plate_c",
                       cta_label: "full_pack_catalog",
-                    })
-                  }
+                    });
+                  }}
                 >
                   Full Pack Catalog -&gt;
                 </Link>

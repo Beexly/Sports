@@ -124,3 +124,51 @@ describe("zero-waste PostHog crawler and replay guards", () => {
     expect(replayOff.session_recording).toEqual({ maskAllInputs: true });
   });
 });
+
+describe("canonical cta_clicked funnel event and strict PII allowlist", () => {
+  it("exposes POSTHOG_CTA_EVENT='cta_clicked' and restricts props strictly to surface/cta_id/destination/variant", async () => {
+    const cfg = await import("@/lib/analytics/posthog-config");
+    const client = await import("@/lib/telemetry/posthog-client");
+
+    expect(cfg.POSTHOG_CTA_EVENT).toBe("cta_clicked");
+    expect(cfg.POSTHOG_9_FUNNEL_EVENTS).toHaveLength(9);
+
+    const sanitized = cfg.sanitizePostHogCtaProps({
+      surface: "redline_plate_a",
+      cta_id: "credit_back_sunday_39",
+      destination: "/packages",
+      variant: "credit-back",
+      email: "leak@example.com",
+      userId: "usr_123",
+      user_id: "usr_123",
+      phone: "555-1234",
+      ip: "1.2.3.4",
+      name: "Garrett",
+      arbitrary_unapproved_key: "drop_me",
+      nested_obj: { bad: true },
+    });
+
+    expect(sanitized).toEqual({
+      surface: "redline_plate_a",
+      cta_id: "credit_back_sunday_39",
+      destination: "/packages",
+      variant: "credit-back",
+    });
+
+    const emitted = client.capturePostHogCtaClick({
+      surface: "doctrine_board",
+      cta_id: "open_live_ev",
+      destination: "/ev",
+      email: "strip@example.com",
+      userId: "usr_999",
+    });
+    expect(emitted).toEqual({
+      event: "cta_clicked",
+      properties: {
+        surface: "doctrine_board",
+        cta_id: "open_live_ev",
+        destination: "/ev",
+      },
+    });
+  });
+});

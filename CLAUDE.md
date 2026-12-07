@@ -1,6 +1,7 @@
 @AGENTS.md
 
 Read READ-FIRST.md before any claim.
+Read CONSTRAINTS.md before writing code. Do not weaken it to make a change pass.
 # Galaxy Sports Edge (GSE) — CLAUDE.md
 
 ## System Overview

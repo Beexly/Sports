@@ -14,11 +14,13 @@ import posthog from "posthog-js";
 import "posthog-js/dist/posthog-recorder";
 import "posthog-js/dist/exception-autocapture";
 import {
+  POSTHOG_CTA_EVENT,
   buildPostHogZeroWasteInitOptions,
   isAutomatedCrawlerOrHeadlessClient,
   isPostHogFunnelEvent,
   resolvePostHogHost,
   resolvePostHogToken,
+  sanitizePostHogCtaProps,
   sanitizePostHogFunnelProps,
   shouldInitPostHogClient,
   type PostHogFunnelEvent,
@@ -108,6 +110,18 @@ export function capturePostHogMoneyEvent(
   const cleanProps = sanitizePostHogFunnelProps(properties);
   capturePostHogEvent(event, cleanProps);
   return { event, properties: cleanProps };
+}
+
+/**
+ * Validated, zero-PII canonical CTA emitter (`cta_clicked`) restricted strictly to
+ * surface, cta_id, destination, and variant.
+ */
+export function capturePostHogCtaClick(
+  properties: Record<string, unknown> = {},
+): { event: typeof POSTHOG_CTA_EVENT; properties: Record<string, string | number | boolean> } {
+  const cleanProps = sanitizePostHogCtaProps(properties);
+  capturePostHogEvent(POSTHOG_CTA_EVENT, cleanProps);
+  return { event: POSTHOG_CTA_EVENT, properties: cleanProps };
 }
 
 /** Read a PostHog feature flag synchronously when initialized; fail-safe undefined otherwise. */

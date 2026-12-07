@@ -37,6 +37,7 @@ def default_skill_roots(workspace_root: Path) -> list[Path]:
         workspace_root / "skills",
         workspace_root / ".agents" / "skills",
         home / ".gemini" / "config" / "skills",
+        home / ".gemini" / "skills",
         home / ".agents" / "skills",
         home / ".hermes" / "skills",
     ]

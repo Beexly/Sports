@@ -1,9 +1,9 @@
 ---
 name: gse-continuous-omni-intelligence-trainer
-description: Execute the GSE Sovereign V21-V55 continuous multi-generation intelligence ingestion (9-year NFL Big Data Bowl 2019-2027 502-repo synthesis, 12 scholarly works, 60-day master sweep 14,437 records, 553 GitHub repos, 6,991 Foundry primitives, alphaXiv/arXiv papers, 20 nflverse tables, 67 NFL sources, 131 bayesRatings resources, 260 7-league metrics), real R nfl4th parity, BDB20-27 kinematics/Entmax15/cut-force kernels, 1,350-trial randomized adversarial harness, and zero-peek 20-Pillar Credal Polytope promotion loop (444 kernels, 78 MCP tools, 98 Mem0 rules, 10,330 equations). Use when adding datasets or equations, querying alphaXiv MCP, auditing bitemporal leaks, retraining multi-sport/game/prop/DFS models, or generating zero-bookmaker weekly NFL dossiers.
+description: Execute the GSE Sovereign V21-V59 continuous multi-generation intelligence ingestion (9-year NFL Big Data Bowl 2019-2027 502-repo synthesis, 12 scholarly works, 60-day master sweep 14,437 records, 553 GitHub repos, 6,991 Foundry primitives, alphaXiv/arXiv papers, 20 nflverse tables, 67 NFL sources, 131 bayesRatings resources, 260 7-league metrics), real R nfl4th parity, BDB20-27 kinematics/Entmax15/cut-force kernels, 1,350-trial randomized adversarial harness, and zero-peek 20-Pillar Credal Polytope promotion loop (540 kernels, 78 MCP tools, 122 Mem0 rules, 10,414 equations). Use when adding datasets or equations, querying alphaXiv MCP, auditing bitemporal leaks, retraining multi-sport/game/prop/DFS models, or generating zero-bookmaker weekly NFL dossiers.
 ---
 
-# GSE Continuous Omni-Intelligence Trainer (`V21 -> V55`)
+# GSE Continuous Omni-Intelligence Trainer (`V21 -> V59`)
 
 Distilled operational workflow for continuous multi-generation NFL & 7-league (`NFL, NBA, MLB, NHL, CFB, CBB, SOCCER`) game, player prop, kicker, streaming DST, Same-Game Parlay, and DraftKings 200-pt DFS retraining under strict zero-bookmaker Track-1 isolation (`0.0%` market contamination, `0.216715` champion OOS Brier with `0.001239` Murphy Reliability, `0.216385` Pillar-18 Asymmetric Circadian, `0.216468` Pillar-19 Dynamic-BT & `0.216616` Pillar-20 BDB-QB-Ordinal-Cadence shadow Briers across `2,913` games, `81.02%` `QRF-CQR` & `80.75%` `Barber` non-exchangeable coverage, `91.03%` Top-5% Credal win accuracy, `1,350/1,350` randomized stress trials), Track-2 `Goto-Conversion` closing-line benchmark (`0.210454` Brier, `MCS 90%` superior set `p = 0.9775`), `chmod 0600` air-gapped `https://api.alphaxiv.org/mcp/v1` (`2025-11-25`) quota/IP governance, and `13/13` institutional anti-pattern guards (`AP-01..AP-13`).
 
@@ -20,9 +20,9 @@ claude mcp add --transport http alphaxiv https://api.alphaxiv.org/mcp/v1 --heade
 Run bundled actions via `scripts/omni_trainer_cli.py` using `python3` and write structured JSON outputs directly to a file (`--output`) to preserve context budget:
 
 ```bash
-# 1. Verify Sovereign V55 readiness, 444 kernels, 78 MCP tools, 98 Mem0 rules, 10,330 equations & Neon sleep-window safety
+# 1. Verify Sovereign V59 readiness, 540 kernels, 78 MCP tools, 122 Mem0 rules, 10,414 equations & Neon sleep-window safety
 python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \
-  --action status --output /tmp/gse_v55_status.json
+  --action status --output /tmp/gse_v59_status.json
 
 # 2. Query V55 20-Pillar 9-Year BDB (2019-2027) + 502-Repo + 1,350-Trial Stress Master Scoreboard
 python3 .agents/skills/gse-continuous-omni-intelligence-trainer/scripts/omni_trainer_cli.py \

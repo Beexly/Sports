@@ -3,9 +3,11 @@
 import React from "react";
 import posthog from "posthog-js";
 import {
+  POSTHOG_CTA_EVENT,
   isAutomatedCrawlerOrHeadlessClient,
   resolvePostHogHost,
   resolvePostHogToken,
+  sanitizePostHogCtaProps,
   sanitizePostHogFunnelProps,
   shouldInitPostHogClient,
 } from "@/lib/analytics/posthog-config";
@@ -112,9 +114,8 @@ function sendCheckoutBeacon(
 
 /**
  * Non-blocking PostHog conversion CTA link.
- * Dispatches `checkout_cta_clicked` (or custom event) via `navigator.sendBeacon`
- * (with `fetch(..., { keepalive: true })` fallback) before browser navigation so
- * outbound Whop clicks never abort telemetry.
+ * Dispatches `checkout_cta_clicked` (or custom event) plus canonical `cta_clicked`
+ * via `navigator.sendBeacon` (with `fetch(..., { keepalive: true })` fallback).
  */
 export function TrackedCheckoutLink({
   eventName = "checkout_cta_clicked",
@@ -144,6 +145,15 @@ export function TrackedCheckoutLink({
           destination: rest.href ?? null,
         };
         sendCheckoutBeacon(eventName, props);
+        sendCheckoutBeacon(
+          POSTHOG_CTA_EVENT,
+          sanitizePostHogCtaProps({
+            surface,
+            cta_id: ctaLabel,
+            destination: rest.href ?? "",
+            variant: plan ?? packageSlug ?? "checkout",
+          }),
+        );
         if (
           eventName === "checkout_cta_clicked" &&
           typeof rest.href === "string" &&

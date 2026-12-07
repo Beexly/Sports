@@ -20,6 +20,7 @@ import type {
 import { MEMBERSHIP_PLANS } from "@/lib/packages/two-door-offers";
 import { isPackWindowOpen } from "@/lib/packages/current-slate-meta";
 import {
+  capturePostHogCtaClick,
   capturePostHogEvent,
   capturePostHogFunnelEvent,
   capturePostHogMoneyEvent,
@@ -53,6 +54,12 @@ function useWhopCheckout() {
       ...(typeof telemetryMeta.price === "number" ? { price: telemetryMeta.price } : {}),
       ...(typeof telemetryMeta.week === "number" ? { week: telemetryMeta.week } : {}),
       credit_back: payload.creditBack === true,
+    });
+    capturePostHogCtaClick({
+      surface: "packages_card",
+      cta_id: `checkout_${pkgSlug}`,
+      destination: "/api/packages/checkout",
+      variant: planId,
     });
     capturePostHogEvent("checkout_cta_clicked", {
       surface: "packages_card",

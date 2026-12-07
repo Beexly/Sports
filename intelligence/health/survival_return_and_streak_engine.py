@@ -731,8 +731,14 @@ def extract_2026_nfl_injury_return_spells(
     """
     mw = max(2, int(max_week))
     live_dir = repo_root / "data" / "nflverse" / "pbp" / "w11_w12_live"
-    inj_path = live_dir / "injuries_2026.parquet"
-    snap_path = live_dir / "snap_counts_2026.parquet"
+    inj_parquet = live_dir / "injuries_2026.parquet"
+    inj_csv = repo_root / "data" / "nflverse" / "injuries_2026.csv"
+    inj_path = inj_parquet if inj_parquet.is_file() else inj_csv
+    inj_reader = f"read_parquet('{inj_path.as_posix()}')" if inj_path.suffix == ".parquet" else f"read_csv_auto('{inj_path.as_posix()}')"
+
+    live_snap = live_dir / "snap_counts_2026.parquet"
+    fallback_snap = repo_root / "data" / "nflverse" / "snap_counts_2026.parquet"
+    snap_path = live_snap if live_snap.is_file() else fallback_snap
 
     con = duckdb.connect()
     inj_rows = con.execute(
@@ -741,7 +747,7 @@ def extract_2026_nfl_injury_return_spells(
                COALESCE(report_primary_injury, practice_primary_injury, '') AS primary_injury,
                COALESCE(report_status, '') AS report_status,
                COALESCE(practice_status, '') AS practice_status
-        FROM read_parquet('{inj_path.as_posix()}')
+        FROM {inj_reader}
         WHERE season = 2026 AND week <= {mw + 1}
         ORDER BY week, team, full_name
         """
@@ -930,7 +936,9 @@ def extract_team_win_streak_survival_spells(
     repo_root: Path = REPO_ROOT,
 ) -> Dict[str, Any]:
     """Extracts right-censored NFL win-streak survival spells from `games.parquet`."""
-    games_path = repo_root / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+    live_games_path = repo_root / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+    fallback_games_path = repo_root / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
+    games_path = live_games_path if live_games_path.is_file() else fallback_games_path
     con = duckdb.connect()
     rows = con.execute(
         f"""

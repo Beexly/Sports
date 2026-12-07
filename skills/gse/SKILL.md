@@ -39,5 +39,6 @@ No API key. Send a descriptive User-Agent. Read JSON. If a field is withheld, re
 | Contract | GET /api/proof/openapi.json |
 
 Detail and the pages that are human-readable only: references/public-surface.md
+Canonical repo skill copy: `.agents/skills/gse/SKILL.md`.
 
-Checked live 2026-10-02: /api/proof/ledger and /api/proof/receipts?limit=1 both returned HTTP 200. The ledger said publication is on and substantiated seasons are 0. That empty state is the product, not a failed fetch.
+Verified ledger baseline (`apps/web/lib/ledger/public-record.ts` / `/api/proof/ledger`): `38-13-1`, `+22.85u` weighted, `52/200` CLV gate (`winRate: null` until `200` settled CLV-backed plays). Empty or withheld fields are intentional gate state, never failed fetches.

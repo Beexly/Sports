@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TrackedCtaLink } from "@/components/analytics/tracked-cta-link";
 import { ACTIVE_PRE_KICKOFF_PROMO_CODE } from "@/lib/conversion/week12-primetime-config";
 
 /**
@@ -23,15 +23,33 @@ export function CalculatorUpgradeCta({ className = "mt-8" }: { readonly classNam
         at checkout, open the free public price-gap scanner, or review all plans.
       </p>
       <div className="mt-4 flex flex-wrap gap-2.5">
-        <Link href="/packages" className="btn btn-primary min-h-11">
+        <TrackedCtaLink
+          href="/packages"
+          surface="calculator_upgrade_cta"
+          ctaId="sunday_slate_packs"
+          variant="primary"
+          className="btn btn-primary min-h-11"
+        >
           Sunday Slate &amp; Packs ({ACTIVE_PRE_KICKOFF_PROMO_CODE})
-        </Link>
-        <Link href="/ev" className="btn btn-ghost min-h-11">
+        </TrackedCtaLink>
+        <TrackedCtaLink
+          href="/ev"
+          surface="calculator_upgrade_cta"
+          ctaId="free_live_ev_scanner"
+          variant="ghost"
+          className="btn btn-ghost min-h-11"
+        >
           Free Live /ev Scanner
-        </Link>
-        <Link href="/pricing" className="btn btn-ghost min-h-11">
+        </TrackedCtaLink>
+        <TrackedCtaLink
+          href="/pricing"
+          surface="calculator_upgrade_cta"
+          ctaId="pricing_free_war_room"
+          variant="ghost"
+          className="btn btn-ghost min-h-11"
+        >
           Pricing &amp; Free War Room
-        </Link>
+        </TrackedCtaLink>
       </div>
     </section>
   );

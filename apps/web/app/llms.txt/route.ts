@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import {
+  PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS,
   PUBLIC_RECORD_LINE,
   PUBLIC_RECORD_NORMALIZED_BANNER,
   PUBLIC_RECORD_POLICY,
@@ -32,7 +33,7 @@ export async function GET() {
 
 ## Verify our record yourself
 - [Live Multi-Sport +EV Scanner](${siteUrl}/ev): Real-time PrizePicks & Underdog edge board vs de-vigged sharp consensus.
-- [Official Verified NFL Record](${siteUrl}/record): Recomputed win-loss-push record, stake-normalized +25.82u flat 1u view, CLV trail, and settlement ledger.
+- [Official Verified NFL Record](${siteUrl}/record): Recomputed win-loss-push record, stake-normalized ${PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS} flat 1u view, CLV trail, and settlement ledger.
 - [NFL Sniper Picks & Watchlist](${siteUrl}/picks): Sealed Sniper plays and free pass discipline notes.
 - [Player Props & Pass Discipline](${siteUrl}/props): Active sealed player prop market view and pregame injury gates.
 - [Single-Slate Packages & Whop Checkout](${siteUrl}/packages): Stage-5 gated single-slate NFL packs and Door 1 Pro checkout status.

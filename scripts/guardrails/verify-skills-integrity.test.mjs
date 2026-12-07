@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -10,6 +11,15 @@ const REPO_ROOT = resolve(import.meta.dirname, "../..");
 test("live repo .claude/skills and .agents/skills pass skills integrity check", () => {
   const errs = validateRepoSkills(REPO_ROOT);
   assert.deepEqual(errs, []);
+});
+
+test("CLI entry point executes on current OS and prints OK summary", () => {
+  const out = execFileSync(
+    process.execPath,
+    [join(REPO_ROOT, "scripts/guardrails/verify-skills-integrity.mjs")],
+    { cwd: REPO_ROOT, encoding: "utf8" },
+  );
+  assert.match(out, /\[verify-skills-integrity\] OK/);
 });
 
 test("rejects missing disable-model-invocation, Beexly/Sports path corruption, and boilerplate", () => {
@@ -42,7 +52,7 @@ Run node Beexly/Sports/scripts/guardrails/trust-gate.mjs
   }
 });
 
-test("rejects obsolete absent-only free-path law and voided ledger citations", () => {
+test("rejects obsolete absent-only free-path law, stale 79-46-0, and voided ledger citations", () => {
   const tmp = mkdtempSync(join(tmpdir(), "gse-skills-doctrine-"));
   try {
     const cDir = join(tmp, ".claude", "skills", "coding-agent");
@@ -55,12 +65,13 @@ name: coding-agent
 description: Test coding agent.
 ---
 Free-path gate: free only if THE_ODDS_API_KEY is absent.
-Season banner: 62-23-1.
+Season banner: 62-23-1 and 79-46-0.
 `,
     );
     const errs = validateRepoSkills(tmp, { checkParity: false });
     assert.ok(errs.some((e) => e.includes("pre-2026-09-02")));
     assert.ok(errs.some((e) => e.includes("62-23-1")));
+    assert.ok(errs.some((e) => e.includes("79-46-0")));
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

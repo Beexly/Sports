@@ -13,7 +13,7 @@ Never write "every pick is sealed with a receipt before kickoff." Receipt creati
 
 ## Verification Checklist
 1. List every factual claim, count, unit figure, and product guarantee in the draft.
-2. **Official Ledger of Record:** Source only from `apps/web/lib/ledger/public-record.ts` / `/record` (`verifiedLedger` — currently `79-46-0`, `+81.47u` weighted / `+25.82u` 1u-normalized flat `-110`, `53/200` CLV gate). Never publish a win-rate `%` until `200` CLV-backed plays clear the gate (`PUBLIC_RECORD_POLICY`), and never cite voided Nov 5 or pre-Week-8 batches as standing records.
+2. **Official Ledger of Record:** Source only from `apps/web/lib/ledger/public-record.ts` / `/record` (`apps/web/lib/ledger/verified-ledger.json` - `38-13-1`, `+22.85u` weighted / `+21.55u` 1u-normalized flat `-110`, `52/200` CLV gate, `winRate: null` as of `2026-12-03`). Never publish a win-rate `%` until `200` CLV-backed plays clear the gate (`PUBLIC_RECORD_POLICY`), and never cite voided Nov 5 or superseded snapshots without `SUPERSEDED_RECORD_NOTE`.
 3. **Pricing Truth:** Resolve tier/pack amounts strictly from `apps/web/lib/pricing/pricing-phases.ts` and `apps/web/lib/packages/catalog.ts`.
 4. **Canonical URLs:** Resolve strictly from `apps/web/lib/seo/site-url.ts` (`https://www.galaxysportsedge.com`).
 5. Run guards sequentially (PowerShell-safe) and inspect exit codes:

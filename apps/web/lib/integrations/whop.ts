@@ -122,11 +122,6 @@ export function verifyWhopWebhookSignature(
     const computedHmac = createHmac("sha256", secret).update(rawBody).digest("hex");
     const cleanHeader = signatureHeader.trim().toLowerCase();
 
-    // Direct hex match
-    if (cleanHeader === computedHmac.toLowerCase()) {
-      return true;
-    }
-
     // Header may have t=... v1=... format (similar to Stripe/Svix)
     if (cleanHeader.includes("v1=") || cleanHeader.includes("s=")) {
       const parts = cleanHeader.split(",");

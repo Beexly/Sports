@@ -37,6 +37,15 @@ LEARNED_WEIGHTS_JSON = (
     REPO_ROOT / "data" / "calibration" / "wiring_order_v2_learned_weights_2026_11_29.json"
 )
 GAMES_PARQUET = REPO_ROOT / "data" / "nflverse" / "pbp" / "w11_w12_live" / "games.parquet"
+FALLBACK_GAMES_PARQUET = REPO_ROOT / "data" / "nflverse" / "schedules_games_through_2026_w10.parquet"
+
+
+def _resolve_games_parquet() -> Path:
+    if GAMES_PARQUET.is_file():
+        return GAMES_PARQUET
+    if FALLBACK_GAMES_PARQUET.is_file():
+        return FALLBACK_GAMES_PARQUET
+    return GAMES_PARQUET
 
 DOMAINS = (
     "on_field",          # EPA, trench, coverage, pace, NGS tracking
@@ -172,8 +181,9 @@ def _fit_inline_walk_forward_cv_weights() -> dict[str, Any]:
     if _INLINE_CV_CACHE is not None:
         return _INLINE_CV_CACHE
 
-    if not GAMES_PARQUET.is_file():
-        raise FileNotFoundError(f"Required nflverse games parquet missing: {GAMES_PARQUET}")
+    games_pq = _resolve_games_parquet()
+    if not games_pq.is_file():
+        raise FileNotFoundError(f"Required nflverse games parquet missing: {games_pq}")
 
     con = duckdb.connect()
     rows = con.execute(
@@ -188,7 +198,7 @@ def _fit_inline_walk_forward_cv_weights() -> dict[str, Any]:
                spread_line,
                home_moneyline,
                away_moneyline
-        FROM read_parquet('{GAMES_PARQUET.as_posix()}')
+        FROM read_parquet('{games_pq.as_posix()}')
         WHERE game_type = 'REG'
           AND home_score IS NOT NULL
           AND away_score IS NOT NULL

@@ -158,6 +158,16 @@ export const POSTHOG_9_FUNNEL_EVENTS = [
 
 export type PostHogFunnelEvent = (typeof POSTHOG_9_FUNNEL_EVENTS)[number];
 
+export const POSTHOG_CTA_EVENT = "cta_clicked" as const;
+export const POSTHOG_CTA_ALLOWED_PROP_KEYS = [
+  "surface",
+  "cta_id",
+  "destination",
+  "variant",
+] as const;
+
+const CTA_ALLOWED_SET = new Set<string>(POSTHOG_CTA_ALLOWED_PROP_KEYS);
+
 const FORBIDDEN_PII_PROP_KEYS = new Set([
   "email",
   "phone",
@@ -166,6 +176,8 @@ const FORBIDDEN_PII_PROP_KEYS = new Set([
   "name",
   "full_name",
   "address",
+  "userid",
+  "user_id",
 ]);
 
 export function isPostHogFunnelEvent(name: string): name is PostHogFunnelEvent {
@@ -180,6 +192,21 @@ export function sanitizePostHogFunnelProps(
     if (FORBIDDEN_PII_PROP_KEYS.has(k.trim().toLowerCase())) continue;
     if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
       clean[k] = v;
+    }
+  }
+  return clean;
+}
+
+export function sanitizePostHogCtaProps(
+  raw: Readonly<Record<string, unknown>> = {},
+): Record<string, string | number | boolean> {
+  const clean: Record<string, string | number | boolean> = {};
+  for (const [k, v] of Object.entries(raw)) {
+    const keyNorm = k.trim();
+    const keyLower = keyNorm.toLowerCase();
+    if (FORBIDDEN_PII_PROP_KEYS.has(keyLower) || !CTA_ALLOWED_SET.has(keyNorm)) continue;
+    if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
+      clean[keyNorm] = v;
     }
   }
   return clean;

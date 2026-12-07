@@ -191,4 +191,48 @@ describe("salted-merkle v2 cross-language parity & Neon member delivery", () => 
     expect(mockFindUnique).toHaveBeenCalledTimes(2);
     expect(duringSleep.unlocked).toBe(true);
   });
+
+  it("property invariant: randomized multi-leaf commitments are deterministic and detect any single-leaf line or selection tamper", () => {
+    for (let trial = 0; trial < 25; trial += 1) {
+      const leafCount = (trial % 7) + 1;
+      const plays: Record<string, unknown>[] = [];
+      const salts: Record<string, string> = {};
+      for (let i = 0; i < leafCount; i += 1) {
+        const pickId = `rnd_${trial}_${i}`;
+        salts[pickId] = `${String(trial).padStart(4, "0")}${String(i).padStart(4, "0")}`.repeat(4);
+        plays.push({
+          pickId,
+          gameId: `2026_13_G_${trial}_${i}`,
+          market: i % 2 === 0 ? "SPREAD" : "TOTAL",
+          selection: i % 2 === 0 ? "SEA -6.5" : "OVER 49.5",
+          line: 10.5 + trial + i * 0.5,
+          american_odds: -110,
+          grade: "A",
+          kickoff_utc: "2026-12-08T01:15Z",
+        });
+      }
+      const c1 = buildPublicSaltedCommitment({
+        plays,
+        salts,
+        frozenAtUtc: "2026-12-06T16:00:00Z",
+        slateKey: `prop_${trial}`,
+      });
+      const c2 = buildPublicSaltedCommitment({
+        plays,
+        salts,
+        frozenAtUtc: "2026-12-06T16:00:00Z",
+        slateKey: `prop_${trial}`,
+      });
+      expect(c1.merkle_root).toBe(c2.merkle_root);
+      expect(verifySaltedMerkleCommitment(c1, plays, salts).valid).toBe(true);
+
+      const targetIdx = trial % leafCount;
+      const tampered = plays.map((p, idx) =>
+        idx === targetIdx ? { ...p, line: Number(p["line"]) + 0.5 } : p,
+      );
+      const tamperedVerdict = verifySaltedMerkleCommitment(c1, tampered, salts);
+      expect(tamperedVerdict.valid).toBe(false);
+      expect(tamperedVerdict.reason).toContain("LEAF_HASH_MISMATCH");
+    }
+  });
 });

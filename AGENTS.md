@@ -1,6 +1,7 @@
 # AGENTS.md — Galaxy Sports Edge (GSE) Sovereign Operating Contract
 
 Auto-loaded by Gemini, Codex, Grok, and Claude Code (`@AGENTS.md` in `CLAUDE.md`).
+Read `CONSTRAINTS.md` before writing code. Do not weaken it to make a change pass.
 Full historical session logs (pre-2026-11-23) are archived in `docs/archive/AGENTS_HISTORY_2026_11.md`.
 
 ---

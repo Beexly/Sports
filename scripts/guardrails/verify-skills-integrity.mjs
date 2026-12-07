@@ -6,6 +6,7 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const CORE_17 = [
   "autonomy-kernel",
@@ -83,6 +84,7 @@ function scanBrokenPatterns(text, relLabel) {
     [/free only (?:if|when)\s+`?THE_ODDS_API_KEY`?\s+is\s+\*{0,2}absent/i, "obsolete pre-2026-09-02 free-only-when-absent rule"],
     [/Free only when key\s+\*{0,2}ABSENT/i, "obsolete pre-2026-09-02 free-only-when-absent rule"],
     [/(?<!\d)62-23-1(?!\d)/, "voided Nov 5 62-23-1 batch referenced in skill"],
+    [/(?<!\d)79-46-0(?!\d)/, "stale 79-46-0 ledger snapshot cited (use apps/web/lib/ledger/public-record.ts)"],
     [/Panel B:\s*16-5\b/i, "prohibited pre-Week-8 16-5 Panel B ledger mandate"],
     [/47-19-1\s*\(\+24\.92u\)\s*\|\s*Base\s*38-13-1/i, "superseded 47-19-1 / 38-13-1 cited as active standing ledger"],
     [/Synced non-recursive skill definition in domain/i, "empty 8-line placeholder stub"],
@@ -184,7 +186,7 @@ export function validateRepoSkills(repoRoot, options = {}) {
   return errors;
 }
 
-if (import.meta.url === `file:///${resolve(process.argv[1] || "").replace(/\\/g, "/")}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const repoRoot = resolve(import.meta.dirname, "../..");
   const errs = validateRepoSkills(repoRoot);
   if (errs.length > 0) {

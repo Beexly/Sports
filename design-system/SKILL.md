@@ -46,3 +46,4 @@ Ask the user what they want to build (slide, prototype, marketing surface, in-pr
 - ❌ Lime is **not** the primary brand color — plasma magenta is. Lime is a rare live-tick accent only.
 - ✅ Every accent must communicate intelligence state (confidence, risk, movement, depth) — never decoration.
 - ✅ Big architectural type. Tabular numerals on all data. Borders + glow over drop shadows.
+- Canonical CI verification (em-dash + brand safety lint): `.agents/skills/pickpilot-design/SKILL.md` (`npm run lint:brand`).

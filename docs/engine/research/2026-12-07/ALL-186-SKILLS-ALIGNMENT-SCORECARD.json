@@ -1,0 +1,1924 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-07T19:58:00Z",
+  "run_ids": [
+    "wave0-wave1-registry-sync",
+    "all-skills-w2-w9-alignment"
+  ],
+  "total_skills_accounted": 186,
+  "category_counts": {
+    "connected_oauth_plugin": 7,
+    "indexed_consolidated_wave0_1": 7,
+    "indexed_contracted_run1": 6,
+    "indexed_contracted_run2": 162,
+    "platform_builtin": 4
+  },
+  "status_counts": {
+    "AUDITED_ALIGNED": 24,
+    "AUDITED_ALIGNED_WITH_NOTE": 1,
+    "AUDITED_BIGQUERY_SQL_AND_LOCAL_PY_MISSING": 1,
+    "AUDITED_FALLBACK_VERIFIED": 1,
+    "AUDITED_NO_KEY_FOR_LIVE_LOOKUP": 1,
+    "AUDITED_READ_ONLY_VERIFIED": 7,
+    "AUDITED_STATIC_BUILD_BLOCKED_LIVE_TOKEN": 1,
+    "AUDITED_STRIPE_V16_STABLE": 1,
+    "BLOCKED_MISSING_CLAUDE_CLI": 1,
+    "BLOCKED_MISSING_EXA_CLI_AND_KEY": 1,
+    "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY": 13,
+    "BLOCKED_MISSING_GROK_CLI": 1,
+    "BLOCKED_MISSING_HIGGSFIELD_CLI": 8,
+    "BLOCKED_MISSING_PARALLEL_CLI_AND_KEY": 1,
+    "BLOCKED_MISSING_SCREENPIPE_API": 1,
+    "BLOCKED_NO_CHROME_DEVTOOLS_MCP": 1,
+    "CONSOLIDATED_APPLIED": 5,
+    "DEFERRED_INFRA_CONSOLIDATED_ON_NEON_GCP": 1,
+    "DEFERRED_NEXT14_REQUIRES_REACT19": 1,
+    "DEFERRED_NOT_METRONOME_USAGE_BILLING": 1,
+    "DEFERRED_NOT_STRIPE_CONNECT_PLATFORM": 2,
+    "DEFERRED_NO_EXTERNAL_MERCHANT_LOOKUP": 1,
+    "DEFERRED_NO_STRIPE_DASHBOARD_EXTENSION": 1,
+    "DEFERRED_ON_DEMAND_SCHOLARLY": 4,
+    "DEPLOY_VIA_GITHUB_VERCEL_HOOK": 2,
+    "ENV_NO_GPU": 1,
+    "EXECUTED_DIRECT_ON_MAIN": 1,
+    "EXECUTED_OFFLINE_PASS_LIVE_INFO": 1,
+    "EXECUTED_REMEDIATED_VERIFIED": 1,
+    "EXECUTED_VERIFIED_ALIGNED": 81,
+    "FEASIBILITY_AUDITED_DEFERRED": 1,
+    "HOLD_ZERO_OUTBOUND_PAYMENTS": 1,
+    "OUT_OF_GSE_STACK": 13,
+    "PASS_DECLINE_NO_NEW_INBOUND_SNOWFLAKE_EXPANSION": 1,
+    "PY_MISSING": 2,
+    "READY_FOR_WAVE9_LANDING": 1
+  },
+  "key_rulings": {
+    "snowflake_inbound_expansion": "HARD_PASS_DECLINE (existing $400 trial expiring 2026-12-26 stays unexpanded; consolidated on Neon + GCP BigQuery galaxysportsedge + Parquet/DuckDB + R2)",
+    "polymarket_gamma_clearance": "false (COMPLIANCE HOLD preserved)",
+    "sentry_traces_sample_rate": "0.15 production default preserved (observability-config.test.ts) with SENTRY_TRACES_SAMPLE_RATE=0.1 env override documented vs AGENTS.md 0.1 budget",
+    "whop_constant_time_fix": "Removed non-constant-time early === return in apps/web/lib/integrations/whop.ts; crypto.timingSafeEqual verified 14/14 Vitest",
+    "film_room_coverage": "192 completed games, 33,866 snaps, 32 teams (2026 W1-W13) + W12-W13 Failure Autopsy",
+    "landing_workflow": "Beexly/Sports and Beexly/agent-bus commits, origin/main pushes, agent-bus SHA backfill, and live Vercel HTTP verification execute in Step 6 immediately post-Wave-9 gate closure"
+  },
+  "skills": [
+    {
+      "skill_name": "skill-librarian",
+      "category": "indexed_contracted_run1",
+      "run_id": "wave0-wave1-registry-sync",
+      "wave_id": "wave-0",
+      "step_id": "w0-s01",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/wave0-wave1-registry-sync/evidence/w0_s01_index.log",
+      "summary": "Unify skill-librarian scripts (_common.py multiline plain YAML + cross-OS NTFS guard, index_skills.py ~/.gemini/skills root) and SKILL.md across all 4 roots; sync session-librarian to ~/.gemini/skills; index all roots with errors=0."
+    },
+    {
+      "skill_name": "writing-plans",
+      "category": "indexed_contracted_run1",
+      "run_id": "wave0-wave1-registry-sync",
+      "wave_id": "wave-0",
+      "step_id": "w0-s02",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": "docs/superpowers/plans/2026-12-07-all-186-skills-and-film-room.md",
+      "summary": "Restore phase106 probe timestamp cleanly and persist approved Wave 0-9 master plan artifact."
+    },
+    {
+      "skill_name": "writing-skills",
+      "category": "indexed_contracted_run1",
+      "run_id": "wave0-wave1-registry-sync",
+      "wave_id": "wave-1",
+      "step_id": "w1-s01",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/wave0-wave1-registry-sync/evidence/w1_s01_integrity.log",
+      "summary": "Fix POSIX CLI bug in scripts/guardrails/verify-skills-integrity.mjs using pathToFileURL, add stale 79-46-0 ledger regex, wire verify-skills-integrity into scripts/guardrails/run-all.mjs, expand verify-skills-integrity.test.mjs, delete 17 stale gse-* duplicates in ~/.gemini/skills, fix stale SKILL.md facts & YAML, and verify both verify-skills-integrity.mjs and index_skills.py pass with 0 errors."
+    },
+    {
+      "skill_name": "workflow-skill-creator",
+      "category": "indexed_contracted_run1",
+      "run_id": "wave0-wave1-registry-sync",
+      "wave_id": "wave-1",
+      "step_id": "w1-s02",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/wave0-wave1-registry-sync/evidence/w1_s02_dspy.log",
+      "summary": "Finish migrate-workflows archival of the 5 redundant active .md files in workflows/ (keeping .md.bak intact) and run DSPy/GEPA verification across .claude & .agents skill trees."
+    },
+    {
+      "skill_name": "constraint-driven-development",
+      "category": "indexed_contracted_run1",
+      "run_id": "wave0-wave1-registry-sync",
+      "wave_id": "wave-1",
+      "step_id": "w1-s03",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": "CONSTRAINTS.md",
+      "summary": "Create pure 7-bit ASCII CONSTRAINTS.md at Beexly/Sports root with measured quality bars and add CONSTRAINTS.md pointer line to AGENTS.md and CLAUDE.md."
+    },
+    {
+      "skill_name": "beex-agent-bus-operator",
+      "category": "indexed_contracted_run1",
+      "run_id": "wave0-wave1-registry-sync",
+      "wave_id": "wave-1",
+      "step_id": "w1-s04",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/wave0-wave1-registry-sync/evidence/w1_s04_env_bus.log",
+      "summary": "Verify Beexly/agent-bus bus/FREEZE absent, STATUS.md untouched, inspect bus/gse/inbox, and install free hypothesis + semgrep locally for later verification waves."
+    },
+    {
+      "skill_name": "coding-agent",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s01",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_vitest_money.log",
+      "summary": "Audit stripe.ts, stripe webhook route, model-router.ts, and verify Vitest money-path suites pass."
+    },
+    {
+      "skill_name": "clearance",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s02",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_guard_clearance.log",
+      "summary": "Run ingestion source clearance guardrail."
+    },
+    {
+      "skill_name": "clearance-registry",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s03",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_vitest_money.log",
+      "summary": "Confirm source-router clearance alignment matches source-rights-registry in w2_vitest_money.log."
+    },
+    {
+      "skill_name": "checkout-attempt",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s04",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_vitest_money.log",
+      "summary": "Verify durable CheckoutAttempt and Stripe Idempotency-Key patterns in stripe.ts and money Vitest log."
+    },
+    {
+      "skill_name": "stripe-webhook",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s05",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_vitest_money.log",
+      "summary": "Verify Stripe webhook route idempotency and signature verification in stripe/route.ts and w2_vitest_money.log."
+    },
+    {
+      "skill_name": "stripe-best-practices",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s06",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_audit_money_flags.log",
+      "summary": "Audit pricing-phases derivation and Stripe webhook secret/signature safeguards."
+    },
+    {
+      "skill_name": "claims-check",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s07",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_guard_claims.log",
+      "summary": "Verify commercial copy and performance claims guardrails pass."
+    },
+    {
+      "skill_name": "settlement-free-path",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s08",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_free_doctor.log",
+      "summary": "TDD fix early-slate NCAAB pending consensus fallback in scripts/free-ingest-smoke.mjs and pass unit tests + npm run free:doctor."
+    },
+    {
+      "skill_name": "inference-routing",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s09",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_agent_eval.log",
+      "summary": "Verify AI inference routing and telemetry contracts pass."
+    },
+    {
+      "skill_name": "max-leverage",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s10",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_orbit.log",
+      "summary": "Run max-leverage orbit unlock smoke check."
+    },
+    {
+      "skill_name": "autonomy-kernel",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s11",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_nova_dry.log",
+      "summary": "Run dry autonomy cycle without mutating live public flags."
+    },
+    {
+      "skill_name": "polymarket-hold",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s12",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_audit_money_flags.log",
+      "summary": "Confirm polymarket hold remains enforced (cleared: false, gamma cron disabled)."
+    },
+    {
+      "skill_name": "gse",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s13",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_public_proof.log",
+      "summary": "Verify live public proof endpoints (/api/proof/ledger, receipts, openapi.json, /llms.txt) return HTTP 200 without fake numbers."
+    },
+    {
+      "skill_name": "deploy-readiness",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s14",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_trust_gate.log",
+      "summary": "Run trust-gate verification across public and billing boundaries."
+    },
+    {
+      "skill_name": "surgical-patch",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s15",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": "scripts/free-ingest-smoke.test.mjs",
+      "summary": "Confirm narrow TDD patch on scripts/free-ingest-smoke.mjs preserves strict conflict failure."
+    },
+    {
+      "skill_name": "systematic-debugging",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-2",
+      "step_id": "w2-s16",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w2_free_doctor.log",
+      "summary": "Document root-cause analysis and fix verification for early-slate NCAAB pending consensus in w2_free_doctor.log."
+    },
+    {
+      "skill_name": "gse-continuous-omni-intelligence-trainer",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s01",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w3_omni_trainer.log",
+      "summary": "Execute 5 omni_trainer_cli.py representative actions (status, audit-sheaf, omega-v4-selftest, pareto-scoreboard, motif-falsifier-lab) to /tmp/gse_v59_*.json."
+    },
+    {
+      "skill_name": "gsi-jev-5stage-full-board",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s02",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w3_armed_and_pytest.log",
+      "summary": "Verify wired layers, armed workflows, and connected workflow tests pass."
+    },
+    {
+      "skill_name": "gse-connected-game-workflow",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s03",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": "docs/predictions/research/2026-12-07/SEASON-2026-W1-W13-EVERY-SNAP-CONTEXTUAL-FILM-ROOM.md",
+      "summary": "Build and execute W1-W13 every-game every-snap film room across all 192 completed 2026 NFL games with DAL/SEA MNF context."
+    },
+    {
+      "skill_name": "full-board-360-game-dossier-and-firewall-loop",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s04",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": "data/engine/snap_film_room_2026_w1_w13_master.json",
+      "summary": "Verify W11-W13 ingested snap parquet and full-season contextual master JSON remain strictly separate from sacred parquets."
+    },
+    {
+      "skill_name": "dk-200pt-dfs-contest-simulation-loop",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s05",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": "docs/predictions/research/2026-12-07/WEEK12-WEEK13-DFS-AND-BETTING-FAILURE-AUTOPSY.md",
+      "summary": "Cross-audit Week 12-13 DFS and betting failure modes using W1-W13 snap film room data."
+    },
+    {
+      "skill_name": "continuous-post-game-learning-and-pathwise-calibration-loop",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s06",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w3_calibration.log",
+      "summary": "Run offline calibration and model freeze guard."
+    },
+    {
+      "skill_name": "continuous-corpus-ingestion-and-wiring-loop",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s07",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": "brain/feeds/2026-12-07/snap_film_room_w1_w13_feed_2026_12_07.jsonl",
+      "summary": "Emit W1-W13 every-snap trainer feed JSONL cleanly in pure 7-bit ASCII."
+    },
+    {
+      "skill_name": "overnight-autonomous-projection-loop",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s08",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w3_wire_all_layers.log",
+      "summary": "Run wire-all-layers verification script without modifying sacred history."
+    },
+    {
+      "skill_name": "calibration-pipeline",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s09",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w3_film_room_pytest.log",
+      "summary": "Execute TDD test suite for W1-W13 every-snap film room classifier, schema completeness, and ASCII invariants."
+    },
+    {
+      "skill_name": "model-promotion-gate",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s10",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w3_ablation_ladder.log",
+      "summary": "Run frozen ablation ladder validation without modifying MODEL_VERSION."
+    },
+    {
+      "skill_name": "falsifier-run",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s11",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w3_falsifier.log",
+      "summary": "Run edge-lab falsifier Vitest suite."
+    },
+    {
+      "skill_name": "gsi-sheaf-integrity-crc",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-3",
+      "step_id": "w3-s12",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w3_sheaf_pytest.log",
+      "summary": "Run Beexly/Project-Tree/sheaf_integrity pytest suite."
+    },
+    {
+      "skill_name": "torch-geometric",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s01",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_pyg_gnn.log",
+      "summary": "Run PyG heterogeneous matchup redistribution GNN test suite."
+    },
+    {
+      "skill_name": "polars",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s02",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_sci_imports.log",
+      "summary": "Verify polars, pymoo, sympy, shap, scikit-learn, scikit-survival, networkx, statsmodels import and smoke-run cleanly."
+    },
+    {
+      "skill_name": "pymoo",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s03",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_sci_imports.log",
+      "summary": "Verified pymoo multi-objective optimizer import and availability in w4_sci_imports.log."
+    },
+    {
+      "skill_name": "sympy",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s04",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_units_math.log",
+      "summary": "Verified sympy symbolic math verification and calibration equation sanity in w4_units_math.log."
+    },
+    {
+      "skill_name": "shap",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s05",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_sci_imports.log",
+      "summary": "Verified shap explainability library availability in w4_sci_imports.log."
+    },
+    {
+      "skill_name": "scikit-learn",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s06",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_sci_imports.log",
+      "summary": "Verified scikit-learn availability in w4_sci_imports.log."
+    },
+    {
+      "skill_name": "scikit-survival",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s07",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_sci_imports.log",
+      "summary": "Verified scikit-survival availability in w4_sci_imports.log."
+    },
+    {
+      "skill_name": "networkx",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s08",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_sci_imports.log",
+      "summary": "Verified networkx graph availability in w4_sci_imports.log."
+    },
+    {
+      "skill_name": "statsmodels",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s09",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_sci_imports.log",
+      "summary": "Verified statsmodels availability in w4_sci_imports.log."
+    },
+    {
+      "skill_name": "statistical-analysis",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s10",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_stats_vitest.log",
+      "summary": "Run Wilson CI and weather calibration EMOS Vitest tests."
+    },
+    {
+      "skill_name": "statistical-power",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s11",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_units_math.log",
+      "summary": "Audit statistical power and sample-size bounds (Wilson 95% CI + 52/200 CLV gate) in w4_units_math.log."
+    },
+    {
+      "skill_name": "uncertainty-and-units",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s12",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_units_math.log",
+      "summary": "Audit game-weather.ts unit conversions and kicker air density hazard physics tests."
+    },
+    {
+      "skill_name": "property-based-testing",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s13",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_property_tests.log",
+      "summary": "Run new Hypothesis property tests (salted_merkle determinism/tamper + _wilson_ci_95 bounds) and extended TypeScript salted-merkle properties."
+    },
+    {
+      "skill_name": "pymc",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s14",
+      "alignment_status": "PY_MISSING",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_dispositions.log",
+      "summary": "deferred; GSE uses PyTorch/SciPy/numpy hierarchical shrinkage & Bayesian conjugate filters"
+    },
+    {
+      "skill_name": "simpy",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s15",
+      "alignment_status": "PY_MISSING",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_dispositions.log",
+      "summary": "deferred; GSE uses vectorized NumPy/Sinkhorn discrete snap trajectories rather than DES queues"
+    },
+    {
+      "skill_name": "timesfm-forecasting",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s16",
+      "alignment_status": "AUDITED_BIGQUERY_SQL_AND_LOCAL_PY_MISSING",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_dispositions.log",
+      "summary": "audited `AI.FORECAST` univariate `TimesFM 2.5` + multivariate `TimesFM 3.0` SQL builders & license constraints in `intelligence/warehouse/bigquery_gse_optimization_and_aiml.py`; local `timesfm` pip `PY_MISSING`"
+    },
+    {
+      "skill_name": "optimize-for-gpu",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s17",
+      "alignment_status": "ENV_NO_GPU",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_dispositions.log",
+      "summary": "CPU-only Linux VM; vectorized NumPy/Polars/DuckDB verified fast <5s"
+    },
+    {
+      "skill_name": "migrate-to-rust",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-4",
+      "step_id": "w4-s18",
+      "alignment_status": "FEASIBILITY_AUDITED_DEFERRED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w4_dispositions.log",
+      "summary": "`rustc 1.100.0` installed; audited Python/TS hot loops -- vectorized NumPy/Polars/Node native paths already satisfy latency budgets without FFI maintenance risk"
+    },
+    {
+      "skill_name": "pickpilot-design",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-5",
+      "step_id": "w5-s01",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w5_posthog_brand.log",
+      "summary": "Wire canonical PostHog cta_clicked funnel event (strict non-PII allowlist, zero breakage to POSTHOG_9_FUNNEL_EVENTS length=9) and run PostHog + brand safety + mobile lint suites."
+    },
+    {
+      "skill_name": "web-design-guidelines",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-5",
+      "step_id": "w5-s02",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": "apps/web/lib/analytics/posthog-config.ts",
+      "summary": "Verify CTA component wiring across redline-world.tsx, two-door-checkout.tsx, doctrine-board.tsx, calculator-upgrade-cta.tsx."
+    },
+    {
+      "skill_name": "writing-guidelines",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-5",
+      "step_id": "w5-s03",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w5_posthog_brand.log",
+      "summary": "Verify zero tout/banned-hype/non-ASCII copy in UI components and mobile lint rules."
+    },
+    {
+      "skill_name": "performance-optimization",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-5",
+      "step_id": "w5-s04",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w5_next_build.log",
+      "summary": "Build apps/web production bundle cleanly and capture Next.js route/bundle metrics in w5_next_build.log."
+    },
+    {
+      "skill_name": "vercel-react-best-practices",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-5",
+      "step_id": "w5-s05",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w5_next_build.log",
+      "summary": "Audit Next.js App Router client/server boundaries and bundle sizes in w5_next_build.log and w5_dispositions.log."
+    },
+    {
+      "skill_name": "vercel-composition-patterns",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-5",
+      "step_id": "w5-s06",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w5_dispositions.log",
+      "summary": "See w5_dispositions.log"
+    },
+    {
+      "skill_name": "vercel-react-native-skills",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-5",
+      "step_id": "w5-s07",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w5_posthog_brand.log",
+      "summary": "Verify Expo mobile lint rules (apps/mobile/scripts/lint-rules.js) and React Native skill alignment."
+    },
+    {
+      "skill_name": "vercel-optimize",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-5",
+      "step_id": "w5-s08",
+      "alignment_status": "AUDITED_STATIC_BUILD_BLOCKED_LIVE_TOKEN",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w5_dispositions.log",
+      "summary": "See w5_dispositions.log"
+    },
+    {
+      "skill_name": "vercel-react-view-transitions",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-5",
+      "step_id": "w5-s09",
+      "alignment_status": "DEFERRED_NEXT14_REQUIRES_REACT19",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w5_dispositions.log",
+      "summary": "See w5_dispositions.log"
+    },
+    {
+      "skill_name": "supply-chain-risk-auditor",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-6",
+      "step_id": "w6-s01",
+      "alignment_status": "EXECUTED_OFFLINE_PASS_LIVE_INFO",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w6_supply_chain.log",
+      "summary": "npm guard:dependency-audit (0 prod unwaived), 38/38 unit tests, osv-polyglot-audit --offline-manifest-check (950 deps OK); live OSV telemetry captured 72 unwaived findings; missing bundled scripts/collect.py."
+    },
+    {
+      "skill_name": "semgrep",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-6",
+      "step_id": "w6-s02",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w6_semgrep.log",
+      "summary": "Semgrep 1.188.0 p/javascript, p/typescript, p/python across 25 security targets -> 0 findings, 0 errors."
+    },
+    {
+      "skill_name": "security-and-hardening",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-6",
+      "step_id": "w6-s03",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w6_security_guards.log",
+      "summary": "secret-scan (81,397 files), openapi-security-scan (3 files), client-ip-boundary (5,212 files) -> 0 errors."
+    },
+    {
+      "skill_name": "sharp-edges",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-6",
+      "step_id": "w6-s04",
+      "alignment_status": "EXECUTED_REMEDIATED_VERIFIED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w6_security_audit.log",
+      "summary": "Fixed whop.ts:125-128 non-constant-time early return -> crypto.timingSafeEqual (14/14 Vitest); verified salted-merkle ASCII domain prefixes & Stripe constructEvent."
+    },
+    {
+      "skill_name": "sign-in-with-google-web",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-6",
+      "step_id": "w6-s05",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w6_security_audit.log",
+      "summary": "apps/web/lib/auth.ts fail-closed OAuth secrets, open-redirect check, verified email claim & 24h JWT bounds."
+    },
+    {
+      "skill_name": "observability-and-instrumentation",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-6",
+      "step_id": "w6-s06",
+      "alignment_status": "AUDITED_ALIGNED_WITH_NOTE",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w6_security_audit.log",
+      "summary": "Sentry sample-rate 0.15 prod default preserved per observability-config.test.ts (SENTRY_TRACES_SAMPLE_RATE=0.1 env override documented)."
+    },
+    {
+      "skill_name": "ci-cd-and-automation",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-6",
+      "step_id": "w6-s07",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w6_ci_audit.log",
+      "summary": "21/21 GH workflows have concurrency groups; 5 active crons avoid 08:30-12:30 UTC; 10 top-level vs 11 job/repo-default permissions documented."
+    },
+    {
+      "skill_name": "open-code-review-delegate",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-6",
+      "step_id": "w6-s08",
+      "alignment_status": "AUDITED_FALLBACK_VERIFIED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w6_ci_audit.log",
+      "summary": "Standalone ocr CLI absent (BLOCKED_MISSING_OCR_CLI); deterministic v47 pure-Python git-diff + Cedar 8-policy + SymPy proofs verified."
+    },
+    {
+      "skill_name": "differential-review",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-6",
+      "step_id": "w6-s09",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w6_security_audit.log",
+      "summary": "Differential review across all modified/deleted/untracked Sports + agent-bus paths; PHASE106 clean; sacred parquet clean."
+    },
+    {
+      "skill_name": "spec-to-code-compliance",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-6",
+      "step_id": "w6-s10",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w6_ci_audit.log",
+      "summary": "CONSTRAINTS.md (5386 assertions, 42 guards), sacred files, feature flags, polymarket-gamma hold verified."
+    },
+    {
+      "skill_name": "neon",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s01",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_cloud_audit.log",
+      "summary": "Audit Neon sleep-window guardrails and database hygiene rules without triggering sleep-window wakeups."
+    },
+    {
+      "skill_name": "neon-postgres",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s02",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_neon_sleep.log",
+      "summary": "Verify Neon sleep-window unit checks and Postgres connection hygiene in w7_neon_sleep.log."
+    },
+    {
+      "skill_name": "cloud-run-basics",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s03",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_gcp_dryrun.log",
+      "summary": "Validate GCP 5-cron migration manifest and deploy-5-cron-jobs.sh --dry-run safely."
+    },
+    {
+      "skill_name": "gcloud",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s04",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_gcp_dryrun.log",
+      "summary": "Verify gcloud zero-mutation policy and dry-run compliance in w7_gcp_dryrun.log."
+    },
+    {
+      "skill_name": "bigquery-optimization",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s05",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_bigquery_pytest.log",
+      "summary": "Run static unit tests for BigQuery optimization and TimesFM SQL pipeline."
+    },
+    {
+      "skill_name": "bigquery-ai-ml",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s06",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_bigquery_pytest.log",
+      "summary": "Verify BigQuery AI/ML and TimesFM static schema compliance in w7_bigquery_pytest.log."
+    },
+    {
+      "skill_name": "bigquery-bigframes",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s07",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_cloud_audit.log",
+      "summary": "Audit BigFrames script references and record static audit notes in w7_cloud_audit.log."
+    },
+    {
+      "skill_name": "bigquery-udfs",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s08",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_cloud_audit.log",
+      "summary": "Audit BigQuery UDF references and record static audit notes in w7_cloud_audit.log."
+    },
+    {
+      "skill_name": "google-cloud-waf-cost-optimization",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s09",
+      "alignment_status": "PASS_DECLINE_NO_NEW_INBOUND_SNOWFLAKE_EXPANSION",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_cloud_audit.log",
+      "summary": "Existing $400 trial expiring 2026-12-26 inspected; hard pass/decline on incremental expansion; consolidated on Neon + BigQuery galaxysportsedge + Parquet/DuckDB + R2."
+    },
+    {
+      "skill_name": "google-cloud-waf-performance-optimization",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s10",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_cloud_audit.log",
+      "summary": "Document GCP performance WAF notes (Cloud Run Jobs + DuckDB/Polars local compute) in w7_cloud_audit.log."
+    },
+    {
+      "skill_name": "google-analytics-data-api-basics",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s11",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_cloud_audit.log",
+      "summary": "Verify telemetry consolidation on PostHog (project 516325) + Sentry vs GA4 status in w7_cloud_audit.log."
+    },
+    {
+      "skill_name": "finding-google-skills",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s12",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_cloud_audit.log",
+      "summary": "Verify Google skills catalog mapping across GCP/BigQuery/Cloud Run in w7_cloud_audit.log."
+    },
+    {
+      "skill_name": "retrieving-developer-knowledge",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s13",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_cloud_audit.log",
+      "summary": "Verify static GKE/Assured Workloads artifact validator check via python in w7_cloud_audit.log."
+    },
+    {
+      "skill_name": "agent-platform-architecture",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s14",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "GSE runs Next.js/Vercel + Neon + Cloud Run Jobs (`galaxysportsedge`), not Vertex AI Agent Platform Host/Spoke topologies."
+    },
+    {
+      "skill_name": "agent-platform-eval-flywheel",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s15",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "GSE evaluates prompts/agents via local `npm run eval:prompts` (`promptfoo`), `dspy:gse`, and `scripts/eval-contracts.mjs` (`w2_agent_eval.log` 53/53), not Vertex Eval Flywheel."
+    },
+    {
+      "skill_name": "agent-platform-inference",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s16",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "GSE model routing uses `apps/web/lib/claude-api/model-router.ts` (cost-capped primary/free/local endpoints), not Vertex OpenMaaS DSQ endpoints."
+    },
+    {
+      "skill_name": "agent-platform-model-registry",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s17",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "GSE calibration models are versioned in git (`MODEL_VERSION=v5.3.1`, `guard:model-freeze`), not Vertex Model Registry."
+    },
+    {
+      "skill_name": "agent-platform-skill-registry",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s18",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "GSE skills are indexed locally in `.skill-librarian/skills-index.json` (175 skills), not Enterprise Gemini Skill Registry."
+    },
+    {
+      "skill_name": "agent-platform-tuning",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s19",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "No fine-tuning jobs on Vertex Agent Platform; GSE uses walk-forward HMNN + isotonic/ACI statistical calibration (`w3_ablation_ladder.log`)."
+    },
+    {
+      "skill_name": "cloud-sql-basics",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s20",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "GSE OLTP database is Neon PostgreSQL (`summer-brook-99380762`), not Cloud SQL."
+    },
+    {
+      "skill_name": "gemini-api",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s21",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "No Vertex AI enterprise Gemini SDK calls enabled in active GSE pipeline (`GOOGLE_APPLICATION_CREDENTIALS=UNSET`, cost cap `$0`)."
+    },
+    {
+      "skill_name": "gemini-interactions-api",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s22",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "Not used by active GSE web/worker surfaces."
+    },
+    {
+      "skill_name": "gke-inference",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s23",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "GKE IaC manifests in repo are validated statically via `validate_infrastructure_artifacts()` (see `w7_cloud_audit.log`, `all_passed: true`, `# example-template-do-not-deploy`), with zero live GPU/GKE clusters provisioned."
+    },
+    {
+      "skill_name": "google-cloud-recipe-auth",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s24",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "Zero live GCP IAM changes executed (`gcloud auth list` empty; `deploy-5-cron-jobs.sh --dry-run` verified cleanly without mutating IAM)."
+    },
+    {
+      "skill_name": "google-cloud-recipe-onboarding",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s25",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "GCP project `galaxysportsedge` already exists per `AGENTS.md`; zero onboarding mutations run on unauthenticated VM."
+    },
+    {
+      "skill_name": "google-cloud-storage-fuse",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s26",
+      "alignment_status": "OUT_OF_GSE_STACK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "Bulk datasets stay in local git/Parquet and Cloudflare R2 (`workers/data-refresh`), not GCS FUSE POSIX mounts."
+    },
+    {
+      "skill_name": "deploy-to-vercel",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s27",
+      "alignment_status": "DEPLOY_VIA_GITHUB_VERCEL_HOOK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "Deployments trigger automatically on GitHub `origin/main` push; live HTTP verification executes in Wave 9 post-push."
+    },
+    {
+      "skill_name": "vercel-cli-with-tokens",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-7",
+      "step_id": "w7-s28",
+      "alignment_status": "DEPLOY_VIA_GITHUB_VERCEL_HOOK",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w7_dispositions.log",
+      "summary": "vercel` CLI absent and `VERCEL_TOKEN=UNSET`; deployments use the GitHub -> Vercel production integration rather than manual CLI token pushes."
+    },
+    {
+      "skill_name": "gradio",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s01",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_oauth_and_gradio.log",
+      "summary": "gradio/blocks.py, chat_interface.py present on clean HEAD 265680d; a3d3673 is HEAD~2"
+    },
+    {
+      "skill_name": "autoskill",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s02",
+      "alignment_status": "BLOCKED_MISSING_SCREENPIPE_API",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`http://localhost:3030/health` unreachable on Linux VM"
+    },
+    {
+      "skill_name": "browser-testing-with-devtools",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s03",
+      "alignment_status": "BLOCKED_NO_CHROME_DEVTOOLS_MCP",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "Chrome DevTools MCP not active; production HTTP verification executed in Wave 9"
+    },
+    {
+      "skill_name": "claude-delegate",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s04",
+      "alignment_status": "BLOCKED_MISSING_CLAUDE_CLI",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`which claude` missing; direct multi-agent orchestration used instead"
+    },
+    {
+      "skill_name": "connect-recommend",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s05",
+      "alignment_status": "DEFERRED_NOT_STRIPE_CONNECT_PLATFORM",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "GSE runs direct Stripe Checkout / Whop subscriptions, not Connect multi-party marketplace routing"
+    },
+    {
+      "skill_name": "connect-required-verification-information",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s06",
+      "alignment_status": "DEFERRED_NOT_STRIPE_CONNECT_PLATFORM",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "no connected accounts onboarded"
+    },
+    {
+      "skill_name": "dispatching-parallel-agents",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s07",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Executed non-overlapping blind Refuter subagents cleanly in parallel across independent waves while keeping dependent mutations strictly sequential."
+    },
+    {
+      "skill_name": "exa-search",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s08",
+      "alignment_status": "BLOCKED_MISSING_EXA_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`which exa` missing, `EXA_API_KEY=UNSET`"
+    },
+    {
+      "skill_name": "executing-plans",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s09",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Executed plan waves `2..8` under checkpoint reviews (`waves 2..5` closed and gated prior to `19:23:25Z` relock with `w5_posthog_brand.log`/`w5_next_build.log` overlapping pre-relock execution; `waves 6..8` executed/remediated post-relock under strict blind refuter verification)."
+    },
+    {
+      "skill_name": "finishing-a-development-branch",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s10",
+      "alignment_status": "READY_FOR_WAVE9_LANDING",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Working tree verified across Beexly/Sports and Beexly/agent-bus; clean commit, origin/main push, and live URL verification execute post-Wave-9 gate closure in Step 6."
+    },
+    {
+      "skill_name": "firecrawl",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s11",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`which firecrawl` missing, `FIRECRAWL_API_KEY=UNSET`"
+    },
+    {
+      "skill_name": "firecrawl-agent",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s12",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "firecrawl-alexandria",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s13",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "firecrawl-crawl",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s14",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "firecrawl-developer-index",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s15",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "firecrawl-download",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s16",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "firecrawl-interact",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s17",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "firecrawl-map",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s18",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "firecrawl-monitor",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s19",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "firecrawl-parse",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s20",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "firecrawl-research-index",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s21",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "firecrawl-scrape",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s22",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "firecrawl-search",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s23",
+      "alignment_status": "BLOCKED_MISSING_FIRECRAWL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`firecrawl` CLI absent"
+    },
+    {
+      "skill_name": "frontend-unit-testing",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s24",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_oauth_and_gradio.log",
+      "summary": "js/spa/test Playwright specs present on clean HEAD 265680d; 0 unrequested PRs"
+    },
+    {
+      "skill_name": "gradio-themes",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s25",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_oauth_and_gradio.log",
+      "summary": "gradio/themes present on clean HEAD 265680d; 0 unrequested PRs"
+    },
+    {
+      "skill_name": "grok-delegate",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s26",
+      "alignment_status": "BLOCKED_MISSING_GROK_CLI",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`which grok` missing"
+    },
+    {
+      "skill_name": "hf-gradio",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s27",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_oauth_and_gradio.log",
+      "summary": "HF Spaces API prediction adapter noted; no outbound Spaces calls needed for GSE"
+    },
+    {
+      "skill_name": "higgsfield-brandkit",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s28",
+      "alignment_status": "BLOCKED_MISSING_HIGGSFIELD_CLI",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`which higgsfield` missing"
+    },
+    {
+      "skill_name": "higgsfield-generate",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s29",
+      "alignment_status": "BLOCKED_MISSING_HIGGSFIELD_CLI",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`higgsfield` CLI absent"
+    },
+    {
+      "skill_name": "higgsfield-marketplace-cards",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s30",
+      "alignment_status": "BLOCKED_MISSING_HIGGSFIELD_CLI",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`higgsfield` CLI absent"
+    },
+    {
+      "skill_name": "higgsfield-product-photoshoot",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s31",
+      "alignment_status": "BLOCKED_MISSING_HIGGSFIELD_CLI",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`higgsfield` CLI absent"
+    },
+    {
+      "skill_name": "higgsfield-soul-id",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s32",
+      "alignment_status": "BLOCKED_MISSING_HIGGSFIELD_CLI",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`higgsfield` CLI absent"
+    },
+    {
+      "skill_name": "higgsfield-video-explainer",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s33",
+      "alignment_status": "BLOCKED_MISSING_HIGGSFIELD_CLI",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`higgsfield` CLI absent"
+    },
+    {
+      "skill_name": "higgsfield-websites",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s34",
+      "alignment_status": "BLOCKED_MISSING_HIGGSFIELD_CLI",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`higgsfield` CLI absent"
+    },
+    {
+      "skill_name": "higgsfield-youtube-thumbnail",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s35",
+      "alignment_status": "BLOCKED_MISSING_HIGGSFIELD_CLI",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`higgsfield` CLI absent"
+    },
+    {
+      "skill_name": "investigate-first",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s36",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Root-caused `free-ingest-smoke` `2145 -> 0` behavior, ESPN `boxscore.players` `cat.get(\"keys\")` vs `names`, `doctrine-board.tsx` missing `Link` import, and `semgrep --config auto --metrics=off` error before patching."
+    },
+    {
+      "skill_name": "lean-build",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s37",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Narrow diffs on `TrackedCtaLink`, `free-ingest-consensus.mjs`, `llms.txt/route.ts`, `signals.py`, and `survival_return_and_streak_engine.py` reusing existing repo contracts without overbuilding."
+    },
+    {
+      "skill_name": "literature-review",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s38",
+      "alignment_status": "DEFERRED_ON_DEMAND_SCHOLARLY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "on-demand PubMed/arXiv synthesis skill; no unrequested literature sweep run"
+    },
+    {
+      "skill_name": "literature-search-arxiv",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s39",
+      "alignment_status": "DEFERRED_ON_DEMAND_SCHOLARLY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "arXiv corpus ingestion audited cleanly via `w3_omni_trainer.log`"
+    },
+    {
+      "skill_name": "literature-search-openalex",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s40",
+      "alignment_status": "DEFERRED_ON_DEMAND_SCHOLARLY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "on-demand OpenAlex query skill; zero unrequested external calls"
+    },
+    {
+      "skill_name": "metronome",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s41",
+      "alignment_status": "DEFERRED_NOT_METRONOME_USAGE_BILLING",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`which metronome` missing; GSE bills flat SaaS/slate passes via Stripe/Whop, not usage-metered Metronome contracts"
+    },
+    {
+      "skill_name": "paper-lookup",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s42",
+      "alignment_status": "DEFERRED_ON_DEMAND_SCHOLARLY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "on-demand scholarly lookup skill; zero unrequested external sweeps"
+    },
+    {
+      "skill_name": "parallel-web",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s43",
+      "alignment_status": "BLOCKED_MISSING_PARALLEL_CLI_AND_KEY",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`which parallel` missing, `PARALLEL_API_KEY=UNSET`"
+    },
+    {
+      "skill_name": "receiving-code-review",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s44",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Addressed Blind Wave 2, Wave 4, Wave 6, Wave 7, and Wave 8 Refuter counter-evidence directly (`llms.txt` `+25.82u` -> dynamic `+21.55u`; Wave 4 `sympy`/power/BigQuery audit; `whop.ts:125-128` removal & `CONSTRAINTS.md` `5386`; Snowflake trial disclosure; exact `gradio-GSN` `265680d` HEAD & truthful lifecycle state)."
+    },
+    {
+      "skill_name": "requesting-code-review",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s45",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Enforced mandatory independent blind read-only `research` Refuter verification at every wave gate `wave-0..wave-9`."
+    },
+    {
+      "skill_name": "spec-driven-development",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s46",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Plan/constitution contract anchored in `CONSTRAINTS.md` and `docs/superpowers/plans/2026-12-07-all-186-skills-and-film-room.md`."
+    },
+    {
+      "skill_name": "speckit-analyze",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s47",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Cross-checked plan <-> wave-contract <-> live codebase parity (caught `/llms.txt`, ESPN key drift, `whop.ts`, and `CONSTRAINTS.md` `5386`)."
+    },
+    {
+      "skill_name": "speckit-checklist",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s48",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Wave gate checklists compiled into `.skill-librarian/runs/*/wave-contract.json`."
+    },
+    {
+      "skill_name": "speckit-clarify",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s49",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Underspecified behaviors (portability fallbacks, Wave 6 semgrep/OSV blockers, `w9-s01` missing sacred paths) clarified through explicit planner handbacks."
+    },
+    {
+      "skill_name": "speckit-constitution",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s50",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "AGENTS.md` + `CONSTRAINTS.md` enforced as non-weakened quality constitution across every wave."
+    },
+    {
+      "skill_name": "speckit-converge",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s51",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Reconciled all 186 unique skills across Run 1 (6), Run 2 (162), 7 uncontracted indexed skills, 4 platform built-ins, and 7 OAuth plugins."
+    },
+    {
+      "skill_name": "speckit-implement",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s52",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Implemented approved plan edits cleanly across Python and Next.js workspaces."
+    },
+    {
+      "skill_name": "speckit-plan",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s53",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Generated dependency-ordered 9-wave execution DAG (`wave-contract.json`)."
+    },
+    {
+      "skill_name": "speckit-specify",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s54",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "specify/` absent in repo; specification lives cleanly in `docs/superpowers/plans/2026-12-07-all-186-skills-and-film-room.md` + `CONSTRAINTS.md`."
+    },
+    {
+      "skill_name": "speckit-tasks",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s55",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Atomic `step_id` tasks (`w2-s01`..`w9-s03`) tracked and gated individually."
+    },
+    {
+      "skill_name": "speckit-taskstoissues",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s56",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Zero spurious GitHub issues opened during clean automated wave verification (`DEFERRED_NO_ISSUE_MUTATIONS`)."
+    },
+    {
+      "skill_name": "stripe-apps",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s57",
+      "alignment_status": "DEFERRED_NO_STRIPE_DASHBOARD_EXTENSION",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "no custom Stripe Dashboard UI extension in GSE repo"
+    },
+    {
+      "skill_name": "stripe-directory",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s58",
+      "alignment_status": "DEFERRED_NO_EXTERNAL_MERCHANT_LOOKUP",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "no outbound vendor payment lookup requested"
+    },
+    {
+      "skill_name": "stripe-docs",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s59",
+      "alignment_status": "AUDITED_NO_KEY_FOR_LIVE_LOOKUP",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`stripe` SDK pinned at `^16.12.0` in `apps/web/package.json`; Wave 2 `w2_vitest_money.log` verified webhook/checkout contracts"
+    },
+    {
+      "skill_name": "stripe-pay",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s60",
+      "alignment_status": "HOLD_ZERO_OUTBOUND_PAYMENTS",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "zero outbound fund transfers executed or authorized"
+    },
+    {
+      "skill_name": "stripe-projects",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s61",
+      "alignment_status": "DEFERRED_INFRA_CONSOLIDATED_ON_NEON_GCP",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "infrastructure consolidated on Neon + Vercel + GCP `galaxysportsedge`"
+    },
+    {
+      "skill_name": "subagent-driven-development",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s62",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Delegated read-only audits strictly to blind `research` subagents with zero builder narrative leakage."
+    },
+    {
+      "skill_name": "test-driven-development",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s63",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Red-first unit tests verified before fixes for `scripts/free-ingest-smoke.test.mjs`, `apps/web/__tests__/posthog-config.test.ts` (`cta_clicked`), `tests/unit/test_season_every_snap_film_room.py`, `tests/unit/test_property_invariants_gse.py`, and `salted-merkle.test.ts`."
+    },
+    {
+      "skill_name": "upgrade-stripe",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s64",
+      "alignment_status": "AUDITED_STRIPE_V16_STABLE",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_external_dispositions.log",
+      "summary": "`apps/web/package.json` pins `stripe: ^16.12.0`; webhook signature & `checkout-attempt` idempotency verified in Wave 2 `w2_vitest_money.log`"
+    },
+    {
+      "skill_name": "using-git-worktrees",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s65",
+      "alignment_status": "EXECUTED_DIRECT_ON_MAIN",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Executed Run 1/Run 2 edits directly on `Beexly/Sports` `main` and `Beexly/agent-bus` `main` inside the isolated remote Linux VM without spawning an extra git worktree (`docs/ops/STATE.md` contains no worktree boundary entries)."
+    },
+    {
+      "skill_name": "verify-and-stop",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-8",
+      "step_id": "w8-s66",
+      "alignment_status": "AUDITED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Exact command logs, mtime checks, and exit-0 gates required before advancing any wave."
+    },
+    {
+      "skill_name": "verification-before-completion",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-9",
+      "step_id": "w9-s01",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w9_final_gates.log",
+      "summary": "Final Wave 9 gate command: index_skills (errors=0), verify-skills-integrity, trust-gate, mobile lint, dossier guard, guardrails (42/42), typecheck, sacred diff empty."
+    },
+    {
+      "skill_name": "session-close",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-9",
+      "step_id": "w9-s02",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": "docs/engine/research/2026-12-07/ALL-186-SKILLS-ALIGNMENT-SCORECARD.md",
+      "summary": "Generated ALL-186-SKILLS-ALIGNMENT-SCORECARD.{json,md}, updated STATE.md, wrote trainer feed JSONL and pre-push agent-bus receipt (Step 6 pushes main and backfills Sports HEAD SHA)."
+    },
+    {
+      "skill_name": "using-superpowers",
+      "category": "indexed_contracted_run2",
+      "run_id": "all-skills-w2-w9-alignment",
+      "wave_id": "wave-9",
+      "step_id": "w9-s03",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": "docs/engine/research/2026-12-07/ALL-186-SKILLS-ALIGNMENT-SCORECARD.json",
+      "summary": "Verified 186/186 unique skills accounted for across indexed Run 1/Run 2/uncontracted + built-ins + connected OAuth plugins."
+    },
+    {
+      "skill_name": "brainstorming",
+      "category": "indexed_consolidated_wave0_1",
+      "run_id": "wave0-wave1-and-wave9-scorecard",
+      "wave_id": "wave-0-1-and-9",
+      "step_id": "consolidated",
+      "alignment_status": "CONSOLIDATED_APPLIED",
+      "evidence_path": "docs/superpowers/plans/2026-12-07-all-186-skills-and-film-room.md",
+      "summary": "Guided interactive decomposition of 186-skill wave architecture & failure autopsy design prior to lock."
+    },
+    {
+      "skill_name": "caveman",
+      "category": "indexed_consolidated_wave0_1",
+      "run_id": "wave0-wave1-and-wave9-scorecard",
+      "wave_id": "wave-0-1-and-9",
+      "step_id": "consolidated",
+      "alignment_status": "CONSOLIDATED_APPLIED",
+      "evidence_path": "docs/engine/research/2026-12-07/ALL-186-SKILLS-ALIGNMENT-SCORECARD.md",
+      "summary": "Active final-report compression doctrine applied verbatim in final user summary."
+    },
+    {
+      "skill_name": "caveman-compress",
+      "category": "indexed_consolidated_wave0_1",
+      "run_id": "wave0-wave1-and-wave9-scorecard",
+      "wave_id": "wave-0-1-and-9",
+      "step_id": "consolidated",
+      "alignment_status": "CONSOLIDATED_APPLIED",
+      "evidence_path": "docs/ops/STATE.md",
+      "summary": "Token-dense crisp state & scorecard reporting without losing technical IDs/paths."
+    },
+    {
+      "skill_name": "context-engineering",
+      "category": "indexed_consolidated_wave0_1",
+      "run_id": "wave0-wave1-and-wave9-scorecard",
+      "wave_id": "wave-0-1-and-9",
+      "step_id": "consolidated",
+      "alignment_status": "CONSOLIDATED_APPLIED",
+      "evidence_path": "AGENTS.md",
+      "summary": "Enforced AGENTS.md / CONSTRAINTS.md / STATE.md wave context discipline across compaction."
+    },
+    {
+      "skill_name": "diagnosing-superpowers",
+      "category": "indexed_consolidated_wave0_1",
+      "run_id": "wave0-wave1-and-wave9-scorecard",
+      "wave_id": "wave-0-1-and-9",
+      "step_id": "consolidated",
+      "alignment_status": "CONSOLIDATED_APPLIED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_speckit_lifecycle.log",
+      "summary": "Used for blind refuter anomaly forensics (free-ingest 2145->0, ESPN keys vs names, whop.ts timingSafeEqual)."
+    },
+    {
+      "skill_name": "dspy-gepa",
+      "category": "indexed_consolidated_wave0_1",
+      "run_id": "wave0-wave1-and-wave9-scorecard",
+      "wave_id": "wave-0-1-and-9",
+      "step_id": "consolidated",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/wave0-wave1-registry-sync/evidence/w1_s02_dspy.log",
+      "summary": "Executed npm run dspy:gse offline compiler cleanly (22/22 in w1_s02_dspy.log + PASS in w2_agent_eval.log)."
+    },
+    {
+      "skill_name": "session-librarian",
+      "category": "indexed_consolidated_wave0_1",
+      "run_id": "wave0-wave1-and-wave9-scorecard",
+      "wave_id": "wave-0-1-and-9",
+      "step_id": "consolidated",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".agents/skills/skill-librarian/SKILL.md",
+      "summary": "Committed skills/session-librarian/SKILL.md on Beexly/agent-bus main (f4bcf2e3) with 0 indexer errors."
+    },
+    {
+      "skill_name": "env-setup",
+      "category": "platform_builtin",
+      "run_id": "platform-runtime",
+      "wave_id": "wave-1-5-9",
+      "step_id": "builtin",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/wave0-wave1-registry-sync/evidence/w1_s04_env_bus.log",
+      "summary": "Verified Python venv gse-intel, Node 22, gh/Google OAuth CLIs, and local data environment."
+    },
+    {
+      "skill_name": "generative_ui",
+      "category": "platform_builtin",
+      "run_id": "platform-runtime",
+      "wave_id": "wave-1-5-9",
+      "step_id": "builtin",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": "docs/engine/research/2026-12-07/ALL-186-SKILLS-ALIGNMENT-SCORECARD.md",
+      "summary": "Applied to construct interactive HTML dashboard artifact all_186_skills_alignment_dashboard.html."
+    },
+    {
+      "skill_name": "migrate-workflows",
+      "category": "platform_builtin",
+      "run_id": "platform-runtime",
+      "wave_id": "wave-1-5-9",
+      "step_id": "builtin",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/wave0-wave1-registry-sync/evidence/w1_s01_integrity.log",
+      "summary": "Migrated 5 legacy workflows/*.md loops into .agents/skills/*/SKILL.md and verified guard:skills."
+    },
+    {
+      "skill_name": "web-app-development",
+      "category": "platform_builtin",
+      "run_id": "platform-runtime",
+      "wave_id": "wave-1-5-9",
+      "step_id": "builtin",
+      "alignment_status": "EXECUTED_VERIFIED_ALIGNED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w5_next_build.log",
+      "summary": "Verified apps/web Next.js 14.2.35 production build, PostHog CTA tracking, and doctrine-board fix."
+    },
+    {
+      "skill_name": "github",
+      "category": "connected_oauth_plugin",
+      "run_id": "plugin-oauth-cli",
+      "wave_id": "wave-8",
+      "step_id": "oauth-probe",
+      "alignment_status": "AUDITED_READ_ONLY_VERIFIED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_oauth_and_gradio.log",
+      "summary": "gh CLI verified logged in as Beexly (GH_TOKEN active); repo inspection read-only until Wave 9 push."
+    },
+    {
+      "skill_name": "gdrive",
+      "category": "connected_oauth_plugin",
+      "run_id": "plugin-oauth-cli",
+      "wave_id": "wave-8",
+      "step_id": "oauth-probe",
+      "alignment_status": "AUDITED_READ_ONLY_VERIFIED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_oauth_and_gradio.log",
+      "summary": "/opt/antigravity/bin/gdrive CLI verified; zero unrequested Drive mutations."
+    },
+    {
+      "skill_name": "gdocs",
+      "category": "connected_oauth_plugin",
+      "run_id": "plugin-oauth-cli",
+      "wave_id": "wave-8",
+      "step_id": "oauth-probe",
+      "alignment_status": "AUDITED_READ_ONLY_VERIFIED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_oauth_and_gradio.log",
+      "summary": "/opt/antigravity/bin/gdocs CLI verified; zero unrequested Docs mutations."
+    },
+    {
+      "skill_name": "gsheets",
+      "category": "connected_oauth_plugin",
+      "run_id": "plugin-oauth-cli",
+      "wave_id": "wave-8",
+      "step_id": "oauth-probe",
+      "alignment_status": "AUDITED_READ_ONLY_VERIFIED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_oauth_and_gradio.log",
+      "summary": "/opt/antigravity/bin/gsheets CLI verified; zero unrequested Sheets mutations."
+    },
+    {
+      "skill_name": "gslides",
+      "category": "connected_oauth_plugin",
+      "run_id": "plugin-oauth-cli",
+      "wave_id": "wave-8",
+      "step_id": "oauth-probe",
+      "alignment_status": "AUDITED_READ_ONLY_VERIFIED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_oauth_and_gradio.log",
+      "summary": "/opt/antigravity/bin/gslides CLI verified; zero unrequested Slides mutations."
+    },
+    {
+      "skill_name": "gcalendar",
+      "category": "connected_oauth_plugin",
+      "run_id": "plugin-oauth-cli",
+      "wave_id": "wave-8",
+      "step_id": "oauth-probe",
+      "alignment_status": "AUDITED_READ_ONLY_VERIFIED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_oauth_and_gradio.log",
+      "summary": "/opt/antigravity/bin/gcalendar CLI verified; zero unrequested Calendar mutations."
+    },
+    {
+      "skill_name": "gmail",
+      "category": "connected_oauth_plugin",
+      "run_id": "plugin-oauth-cli",
+      "wave_id": "wave-8",
+      "step_id": "oauth-probe",
+      "alignment_status": "AUDITED_READ_ONLY_VERIFIED",
+      "evidence_path": ".skill-librarian/runs/all-skills-w2-w9-alignment/evidence/w8_oauth_and_gradio.log",
+      "summary": "/opt/antigravity/bin/gmail CLI verified; zero outbound emails sent."
+    }
+  ]
+}

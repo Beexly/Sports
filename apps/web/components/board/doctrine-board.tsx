@@ -8,6 +8,7 @@
  */
 
 import Link from "next/link";
+import { TrackedCtaLink } from "@/components/analytics/tracked-cta-link";
 import { STALENESS_LAW, type DoctrineBoard } from "@/lib/board/staleness-law";
 import { getActiveSlateMeta } from "@/lib/packages/current-slate-meta";
 
@@ -43,24 +44,33 @@ export function DoctrineBoardView({
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ion-1">{board.subline}</p>
         {board.zone1.length === 0 ? (
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link
+            <TrackedCtaLink
               href="/ev"
+              surface="doctrine_board"
+              ctaId="open_live_price_gaps"
+              variant="primary"
               className="inline-flex min-h-[42px] items-center rounded bg-plasma px-5 py-2 text-xs font-bold uppercase tracking-[0.12em] text-plasma-ink transition hover:bg-plasma-glow"
             >
               Open Live Price Gaps -&gt;
-            </Link>
-            <Link
+            </TrackedCtaLink>
+            <TrackedCtaLink
               href="/matchups"
+              surface="doctrine_board"
+              ctaId="matchup_xray"
+              variant="secondary"
               className="inline-flex min-h-[42px] items-center rounded border border-mineral-hi bg-carbon px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ion-white transition hover:border-plasma"
             >
               {getActiveSlateMeta().slateLabel} Matchup X-Ray -&gt;
-            </Link>
-            <Link
+            </TrackedCtaLink>
+            <TrackedCtaLink
               href="/packages"
+              surface="doctrine_board"
+              ctaId="view_active_packs"
+              variant="secondary"
               className="inline-flex min-h-[42px] items-center rounded border border-mineral bg-carbon px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ion-1 transition hover:border-plasma hover:text-ion-white"
             >
               View Active Packs &amp; Pro -&gt;
-            </Link>
+            </TrackedCtaLink>
           </div>
         ) : null}
       </div>

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
+  PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS,
   PUBLIC_RECORD_LINE,
   PUBLIC_RECORD_NORMALIZED_BANNER,
   PUBLIC_RECORD_POLICY,
@@ -74,12 +75,14 @@ describe("Task 5: Sitemap, llms.txt, OG images, and revenue operating ledger", (
     expect(urls).not.toContain(`${SITE_URL}/tools/parlay-mri`);
   });
 
-  it("renders /llms.txt from public-record constants including +25.82u normalized banner and clean ASCII", async () => {
+  it("renders /llms.txt from public-record constants including dynamic flat-1u banner and clean ASCII", async () => {
     const llmsRoutePath = path.join(WEB_ROOT, "app", "llms.txt", "route.ts");
     const llmsSource = fs.readFileSync(llmsRoutePath, "utf-8");
     expect(llmsSource).toContain("@/lib/ledger/public-record");
     expect(llmsSource).toContain("PUBLIC_RECORD_LINE");
     expect(llmsSource).toContain("PUBLIC_RECORD_NORMALIZED_BANNER");
+    expect(llmsSource).toContain("PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS");
+    expect(llmsSource).not.toContain("+25.82u");
 
     const { GET } = await import("@/app/llms.txt/route");
     const res = await GET();
@@ -88,7 +91,8 @@ describe("Task 5: Sitemap, llms.txt, OG images, and revenue operating ledger", (
     expect(body.startsWith("# Galaxy Sports Edge")).toBe(true);
     expect(body).toContain(PUBLIC_RECORD_LINE);
     expect(body).toContain(PUBLIC_RECORD_NORMALIZED_BANNER);
-    expect(body).toContain("+25.82u");
+    expect(body).toContain(PUBLIC_RECORD_FLAT_1U_MINUS110_UNITS);
+    expect(body).not.toContain("+25.82u");
     expect(body).toContain(PUBLIC_RECORD_POLICY);
     expect(body).toContain(SUPERSEDED_RECORD_NOTE);
     expect(body).toContain("/packages");

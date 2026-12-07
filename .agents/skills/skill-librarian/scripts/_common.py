@@ -49,6 +49,10 @@ def utc_now_floored() -> tuple[str, int]:
     Windows NTFS and Linux ext4/tmpfs without requiring fuzzy clock tolerances.
     """
     raw_ns = time.time_ns()
+    if os.name == "nt":
+        # Windows NTFS st_mtime advances on ~15.625ms interrupt ticks; step back 20ms before
+        # flooring so files written immediately after run-lock creation satisfy st_mtime >= run_started_epoch.
+        raw_ns = max(0, raw_ns - 20_000_000)
     floored_us = raw_ns // 1_000
     floored_ns = floored_us * 1_000
     dt = datetime.fromtimestamp(floored_us / 1_000_000, tz=timezone.utc)
@@ -333,7 +337,9 @@ def parse_skill_frontmatter(markdown_text: str) -> dict[str, Any]:
                     val_str = item[1:].strip()
                     items_out.append(_unquote_yaml_scalar(val_str))
                 result[key] = items_out
-            else:
+            elif key != "description" and any(
+                re.match(r"^[A-Za-z0-9_-]+\s*:(?:\s|$)", item) for _, item in nested_lines
+            ):
                 submap: dict[str, Any] = {}
                 for _, item in nested_lines:
                     if ":" not in item:
@@ -348,6 +354,8 @@ def parse_skill_frontmatter(markdown_text: str) -> dict[str, Any]:
                     else:
                         submap[sk_clean] = _unquote_yaml_scalar(sv_clean)
                 result[key] = submap
+            else:
+                result[key] = _unquote_yaml_scalar(" ".join(item for _, item in nested_lines))
             continue
 
         # Case 5: Standard scalar key: value (validate balanced quotes)

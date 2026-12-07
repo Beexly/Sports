@@ -16,12 +16,16 @@ import { fetchWeatherFreeFirst } from "../apps/web/lib/data-sources/free-first-i
 import { fetchEspnRankings } from "../apps/web/lib/data-sources/free-adapters/espn-rankings.ts";
 import { fetchEspnStandings } from "../apps/web/lib/data-sources/free-adapters/espn-standings.ts";
 import { fetchEspnScoreboard } from "../apps/web/lib/data-sources/free-adapters/espn-scores.ts";
-import { fetchHenrygdScoreboard } from "../apps/web/lib/data-sources/free-adapters/henrygd-ncaa.ts";
+import {
+  fetchHenrygdScoreboard,
+  henrygdDatedPath,
+} from "../apps/web/lib/data-sources/free-adapters/henrygd-ncaa.ts";
 import {
   crossCheckNcaaScores,
   toComparableFromEspn,
   toComparableFromHenrygd,
 } from "../apps/web/lib/data-sources/ncaa-consensus.ts";
+import { resolveNcaaConsensusWithFallback } from "./free-ingest-consensus.mjs";
 
 const SPORTS = ["nfl", "ncaaf", "nba", "ncaab", "mlb", "nhl", "mls"];
 
@@ -76,30 +80,30 @@ try {
 // confirms both football and basketball.
 async function checkConsensus(label, espnSport, henrygdPath) {
   try {
-    const henry = (await fetchHenrygdScoreboard(henrygdPath, { timeoutMs: 15000 })).map(toComparableFromHenrygd);
-    const completed = henry.filter((g) => g.completed && g.date);
-    if (completed.length === 0) {
-      console.log(`consensus ${label} → henrygd returned no completed games (offseason); skipped`);
+    const out = await resolveNcaaConsensusWithFallback(label, espnSport, henrygdPath, {
+      fetchHenrygd: (path) => fetchHenrygdScoreboard(path, { timeoutMs: 15000 }),
+      fetchEspn: (sport, opts) => fetchEspnScoreboard(sport, { ...opts, timeoutMs: 15000 }),
+      toComparableFromHenrygd,
+      toComparableFromEspn,
+      datedPath: henrygdDatedPath,
+      crossCheck: crossCheckNcaaScores,
+    });
+    if (out.skipped) {
+      console.log(`consensus ${label} -> henrygd returned no completed games (offseason); skipped`);
       return true;
     }
-    const counts = {};
-    for (const g of completed) counts[g.date] = (counts[g.date] ?? 0) + 1;
-    const modalDate = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
-    const espn = (await fetchEspnScoreboard(espnSport, { dates: modalDate.replaceAll("-", ""), timeoutMs: 15000 }))
-      .map(toComparableFromEspn)
-      .filter(Boolean);
-    const report = crossCheckNcaaScores(espn, henry);
+    const fallbackNote = out.usedFallbackDate ? ` (fallback from ${out.modalDate} -> ${out.usedFallbackDate})` : "";
     console.log(
-      `consensus ${label} ${modalDate} → confirmed ${report.summary.confirmed}, ` +
-        `conflicts ${report.summary.conflicts}, pending ${report.summary.pending} ` +
-        `(ESPN ${espn.length} vs henrygd ${henry.length})`,
+      `consensus ${label} ${out.usedFallbackDate ?? out.modalDate}${fallbackNote} -> confirmed ${out.summary.confirmed}, ` +
+        `conflicts ${out.summary.conflicts}, pending ${out.summary.pending} ` +
+        `(ESPN ${out.espnCount} vs henrygd ${out.henryCount})`,
     );
-    for (const a of report.agreements.slice(0, 2)) {
-      console.log(`  ✓ CONFIRMED ${a.matchup} ${a.a.away}-${a.a.home} (ESPN + henrygd agree)`);
+    for (const a of out.agreements.slice(0, 2)) {
+      console.log(`  CONFIRMED ${a.matchup} ${a.a.away}-${a.a.home} (ESPN + henrygd agree)`);
     }
-    if (report.summary.confirmed === 0 || report.summary.conflicts > 0) {
+    if (!out.ok) {
       console.error(
-        `consensus ${label} FAILED: confirmed=${report.summary.confirmed} conflicts=${report.summary.conflicts}`,
+        `consensus ${label} FAILED: confirmed=${out.summary.confirmed} conflicts=${out.summary.conflicts}`,
       );
       return false;
     }
