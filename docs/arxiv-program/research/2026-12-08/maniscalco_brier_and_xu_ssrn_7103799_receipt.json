@@ -1,0 +1,53 @@
+{
+  "schema": "gse.arxiv_program_ingestion_receipt.v1",
+  "ingested_at_utc": "2026-12-08T07:40:00Z",
+  "doctrine": "INGEST-AND-LEARN",
+  "COMMERCIAL_USE_BLOCKED": true,
+  "LEARN_AND_REASON_ONLY": true,
+  "status": "SYNTHESIZED_AND_WIRED_IN_SANDBOX",
+  "sources": [
+    {
+      "id": "maniscalco-2025-medium-brier",
+      "url": "https://medium.com/@dmanis13/how-accurate-are-betting-odds-a-brier-score-study-bf2f5547d118",
+      "author": "Dominic Maniscalco",
+      "published_date": "2025-02-17",
+      "access_mode": "full_article_web_browse",
+      "key_reported_metric": {
+        "reported_brier": 0.201,
+        "compared_uniform_baseline": 0.25,
+        "dataset": "kaggle:martj42/mma-fight-predictions-by-professional-fighters"
+      },
+      "audit_findings": [
+        "RAW_VIG_WINNER_ONLY_OPTIMISM_BIAS",
+        "ALEATORIC_BAYES_FLOOR_OMISSION"
+      ]
+    },
+    {
+      "id": "xu-2026-ssrn-7103799",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7103799",
+      "doi": "10.2139/ssrn.7103799",
+      "openalex_id": "https://openalex.org/W7171531632",
+      "author": "Lingxiao Xu",
+      "author_orcid": "https://orcid.org/0009-0004-0911-3690",
+      "created_utc": "2026-07-28T13:24:59Z",
+      "title": "AI-driven Forecasting and Execution in Soccer Prediction Markets: A Production System with a Decision Ledger, Model-aware Cash-out, and Event-gated In-play Entry",
+      "access_mode": "crossref_and_openalex_jats_abstract_verified_ssrn_cloudflare_gated",
+      "companion_dois": [
+        "10.2139/ssrn.7012278",
+        "10.2139/ssrn.7098039",
+        "10.2139/ssrn.7109358",
+        "10.2139/ssrn.7015638"
+      ]
+    }
+  ],
+  "compiled_module": "intelligence/calibration/pit_decision_ledger_and_devig_brier.py",
+  "wired_modules": [
+    "scripts/ops/gse_sniper_card.py",
+    "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+  ],
+  "tests": [
+    "tests/unit/test_pit_decision_ledger_and_devig_brier.py",
+    "tests/gates/test_sniper5_hard_quarantine.py"
+  ],
+  "trainer_feed": "brain/feeds/2026-12-08/pit_decision_ledger_and_devig_brier_2026_12_08.jsonl"
+}

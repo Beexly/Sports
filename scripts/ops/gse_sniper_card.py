@@ -80,6 +80,8 @@ class SniperCandidate:
     sharp_market_source: str = "generic"
     independent_confirmed_signals: int = 1
     rush_scheme_stress_tested: bool = True
+    opposite_american_odds: Optional[float] = None
+    pit_ledger_adapted: bool = True
 
 
 def evaluate_sniper_candidate(
@@ -92,6 +94,23 @@ def evaluate_sniper_candidate(
 
     if not cand.roster_fresh_verified:
         reasons.append("QUARANTINE_STALE_ROSTER")
+
+    if not cand.pit_ledger_adapted:
+        reasons.append("QUARANTINE_NON_ADAPTED_CALIBRATION")
+
+    if cand.opposite_american_odds is not None:
+        from intelligence.calibration.pit_decision_ledger_and_devig_brier import (
+            american_to_raw_implied,
+            devig_odds_to_simplex,
+        )
+
+        raw_side = float(american_to_raw_implied(cand.american_odds))
+        raw_opp = float(american_to_raw_implied(cand.opposite_american_odds))
+        q_fair_2way = float(devig_odds_to_simplex([raw_side, raw_opp], method="power")[0])
+        if abs(float(cand.market_fair_prob) - q_fair_2way) > 0.015:
+            reasons.append(
+                f"QUARANTINE_UNDEVIGGED_MARKET_PROB:{float(cand.market_fair_prob):.4f}!=devig({q_fair_2way:.4f})"
+            )
 
     for veto in cand.lesson_vetoes or ():
         v_clean = str(veto).strip()

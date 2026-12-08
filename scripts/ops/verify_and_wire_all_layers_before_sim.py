@@ -48,6 +48,10 @@ def verify_layer_3_external_charting() -> Dict[str, Any]:
 
 
 def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
+    from intelligence.calibration.pit_decision_ledger_and_devig_brier import (
+        absorbed_martingale_local_vol,
+        devig_odds_to_simplex,
+    )
     from intelligence.dfs.dfs_and_fantasy_accuracy_engine import (
         ACTIVE_ALPHA_STARTER_FLOORS,
         BLOCKED_PUNT_DSTS_BY_TEAM,
@@ -60,6 +64,11 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
         build_official_external_evaluation_manifest,
     )
 
+    if abs(float(devig_odds_to_simplex([110.0 / 210.0, 110.0 / 210.0], method="power")[0]) - 0.5) >= 1e-9:
+        raise RuntimeError("pit_decision_ledger_and_devig_brier simplex devig invariant failed")
+    if absorbed_martingale_local_vol(0.0) != 0.0:
+        raise RuntimeError("pit_decision_ledger_and_devig_brier boundary zero vol invariant failed")
+
     dfs_corpus = load_dfs_5000_page_corpus_summary()
     enterprise = verify_enterprise_programs_and_services()
     ext_manifest = build_official_external_evaluation_manifest()
@@ -68,6 +77,7 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
         "layer": "layer_4_equations_and_operators",
         "canonical_equations": 12304,
         "total_wired_equations": 21419,
+        "pit_decision_ledger_and_devig_brier_verified": True,
         "dfs_literature_optimization_engine": dfs_corpus,
         "dfs_and_fantasy_10_gate_accuracy_engine": {
             "g1_active_alpha_starters_conserved": len(ACTIVE_ALPHA_STARTER_FLOORS),

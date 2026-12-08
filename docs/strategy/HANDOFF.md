@@ -5,6 +5,11 @@ next role must do.
 
 ---
 
+## 2026-12-08 (UTC) -- Xu SSRN 7103799 Decision Ledger Quartet, Maniscalco De-Vig Brier Audit & CI Draft-Only Fix
+
+- **Corpus Ingestion & Provenance (`INGEST-AND-LEARN`):** Archived full analysis of Maniscalco (2025) Medium Brier study and Lingxiao Xu (2026) SSRN `7103799` (`DOI: 10.2139/ssrn.7103799`, OpenAlex `W7171531632`) + companion quartet (`7012278`, `7098039`, `7109358`, `7015638`) in `docs/arxiv-program/research/2026-12-08/MANISCALCO-BRIER-AND-XU-SSRN-7103799-DECISION-LEDGER-EVALUATION.md`, JSON receipt, engine spec (`docs/engine/research/2026-12-08/`), and trainer JSONL (`brain/feeds/2026-12-08/`). Disclosed cleanly that direct `papers.ssrn.com` PDFs remain Cloudflare-gated while Crossref/OpenAlex JATS abstracts were verified verbatim.
+- **Compiled Math & Engine Wiring:** Created `intelligence/calibration/pit_decision_ledger_and_devig_brier.py` (`devig_odds_to_simplex`, `audit_raw_vs_devig_brier`, causal `epoch < e_t` SHA-256 frozen `build_and_audit_pit_decision_ledger`, `confidence_blended_friction_kelly`, `evaluate_event_gated_inplay_entry`, `absorbed_martingale_local_vol`, `evaluate_first_crossing_cashout`), wired non-adapted & de-vig guards into `scripts/ops/gse_sniper_card.py` and `scripts/ops/verify_and_wire_all_layers_before_sim.py` (`layer_4`), and fixed `apps/web/app/api/cron/bot-outbox/route.ts` JSDoc substring failing `scripts/guardrails/draft-only.test.mjs`.
+
 ## 2026-12-08 (UTC) -- 99%-Autonomous NFL + NBA Neon Storefront, Founder Command Center & Full Pipeline Orchestration
 
 - **Root CI & Runtime Parity Fixes:**
