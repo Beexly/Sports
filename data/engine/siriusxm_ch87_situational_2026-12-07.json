@@ -1,0 +1,727 @@
+{
+  "schema_version": "siriusxm_ch87_situational_intel_v1",
+  "generated_at": "2026-12-08T05:06:00Z",
+  "date_ct": "2026-12-07",
+  "shows": [
+    {
+      "show_name": "Football Diehards",
+      "hosts": [
+        "Bob Harris",
+        "Mike Dempsey"
+      ],
+      "episode_title": "MNF Week 13 Fantasy Breakdown",
+      "transcript_status": "accessible",
+      "signal_count": 2
+    },
+    {
+      "show_name": "Fantasy Alarm",
+      "hosts": [
+        "Howard Bender",
+        "Jim Bowden"
+      ],
+      "episode_title": "NFL Week 13 Reactions and Monday Night Football Preview",
+      "transcript_status": "accessible",
+      "signal_count": 3
+    },
+    {
+      "show_name": "Elite Sports",
+      "hosts": [
+        "Jeff Mans"
+      ],
+      "episode_title": "Week 13 Reaction",
+      "transcript_status": "accessible",
+      "signal_count": 5
+    },
+    {
+      "show_name": "RotoWire Fantasy Sports Today",
+      "hosts": [
+        "Jeff Erickson",
+        "Nick Whalen"
+      ],
+      "episode_title": "Week 13 Reaction",
+      "transcript_status": "accessible",
+      "signal_count": 3
+    },
+    {
+      "show_name": "Fantasy Life",
+      "hosts": [
+        "Kendall Valenzuela",
+        "Adam Ronis"
+      ],
+      "episode_title": "Week 13 Chaos & MNF Preview",
+      "transcript_status": "accessible",
+      "signal_count": 4
+    },
+    {
+      "show_name": "The Jeff Ratcliffe Show",
+      "hosts": [
+        "Jeff Ratcliffe"
+      ],
+      "episode_title": "Breaking Down Week 13's Wild Performances, Injury Updates, and Fantasy Playoff Implications",
+      "transcript_status": "accessible",
+      "signal_count": 6
+    },
+    {
+      "show_name": "Fantasy Football Morning Presented by Fantasy Points",
+      "hosts": [
+        "Paul Kelly",
+        "Joe Dolan"
+      ],
+      "episode_title": "Breaking Down Week 13's Biggest Fantasy Moments, Devastating Injuries, and Playoff Implications",
+      "transcript_status": "accessible",
+      "signal_count": 3
+    },
+    {
+      "show_name": "RotoBaller Radio",
+      "hosts": [
+        "Real Talk Raph",
+        "Anthony Aniano"
+      ],
+      "episode_title": "Week 13 Recap & Gibbs Injury Panic",
+      "transcript_status": "accessible",
+      "signal_count": 2
+    }
+  ],
+  "signals": [
+    {
+      "signal_id": "ch87-2026-12-07-001",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DAL",
+        "SEA"
+      ],
+      "players_mentioned": [
+        "Kenneth Walker III",
+        "Dak Prescott",
+        "CeeDee Lamb",
+        "Jaxon Smith-Njigba"
+      ],
+      "signal_families": [
+        "dfs",
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "dfs_leverage",
+        "reasoning"
+      ],
+      "summary": "MNF DAL at SEA rapid-fire: start Dak Prescott as best QB option in that game",
+      "supporting_detail": "Football Diehards MNF segment, Cowboys at Seahawks 8:15 ET; caller spot needing to fade Kenneth Walker III 30 PPR points.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-002",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CAR",
+        "NO"
+      ],
+      "players_mentioned": [
+        "Jalen Coker",
+        "Tetairoa McMillan"
+      ],
+      "signal_families": [
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "reasoning"
+      ],
+      "summary": "Jalen Coker projected to outscore Tetairoa McMillan this week vs New Orleans",
+      "supporting_detail": "Football Diehards rapid-fire call at 04:50 in transcript.",
+      "show_name": "Football Diehards",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-003",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DET",
+        "SF"
+      ],
+      "players_mentioned": [
+        "Jahmyr Gibbs",
+        "Brock Purdy"
+      ],
+      "signal_families": [
+        "injury",
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "reasoning"
+      ],
+      "summary": "Gibbs injury concern noted; Brock Purdy framed as MVP after Week 13",
+      "supporting_detail": "Fantasy Alarm opening rundown listed Gibbs injury concern alongside Purdy MVP discussion.",
+      "show_name": "Fantasy Alarm",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-004",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DAL",
+        "SEA"
+      ],
+      "players_mentioned": [
+        "Jaxon Smith-Njigba",
+        "Cooper Kupp"
+      ],
+      "signal_families": [
+        "market",
+        "matchup"
+      ],
+      "engine_wire_targets": [
+        "market",
+        "matchups"
+      ],
+      "summary": "MNF props discussed: JSN under 112.5 rec yards, over 29.5 longest; Kupp over 25.5",
+      "supporting_detail": "Fantasy Alarm MNF preview; also Joey Porter Jr shadowing JSN note and Cowboys 33 Seahawks 30 prediction.",
+      "show_name": "Fantasy Alarm",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-005",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "MIA"
+      ],
+      "players_mentioned": [
+        "Jalen Waddle"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Jalen Waddle 5 catches 44 yards in Week 13 rundown",
+      "supporting_detail": "Fantasy Alarm opening segment item.",
+      "show_name": "Fantasy Alarm",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-006",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DET"
+      ],
+      "players_mentioned": [
+        "Jahmyr Gibbs",
+        "Penei Sewell"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Gibbs low ankle sprain day-to-day; Sewell MCL sprain out minimum 6 weeks",
+      "supporting_detail": "Elite Sports injury rundown, lead items.",
+      "show_name": "Elite Sports",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-007",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "WAS",
+        "ATL"
+      ],
+      "players_mentioned": [
+        "Jayden Daniels",
+        "Michael Penix",
+        "Andy Dalton"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Daniels low ankle MRI clean likely Week 14 vs Houston; Penix shoulder ruled out, Dalton next",
+      "supporting_detail": "Elite Sports injury rundown.",
+      "show_name": "Elite Sports",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-008",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CLE",
+        "LAR"
+      ],
+      "players_mentioned": [
+        "Carson Schwesinger",
+        "Davante Adams"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Schwesinger broken ankle surgery 4-6 months; Adams not playing Week 14",
+      "supporting_detail": "Elite Sports injury rundown.",
+      "show_name": "Elite Sports",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-009",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "LAC",
+        "JAX"
+      ],
+      "players_mentioned": [
+        "JK Dobbins",
+        "Bhayshul Tuten"
+      ],
+      "signal_families": [
+        "coaching",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "reasoning",
+        "usage"
+      ],
+      "summary": "Chargers fired OC Mike McDaniel; Jaguars signed JK Dobbins",
+      "supporting_detail": "Elite Sports news segment; Dobbins signing also confirmed later by Schefter report on Ratcliffe show.",
+      "show_name": "Elite Sports",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-010",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "SEA"
+      ],
+      "players_mentioned": [
+        "Zach Charbonnet"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Charbonnet 55-65 percent snaps expected; Price torn ACL in Thursday practice, Holani IR",
+      "supporting_detail": "Elite Sports MNF segment; RB depth reshaped behind Charbonnet, Emmanuel Wilson next.",
+      "show_name": "Elite Sports",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-011",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DET"
+      ],
+      "players_mentioned": [
+        "Jahmyr Gibbs"
+      ],
+      "signal_families": [
+        "injury",
+        "role"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "usage"
+      ],
+      "summary": "Gibbs 17 carries for 34 yards, fewest rushing since 2023; Lions 1 third-down conversion",
+      "supporting_detail": "RotoWire Week 13 reaction lead.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-012",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "TEN"
+      ],
+      "players_mentioned": [
+        "Carnell Tate"
+      ],
+      "signal_families": [
+        "role",
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "usage",
+        "reasoning"
+      ],
+      "summary": "Carnell Tate most receiving yards by a rookie in a half since 1978",
+      "supporting_detail": "RotoWire reaction segment.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-013",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "BUF",
+        "NE"
+      ],
+      "players_mentioned": [
+        "Josh Allen",
+        "James Cook"
+      ],
+      "signal_families": [
+        "coaching",
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "reasoning",
+        "situations"
+      ],
+      "summary": "Bills lost to Giants/DeVito, passed on FG and failed 4th-and-2 early; Cook best offensive player",
+      "supporting_detail": "RotoWire coaching/situational discussion.",
+      "show_name": "RotoWire Fantasy Sports Today",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-014",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DEN"
+      ],
+      "players_mentioned": [
+        "Jonah Coleman",
+        "RJ Harvey"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Coleman and Harvey both ran 13 routes, target difference 1; 9 Broncos had a carry",
+      "supporting_detail": "Fantasy Life usage breakdown of Denver backfield.",
+      "show_name": "Fantasy Life",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-015",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CHI",
+        "JAX"
+      ],
+      "players_mentioned": [
+        "Trevor Lawrence"
+      ],
+      "signal_families": [
+        "weather"
+      ],
+      "engine_wire_targets": [
+        "venues_weather_refs"
+      ],
+      "summary": "Bears-Jaguars weather game: Lawrence awful in rain conditions",
+      "supporting_detail": "Fantasy Life weather-game discussion.",
+      "show_name": "Fantasy Life",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-016",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DET"
+      ],
+      "players_mentioned": [
+        "Jahmyr Gibbs"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "Gibbs did not return with ankle injury; extra rest with Steelers Monday night next",
+      "supporting_detail": "Fantasy Life injury segment; low ankle described as hopefully lowest grade, swelling watch next days.",
+      "show_name": "Fantasy Life",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-017",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "MIN"
+      ],
+      "players_mentioned": [
+        "Justin Jefferson"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Jefferson target surge 13, 9, 13, 19 in recent sequence discussed",
+      "supporting_detail": "Fantasy Life throwback-game segment.",
+      "show_name": "Fantasy Life",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-018",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DET",
+        "SF"
+      ],
+      "players_mentioned": [
+        "Jahmyr Gibbs",
+        "Brock Purdy"
+      ],
+      "signal_families": [
+        "injury",
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "reasoning"
+      ],
+      "summary": "Ratcliffe detail: Gibbs 17/34 rush 5/91 rec, ankle popping heard, Campbell said cleared but held out; Purdy QB1 29.3 pts 4 TDs",
+      "supporting_detail": "Jeff Ratcliffe Show full stat breakdown; Sione Vaki 9 for 50 in relief, Pacheco not activated.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-019",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CHI",
+        "JAX"
+      ],
+      "players_mentioned": [
+        "Luther Burden",
+        "Rome Odunze",
+        "Kyle Monangai",
+        "DAndre Swift",
+        "Amir Abdullah",
+        "Chris Rodriguez"
+      ],
+      "signal_families": [
+        "role",
+        "weather"
+      ],
+      "engine_wire_targets": [
+        "usage",
+        "venues_weather_refs"
+      ],
+      "summary": "Snap shares in Bears 27-9 weather win: Burden 52 pct vs Odunze 72 pct, Monangai 38 pct vs Swift 47 pct, Abdullah 48 pct vs Rodriguez 27 pct",
+      "supporting_detail": "Ratcliffe snap-share breakdown; Lawrence 18/38 149 yards 3 INTs.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-020",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "TB",
+        "NO"
+      ],
+      "players_mentioned": [
+        "Bucky Irving",
+        "Alvin Kamara",
+        "Travis Etienne",
+        "Audric Estime"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Irving 55 snaps 80 pct share 30 carries; Saints: Estime out-snapped Etienne 35 to 29, Kamara only 6 snaps 1 carry",
+      "supporting_detail": "Ratcliffe usage breakdown across Bucs and Saints games.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-021",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "CIN",
+        "CLE"
+      ],
+      "players_mentioned": [
+        "JaMarr Chase",
+        "Shedeur Sanders"
+      ],
+      "signal_families": [
+        "role",
+        "analyst"
+      ],
+      "engine_wire_targets": [
+        "usage",
+        "reasoning"
+      ],
+      "summary": "Chase 12/172 on 23 targets with no Tee Higgins; Sanders 14/21 209 yards 2 TDs plus 75 rush in Browns 27-10 win",
+      "supporting_detail": "Ratcliffe Browns-Bengals breakdown.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-022",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DAL",
+        "SEA"
+      ],
+      "players_mentioned": [
+        "Sam Darnold",
+        "Dak Prescott",
+        "Jaxon Smith-Njigba",
+        "CeeDee Lamb",
+        "Zach Charbonnet"
+      ],
+      "signal_families": [
+        "market",
+        "dfs"
+      ],
+      "engine_wire_targets": [
+        "market",
+        "dfs_leverage"
+      ],
+      "summary": "MNF market: SEA -6.5 O/U 51.5; Darnold pass 244.5, Dak 252.5 FanDuel vs 259.5 DraftKings, JSN rec 113.5, Lamb 82.5; Charbonnet cheapest captain DFS angle",
+      "supporting_detail": "Ratcliffe MNF props/DFS segment; super savers Span-Ford 3000, Wilson 2800.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-023",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "JAX",
+        "SEA"
+      ],
+      "players_mentioned": [
+        "JK Dobbins",
+        "Zach Charbonnet"
+      ],
+      "signal_families": [
+        "role",
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "usage",
+        "health"
+      ],
+      "summary": "Schefter breaking: Jaguars sign Dobbins 1-year could play next week vs Steelers, implies Tuten out longer; Price done for season torn ACL, Charbonnet clear workhorse, Wilson No. 2 not committee",
+      "supporting_detail": "Ratcliffe breaking-news segment sourced to Adam Schefter.",
+      "show_name": "The Jeff Ratcliffe Show",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-024",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "SF",
+        "DET"
+      ],
+      "players_mentioned": [
+        "Brock Purdy",
+        "Jahmyr Gibbs"
+      ],
+      "signal_families": [
+        "analyst",
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "reasoning",
+        "health"
+      ],
+      "summary": "Fantasy Points: Purdy 3+ pass TDs 0 INTs 3 straight, QB1 week; Gibbs expected to play Week 14 vs Titans, total 55.5 noted",
+      "supporting_detail": "Fantasy Football Morning Week 13 reaction.",
+      "show_name": "Fantasy Football Morning Presented by Fantasy Points",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-025",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DAL",
+        "SEA"
+      ],
+      "players_mentioned": [
+        "Cooper Kupp",
+        "AJ Barner"
+      ],
+      "signal_families": [
+        "injury",
+        "market"
+      ],
+      "engine_wire_targets": [
+        "health",
+        "market"
+      ],
+      "summary": "Kupp removed from injury report, receiving prop 24.5; Barner 2-to-1 anytime TD discussed",
+      "supporting_detail": "Fantasy Football Morning MNF Miracle segment.",
+      "show_name": "Fantasy Football Morning Presented by Fantasy Points",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-026",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "WAS"
+      ],
+      "players_mentioned": [
+        "Chris Olave"
+      ],
+      "signal_families": [
+        "role"
+      ],
+      "engine_wire_targets": [
+        "usage"
+      ],
+      "summary": "Olave 9 yards after back-to-back 100-yard games, No. 3 in WR targets this season, frustrated on sideline",
+      "supporting_detail": "Fantasy Football Morning caller/analysis segment; note transcript also gave a conflicting 2/27 line in same discussion - treat yardage as show-reported, not verified.",
+      "show_name": "Fantasy Football Morning Presented by Fantasy Points",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-027",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DET"
+      ],
+      "players_mentioned": [
+        "Jahmyr Gibbs"
+      ],
+      "signal_families": [
+        "injury"
+      ],
+      "engine_wire_targets": [
+        "health"
+      ],
+      "summary": "RotoBaller lead panic item: Gibbs ankle, Campbell comments parsed; Sewell also flagged",
+      "supporting_detail": "RotoBaller Sunday Recap lead segment.",
+      "show_name": "RotoBaller Radio",
+      "timestamp_utc": ""
+    },
+    {
+      "signal_id": "ch87-2026-12-07-028",
+      "sport": "NFL",
+      "teams_mentioned": [
+        "DAL",
+        "SEA"
+      ],
+      "players_mentioned": [
+        "Javonte Williams",
+        "Jaxon Smith-Njigba"
+      ],
+      "signal_families": [
+        "dfs",
+        "market"
+      ],
+      "engine_wire_targets": [
+        "dfs_leverage",
+        "market"
+      ],
+      "summary": "MNF DFS: pair Darnold with JSN, Charbonnet leverage after Price ACL; Seattle win and under 51.5 lean on show",
+      "supporting_detail": "RotoBaller caller/DFS segment; Seattle allows 88 rush yards and 17 fantasy pts per week to RBs per show.",
+      "show_name": "RotoBaller Radio",
+      "timestamp_utc": ""
+    }
+  ],
+  "trainer_feed_staging": "pending_windows_trainer"
+}
