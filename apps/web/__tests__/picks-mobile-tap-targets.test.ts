@@ -28,7 +28,9 @@ describe("picks mobile ergonomics", () => {
 
   it("keeps the sealed-board page's customer links mobile tappable", () => {
     const picksPageSrc = readComponent("app/picks/page.tsx");
-    const linkClassMatches = [...picksPageSrc.matchAll(/<Link[^>]*className="([^"]+)"/g)];
+    const linkClassMatches = [
+      ...picksPageSrc.matchAll(/<(?:Link|TrackedCheckoutLink)\b[^>]*className="([^"]+)"/g),
+    ];
 
     expect(linkClassMatches.length).toBeGreaterThanOrEqual(5);
     for (const m of linkClassMatches) {
