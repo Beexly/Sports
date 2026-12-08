@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { auth, isAdminEmail } from "@/lib/auth";
 import { MobileNav } from "@/components/ui/mobile-nav";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import { getReadinessGates } from "@sports/prediction-engine";
 
 function isEnvTrue(name: string): boolean {
@@ -79,9 +80,14 @@ export async function NavAuth() {
             <Link href="/auth/signin" className="btn btn-ghost btn-sm">
               Sign in
             </Link>
-            <Link href="/packages" className="btn btn-primary btn-sm">
+            <TrackedCheckoutLink
+              href="/packages"
+              surface="global_nav_server"
+              ctaLabel="nav_get_todays_picks"
+              className="btn btn-primary btn-sm"
+            >
               Get Today&apos;s Picks
-            </Link>
+            </TrackedCheckoutLink>
           </>
         )}
       </div>
@@ -102,9 +108,14 @@ export function NavAuthFallback() {
           <Link href="/auth/signin" className="btn btn-ghost btn-sm">
             Sign in
           </Link>
-          <Link href="/packages" className="btn btn-primary btn-sm">
+          <TrackedCheckoutLink
+            href="/packages"
+            surface="global_nav_server"
+            ctaLabel="nav_get_todays_picks"
+            className="btn btn-primary btn-sm"
+          >
             Get Today&apos;s Picks
-          </Link>
+          </TrackedCheckoutLink>
         </>
       </div>
 

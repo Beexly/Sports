@@ -154,5 +154,16 @@ describe("loadCreditStackPosture", () => {
 
     const stubMongo = loadCreditStackPosture({ MONGODB_URI: "stub" });
     expect(stubMongo.mongodbAtlasConfigured).toBe(false);
+    expect(stubMongo.kiroStartupCreditsApproved).toBe(true);
+    expect(stubMongo.weathernextDatasetAccessApproved).toBe(true);
+    expect(stubMongo.bedrockDeprecatedSonnet45GuardActive).toBe(true);
+
+    const optOut = loadCreditStackPosture({
+      KIRO_STARTUP_CREDITS_APPROVED: "false",
+      WEATHERNEXT_DATASET_ACCESS_APPROVED: "false",
+    });
+    expect(optOut.kiroStartupCreditsApproved).toBe(false);
+    expect(optOut.weathernextDatasetAccessApproved).toBe(false);
+    expect(optOut.bedrockDeprecatedSonnet45GuardActive).toBe(true);
   });
 });

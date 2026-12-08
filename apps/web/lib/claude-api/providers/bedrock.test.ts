@@ -293,4 +293,33 @@ describe("Bedrock Converse API, maxTokens guard & retry", () => {
       expect(fetchFail).toHaveBeenCalledTimes(1);
     }
   });
+
+  it("auto-upgrades legacy claude-sonnet-4-5-20250929-v1:0 mappings to claude-sonnet-4-6 while staying fail-closed on unmapped models", () => {
+    const legacyRegional = {
+      BEDROCK_MODEL_MAP: JSON.stringify({
+        "claude-sonnet-4-6": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+      }),
+    };
+    const legacyUs = {
+      BEDROCK_MODEL_MAP: JSON.stringify({
+        "claude-sonnet-4-6": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      }),
+    };
+    const legacyGlobal = {
+      BEDROCK_MODEL_MAP: JSON.stringify({
+        "claude-sonnet-4-6": "global.anthropic.claude-sonnet-4-5-20250929-v1:0",
+      }),
+    };
+
+    expect(resolveBedrockModelId("claude-sonnet-4-6", legacyRegional)).toBe(
+      "us.anthropic.claude-sonnet-4-6",
+    );
+    expect(resolveBedrockModelId("claude-sonnet-4-6", legacyUs)).toBe(
+      "us.anthropic.claude-sonnet-4-6",
+    );
+    expect(resolveBedrockModelId("claude-sonnet-4-6", legacyGlobal)).toBe(
+      "global.anthropic.claude-sonnet-4-6",
+    );
+    expect(() => resolveBedrockModelId("claude-opus-4-8", legacyUs)).toThrow(BedrockConfigError);
+  });
 });

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronDown } from "lucide-react";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 
 type NavLink = { label: string; href: string };
 // A section is either a flat list of links (no toggle) or a collapsible group.
@@ -42,11 +43,24 @@ function MobileSection({ section, onNavigate }: { section: Section; onNavigate: 
     return (
       <div className="mobile-nav-section">
         <p className="mobile-nav-heading">{section.heading}</p>
-        {section.links.map(({ label, href }) => (
-          <Link key={href} href={href} onClick={onNavigate} className="mobile-nav-link">
-            {label}
-          </Link>
-        ))}
+        {section.links.map(({ label, href }) =>
+          href === "/pricing" ? (
+            <TrackedCheckoutLink
+              key={href}
+              href={href}
+              surface="global_nav_mobile"
+              ctaLabel="mobile_nav_pricing_packs"
+              onClick={onNavigate}
+              className="mobile-nav-link"
+            >
+              {label}
+            </TrackedCheckoutLink>
+          ) : (
+            <Link key={href} href={href} onClick={onNavigate} className="mobile-nav-link">
+              {label}
+            </Link>
+          ),
+        )}
       </div>
     );
   }
@@ -71,11 +85,24 @@ function MobileSection({ section, onNavigate }: { section: Section; onNavigate: 
       </button>
       {open && (
         <div id={panelId}>
-          {section.links.map(({ label, href }) => (
-            <Link key={href} href={href} onClick={onNavigate} className="mobile-nav-link">
-              {label}
-            </Link>
-          ))}
+          {section.links.map(({ label, href }) =>
+            href === "/pricing" ? (
+              <TrackedCheckoutLink
+                key={href}
+                href={href}
+                surface="global_nav_mobile"
+                ctaLabel="mobile_nav_pricing_packs"
+                onClick={onNavigate}
+                className="mobile-nav-link"
+              >
+                {label}
+              </TrackedCheckoutLink>
+            ) : (
+              <Link key={href} href={href} onClick={onNavigate} className="mobile-nav-link">
+                {label}
+              </Link>
+            ),
+          )}
         </div>
       )}
     </div>

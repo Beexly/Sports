@@ -352,16 +352,28 @@ export default async function PicksPage(): Promise<JSX.Element> {
 
         <section className="mt-10 flex flex-wrap gap-3">
           {blackFridayOpen ? (
-            <a
+            <TrackedCheckoutLink
               href="/api/packages/checkout?packageSlug=thanksgiving-5game-pack"
+              surface="picks_bottom_bar"
+              packageSlug="thanksgiving-5game-pack"
+              packageName="Holiday & Primetime Pack"
+              plan="single-slate"
+              price={14}
+              ctaLabel="picks_bottom_holiday_14"
               className="btn btn-primary min-h-11"
             >
               Holiday &amp; Primetime Pack - $14
-            </a>
+            </TrackedCheckoutLink>
           ) : null}
-          <Link href="/packages" className="btn btn-primary min-h-11">
+          <TrackedCheckoutLink
+            href="/packages"
+            surface="picks_bottom_bar"
+            packageSlug="sunday-full-slate-pack"
+            ctaLabel="picks_bottom_packages"
+            className="btn btn-primary min-h-11"
+          >
             Sunday Slate &amp; Packs ({ACTIVE_PRE_KICKOFF_PROMO_CODE})
-          </Link>
+          </TrackedCheckoutLink>
           <a
             href={FREE_WAR_ROOM_WHOP_URL}
             target="_blank"

@@ -560,6 +560,11 @@ export function RedlineWorld({
                     surface: "redline_plate_a",
                     cta_label: "all_slate_packs",
                   });
+                  capturePostHogEvent("checkout_cta_clicked", {
+                    surface: "redline_plate_a",
+                    cta_label: "all_slate_packs",
+                    destination: "/packages",
+                  });
                 }}
               >
                 All Slate Packs -&gt;
@@ -644,6 +649,11 @@ export function RedlineWorld({
                     capturePostHogEvent("packages_funnel_clicked", {
                       surface: "redline_plate_c",
                       cta_label: "full_pack_catalog",
+                    });
+                    capturePostHogEvent("checkout_cta_clicked", {
+                      surface: "redline_plate_c",
+                      cta_label: "full_pack_catalog",
+                      destination: "/packages#sunday-full-slate-pack",
                     });
                   }}
                 >
@@ -1063,13 +1073,15 @@ export function RedlineWorld({
                 <p>
                   Every graded play and pass is sealed in the public ledger at <Link href="/record">/record</Link> - unlock {activeSlate.slateLabel} ({activeSlate.matchupsSummary}) sides, totals, player props, and correlated 2-leg parlays when pre-game verification checks clear.
                 </p>
-                <a
+                <TrackedCheckoutLink
                   href="/packages#sunday-full-slate-pack"
+                  surface="redline_sealed_modal"
+                  ctaLabel="redline_open_active_slate_packs"
                   className="unlock-action-btn"
                   style={{ display: "inline-block", textDecoration: "none" }}
                 >
-                  Open Active Slate Packs →
-                </a>
+                  Open Active Slate Packs -&gt;
+                </TrackedCheckoutLink>
               </div>
             </div>
           </PanelFrame>

@@ -2,6 +2,7 @@
 
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import type { DfsPreviewCandidate, DfsPreviewEntry } from "@/lib/fantasy/dfs-preview";
 import { parseDkCsv } from "@/lib/fantasy/dk-import";
 import { buildDkUploadCsv } from "@/lib/fantasy/dk-csv-export";
@@ -725,19 +726,22 @@ export function DfsCommandCenter({
                   Members-Only Optimizer
                 </p>
                 <h3 className="mt-1 font-display text-xl font-semibold text-ion-white">
-                  Unlock the Full Week 13 DFS Lineup Builder &amp; Simulator
+                  Unlock the Full {week ? `Week ${week}` : "Active"} DFS Lineup Builder &amp; Simulator
                 </h3>
                 <p className="mt-1 max-w-2xl text-xs text-ion-2">
                   Build DraftKings portfolios, swap late injuries in one click, and inspect full ownership leverage in 3 simple steps:
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Link
+                <TrackedCheckoutLink
                   href="/packages"
+                  surface="dfs_optimizer_gate"
+                  ctaLabel="dfs_unlock_optimizer"
+                  week={week}
                   className="inline-flex items-center rounded border border-plasma bg-plasma px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-obsidian hover:bg-plasma-glow"
                 >
                   Unlock DFS Optimizer
-                </Link>
+                </TrackedCheckoutLink>
                 <Link
                   href="/auth/signin?callbackUrl=/fantasy/dfs"
                   className="inline-flex items-center rounded border border-signal/50 bg-signal/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-signal-soft hover:border-signal"

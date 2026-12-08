@@ -219,6 +219,7 @@ def _run_nfl_pregame_sync(
     events: list[dict[str, Any]] = []
     injury_count = 0
     weather_samples: dict[str, dict[str, Any]] = {}
+    downstream_steps: list[dict[str, Any]] = []
     neon_nfl_publish: dict[str, Any] | None = None
     founder_brief_publish: dict[str, Any] | None = None
 
@@ -246,6 +247,10 @@ def _run_nfl_pregame_sync(
                 degraded_reasons.append(f"open_meteo_{abbr}:{type(exc).__name__}")
 
         if run_downstream:
+            if os.environ.get("WEATHERNEXT_BQ_TABLE", "").strip():
+                downstream_steps.append(
+                    _run_bounded_py_step("scripts/ops/pull_weathernext_bigquery_ensemble.py")
+                )
             try:
                 from scripts.ops.publish_nfl_slate_to_neon import publish_nfl_slate_to_neon
 
@@ -278,6 +283,7 @@ def _run_nfl_pregame_sync(
         "weather_teams_sampled": sorted(weather_samples.keys()),
         "weather_samples": weather_samples,
         "events": events,
+        "downstream_steps": downstream_steps,
         "neon_nfl_publish": neon_nfl_publish,
         "founder_brief_publish": founder_brief_publish,
         "degraded_reasons": degraded_reasons,

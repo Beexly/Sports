@@ -86,5 +86,15 @@
     "claude-sonnet-4-6": "us.anthropic.claude-sonnet-4-6",
     "claude-opus-4-6": "us.anthropic.claude-opus-4-6-v1",
     "claude-opus-4-8": "us.anthropic.claude-opus-4-6-v1"
+  },
+  "bedrock_deprecation_actions_2026_12_07": {
+    "deprecated_model_id": "anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "aws_health_status": "LEGACY",
+    "legacy_since": "2026-10-08",
+    "extended_access_begins": "2027-01-08",
+    "end_of_life": "2027-04-08",
+    "verified_replacement_id": "us.anthropic.claude-sonnet-4-6",
+    "replacement_us_east_1_quota": { "tpm": 6000000, "rpm": 50 },
+    "code_guard": "apps/web/lib/claude-api/providers/bedrock.ts#DEPRECATED_BEDROCK_MODEL_REPLACEMENTS"
   }
 }

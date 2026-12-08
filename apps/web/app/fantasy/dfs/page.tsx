@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
 import {
   loadActiveDkNflPool,
@@ -146,6 +147,46 @@ export default async function DfsSuitePage() {
       <div className="mb-5">
         <NflAnalyticsTabs activeHref="/fantasy/dfs" />
       </div>
+
+      {!viewer.canUseFantasyFull ? (
+        <section
+          data-testid="dfs-top-conversion-strip"
+          className="mb-6 rounded-xl border border-plasma/40 bg-eclipse px-5 py-4 sm:px-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal-soft">
+                Week {week} Quick Unlock
+              </p>
+              <p className="mt-1 text-sm leading-6 text-ion-white">
+                Want full DraftKings Classic + Showdown lineups and published NFL picks? Pick one simple option:
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <TrackedCheckoutLink
+                href="/packages"
+                surface="dfs_hero_strip"
+                ctaLabel="dfs_hero_single_slate_packs"
+                week={week}
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-plasma px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-obsidian transition-opacity hover:opacity-90"
+              >
+                Single-Slate Packs ($9 - $29) -&gt;
+              </TrackedCheckoutLink>
+              <TrackedCheckoutLink
+                href="/pricing"
+                surface="dfs_hero_strip"
+                plan="founding-monthly"
+                price={39}
+                ctaLabel="dfs_hero_pro_monthly"
+                week={week}
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-signal/50 bg-carbon px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-signal-soft transition hover:border-signal hover:text-ion-white"
+              >
+                GSE Pro All-Access ($39/mo) -&gt;
+              </TrackedCheckoutLink>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* -- PRIMARY SURFACE: INTERACTIVE DFS COMMAND CENTER & SIM WORKBENCH -- */}
       <DfsCommandCenter
@@ -328,9 +369,15 @@ export default async function DfsSuitePage() {
               Unlock Full DFS Lineup Cores &amp; Official Game Picks
             </h2>
           </div>
-          <Link href="/packages" className="font-mono text-xs text-signal-soft underline">
+          <TrackedCheckoutLink
+            href="/packages"
+            surface="dfs_footer_packs"
+            ctaLabel="dfs_view_all_packs"
+            week={week}
+            className="font-mono text-xs text-signal-soft underline"
+          >
             View All Football Packs -&gt;
-          </Link>
+          </TrackedCheckoutLink>
         </div>
 
         <MembershipPlans gate={gate} availability={membershipAvailability} />

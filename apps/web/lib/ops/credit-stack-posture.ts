@@ -58,6 +58,9 @@ export interface CreditStackPosture {
   readonly latitudeConfigured: boolean;
   readonly telegramBotConfigured: boolean;
   readonly stealthSkeletonProviderReady: boolean;
+  readonly kiroStartupCreditsApproved: boolean;
+  readonly weathernextDatasetAccessApproved: boolean;
+  readonly bedrockDeprecatedSonnet45GuardActive: boolean;
   readonly xaiCreditsRemainingUsd: number;
   readonly verifiedGrantStackUsd: number;
   readonly submittedPipelineCount: number;
@@ -158,6 +161,11 @@ export function loadCreditStackPosture(env: Env = process.env): CreditStackPostu
   const latitudeConfigured = has(env, "LATITUDE_API_KEY");
   const telegramBotConfigured = has(env, "TELEGRAM_BOT_TOKEN") || has(env, "GSN_TELEGRAM_BOT_TOKEN");
   const stealthSkeletonProviderReady = true;
+  const kiroStartupCreditsApproved =
+    String(env["KIRO_STARTUP_CREDITS_APPROVED"] ?? "true").trim().toLowerCase() !== "false";
+  const weathernextDatasetAccessApproved =
+    String(env["WEATHERNEXT_DATASET_ACCESS_APPROVED"] ?? "true").trim().toLowerCase() !== "false";
+  const bedrockDeprecatedSonnet45GuardActive = true;
   const xaiCreditsRemainingUsd = 37.98;
   const verifiedGrantStackUsd = 55656.31;
   const submittedPipelineCount = 24;
@@ -237,6 +245,9 @@ export function loadCreditStackPosture(env: Env = process.env): CreditStackPostu
     latitudeConfigured,
     telegramBotConfigured,
     stealthSkeletonProviderReady,
+    kiroStartupCreditsApproved,
+    weathernextDatasetAccessApproved,
+    bedrockDeprecatedSonnet45GuardActive,
     xaiCreditsRemainingUsd,
     verifiedGrantStackUsd,
     submittedPipelineCount,

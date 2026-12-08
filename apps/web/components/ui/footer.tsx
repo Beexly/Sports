@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand/brand-lockup";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import { BRAND_NAME, CLOSING_LINE, GSN_NAME, HELPLINE, SOCIAL } from "@/lib/brand";
 
 /** Condensed footer — five destinations, not a sitemap. */
@@ -49,15 +50,27 @@ export function Footer() {
             <BrandLockup />
           </div>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {FOOTER_LINKS.map(({ label, href }) => (
-              <Link
-                key={href}
-                href={href}
-                className="font-mono text-[10px] uppercase tracking-[0.14em] text-ion-2 transition-colors hover:text-plasma"
-              >
-                {label}
-              </Link>
-            ))}
+            {FOOTER_LINKS.map(({ label, href }) =>
+              href === "/packages" ? (
+                <TrackedCheckoutLink
+                  key={href}
+                  href={href}
+                  surface="global_footer"
+                  ctaLabel="footer_packs"
+                  className="font-mono text-[10px] uppercase tracking-[0.14em] text-ion-2 transition-colors hover:text-plasma"
+                >
+                  {label}
+                </TrackedCheckoutLink>
+              ) : (
+                <Link
+                  key={href}
+                  href={href}
+                  className="font-mono text-[10px] uppercase tracking-[0.14em] text-ion-2 transition-colors hover:text-plasma"
+                >
+                  {label}
+                </Link>
+              ),
+            )}
           </nav>
           <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2">
             {SOCIAL_LINKS.map(({ href, label }) => (

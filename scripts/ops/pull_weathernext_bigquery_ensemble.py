@@ -30,6 +30,18 @@ OUT_PATH = REPO_ROOT / "data" / "weather" / "weathernext_50m_active_slate.json"
 
 WEATHERNEXT_ASSET = "projects/gcp-public-data-weathernext/assets/126478713_1_0"
 WEATHERNEXT_ZARR = "gs://weathernext/126478713_1_0/zarr"
+WEATHERNEXT_ACCESS_APPROVED_DATE = "2026-12-07"
+WEATHERNEXT3_EE_0P1_ASSET = "projects/gcp-public-data-weathernext/assets/weathernext_3_0_0_0p1deg"
+WEATHERNEXT3_EE_0P05_ASSET = "projects/gcp-public-data-weathernext/assets/weathernext_3_0_0_0p05deg"
+WEATHERNEXT3_FULL_ZARR = "gs://weathernext3_spatial/weathernext_3_0_0/zarr/"
+WEATHERNEXT3_STATS_ZARR = "gs://weathernext3_statistics_spatial/weathernext_3_0_0_statistics/zarr/"
+WEATHERNEXT_DUAL_ATTRIBUTION = (
+    "Google DeepMind WeatherNext attribution: historic experimental data (>= 1h old) "
+    "licensed under CC BY 4.0 (projects/gcp-public-data-weathernext/assets/126478713_1_0 & "
+    "weathernext_3_0_0_0p1deg); real-time experimental forecasts (< 1h old and future) "
+    "governed by the GDM Real-Time Weather Forecasting Experimental Data Terms of Use. "
+    "Experimental ensemble meteorology - not an official forecast or warning source."
+)
 DEFAULT_GCP_PROJECT = "galaxysportsedge"
 
 # 32 NFL teams: team, stadium, roof_category, lat, lon
@@ -69,6 +81,15 @@ NFL_STADIUMS: List[Dict[str, Any]] = [
 ]
 
 
+def resolve_schema_mode(table_fqn: str, requested_mode: str = "auto") -> str:
+    mode = (requested_mode or "auto").strip().lower()
+    if mode == "auto":
+        return "weathernext3_stats" if "weathernext_3" in (table_fqn or "").lower() else "ensemble"
+    if mode not in {"ensemble", "weathernext3_stats"}:
+        raise ValueError(f"Unsupported schema mode: {requested_mode}")
+    return mode
+
+
 def build_bigquery_sql(table_fqn: str, init_time_iso: str, valid_time_iso: str) -> str:
     return f"""
 WITH stadiums AS (
@@ -98,6 +119,58 @@ QUALIFY ROW_NUMBER() OVER (
 ) = 1
 ORDER BY s.team, member_id
 """.strip()
+
+
+def build_weathernext3_stats_sql(table_fqn: str, init_time_iso: str, valid_time_iso: str) -> str:
+    return f"""
+WITH stadiums AS (
+  SELECT team, stadium, roof_category, ST_GEOGPOINT(lon, lat) AS pt
+  FROM UNNEST(@stadiums)
+)
+SELECT
+  s.team,
+  s.stadium,
+  s.roof_category,
+  w.init_time,
+  f.time AS valid_time,
+  f.hours AS forecast_hour,
+  f.wind_speed_10m_mean,
+  f.wind_speed_10m_p10,
+  f.wind_speed_10m_p50,
+  f.wind_speed_10m_p90,
+  f.temperature_2m_p10,
+  f.temperature_2m_p50,
+  f.temperature_2m_p90,
+  f.total_precipitation_1hr_mean,
+  f.total_precipitation_1hr_p50,
+  f.total_precipitation_1hr_p90
+FROM `{table_fqn}` AS w
+JOIN stadiums AS s
+  ON ST_DWITHIN(w.geography, s.pt, 22000),
+UNNEST(w.forecast) AS f
+WHERE w.init_time = TIMESTAMP('{init_time_iso}')
+  AND f.time = TIMESTAMP('{valid_time_iso}')
+QUALIFY ROW_NUMBER() OVER (
+  PARTITION BY s.team
+  ORDER BY ST_DISTANCE(w.geography, s.pt) ASC
+) = 1
+ORDER BY s.team
+""".strip()
+
+
+def _exceedance_prob_from_quantiles(threshold: float, p10: float, p50: float, p90: float) -> float:
+    if threshold <= p10:
+        if p10 <= 0.0:
+            return 1.0
+        return round(min(1.0, 0.9 + 0.1 * max(0.0, (p10 - threshold) / max(p10, 1.0))), 3)
+    if threshold <= p50:
+        span = max(p50 - p10, 1e-6)
+        return round(max(0.0, min(1.0, 0.9 - 0.4 * ((threshold - p10) / span))), 3)
+    if threshold <= p90:
+        span = max(p90 - p50, 1e-6)
+        return round(max(0.0, min(1.0, 0.5 - 0.4 * ((threshold - p50) / span))), 3)
+    tail_scale = max(p90 - p50, 2.5)
+    return round(max(0.0, 0.1 * math.exp(-(threshold - p90) / tail_scale)), 3)
 
 
 def summarize_members(rows: List[Dict[str, float]]) -> Dict[str, Any]:
@@ -131,8 +204,44 @@ def summarize_members(rows: List[Dict[str, float]]) -> Dict[str, Any]:
     }
 
 
+def summarize_weathernext3_stats_row(row: Dict[str, Any]) -> Dict[str, Any]:
+    ms_to_mph = 2.236936
+    m_to_in = 39.3701
+
+    def _kelvin_to_f(k: float) -> float:
+        return round((float(k) - 273.15) * 9.0 / 5.0 + 32.0, 3)
+
+    wind_mean = round(float(row["wind_speed_10m_mean"]) * ms_to_mph, 3)
+    wind_p10 = round(float(row["wind_speed_10m_p10"]) * ms_to_mph, 3)
+    wind_p50 = round(float(row["wind_speed_10m_p50"]) * ms_to_mph, 3)
+    wind_p90 = round(float(row["wind_speed_10m_p90"]) * ms_to_mph, 3)
+
+    precip_mean_in = round(max(0.0, float(row.get("total_precipitation_1hr_mean", 0.0)) * m_to_in), 4)
+    precip_p50_in = max(0.0, float(row.get("total_precipitation_1hr_p50", 0.0)) * m_to_in)
+    precip_p90_in = max(0.0, float(row.get("total_precipitation_1hr_p90", 0.0)) * m_to_in)
+    precip_prob = _exceedance_prob_from_quantiles(0.01, 0.0, precip_p50_in, max(precip_p50_in, precip_p90_in))
+    if precip_p90_in < 0.01 and precip_mean_in < 0.005:
+        precip_prob = round(min(precip_prob, 0.08), 3)
+
+    return {
+        "memberCount": 64,
+        "windMeanMph": wind_mean,
+        "windQuantilesMph": {"p10": wind_p10, "p50": wind_p50, "p90": wind_p90},
+        "ensembleSpreadMph": round(max(0.0, wind_p90 - wind_p10), 3),
+        "pWindGte15": _exceedance_prob_from_quantiles(15.0, wind_p10, wind_p50, wind_p90),
+        "pWindGte20": _exceedance_prob_from_quantiles(20.0, wind_p10, wind_p50, wind_p90),
+        "precipProb": precip_prob,
+        "expectedPrecipIn": precip_mean_in,
+        "tempRangeF": {
+            "p10": _kelvin_to_f(row["temperature_2m_p10"]),
+            "p50": _kelvin_to_f(row["temperature_2m_p50"]),
+            "p90": _kelvin_to_f(row["temperature_2m_p90"]),
+        },
+    }
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="WeatherNext Gen 50-member BigQuery puller")
+    parser = argparse.ArgumentParser(description="WeatherNext Gen / WeatherNext 3 BigQuery puller")
     parser.add_argument(
         "--bq-table",
         default=os.environ.get("WEATHERNEXT_BQ_TABLE", ""),
@@ -141,6 +250,11 @@ def main() -> int:
     parser.add_argument("--project", default=os.environ.get("GCP_PROJECT", DEFAULT_GCP_PROJECT))
     parser.add_argument("--init-time", default="")
     parser.add_argument("--valid-time", default="")
+    parser.add_argument(
+        "--schema-mode",
+        choices=["auto", "ensemble", "weathernext3_stats"],
+        default=os.environ.get("WEATHERNEXT_SCHEMA_MODE", "auto"),
+    )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -149,15 +263,23 @@ def main() -> int:
             "schema": "gse.weathernext.50m_pull.status.v1",
             "generatedAtUtc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "gcpProject": args.project,
-            "earthEngineAsset": WEATHERNEXT_ASSET,
-            "historicZarr": WEATHERNEXT_ZARR,
-            "upstreamBranch": "feat/weathernext-ingestion-2026-12-07",
-            "upstreamBranchPresentOnOrigin": False,
+            "accessApproved": True,
+            "accessApprovedDate": WEATHERNEXT_ACCESS_APPROVED_DATE,
+            "earthEngineAssets": [WEATHERNEXT_ASSET, WEATHERNEXT3_EE_0P1_ASSET, WEATHERNEXT3_EE_0P05_ASSET],
+            "supportedBigQueryTables": [
+                f"{args.project}.weathernext.weathernext_3_0_0_0p1deg",
+                f"{args.project}.weathernext.weathernext_3_0_0_0p05deg",
+                f"{args.project}.weathernext.weathernext_gen",
+            ],
+            "gcsBuckets": [WEATHERNEXT3_FULL_ZARR, WEATHERNEXT3_STATS_ZARR, WEATHERNEXT_ZARR],
+            "schemaMode": resolve_schema_mode(args.bq_table, args.schema_mode),
             "bqTableConfigured": bool(args.bq_table),
             "verified": False,
+            "attribution": WEATHERNEXT_DUAL_ATTRIBUTION,
             "reason": (
-                "Waiting for feat/weathernext-ingestion-2026-12-07 or WEATHERNEXT_BQ_TABLE + "
-                "authenticated baxley.garrett@gmail.com GCP credentials before writing verified 50-member snapshot."
+                "Google WeatherNext access approved 2026-12-07; set WEATHERNEXT_BQ_TABLE "
+                "and GCP BigQuery credentials for baxley.garrett@gmail.com on project "
+                f"{args.project} to pull live forecast distributions without fabricating values."
             ),
             "stadiumCount": len(NFL_STADIUMS),
         }
@@ -170,8 +292,13 @@ def main() -> int:
         print(f"ERROR: google-cloud-bigquery package not installed ({exc})", file=sys.stderr)
         return 2
 
+    schema_mode = resolve_schema_mode(args.bq_table, args.schema_mode)
     client = bigquery.Client(project=args.project)
-    sql = build_bigquery_sql(args.bq_table, args.init_time, args.valid_time)
+    sql = (
+        build_weathernext3_stats_sql(args.bq_table, args.init_time, args.valid_time)
+        if schema_mode == "weathernext3_stats"
+        else build_bigquery_sql(args.bq_table, args.init_time, args.valid_time)
+    )
     job_config = bigquery.QueryJobConfig(
         query_parameters=[
             bigquery.ArrayQueryParameter(
@@ -181,28 +308,43 @@ def main() -> int:
             )
         ]
     )
-    rows_by_team: Dict[str, List[Dict[str, float]]] = {}
-    for row in client.query(sql, job_config=job_config).result():
-        rows_by_team.setdefault(row["team"], []).append(dict(row))
 
-    if not rows_by_team:
-        print("ERROR: BigQuery returned 0 WeatherNext rows; snapshot NOT written.", file=sys.stderr)
-        return 3
+    if schema_mode == "weathernext3_stats":
+        stadiums_payload: Dict[str, Dict[str, Any]] = {}
+        for row in client.query(sql, job_config=job_config).result():
+            row_dict = dict(row)
+            stadiums_payload[str(row_dict["team"])] = summarize_weathernext3_stats_row(row_dict)
+        if not stadiums_payload:
+            print("ERROR: BigQuery returned 0 WeatherNext 3 rows; snapshot NOT written.", file=sys.stderr)
+            return 3
+        member_count = 64
+        dataset_label = WEATHERNEXT3_EE_0P1_ASSET
+    else:
+        rows_by_team: Dict[str, List[Dict[str, float]]] = {}
+        for row in client.query(sql, job_config=job_config).result():
+            rows_by_team.setdefault(row["team"], []).append(dict(row))
+        if not rows_by_team:
+            print("ERROR: BigQuery returned 0 WeatherNext rows; snapshot NOT written.", file=sys.stderr)
+            return 3
+        stadiums_payload = {team: summarize_members(mrows) for team, mrows in rows_by_team.items()}
+        member_count = 50
+        dataset_label = WEATHERNEXT_ASSET
 
     out_payload = {
         "schema": "gse.weathernext.50m_active_slate.v1",
-        "dataset": WEATHERNEXT_ASSET,
+        "dataset": dataset_label,
+        "schemaMode": schema_mode,
         "gcpProject": args.project,
         "forecastInitUtc": args.init_time,
         "generatedAtUtc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "verified": True,
-        "memberCount": 50,
-        "attribution": "CC BY 4.0 attribution: Google DeepMind WeatherNext (experimental ensemble meteorology).",
-        "stadiums": {team: summarize_members(mrows) for team, mrows in rows_by_team.items()},
+        "memberCount": member_count,
+        "attribution": WEATHERNEXT_DUAL_ATTRIBUTION,
+        "stadiums": stadiums_payload,
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(out_payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote verified 50-member snapshot for {len(rows_by_team)} stadiums to {OUT_PATH}")
+    print(f"Wrote verified {schema_mode} snapshot for {len(stadiums_payload)} stadiums to {OUT_PATH}")
     return 0
 
 

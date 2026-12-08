@@ -159,4 +159,13 @@ is still billing cash — auto has nothing to route to.
 - Paying Odds API while free settle is healthy  
 - Flipping LIVE_BOARD to “demo” for investors  
 
+---
+
+## 2026-12-07 Infrastructure, Deprecation & Vendor Triage Updates
+
+- **Kiro for Startups Credits Approved:** 1-year startup credits active (`kiroStartupCreditsApproved: true` in `credit-stack-posture.ts`). **Mandatory Double-Billing Guard:** connect Kiro Startup Credits to the organization's billing via AWS IAM Identity Center, cancel any paid individual Kiro subscriptions, sign out completely, and sign back in using organization identity before team usage.
+- **Google WeatherNext Data Access Accepted (`2026-12-07`):** Accepted for Earth Engine, BigQuery (`weathernext_3_0_0_0p1deg`, `weathernext_3_0_0_0p05deg`), and Google Cloud Storage Zarr buckets (`gs://weathernext3_spatial/weathernext_3_0_0/zarr/`, `gs://weathernext3_statistics_spatial/weathernext_3_0_0_statistics/zarr/`). Historic data (`>= 1h` old) carries CC BY 4.0 attribution; real-time/future forecasts (`< 1h` old and future) carry GDM Real-Time Weather Forecasting Experimental Data Terms of Use (`scripts/ops/pull_weathernext_bigquery_ensemble.py` + `apps/web/lib/weather/weathernext-signal.ts`).
+- **AWS Bedrock Deprecation Guard (`anthropic.claude-sonnet-4-5-20250929-v1:0`):** Legacy state active (quota increases frozen; Extended Access `2027-01-08`; EOL `2027-04-08`) on Account `034220092205` (`us-east-1`). `DEPRECATED_BEDROCK_MODEL_REPLACEMENTS` in `apps/web/lib/claude-api/providers/bedrock.ts` automatically upgrades any legacy Sonnet 4.5 map entry to verified `us.anthropic.claude-sonnet-4-6` (`6,000,000 TPM / 50 RPM`) or `global.anthropic.claude-sonnet-4-6`.
+- **Snowflake Inbound Sales (`krysta.schwab@snowflake.com`):** **DECLINED** under Standing Core Doctrine #5 (Uncompressed Zero-Waste Cost Doctrine). Neon PostgreSQL (`gse-postgres`) + DuckDB/Polars + credited GCP BigQuery/Cloud Run + PostHog Cloud cover 100% of OLTP, lake, meteorology, and product telemetry at ~$0 incremental cash.
+
 **Index:** Action Pack v3 · FUNDING_PARTNERSHIP_ALIGNMENT_MASTER · JYNX_COST_STACK · BEDROCK_CREDIT_INTEGRATION · CREDIT_ENV_ACTIVATION_CHECKLIST

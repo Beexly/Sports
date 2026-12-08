@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { MobileNav } from "@/components/ui/mobile-nav";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 import { signOutWithGoogleCleanup } from "@/lib/auth/google-gsi-client";
 
 interface WhoAmIResponse {
@@ -82,9 +83,14 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
         <Link href="/auth/signin" className="btn btn-ghost btn-sm">
           Sign in
         </Link>
-        <Link href="/packages" className="world-header-cta">
+        <TrackedCheckoutLink
+          href="/packages"
+          surface="global_nav_compact"
+          ctaLabel="nav_compact_get_picks"
+          className="world-header-cta"
+        >
           Get Picks -&gt;
-        </Link>
+        </TrackedCheckoutLink>
         <MobileNav isFounder={isFounder} isSignedIn={isSignedIn} onSignOut={handleSignOut} />
       </div>
     );
@@ -122,12 +128,20 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
             >
               {displayName}
             </Link>
-            <Link
-              href={state?.tier === "FREE" ? "/packages" : "/dashboard"}
-              className="btn btn-primary btn-sm"
-            >
-              {state?.tier === "FREE" ? "Get Today's Picks" : `${state?.tier ?? "MEMBER"} DESK`}
-            </Link>
+            {state?.tier === "FREE" ? (
+              <TrackedCheckoutLink
+                href="/packages"
+                surface="global_nav_desktop"
+                ctaLabel="nav_free_tier_get_todays_picks"
+                className="btn btn-primary btn-sm"
+              >
+                Get Today&apos;s Picks
+              </TrackedCheckoutLink>
+            ) : (
+              <Link href="/dashboard" className="btn btn-primary btn-sm">
+                {`${state?.tier ?? "MEMBER"} DESK`}
+              </Link>
+            )}
             <button
               type="button"
               onClick={handleSignOut}
@@ -142,9 +156,14 @@ export function NavAuthClient({ compact = false }: { readonly compact?: boolean 
             <Link href="/auth/signin" className="btn btn-ghost btn-sm">
               Sign in
             </Link>
-            <Link href="/packages" className="btn btn-primary btn-sm">
+            <TrackedCheckoutLink
+              href="/packages"
+              surface="global_nav_desktop"
+              ctaLabel="nav_get_todays_picks"
+              className="btn btn-primary btn-sm"
+            >
               Get Today&apos;s Picks
-            </Link>
+            </TrackedCheckoutLink>
           </>
         )}
       </div>

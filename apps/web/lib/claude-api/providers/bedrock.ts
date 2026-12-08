@@ -86,6 +86,16 @@ export function isBedrockProviderSelected(env: Env = process.env): boolean {
 }
 
 /**
+ * AWS Health deprecation replacements (Legacy since 2026-10-08 / flagged 2026-12-07; EOL 2027-04-08):
+ * automatically upgrade any configured Sonnet 4.5 ID to verified Sonnet 4.6 on Account 034220092205.
+ */
+export const DEPRECATED_BEDROCK_MODEL_REPLACEMENTS: Readonly<Record<string, string>> = {
+  "anthropic.claude-sonnet-4-5-20250929-v1:0": "us.anthropic.claude-sonnet-4-6",
+  "us.anthropic.claude-sonnet-4-5-20250929-v1:0": "us.anthropic.claude-sonnet-4-6",
+  "global.anthropic.claude-sonnet-4-5-20250929-v1:0": "global.anthropic.claude-sonnet-4-6",
+};
+
+/**
  * Map an Anthropic model id (what our call sites use) to the Bedrock model id for
  * this account/region. Sourced only from `BEDROCK_MODEL_MAP` (JSON) — no guessed
  * built-in defaults, because Bedrock ids vary by account and must be verified in
@@ -101,7 +111,12 @@ export function resolveBedrockModelId(anthropicModelId: string, env: Env = proce
       throw new BedrockConfigError("BEDROCK_MODEL_MAP is not valid JSON.");
     }
     const mapped = map[anthropicModelId];
-    if (typeof mapped === "string" && mapped.trim()) return mapped.trim();
+    if (typeof mapped === "string") {
+      const trimmed = mapped.trim();
+      if (trimmed) {
+        return DEPRECATED_BEDROCK_MODEL_REPLACEMENTS[trimmed] ?? trimmed;
+      }
+    }
   }
   throw new BedrockConfigError(
     `No Bedrock model id mapped for "${anthropicModelId}". Set BEDROCK_MODEL_MAP ` +

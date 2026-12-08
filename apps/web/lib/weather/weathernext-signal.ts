@@ -132,7 +132,7 @@ export interface Week13HistoricVerificationArtifact {
 }
 
 export const WEATHERNEXT_ATTRIBUTION_TEXT =
-  "CC BY 4.0 attribution: Google DeepMind WeatherNext (projects/gcp-public-data-weathernext/assets/126478713_1_0). Experimental ensemble meteorology - not an official forecast or warning source.";
+  "Google DeepMind WeatherNext attribution: historic experimental data (>= 1h old) licensed under CC BY 4.0 (projects/gcp-public-data-weathernext/assets/126478713_1_0 & weathernext_3_0_0_0p1deg); real-time experimental forecasts (< 1h old and future) governed by the GDM Real-Time Weather Forecasting Experimental Data Terms of Use. Experimental ensemble meteorology - not an official forecast or warning source.";
 
 export const ALL_32_STADIUM_ROOF_REGISTRY: readonly StadiumRoofRegistryEntry[] = [
   // 20 Outdoor stadiums

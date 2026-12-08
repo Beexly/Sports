@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BRAND_COLORS } from "@/lib/brand";
 import { getCurrentPricingPhase } from "@/lib/pricing/pricing-phases";
+import { TrackedCheckoutLink } from "@/components/analytics/tracked-checkout-link";
 
 /**
  * TierGatePanel — the cinematic "members only" seal.
@@ -85,8 +86,12 @@ export function TierGatePanel({
         <p className="mt-3 max-w-lg text-balance text-sm leading-relaxed text-ink-300">{blurb}</p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Link
+          <TrackedCheckoutLink
             href="/pricing"
+            surface={`tier_gate_${need.toLowerCase()}`}
+            plan={need.toLowerCase()}
+            price={price}
+            ctaLabel={`tier_gate_unlock_${need.toLowerCase()}`}
             className="rounded-full px-7 py-3 text-sm font-semibold transition-transform duration-200 hover:scale-[1.03]"
             style={{
               color: BRAND_COLORS.obsidianBlack,
@@ -95,7 +100,7 @@ export function TierGatePanel({
             }}
           >
             Unlock with {need === "PRO" ? "Pro" : "Elite"} · ${price}/mo
-          </Link>
+          </TrackedCheckoutLink>
           <Link
             href="/auth/signin"
             className="text-sm text-ink-300 underline-offset-4 transition-colors hover:text-white hover:underline"
