@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-08T04:55:52.595918+00:00",
+  "mnf_status": {
+    "state": "post",
+    "detail": "Final",
+    "DAL": 10,
+    "SEA": 36
+  },
+  "weather": null,
+  "tickets": [
+    {
+      "id": "T1_NBA_3PICK",
+      "staked": 9.86,
+      "max_payout": 46.0,
+      "legs": [
+        {
+          "leg": "MPJ Under 7.5 Reb",
+          "status": "HIT",
+          "actual": 6.0
+        },
+        {
+          "leg": "Saddiq Bey Under 4.5 Reb",
+          "status": "HIT",
+          "actual": 3.0
+        },
+        {
+          "leg": "Yaxel Lendeborg 2+ 3PM",
+          "status": "MISS",
+          "actual": 0.0
+        }
+      ],
+      "ticket_status": "LOST",
+      "returned": 0.0,
+      "w9_w13_guardrail_audit": {
+        "allowed": true,
+        "tier": "APPROVED_PROP",
+        "violations": []
+      }
+    },
+    {
+      "id": "T2_SEA_TT_U30_5",
+      "staked": 19.8,
+      "max_payout": 33.0,
+      "legs": [
+        {
+          "leg": "SEA Team Total Under 30.5",
+          "status": "MISS",
+          "actual": 36
+        }
+      ],
+      "ticket_status": "LOST",
+      "returned": 0.0,
+      "w9_w13_guardrail_audit": {
+        "allowed": true,
+        "tier": "CORE_ENVIRONMENT_SUPERPOWER",
+        "violations": []
+      }
+    },
+    {
+      "id": "T3_DAL_PASS_3PICK_BOOST",
+      "staked": 9.86,
+      "max_payout": 53.23,
+      "legs": [
+        {
+          "leg": "Dak 23+ Comp",
+          "status": "MISS",
+          "actual": 16.0
+        },
+        {
+          "leg": "Lamb Over 81.5 Rec Yds",
+          "status": "HIT",
+          "actual": 99.0
+        },
+        {
+          "leg": "Pickens Over 63.5 Rec Yds",
+          "status": "MISS",
+          "actual": 23.0
+        }
+      ],
+      "ticket_status": "LOST",
+      "returned": 0.0,
+      "w9_w13_guardrail_audit": {
+        "allowed": true,
+        "tier": "APPROVED_PROP",
+        "violations": []
+      }
+    },
+    {
+      "id": "T4_SEA_CHARB_2PICK",
+      "staked": 9.8,
+      "max_payout": 20.0,
+      "legs": [
+        {
+          "leg": "SEA -2.5",
+          "status": "HIT",
+          "actual": 26
+        },
+        {
+          "leg": "Zach Charbonnet Anytime TD",
+          "status": "HIT",
+          "actual": 2.0
+        }
+      ],
+      "ticket_status": "WON",
+      "returned": 20.0,
+      "w9_w13_guardrail_audit": {
+        "allowed": true,
+        "tier": "APPROVED_PROP",
+        "violations": []
+      }
+    },
+    {
+      "id": "T5_MNF_5PICK_ALT",
+      "staked": 13.05,
+      "max_payout": 176.0,
+      "legs": [
+        {
+          "leg": "Total Under 54.5",
+          "status": "HIT",
+          "actual": 46
+        },
+        {
+          "leg": "DAL +12.5",
+          "status": "MISS",
+          "actual": -26
+        },
+        {
+          "leg": "Lamb 80+ Rec Yds",
+          "status": "HIT",
+          "actual": 99.0
+        },
+        {
+          "leg": "Pickens 50+ Rec Yds",
+          "status": "MISS",
+          "actual": 23.0
+        },
+        {
+          "leg": "Tory Horton Over 6.5 Rec Yds",
+          "status": "MISS",
+          "actual": 0.0
+        }
+      ],
+      "ticket_status": "LOST",
+      "returned": 0.0,
+      "w9_w13_guardrail_audit": {
+        "allowed": true,
+        "tier": "APPROVED_PROP",
+        "violations": []
+      }
+    },
+    {
+      "id": "T6_CARRYOVER_4PICK",
+      "staked": 4.97,
+      "max_payout": 52.0,
+      "legs": [
+        {
+          "leg": "Mason Rudolph 1+ INT (Dec 6)",
+          "status": "HIT",
+          "actual": 1
+        },
+        {
+          "leg": "Sam Darnold Over 6.5 Rush Yds",
+          "status": "HIT",
+          "actual": 8.0
+        },
+        {
+          "leg": "Brandon Aubrey 2+ FGs",
+          "status": "MISS",
+          "actual": 1.0
+        },
+        {
+          "leg": "Dak Prescott 1+ INT",
+          "status": "HIT",
+          "actual": 2.0
+        }
+      ],
+      "ticket_status": "LOST",
+      "returned": 0.0,
+      "w9_w13_guardrail_audit": {
+        "allowed": true,
+        "tier": "APPROVED_PROP",
+        "violations": []
+      }
+    }
+  ],
+  "dfs_w13_mnf_slots": {
+    "Sam Darnold": {
+      "team": "SEA",
+      "passing": {
+        "C/ATT": "10/14",
+        "YDS": "137",
+        "AVG": "9.8",
+        "TD": "0",
+        "INT": "0",
+        "SACKS": "1-9",
+        "QBR": "78.2",
+        "RTG": "102.4"
+      },
+      "rushing": {
+        "CAR": "1",
+        "YDS": "8",
+        "AVG": "8.0",
+        "TD": "0",
+        "LONG": "8"
+      }
+    },
+    "Zach Charbonnet": {
+      "team": "SEA",
+      "rushing": {
+        "CAR": "23",
+        "YDS": "111",
+        "AVG": "4.8",
+        "TD": "2",
+        "LONG": "34"
+      },
+      "receiving": {
+        "REC": "2",
+        "YDS": "14",
+        "AVG": "7.0",
+        "TD": "0",
+        "LONG": "20",
+        "TGTS": "2"
+      },
+      "fumbles": {
+        "FUM": "1",
+        "LOST": "0",
+        "REC": "0"
+      }
+    },
+    "Jaxon Smith-Njigba": {
+      "team": "SEA",
+      "receiving": {
+        "REC": "2",
+        "YDS": "32",
+        "AVG": "16.0",
+        "TD": "0",
+        "LONG": "24",
+        "TGTS": "3"
+      }
+    },
+    "AJ Barner": {
+      "team": "SEA",
+      "rushing": {
+        "CAR": "3",
+        "YDS": "2",
+        "AVG": "0.7",
+        "TD": "2",
+        "LONG": "1"
+      },
+      "receiving": {
+        "REC": "1",
+        "YDS": "34",
+        "AVG": "34.0",
+        "TD": "0",
+        "LONG": "34",
+        "TGTS": "2"
+      }
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "schema_version": "2026-12-08.w9-w13-learning-loop.v2",
+  "run_id": "w9-w13-forensic-deep-research-2026-12-07",
+  "generated_at_utc": "2026-12-08T04:58:00Z",
+  "codified_module": "intelligence/gates/learning_loop_w9_w13_guardrails.py",
+  "portfolio_baseline": {
+    "receipt_inventory_path": ".skill-librarian/runs/w9-w13-forensic-deep-research-2026-12-07/evidence/w1-user-receipts-inventory.json",
+    "autopsy_json_path": "docs/predictions/research/2026-12-07/post_mnf_dal_sea_autopsy_2026_12_07.json",
+    "w12_w13_settled_predictions": {
+      "record": "8-4",
+      "win_rate": 0.6667,
+      "staked_usd": 187.08,
+      "returned_usd": 326.34,
+      "net_usd": 139.26,
+      "macro_environment_subset": "8-0 (+194.20 USD net on 132.14 USD staked)",
+      "standalone_prop_subset": "0-4 (-54.94 USD net on 54.94 USD staked)"
+    },
+    "dec7_mnf_predictions": {
+      "record": "1-5",
+      "staked_usd": 67.34,
+      "returned_usd": 20.00,
+      "net_usd": -47.34,
+      "halftime_parlay_record": "0-5 legs (-10.00 USD)"
+    },
+    "w9_w13_dfs": {
+      "lineups_audited": 7,
+      "cashes": 1,
+      "cash_amount_usd": 6.00,
+      "closest_miss": "Thanksgiving 75K Special (173.44 vs 173.82 min cash at #3919, -0.38 FPTS)"
+    }
+  },
+  "implemented_guardrails": [
+    {
+      "rule_id": "GARBAGE_TIME_QB_PASS_YDS_UNDER_BLOCK",
+      "implemented_in": "intelligence/gates/learning_loop_w9_w13_guardrails.py:99-115",
+      "surface": "predictions",
+      "severity": "BLOCK",
+      "evidence_ids": ["W13_CAR_MIN", "ESPN_401873106", "SOURCE_1", "SOURCE_2", "SOURCE_3", "w1-user-receipts-inventory"],
+      "failure_case": "CAR 17 @ MIN 30 (Dec 6, 2026): Bryce Young Under 218.5 Pass Yds lost $24.96 despite 23 gross passing yards in 1H because trailing 20-0 forced 29 2H attempts for 232 gross 2H yards (255 total).",
+      "pre_lock_trigger": {
+        "market": "qb_pass_yds",
+        "direction": "UNDER",
+        "period": "FULL",
+        "implemented_predicate": "team_spread >= 4.5 OR implied_win_prob <= 0.36"
+      },
+      "action": "Block full-game QB passing yards UNDER for underdogs meeting spread/win-prob trigger; switch to 1H passing yards UNDER, Team Total UNDER, or Opponent Spread."
+    },
+    {
+      "rule_id": "FRAGILE_WR_LOW_LINE_UNDER_COMBO_BLOCK",
+      "implemented_in": "intelligence/gates/learning_loop_w9_w13_guardrails.py:118-137",
+      "surface": "predictions",
+      "severity": "BLOCK",
+      "evidence_ids": ["W13_HOU_PIT", "ESPN_401873107", "SOURCE_4", "SOURCE_5", "w1-user-receipts-inventory"],
+      "failure_case": "HOU 10 @ PIT 13 (Dec 6, 2026): Alt Total U39.5 and Total TDs U3.5 won cleanly, while attaching Xavier Hutchinson U24.5 Rec Yds busted the 3-pick ticket ($14.80) after PIT erased Nico Collins (3/15) and Hutchinson broke a 45-yd Q2 catch (4/83).",
+      "pre_lock_trigger": {
+        "market": "wr_rec_yds",
+        "direction": "UNDER",
+        "implemented_predicate": "len(normalized_legs) >= 2 AND has_total_or_td_under (game_total/alt_total/total_tds UNDER) AND line < 35.0"
+      },
+      "action": "Drop sub-35.0 WR receiving yardage Unders inside Total/TD Under combos and keep the pure macro environment combo."
+    },
+    {
+      "rule_id": "BACKUP_RB_REC_PASS_PRO_TRAP_BLOCK",
+      "implemented_in": "intelligence/gates/learning_loop_w9_w13_guardrails.py:140-159",
+      "surface": "predictions",
+      "severity": "BLOCK",
+      "evidence_ids": ["W13_CIN_CLE", "ESPN_401873097", "SOURCE_8", "SOURCE_9", "SOURCE_10", "SOURCE_11", "w1-user-receipts-inventory"],
+      "failure_case": "CIN 10 @ CLE 27 (Dec 6, 2026): Samaje Perine Over 6.5 Rec Yds finished 0 targets / 0 catches ($5.43 lost on 4-pick) after an opening-drive fumble (w1-telemetry fumbles_box), 5 Burrow sacks (-32 yds), and Ja'Marr Chase absorbing 23 targets.",
+      "pre_lock_trigger": {
+        "market": "rb_rec_yds",
+        "direction": "OVER",
+        "implemented_predicate": "is_backup_rb == True AND starter_active (True if None) AND (opp_pass_rush_tier == 'ELITE' OR opp_sack_rate >= 0.065)"
+      },
+      "action": "Block backup RB receiving Overs against elite pass rush when RB1 is active; only play RB receiving Overs on route-running RB1s or when RB1 is OUT."
+    },
+    {
+      "rule_id": "LOW_TOTAL_UNDERDOG_PASS_TD_OVER_BLOCK",
+      "implemented_in": "intelligence/gates/learning_loop_w9_w13_guardrails.py:162-195",
+      "surface": "predictions",
+      "severity": "BLOCK",
+      "evidence_ids": ["W12_NO_CIN", "ESPN_401873087", "SOURCE_12", "SOURCE_13", "SOURCE_14", "w1-user-receipts-inventory"],
+      "failure_case": "NO 9 @ CIN 19 (Nov 29, 2026): Tyler Shough Over 1.5 Pass TDs ($9.75 loss) conflicted with winning CIN -8.5 ($19.98 -> $37.00), while Shough suffered an AC joint injury and NO committed 4 turnovers on downs in rain.",
+      "pre_lock_trigger": {
+        "market": "qb_pass_tds",
+        "direction": "OVER",
+        "implemented_predicate": "line >= 1.5 AND ((team_implied_total <= 20.5 AND team_spread >= 3.5) OR conflicting_opp_spread (same game opposing spread <= -6.5))"
+      },
+      "action": "Skip Pass TD Overs >= 1.5 on low-total underdogs (team_implied_total <= 20.5 and spread >= 3.5) or conflicting favorite-spread cards."
+    },
+    {
+      "rule_id": "BLOCKING_TE_AND_LOW_TARGET_SHARE_BLOCK",
+      "implemented_in": "intelligence/gates/learning_loop_w9_w13_guardrails.py:214-235",
+      "surface": "dfs",
+      "severity": "BLOCK",
+      "evidence_ids": ["TG_DAL_PHI", "W11_TEN_DAL", "W9_DET_MIA", "SOURCE_31", "SOURCE_37", "w1-user-receipts-inventory"],
+      "failure_case": "Sub-$4k low-route punts Brevyn Spann-Ford ($3,000, 1 tgt, 2.50 FPTS), Gunnar Helm ($3,300, 3 tgts, 3.40 FPTS), and Greg Dulcich ($3,100, 4 tgts, 3.40 FPTS) drained lineups, costing Thanksgiving min cash by 0.38.",
+      "pre_lock_trigger": {
+        "market": "dfs_wr_te_role_gate",
+        "implemented_predicate": "position in {'WR', 'TE'} AND salary < 4000.0 AND (is_blocking_te == True OR route_participation < 0.55 OR target_share < 0.12)"
+      },
+      "action": "Require >= 55% route participation and >= 12% target share on all sub-$4,000 WRs and TEs."
+    },
+    {
+      "rule_id": "CHEAP_QB_SHOOTOUT_ENV_RULE",
+      "implemented_in": "intelligence/gates/learning_loop_w9_w13_guardrails.py:238-253",
+      "surface": "dfs",
+      "severity": "BLOCK",
+      "evidence_ids": ["TG_DAL_PHI", "W11_TEN_DAL", "W9_DET_MIA", "W10_NO_CAR", "SOURCE_21", "SOURCE_22", "SOURCE_26", "w1-user-receipts-inventory"],
+      "failure_case": "Winners Joe Milton III ($4,600 -> 34.74 in PHI 39 @ DAL 38) and Cam Ward ($5,500 -> 23.22 in DAL 51 @ TEN 30) succeeded in high-total shootouts; Malik Willis ($5,100 -> 4.82, core IR) and Tyler Shough ($5,600 -> 11.98) failed in slow sub-44.5 games.",
+      "pre_lock_trigger": {
+        "market": "dfs_qb_env_gate",
+        "implemented_predicate": "position == 'QB' AND salary <= 5600.0 AND game_total < 44.5 AND proj_rush_yds < 45.0"
+      },
+      "action": "Restrict sub-$5,600 QBs strictly to >= 44.5 total shootouts or true >= 45 projected rush-yard runners."
+    },
+    {
+      "rule_id": "PUNT_DST_OPP_TOTAL_CAP",
+      "implemented_in": "intelligence/gates/learning_loop_w9_w13_guardrails.py:256-270",
+      "surface": "dfs",
+      "severity": "BLOCK",
+      "evidence_ids": ["W10_JAX_TEN", "W11_TB_DET", "W12_CLE_LV", "TG_BUF_KC", "SOURCE_33", "SOURCE_34", "SOURCE_38", "w1-user-receipts-inventory"],
+      "failure_case": "Titans DST ($2,000 -> -1.00 vs 40 PA to JAX) and Bucs DST ($2,500 -> 0.00 vs 31 PA in DET home win) failed, whereas Chiefs DST ($2,600 -> 10.00 vs 13 PA in BUF 13 - KC 10, 2 sacks, 2 INT, 7-13 PA tier) and Raiders DST ($2,300 -> 9.00 vs 13 PA in LV 16 - CLE 13) succeeded.",
+      "pre_lock_trigger": {
+        "market": "dfs_dst_env_gate",
+        "implemented_predicate": "position == 'DST' AND salary <= 2800.0 AND opp_implied_total >= 24.5"
+      },
+      "action": "Only roster <= $2,800 punt DSTs against offenses implied < 24.5 points."
+    },
+    {
+      "rule_id": "MAX_ONE_SUB_4K_PUNT_RULE",
+      "implemented_in": "intelligence/gates/learning_loop_w9_w13_guardrails.py:281-296",
+      "surface": "dfs",
+      "severity": "BLOCK",
+      "evidence_ids": ["TG_DAL_PHI", "W10_HOU_CLE", "SOURCE_30", "SOURCE_37", "w1-user-receipts-inventory"],
+      "failure_case": "Thanksgiving $75K missed cash by 0.38 FPTS with 3 sub-$4k non-DST punts scoring 9.9 FPTS combined (Cooper $3,600 -> 2.40, Spann-Ford $3,000 -> 2.50, Raymond $3,500 -> 5.00); W10 Rayzerr #7 had 2 sub-$4k non-DST punts (Dell $3,900 -> 5.10, Waller $3,600 -> 4.40) plus Titans DST.",
+      "pre_lock_trigger": {
+        "market": "dfs_lineup_construction",
+        "implemented_predicate": "count(position != 'DST' AND salary < 4000.0) > 1"
+      },
+      "action": "Cap every 9-man DraftKings Classic lineup at <= 1 sub-$4,000 non-DST player."
+    },
+    {
+      "rule_id": "QB_VS_OPP_DST_CONFLICT",
+      "implemented_in": "intelligence/gates/learning_loop_w9_w13_guardrails.py:305-319",
+      "surface": "dfs",
+      "severity": "BLOCK",
+      "evidence_ids": ["W12_CLE_LV", "SOURCE_24", "SOURCE_25", "SOURCE_38", "w1-user-receipts-inventory"],
+      "failure_case": "W12 Rayzerr #9 paired Cleveland QB Deshaun Watson ($5,400 -> 17.40) against own Raiders DST ($2,300 -> 9.00 via 3 sacks + Corley fumble), capping upside at Rank 7/42.",
+      "pre_lock_trigger": {
+        "market": "dfs_lineup_construction",
+        "implemented_predicate": "dst_team in qb_opponents"
+      },
+      "action": "Strictly forbid pairing a DST against your own lineup's QB."
+    }
+  ],
+  "proposed_guardrail_candidates": [
+    {
+      "candidate_id": "W13_MNF_PINNACLE_EV_SANITY_CAP",
+      "target_code_location": "gse-main/scripts/ops/gse_sniper_card.py:evaluate_sniper_candidate (max_claimed_edge 0.12 -> 0.04)",
+      "surface": "predictions_engine",
+      "status": "PROPOSED_NOT_YET_CODED",
+      "evidence_ids": ["W13_DAL_SEA", "ESPN_401873108", "SOURCE_18", "SOURCE_19", "SOURCE_20", "post_mnf_dal_sea_autopsy_2026_12_07"],
+      "failure_case": "SEA Team Total Under 30.5 (T2_SEA_TT_U30_5, $19.80 -> $0) fired with max_claimed_edge=0.12 based on Lucas/Bradford OL injuries; Seattle ran 41 times for 208 yds + 4 rush TDs aided by 7 DAL defensive offsides and scored 36.",
+      "proposed_trigger": {
+        "market": "sides_totals_team_totals",
+        "conditions": [
+          "claimed_edge > 0.040",
+          "independent_confirmed_signals < 2 OR rush_scheme_substitution_stress_tested == false"
+        ]
+      },
+      "action": "Tighten gse_sniper_card.py max_claimed_edge from 0.12 to 0.04 (+4.0%) and auto-quarantine unverified >4% divergences."
+    },
+    {
+      "candidate_id": "W13_MNF_CORE_PARLAY_TWO_LEG_CAP",
+      "target_code_location": "intelligence/gates/learning_loop_w9_w13_guardrails.py (new leg-count guard)",
+      "surface": "predictions_ticket_builder",
+      "status": "PROPOSED_NOT_YET_CODED",
+      "evidence_ids": ["post_mnf_dal_sea_autopsy_2026_12_07", "T1_NBA_3PICK", "T3_DAL_PASS_3PICK_BOOST", "T4_SEA_CHARB_2PICK", "T5_MNF_5PICK_ALT", "T6_CARRYOVER_4PICK", "w1-user-receipts-inventory"],
+      "failure_case": "On Dec 7, T4_SEA_CHARB_2PICK (2-leg correlated script) won $9.80 -> $20.00, while all 3-to-5-leg combos (T1, T3, T5, T6) plus the $10 5-leg halftime parlay missed (0-4 multi-leg tickets + 0-5 halftime legs).",
+      "proposed_trigger": {
+        "market": "predictions_combo_tickets",
+        "conditions": [
+          "leg_count > 2",
+          "stake_usd > 0.15 * standard_unit"
+        ]
+      },
+      "action": "Enforce a 2-leg cap on core bankroll tickets; isolate any 3+ leg longshots to <= 0.15u."
+    },
+    {
+      "candidate_id": "W13_MNF_CONTRADICTORY_SCRIPT_COMBO_BLOCK",
+      "target_code_location": "intelligence/gates/learning_loop_w9_w13_guardrails.py (cross-leg script validator)",
+      "surface": "predictions_ticket_builder",
+      "status": "PROPOSED_NOT_YET_CODED",
+      "evidence_ids": ["post_mnf_dal_sea_autopsy_2026_12_07", "T5_MNF_5PICK_ALT", "W13_DAL_SEA"],
+      "failure_case": "T5_MNF_5PICK_ALT combined Alt Total U54.5 with DAL +12.5, two DAL WR Overs (Lamb 80+, Pickens 50+), and SEA WR4 Tory Horton O6.5 Rec Yds (missed on DAL +12.5 at -26, Pickens at 23, Horton at 0.0).",
+      "proposed_trigger": {
+        "market": "same_game_combo",
+        "conditions": [
+          "alt_game_under_present == true",
+          "count(distinct_wr_receiving_overs) >= 2"
+        ]
+      },
+      "action": "Block same-game combos combining game totals UNDER with >= 2 receiver yardage Overs or mixed team dominance theses."
+    },
+    {
+      "candidate_id": "W13_POST_SURGERY_SNAP_CAP_MIDPRICE_GATE",
+      "target_code_location": "intelligence/gates/learning_loop_w9_w13_guardrails.py (extend WR/TE snap-cap check to salary <= 5000)",
+      "surface": "dfs",
+      "status": "PROPOSED_NOT_YET_CODED",
+      "evidence_ids": ["W13_CAR_MIN", "SOURCE_32", "SOURCE_39", "w1-user-receipts-inventory"],
+      "failure_case": "$4,600 Jordan Addison sat above the $4,000 gate threshold in W13 Rayzerr #10 and played only 41% of offensive snaps returning from thumb surgery (4/21 on 5 tgts = 6.10 FPTS while Jefferson drew 19 targets).",
+      "proposed_trigger": {
+        "market": "dfs_wr_te_return_from_injury",
+        "conditions": [
+          "position in {'WR', 'TE'}",
+          "salary <= 5000.0",
+          "returning_from_multi_week_absence == true AND expected_snap_pct < 0.60"
+        ]
+      },
+      "action": "Extend snap-cap and limited-participation filtering through $5,000 salary for players returning from multi-game injuries."
+    },
+    {
+      "candidate_id": "SUPERPOWER_OUTDOOR_WIND_RAIN_KICKING_UNDER",
+      "target_code_location": "intelligence/gates/learning_loop_w9_w13_guardrails.py (positive tagger)",
+      "surface": "predictions_special_teams",
+      "status": "POSITIVE_SUPERPOWER_CANDIDATE",
+      "evidence_ids": ["W13_HOU_PIT", "ESPN_401873107", "SOURCE_6", "SOURCE_7", "w1-user-receipts-inventory"],
+      "superpower_case": "HOU @ PIT Longest FG Under 49.5 ($43.00 -> $67.28) cashed cleanly in Rain, 56 F, 90% humidity, and SE 13 mph wind (Gamebook #6, above Acrisure Stadium's 7.2 mph historical average in #7) when Fairbairn pushed a 56-yd attempt wide right.",
+      "proposed_trigger": {
+        "market": "longest_fg_under",
+        "conditions": [
+          "outdoor_stadium == true",
+          "precip_active == true AND wind_mph >= 12"
+        ]
+      },
+      "action": "Prioritize Longest FG Under props in wet, >= 12 mph outdoor wind conditions (independent of generic historical stadium kicking averages)."
+    },
+    {
+      "candidate_id": "SUPERPOWER_ALT_TOTAL_PACE_AND_WEATHER_CUSHIONS",
+      "target_code_location": "intelligence/gates/learning_loop_w9_w13_guardrails.py (positive tagger)",
+      "surface": "predictions_totals",
+      "status": "POSITIVE_SUPERPOWER_CANDIDATE",
+      "evidence_ids": ["W13_CIN_CLE", "W13_ATL_DET", "W12_CLE_LV", "W12_SF_SEA", "W12_MIA_NYJ", "W12_IND_NYG", "w1-user-receipts-inventory"],
+      "superpower_case": "4-for-4 winning Alt Total / Alt Spread tickets across Nov 29-Dec 6 (CIN@CLE 37, DET@ATL 32, LV@CLE 29, SEA@SF 37, NYJ@MIA 35, dome NYG@IND 64 vs O39.5).",
+      "proposed_trigger": {
+        "market": "alt_total_or_alt_spread",
+        "conditions": [
+          "leg_count <= 2",
+          "macro_weather_or_pace_cushion >= 4.0 pts"
+        ]
+      },
+      "action": "Preserve 1-to-2-leg Alt Total cushion tickets aligned with weather/trench speed as core bankroll plays."
+    },
+    {
+      "candidate_id": "SUPERPOWER_CORRELATED_PASS_RUSH_SCRIPT_STACK",
+      "target_code_location": "intelligence/gates/learning_loop_w9_w13_guardrails.py (positive tagger)",
+      "surface": "predictions_game_scripts",
+      "status": "POSITIVE_SUPERPOWER_CANDIDATE",
+      "evidence_ids": ["W12_CAR_TB", "W12_NO_CIN", "W13_DAL_SEA_T4", "ESPN_401873094", "ESPN_401873094_BOX", "SOURCE_16", "w1-user-receipts-inventory"],
+      "superpower_case": "CAR 38 @ TB 20 4-Pick ($9.87 -> $77.11) and 2-Pick ($14.96 -> $44.00) plus CIN -8.5 ($37.00) and MNF T4 SEA -2.5 + Charbonnet TD ($20.00) all aligned every leg onto one shared pressure/ground-control script.",
+      "proposed_trigger": {
+        "market": "correlated_game_script",
+        "conditions": [
+          "all_legs_same_causal_script == true",
+          "zero_conflicting_team_hedges == true"
+        ]
+      },
+      "action": "Allow 2-leg (or tight thesis-aligned) script tickets only when every leg shares one trench/pace narrative."
+    }
+  ]
+}

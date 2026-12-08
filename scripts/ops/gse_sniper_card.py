@@ -77,12 +77,16 @@ class SniperCandidate:
     environment: str = "outdoor"
     lesson_vetoes: Tuple[str, ...] = ()
     cross_layer_ci_penalty: float = 0.0
+    sharp_market_source: str = "generic"
+    independent_confirmed_signals: int = 1
+    rush_scheme_stress_tested: bool = True
 
 
 def evaluate_sniper_candidate(
     cand: SniperCandidate,
     max_claimed_edge: float = 0.12,
     min_low_ci_edge: float = 0.015,
+    pinnacle_max_claimed_edge: float = 0.04,
 ) -> Dict[str, Any]:
     reasons: List[str] = []
 
@@ -97,6 +101,18 @@ def evaluate_sniper_candidate(
     claimed_edge = cand.p_mean - cand.market_fair_prob
     if claimed_edge > max_claimed_edge:
         reasons.append(f"QUARANTINE_EXTREME_DIVERGENCE:{claimed_edge:.4f}>{max_claimed_edge:.4f}")
+
+    if (
+        str(cand.sharp_market_source).strip().lower() == "pinnacle"
+        and claimed_edge > pinnacle_max_claimed_edge
+        and not (
+            int(cand.independent_confirmed_signals) >= 2
+            and bool(cand.rush_scheme_stress_tested)
+        )
+    ):
+        reasons.append(
+            f"QUARANTINE_PINNACLE_DRIFT:{claimed_edge:.4f}>{pinnacle_max_claimed_edge:.4f}"
+        )
 
     breakeven = american_odds_to_breakeven(cand.american_odds)
     ci_penalty = max(0.0, float(cand.cross_layer_ci_penalty or 0.0))

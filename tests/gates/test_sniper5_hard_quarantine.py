@@ -80,3 +80,57 @@ def test_sniper5_quarantines_stale_rosters_outlier_edges_and_failed_ci_without_b
     assert killed["status"] == "PASS_KILL_SWITCH_ACTIVE"
     assert killed["unlocked"] is False
     assert killed["plays"] == []
+
+
+def test_sniper5_quarantines_pinnacle_over_4pct_unless_multi_signal_rush_stress_tested():
+    # Dec 7 MNF failure specimen: SEA Team Total Under 30.5 passed the 12% cap (+10.1% edge)
+    # without multi-signal confirmation or rush-scheme stress test -> must quarantine at >4%.
+    sea_tt_trap = SniperCandidate(
+        "2026_13_DAL_SEA",
+        "DAL@SEA",
+        "Team Total",
+        "SEA Team Total Under 30.5",
+        -125,
+        0.618,
+        0.575,
+        0.661,
+        0.517,
+        sharp_market_source="pinnacle",
+        independent_confirmed_signals=1,
+        rush_scheme_stress_tested=False,
+    )
+    res_trap = evaluate_sniper_candidate(sea_tt_trap)
+    assert res_trap["approved"] is False
+    assert any(r.startswith("QUARANTINE_PINNACLE_DRIFT:") for r in res_trap["reasons"])
+
+    # Clean Pinnacle play <=4% edge approves normally
+    clean_pinny = SniperCandidate(
+        "2026_14_BUF_LA",
+        "BUF@LA",
+        "Spread",
+        "LA +4.5",
+        -108,
+        0.555,
+        0.540,
+        0.590,
+        0.520,
+        sharp_market_source="pinnacle",
+    )
+    assert evaluate_sniper_candidate(clean_pinny)["approved"] is True
+
+    # >4% edge vs Pinnacle ONLY passes when backed by >=2 independent signals AND rush-scheme stress test
+    confirmed_pinny = SniperCandidate(
+        "2026_14_GB_DET",
+        "GB@DET",
+        "Team Total",
+        "DET Team Total Over 24.5",
+        -108,
+        0.575,
+        0.545,
+        0.610,
+        0.520,
+        sharp_market_source="pinnacle",
+        independent_confirmed_signals=2,
+        rush_scheme_stress_tested=True,
+    )
+    assert evaluate_sniper_candidate(confirmed_pinny)["approved"] is True

@@ -12,6 +12,7 @@
  */
 
 import React, { useState } from "react";
+import Link from "next/link";
 import type { Stage5GateStatus } from "@/lib/packages/stage5-gate";
 import type {
   SingleSlatePackOffer,
@@ -346,9 +347,23 @@ export function SingleSlateCard({
           </button>
 
           {!gate.checkoutEnabled ? (
-            <DisabledNote>
-              Paused until a play clears all five checks - nothing is charged until checkout opens.
-            </DisabledNote>
+            <>
+              <DisabledNote>
+                Paused until a play clears all five checks - nothing is charged until checkout opens.
+              </DisabledNote>
+              <Link
+                href="/waitlist"
+                onClick={() =>
+                  capturePostHogEvent("waitlist_cta_clicked", {
+                    surface: "packages_paused_door2",
+                    package_slug: offer.slug,
+                  })
+                }
+                className="mt-3 inline-flex min-h-[48px] w-full items-center justify-center rounded-md border border-plasma/50 px-4 py-2.5 text-sm font-medium text-plasma transition-colors hover:bg-plasma/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plasma focus-visible:ring-offset-2 focus-visible:ring-offset-eclipse"
+              >
+                Get notified the moment plays clear
+              </Link>
+            </>
           ) : !tierConfigured ? (
             <DisabledNote>
               Checkout for this tier is not open yet: our payment provider is still being

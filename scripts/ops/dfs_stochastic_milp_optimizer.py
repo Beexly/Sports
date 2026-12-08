@@ -99,6 +99,8 @@ def optimize_dfs_portfolio(
     max_per_team: Optional[int] = None,
     max_tes: int = 2,
     max_exposure: Optional[float] = None,
+    max_sub_4k_punts: Optional[int] = None,
+    enforce_w9_w13_guardrails: bool = False,
 ) -> List[pd.DataFrame]:
     """Optimize a portfolio of K distinct, covariance-aware DraftKings Classic lineups
     using exact McCormick/Glover MILP linearization solved via HiGHS (`scipy.optimize.milp`).
@@ -256,6 +258,30 @@ def optimize_dfs_portfolio(
         float(eff_min_teams),
         np.inf,
     )
+
+    # 7. W9-W13 & Dec 7 MNF Forensic Learning-Loop Hard Guardrails (optional, backward-compatible)
+    eff_max_sub_4k = 1 if (enforce_w9_w13_guardrails and max_sub_4k_punts is None) else max_sub_4k_punts
+    if eff_max_sub_4k is not None:
+        sub_4k_non_dst = [
+            i
+            for i in range(n)
+            if str(df.loc[i, "position"]).upper() != "DST" and float(df.loc[i, "salary"]) < 4000.0
+        ]
+        if sub_4k_non_dst:
+            add_constraint({i: 1.0 for i in sub_4k_non_dst}, 0.0, float(eff_max_sub_4k))
+
+    if enforce_w9_w13_guardrails:
+        import sys
+        from pathlib import Path
+
+        repo_root = Path(__file__).resolve().parents[2]
+        if str(repo_root) not in sys.path:
+            sys.path.insert(0, str(repo_root))
+        from intelligence.gates.learning_loop_w9_w13_guardrails import get_w9_w13_dfs_player_violations
+
+        for i in range(n):
+            if get_w9_w13_dfs_player_violations(df.loc[i], fallback_label=f"idx_{i}"):
+                ub[i] = 0.0
 
     all_lineups: List[pd.DataFrame] = []
     past_lineup_indices: List[List[int]] = []
