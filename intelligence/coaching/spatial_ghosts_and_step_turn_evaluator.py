@@ -9,6 +9,14 @@ Mathematical implementations of:
   2. Nguyen & Yurko (arXiv:2603.17866v3): Generative Bayesian Step-and-Turn rollout with
      Gamma step-length draws and von Mises turn-angle draws whose log-concentration
      depends positively on sampled step length (`log kappa = gamma0 + gamma1 * s + w_j`).
+  3. Kim et al. (arXiv:2608.30227v2, ELASTIC): Candidate frame compatibility scoring &
+     repeat-augmented Needleman-Wunsch event-tracking synchronization.
+  4. Gutierrez-Perez & Agudo (arXiv:2610.36183v1): Time-to-Arrival (TTA) lower-quantile
+     heading-frame transform & two-phase SUVAT teleport-glitch floor (8 m/s^2, 9 m/s).
+  5. Handina & Diao (arXiv:2609.14907v1): Strategic Decision-Focused Learning (SDFL)
+     Stackelberg realized utility vs prediction-accuracy landscape & Thm. 3.7 boundary bound.
+  6. Ide et al. (arXiv:2610.05961v2): MPE-inspired 3D successor-feature Bellman TD/AVI
+     action valuation over {shot_value, termination_epv, attacking_third}.
 """
 
 from __future__ import annotations
@@ -681,4 +689,333 @@ def evaluate_causal_16c_spatial_ghosts_step_turn_matchup(
         "izof_arousal_profile": {"away": aw_izof, "home": hm_izof},
         "combine_decay_policy": combine_policy,
         "compendium_week11_context": compendium_ctx,
+    }
+
+
+def _clipped_linear_score(x: float, x0: float, x1: float) -> float:
+    """ELASTIC Eq. (2) f(x; x0, x1) clipped linear normalization in [0, 1]."""
+    if x1 <= x0:
+        raise ValueError("x1 must exceed x0")
+    if x <= x0:
+        return 0.0
+    if x >= x1:
+        return 1.0
+    return float((x - x0) / (x1 - x0))
+
+
+def synchronize_events_to_tracking_elastic(
+    events: Sequence[Mapping[str, Any]],
+    candidates: Sequence[Mapping[str, Any]],
+    *,
+    repeat_penalty_r: float = -0.1,
+    min_conf_threshold: float = 0.5,
+) -> Dict[str, Any]:
+    """
+    arXiv:2608.30227v2 (Kim et al., ELASTIC, Sec. 2.3-2.5 Eqs. 2-14):
+      Computes 0.25-weighted event-candidate compatibility scores over
+      {outgoing, incoming, minor} categories (with p_e in P_c hard constraint),
+      solves repeat-augmented Needleman-Wunsch DP (g_c=0, g_e=0, r=-0.1),
+      and rejects alignments scoring below min_conf_threshold (0.5).
+    """
+    m = len(events)
+    n = len(candidates)
+    if m == 0 or n == 0:
+        raise ValueError("events and candidates must be non-empty")
+
+    scores = np.zeros((m, n), dtype=np.float64)
+    for i, ev in enumerate(events):
+        cat = str(ev.get("category", "outgoing")).lower()
+        actor = ev.get("actor_id")
+        for j, cand in enumerate(candidates):
+            p_set = cand.get("associated_players")
+            if actor is not None and p_set is not None and str(actor) not in {str(x) for x in p_set}:
+                scores[i, j] = 0.0
+                continue
+            s_ba = _clipped_linear_score(float(cand.get("ball_accel_mps2", 0.0)), 0.0, 30.0)
+            s_pbd = 1.0 - _clipped_linear_score(float(cand.get("player_ball_dist_m", 3.0)), 0.0, 3.0)
+            if cat == "minor":
+                kd_val = float(cand.get("pre_kd_m", cand.get("kick_dist_m", 0.0)))
+                s_kd = _clipped_linear_score(kd_val, 0.0, 3.0)
+                s_od = 1.0 - _clipped_linear_score(float(cand.get("opp_dist_m", 3.0)), 0.0, 3.0)
+                scores[i, j] = 0.25 * (s_ba + s_pbd + s_kd + s_od)
+            elif cat == "incoming":
+                s_kd = _clipped_linear_score(float(cand.get("pre_kd_m", 0.0)), 0.0, 3.0)
+                s_pbds = _clipped_linear_score(float(cand.get("post_slope_mps", 0.0)), -7.0, 0.0)
+                scores[i, j] = 0.25 * (s_ba + s_pbd + s_kd + s_pbds)
+            else:
+                s_kd = _clipped_linear_score(float(cand.get("post_kd_m", 0.0)), 0.0, 3.0)
+                s_pbds = 1.0 - _clipped_linear_score(float(cand.get("pre_slope_mps", 0.0)), 0.0, 7.0)
+                scores[i, j] = 0.25 * (s_ba + s_pbd + s_kd + s_pbds)
+
+    dp = np.zeros((m + 1, n + 1), dtype=np.float64)
+    bp: List[List[str]] = [["right-gap"] * (n + 1) for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        bp[i][0] = "down-gap"
+
+    r_pen = float(repeat_penalty_r)
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            s_ij = float(scores[i - 1, j - 1])
+            c_diag = (dp[i - 1, j - 1] + s_ij, "diag-match")
+            c_right = (dp[i, j - 1], "right-gap")
+            c_down = (dp[i - 1, j], "down-gap")
+            best_val, best_move = c_diag
+            if c_right[0] > best_val:
+                best_val, best_move = c_right
+            if c_down[0] > best_val:
+                best_val, best_move = c_down
+            if i >= 2:
+                c_dmatch = dp[i - 1, j] + s_ij + r_pen
+                if c_dmatch > best_val:
+                    best_val, best_move = c_dmatch, "down-match"
+            dp[i, j] = best_val
+            bp[i][j] = best_move
+
+    matched_cand_idx: List[Optional[int]] = [None] * m
+    moves_used: List[str] = []
+    ii, jj = m, n
+    while ii > 0 or jj > 0:
+        if ii == 0:
+            jj -= 1
+            continue
+        if jj == 0:
+            ii -= 1
+            continue
+        mv = bp[ii][jj]
+        moves_used.append(mv)
+        if mv == "diag-match":
+            matched_cand_idx[ii - 1] = jj - 1
+            ii -= 1
+            jj -= 1
+        elif mv == "down-match":
+            matched_cand_idx[ii - 1] = jj - 1
+            ii -= 1
+        elif mv == "right-gap":
+            jj -= 1
+        else:
+            ii -= 1
+
+    alignments: List[Dict[str, Any]] = []
+    synced_cnt = 0
+    for i, ev in enumerate(events):
+        c_idx = matched_cand_idx[i]
+        score_val = float(scores[i, c_idx]) if c_idx is not None else 0.0
+        accepted = bool(c_idx is not None and score_val >= float(min_conf_threshold))
+        if accepted:
+            synced_cnt += 1
+        alignments.append(
+            {
+                "event_index": i,
+                "event_id": ev.get("event_id", f"e_{i}"),
+                "matched_candidate_index": c_idx if accepted else None,
+                "matched_ts": float(candidates[c_idx].get("frame_ts", 0.0)) if (accepted and c_idx is not None) else None,
+                "compatibility_score": round(score_val, 6),
+                "synchronized": accepted,
+            }
+        )
+
+    return {
+        "arxiv_id": "2608.30227v2",
+        "optimal_dp_score": float(dp[m, n]),
+        "synchronized_count": synced_cnt,
+        "unsynchronized_count": m - synced_cnt,
+        "alignments": alignments,
+    }
+
+
+def evaluate_tta_lower_quantile_and_suvat_feasibility(
+    player_pos_xy: Tuple[float, float],
+    player_vel_xy: Tuple[float, float],
+    player_acc_xy: Tuple[float, float],
+    target_xy: Tuple[float, float],
+    *,
+    observed_dt_s: Optional[float] = None,
+    horizon_dt_s: float = 2.0,
+    suvat_max_accel_mps2: float = 8.0,
+    suvat_max_speed_mps: float = 9.0,
+) -> Dict[str, Any]:
+    """
+    arXiv:2610.36183v1 (Gutierrez-Perez & Agudo, Sec. 3.1-3.4 Eqs. 1-2 & Table 1):
+      - Projects target & kinematic state into player's heading frame, yielding
+        the 6 Table-1 normalized features: (d/120, cos(theta), sin(theta), v/12, a_x/10, a_y/10).
+      - Evaluates the two-phase heading-frame SUVAT noise floor (a_cap=8 m/s^2, v_cap=9 m/s)
+        rejecting impossible teleport glitches where observed_dt_s < dt_suvat.
+    """
+    px, py = float(player_pos_xy[0]), float(player_pos_xy[1])
+    vx, vy = float(player_vel_xy[0]), float(player_vel_xy[1])
+    ax_w, ay_w = float(player_acc_xy[0]), float(player_acc_xy[1])
+    tx, ty = float(target_xy[0]), float(target_xy[1])
+    a_cap = float(suvat_max_accel_mps2)
+    v_cap = float(suvat_max_speed_mps)
+    if a_cap <= 0.0 or v_cap <= 0.0 or float(horizon_dt_s) <= 0.0:
+        raise ValueError("Kinematic caps and horizon_dt_s must be positive")
+    if not all(math.isfinite(x) for x in (px, py, vx, vy, ax_w, ay_w, tx, ty)):
+        raise ValueError("Kinematic inputs must be finite")
+
+    dx = tx - px
+    dy = ty - py
+    dist = math.hypot(dx, dy)
+    speed = math.hypot(vx, vy)
+
+    phi = math.atan2(vy, vx) if speed > 1e-9 else (math.atan2(dy, dx) if dist > 1e-9 else 0.0)
+    c_phi, s_phi = math.cos(phi), math.sin(phi)
+    # Rotate displacement and acceleration by -phi into heading frame
+    dx_h = c_phi * dx + s_phi * dy
+    dy_h = -s_phi * dx + c_phi * dy
+    ax_h = c_phi * ax_w + s_phi * ay_w
+    ay_h = -s_phi * ax_w + c_phi * ay_w
+
+    cos_th = (dx_h / dist) if dist > 1e-9 else 1.0
+    sin_th = (dy_h / dist) if dist > 1e-9 else 0.0
+
+    table1_features = {
+        "d_norm": _clamp(dist / 120.0, 0.0, 1.0),
+        "cos_theta": _clamp(cos_th, -1.0, 1.0),
+        "sin_theta": _clamp(sin_th, -1.0, 1.0),
+        "v_norm": _clamp(speed / 12.0, 0.0, 1.0),
+        "ax_norm": _clamp(ax_h / 10.0, -1.0, 1.0),
+        "ay_norm": _clamp(ay_h / 10.0, -1.0, 1.0),
+    }
+
+    # Admissible 1D SUVAT lower bound with effective projected forward velocity v0 <= v_cap
+    v0_eff = min(v_cap, max(-v_cap, speed * cos_th))
+    if dist <= 1e-9:
+        dt_suvat = 0.0
+    else:
+        t_to_vmax = max(0.0, (v_cap - v0_eff) / a_cap)
+        d_accel = max(0.0, v0_eff * t_to_vmax + 0.5 * a_cap * (t_to_vmax ** 2))
+        if dist <= d_accel + 1e-12:
+            disc = max(0.0, v0_eff * v0_eff + 2.0 * a_cap * dist)
+            dt_suvat = max(0.0, (-v0_eff + math.sqrt(disc)) / a_cap)
+        else:
+            dt_suvat = t_to_vmax + (dist - d_accel) / v_cap
+
+    is_suvat_feasible = True if observed_dt_s is None else (float(observed_dt_s) >= dt_suvat - 1e-9)
+    return {
+        "arxiv_id": "2610.36183v1",
+        "distance_m": dist,
+        "heading_speed_mps": speed,
+        "table1_features": table1_features,
+        "dt_suvat_floor_s": dt_suvat,
+        "observed_dt_s": None if observed_dt_s is None else float(observed_dt_s),
+        "is_suvat_feasible": bool(is_suvat_feasible),
+        "reachable_within_horizon": bool(dt_suvat <= float(horizon_dt_s)),
+    }
+
+
+def evaluate_strategic_dfl_stackelberg_utility(
+    pred_state: Sequence[float],
+    true_state: Sequence[float],
+    *,
+    attacker_penalty: float = 2.0,
+    defender_interdict_bonus: float = 1.0,
+    theorem37_c: float = 0.5,
+) -> Dict[str, Any]:
+    """
+    arXiv:2609.14907v1 (Handina & Diao, Sec. 2.1-2.2 Eq. 1, Prop. 3.2-3.3 & Theorem 3.7):
+      Computes realized Stackelberg defender utility when leader commits to alpha_hat(s_hat)
+      while follower observes true exogenous state s_r and selects b* in BR_{-i}(alpha_hat, s_r).
+      Demonstrates potential non-monotonicity vs prediction L2 error and Theorem 3.7 boundary risk.
+    """
+    s_hat = np.asarray(pred_state, dtype=np.float64)
+    s_true = np.asarray(true_state, dtype=np.float64)
+    n = len(s_true)
+    if n < 2 or s_hat.shape != (n,):
+        raise ValueError("pred_state and true_state must be 1D sequences of equal length >= 2")
+    if not (np.all(np.isfinite(s_hat)) and np.all(np.isfinite(s_true))) or np.any(s_true <= 0) or np.any(s_hat <= 0):
+        raise ValueError("State risk values must be strictly positive finite numbers")
+
+    def _equalizer_allocation(risk: np.ndarray) -> np.ndarray:
+        # Equalize attacker net attraction s_b * (1 - alpha_b) - penalty * alpha_b <= target
+        lo, hi = -float(attacker_penalty), float(np.max(risk))
+        for _ in range(60):
+            mid = 0.5 * (lo + hi)
+            req = np.clip((risk - mid) / (risk + float(attacker_penalty)), 0.0, 1.0)
+            if float(np.sum(req)) > 1.0:
+                lo = mid
+            else:
+                hi = mid
+        alloc = np.clip((risk - hi) / (risk + float(attacker_penalty)), 0.0, 1.0)
+        s_sum = float(np.sum(alloc))
+        return alloc / s_sum if s_sum > 1e-12 else np.full(len(risk), 1.0 / len(risk))
+
+    def _realized_utility(alpha: np.ndarray, risk_true: np.ndarray) -> Tuple[float, int]:
+        att_payoff = (1.0 - alpha) * risk_true - float(attacker_penalty) * alpha
+        b_star = int(np.argmax(att_payoff))
+        u_def = -float(risk_true[b_star]) * (1.0 - float(alpha[b_star])) + float(defender_interdict_bonus) * float(alpha[b_star])
+        return u_def, b_star
+
+    alpha_pred = _equalizer_allocation(s_hat)
+    alpha_truth = _equalizer_allocation(s_true)
+    u_realized, att_resp_pred = _realized_utility(alpha_pred, s_true)
+    u_truth, att_resp_truth = _realized_utility(alpha_truth, s_true)
+
+    c_clamped = _clamp(float(theorem37_c), 1e-6, 0.5)
+    delta_bound = 1.0 - (1.0 - (c_clamped * math.sqrt(2.0) / float(n))) ** (n - 1)
+
+    return {
+        "arxiv_id": "2609.14907v1",
+        "l2_prediction_error": float(np.linalg.norm(s_hat - s_true)),
+        "realized_stackelberg_utility": float(u_realized),
+        "truth_state_stackelberg_utility": float(u_truth),
+        "strategic_utility_gap": float(u_realized - u_truth),
+        "non_monotonic_gain_over_truth": bool(u_realized > u_truth + 1e-12),
+        "follower_best_response_cell": att_resp_pred,
+        "truth_follower_best_response_cell": att_resp_truth,
+        "theorem37_boundary_prob_lower_bound": float(delta_bound),
+    }
+
+
+def compute_mpe_successor_feature_action_value(
+    ball_xy_m: Tuple[float, float],
+    epv_at_ball: float,
+    epv_counterattack_flipped: float,
+    *,
+    is_shot_action: bool,
+    is_possession_end: bool,
+    team_took_shot_at_step: bool,
+    is_defending_player: bool = False,
+    continuation_h_next: Sequence[float] = (0.0, 0.0, 0.0),
+    theta_weights: Sequence[float] = (1.0, -1.0, 0.05),
+    pitch_length_m: float = 105.0,
+    gamma: float = 1.0,
+) -> Dict[str, Any]:
+    """
+    arXiv:2610.05961v2 (Ide et al., Sec. 3.3 Eqs. 4-6 & Sec. 4.1-4.2 Eqs. 8-9, 13-15):
+      Decomposes MPE-inspired multi-agent football action value Q = h(s,a)^T theta into
+      3 tactical successor-feature dimensions: {shot_value, possession_termination_epv, attacking_third}.
+    """
+    bx = float(ball_xy_m[0])
+    if len(continuation_h_next) != 3 or len(theta_weights) != 3:
+        raise ValueError("continuation_h_next and theta_weights must have dimension d=3")
+    if not all(math.isfinite(float(x)) for x in (bx, epv_at_ball, epv_counterattack_flipped, pitch_length_m, gamma)):
+        raise ValueError("Numeric inputs must be finite")
+
+    att_third_x = float(pitch_length_m) / 6.0
+    s_shot = 1.0 if bool(is_shot_action) else 0.0
+    c_term = 1.0 if (bool(is_possession_end) and not bool(team_took_shot_at_step) and bx < att_third_x) else 0.0
+    in_third = 1.0 if bx >= att_third_x else 0.0
+
+    # Eq. (6) immediate 3D feature vector (sign-mirrored defense if evaluated symmetrically)
+    sign_role = -1.0 if bool(is_defending_player) else 1.0
+    z_vec = np.array(
+        [
+            sign_role * float(epv_at_ball) * s_shot,
+            sign_role * float(epv_counterattack_flipped) * c_term,
+            sign_role * in_third,
+        ],
+        dtype=np.float64,
+    )
+    h_next = np.zeros(3, dtype=np.float64) if bool(is_possession_end) else np.asarray(continuation_h_next, dtype=np.float64)
+    y_td = z_vec + float(gamma) * h_next
+    theta = np.asarray(theta_weights, dtype=np.float64)
+    q_by_feature = y_td * theta
+    q_val = float(np.sum(q_by_feature))
+
+    return {
+        "arxiv_id": "2610.05961v2",
+        "immediate_reward_features_z": [float(v) for v in z_vec],
+        "successor_feature_target_y": [float(v) for v in y_td],
+        "q_value": q_val,
+        "q_by_feature": [float(v) for v in q_by_feature],
     }

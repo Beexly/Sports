@@ -44,5 +44,21 @@ describe("BIB35 Verified Bibliography & Compendium Catalog", () => {
       "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
     );
   });
+
+  it("resolves Unicode accented citekeys and both 2603.17866 BibTeX aliases via NFKD folding", () => {
+    expect(queryBib35Bibliography({ bibtexKey: "l\u00f6hr2025credalpredictionbasedrelative" })[0]?.arxivId).toBe(
+      "2505.22332v2",
+    );
+    expect(queryBib35Bibliography({ bibtexKey: "lohr2025credalpredictionbasedrelativelikelihood" })[0]?.arxivId).toBe(
+      "2505.22332v2",
+    );
+    expect(queryBib35Bibliography({ bibtexKey: "nguyen-nfl-step-turn-2026" })[0]?.arxivId).toBe("2603.17866v3");
+    expect(queryBib35Bibliography({ bibtexKey: "nguyen2026bayesianmultilevelstepandturnmodels" })[0]?.arxivId).toBe(
+      "2603.17866v3",
+    );
+    expect(queryBib35Bibliography({ search: "Bayesian multilevel step-and-turn" })[0]?.arxivId).toBe(
+      "2603.17866v3",
+    );
+  });
 });
 

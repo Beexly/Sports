@@ -1,11 +1,11 @@
 {
   "schema": "gse.arxiv.bib87_expansion.receipt.v1",
-  "generated_utc": "2026-12-08T14:39:29Z",
+  "generated_utc": "2026-12-08T15:00:00Z",
   "source_skill": "literature-search-arxiv",
   "total_entries": 87,
   "bib122_unified_total": 122,
   "retracted_count": 0,
-  "core_pdf_count": 8,
+  "core_pdf_count": 51,
   "gsi_clinical_ringfenced_ids": [
     "2610.24692v1",
     "2610.35721v1",
@@ -13,32 +13,78 @@
     "2612.09244v1"
   ],
   "status_counts": {
-    "EXISTING_PYTHON_OR_TS_WIRED": 41,
-    "GSI_CLINICAL_SEPARATED": 4,
-    "UNTESTED - QUEUED FOR EVALUATION": 27,
-    "WIRED_LIVE": 10,
-    "WIRED_TS_REPAIRED": 5
+    "WIRED_TS_REPAIRED": 7,
+    "EXISTING_PYTHON_OR_TS_WIRED": 39,
+    "UNTESTED - QUEUED FOR EVALUATION": 18,
+    "WIRED_LIVE": 19,
+    "GSI_CLINICAL_SEPARATED": 4
   },
   "pillar_counts": {
-    "Pillar-A-JEV": 22,
-    "Pillar-B-NBA": 11,
     "Pillar-C-Markets-Sports": 39,
-    "Pillar-D-MLOps-AI": 15
+    "Pillar-D-MLOps-AI": 15,
+    "Pillar-B-NBA": 11,
+    "Pillar-A-JEV": 22
   },
   "pdf_sha256_by_base_id": {
+    "2405.10453": "d8408c66fe83f6b61d3ddaed220c8333546d593517138519de572849117862af",
+    "2406.08749": "558c5a50354fae839fd7556441ecb18a6c0868fc46197c7c8293a0c8162f33da",
+    "2412.18544": "c2514bb78402a41af560127d6012ead3a0788a9f9cc295fc1041f1d7bda0f3ab",
+    "2506.00723": "0e5d6d7a260e452688953ce3bce667b437e463e501a70bad2ac1158c5fa027aa",
+    "2507.13892": "565a97dedfef2d9d86ed9c63fddc07194311f91e3a9c17bf72aefeec753a6a8d",
     "2508.15050": "d8b71357818a69ce00e092b866eb6f6ebf2fbc467e7378e9418f9e043a871680",
+    "2602.19513": "98ea5373b1a56f3cba5cccd06d03c11e585a53c182edbd6728d6d761ad2dbd25",
+    "2604.01954": "d71cde421863864172d3728d158cc7ad0ddd803b233d0d5d916af0e9f3cf8ed6",
     "2607.14430": "839c60d1480b3ddb19b5b72f946e051916b63ea96b9e0f7519e5dd6ce53e75ac",
+    "2608.17824": "5ac08939c47f0de6f2db449ca077ffc5d01c3a11ffe56d450fd5a01018d279a5",
+    "2608.29615": "8903a1f6ff60f794b497cc91a75c9ad019a8ad914f073fa6148b8fd56f7a56dc",
+    "2608.30227": "5adc23510ad29630d710235e41d321e31a8c4b5476e2f4081c9dfd6ff2e9297b",
     "2609.06739": "24db245e4bc22e435b907f7bc6ac14a2ce6ec403874f5bcd7076cd331d3cf3ac",
+    "2609.08184": "75c41d69ec13320f873a6e8ee8f417cc01fc1a612d8d8c3f39919eec6d35d867",
+    "2609.14907": "aae2e4fd484fef630792d91ebc7fc48fd23969971a96acb204879d224ef55036",
+    "2609.21162": "530389ac8a5e3ad2fa0b4c6cc0a7e826bb3cc7f6dd9a535953c3216417dd0df3",
+    "2609.23136": "4f29ed2b3ef8b63244917e1834451db666ef5f659072713f7f0bceff1ef408a7",
+    "2609.23986": "413c592431ce55f8372c1561b7dd572e3603d0e66b447f6e4097e4678bfc5e87",
     "2609.26550": "e3834a6763b1aaa861d958bdd9434545c8f8918ea1954b74b2e5cd1873d2a935",
+    "2609.29769": "3aeecd12926f8af8af97f53791d1234e805d6783dfb229caeb110750699fa765",
+    "2609.30186": "5fc92f832a7b540ed78de19f103a9104568f56c8b8e88ff4e187b75b1caed1f8",
+    "2609.30216": "221cd48899830ec6087a013bc324da590ce0d059890c27903f03e6d28ad9e1d3",
+    "2609.33752": "ee031743ea2eda85249ace9abfa8e08be8b6492b2af8a0af52f6558450ecfc41",
+    "2609.35316": "425a8dce9b5f7c623ed88e876dfc69edd98dec790b95a9e96e48b6fc8a880487",
+    "2609.37647": "902f582dc3620c0c2d07473744bdb55eac317f9214aadb96d1357ec6b8ec4f17",
+    "2610.01282": "026d9702858e7ff7b1e2f4b55ed8512935519d650bd30676a3abad00b3ef2497",
+    "2610.02267": "646d0add856d5793d2e24888e6a84333ffcefdde4bba5bc355b190661204178f",
+    "2610.05961": "54576ddaebfa13f9cddbb03af4f3714daf4507a1a549e896ff67952dfa016a98",
+    "2610.11978": "423f69a33bcec725d388f396f0ec47d5c46f4de71197fe71fc57415f5d9e49da",
+    "2610.17309": "d497768d6808031bf354c22dfe78c7ccd1fe37652f283766d83be6ca5f371e8b",
+    "2610.23506": "23b2e1d0fb200e9eb9c9bc512467fd19221a1f5f536ef722970e52d756471354",
+    "2610.24692": "0b5c87f0bfae52e5b7a8a414bd2edcd750f4a74d5aaab0c943592c730bc6866d",
+    "2610.35721": "5f6f29c146b75b79c00deb8e90ded961b0894471417ac40c339b6bbfde0424fb",
+    "2610.36183": "9f3076a9b8011c1eaead62d2a03f5958d5b7a0aebe8da21abab50c62c549dbea",
+    "2610.39981": "542b70b6d186cdf40fcf96003d1ebb4b82ed1b475ae0601bdef7a207a31557c0",
+    "2611.03371": "cf29c320a070fb417d892ef34347fc5858c0a29177493b03fa1399bb77bf108e",
     "2611.10152": "f989559d62a019070c44e7e584930c148731c11de9f7e67dbe81a8db9ddc7241",
     "2611.10313": "f51e2348c0624cc056fa58256fadd9824448377d49824747683004dd12c5daeb",
+    "2611.11480": "5db5c34b7766b71e87ee760fc4238b33d60f2bd75134742b9ff12a44a8c777b1",
+    "2611.17167": "a43afe4b79a16b254d4bec960072daa95b9c7bd237d36a0ad1505176d4335bc4",
+    "2611.25884": "db6e4c3f92850c6a4be78a328d2f5bd4796ed840634cc0645a297657500999fe",
+    "2611.31875": "434dd1444368eb3c3ba40df2c431226a169bcccc71a4fb9b3e9994452dc2f240",
+    "2611.33700": "c990a742b8d2e1b63134c76a7b94ede96cd54d4e5ee9289995aa93934be51e41",
+    "2611.33820": "92511db0954c597be5b9c53724f4b7ef7cf95582b0cfeafb0364b41db818ce99",
     "2611.34688": "07c6212f586949af3840a7b435fb231da52b626dbc0b80180f47c9cbda587966",
-    "2612.07552": "f9ca02d374a7ec3a6463b4fcf0006ecde8e6e28fd6158e8ece996d9cf5f3f6b5"
+    "2611.37206": "307e1e2cdfe56f54b08386dc530a2d862e53afe036f54c548a5375a6ffa9ce31",
+    "2611.37474": "544f3b150efa7c2bee57248003112035a14c4198d271809fc52f6eb35b29a838",
+    "2611.40744": "73eaca4930fd0a2bb7b6618ab67c11093ccd65330032f66f2e0b7c589bba6983",
+    "2612.03168": "d5cae481e0c1a15a0a6289e3522afb15684e7c4923a8da8f736d4eef9e1af705",
+    "2612.07552": "f9ca02d374a7ec3a6463b4fcf0006ecde8e6e28fd6158e8ece996d9cf5f3f6b5",
+    "2612.09244": "134b24a9da949228b2de44a4eaaac5ef995a5fa0bd940cc52f030567e313f735"
   },
   "entries": [
     {
       "index": 36,
-      "bibtexKey": "yeung2025openstarlabopena_2502_02785",
+      "bibtexKey": "yeung2025openstarlabopenapproachspatiotemporal",
+      "aliasBibtexKeys": [
+        "yeung2025openstarlabopena_2502_02785"
+      ],
       "arxivId": "2502.02785v2",
       "baseArxivId": "2502.02785",
       "url": "https://arxiv.org/abs/2502.02785v2",
@@ -52,10 +98,10 @@
       ],
       "pillar": "Pillar-C-Markets-Sports",
       "lane": "sports_tracking_tactics_and_causal",
-      "status": "EXISTING_PYTHON_OR_TS_WIRED",
+      "status": "WIRED_TS_REPAIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Sports analytics has become both more professional and sophisticated, driven by the growing availability of detailed performance data. This progress enables applications such as match outcome prediction, player scouting,...",
+      "equationSummary": "OpenSTARLab UIED/SAR standardized play-frame event schema join (<1% row loss gate), dense potential-based per-frame delta-EPA reward shaping, and field-coordinate tracklet association",
       "wiredModules": [
         "packages/data-ingestion/src/2502-02785v2-tracklet-association.ts"
       ],
@@ -64,7 +110,10 @@
     },
     {
       "index": 37,
-      "bibtexKey": "chen2026sportsagentselfe_2611_33700",
+      "bibtexKey": "chen2026sportsagentselfevolvingconversational",
+      "aliasBibtexKeys": [
+        "chen2026sportsagentselfe_2611_33700"
+      ],
       "arxivId": "2611.33700v2",
       "baseArxivId": "2611.33700",
       "url": "https://arxiv.org/abs/2611.33700v2",
@@ -90,17 +139,20 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Conversational sports analytics requires accurate, evidence-based responses with low latency. Changes in query distributions, data resources, and model behavior can degrade static agent configurations, motivating control...",
+      "equationSummary": "Sports Agent SQL-to-Question + Graph-Guided scaling paired with Feedback Engine evidence verification, harness execution replay non-inferiority gate, and bounded iterative prompt updates",
       "wiredModules": [
         "intelligence/ops/autonomous_mlops_reliability_guards.py",
         "scripts/ops/verify_and_wire_all_layers_before_sim.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "c990a742b8d2e1b63134c76a7b94ede96cd54d4e5ee9289995aa93934be51e41"
     },
     {
       "index": 38,
-      "bibtexKey": "jing2026baskettacticsben_2611_40744",
+      "bibtexKey": "jing2026baskettacticsbenchmarkingpossessionleveltactical",
+      "aliasBibtexKeys": [
+        "jing2026baskettacticsben_2611_40744"
+      ],
       "arxivId": "2611.40744v2",
       "baseArxivId": "2611.40744",
       "url": "https://arxiv.org/abs/2611.40744v2",
@@ -127,16 +179,19 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Understanding basketball tactics requires reasoning about how coordinated actions and defensive responses shape a possession. Such reasoning also requires assessing tactical execution separately from scoring outcomes, si...",
+      "equationSummary": "BasketTactics 1,968-possession / 39,954-QA benchmark enforcing strict pre-cutoff timeline filtering Q1->Q2->Q3 and 6-class execution-vs-outcome tactical evaluation",
       "wiredModules": [
         "intelligence/nba/nba_role_copula_and_tactics.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "73eaca4930fd0a2bb7b6618ab67c11093ccd65330032f66f2e0b7c589bba6983"
     },
     {
       "index": 39,
-      "bibtexKey": "radke2025simulatingtracki_2503_19809",
+      "bibtexKey": "radke2025simulatingtrackingdataadvance",
+      "aliasBibtexKeys": [
+        "radke2025simulatingtracki_2503_19809"
+      ],
       "arxivId": "2503.19809v1",
       "baseArxivId": "2503.19809",
       "url": "https://arxiv.org/abs/2503.19809v1",
@@ -151,7 +206,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Advanced analytics have transformed how sports teams operate, particularly in episodic sports like baseball. Their impact on continuous invasion sports, such as soccer and ice hockey, has been limited due to increased ga...",
+      "equationSummary": "Simulated multi-agent soccer tracking data generation via Google Research Football with standardized stint-extraction schemas and trajectory feature extractors",
       "wiredModules": [
         "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py",
         "packages/data-ingestion/src/stint-extractor-2503.ts",
@@ -162,7 +217,10 @@
     },
     {
       "index": 40,
-      "bibtexKey": "jablonski2026optimizationoppo_2604_01954",
+      "bibtexKey": "jablonski2026optimizationopportunitiescloudbaseddata",
+      "aliasBibtexKeys": [
+        "jablonski2026optimizationoppo_2604_01954"
+      ],
       "arxivId": "2604.01954v1",
       "baseArxivId": "2604.01954",
       "url": "https://arxiv.org/abs/2604.01954v1",
@@ -179,16 +237,19 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Cloud infrastructure supports the efficient operation of data pipelines regarding requirements like cost, speed, and resource utilization. We present an integrated view of optimization opportunities for cloud-based data ...",
+      "equationSummary": "Systematic taxonomy of cloud data-pipeline optimization trade-offs across execution latency, compute cost, makespan, and streaming vs batch resource allocation",
       "wiredModules": [
         "intelligence/ops/autonomous_mlops_reliability_guards.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "d71cde421863864172d3728d158cc7ad0ddd803b233d0d5d916af0e9f3cf8ed6"
     },
     {
       "index": 41,
-      "bibtexKey": "kramer2025towardsnextgener_2507_13892",
+      "bibtexKey": "kramer2025generationdataengineeringpipelines",
+      "aliasBibtexKeys": [
+        "kramer2025towardsnextgener_2507_13892"
+      ],
       "arxivId": "2507.13892v2",
       "baseArxivId": "2507.13892",
       "url": "https://arxiv.org/abs/2507.13892v2",
@@ -206,14 +267,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Data engineering pipelines are a widespread way to provide high-quality data for all kinds of data science applications. However, numerous challenges still remain in the composition and operation of such pipelines. Data ...",
+      "equationSummary": "Three-level architecture for next-generation data engineering pipelines progressing from operator-level static optimization to self-aware drift monitoring and self-adapting schema recovery",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "565a97dedfef2d9d86ed9c63fddc07194311f91e3a9c17bf72aefeec753a6a8d"
     },
     {
       "index": 42,
-      "bibtexKey": "rao2026gentacgenerative_2604_11786",
+      "bibtexKey": "rao2026gentacgenerativemodelingforecasting",
+      "aliasBibtexKeys": [
+        "rao2026gentacgenerative_2604_11786"
+      ],
       "arxivId": "2604.11786v1",
       "baseArxivId": "2604.11786",
       "url": "https://arxiv.org/abs/2604.11786v1",
@@ -231,14 +295,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Modeling open-play soccer tactics is a formidable challenge due to the stochastic, multi-agent nature of the game. Existing computational approaches typically produce single, deterministic trajectory forecasts or focus o...",
+      "equationSummary": "GenTac conditional diffusion model jointly generating continuous multi-player trajectories and 15-class semantic events calibrated across team and league styles",
       "wiredModules": [],
       "pdfDownloaded": false,
       "pdfSha256": null
     },
     {
       "index": 43,
-      "bibtexKey": "anderson2026tracesfinegraine_2610_39981",
+      "bibtexKey": "anderson2026tracesfinegrainedembeddedprovenance",
+      "aliasBibtexKeys": [
+        "anderson2026tracesfinegraine_2610_39981"
+      ],
       "arxivId": "2610.39981v1",
       "baseArxivId": "2610.39981",
       "url": "https://arxiv.org/abs/2610.39981v1",
@@ -265,12 +332,15 @@
         "packages/types/src/forecast-artifact-contracts.ts",
         "scripts/ops/verify_and_wire_all_layers_before_sim.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "542b70b6d186cdf40fcf96003d1ebb4b82ed1b475ae0601bdef7a207a31557c0"
     },
     {
       "index": 44,
-      "bibtexKey": "tran2026mlopsbenchbenchm_2610_23506",
+      "bibtexKey": "tran2026mlopsbenchbenchmarkingaiagents",
+      "aliasBibtexKeys": [
+        "tran2026mlopsbenchbenchm_2610_23506"
+      ],
       "arxivId": "2610.23506v1",
       "baseArxivId": "2610.23506",
       "url": "https://arxiv.org/abs/2610.23506v1",
@@ -289,17 +359,20 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "AI agents are increasingly expected to modify and maintain machine-learning systems in production, yet existing benchmarks primarily evaluate either competition-style ML experimentation or generic repository issue resolu...",
+      "equationSummary": "MLOps-Bench repository-grounded evaluation (212 tasks, fail-to-pass & pass-to-pass suites) verifying CI/CD governance, frozen snapshot provenance, and end-to-end ML lifecycle contracts",
       "wiredModules": [
         "intelligence/ops/forecast_artifact_contracts.py",
         "packages/types/src/forecast-artifact-contracts.ts"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "23b2e1d0fb200e9eb9c9bc512467fd19221a1f5f536ef722970e52d756471354"
     },
     {
       "index": 45,
-      "bibtexKey": "ramezani2025datadrivenframew_2505_02170",
+      "bibtexKey": "ramezani2026datadrivenframeworkteamselection",
+      "aliasBibtexKeys": [
+        "ramezani2025datadrivenframew_2505_02170"
+      ],
       "arxivId": "2505.02170v4",
       "baseArxivId": "2505.02170",
       "url": "https://arxiv.org/abs/2505.02170v4",
@@ -314,7 +387,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Fantasy Premier League (FPL) requires managers to allocate a 100m budget across a 15-player squad and choose a legal starting eleven, captain, and bench under uncertainty about future player points. We integrate player-l...",
+      "equationSummary": "Joint 15-player MILP fantasy squad selection trading starter vs reserve spend along an epsilon-constraint frontier under ARIMA point uncertainty (+15% score vs sequential 2-stage split)",
       "wiredModules": [
         "intelligence/funnel/gse_causal_looped_funnel_engine.py",
         "intelligence/kernels/alphaxiv_85paper_universe_copula_hvz_blownlead_v51.py",
@@ -327,9 +400,13 @@
     },
     {
       "index": 46,
-      "bibtexKey": "kim2026elastictrajector_2608_30227",
+      "bibtexKey": "kim2026elastictrajectorybasedsynchronizationevent",
+      "aliasBibtexKeys": [
+        "kim2026elastictrajector_2608_30227"
+      ],
       "arxivId": "2608.30227v2",
       "baseArxivId": "2608.30227",
+      "doi": "https://doi.org/10.1145/3799682.3841035",
       "url": "https://arxiv.org/abs/2608.30227v2",
       "year": 2026,
       "title": "ELASTIC: Trajectory-Based Synchronization of Event and Tracking Data in Soccer",
@@ -344,17 +421,23 @@
       ],
       "pillar": "Pillar-C-Markets-Sports",
       "lane": "sports_tracking_tactics_and_causal",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_LIVE",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Combining event and tracking data is fundamental to modern soccer analytics, yet the two sources are rarely well aligned: event timestamps recorded by human annotators often miss the true moment of the action, distorting...",
-      "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "equationSummary": "ELASTIC trajectory-event synchronization: clipped linear kinematic compatibility scores (s_BA, s_PBD, s_KD, s_PBDS, s_OD) aligned via repeat-augmented Needleman-Wunsch DP (g=0, r=-0.1, cut 0.5)",
+      "wiredModules": [
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+        "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+      ],
+      "pdfDownloaded": true,
+      "pdfSha256": "5adc23510ad29630d710235e41d321e31a8c4b5476e2f4081c9dfd6ff2e9297b"
     },
     {
       "index": 47,
-      "bibtexKey": "hao2026continualtesttim_2611_37206",
+      "bibtexKey": "hao2026continualtesttimelearningsupply",
+      "aliasBibtexKeys": [
+        "hao2026continualtesttim_2611_37206"
+      ],
       "arxivId": "2611.37206v1",
       "baseArxivId": "2611.37206",
       "url": "https://arxiv.org/abs/2611.37206v1",
@@ -372,17 +455,20 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Machine learning models in supply chain operations are often deployed under changing business conditions, where relationships learned from historical data may become unreliable and outcome labels are not immediately avai...",
+      "equationSummary": "Continual test-time adaptation without immediate outcome labels under non-stationary delivery/operational regimes, guarded by consensus stability checks against drift collapse",
       "wiredModules": [
         "intelligence/ops/autonomous_mlops_reliability_guards.py",
         "scripts/ops/verify_and_wire_all_layers_before_sim.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "307e1e2cdfe56f54b08386dc530a2d862e53afe036f54c548a5375a6ffa9ce31"
     },
     {
       "index": 48,
-      "bibtexKey": "jo2026versaverifiedeve_2601_21981",
+      "bibtexKey": "jo2026versaverifiedeventdata",
+      "aliasBibtexKeys": [
+        "jo2026versaverifiedeve_2601_21981"
+      ],
       "arxivId": "2601.21981v1",
       "baseArxivId": "2601.21981",
       "url": "https://arxiv.org/abs/2601.21981v1",
@@ -401,7 +487,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Event stream data is a critical resource for fine-grained analysis across various domains, including financial transactions, system operations, and sports. In sports, it is actively used for fine-grained analyses such as...",
+      "equationSummary": "VERSA finite-state transition validation format detecting and repairing logical event-stream anomalies (18.81% flagged in K League 1) with immutable provenance ingestion contracts",
       "wiredModules": [
         "intelligence/ops/forecast_artifact_contracts.py",
         "packages/types/src/forecast-artifact-contracts.ts",
@@ -412,7 +498,10 @@
     },
     {
       "index": 49,
-      "bibtexKey": "handina2026strategicdecisio_2609_14907",
+      "bibtexKey": "handina2026strategicdecisionfocusedlearning",
+      "aliasBibtexKeys": [
+        "handina2026strategicdecisio_2609_14907"
+      ],
       "arxivId": "2609.14907v1",
       "baseArxivId": "2609.14907",
       "url": "https://arxiv.org/abs/2609.14907v1",
@@ -426,17 +515,23 @@
       ],
       "pillar": "Pillar-C-Markets-Sports",
       "lane": "sports_tracking_tactics_and_causal",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_LIVE",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Machine learning (ML) predictions are increasingly being used to guide decision-making, giving rise to the problem of decision-focused learning (DFL) where predictors are optimized for downstream decision quality rather ...",
-      "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "equationSummary": "Strategic Decision-Focused Learning (SDFL) Stackelberg bi-level formulation proving prediction accuracy vs equilibrium payoff is non-monotone and deriving Theorem 3.7 delta_N boundary prevalence",
+      "wiredModules": [
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+        "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+      ],
+      "pdfDownloaded": true,
+      "pdfSha256": "aae2e4fd484fef630792d91ebc7fc48fd23969971a96acb204879d224ef55036"
     },
     {
       "index": 50,
-      "bibtexKey": "acharya2026trustworthygeosp_2611_25884",
+      "bibtexKey": "acharya2026trustworthygeospatialaiworkflows",
+      "aliasBibtexKeys": [
+        "acharya2026trustworthygeosp_2611_25884"
+      ],
       "arxivId": "2611.25884v1",
       "baseArxivId": "2611.25884",
       "url": "https://arxiv.org/abs/2611.25884v1",
@@ -452,14 +547,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Publicly available geospatial data provide increasing opportuni- ties for data-driven maritime analytics and predictive modelling. However, their availability does not necessarily imply that the underlying observations a...",
+      "equationSummary": "Reproducible geospatial AIS maritime trajectory forecasting pipeline integrating source-level completeness/missingness metadata tracking with transformer sequence models",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "db6e4c3f92850c6a4be78a328d2f5bd4796ed840634cc0645a297657500999fe"
     },
     {
       "index": 51,
-      "bibtexKey": "alnasir2026aidrivenscientif_2609_21162",
+      "bibtexKey": "alnasir2026aidrivenscientificcomputingworkflows",
+      "aliasBibtexKeys": [
+        "alnasir2026aidrivenscientif_2609_21162"
+      ],
       "arxivId": "2609.21162v1",
       "baseArxivId": "2609.21162",
       "url": "https://arxiv.org/abs/2609.21162v1",
@@ -473,16 +571,19 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Artificial intelligence (AI) is increasingly embedded within scientific computing workflows that combine simulation, data processing, optimisation, visualisation and experimental or observational components. Learned mode...",
+      "equationSummary": "Systems review organizing AI-driven scientific computing workflows along five pillars: orchestration/control, execution, model/data state, reproducibility/provenance, and assurance",
       "wiredModules": [
         "intelligence/ops/autonomous_mlops_reliability_guards.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "530389ac8a5e3ad2fa0b4c6cc0a7e826bb3cc7f6dd9a535953c3216417dd0df3"
     },
     {
       "index": 52,
-      "bibtexKey": "pan2026reliabilityengin_2609_35316",
+      "bibtexKey": "pan2026reliabilityengineeringaisystems",
+      "aliasBibtexKeys": [
+        "pan2026reliabilityengin_2609_35316"
+      ],
       "arxivId": "2609.35316v3",
       "baseArxivId": "2609.35316",
       "url": "https://arxiv.org/abs/2609.35316v3",
@@ -498,16 +599,19 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "AI reliability concerns whether an AI system performs its intended function dependably over a stated period and under stated operating conditions, with clear evidence. As these systems become more autonomous, this functi...",
+      "equationSummary": "Four-level AI reliability engineering diagnostic taxonomy (component, operational loop, agentic conduct, governance) adapting FMEA, TEVV, FRACAS, SMART, and NIST risk envelopes",
       "wiredModules": [
         "intelligence/ops/autonomous_mlops_reliability_guards.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "425a8dce9b5f7c623ed88e876dfc69edd98dec790b95a9e96e48b6fc8a880487"
     },
     {
       "index": 53,
-      "bibtexKey": "correia2026unespdatalensrmr_2609_08184",
+      "bibtexKey": "correia2026unespdatalensrmreferencemodelanalytical",
+      "aliasBibtexKeys": [
+        "correia2026unespdatalensrmr_2609_08184"
+      ],
       "arxivId": "2609.08184v1",
       "baseArxivId": "2609.08184",
       "url": "https://arxiv.org/abs/2609.08184v1",
@@ -523,18 +627,21 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "The growing reliance on data in analytical processes and evidence-based decision-making has reinforced the importance of Data Engineering in building pipelines capable of integrating, transforming, validating, and delive...",
+      "equationSummary": "UnespDataLens-RM technology-independent analytical data engineering reference model coupling 8 technical-operational modules with governance, bitemporal quality, lineage, and audit gates",
       "wiredModules": [
         "intelligence/ops/forecast_artifact_contracts.py",
         "packages/ingestion-pipeline/src/source-snapshot.ts",
         "packages/types/src/forecast-artifact-contracts.ts"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "75c41d69ec13320f873a6e8ee8f417cc01fc1a612d8d8c3f39919eec6d35d867"
     },
     {
       "index": 54,
-      "bibtexKey": "choi2026spacecreatingver_2608_09887",
+      "bibtexKey": "choi2026spacecreatingversusdeadpossession",
+      "aliasBibtexKeys": [
+        "choi2026spacecreatingver_2608_09887"
+      ],
       "arxivId": "2608.09887v1",
       "baseArxivId": "2608.09887",
       "url": "https://arxiv.org/abs/2608.09887v1",
@@ -548,7 +655,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Ball possession is the most-cited and most-misleading number in football: 60% recycled in one's own half is not 60% spent pinning the opponent back. Existing event-based possession-value frameworks (expected threat, VAEP...",
+      "equationSummary": "Two-layer off-ball possession quality index isolating tied/losing low-xT dead circulation from broadcast-video Space-Creation Index (net pitch-control expansion) controlling for VAEP",
       "wiredModules": [
         "packages/prediction-engine/src/2608-09887v1-spacecreating-versus-dead-possession-an.ts"
       ],
@@ -557,7 +664,10 @@
     },
     {
       "index": 55,
-      "bibtexKey": "alenezi2026reshapingsdlcdat_2608_17824",
+      "bibtexKey": "alenezi2026reshapingsdlcdataaicentric",
+      "aliasBibtexKeys": [
+        "alenezi2026reshapingsdlcdat_2608_17824"
+      ],
       "arxivId": "2608.17824v1",
       "baseArxivId": "2608.17824",
       "url": "https://arxiv.org/abs/2608.17824v1",
@@ -571,18 +681,22 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "The traditional Software Development Lifecycle (SDLC) assumes that system behavior is determined primarily by source code, allowing correctness to be specified, implemented, and verified through code-centric practices. D...",
+      "equationSummary": "Adaptive five-layer AI-centric SDLC (artifact, contract, gate, control, governance) treating drift maintenance as closed-loop control under probabilistic evaluation gates",
       "wiredModules": [
         "intelligence/ops/autonomous_mlops_reliability_guards.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "5ac08939c47f0de6f2db449ca077ffc5d01c3a11ffe56d450fd5a01018d279a5"
     },
     {
       "index": 56,
-      "bibtexKey": "cina2026trustworthydatam_2610_01282",
+      "bibtexKey": "cina2026trustworthydatamlopsintelligent",
+      "aliasBibtexKeys": [
+        "cina2026trustworthydatam_2610_01282"
+      ],
       "arxivId": "2610.01282v1",
       "baseArxivId": "2610.01282",
+      "doi": "https://doi.org/10.1109/TITS.2026.3711756.",
       "url": "https://arxiv.org/abs/2610.01282v1",
       "year": 2026,
       "title": "Trustworthy Data- and ML-Ops for Intelligent Transportation Systems and Logistics",
@@ -601,16 +715,20 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "The rapid evolution of Intelligent Transportation Systems and Logistics (ITS\\&L) has become a cornerstone of the modern social economy, relying heavily on the integration of Data, Artificial Intelligence (AI), and, more ...",
+      "equationSummary": "Comprehensive DataOps and MLOps trustworthiness review for intelligent transportation and logistics covering drift monitoring, fault tolerance, and safety-critical operational constraints",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "026d9702858e7ff7b1e2f4b55ed8512935519d650bd30676a3abad00b3ef2497"
     },
     {
       "index": 57,
-      "bibtexKey": "valli2026multiobjectivedr_2611_10313",
+      "bibtexKey": "valli2026multiobjectivedriftawaremlopsagent",
+      "aliasBibtexKeys": [
+        "valli2026multiobjectivedr_2611_10313"
+      ],
       "arxivId": "2611.10313v1",
       "baseArxivId": "2611.10313",
+      "doi": "https://doi.org/10.1109/ICMLA69890.2026.00145",
       "url": "https://arxiv.org/abs/2611.10313v1",
       "year": 2026,
       "title": "Multi-objective drift-aware MLOps agent for model retraining",
@@ -623,7 +741,7 @@
       "status": "WIRED_LIVE",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "DARE multi-objective drift agent over {defer, fine_tune} with reward Delta_p - w_cost*c - lambda_act*1[fine_tune] + lambda_def*1[defer & d<tau_d] and locked LinUCB",
+      "equationSummary": "DARE multi-objective drift agent over {defer, fine_tune} with reward Delta_p - w_cost*c - lambda_act*1[fine_tune] + lambda_def*1[defer & d<tau_d] and frozen LinUCB",
       "wiredModules": [
         "intelligence/ops/autonomous_mlops_reliability_guards.py",
         "intelligence/ops/mlops_drift_lineage_memory_hub.py",
@@ -634,7 +752,10 @@
     },
     {
       "index": 58,
-      "bibtexKey": "ide2026strategicmultiag_2610_05961",
+      "bibtexKey": "ide2026strategicmultiagentlearninginterpretable",
+      "aliasBibtexKeys": [
+        "ide2026strategicmultiag_2610_05961"
+      ],
       "arxivId": "2610.05961v2",
       "baseArxivId": "2610.05961",
       "url": "https://arxiv.org/abs/2610.05961v2",
@@ -648,17 +769,23 @@
       ],
       "pillar": "Pillar-C-Markets-Sports",
       "lane": "sports_tracking_tactics_and_causal",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_LIVE",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Valuing player actions in football, a complex multi-agent system, requires accounting for strategic interactions among 22 players, including off-ball movements and defensive positioning. Existing reinforcement-learning-b...",
-      "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "equationSummary": "MPE-inspired 22-agent action valuation decomposing finite-horizon dynamic game Q = h(s,a)^T theta into 3D tactical successor features {shot_value, termination_epv, attacking_third} via TD + AVI",
+      "wiredModules": [
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+        "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+      ],
+      "pdfDownloaded": true,
+      "pdfSha256": "54576ddaebfa13f9cddbb03af4f3714daf4507a1a549e896ff67952dfa016a98"
     },
     {
       "index": 59,
-      "bibtexKey": "wang2026hierarchicalposs_2609_04803",
+      "bibtexKey": "wang2026hierarchicalpossessionawaregraphpointer",
+      "aliasBibtexKeys": [
+        "wang2026hierarchicalposs_2609_04803"
+      ],
       "arxivId": "2609.04803v2",
       "baseArxivId": "2609.04803",
       "url": "https://arxiv.org/abs/2609.04803v2",
@@ -675,14 +802,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Pass receiver selection is a fundamental task in football analytics, aiming to predict the intended receiver under a given game state. This task is challenging with event-centered freeze-frame observations, a broadcast-l...",
+      "equationSummary": "Hierarchical Possession-Aware Graph Pointer Network (HPGPN) scoring variable visible pass-receiver candidates by fusing local freeze-frame interaction graphs with dual-branch possession history",
       "wiredModules": [],
       "pdfDownloaded": false,
       "pdfSha256": null
     },
     {
       "index": 60,
-      "bibtexKey": "xu2026tacticgengroundi_2604_18210",
+      "bibtexKey": "xu2026tacticgengroundingadaptablescalable",
+      "aliasBibtexKeys": [
+        "xu2026tacticgengroundi_2604_18210"
+      ],
       "arxivId": "2604.18210v1",
       "baseArxivId": "2604.18210",
       "url": "https://arxiv.org/abs/2604.18210v1",
@@ -710,14 +840,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Success in association football relies on both individual skill and coordinated tactics. While recent advancements in spatio-temporal data and deep learning have enabled predictive analyses like trajectory forecasting, t...",
+      "equationSummary": "TacticGen multi-agent diffusion transformer across 100M+ tracking frames generating controllable tactical rollouts via rule, language, and neural classifier guidance",
       "wiredModules": [],
       "pdfDownloaded": false,
       "pdfSha256": null
     },
     {
       "index": 61,
-      "bibtexKey": "gopinath2026rethinkingdataqu_2609_31191",
+      "bibtexKey": "gopinath2026rethinkingdataqualityaidriven",
+      "aliasBibtexKeys": [
+        "gopinath2026rethinkingdataqu_2609_31191"
+      ],
       "arxivId": "2609.31191v1",
       "baseArxivId": "2609.31191",
       "url": "https://arxiv.org/abs/2609.31191v1",
@@ -733,7 +866,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Data quality research has usually treated data as an input that is stored, processed, and validated. In AI-driven software-intensive systems, data also shapes model behavior, evaluation, and lawful use. Empirical evidenc...",
+      "equationSummary": "Lifecycle assurance framing of data quality across 16 AI practitioners: circular LLM-judge risks, synthetic data authenticity, context-as-data governance, and lawful representativeness",
       "wiredModules": [
         "packages/prediction-engine/src/enterprise/universal-world-model-sdk.ts",
         "packages/prediction-engine/src/forecasting/llm-probability-and-hybrid-forecasters.ts",
@@ -744,7 +877,10 @@
     },
     {
       "index": 62,
-      "bibtexKey": "sakhinana2026forwarddeployedf_2608_29615",
+      "bibtexKey": "sakhinana2026forwarddeployedfullstackengineeringautonomous",
+      "aliasBibtexKeys": [
+        "sakhinana2026forwarddeployedf_2608_29615"
+      ],
       "arxivId": "2608.29615v2",
       "baseArxivId": "2608.29615",
       "url": "https://arxiv.org/abs/2608.29615v2",
@@ -759,17 +895,20 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Across industries, machine-learning systems support applications ranging from prediction and anomaly detection to forecasting, optimization, and scheduling, yet operationalizing these systems requires coordinating applic...",
+      "equationSummary": "Evidence-gated autonomous cloud MLOps orchestrator advancing SDLC transitions strictly upon verified test/runtime predicates with bounded retry, repair, recovery, and rollback loops",
       "wiredModules": [
         "intelligence/ops/autonomous_mlops_reliability_guards.py",
         "scripts/ops/verify_and_wire_all_layers_before_sim.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "8903a1f6ff60f794b497cc91a75c9ad019a8ad914f073fa6148b8fd56f7a56dc"
     },
     {
       "index": 63,
-      "bibtexKey": "ruizmenarguez2026impactformations_2602_16830",
+      "bibtexKey": "ruizmenarguez2026impactformationsfootballmatches",
+      "aliasBibtexKeys": [
+        "ruizmenarguez2026impactformations_2602_16830"
+      ],
       "arxivId": "2602.16830v1",
       "baseArxivId": "2602.16830",
       "url": "https://arxiv.org/abs/2602.16830v1",
@@ -793,7 +932,10 @@
     },
     {
       "index": 64,
-      "bibtexKey": "yeung2026aisocceranalysts_2609_11224",
+      "bibtexKey": "yeung2026aisocceranalyststageaware",
+      "aliasBibtexKeys": [
+        "yeung2026aisocceranalysts_2609_11224"
+      ],
       "arxivId": "2609.11224v1",
       "baseArxivId": "2609.11224",
       "url": "https://arxiv.org/abs/2609.11224v1",
@@ -808,14 +950,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Sports data analysts translate domain questions into insights by combining computation with sport-specific domain expertise. Large language models ease programming, but prompt-to-report workflows may obscure decisions an...",
+      "equationSummary": "AI Soccer Analyst six-stage mixed-initiative human-AI workflow separating structured planning, inspectable code execution, and Holm-verified evidence-grounded reporting",
       "wiredModules": [],
       "pdfDownloaded": false,
       "pdfSha256": null
     },
     {
       "index": 65,
-      "bibtexKey": "groom2026maximisingsetpie_2606_06353",
+      "bibtexKey": "groom2026maximisingsetpiecereturnoptimising",
+      "aliasBibtexKeys": [
+        "groom2026maximisingsetpie_2606_06353"
+      ],
       "arxivId": "2606.06353v1",
       "baseArxivId": "2606.06353",
       "url": "https://arxiv.org/abs/2606.06353v1",
@@ -835,14 +980,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Machine learning is increasingly employed for the evaluation of football tactics. However, existing approaches focus on characterising historical actions or analyst-specified counterfactual scenarios. In this work, we se...",
+      "equationSummary": "Graph reinforcement learning policy optimizing corner-kick attacker starting coordinates and velocities across 3,000+ Premier League routines to maximize first-contact shot probability",
       "wiredModules": [],
       "pdfDownloaded": false,
       "pdfSha256": null
     },
     {
       "index": 66,
-      "bibtexKey": "singh2026verifiablereward_2607_00164",
+      "bibtexKey": "singh2026verifiablerewardscalibratedprobabilistic",
+      "aliasBibtexKeys": [
+        "singh2026verifiablereward_2607_00164"
+      ],
       "arxivId": "2607.00164v1",
       "baseArxivId": "2607.00164",
       "url": "https://arxiv.org/abs/2607.00164v1",
@@ -858,7 +1006,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Reinforcement learning with verifiable rewards can in principle train calibrated probabilistic forecasters, since a proper scoring rule such as the Brier score is computed from outcomes alone and is minimized in expectat...",
+      "equationSummary": "Verifiable label-free RL via state-conditioned empirical win-rate targets and gradient masking over reasoning tokens so a 7B model matches NFL betting-market Brier calibration",
       "wiredModules": [
         "intelligence/jev/jev_curate.py",
         "packages/prediction-engine/src/calibration/teacher-calibration.ts",
@@ -870,7 +1018,10 @@
     },
     {
       "index": 67,
-      "bibtexKey": "penn2025dynamicgraphbase_2508_15956",
+      "bibtexKey": "penn2025dynamicgraphbasedforecastsbookmakers",
+      "aliasBibtexKeys": [
+        "penn2025dynamicgraphbase_2508_15956"
+      ],
       "arxivId": "2508.15956v1",
       "baseArxivId": "2508.15956",
       "url": "https://arxiv.org/abs/2508.15956v1",
@@ -895,7 +1046,10 @@
     },
     {
       "index": 68,
-      "bibtexKey": "watts2026dummyrapmreprese_2608_19454",
+      "bibtexKey": "watts2026dummyrapmrepresentinglowminuteplayers",
+      "aliasBibtexKeys": [
+        "watts2026dummyrapmreprese_2608_19454"
+      ],
       "arxivId": "2608.19454v2",
       "baseArxivId": "2608.19454",
       "url": "https://arxiv.org/abs/2608.19454v2",
@@ -911,7 +1065,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Regularized Adjusted Plus-Minus (RAPM) uses stint-level lineup indicators to estimate player contributions to scoring margin. When low-minute player columns are removed, their stints remain in the data, but the design ma...",
+      "equationSummary": "Dummy RAPM encoding five excluded low-minute player count indicators per lineup side (10-min cutoff, 2.2 dummy/player ridge ratio), cutting out-of-sample NBA margin RMSE in 13 of 16 seasons",
       "wiredModules": [
         "intelligence/nba/corpus_slices/master_archives_equations.json",
         "intelligence/nba/nba_equation_and_prior_registry.json",
@@ -922,7 +1076,10 @@
     },
     {
       "index": 69,
-      "bibtexKey": "choi2026trainingfreeoffs_2607_11548",
+      "bibtexKey": "choi2026trainingfreeoffscreenplayerimputation",
+      "aliasBibtexKeys": [
+        "choi2026trainingfreeoffs_2607_11548"
+      ],
       "arxivId": "2607.11548v1",
       "baseArxivId": "2607.11548",
       "url": "https://arxiv.org/abs/2607.11548v1",
@@ -936,7 +1093,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Spatial football metrics such as pitch control assume access to the positions of all 22 players, yet the most widely available source of positional data -- the broadcast main camera -- shows only 10-16 of them at any mom...",
+      "equationSummary": "Role-anchored centroid-voting imputation for broadcast viewports (each visible player subtracts running role offset), cutting hidden-zone control-share error to 28-48% vs ignore policy",
       "wiredModules": [
         "intelligence/coaching/google_drive_and_onedrive_omni_situational_engine.py",
         "packages/prediction-engine/src/2607-11548v1-trainingfree-offscreen-player-imputation-for.ts",
@@ -947,7 +1104,10 @@
     },
     {
       "index": 70,
-      "bibtexKey": "moshrefi2026pricesprobabilit_2607_14430",
+      "bibtexKey": "moshrefi2026pricesprobabilitiesparlayssystematic",
+      "aliasBibtexKeys": [
+        "moshrefi2026pricesprobabilit_2607_14430"
+      ],
       "arxivId": "2607.14430v1",
       "baseArxivId": "2607.14430",
       "url": "https://arxiv.org/abs/2607.14430v1",
@@ -980,7 +1140,10 @@
     },
     {
       "index": 71,
-      "bibtexKey": "kim2026pathcrfballfrees_2602_12080",
+      "bibtexKey": "kim2026pathcrfballfreesoccerevent",
+      "aliasBibtexKeys": [
+        "kim2026pathcrfballfrees_2602_12080"
+      ],
       "arxivId": "2602.12080v2",
       "baseArxivId": "2602.12080",
       "url": "https://arxiv.org/abs/2602.12080v2",
@@ -999,14 +1162,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Despite recent advances in AI, event data collection in soccer still relies heavily on labor-intensive manual annotation. Although prior work has explored automatic event detection using player and ball trajectories, bal...",
+      "equationSummary": "PathCRF ball-free soccer event inference building a dynamic fully connected player graph decoded via Viterbi Conditional Random Field with impossible-transition constraints",
       "wiredModules": [],
       "pdfDownloaded": false,
       "pdfSha256": null
     },
     {
       "index": 72,
-      "bibtexKey": "gutierrezperez2026learninghumanspo_2610_36183",
+      "bibtexKey": "gutierrezperez2026learninghumansportsmotion",
+      "aliasBibtexKeys": [
+        "gutierrezperez2026learninghumanspo_2610_36183"
+      ],
       "arxivId": "2610.36183v1",
       "baseArxivId": "2610.36183",
       "url": "https://arxiv.org/abs/2610.36183v1",
@@ -1018,17 +1184,23 @@
       ],
       "pillar": "Pillar-C-Markets-Sports",
       "lane": "sports_tracking_tactics_and_causal",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_LIVE",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "We study time-to-arrival (TTA) in sports: the shortest plausible time a player needs to reach an arbitrary location on the pitch given their current kinematic state, estimated as the lower envelope of observed locomotion...",
-      "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "equationSummary": "Time-to-Arrival (TTA) framed as lower-quantile regression tau(g) = Q_{0.01}(dt | g) in 6D heading frame (d/120, cos, sin, v/12, ax/10, ay/10) with SUVAT teleport-glitch noise floor (8 m/s^2, 9 m/s)",
+      "wiredModules": [
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+        "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+      ],
+      "pdfDownloaded": true,
+      "pdfSha256": "9f3076a9b8011c1eaead62d2a03f5958d5b7a0aebe8da21abab50c62c549dbea"
     },
     {
       "index": 73,
-      "bibtexKey": "yu2026posteriorcomputa_2612_03168",
+      "bibtexKey": "yu2026posteriorcomputationmixturestructures",
+      "aliasBibtexKeys": [
+        "yu2026posteriorcomputa_2612_03168"
+      ],
       "arxivId": "2612.03168v1",
       "baseArxivId": "2612.03168",
       "url": "https://arxiv.org/abs/2612.03168v1",
@@ -1045,17 +1217,20 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Basketball analysts increasingly group players into roles inferred from statistics rather than listed positions. Existing clusterings let size and career stage shape these roles: a seven-footer's rebounding or a rookie's...",
+      "equationSummary": "Two-tier covariate Bayesian Gaussian copula mixture across NBA player size/career branches with bridge-sampling model selection and exact Prop. 4.1 Hermite Pearson series (<1e-12 error)",
       "wiredModules": [
         "intelligence/nba/nba_role_copula_and_tactics.py",
         "scripts/ops/verify_and_wire_all_layers_before_sim.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "d5cae481e0c1a15a0a6289e3522afb15684e7c4923a8da8f736d4eef9e1af705"
     },
     {
       "index": 74,
-      "bibtexKey": "yu2026shootingfitriska_2611_33820",
+      "bibtexKey": "yu2026shootingfitriskaversestochastic",
+      "aliasBibtexKeys": [
+        "yu2026shootingfitriska_2611_33820"
+      ],
       "arxivId": "2611.33820v1",
       "baseArxivId": "2611.33820",
       "url": "https://arxiv.org/abs/2611.33820v1",
@@ -1072,16 +1247,19 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Roster construction is a critical decision problem in professional basketball, requiring teams to balance player quality, player complementarity, and financial constraints under uncertainty. Existing roster optimization ...",
+      "equationSummary": "Two-stage risk-averse stochastic NBA roster MILP with 25-cell spatial shot crowding (gamma in [-0.0188, -0.0080]), capped attempt valuation Eq (3.2), and CVaR / Bertsimas-Sim Gamma dual",
       "wiredModules": [
         "intelligence/nba/nba_role_copula_and_tactics.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "92511db0954c597be5b9c53724f4b7ef7cf95582b0cfeafb0364b41db818ce99"
     },
     {
       "index": 75,
-      "bibtexKey": "williams2024expectedpointsab_2405_10453",
+      "bibtexKey": "williams2025expectedpointsaveragenovel",
+      "aliasBibtexKeys": [
+        "williams2024expectedpointsab_2405_10453"
+      ],
       "arxivId": "2405.10453v2",
       "baseArxivId": "2405.10453",
       "url": "https://arxiv.org/abs/2405.10453v2",
@@ -1095,17 +1273,23 @@
       ],
       "pillar": "Pillar-B-NBA",
       "lane": "nba_vacancy_copula_and_impact",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_LIVE",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "In this paper, we propose two novel basketball metrics: ``expected points'' for team-based comparisons and ``expected points above average (EPAA)'' as a player-evaluation tool. Established within the Bayesian hierarchica...",
-      "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "equationSummary": "Bayesian hierarchical K=7 court-region Multinomial-Dirichlet(alpha=5) shot selection + Binomial-Beta(1,1) accuracy model defining Expected Points Above Average (EPAA) vs an average team",
+      "wiredModules": [
+        "intelligence/nba/nba_role_copula_and_tactics.py",
+        "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+      ],
+      "pdfDownloaded": true,
+      "pdfSha256": "d8408c66fe83f6b61d3ddaed220c8333546d593517138519de572849117862af"
     },
     {
       "index": 76,
-      "bibtexKey": "teoh2025coherentmultiage_2511_18248",
+      "bibtexKey": "teoh2025coherentmultiagenttrajectoryforecasting",
+      "aliasBibtexKeys": [
+        "teoh2025coherentmultiage_2511_18248"
+      ],
       "arxivId": "2511.18248v2",
       "baseArxivId": "2511.18248",
       "url": "https://arxiv.org/abs/2511.18248v2",
@@ -1119,14 +1303,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Jointly forecasting trajectories of multiple interacting agents is a core challenge in sports analytics and other domains involving complex group dynamics. Accurate prediction enables realistic simulation and strategic u...",
+      "equationSummary": "CausalTraj temporally causal multi-agent trajectory model evaluated on joint scenario metrics (minJADE, minJFDE) rather than marginal per-agent errors across NBA SportVU and soccer",
       "wiredModules": [],
       "pdfDownloaded": false,
       "pdfSha256": null
     },
     {
       "index": 77,
-      "bibtexKey": "guan2026whofillsgaproles_2611_34688",
+      "bibtexKey": "guan2026fillsgaprolesimilarity",
+      "aliasBibtexKeys": [
+        "guan2026whofillsgaproles_2611_34688"
+      ],
       "arxivId": "2611.34688v1",
       "baseArxivId": "2611.34688",
       "url": "https://arxiv.org/abs/2611.34688v1",
@@ -1153,7 +1340,10 @@
     },
     {
       "index": 78,
-      "bibtexKey": "horton2025largescaleingame_2511_18730",
+      "bibtexKey": "horton2025largescaleingameoutcomeforecasting",
+      "aliasBibtexKeys": [
+        "horton2025largescaleingame_2511_18730"
+      ],
       "arxivId": "2511.18730v1",
       "baseArxivId": "2511.18730",
       "url": "https://arxiv.org/abs/2511.18730v1",
@@ -1168,7 +1358,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Football (soccer) is a sport that is characterised by complex game play, where players perform a variety of actions, such as passes, shots, tackles, fouls, in order to score goals, and ultimately win matches. Accurately ...",
+      "equationSummary": "Axial neural transformer jointly predicting expectations for 13 player, team, and match events across live soccer timesteps at ~75k low-latency inferences per match",
       "wiredModules": [
         "intelligence/kernels/alphaxiv_85paper_universe_copula_hvz_blownlead_v51.py",
         "intelligence/models/bk355_370_v50_lockstep_universe_reconciliation.py",
@@ -1179,7 +1369,10 @@
     },
     {
       "index": 79,
-      "bibtexKey": "lacombe2025dontthinktwiceov_2508_15050",
+      "bibtexKey": "lacombe2025dontthinktwiceoverreasoning",
+      "aliasBibtexKeys": [
+        "lacombe2025dontthinktwiceov_2508_15050"
+      ],
       "arxivId": "2508.15050v1",
       "baseArxivId": "2508.15050",
       "url": "https://arxiv.org/abs/2508.15050v1",
@@ -1207,7 +1400,10 @@
     },
     {
       "index": 80,
-      "bibtexKey": "peng2026hierarchicalbaye_2610_35473",
+      "bibtexKey": "peng2026hierarchicalbayesianjointmodeling",
+      "aliasBibtexKeys": [
+        "peng2026hierarchicalbaye_2610_35473"
+      ],
       "arxivId": "2610.35473v1",
       "baseArxivId": "2610.35473",
       "url": "https://arxiv.org/abs/2610.35473v1",
@@ -1223,7 +1419,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Determining when athletes reach peak performance is a central question in sports science, with implications for talent identification, training design, and cross-discipline comparisons. Statistical inference is challengi...",
+      "equationSummary": "Hierarchical Bayesian joint model coupling longitudinal performance trajectories with an accelerated failure time submodel over latent peak ages under censored career windows",
       "wiredModules": [
         "intelligence/nba/corpus_slices/arxiv_2026_equations.json",
         "intelligence/nba/nba_equation_and_prior_registry.json"
@@ -1233,7 +1429,10 @@
     },
     {
       "index": 81,
-      "bibtexKey": "chen2026leaplikelihoodel_2609_01337",
+      "bibtexKey": "chen2026leaplikelihoodelicitationaggregation",
+      "aliasBibtexKeys": [
+        "chen2026leaplikelihoodel_2609_01337"
+      ],
       "arxivId": "2609.01337v1",
       "baseArxivId": "2609.01337",
       "url": "https://arxiv.org/abs/2609.01337v1",
@@ -1264,7 +1463,10 @@
     },
     {
       "index": 82,
-      "bibtexKey": "li2026fastmodelsslowev_2610_02267",
+      "bibtexKey": "li2026fastmodelsslowevidence",
+      "aliasBibtexKeys": [
+        "li2026fastmodelsslowev_2610_02267"
+      ],
       "arxivId": "2610.02267v1",
       "baseArxivId": "2610.02267",
       "url": "https://arxiv.org/abs/2610.02267v1",
@@ -1278,16 +1480,19 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Agent harnesses make many small, typed decisions per task: which model to call, which tool to use, whether retrieved text is relevant, whether an input carries an injection. System-1 decision models answer such questions...",
+      "equationSummary": "Paired byte-identical evaluation across 11 agent decision points (+10.8 to +46.0 pp Jev advantage) uncovering option-order reversal fragility, omitted pre-screen cost, and in-sample threshold leakage",
       "wiredModules": [
         "intelligence/calibration/jev_policy_and_consistency_kernels.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "646d0add856d5793d2e24888e6a84333ffcefdde4bba5bc355b190661204178f"
     },
     {
       "index": 83,
-      "bibtexKey": "brahme2026concaveprocesses_2609_33752",
+      "bibtexKey": "brahme2026concaveprocessesmultitaskcareer",
+      "aliasBibtexKeys": [
+        "brahme2026concaveprocesses_2609_33752"
+      ],
       "arxivId": "2609.33752v2",
       "baseArxivId": "2609.33752",
       "url": "https://arxiv.org/abs/2609.33752v2",
@@ -1299,17 +1504,23 @@
       ],
       "pillar": "Pillar-B-NBA",
       "lane": "nba_vacancy_copula_and_impact",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_LIVE",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "NBA athlete performance tends to increase through early career as athletes develop and acclimate to the league, followed by decline due to age-related deterioration in athleticism. While this general pattern persists, th...",
-      "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "equationSummary": "Multi-task Concave Process Latent Variable Model using HSGP double-integrated basis f(t) = beta0 + beta1*(t+L) - alpha^T Psi(t) alpha (d^2f/dt^2 <= 0) paired with Gompertz exit-risk hazard",
+      "wiredModules": [
+        "intelligence/nba/nba_role_copula_and_tactics.py",
+        "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+      ],
+      "pdfDownloaded": true,
+      "pdfSha256": "ee031743ea2eda85249ace9abfa8e08be8b6492b2af8a0af52f6558450ecfc41"
     },
     {
       "index": 84,
-      "bibtexKey": "renner2026automateddetecti_2610_11571",
+      "bibtexKey": "renner2026automateddetectionmatchphases",
+      "aliasBibtexKeys": [
+        "renner2026automateddetecti_2610_11571"
+      ],
       "arxivId": "2610.11571v1",
       "baseArxivId": "2610.11571",
       "url": "https://arxiv.org/abs/2610.11571v1",
@@ -1326,14 +1537,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Spatio-temporal tracking data has opened new possibilities for detecting complex tactical patterns in football, yet modeling the interactive movements of multiple players remains challenging. This paper proposes a framew...",
+      "equationSummary": "GNN-LSTM match-phase classifier combining Delaunay passing-lane adjacency graphs and Spatial Edge-Augmented Convolution (SEAConv) (+4.6% macro F1 over aggregated-feature baselines)",
       "wiredModules": [],
       "pdfDownloaded": false,
       "pdfSha256": null
     },
     {
       "index": 85,
-      "bibtexKey": "nguyen2026adaptiveglicko2r_2607_01722",
+      "bibtexKey": "vannguyen2026adaptiveglicko2ratingframework",
+      "aliasBibtexKeys": [
+        "nguyen2026adaptiveglicko2r_2607_01722"
+      ],
       "arxivId": "2607.01722v2",
       "baseArxivId": "2607.01722",
       "url": "https://arxiv.org/abs/2607.01722v2",
@@ -1348,7 +1562,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Football match outcome prediction is a challenging problem because team strength changes over time, match outcomes contain a high level of randomness, and draws play a central role in the result structure. Classical rati...",
+      "equationSummary": "Adaptive Glicko-2 soccer rating framework with margin-of-victory updates, dominance weighting, structural shock volatility resets, home advantage, and ordered-logit draw probability",
       "wiredModules": [
         "intelligence/features/wave_ab_hmm_trench_movement_and_sdr_kernels.py",
         "intelligence/models/phase72_glicko2_commensurate_sdr_laplacian_v33.py",
@@ -1361,7 +1575,10 @@
     },
     {
       "index": 86,
-      "bibtexKey": "schroder2026llmsoccerarenabe_2607_24573",
+      "bibtexKey": "schroder2026llmsoccerarenabenchmarkingllmsrealworld",
+      "aliasBibtexKeys": [
+        "schroder2026llmsoccerarenabe_2607_24573"
+      ],
       "arxivId": "2607.24573v1",
       "baseArxivId": "2607.24573",
       "url": "https://arxiv.org/abs/2607.24573v1",
@@ -1379,7 +1596,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Large language models (LLMs) increasingly support decisions about uncertain future events, yet evaluating their ability to forecast real-world outcomes remains difficult. In particular, existing benchmarks are typically ...",
+      "equationSummary": "LLM-SoccerArena prospective timestamped pre-kickoff benchmark across 104 World Cup matches recording prompts, tool traces, and Brier scores (+0.023 web-search Brier delta)",
       "wiredModules": [
         "packages/prediction-engine/src/reasoning/arxiv-reasoning-bridge.ts"
       ],
@@ -1388,9 +1605,13 @@
     },
     {
       "index": 87,
-      "bibtexKey": "qu2026multimodalinjury_2608_21530",
+      "bibtexKey": "qu2026multimodalinjuryriskperformance",
+      "aliasBibtexKeys": [
+        "qu2026multimodalinjury_2608_21530"
+      ],
       "arxivId": "2608.21530v1",
       "baseArxivId": "2608.21530",
+      "doi": "https://doi.org/10.1109/MSMC.2026.3685426",
       "url": "https://arxiv.org/abs/2608.21530v1",
       "year": 2026,
       "title": "Multimodal Injury Risk and Performance Prediction in Tennis Using Weighted Ensemble Learning",
@@ -1407,7 +1628,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Machine learning has had a positive impact on the sports industry, with one of its most promising applications being the prediction of athlete performance and injury risk. Recent advances have employed state-of-the-art m...",
+      "equationSummary": "PART multimodal tennis readiness weighted ensemble fusing wearable physiology, sleep, questionnaire wellness, jump tests, and match-video biomechanics to estimate injury susceptibility",
       "wiredModules": [
         "intelligence/coaching/google_drive_and_onedrive_omni_situational_engine.py"
       ],
@@ -1416,7 +1637,10 @@
     },
     {
       "index": 88,
-      "bibtexKey": "ricou2026whoiswhocomparin_2608_11228",
+      "bibtexKey": "ricou2026whoinjuryratesplayers",
+      "aliasBibtexKeys": [
+        "ricou2026whoiswhocomparin_2608_11228"
+      ],
       "arxivId": "2608.11228v6",
       "baseArxivId": "2608.11228",
       "url": "https://arxiv.org/abs/2608.11228v6",
@@ -1440,9 +1664,13 @@
     },
     {
       "index": 89,
-      "bibtexKey": "kono2024mathematicalmode_2406_08749",
+      "bibtexKey": "kono2024mathematicalmodelsoffballscoring",
+      "aliasBibtexKeys": [
+        "kono2024mathematicalmode_2406_08749"
+      ],
       "arxivId": "2406.08749v2",
       "baseArxivId": "2406.08749",
+      "doi": "https://doi.org/10.1007/978-3-031-86692-0_4",
       "url": "https://arxiv.org/abs/2406.08749v2",
       "year": 2024,
       "title": "Mathematical models for off-ball scoring prediction in basketball",
@@ -1455,16 +1683,19 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "In professional basketball, the accurate prediction of scoring opportunities based on strategic decision-making is crucial for spatial and player evaluations. However, traditional models often face challenges in accounti...",
+      "equationSummary": "BIMOS mathematical off-ball scoring model incorporating ball-en-route interception probability with skewed-Cauchy arrival kinematics (|a|=7.76, lambda=36.6, kappa=1.02) validated on 630 NBA games",
       "wiredModules": [
         "intelligence/nba/nba_role_copula_and_tactics.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "558c5a50354fae839fd7556441ecb18a6c0868fc46197c7c8293a0c8162f33da"
     },
     {
       "index": 90,
-      "bibtexKey": "jacobs2026possessionlevelp_2605_24056",
+      "bibtexKey": "jacobs2026possessionlevelplayerimpactpreplaybyplay",
+      "aliasBibtexKeys": [
+        "jacobs2026possessionlevelp_2605_24056"
+      ],
       "arxivId": "2605.24056v1",
       "baseArxivId": "2605.24056",
       "url": "https://arxiv.org/abs/2605.24056v1",
@@ -1478,7 +1709,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Regularized Adjusted Plus-Minus (RAPM) is the standard framework for estimating individual player impact in basketball. Its application requires possession-level stint data -- records of which five players shared the cou...",
+      "equationSummary": "Video-reconstructed 1984-1996 NBA possession stint database (2,179 games, 435,760 possessions) estimating weighted-ridge RAPM and posterior credible intervals for the pre-PBP era",
       "wiredModules": [
         "intelligence/nba/corpus_slices/arxiv_2026_equations.json",
         "intelligence/nba/nba_equation_and_prior_registry.json"
@@ -1488,7 +1719,10 @@
     },
     {
       "index": 91,
-      "bibtexKey": "peng2026twoheadsbetterth_2609_33257",
+      "bibtexKey": "peng2026headsbetteroneaggregating",
+      "aliasBibtexKeys": [
+        "peng2026twoheadsbetterth_2609_33257"
+      ],
       "arxivId": "2609.33257v1",
       "baseArxivId": "2609.33257",
       "url": "https://arxiv.org/abs/2609.33257v1",
@@ -1505,7 +1739,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Large language models (LLMs) are increasingly used to forecast real-world events, but access to the strongest individual forecaster may be costly or otherwise constrained. We study weak-to-strong forecast aggregation: ca...",
+      "equationSummary": "Weak-to-strong linear forecast pooling across 70 LLMs and 16 ForecastBench groups where optimal pairs of weaker models beat or match the strongest single forecaster in 11/16 groups",
       "wiredModules": [
         "intelligence/engine/motif_21papers_13datasets_cqr_and_pik_engine.py",
         "packages/stealth-skeleton-provider/src/index.ts"
@@ -1515,7 +1749,10 @@
     },
     {
       "index": 92,
-      "bibtexKey": "shimizu2026realtimewinproba_2602_19513",
+      "bibtexKey": "shimizu2026realtimewinprobabilitylatent",
+      "aliasBibtexKeys": [
+        "shimizu2026realtimewinproba_2602_19513"
+      ],
       "arxivId": "2602.19513v2",
       "baseArxivId": "2602.19513",
       "url": "https://arxiv.org/abs/2602.19513v2",
@@ -1527,19 +1764,22 @@
       ],
       "pillar": "Pillar-C-Markets-Sports",
       "lane": "sports_tracking_tactics_and_causal",
-      "status": "EXISTING_PYTHON_OR_TS_WIRED",
+      "status": "WIRED_TS_REPAIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "This study proposes a statistically grounded framework for real-time win probability evaluation and player assessment in score-based team sports, based on minute-by-minute cumulative box-score data. We introduce a contin...",
+      "equationSummary": "Continuous antisymmetric T-score T(a,b), diffusion-standardized STATS S_i(t) = (eS_i(t)-m_i*t)/v_i, Brownian live WP Eq (5.2) PW_t = 1 - Phi((c-T*)/sqrt((1-t)(tau^2+sigma^2))), and STATS X IoF_delta",
       "wiredModules": [
         "packages/data-ingestion/src/2602-19513v1-score-model.ts"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "98ea5373b1a56f3cba5cccd06d03c11e585a53c182edbd6728d6d761ad2dbd25"
     },
     {
       "index": 93,
-      "bibtexKey": "deusser2026evaluatingbenchm_2609_37647",
+      "bibtexKey": "deusser2026evaluatingbenchmarkingmodeljev",
+      "aliasBibtexKeys": [
+        "deusser2026evaluatingbenchm_2609_37647"
+      ],
       "arxivId": "2609.37647v2",
       "baseArxivId": "2609.37647",
       "url": "https://arxiv.org/abs/2609.37647v2",
@@ -1556,16 +1796,19 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Jev is a commercial \"System One\" model from TypeSafe AI that does not generate text: given a state and typed questions, it returns a choice from fixed options, a position on a rubric, or the probability that a statement ...",
+      "equationSummary": "Zero-shot evaluation of Jev-1.13.0 across 37 datasets (346k calls under $10): well-calibrated choice probabilities (95-99% sentiment/NLI), binary threshold tuning gains, and sequential repeat-loop risks",
       "wiredModules": [
         "intelligence/calibration/jev_policy_and_consistency_kernels.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "902f582dc3620c0c2d07473744bdb55eac317f9214aadb96d1357ec6b8ec4f17"
     },
     {
       "index": 94,
-      "bibtexKey": "paleka2024consistencycheck_2412_18544",
+      "bibtexKey": "paleka2025consistencycheckslanguagemodel",
+      "aliasBibtexKeys": [
+        "paleka2024consistencycheck_2412_18544"
+      ],
       "arxivId": "2412.18544v2",
       "baseArxivId": "2412.18544",
       "url": "https://arxiv.org/abs/2412.18544v2",
@@ -1592,12 +1835,15 @@
         "scripts/ops/gse_sniper_card.py",
         "scripts/ops/verify_and_wire_all_layers_before_sim.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "c2514bb78402a41af560127d6012ead3a0788a9f9cc295fc1041f1d7bda0f3ab"
     },
     {
       "index": 95,
-      "bibtexKey": "rao2026decisionmodelsvs_2609_29769",
+      "bibtexKey": "rao2026jevvsllmsrubric",
+      "aliasBibtexKeys": [
+        "rao2026decisionmodelsvs_2609_29769"
+      ],
       "arxivId": "2609.29769v3",
       "baseArxivId": "2609.29769",
       "url": "https://arxiv.org/abs/2609.29769v3",
@@ -1609,17 +1855,23 @@
       ],
       "pillar": "Pillar-A-JEV",
       "lane": "jev_decision_and_forecaster_calibration",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_LIVE",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "LLM judges now score outputs against rubrics, in benchmarks and as training rewards. Decision models return probabilities over permitted answers with a confidence score but no free text. Two such models are Jev and an op...",
-      "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "equationSummary": "Paired comparison across 5,003 rubric pairs showing Jev & Decider match flash LLM judges at 16-357x lower cost while exhibiting >85% correlated error overlap (>50% independence) limiting cascade gains",
+      "wiredModules": [
+        "intelligence/jev/jev_typed_decision_and_escalation_gate.py",
+        "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+      ],
+      "pdfDownloaded": true,
+      "pdfSha256": "3aeecd12926f8af8af97f53791d1234e805d6783dfb229caeb110750699fa765"
     },
     {
       "index": 96,
-      "bibtexKey": "zhuang2026beyondrankingdec_2611_11480",
+      "bibtexKey": "zhuang2026rankingdecisionmodelscalibrated",
+      "aliasBibtexKeys": [
+        "zhuang2026beyondrankingdec_2611_11480"
+      ],
       "arxivId": "2611.11480v1",
       "baseArxivId": "2611.11480",
       "url": "https://arxiv.org/abs/2611.11480v1",
@@ -1636,16 +1888,19 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Decision models such as Jev are a new kind of relevance scorer. Their typed score primitive takes a question, an ordered set of textual relevance levels and a state, and returns a probability for each level directly, rat...",
+      "equationSummary": "BEIR pointwise relevance calibration showing native Jev >0.9 scores yield 66% relevance on DL21 before two-parameter Platt logit scaling improves Brier score and F1 cutoffs",
       "wiredModules": [
         "intelligence/calibration/jev_policy_and_consistency_kernels.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "5db5c34b7766b71e87ee760fc4238b33d60f2bd75134742b9ff12a44a8c777b1"
     },
     {
       "index": 97,
-      "bibtexKey": "paleka2025pitfallsevaluati_2506_00723",
+      "bibtexKey": "paleka2025pitfallsevaluatinglanguagemodel",
+      "aliasBibtexKeys": [
+        "paleka2025pitfallsevaluati_2506_00723"
+      ],
       "arxivId": "2506.00723v1",
       "baseArxivId": "2506.00723",
       "url": "https://arxiv.org/abs/2506.00723v1",
@@ -1659,17 +1914,23 @@
       ],
       "pillar": "Pillar-A-JEV",
       "lane": "jev_decision_and_forecaster_calibration",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_LIVE",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Large language models (LLMs) have recently been applied to forecasting tasks, with some works claiming these systems match or exceed human performance. In this paper, we argue that, as a community, we should be careful a...",
-      "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "equationSummary": "Taxonomy of LLM forecaster evaluation pitfalls: logical backtest resolution leakage, post-cutoff leakage, date-restricted retrieval hindsight contamination, human-forecast piggybacking, and metric gaming",
+      "wiredModules": [
+        "intelligence/jev/jev_typed_decision_and_escalation_gate.py",
+        "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+      ],
+      "pdfDownloaded": true,
+      "pdfSha256": "0e5d6d7a260e452688953ce3bce667b437e463e501a70bad2ac1158c5fa027aa"
     },
     {
       "index": 98,
-      "bibtexKey": "ling2026jevwilddatadrive_2609_30216",
+      "bibtexKey": "ling2026jevwilddatadrivenanalysis",
+      "aliasBibtexKeys": [
+        "ling2026jevwilddatadrive_2609_30216"
+      ],
       "arxivId": "2609.30216v1",
       "baseArxivId": "2609.30216",
       "url": "https://arxiv.org/abs/2609.30216v1",
@@ -1685,14 +1946,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Jev is a fast, low-cost decision model that answers natural-language questions with choices, binary judgments, and scores. As its public ecosystem grows rapidly, it remains unclear how Jev is used across applications and...",
+      "equationSummary": "Ecosystem audit of 2,170 GitHub Jev integrations cataloging typed attribute judgment, scoring, action selection, content filtering, and tool routing adoption patterns",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "221cd48899830ec6087a013bc324da590ce0d059890c27903f03e6d28ad9e1d3"
     },
     {
       "index": 99,
-      "bibtexKey": "liu2026actorjudgeorteac_2611_17167",
+      "bibtexKey": "liu2026actorjudgeteacherunderstanding",
+      "aliasBibtexKeys": [
+        "liu2026actorjudgeorteac_2611_17167"
+      ],
       "arxivId": "2611.17167v1",
       "baseArxivId": "2611.17167",
       "url": "https://arxiv.org/abs/2611.17167v1",
@@ -1715,14 +1979,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Decision models answer a question with a typed output, such as a choice among options with a probability for each, so one model can choose an agent's actions, evaluate actions already taken, or score every action to teac...",
+      "equationSummary": "Controlled comparison showing decision models acting suboptimally on sequential subgoals still serve as calibrated hindsight trajectory judges for GRPO RL training (+10.1% ALFWorld, +14.6% WebShop)",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "a43afe4b79a16b254d4bec960072daa95b9c7bd237d36a0ad1505176d4335bc4"
     },
     {
       "index": 100,
-      "bibtexKey": "clegg2026marketinitialise_2605_16066",
+      "bibtexKey": "clegg2026marketinitialisedacceleratedfailuretime",
+      "aliasBibtexKeys": [
+        "clegg2026marketinitialise_2605_16066"
+      ],
       "arxivId": "2605.16066v2",
       "baseArxivId": "2605.16066",
       "url": "https://arxiv.org/abs/2605.16066v2",
@@ -1750,7 +2017,10 @@
     },
     {
       "index": 101,
-      "bibtexKey": "watts2026modelingjointdis_2611_10152",
+      "bibtexKey": "watts2026modelingjointdistributionbox",
+      "aliasBibtexKeys": [
+        "watts2026modelingjointdis_2611_10152"
+      ],
       "arxivId": "2611.10152v2",
       "baseArxivId": "2611.10152",
       "url": "https://arxiv.org/abs/2611.10152v2",
@@ -1780,7 +2050,10 @@
     },
     {
       "index": 102,
-      "bibtexKey": "you2026nativeprobabilit_2610_24692",
+      "bibtexKey": "you2026nativeprobabilityoutputsclinical",
+      "aliasBibtexKeys": [
+        "you2026nativeprobabilit_2610_24692"
+      ],
       "arxivId": "2610.24692v1",
       "baseArxivId": "2610.24692",
       "url": "https://arxiv.org/abs/2610.24692v1",
@@ -1800,12 +2073,15 @@
       "ringFenced": "GSI_CLINICAL_SEPARATED",
       "equationSummary": "RING-FENCED GSI CLINICAL R&D: Clinical triage native probability calibration - zero consumer GSE usage",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "0b5c87f0bfae52e5b7a8a414bd2edcd750f4a74d5aaab0c943592c730bc6866d"
     },
     {
       "index": 103,
-      "bibtexKey": "gangadharan2026systemonedecisio_2612_09244",
+      "bibtexKey": "gangadharan2026decisionmodelsmatchoutperform",
+      "aliasBibtexKeys": [
+        "gangadharan2026systemonedecisio_2612_09244"
+      ],
       "arxivId": "2612.09244v1",
       "baseArxivId": "2612.09244",
       "url": "https://arxiv.org/abs/2612.09244v1",
@@ -1827,12 +2103,15 @@
       "ringFenced": "GSI_CLINICAL_SEPARATED",
       "equationSummary": "RING-FENCED GSI CLINICAL R&D: Physician-validated clinical rubric grading - zero consumer GSE usage",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "134b24a9da949228b2de44a4eaaac5ef995a5fa0bd940cc52f030567e313f735"
     },
     {
       "index": 104,
-      "bibtexKey": "li2026intentinterpreta_2609_23136",
+      "bibtexKey": "li2026fastintentdrivenserviceorchestration",
+      "aliasBibtexKeys": [
+        "li2026intentinterpreta_2609_23136"
+      ],
       "arxivId": "2609.23136v2",
       "baseArxivId": "2609.23136",
       "url": "https://arxiv.org/abs/2609.23136v2",
@@ -1850,14 +2129,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Intent-based Open RAN needs an interpreter that turns intents into A1 policies within the loop of the RAN intelligent controller (RIC). Decision models such as Jev-1.13.0 return typed policy fields, whereas generative la...",
+      "equationSummary": "6G Open RAN Intent-to-A1 policy benchmarking under closed-loop deadlines: Jev meets 1s near-RT SLA on 99.8% of calls (0.286-2.35s) vs 0-17.9% for token-generating LLMs",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "4f29ed2b3ef8b63244917e1834451db666ef5f659072713f7f0bceff1ef408a7"
     },
     {
       "index": 105,
-      "bibtexKey": "li2026specializeddecis_2610_11978",
+      "bibtexKey": "li2026specializeddecisionmodelsvs",
+      "aliasBibtexKeys": [
+        "li2026specializeddecis_2610_11978"
+      ],
       "arxivId": "2610.11978v1",
       "baseArxivId": "2610.11978",
       "url": "https://arxiv.org/abs/2610.11978v1",
@@ -1878,14 +2160,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Jev is a \"System One\" model that returns a choice among given options instead of generating text. We study how such a specialized decision model compares with general-purpose large language models (LLMs). We evaluate Jev...",
+      "equationSummary": "Cross-domain benchmark across 13 knowledge, reasoning, and multilingual suites: Jev matches/leads frontier LLMs on knowledge recall while trailing by 17.7 pts on multi-step MathQA calculation",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "423f69a33bcec725d388f396f0ec47d5c46f4de71197fe71fc57415f5d9e49da"
     },
     {
       "index": 106,
-      "bibtexKey": "zhu2026eegjevunifiedsin_2611_31875",
+      "bibtexKey": "zhu2026eegjevunifiedsinglepassdecision",
+      "aliasBibtexKeys": [
+        "zhu2026eegjevunifiedsin_2611_31875"
+      ],
       "arxivId": "2611.31875v1",
       "baseArxivId": "2611.31875",
       "url": "https://arxiv.org/abs/2611.31875v1",
@@ -1906,12 +2191,15 @@
       "ringFenced": "GSI_CLINICAL_SEPARATED",
       "equationSummary": "RING-FENCED GSI CLINICAL R&D (21 CFR / TBI separation): Single-pass EEG decision model - zero consumer GSE usage",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "434dd1444368eb3c3ba40df2c431226a169bcccc71a4fb9b3e9994452dc2f240"
     },
     {
       "index": 107,
-      "bibtexKey": "sifa2026youtrustjevproba_2612_07552",
+      "bibtexKey": "sifa2026trustjevprobabilitytyped",
+      "aliasBibtexKeys": [
+        "sifa2026youtrustjevproba_2612_07552"
+      ],
       "arxivId": "2612.07552v1",
       "baseArxivId": "2612.07552",
       "url": "https://arxiv.org/abs/2612.07552v1",
@@ -1939,7 +2227,10 @@
     },
     {
       "index": 108,
-      "bibtexKey": "goto2026forecastsportsou_2604_17194",
+      "bibtexKey": "goto2026forecastsportsoutcomesefficient",
+      "aliasBibtexKeys": [
+        "goto2026forecastsportsou_2604_17194"
+      ],
       "arxivId": "2604.17194v1",
       "baseArxivId": "2604.17194",
       "url": "https://arxiv.org/abs/2604.17194v1",
@@ -1955,7 +2246,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Converting betting odds into accurate outcome probabilities is a fundamental challenge in order to use betting odds as a benchmark for sports forecasting and market efficiency analysis. In this study, we propose two meth...",
+      "equationSummary": "OO-EPC odds-only conversion equalizing bookmaker profitability confidence across outcomes and single-parameter FL-GLM favourite-longshot bias model beating Multiplicative, Shin, and Power devig on 90k matches",
       "wiredModules": [
         "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py",
         "scripts/ops/run_wave_af_v50_84papers_lockstep_benchmark.py"
@@ -1965,7 +2256,10 @@
     },
     {
       "index": 109,
-      "bibtexKey": "ding2026fifaworldcup2026_2607_17765",
+      "bibtexKey": "ding2026fifaworldcup2026",
+      "aliasBibtexKeys": [
+        "ding2026fifaworldcup2026_2607_17765"
+      ],
       "arxivId": "2607.17765v1",
       "baseArxivId": "2607.17765",
       "url": "https://arxiv.org/abs/2607.17765v1",
@@ -1981,14 +2275,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "We introduce WC2026-Agents, a benchmark and dataset for evaluating large language models (LLMs) as autonomous forecasting agents on real, future events. For every one of the 104 matches of the 2026 FIFA World Cup, four f...",
+      "equationSummary": "WC2026-Agents contamination-free prospective benchmark across 104 World Cup matches pitting 4 frontier search-act-reflect LLMs against closing 1X2 betting odds (-18% to +10% ROI)",
       "wiredModules": [],
       "pdfDownloaded": false,
       "pdfSha256": null
     },
     {
       "index": 110,
-      "bibtexKey": "jiang2026jevmemsystemonec_2609_23986",
+      "bibtexKey": "jiang2026jevmemsystemonecontrolledagenticmemory",
+      "aliasBibtexKeys": [
+        "jiang2026jevmemsystemonec_2609_23986"
+      ],
       "arxivId": "2609.23986v1",
       "baseArxivId": "2609.23986",
       "url": "https://arxiv.org/abs/2609.23986v1",
@@ -2001,17 +2298,23 @@
       ],
       "pillar": "Pillar-A-JEV",
       "lane": "jev_decision_and_forecaster_calibration",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_LIVE",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Agentic memory is becoming essential for long-horizon AI agents, yet many existing systems rely on autoregressive LLMs to control how memories are organized, retrieved, and used, placing expensive generation on the criti...",
-      "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "equationSummary": "Jev-Mem System-One memory control plane: exponential graph-budget allocation w_g = p_g^gamma / sum p_j^gamma, RRF Eq (16), recency-weighted scoring, and sufficiency/utility stopping rules (0.777 LoCoMo)",
+      "wiredModules": [
+        "intelligence/jev/jev_typed_decision_and_escalation_gate.py",
+        "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+      ],
+      "pdfDownloaded": true,
+      "pdfSha256": "413c592431ce55f8372c1561b7dd572e3603d0e66b447f6e4097e4678bfc5e87"
     },
     {
       "index": 111,
-      "bibtexKey": "abouelhadid2026eojevdecisionmod_2611_03371",
+      "bibtexKey": "abouelhadid2026eojevdecisionmodelearth",
+      "aliasBibtexKeys": [
+        "abouelhadid2026eojevdecisionmod_2611_03371"
+      ],
       "arxivId": "2611.03371v1",
       "baseArxivId": "2611.03371",
       "url": "https://arxiv.org/abs/2611.03371v1",
@@ -2029,14 +2332,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Earth observation (EO) workflows require selecting among known outcomes, estimating confidence, and processing large volumes of imagery. Generative vision-language models can address these tasks, but autoregressive decod...",
+      "equationSummary": "EO-Jev single-pass Earth Observation probability model low-rank adapted from d3-flash (8.4B), improving accuracy on 26/30 benchmarks and lowering ECE on 21/28 specialist comparisons",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "cf29c320a070fb417d892ef34347fc5858c0a29177493b03fa1399bb77bf108e"
     },
     {
       "index": 112,
-      "bibtexKey": "zhang2026scopeactscopingd_2609_30186",
+      "bibtexKey": "zhang2026scopeactscopingdecisionmodels",
+      "aliasBibtexKeys": [
+        "zhang2026scopeactscopingd_2609_30186"
+      ],
       "arxivId": "2609.30186v2",
       "baseArxivId": "2609.30186",
       "url": "https://arxiv.org/abs/2609.30186v2",
@@ -2050,17 +2356,20 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Vision-language models (VLMs) enable mobile GUI agents to execute complex tasks, but frequent VLM invocations incur substantial latency and API costs. Prior work mitigates this overhead by delegating low-level action sel...",
+      "equationSummary": "ScopeAct training-free mobile GUI execution delegating per-step candidate choice to decision models under VLM subgoal contracts, stall/repeat BREAK escalation, and AXTree action binding",
       "wiredModules": [
         "intelligence/calibration/jev_policy_and_consistency_kernels.py",
         "scripts/ops/verify_and_wire_all_layers_before_sim.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "5fc92f832a7b540ed78de19f103a9104568f56c8b8e88ff4e187b75b1caed1f8"
     },
     {
       "index": 113,
-      "bibtexKey": "tu2026jamsoptimizingtr_2611_37474",
+      "bibtexKey": "tu2026jamsoptimizingtrainingfreedecision",
+      "aliasBibtexKeys": [
+        "tu2026jamsoptimizingtr_2611_37474"
+      ],
       "arxivId": "2611.37474v1",
       "baseArxivId": "2611.37474",
       "url": "https://arxiv.org/abs/2611.37474v1",
@@ -2077,16 +2386,19 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Decision models map an input and a predefined set of options to a probability distribution over those options; they power classification, routing, scoring, and verification in software systems, and the recent release of ...",
+      "equationSummary": "JAMS judge-gated evolutionary middleware search optimizing training-free decision procedures across prompts and option framing (+8.1% avg score and 5.3x speedup across six unseen tasks)",
       "wiredModules": [
         "intelligence/calibration/jev_policy_and_consistency_kernels.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "544f3b150efa7c2bee57248003112035a14c4198d271809fc52f6eb35b29a838"
     },
     {
       "index": 114,
-      "bibtexKey": "walsh2023machinelearnings_2303_06021",
+      "bibtexKey": "walsh2024machinelearningsportsbetting",
+      "aliasBibtexKeys": [
+        "walsh2023machinelearnings_2303_06021"
+      ],
       "arxivId": "2303.06021v4",
       "baseArxivId": "2303.06021",
       "url": "https://arxiv.org/abs/2303.06021v4",
@@ -2101,7 +2413,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Sports betting's recent federal legalisation in the USA coincides with the golden age of machine learning. If bettors can leverage data to reliably predict the probability of an outcome, they can recognise when the bookm...",
+      "equationSummary": "Empirical proof across multi-season NBA betting markets that calibration-selected ML models achieve +34.69% mean ROI vs -35.17% for accuracy-selected models",
       "wiredModules": [
         "intelligence/calibration/wiring_order_v2_learned_weights_and_gates.py",
         "intelligence/kernels/night_vault_sports_betting_and_dfs_methods.py",
@@ -2117,7 +2429,10 @@
     },
     {
       "index": 115,
-      "bibtexKey": "galekwa2024systematicreview_2410_21484",
+      "bibtexKey": "galekwa2024systematicreviewmachinelearning",
+      "aliasBibtexKeys": [
+        "galekwa2024systematicreview_2410_21484"
+      ],
       "arxivId": "2410.21484v1",
       "baseArxivId": "2410.21484",
       "url": "https://arxiv.org/abs/2410.21484v1",
@@ -2134,7 +2449,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "The sports betting industry has experienced rapid growth, driven largely by technological advancements and the proliferation of online platforms. Machine learning (ML) has played a pivotal role in the transformation of t...",
+      "equationSummary": "Systematic review of SVM, random forest, and neural betting pipelines covering dynamic odds modeling, value-bet detection, anomaly/fraud surveillance, and Kelly portfolio risk controls",
       "wiredModules": [
         "packages/data-ingestion/src/2410-21484v1-markets.ts",
         "scripts/ops/build_downloads_125_mind_feeds_2026_12_02.py",
@@ -2147,7 +2462,10 @@
     },
     {
       "index": 116,
-      "bibtexKey": "dmochowski2026profitbiasidenti_2609_06739",
+      "bibtexKey": "dmochowski2026profitbiasidentitysportsbetting",
+      "aliasBibtexKeys": [
+        "dmochowski2026profitbiasidenti_2609_06739"
+      ],
       "arxivId": "2609.06739v1",
       "baseArxivId": "2609.06739",
       "url": "https://arxiv.org/abs/2609.06739v1",
@@ -2174,7 +2492,10 @@
     },
     {
       "index": 117,
-      "bibtexKey": "varghese2026informationspeci_2609_12495",
+      "bibtexKey": "varghese2026informationspecializationconstrainedsynthesis",
+      "aliasBibtexKeys": [
+        "varghese2026informationspeci_2609_12495"
+      ],
       "arxivId": "2609.12495v1",
       "baseArxivId": "2609.12495",
       "url": "https://arxiv.org/abs/2609.12495v1",
@@ -2190,14 +2511,17 @@
       "status": "UNTESTED - QUEUED FOR EVALUATION",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Large language models are being organized into multi-agent systems with specialized roles, but whether such specialization produces distinct forecasts and whether subsequent synthesis improves utility remains unclear. In...",
+      "equationSummary": "Prospective 56-match World Cup multi-agent LLM study (quant + news specialists + critic + meta-agent) showing injury/press news specialist ties market Top-3 utility while synthesis adds minimal diversity",
       "wiredModules": [],
       "pdfDownloaded": false,
       "pdfSha256": null
     },
     {
       "index": 118,
-      "bibtexKey": "gu2026doprophetsprofit_2607_06166",
+      "bibtexKey": "gu2026prophetsprofitpredictionmarkets",
+      "aliasBibtexKeys": [
+        "gu2026doprophetsprofit_2607_06166"
+      ],
       "arxivId": "2607.06166v3",
       "baseArxivId": "2607.06166",
       "url": "https://arxiv.org/abs/2607.06166v3",
@@ -2215,7 +2539,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Prediction markets aggregate dispersed beliefs into prices that act as probabilistic forecasts of uncertain events. Classical theory establishes how a better-than-market forecast can yield positive trading profit. Howeve...",
+      "equationSummary": "General proper-betting rule w proportional to (p_model - q_market) / liquidity for order-book markets with three-term profit decomposition (score gap, disagreement divergence, liquidity cost)",
       "wiredModules": [
         "packages/prediction-engine/src/2607-06166-when-do-prophets-profit-in.ts"
       ],
@@ -2224,7 +2548,10 @@
     },
     {
       "index": 119,
-      "bibtexKey": "zhuang2026startluxdecision_2610_17309",
+      "bibtexKey": "zhuang2026startluxdecisionautothinkdecisionmodels",
+      "aliasBibtexKeys": [
+        "zhuang2026startluxdecision_2610_17309"
+      ],
       "arxivId": "2610.17309v2",
       "baseArxivId": "2610.17309",
       "url": "https://arxiv.org/abs/2610.17309v2",
@@ -2243,16 +2570,19 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "We introduce StartLux-Decision, decision models from 0.8B to 27B parameters that combine efficient single-pass prediction with adaptive, confidence-guided reasoning. The Instant models use bidirectional attention in full...",
+      "equationSummary": "StartLux-Decision AutoThink RL with Calibrated Deliberative Decisions (RLCD^2) using proper-scoring rewards from a frozen reference and reasoning-length penalties (-65% trace length, 73.4 Decision Index)",
       "wiredModules": [
         "intelligence/calibration/jev_policy_and_consistency_kernels.py"
       ],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "d497768d6808031bf354c22dfe78c7ccd1fe37652f283766d83be6ca5f371e8b"
     },
     {
       "index": 120,
-      "bibtexKey": "he2026jevsupportclinic_2610_35721",
+      "bibtexKey": "he2026jevsupportclinicaltrial",
+      "aliasBibtexKeys": [
+        "he2026jevsupportclinic_2610_35721"
+      ],
       "arxivId": "2610.35721v1",
       "baseArxivId": "2610.35721",
       "url": "https://arxiv.org/abs/2610.35721v1",
@@ -2274,12 +2604,15 @@
       "ringFenced": "GSI_CLINICAL_SEPARATED",
       "equationSummary": "RING-FENCED GSI CLINICAL R&D: Clinical trial criteria assessment via JEV - zero consumer GSE usage",
       "wiredModules": [],
-      "pdfDownloaded": false,
-      "pdfSha256": null
+      "pdfDownloaded": true,
+      "pdfSha256": "5f6f29c146b75b79c00deb8e90ded961b0894471417ac40c339b6bbfde0424fb"
     },
     {
       "index": 121,
-      "bibtexKey": "pippinggamon2026blownleadparadox_2601_18774",
+      "bibtexKey": "pippinggamon2026extremepathbenchmarkssequentialprobability",
+      "aliasBibtexKeys": [
+        "pippinggamon2026blownleadparadox_2601_18774"
+      ],
       "arxivId": "2601.18774v4",
       "baseArxivId": "2601.18774",
       "url": "https://arxiv.org/abs/2601.18774v4",
@@ -2294,7 +2627,7 @@
       "status": "EXISTING_PYTHON_OR_TS_WIRED",
       "productionWeight": 0.0,
       "ringFenced": null,
-      "equationSummary": "Live win probabilities have given sports collapses a common numerical language: the highest win probability attained by the team that eventually lost. Yet this familiar number is a selected pathwise extreme. The losing p...",
+      "equationSummary": "Blown Lead Paradox pathwise peak win-probability calibration benchmark and discrete PIT martingale diagnostic identifying systematic +1.3% (tail) excess inflated live WP peaks in NBA vs NFL feeds",
       "wiredModules": [
         "intelligence/kernels/alphaxiv_85paper_universe_copula_hvz_blownlead_v51.py",
         "intelligence/models/phase115_v51_section9_11_18pillar_universe_retraining.py",
@@ -2309,7 +2642,10 @@
     },
     {
       "index": 122,
-      "bibtexKey": "li2026jevasajudgeaccep_2609_26550",
+      "bibtexKey": "li2026jevasajudgeacceptconfidentescalate",
+      "aliasBibtexKeys": [
+        "li2026jevasajudgeaccep_2609_26550"
+      ],
       "arxivId": "2609.26550v6",
       "baseArxivId": "2609.26550",
       "url": "https://arxiv.org/abs/2609.26550v6",

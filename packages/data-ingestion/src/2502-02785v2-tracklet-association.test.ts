@@ -38,4 +38,29 @@ describe("2502-02785v2 OpenSTARLab: Open Approach for Spatio-Temporal Agent", ()
     expect(p!.y).toBeCloseTo(10, 10);
     expect(mod.interpolateTrackletGap({ x: 0, y: 0, t: 0 }, { x: 10, y: 20, t: 10 }, 11)).toBeNull();
   });
+  it("validates UIED/SAR join loss gate under 1% and fails closed on losses", () => {
+    const events = [
+      { playId: "p1", eventTs: 1.0, eventType: "snap" },
+      { playId: "p2", eventTs: 2.0, eventType: "throw" },
+    ];
+    const frames = [
+      { playId: "p1", frameTs: 1.02, x: 25, y: 26 },
+      { playId: "p2", frameTs: 1.98, x: 35, y: 12 },
+    ];
+    const okJoin = mod.joinUiedSarPlayFrames(events, frames, 0.05)!;
+    expect(okJoin.rowLossRate).toBe(0);
+    expect(okJoin.passesJoinLossGate).toBe(true);
+    expect(okJoin.joinedRows).toHaveLength(2);
+
+    const badJoin = mod.joinUiedSarPlayFrames(events, [frames[0]!], 0.05)!;
+    expect(badJoin.unmatchedEvents).toBe(1);
+    expect(badJoin.passesJoinLossGate).toBe(false);
+    expect(mod.joinUiedSarPlayFrames([], frames)).toBeNull();
+  });
+  it("conserves terminal delta-EPA under gamma=1 dense per-frame reward shaping", () => {
+    const res = mod.shapeDensePerFrameEpaRewards([0.0, 0.25, 0.85, 1.4], 2.1, 1.0)!;
+    expect(res.perFrameRewards).toHaveLength(3);
+    expect(res.conservationResidual).toBeLessThan(1e-12);
+    expect(mod.shapeDensePerFrameEpaRewards([0.1], 1.0, 1.0)).toBeNull();
+  });
 });

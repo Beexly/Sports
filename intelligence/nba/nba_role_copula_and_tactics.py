@@ -16,6 +16,10 @@ Compiled cleanly under INGEST-AND-LEARN from 2024-2026 peer-reviewed & arXiv lit
   - arXiv:2406.08749 (Kono & Fujii 2024, BIMOS): Eq (4) dynamic en-route PBCF along moving ball
     with skewed-Cauchy kinematics (|a|=7.76, lambda=36.6, kappa=1.02, RT_att=0.157, RT_def=0.495)
     paired with defensive contest / rim protection Score Model adjustments.
+  - arXiv:2405.10453 (Williams et al. 2025, EPAA): Multinomial-Dirichlet(alpha=5) 7-region shot
+    selection & Beta(1,1) shot making Expected Points Above Average (EPAA) vs average team.
+  - arXiv:2609.33752 (Brahme & Franks 2026, Concave Processes): Prop 1-2 HSGP concave aging
+    prior f(t) = beta0 + beta1*(t+L) - alpha^T Psi(t) alpha with Gompertz exit hazard (Eq 10).
 """
 
 from __future__ import annotations
@@ -700,16 +704,242 @@ def score_bimos_with_rim_contest(
     }
 
 
+EPAA_7_REGIONS: Tuple[str, ...] = ("ATB", "LC3", "RC3", "ITP", "MID", "RA", "FT")
+
+
+def compute_bayesian_hierarchical_epaa(
+    player_attempts_7: Sequence[float],
+    player_makes_7: Sequence[float],
+    avg_team_attempts_7: Sequence[float],
+    avg_team_makes_7: Sequence[float],
+    *,
+    normalized_shot_volume: Optional[float] = None,
+    dirichlet_alpha: float = 5.0,
+    beta_prior_a: float = 1.0,
+    beta_prior_b: float = 1.0,
+    region_point_values: Sequence[float] = (3.0, 3.0, 3.0, 2.0, 2.0, 2.0, 1.0),
+    n_posterior_draws: int = 1000,
+    seed: int = 42,
+) -> Dict[str, Any]:
+    """
+    arXiv:2405.10453v2 (Williams et al., Sec. 3.1-3.2 Eqs. 1-3):
+      Compute K=7 region Expected Points (EP) & Expected Points Above Average (EPAA):
+        - Regions: ATB, LC3, RC3 (3 pts), ITP, MID, RA (2 pts), FT (1 pt)
+        - Shot selection: Multinomial-Dirichlet(alpha=5, ..., alpha=5)
+        - Shot accuracy:  Binomial-Beta(1, 1) per region
+        - EPAA_i(N_tilde) = EP_player(N_tilde) - EP_avg_team(N_tilde)
+    """
+    k_reg = len(region_point_values)
+    if (
+        k_reg == 0
+        or len(player_attempts_7) != k_reg
+        or len(player_makes_7) != k_reg
+        or len(avg_team_attempts_7) != k_reg
+        or len(avg_team_makes_7) != k_reg
+    ):
+        raise ValueError("All regional attempt/make arrays must match region_point_values length")
+
+    p_att = np.asarray(player_attempts_7, dtype=np.float64)
+    p_mk = np.asarray(player_makes_7, dtype=np.float64)
+    t_att = np.asarray(avg_team_attempts_7, dtype=np.float64)
+    t_mk = np.asarray(avg_team_makes_7, dtype=np.float64)
+    pts_w = np.asarray(region_point_values, dtype=np.float64)
+
+    if np.any(p_att < 0) or np.any(t_att < 0) or np.any(p_mk < 0) or np.any(t_mk < 0):
+        raise ValueError("Counts must be non-negative")
+    if np.any(p_mk > p_att + 1e-12) or np.any(t_mk > t_att + 1e-12):
+        raise ValueError("Makes cannot exceed attempts")
+    if dirichlet_alpha <= 0.0 or beta_prior_a <= 0.0 or beta_prior_b <= 0.0:
+        raise ValueError("Dirichlet and Beta priors must be positive")
+
+    n_tilde = float(normalized_shot_volume) if normalized_shot_volume is not None else float(np.sum(p_att))
+    if n_tilde <= 0.0:
+        raise ValueError("normalized_shot_volume must be positive")
+
+    p_dir_conc = p_att + float(dirichlet_alpha)
+    t_dir_conc = t_att + float(dirichlet_alpha)
+    p_sel = p_dir_conc / float(np.sum(p_dir_conc))
+    t_sel = t_dir_conc / float(np.sum(t_dir_conc))
+
+    p_beta_a = p_mk + float(beta_prior_a)
+    p_beta_b = np.maximum(0.0, p_att - p_mk) + float(beta_prior_b)
+    t_beta_a = t_mk + float(beta_prior_a)
+    t_beta_b = np.maximum(0.0, t_att - t_mk) + float(beta_prior_b)
+
+    p_acc = p_beta_a / (p_beta_a + p_beta_b)
+    t_acc = t_beta_a / (t_beta_a + t_beta_b)
+
+    region_ep_player = n_tilde * pts_w * p_sel * p_acc
+    region_ep_team = n_tilde * pts_w * t_sel * t_acc
+    ep_player = float(np.sum(region_ep_player))
+    ep_avg_team = float(np.sum(region_ep_team))
+    epaa_mean = ep_player - ep_avg_team
+
+    rng = np.random.default_rng(int(seed))
+    draws = max(100, int(n_posterior_draws))
+    p_sel_mc = rng.dirichlet(p_dir_conc, size=draws)
+    t_sel_mc = rng.dirichlet(t_dir_conc, size=draws)
+    p_acc_mc = rng.beta(p_beta_a, p_beta_b, size=(draws, k_reg))
+    t_acc_mc = rng.beta(t_beta_a, t_beta_b, size=(draws, k_reg))
+    ep_p_mc = n_tilde * np.sum(p_sel_mc * p_acc_mc * pts_w[None, :], axis=1)
+    ep_t_mc = n_tilde * np.sum(t_sel_mc * t_acc_mc * pts_w[None, :], axis=1)
+    epaa_mc = ep_p_mc - ep_t_mc
+    ci_lo, ci_hi = np.percentile(epaa_mc, [2.5, 97.5])
+
+    return {
+        "arxiv_id": "2405.10453v2",
+        "normalized_shot_volume": n_tilde,
+        "ep_player": float(ep_player),
+        "ep_avg_team": float(ep_avg_team),
+        "epaa": float(epaa_mean),
+        "epaa_ci95": [float(ci_lo), float(ci_hi)],
+        "p_greater_than_avg": float(np.mean(epaa_mc > 0.0)),
+        "player_region_weights": [float(x) for x in p_sel],
+        "player_region_acc": [float(x) for x in p_acc],
+        "region_epaa_contrib": [float(x) for x in (region_ep_player - region_ep_team)],
+    }
+
+
+def _build_hsgp_psi_tensor(
+    t_centered: np.ndarray,
+    half_len: float,
+    num_basis: int,
+    lengthscale: float,
+) -> np.ndarray:
+    """Build Eq. (14) Psi_{l,z}(t) matrices of shape (len(t_centered), J, J) on [-L, L]."""
+    u = np.clip(t_centered + half_len, 0.0, 2.0 * half_len)
+    modes = np.arange(1, num_basis + 1, dtype=np.float64)
+    freq = modes * (math.pi / (2.0 * half_len))
+    # Squared-exponential spectral density S(omega)
+    s_spec = math.sqrt(2.0 * math.pi) * float(lengthscale) * np.exp(-0.5 * (float(lengthscale) * freq) ** 2)
+    sqrt_s = np.sqrt(np.maximum(s_spec, 1e-18))
+
+    n_t = len(u)
+    psi_all = np.zeros((n_t, num_basis, num_basis), dtype=np.float64)
+    for l_idx in range(num_basis):
+        wl = freq[l_idx]
+        for z_idx in range(l_idx, num_basis):
+            wz = freq[z_idx]
+            eps_plus = wl + wz
+            term_plus = (np.cos(eps_plus * u) - 1.0) / (2.0 * half_len * (eps_plus ** 2))
+            if l_idx == z_idx:
+                val = term_plus + (u ** 2) / (4.0 * half_len)
+            else:
+                eps_minus = wl - wz
+                term_minus = (np.cos(eps_minus * u) - 1.0) / (2.0 * half_len * (eps_minus ** 2))
+                val = term_plus - term_minus
+            scaled = val * (sqrt_s[l_idx] * sqrt_s[z_idx])
+            psi_all[:, l_idx, z_idx] = scaled
+            psi_all[:, z_idx, l_idx] = scaled
+    return psi_all
+
+
+def project_concave_process_aging_curve(
+    ages: Sequence[float],
+    observed_metrics: Sequence[float],
+    eval_ages: Sequence[float],
+    *,
+    domain_bounds: Tuple[float, float] = (18.0, 38.0),
+    num_hsgp_basis: int = 5,
+    lengthscale: float = 6.0,
+    ridge_lambda: float = 1e-2,
+    gompertz_eta: float = 0.015,
+    gompertz_gamma: float = 0.14,
+    entry_age: float = 20.0,
+) -> Dict[str, Any]:
+    """
+    arXiv:2609.33752v2 (Brahme & Franks, Sec. 3.1 Eq. 10 & Sec. 3.3 Prop. 1-2 Eqs. 12-16):
+      HSGP double-integrated concave aging trajectory prior:
+        f(t) = beta_0 + beta_1 * (t + L) - alpha^T Psi(t) alpha
+      guaranteed almost surely concave (second derivative <= 0) across age domain [t_min, t_max],
+      paired with Gompertz proportional-hazards exit risk h_p(a) = eta * exp(gamma * (a - entry_age)).
+    """
+    n = len(ages)
+    if n < 3 or len(observed_metrics) != n or len(eval_ages) < 3:
+        raise ValueError("ages/observed_metrics require >= 3 points and eval_ages >= 3 points")
+    t_lo, t_hi = float(domain_bounds[0]), float(domain_bounds[1])
+    if t_hi <= t_lo:
+        raise ValueError("domain_bounds[1] must exceed domain_bounds[0]")
+
+    age_arr = np.asarray(ages, dtype=np.float64)
+    y_arr = np.asarray(observed_metrics, dtype=np.float64)
+    ev_arr = np.asarray(eval_ages, dtype=np.float64)
+    if not (np.all(np.isfinite(age_arr)) and np.all(np.isfinite(y_arr)) and np.all(np.isfinite(ev_arr))):
+        raise ValueError("ages, observed_metrics, and eval_ages must be finite")
+
+    mid = 0.5 * (t_lo + t_hi)
+    half_len = 0.5 * (t_hi - t_lo)
+    j_basis = max(2, int(num_hsgp_basis))
+
+    u_obs = np.clip((age_arr - mid) + half_len, 0.0, 2.0 * half_len)
+    psi_obs = _build_hsgp_psi_tensor(age_arr - mid, half_len, j_basis, float(lengthscale))
+    psi_ev = _build_hsgp_psi_tensor(ev_arr - mid, half_len, j_basis, float(lengthscale))
+    u_ev = np.clip((ev_arr - mid) + half_len, 0.0, 2.0 * half_len)
+
+    def _eval_vec(params: np.ndarray, u_v: np.ndarray, psi_v: np.ndarray) -> np.ndarray:
+        b0, b1 = params[0], params[1]
+        a_vec = params[2:]
+        quad = np.einsum("i,tij,j->t", a_vec, psi_v, a_vec)
+        return b0 + b1 * u_v - quad
+
+    def _loss(params: np.ndarray) -> float:
+        pred = _eval_vec(params, u_obs, psi_obs)
+        resid = pred - y_arr
+        return float(np.mean(resid * resid) + float(ridge_lambda) * float(np.sum(params[2:] ** 2)))
+
+    x0 = np.zeros(2 + j_basis, dtype=np.float64)
+    x0[0] = float(np.mean(y_arr))
+    x0[1] = 0.05
+    x0[2:] = 0.15
+    opt = minimize(_loss, x0, method="BFGS", options={"gtol": 1e-6, "maxiter": 300})
+    params_fit = opt.x if opt.x is not None else x0
+
+    grid_ages = np.linspace(t_lo, t_hi, 81, dtype=np.float64)
+    u_grid = (grid_ages - mid) + half_len
+    psi_grid = _build_hsgp_psi_tensor(grid_ages - mid, half_len, j_basis, float(lengthscale))
+    grid_preds = _eval_vec(params_fit, u_grid, psi_grid)
+    peak_idx = int(np.argmax(grid_preds))
+    peak_age = float(grid_ages[peak_idx])
+    peak_val = float(grid_preds[peak_idx])
+
+    ev_order = np.argsort(ev_arr)
+    ev_sorted_ages = ev_arr[ev_order]
+    ev_preds = _eval_vec(params_fit, u_ev, psi_ev)
+    ev_sorted_preds = ev_preds[ev_order]
+    second_diffs = np.diff(ev_sorted_preds, n=2)
+    is_concave_verified = bool(np.all(second_diffs <= 1e-7))
+
+    exit_hazards = [
+        float(gompertz_eta) * math.exp(float(gompertz_gamma) * max(0.0, float(a) - float(entry_age)))
+        for a in ev_arr
+    ]
+
+    return {
+        "arxiv_id": "2609.33752v2",
+        "eval_ages": [float(a) for a in ev_arr],
+        "eval_predictions": [float(p) for p in ev_preds],
+        "peak_age_t_star": peak_age,
+        "peak_value_f_star": peak_val,
+        "max_second_difference": float(np.max(second_diffs)) if len(second_diffs) else 0.0,
+        "is_concave_verified": is_concave_verified,
+        "gompertz_exit_hazards": exit_hazards,
+        "sorted_eval_ages": [float(a) for a in ev_sorted_ages],
+    }
+
+
 __all__ = [
+    "EPAA_7_REGIONS",
     "allocate_minutes_role_inverse_opt",
     "build_role_conditioned_sgp_corr_matrix",
     "compute_25cell_teammate_crowding_lineup_value",
+    "compute_bayesian_hierarchical_epaa",
     "compute_bimos_pbcf_offball_field",
     "compute_exact_hermite_copula_pearson",
     "compute_reference_rotation_and_role_similarity",
     "evaluate_role_coverage_with_cuts_lp",
     "grade_possession_execution_vs_outcome",
     "optimize_risk_averse_cvar_dfs_portfolio",
+    "project_concave_process_aging_curve",
     "score_bimos_with_rim_contest",
     "score_possession_timeline_cutoff_qa",
 ]

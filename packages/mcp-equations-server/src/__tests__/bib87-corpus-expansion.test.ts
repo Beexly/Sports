@@ -96,10 +96,10 @@ describe("BIB87 Corpus Expansion & Unified BIB122 Catalog", () => {
       statusCounts[entry.status] = (statusCounts[entry.status] ?? 0) + 1;
     }
     expect(statusCounts).toEqual({
-      EXISTING_PYTHON_OR_TS_WIRED: 41,
-      WIRED_LIVE: 10,
-      WIRED_TS_REPAIRED: 5,
-      "UNTESTED - QUEUED FOR EVALUATION": 27,
+      EXISTING_PYTHON_OR_TS_WIRED: 39,
+      WIRED_LIVE: 19,
+      WIRED_TS_REPAIRED: 7,
+      "UNTESTED - QUEUED FOR EVALUATION": 18,
       GSI_CLINICAL_SEPARATED: 4,
     });
 
@@ -177,5 +177,33 @@ describe("BIB87 Corpus Expansion & Unified BIB122 Catalog", () => {
     expect(eoJevHits).toHaveLength(1);
     expect(eoJevHits[0]!.status).toBe("UNTESTED - QUEUED FOR EVALUATION");
     expect(eoJevHits[0]!.wiredModules).toEqual([]);
+  });
+
+  it("reconciles canonical BibTeX citekeys, full non-truncated summaries, and 65/87 wired expansion status", () => {
+    const all122 = queryBib122Bibliography();
+    for (const entry of all122) {
+      expect(entry.equationSummary.endsWith("...")).toBe(false);
+      expect(entry.bibtexKey).not.toMatch(/_[0-9]{4}_[0-9]{5}$/);
+    }
+
+    // Raw accented Unicode BibTeX citekeys and dual 2603.17866 citekeys resolve deterministically
+    expect(queryBib122Bibliography({ bibtexKey: "cin\u00e02026trustworthydatamlopsintelligent" })[0]?.arxivId).toBe(
+      "2610.01282v1",
+    );
+    expect(queryBib122Bibliography({ bibtexKey: "deu\u00dfer2026evaluatingbenchmarkingmodeljev" })[0]?.arxivId).toBe(
+      "2609.37647v2",
+    );
+    expect(
+      queryBib122Bibliography({ bibtexKey: "pippinggam\u00f3n2026extremepathbenchmarkssequentialprobability" })[0]
+        ?.arxivId,
+    ).toBe("2601.18774v4");
+    expect(queryBib122Bibliography({ bibtexKey: "nguyen2026bayesianmultilevelstepandturnmodels" })[0]?.arxivId).toBe(
+      "2603.17866v3",
+    );
+
+    const wiredBib87 = BIB87_EXPANSION_ENTRIES.filter((e) => e.wiredModules.length > 0);
+    const queuedBib87 = BIB87_EXPANSION_ENTRIES.filter((e) => e.status === "UNTESTED - QUEUED FOR EVALUATION");
+    expect(wiredBib87).toHaveLength(65);
+    expect(queuedBib87).toHaveLength(18);
   });
 });

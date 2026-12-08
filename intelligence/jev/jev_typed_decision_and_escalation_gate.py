@@ -8,6 +8,9 @@ Primary arXiv sources wired:
     (Confidence-Threshold Cascade & Two-Order Presentation Symmetry)
   - 2508.15050v1 (Lacombe et al.): Don't Think Twice! Over-Reasoning Impairs Confidence Calibration
   - 2412.18544v2 (Consistency Checks for Language Model Forecasters): Arbitrage Coherence Checks
+  - 2506.00723v1 (Paleka et al.): Pitfalls in Evaluating Language Model Forecasters
+  - 2609.29769v3 (Rao & Callison-Burch): Decision Models vs LLMs Correlated Error Overlap
+  - 2609.23986v1 (Jiang et al.): Jev-Mem System-One Controlled Retrieval Budget & Stopping Gate
 
 GSI Clinical Ring-Fence (AGENTS.md Doctrine #7):
   The four clinical/EEG papers in Bib87 (`2611.31875v1`, `2610.24692v1`, `2610.35721v1`,
@@ -18,7 +21,7 @@ GSI Clinical Ring-Fence (AGENTS.md Doctrine #7):
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 from scipy.stats import rankdata
@@ -28,6 +31,9 @@ BIB87_PILLAR_A_IDS: Tuple[str, ...] = (
     "2609.26550v6",
     "2508.15050v1",
     "2412.18544v2",
+    "2506.00723v1",
+    "2609.29769v3",
+    "2609.23986v1",
 )
 
 GSI_CLINICAL_RINGFENCED_IDS: Tuple[str, ...] = (
@@ -388,4 +394,243 @@ def audit_forecaster_arbitrage_consistency(
         "arbitrage_violation_max": max_viol,
         "violations": violations,
         "tolerance": float(tol),
+    }
+
+
+def audit_forecaster_evaluation_pitfalls(
+    forecast_ts_epoch: float,
+    event_resolution_ts_epoch: float,
+    model_cutoff_ts_epoch: float,
+    *,
+    evaluation_ts_epoch: Optional[float] = None,
+    question_horizon_ts_epoch: Optional[float] = None,
+    max_retrieved_doc_ts_epoch: Optional[float] = None,
+    modern_ranker_on_retrodiction: bool = False,
+    crowd_consensus_in_prompt: bool = False,
+) -> Dict[str, Any]:
+    """
+    2506.00723v1 (Paleka et al., Sec. 2.1-2.3 & Sec. 3):
+      Audits forecaster backtest episodes for temporal and logical leakage:
+        1. post_cutoff_leakage: model knowledge cutoff >= event resolution time.
+        2. post_resolution_forecast: forecast generated >= event resolution time.
+        3. logical_resolution_leakage: retrodiction window ends at evaluation_ts_epoch
+           while question_horizon_ts_epoch extends beyond evaluation_ts_epoch, leaking
+           early resolution (e.g., Sec. 2.1 "before 2026" graded in 2025).
+        4. retrieval_date_leakage: retrieved source timestamp > forecast_ts_epoch.
+        5. retrieval_model_lookahead / human_forecast_piggybacking diagnostics.
+    """
+    vals = (
+        ("forecast_ts_epoch", forecast_ts_epoch),
+        ("event_resolution_ts_epoch", event_resolution_ts_epoch),
+        ("model_cutoff_ts_epoch", model_cutoff_ts_epoch),
+        ("evaluation_ts_epoch", evaluation_ts_epoch),
+        ("question_horizon_ts_epoch", question_horizon_ts_epoch),
+        ("max_retrieved_doc_ts_epoch", max_retrieved_doc_ts_epoch),
+    )
+    for name, val in vals:
+        if val is not None and not math.isfinite(float(val)):
+            raise ValueError(f"{name} must be finite")
+
+    pitfalls: List[str] = []
+    if float(model_cutoff_ts_epoch) >= float(event_resolution_ts_epoch):
+        pitfalls.append("POST_CUTOFF_LEAKAGE")
+    if float(forecast_ts_epoch) >= float(event_resolution_ts_epoch):
+        pitfalls.append("POST_RESOLUTION_FORECAST")
+    if evaluation_ts_epoch is not None and question_horizon_ts_epoch is not None:
+        ev_t = float(evaluation_ts_epoch)
+        qh_t = float(question_horizon_ts_epoch)
+        res_t = float(event_resolution_ts_epoch)
+        if qh_t > ev_t >= res_t:
+            pitfalls.append("LOGICAL_RESOLUTION_LEAKAGE")
+    if max_retrieved_doc_ts_epoch is not None and float(max_retrieved_doc_ts_epoch) > float(forecast_ts_epoch):
+        pitfalls.append("RETRIEVAL_DATE_LEAKAGE")
+    if bool(modern_ranker_on_retrodiction):
+        pitfalls.append("RETRIEVAL_MODEL_LOOKAHEAD")
+    if bool(crowd_consensus_in_prompt):
+        pitfalls.append("HUMAN_FORECAST_PIGGYBACKING")
+
+    return {
+        "arxiv_id": "2506.00723v1",
+        "eval_trustworthy": len(pitfalls) == 0,
+        "pitfall_count": len(pitfalls),
+        "pitfalls": pitfalls,
+        "temporal_margin_sec": float(event_resolution_ts_epoch) - float(forecast_ts_epoch),
+    }
+
+
+def compute_judge_correlated_error_overlap(
+    jev_verdicts: Sequence[int],
+    llm_verdicts: Sequence[int],
+    human_labels: Sequence[int],
+    *,
+    jev_confidences: Optional[Sequence[float]] = None,
+    top_conf_quantile: float = 0.75,
+) -> Dict[str, Any]:
+    """
+    2609.29769v3 (Rao & Callison-Burch, Sec. 1 RQ2-RQ3 & Sec. 5-6):
+      Measures correlated failure between a typed decision model (Jev) and an LLM judge:
+        - Joint error rate vs independence baseline e_jev * e_llm
+        - Identical wrong-answer repeat rate on Jev errors and top-confidence errors
+        - Oracle cascade ceiling over Jev confidence vs best single judge
+    """
+    n = len(human_labels)
+    if n == 0 or len(jev_verdicts) != n or len(llm_verdicts) != n:
+        raise ValueError("jev_verdicts, llm_verdicts, and human_labels must have equal non-zero length")
+    if jev_confidences is not None and len(jev_confidences) != n:
+        raise ValueError("jev_confidences must match human_labels length")
+    if not (0.0 <= float(top_conf_quantile) < 1.0):
+        raise ValueError("top_conf_quantile must lie in [0, 1)")
+
+    jev_arr = np.asarray(jev_verdicts, dtype=np.int64)
+    llm_arr = np.asarray(llm_verdicts, dtype=np.int64)
+    hum_arr = np.asarray(human_labels, dtype=np.int64)
+
+    jev_wrong = jev_arr != hum_arr
+    llm_wrong = llm_arr != hum_arr
+    joint_wrong = jev_wrong & llm_wrong
+    same_wrong = joint_wrong & (jev_arr == llm_arr)
+
+    jev_acc = float(np.mean(~jev_wrong))
+    llm_acc = float(np.mean(~llm_wrong))
+    jev_err = float(np.mean(jev_wrong))
+    llm_err = float(np.mean(llm_wrong))
+    joint_err = float(np.mean(joint_wrong))
+    indep_joint_err = jev_err * llm_err
+
+    jev_err_cnt = int(np.sum(jev_wrong))
+    p_llm_wrong_given_jev_wrong = float(np.sum(joint_wrong) / jev_err_cnt) if jev_err_cnt > 0 else 0.0
+    p_same_wrong_on_jev_err = float(np.sum(same_wrong) / jev_err_cnt) if jev_err_cnt > 0 else 0.0
+
+    confs = np.asarray(jev_confidences, dtype=np.float64) if jev_confidences is not None else np.ones(n, dtype=np.float64)
+    if not np.all(np.isfinite(confs)):
+        raise ValueError("jev_confidences must be finite")
+
+    conf_thresh = float(np.quantile(confs, float(top_conf_quantile)))
+    top_err_mask = jev_wrong & (confs >= conf_thresh)
+    top_err_cnt = int(np.sum(top_err_mask))
+    confident_error_repeat_rate = (
+        float(np.sum(top_err_mask & (llm_arr == jev_arr)) / top_err_cnt) if top_err_cnt > 0 else 0.0
+    )
+
+    oracle_cascade_acc = max(jev_acc, llm_acc)
+    for c_cut in np.unique(confs):
+        keep_jev = confs >= c_cut
+        acc_c = float(np.mean(np.where(keep_jev, ~jev_wrong, ~llm_wrong)))
+        if acc_c > oracle_cascade_acc:
+            oracle_cascade_acc = acc_c
+
+    best_single_acc = max(jev_acc, llm_acc)
+    cascade_gain = oracle_cascade_acc - best_single_acc
+    excess_joint = joint_err - indep_joint_err
+    correlated_warning = bool(jev_err_cnt > 0 and (excess_joint > 0.02 or p_same_wrong_on_jev_err >= 0.70))
+
+    return {
+        "arxiv_id": "2609.29769v3",
+        "n_pairs": n,
+        "jev_accuracy": jev_acc,
+        "llm_accuracy": llm_acc,
+        "jev_error_rate": jev_err,
+        "llm_error_rate": llm_err,
+        "joint_error_rate": joint_err,
+        "independence_joint_error_rate": indep_joint_err,
+        "excess_joint_error": excess_joint,
+        "p_llm_wrong_given_jev_wrong": p_llm_wrong_given_jev_wrong,
+        "p_same_wrong_on_jev_errors": p_same_wrong_on_jev_err,
+        "confident_error_repeat_rate": confident_error_repeat_rate,
+        "oracle_cascade_accuracy": oracle_cascade_acc,
+        "cascade_gain_over_best_single": cascade_gain,
+        "correlated_blindspot_warning": correlated_warning,
+    }
+
+
+def allocate_jev_mem_system1_retrieval_control(
+    graph_probs: Mapping[str, float],
+    total_budget: int,
+    *,
+    multi_hop_prob: float = 0.0,
+    max_depth: int = 3,
+    theta_act: float = 0.35,
+    gamma_conc: float = 1.5,
+    min_graph_budget: int = 1,
+    evidence_sufficiency: float = 0.0,
+    expected_utility: float = 1.0,
+    missing_evidence: float = 1.0,
+    contradiction_score: float = 0.0,
+    theta_suff: float = 0.75,
+    theta_cont: float = 0.25,
+) -> Dict[str, Any]:
+    """
+    2609.23986v1 (Jiang et al., Jev-Mem, Sec. 3.3 Eqs. 11-22):
+      System-One retrieval routing, concentration budget allocation & stopping gate:
+        - Active view set A(q) = { g : p_g(q) >= theta_act }   (Eq. 12)
+        - Concentration weight w_g = p_g^gamma / sum_{j in A} p_j^gamma  (Eq. 13)
+        - Integer budget b_g = m + LRound_g((B - m*|A|) * w_g)  (Eq. 14)
+        - Multi-hop depth D(q) = min(D_max, max(1, ceil(D_max * h(q)))) (Eq. 15)
+        - Stopping rule Eqs. (21)-(22): halt if (s_d >= theta_suff and m_d < theta_cont and c_d < theta_cont) or u_d < theta_cont.
+    """
+    if not graph_probs:
+        raise ValueError("graph_probs must be non-empty")
+    if int(total_budget) < 0 or int(max_depth) < 1 or int(min_graph_budget) < 0:
+        raise ValueError("total_budget, min_graph_budget must be >= 0 and max_depth >= 1")
+    if float(gamma_conc) <= 0.0 or not (0.0 <= float(theta_act) <= 1.0):
+        raise ValueError("gamma_conc must be > 0 and theta_act in [0, 1]")
+
+    probs_clean: Dict[str, float] = {}
+    for g, val in graph_probs.items():
+        pv = float(val)
+        if not math.isfinite(pv) or pv < 0.0 or pv > 1.0:
+            raise ValueError(f"Probability for graph {g!r} must lie in [0, 1]")
+        probs_clean[str(g)] = pv
+
+    active = [g for g, pv in probs_clean.items() if pv >= float(theta_act)]
+    budgets: Dict[str, int] = {g: 0 for g in probs_clean}
+    weights: Dict[str, float] = {g: 0.0 for g in probs_clean}
+
+    b_total = int(total_budget)
+    if active and b_total > 0:
+        raw_pow = {g: probs_clean[g] ** float(gamma_conc) for g in active}
+        denom = sum(raw_pow.values())
+        if denom <= 0.0:
+            for g in active:
+                weights[g] = 1.0 / len(active)
+        else:
+            for g in active:
+                weights[g] = raw_pow[g] / denom
+
+        m_floor = min(int(min_graph_budget), b_total // len(active))
+        rem_budget = b_total - m_floor * len(active)
+        raw_extra = {g: rem_budget * weights[g] for g in active}
+        int_extra = {g: int(math.floor(raw_extra[g])) for g in active}
+        leftover = rem_budget - sum(int_extra.values())
+        ranked_rem = sorted(
+            active,
+            key=lambda g: (raw_extra[g] - int_extra[g], probs_clean[g], g),
+            reverse=True,
+        )
+        for idx in range(leftover):
+            int_extra[ranked_rem[idx]] += 1
+        for g in active:
+            budgets[g] = m_floor + int_extra[g]
+
+    h_clamped = min(1.0, max(0.0, float(multi_hop_prob)))
+    allowed_depth = min(int(max_depth), max(1, int(math.ceil(int(max_depth) * h_clamped))))
+
+    sufficient_stop = (
+        float(evidence_sufficiency) >= float(theta_suff)
+        and float(missing_evidence) < float(theta_cont)
+        and float(contradiction_score) < float(theta_cont)
+    )
+    utility_stop = float(expected_utility) < float(theta_cont)
+    should_stop = bool(sufficient_stop or utility_stop)
+
+    return {
+        "arxiv_id": "2609.23986v1",
+        "active_graphs": sorted(active),
+        "weights": weights,
+        "budgets": budgets,
+        "allocated_total": sum(budgets.values()),
+        "allowed_depth": allowed_depth,
+        "sufficient_stop": bool(sufficient_stop),
+        "diminishing_utility_stop": bool(utility_stop),
+        "should_stop": should_stop,
     }

@@ -27,14 +27,27 @@ from intelligence.calibration.prediction_market_profit_bias_and_parlay_gate impo
     evaluate_kalshi_tte_and_parlay_overpricing,
     leap_tempered_likelihood_aggregation,
 )
+from intelligence.coaching.spatial_ghosts_and_step_turn_evaluator import (
+    compute_mpe_successor_feature_action_value,
+    evaluate_strategic_dfl_stackelberg_utility,
+    evaluate_tta_lower_quantile_and_suvat_feasibility,
+    synchronize_events_to_tracking_elastic,
+)
 from intelligence.jev.jev_typed_decision_and_escalation_gate import (
     GSI_CLINICAL_RINGFENCED_IDS,
+    allocate_jev_mem_system1_retrieval_control,
     audit_forecaster_arbitrage_consistency,
+    audit_forecaster_evaluation_pitfalls,
     audit_jev_calibration_vs_discrimination,
     brier_proper_rl_reward,
+    compute_judge_correlated_error_overlap,
     compute_overreasoning_calibration_penalty,
     evaluate_jev_accept_or_escalate,
     restricted_readout_probabilities,
+)
+from intelligence.nba.nba_role_copula_and_tactics import (
+    compute_bayesian_hierarchical_epaa,
+    project_concave_process_aging_curve,
 )
 from intelligence.nba.nba_role_vacancy_and_boxscore_copula import (
     decompose_between_vs_within_player_injury_load,
@@ -278,11 +291,11 @@ def test_bib87_receipt_jsonl_ringfence_and_ts_contracts() -> None:
     assert set(rec["gsi_clinical_ringfenced_ids"]) == set(GSI_CLINICAL_RINGFENCED_IDS)
 
     expected_status_counts = {
-        "EXISTING_PYTHON_OR_TS_WIRED": 41,
+        "EXISTING_PYTHON_OR_TS_WIRED": 39,
         "GSI_CLINICAL_SEPARATED": 4,
-        "UNTESTED - QUEUED FOR EVALUATION": 27,
-        "WIRED_LIVE": 10,
-        "WIRED_TS_REPAIRED": 5,
+        "UNTESTED - QUEUED FOR EVALUATION": 18,
+        "WIRED_LIVE": 19,
+        "WIRED_TS_REPAIRED": 7,
     }
     actual_counts: dict[str, int] = {}
     for entry in rec["entries"]:
@@ -319,6 +332,9 @@ def test_bib87_receipt_jsonl_ringfence_and_ts_contracts() -> None:
         "packages/data-ingestion/src/2605-16066v1-calibration.ts": "weibullAftGoalSurvival",
         "packages/data-ingestion/src/2609-01337v1-calibration.ts": "leapLikelihoodAggregate",
         "packages/data-ingestion/src/2508-15956v1-market-feed.ts": "fitDynamicOddsGraphRatings",
+        "packages/data-ingestion/src/2602-19513v1-score-model.ts": "brownianPredictedTProcessWinProb",
+        "packages/data-ingestion/src/2607-14430v1-market-feed.ts": "evaluateKalshiTteAndParlayOverpricing",
+        "packages/data-ingestion/src/2502-02785v2-tracklet-association.ts": "joinUiedSarPlayFrames",
     }
     for rel, symbol in ts_contracts.items():
         p = REPO_ROOT / rel
@@ -326,9 +342,18 @@ def test_bib87_receipt_jsonl_ringfence_and_ts_contracts() -> None:
         assert all(b <= 127 for b in raw), f"Non-ASCII byte in {rel}"
         assert symbol in raw.decode("ascii"), f"Missing symbol {symbol} in {rel}"
 
+    import re
+
+    for entry in rec["entries"]:
+        assert not entry["equationSummary"].endswith("..."), f"Truncated summary on {entry['arxivId']}"
+        assert not re.search(r"_[0-9]{4}_[0-9]{5}$", entry["bibtexKey"]), (
+            f"Synthetic key remains on {entry['bibtexKey']}"
+        )
+
     # Golden cross-language parity anchors verified identically in TS Vitest specs
     dm_py = compute_dmochowski_profit_bias_decomposition(0.42, 0.68, 0.49, 10.0 / 11.0)
     lp_py = leap_tempered_likelihood_aggregation(0.50, [0.40, -0.10], 1.0)
+    kl_py = evaluate_kalshi_tte_and_parlay_overpricing(0.45, tte_hours=6.0, leg_count=3)
     assert math.isclose(dm_py["expected_profit"], 0.25278181818181833, abs_tol=1e-12)
     assert math.isclose(lp_py["posterior_prob"], 0.574442516811659, abs_tol=1e-12)
     assert math.isclose(lp_py["loo_deltas"][0], 0.09942170429059904, abs_tol=1e-12)
@@ -345,7 +370,8 @@ def test_bib87_receipt_jsonl_ringfence_and_ts_contracts() -> None:
             js = (
                 'import { dmochowskiProfitBiasDecomposition } from "./packages/data-ingestion/src/2609-06739v1-market-feed.ts";'
                 'import { leapLikelihoodAggregate } from "./packages/data-ingestion/src/2609-01337v1-calibration.ts";'
-                'console.log(JSON.stringify({dm: dmochowskiProfitBiasDecomposition(0.42, 0.68, 0.49), lp: leapLikelihoodAggregate(0.5, [0.4, -0.1])}));'
+                'import { evaluateKalshiTteAndParlayOverpricing } from "./packages/data-ingestion/src/2607-14430v1-market-feed.ts";'
+                'console.log(JSON.stringify({dm: dmochowskiProfitBiasDecomposition(0.42, 0.68, 0.49), lp: leapLikelihoodAggregate(0.5, [0.4, -0.1]), kl: evaluateKalshiTteAndParlayOverpricing(0.45, 6.0, 3)}));'
             )
             proc = subprocess.run(
                 [node_bin, "--experimental-strip-types", "--input-type=module", "-e", js],
@@ -359,4 +385,102 @@ def test_bib87_receipt_jsonl_ringfence_and_ts_contracts() -> None:
             assert abs(ts_out["lp"]["posteriorProb"] - lp_py["posterior_prob"]) < 1e-12
             assert abs(ts_out["lp"]["looDeltas"][0] - lp_py["loo_deltas"][0]) < 1e-12
             assert abs(ts_out["lp"]["looDeltas"][1] - lp_py["loo_deltas"][1]) < 1e-12
+            assert abs(ts_out["kl"]["parlayOverpricingDrag"] - kl_py["parlay_overpricing_drag"]) < 1e-12
+            assert ts_out["kl"]["autoQuarantineParlay"] == kl_py["auto_quarantine_parlay"]
+
+
+def test_bib122_newly_wired_nine_pdf_grounded_kernels() -> None:
+    pit_ok = audit_forecaster_evaluation_pitfalls(100.0, 200.0, 90.0)
+    assert pit_ok["eval_trustworthy"] is True
+    pit_bad = audit_forecaster_evaluation_pitfalls(
+        100.0, 200.0, 210.0, evaluation_ts_epoch=250.0, question_horizon_ts_epoch=300.0, crowd_consensus_in_prompt=True
+    )
+    assert pit_bad["eval_trustworthy"] is False
+    assert "POST_CUTOFF_LEAKAGE" in pit_bad["pitfalls"]
+    assert "LOGICAL_RESOLUTION_LEAKAGE" in pit_bad["pitfalls"]
+
+    ov = compute_judge_correlated_error_overlap(
+        [1, 0, 1, 0, 1],
+        [1, 0, 1, 0, 1],
+        [1, 1, 0, 1, 0],
+        jev_confidences=[0.95, 0.90, 0.85, 0.40, 0.30],
+    )
+    assert ov["correlated_blindspot_warning"] is True
+    assert ov["p_same_wrong_on_jev_errors"] >= 0.9
+
+    mem = allocate_jev_mem_system1_retrieval_control(
+        {"semantic": 0.9, "temporal": 0.6, "causal": 0.1},
+        12,
+        multi_hop_prob=0.6,
+        max_depth=3,
+        evidence_sufficiency=0.85,
+        missing_evidence=0.1,
+        contradiction_score=0.05,
+    )
+    assert mem["allocated_total"] == 12
+    assert mem["budgets"]["causal"] == 0
+    assert mem["allowed_depth"] == 2
+    assert mem["should_stop"] is True
+
+    epaa = compute_bayesian_hierarchical_epaa(
+        [150, 10, 10, 80, 30, 100, 70],
+        [63, 4, 4, 44, 15, 68, 60],
+        [150, 10, 10, 80, 30, 100, 70],
+        [52, 3, 3, 36, 12, 58, 52],
+        n_posterior_draws=300,
+    )
+    assert epaa["epaa"] > 0.0
+    assert abs(sum(epaa["region_epaa_contrib"]) - epaa["epaa"]) < 1e-9
+
+    age = project_concave_process_aging_curve(
+        [20.0, 23.0, 26.0, 29.0, 32.0, 35.0],
+        [1.2, 3.8, 6.0, 5.4, 3.5, 1.4],
+        [21.0, 24.0, 27.0, 30.0, 34.0],
+    )
+    assert age["is_concave_verified"] is True
+    assert 24.0 <= age["peak_age_t_star"] <= 30.0
+    assert age["gompertz_exit_hazards"][-1] > age["gompertz_exit_hazards"][0]
+
+    el = synchronize_events_to_tracking_elastic(
+        [
+            {"event_id": "e1", "category": "incoming", "actor_id": "p1"},
+            {"event_id": "e2", "category": "outgoing", "actor_id": "p1"},
+        ],
+        [
+            {
+                "frame_ts": 5.0,
+                "associated_players": ["p1"],
+                "ball_accel_mps2": 24.0,
+                "player_ball_dist_m": 0.2,
+                "pre_kd_m": 2.8,
+                "post_kd_m": 2.9,
+                "pre_slope_mps": 0.0,
+                "post_slope_mps": 0.0,
+            }
+        ],
+    )
+    assert el["synchronized_count"] == 2
+
+    tta_ok = evaluate_tta_lower_quantile_and_suvat_feasibility(
+        (0.0, 0.0), (5.0, 0.0), (0.0, 0.0), (12.0, 0.0), observed_dt_s=2.0
+    )
+    tta_glitch = evaluate_tta_lower_quantile_and_suvat_feasibility(
+        (0.0, 0.0), (5.0, 0.0), (0.0, 0.0), (12.0, 0.0), observed_dt_s=0.3
+    )
+    assert tta_ok["is_suvat_feasible"] is True
+    assert tta_glitch["is_suvat_feasible"] is False
+
+    sdfl = evaluate_strategic_dfl_stackelberg_utility([1.4, 0.9, 0.5], [1.6, 0.8, 0.6])
+    assert sdfl["l2_prediction_error"] > 0.0
+    assert 0.0 < sdfl["theorem37_boundary_prob_lower_bound"] < 1.0
+
+    mpe = compute_mpe_successor_feature_action_value(
+        (20.0, 0.0),
+        0.15,
+        0.04,
+        is_shot_action=True,
+        is_possession_end=True,
+        team_took_shot_at_step=True,
+    )
+    assert mpe["q_value"] == pytest.approx(0.20, abs=1e-9)
 

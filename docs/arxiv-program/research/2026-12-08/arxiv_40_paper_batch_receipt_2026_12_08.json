@@ -12,12 +12,13 @@
     "2608.11228",
     "2609.14907"
   ],
-  "wired_count": 28,
-  "queued_untested_count": 12,
+  "wired_count": 31,
+  "queued_untested_count": 9,
   "compiled_modules": [
     "intelligence/calibration/jev_policy_and_consistency_kernels.py",
     "intelligence/nba/nba_role_copula_and_tactics.py",
-    "intelligence/ops/autonomous_mlops_reliability_guards.py"
+    "intelligence/ops/autonomous_mlops_reliability_guards.py",
+    "intelligence/jev/jev_typed_decision_and_escalation_gate.py"
   ],
   "wired_modules": [
     "scripts/ops/gse_sniper_card.py",
@@ -26,7 +27,8 @@
     "scripts/ops/verify_and_wire_all_layers_before_sim.py",
     "intelligence/ops/forecast_artifact_contracts.py",
     "packages/types/src/forecast-artifact-contracts.ts",
-    "packages/ingestion-pipeline/src/source-snapshot.ts"
+    "packages/ingestion-pipeline/src/source-snapshot.ts",
+    "intelligence/jev/jev_typed_decision_and_escalation_gate.py"
   ],
   "tests": [
     "tests/unit/test_arxiv_40_jev_nba_and_mlops_kernels.py"
@@ -589,9 +591,9 @@
       "text_chars": 63949,
       "withdrawn_or_retracted_marker": false,
       "cluster": "JEV_Calibration_And_Trust",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_IN_SANDBOX",
       "production_weight": 0.0,
-      "wired_module": "docs/arxiv-program/research/2026-12-08/ARXIV-40-PAPER-JEV-NBA-AND-MLOPS-SYNTHESIS.md"
+      "wired_module": "intelligence/jev/jev_typed_decision_and_escalation_gate.py"
     },
     {
       "arxiv_id": "2412.18544",
@@ -884,9 +886,9 @@
       "text_chars": 365770,
       "withdrawn_or_retracted_marker": false,
       "cluster": "JEV_Calibration_And_Trust",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_IN_SANDBOX",
       "production_weight": 0.0,
-      "wired_module": "docs/arxiv-program/research/2026-12-08/ARXIV-40-PAPER-JEV-NBA-AND-MLOPS-SYNTHESIS.md"
+      "wired_module": "intelligence/jev/jev_typed_decision_and_escalation_gate.py"
     },
     {
       "arxiv_id": "2611.17167",
@@ -992,9 +994,9 @@
       "text_chars": 64761,
       "withdrawn_or_retracted_marker": false,
       "cluster": "JEV_Calibration_And_Trust",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_IN_SANDBOX",
       "production_weight": 0.0,
-      "wired_module": "docs/arxiv-program/research/2026-12-08/ARXIV-40-PAPER-JEV-NBA-AND-MLOPS-SYNTHESIS.md"
+      "wired_module": "intelligence/jev/jev_typed_decision_and_escalation_gate.py"
     },
     {
       "arxiv_id": "2611.37474",

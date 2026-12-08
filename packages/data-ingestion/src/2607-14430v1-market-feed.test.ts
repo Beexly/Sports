@@ -32,4 +32,26 @@ describe("2607-14430v1 Prices, Probabilities, and Parlays: Systematic Bias", () 
   it("steam magnitude takes the largest absolute move", () => {
     expect(mod.steamMagnitude([0.5, -2.5, 1])).toBeCloseTo(2.5, 10);
   });
+  it("evaluates Moshrefi TTE Prelec warning and parlay overpricing drag", () => {
+    const near = mod.evaluateKalshiTteAndParlayOverpricing(0.55, 0.1, 1)!;
+    expect(near.nearExpiryPrelecWarning).toBe(true);
+    expect(near.parlayOverpricingDrag).toBe(0);
+    expect(near.autoQuarantineParlay).toBe(false);
+
+    const parlay = mod.evaluateKalshiTteAndParlayOverpricing(0.45, 6.0, 3)!;
+    expect(parlay.nearExpiryPrelecWarning).toBe(false);
+    expect(parlay.parlayOverpricingDrag).toBeGreaterThan(0.02);
+    expect(parlay.autoQuarantineParlay).toBe(true);
+
+    expect(mod.evaluateKalshiTteAndParlayOverpricing(0, 1.0, 2)).toBeNull();
+    expect(mod.evaluateKalshiTteAndParlayOverpricing(0.5, -0.1, 2)).toBeNull();
+  });
+  it("audits quoted parlay price ratio R in 2-5 leg cells", () => {
+    const audit = mod.auditParlayPriceRatioBias(0.15, [0.5, 0.5, 0.5])!;
+    expect(audit.independentProductProb).toBeCloseTo(0.125, 12);
+    expect(audit.priceRatioR).toBeCloseTo(1.2, 12);
+    expect(audit.inTwoToFiveLegCell).toBe(true);
+    expect(audit.deviatesByAtLeast2Pct).toBe(true);
+    expect(mod.auditParlayPriceRatioBias(0.25, [])).toBeNull();
+  });
 });

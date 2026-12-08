@@ -9,6 +9,7 @@
 export interface Bib35Entry {
   readonly index: number;
   readonly bibtexKey: string;
+  readonly aliasBibtexKeys?: readonly string[];
   readonly arxivId: string | null;
   readonly doi?: string;
   readonly year: number;
@@ -16,6 +17,16 @@ export interface Bib35Entry {
   readonly lane: string;
   readonly equationSummary: string;
   readonly wiredModules: readonly string[];
+}
+
+/** Normalize BibTeX citekeys via NFKD ASCII folding (e.g., u00df -> ss, stripping accents). */
+export function normalizeBibKey(value: string): string {
+  return value
+    .replace(/\u00df/g, "ss")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
 }
 
 export const BIB35_ENTRIES: readonly Bib35Entry[] = [
@@ -356,7 +367,8 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
   },
   {
     index: 27,
-    bibtexKey: "lohr2025credalpredictionbasedrelativelikelihood",
+    bibtexKey: "lohr2025credalpredictionbasedrelative",
+    aliasBibtexKeys: ["lohr2025credalpredictionbasedrelativelikelihood"],
     arxivId: "2505.22332v2",
     year: 2025,
     title: "Credal Prediction based on Relative Likelihood",
@@ -458,12 +470,13 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
   {
     index: 34,
     bibtexKey: "nguyen-nfl-step-turn-2026",
+    aliasBibtexKeys: ["nguyen2026bayesianmultilevelstepandturnmodels"],
     arxivId: "2603.17866v3",
     doi: "10.48550/ARXIV.2603.17866",
     year: 2026,
     title: "NFL Step-and-Turn: A Generative Framework for Evaluating Player Movement in American Football",
     lane: "step_and_turn_movement_generative",
-    equationSummary: "Hierarchical scaled-arcsine step-length and von Mises turn-angle carrier model",
+    equationSummary: "Bayesian multilevel step-and-turn models: hierarchical scaled-arcsine step-length and von Mises turn-angle carrier model",
     wiredModules: [
       "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
       "scripts/ops/gse_coach_mind_simulator.py",
@@ -490,11 +503,12 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
 export interface QueryBib35Input {
   readonly lane?: string;
   readonly arxivId?: string;
+  readonly bibtexKey?: string;
   readonly search?: string;
   readonly limit?: number;
 }
 
-/** Query the canonical 35-entry bibliography by arXiv ID, research lane, or substring. */
+/** Query the canonical 35-entry bibliography by arXiv ID, BibTeX key/alias, research lane, or substring. */
 export function queryBib35Bibliography(query: QueryBib35Input = {}): Bib35Entry[] {
   let out = [...BIB35_ENTRIES];
   if (query.lane && query.lane.trim()) {
@@ -505,12 +519,21 @@ export function queryBib35Bibliography(query: QueryBib35Input = {}): Bib35Entry[
     const idNorm = query.arxivId.trim().toLowerCase().replace(/^arxiv:/, "");
     out = out.filter((e) => e.arxivId !== null && e.arxivId.toLowerCase().startsWith(idNorm));
   }
+  if (query.bibtexKey && query.bibtexKey.trim()) {
+    const keyNorm = normalizeBibKey(query.bibtexKey);
+    out = out.filter(
+      (e) =>
+        normalizeBibKey(e.bibtexKey) === keyNorm ||
+        (e.aliasBibtexKeys ? e.aliasBibtexKeys.some((ak) => normalizeBibKey(ak) === keyNorm) : false),
+    );
+  }
   if (query.search && query.search.trim()) {
-    const q = query.search.trim().toLowerCase();
+    const q = normalizeBibKey(query.search);
     out = out.filter(
       (e) =>
         e.title.toLowerCase().includes(q) ||
-        e.bibtexKey.toLowerCase().includes(q) ||
+        normalizeBibKey(e.bibtexKey).includes(q) ||
+        (e.aliasBibtexKeys ? e.aliasBibtexKeys.some((ak) => normalizeBibKey(ak).includes(q)) : false) ||
         e.equationSummary.toLowerCase().includes(q) ||
         (e.arxivId ? e.arxivId.toLowerCase().includes(q) : false),
     );

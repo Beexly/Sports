@@ -162,7 +162,10 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
 
     # Deterministic 0-sim smoke checks for Bib87 four pillars (making Bib122 unified corpus live)
     from intelligence.jev.jev_typed_decision_and_escalation_gate import (
+        allocate_jev_mem_system1_retrieval_control,
         audit_forecaster_arbitrage_consistency,
+        audit_forecaster_evaluation_pitfalls,
+        compute_judge_correlated_error_overlap,
         compute_overreasoning_calibration_penalty,
         evaluate_jev_accept_or_escalate,
         restricted_readout_probabilities,
@@ -170,6 +173,12 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
     from intelligence.nba.nba_role_vacancy_and_boxscore_copula import (
         fit_and_sample_boxscore_gaussian_copula,
         redistribute_vacated_minutes_by_role_similarity,
+    )
+    from intelligence.coaching.spatial_ghosts_and_step_turn_evaluator import (
+        compute_mpe_successor_feature_action_value,
+        evaluate_strategic_dfl_stackelberg_utility,
+        evaluate_tta_lower_quantile_and_suvat_feasibility,
+        synchronize_events_to_tracking_elastic,
     )
     from intelligence.calibration.prediction_market_profit_bias_and_parlay_gate import (
         compute_dmochowski_profit_bias_decomposition,
@@ -234,9 +243,11 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
         evaluate_snap_loop_and_evidence_gate,
     )
     from intelligence.nba.nba_role_copula_and_tactics import (
+        compute_bayesian_hierarchical_epaa,
         compute_exact_hermite_copula_pearson,
         compute_reference_rotation_and_role_similarity,
         evaluate_role_coverage_with_cuts_lp,
+        project_concave_process_aging_curve,
     )
     from intelligence.ops.autonomous_mlops_reliability_guards import (
         check_harness_intent_and_non_inferiority,
@@ -277,6 +288,43 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
     herm_chk = compute_exact_hermite_copula_pearson(0.5, 1.2, 0.4, 1.0, 0.35, tol=1e-10)
     if not (0.2 < herm_chk["rho_pearson"] < 0.7):
         raise RuntimeError("2612.03168 Prop 4.1 Hermite Pearson series check failed")
+
+    # Smoke checks for the 9 newly wired Bib122 PDF-verified shadow/diagnostic kernels (weight 0.0)
+    if audit_forecaster_evaluation_pitfalls(100.0, 200.0, 250.0)["eval_trustworthy"]:
+        raise RuntimeError("2506.00723v1 post-cutoff leakage smoke check failed")
+    corr_chk = compute_judge_correlated_error_overlap([0, 1, 0, 1], [0, 1, 1, 0], [1, 1, 0, 0])
+    if not (0.0 <= corr_chk["oracle_cascade_accuracy"] <= 1.0):
+        raise RuntimeError("2609.29769v3 judge error overlap smoke check failed")
+    jmem_chk = allocate_jev_mem_system1_retrieval_control({"semantic": 0.9, "temporal": 0.6, "causal": 0.2}, 10)
+    if jmem_chk["allocated_total"] != 10 or "causal" in jmem_chk["active_graphs"]:
+        raise RuntimeError("2609.23986v1 Jev-Mem System-1 retrieval budget smoke check failed")
+    epaa_chk = compute_bayesian_hierarchical_epaa(
+        [100, 10, 10, 80, 30, 90, 60],
+        [42, 4, 4, 42, 14, 62, 52],
+        [100, 10, 10, 80, 30, 90, 60],
+        [36, 3, 3, 36, 12, 55, 45],
+        n_posterior_draws=200,
+    )
+    if epaa_chk["epaa"] <= 0.0:
+        raise RuntimeError("2405.10453v2 Bayesian EPAA smoke check failed")
+    age_chk = project_concave_process_aging_curve([20.0, 24.0, 27.0, 31.0, 35.0], [1.0, 4.5, 6.2, 4.1, 1.5], [22.0, 25.0, 28.0, 33.0])
+    if not age_chk["is_concave_verified"]:
+        raise RuntimeError("2609.33752v2 HSGP concave aging curve smoke check failed")
+    el_chk = synchronize_events_to_tracking_elastic(
+        [{"event_id": "pass1", "category": "outgoing", "actor_id": "p1"}],
+        [{"frame_ts": 10.2, "associated_players": ["p1"], "ball_accel_mps2": 22.0, "player_ball_dist_m": 0.4, "post_kd_m": 2.8, "pre_slope_mps": 0.0}],
+    )
+    if el_chk["synchronized_count"] != 1:
+        raise RuntimeError("2608.30227v2 ELASTIC synchronization smoke check failed")
+    tta_chk = evaluate_tta_lower_quantile_and_suvat_feasibility((0.0, 0.0), (5.0, 0.0), (0.0, 0.0), (12.0, 0.0), observed_dt_s=0.4)
+    if tta_chk["is_suvat_feasible"]:
+        raise RuntimeError("2610.36183v1 SUVAT teleport rejection smoke check failed")
+    sdfl_chk = evaluate_strategic_dfl_stackelberg_utility([1.2, 0.8], [1.5, 0.5])
+    if sdfl_chk["l2_prediction_error"] <= 0.0:
+        raise RuntimeError("2609.14907v1 SDFL Stackelberg smoke check failed")
+    mpe_chk = compute_mpe_successor_feature_action_value((20.0, 0.0), 0.15, 0.04, is_shot_action=True, is_possession_end=True, team_took_shot_at_step=True)
+    if abs(mpe_chk["q_value"] - 0.20) >= 1e-9:
+        raise RuntimeError("2610.05961v2 MPE successor-feature smoke check failed")
 
     if evaluate_esrl_tta_stability_guard(["A", "B", "C"], [0.01, 0.01, 0.01], 0.20, 0.19, p_max=0.65)["update_allowed"]:
         raise RuntimeError("2611.37206 ESRL low-consensus gate failed")

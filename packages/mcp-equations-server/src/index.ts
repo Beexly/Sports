@@ -223,6 +223,7 @@ const baseTools: readonly McpToolLike[] = [
       properties: {
         lane: { type: "string" },
         arxivId: { type: "string" },
+        bibtexKey: { type: "string" },
         search: { type: "string" },
         limit: { type: "number" },
       },
@@ -241,6 +242,7 @@ const baseTools: readonly McpToolLike[] = [
         lane: { type: "string" },
         status: { type: "string" },
         arxivId: { type: "string" },
+        bibtexKey: { type: "string" },
         excludeRingFenced: { type: "boolean" },
         search: { type: "string" },
         limit: { type: "number" },
