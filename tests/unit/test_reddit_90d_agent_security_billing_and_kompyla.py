@@ -11,6 +11,8 @@ from pathlib import Path
 from intelligence.ops.reddit_90d_agent_security_billing_and_kompyla_engine import (
     D6_AWS_MCP_MATCH_ARGS_REDTEAM_VECTOR,
     REPO_ROOT,
+    audit_agent_config_permissions_and_mcp_pins,
+    audit_gcp_api_keys_security,
     audit_mcp_oauth_dcr_and_transport_security,
     audit_python_sandbox_ast_and_dunder_escape,
     compile_and_lint_research_corpus,
@@ -253,3 +255,81 @@ def test_prism_allowlists_and_artifacts_parity_and_ascii() -> None:
     assert re.search(r"(?m)^set -euo pipefail$", sh_text) is not None
     assert 'MODE="dry-run"' in sh_text
     assert re.search(r"(?m)^\s*cd\s+", sh_text) is None
+
+
+def test_gcp_api_keys_security_and_agent_config_pins(tmp_path: Path) -> None:
+    """Verify live D10 API-key restriction checks, host config secret-print/uvx gates, and Nuclei template."""
+    key_bad = audit_gcp_api_keys_security(
+        [
+            {
+                "displayName": "API key 4",
+                "restrictions": {
+                    "apiTargets": [{"service": f"svc{i}.googleapis.com"} for i in range(10)]
+                    + [{"service": "secretmanager.googleapis.com"}]
+                },
+            },
+            {"displayName": "Key 1", "restrictions": {"apiTargets": [{"service": "aiplatform.googleapis.com"}]}},
+            {"displayName": "Key 2", "restrictions": {"apiTargets": [{"service": "aiplatform.googleapis.com"}]}},
+        ]
+    )
+    assert key_bad["passed"] is False
+    bad_rules = {f["rule_id"] for f in key_bad["findings"]}
+    assert {
+        "GCP_API_KEY_OVERBROAD_API_TARGETS",
+        "GCP_API_KEY_HIGH_SPEND_OR_IAM_TARGET",
+        "GCP_API_KEY_MISSING_IP_OR_REFERRER_RESTRICTION",
+        "GCP_API_KEY_DUPLICATE_GENAI_KEYS",
+    }.issubset(bad_rules)
+
+    key_good = audit_gcp_api_keys_security(
+        [
+            {
+                "displayName": "Scoped Gemini Key",
+                "restrictions": {
+                    "apiTargets": [{"service": "generativelanguage.googleapis.com"}],
+                    "serverKeyRestrictions": {"allowedIps": ["34.120.0.1"]},
+                },
+            }
+        ]
+    )
+    assert key_good["passed"] is True
+
+    for rel in (".claude/settings.json", ".mcp.json", ".zed/settings.json"):
+        repo_res = audit_agent_config_permissions_and_mcp_pins(REPO_ROOT / rel, repo_root=REPO_ROOT)
+        assert repo_res["passed"] is True, repo_res
+
+    bad_cfg = tmp_path / "settings.local.json"
+    bad_cfg.write_text(
+        json.dumps(
+            {
+                "enableAllProjectMcpServers": True,
+                "permissions": {
+                    "defaultMode": "bypassPermissions",
+                    "allow": ["PowerShell(git *)", "Bash(printenv DATABASE_URL)"],
+                },
+                "sandbox": {"enabled": False},
+                "mcpServers": {"unpinned-uvx": {"command": "uvx", "args": ["arxiv-mcp-server"]}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    bad_res = audit_agent_config_permissions_and_mcp_pins(
+        bad_cfg, repo_root=tmp_path, tracked_rel_paths=["settings.local.json"]
+    )
+    assert bad_res["passed"] is False
+    cfg_rules = {f["rule_id"] for f in bad_res["findings"]}
+    assert {
+        "PITON_TRACKED_SETTINGS_LOCAL",
+        "PITON_ENABLE_ALL_PROJECT_MCP_SERVERS",
+        "PITON_BLANKET_SHELL_OR_BYPASS",
+        "PITON_SECRET_PRINT_ALLOW",
+        "SANDBOX_DISABLED_IN_SETTINGS",
+        "MCP_UNPINNED_PACKAGE",
+    }.issubset(cfg_rules)
+
+    nuclei_tpl = REPO_ROOT / "infra" / "security" / "nuclei-gse-nextjs-self-audit.yaml"
+    assert nuclei_tpl.is_file()
+    _assert_pure_ascii(nuclei_tpl.read_text(encoding="utf-8"), "nuclei-gse-nextjs-self-audit.yaml")
+
+    founder_list = REPO_ROOT / "docs" / "ops" / "FOUNDER_ONLY_ACTION_LIST.md"
+    _assert_pure_ascii(founder_list.read_text(encoding="utf-8"), "FOUNDER_ONLY_ACTION_LIST.md")

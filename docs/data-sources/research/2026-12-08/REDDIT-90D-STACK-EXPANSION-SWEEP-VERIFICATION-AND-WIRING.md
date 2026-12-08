@@ -19,8 +19,8 @@
   - `r/netsec`: `579,010` subscribers | `852` captured | `6` `[deleted]`-author | slices `14=14`, `24=24`
   - `r/OSINT`: `256,793` subscribers | `763` captured | `7` `[deleted]`-author | slices `14=14`, `18=18`
   - `r/reverseengineering`: `186,917` subscribers | `685` captured | `5` `[deleted]`-author | slices `10=10`, `19=19`
-  - `r/googlecloud`: `101,384` subscribers | `649` captured | `2` `[deleted]`-author
-  - Remaining 10th Part A subreddit row: `308` captured posts (`59,766 - 59,458`; row details omitted after context compaction and recorded transparently without speculation).
+  - `r/googlecloud`: `101,384` subscribers | `649` captured | `2` `[deleted]`-author | slices `13=13`, `12=12`
+  - `r/PostgreSQL`: `90,776` subscribers | `308` captured | `3` `[deleted]`-author | slices `1=1`, `5=5` (sums cleanly: `59,458 + 308 = 59,766`)
 
 ---
 
@@ -57,4 +57,14 @@
   2. `GAP-02`: Lack of continuous CycloneDX-style AI-BOM pinning on `.mcp.json` / `.claude/settings.json` / `CORE_17` skills -> Closed via `agent-supply-chain-and-mcp-audit.mjs` + `run-all.mjs` CI gate.
   3. `GAP-03`: 10-hour GCP budget-alert notification lag and client-exposed `NEXT_PUBLIC_`/`VITE_` AI key risk -> Closed in code & SQL/shell guardrails; live `gcloud --apply` requires operator project auth.
   4. `GAP-04`: Legacy pre-`2026-12-08` Windows `file://` links inside older archive files -> Separated diagnostically into `legacy_windows_links` while strictly failing `active_recent_broken_links` from `2026-12-08` forward.
-  5. `GAP-05`: Individual post IDs for `inv_03..inv_19` and 10th Part A subreddit row beyond truncated prompt context -> Marked explicitly as compacted residual provenance (`0.0` weight, learn-only) without fabricating IDs.
+  5. `GAP-05`: Individual post IDs for `inv_03..inv_19` beyond compacted context -> Marked explicitly as compacted residual provenance (`0.0` weight, learn-only) without fabricating IDs (`r/PostgreSQL` Part A row restored verbatim from sweep capture).
+
+---
+
+## 5. Live Workstation, GCP & Nuclei Verification Addendum (2026-12-08)
+
+- **Host Config Remediation (`D3`, `D1`, VERIFIED)**: Repo `.claude/settings.json`, `.mcp.json`, and `.zed/settings.json` passed with `0` HIGH/CRITICAL findings. Audited host workstation files and remediated `8` HIGH/CRITICAL rules in user global `~/.claude/settings.local.json` (`printenv DATABASE_URL`, `printenv DIRECT_URL`, `Bash(node *)`, `PowerShell(git *)`, one-off `curl` allows) plus pinned `3` Hermes MCP entries in `~/.hermes/config.yaml` (`chrome-devtools-mcp@1.15.0`, `@playwright/mcp@0.0.86`, `arxiv-mcp-server==0.8.2`). Post-fix workstation+repo audit across all `8` files returned `0` HIGH/CRITICAL findings.
+- **Live GCP Key & Billing Audit (`galaxysportsedge` / `401722503155`, `D10`, VERIFIED)**: `gcloud services api-keys list` flagged `6` CRITICAL/HIGH issues across `4` active keys (`API key 4` `b06d698f-...` exposing `92` APIs incl. `secretmanager`, `iam`, `cloudaicompanion`, `compute`, `container`, `gmail`, `drive` with zero IP/referrer lock; `Gemini API Key`, `API key 2`, and duplicate `API key 1` all lacking IP/referrer restrictions) plus `117` enabled APIs (`container.googleapis.com` active while `gke_clusters=0`). Queued non-automatable key/billing actions cleanly in `docs/ops/FOUNDER_ONLY_ACTION_LIST.md`.
+- **Live Owned-Target Nuclei Self-Audit (`https://www.galaxysportsedge.com`, `D7`, VERIFIED)**: Executed WSL `nuclei v3.11.1` (`nuclei-templates v10.5.3`) across `infra/security/nuclei-gse-self-audit.yaml` (`2` info matches), `10` curated Next.js/Vercel/security-header templates (`4.14s`, `0` Next.js RSC/middleware/cache/env exposures; only `3` expected `info` COEP/CORP/cross-domain notices compatible with Google/Stripe popups), and new `infra/security/nuclei-gse-nextjs-self-audit.yaml` (`856ms`, `5/5` safe checks passing on `/api/health` no-store and non-200 secret/ops probes).
+- **Container & Dynamic Tooling Bounds (`D4`, `D8`)**: Docker Desktop Linux pipe (`dockerDesktopLinuxEngine`) was inactive on the Windows host during this run, so `honeyrun` dynamic execution and Frida host attachment (`Super Trouper`) remain deferred inside containment bounds.
+- **Portable CI Path Fix (`D9`)**: Fixed `_resolve_file_link` in `intelligence/ops/reddit_90d_agent_security_billing_and_kompyla_engine.py` to skip Windows SMB UNC paths (`//`/`\\`) and map remote checkout `/Beexly/Sports/` link prefixes against active `REPO_ROOT`, resolving GitHub Actions CI run `48051860086` (`test_d9_kompyla_research_corpus_real_and_sandbox`) cleanly across Linux CI and Windows.

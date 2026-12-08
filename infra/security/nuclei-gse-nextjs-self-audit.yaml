@@ -1,0 +1,39 @@
+id: gse-nextjs-exposure-and-health-self-audit
+
+info:
+  name: GSE Authorized Self-Audit - Next.js Non-Exposure and Health No-Store
+  author: gse-ops
+  severity: info
+  description: >-
+    Verifies authorized Galaxy Sports Edge origins enforce Cache-Control: no-store
+    on /api/health and block unauthenticated 200 responses on internal env/ops paths.
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/api/health"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: header
+        words:
+          - "no-store"
+        case-insensitive: true
+
+  - method: GET
+    path:
+      - "{{BaseURL}}/.env"
+      - "{{BaseURL}}/.git/config"
+      - "{{BaseURL}}/next.config.mjs"
+      - "{{BaseURL}}/api/ops/founder-command-brief"
+
+    matchers:
+      - type: status
+        status:
+          - 401
+          - 403
+          - 404

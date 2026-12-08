@@ -48,6 +48,17 @@ if [ "$MODE" = "apply" ]; then
   gcloud services api-keys list --project="$PROJECT_ID" --format="table(uid,displayName,restrictions.apiTargets,restrictions.browserKeyRestrictions,restrictions.serverKeyRestrictions)"
 else
   echo "[DRY-RUN] gcloud services api-keys list --project=${PROJECT_ID} --format='table(uid,displayName,restrictions.apiTargets)'"
+  # Live audit 2026-12-08 findings (galaxysportsedge / 401722503155):
+  #   - b06d698f-f252-493b-a74e-f63cffe7a32e ("API key 4"): 92 APIs enabled, zero IP/referrer lock.
+  #   - baf0ed1e-a8b3-44c4-b125-418acf010532 ("API key 1"): duplicate legacy aiplatform key.
+  #   - 76e6e2c4-5820-4d7c-8350-cb4ca41cf4db ("Gemini API Key") & a285810e-... ("API key 2"): missing IP/referrer lock.
+  echo "[DRY-RUN] gcloud services api-keys update 'b06d698f-f252-493b-a74e-f63cffe7a32e' --location='global' --project='${PROJECT_ID}' --api-target='service=youtube.googleapis.com' --quiet"
+  echo "[DRY-RUN] gcloud services api-keys delete 'baf0ed1e-a8b3-44c4-b125-418acf010532' --location='global' --project='${PROJECT_ID}' --quiet"
+  if [ -n "${SERVER_ALLOWLIST_IPS:-}" ]; then
+    echo "[DRY-RUN] gcloud services api-keys update '76e6e2c4-5820-4d7c-8350-cb4ca41cf4db' --location='global' --project='${PROJECT_ID}' --allowed-ips='${SERVER_ALLOWLIST_IPS}' --quiet"
+    echo "[DRY-RUN] gcloud services api-keys update 'a285810e-e87a-46d2-96f7-ff3635b807d4' --location='global' --project='${PROJECT_ID}' --allowed-ips='${SERVER_ALLOWLIST_IPS}' --quiet"
+  fi
+  echo "[DRY-RUN] gcloud services disable 'container.googleapis.com' --project='${PROJECT_ID}' --quiet  # gke_clusters=0"
 fi
 
 echo "[STEP 2] Ensuring Pub/Sub killswitch alert topic ${KILLSWITCH_TOPIC}..."

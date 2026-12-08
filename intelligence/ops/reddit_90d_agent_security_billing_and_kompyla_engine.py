@@ -22,6 +22,7 @@ import base64
 import datetime as dt
 import hashlib
 import ipaddress
+import json
 import re
 import socket
 import urllib.parse
@@ -145,6 +146,46 @@ _FILE_LINK_RE = re.compile(r"file://([^)\s\"'<>`]+)")
 _DATED_DIR_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _WINDOWS_PATH_RE = re.compile(r"^[A-Za-z]:[\\/]")
 _B64_TOKEN_RE = re.compile(r"[A-Za-z0-9+/=]{16,}")
+_BLANKET_HOST_ALLOW_ENTRIES = frozenset(
+    {
+        "Bash",
+        "Bash(*)",
+        "Bash(*:*)",
+        "Bash(node *)",
+        "Bash(python *)",
+        "Bash(python3 *)",
+        "Bash(sh *)",
+        "Bash(bash *)",
+        "PowerShell(*)",
+        "PowerShell(git *)",
+    }
+)
+_NETWORK_BYPASS_PREFIXES = (
+    "Bash(curl",
+    "Bash(wget",
+    "Bash(nc ",
+    "Bash(ncat ",
+    "Bash(Invoke-WebRequest",
+    "PowerShell(Invoke-WebRequest",
+    "PowerShell(curl",
+)
+_SENSITIVE_GCP_API_TARGETS = frozenset(
+    {
+        "aiplatform.googleapis.com",
+        "cloudaicompanion.googleapis.com",
+        "geminicloudassist.googleapis.com",
+        "generativelanguage.googleapis.com",
+        "iam.googleapis.com",
+        "iamcredentials.googleapis.com",
+        "secretmanager.googleapis.com",
+        "compute.googleapis.com",
+        "container.googleapis.com",
+        "run.googleapis.com",
+        "bigquery.googleapis.com",
+        "gmail.googleapis.com",
+        "drive.googleapis.com",
+    }
+)
 
 
 def _extract_host_only(host_header: str) -> str:
@@ -549,6 +590,284 @@ def evaluate_gcp_hourly_billing_and_vertex_refund_anomalies(
     }
 
 
+def audit_gcp_api_keys_security(
+    api_keys: Sequence[Mapping[str, Any]],
+    *,
+    max_allowed_api_targets: int = 8,
+    allowed_sensitive_services: Sequence[str] = (
+        "generativelanguage.googleapis.com",
+        "aiplatform.googleapis.com",
+    ),
+) -> Dict[str, Any]:
+    """Audit `gcloud services api-keys list` metadata for D10 over-broad targets and missing IP/referrer locks."""
+    findings: List[Dict[str, Any]] = []
+    target_service_counts: Dict[str, int] = {}
+    allowed_sensitive = set(allowed_sensitive_services)
+
+    for item in api_keys:
+        display = str(item.get("displayName") or item.get("name") or "<unnamed-key>")
+        restrictions = item.get("restrictions") or {}
+        if not isinstance(restrictions, Mapping) or not restrictions:
+            findings.append(
+                {
+                    "severity": "CRITICAL",
+                    "rule_id": "GCP_API_KEY_UNRESTRICTED",
+                    "key": display,
+                    "detail": "API key has zero API or application restrictions.",
+                }
+            )
+            continue
+
+        api_targets = [
+            str(t.get("service"))
+            for t in (restrictions.get("apiTargets") or [])
+            if isinstance(t, Mapping) and t.get("service")
+        ]
+        if not api_targets:
+            findings.append(
+                {
+                    "severity": "CRITICAL",
+                    "rule_id": "GCP_API_KEY_NO_API_TARGETS",
+                    "key": display,
+                    "detail": "API key omits restrictions.apiTargets.",
+                }
+            )
+        if len(api_targets) > max_allowed_api_targets:
+            findings.append(
+                {
+                    "severity": "CRITICAL",
+                    "rule_id": "GCP_API_KEY_OVERBROAD_API_TARGETS",
+                    "key": display,
+                    "detail": f"Key allows {len(api_targets)} APIs (limit {max_allowed_api_targets}).",
+                }
+            )
+
+        unapproved_sensitive = [
+            svc for svc in api_targets if svc in _SENSITIVE_GCP_API_TARGETS and svc not in allowed_sensitive
+        ]
+        if unapproved_sensitive:
+            findings.append(
+                {
+                    "severity": "HIGH",
+                    "rule_id": "GCP_API_KEY_HIGH_SPEND_OR_IAM_TARGET",
+                    "key": display,
+                    "detail": f"Key exposes sensitive/high-spend targets: {', '.join(unapproved_sensitive[:8])}",
+                }
+            )
+
+        has_client_or_ip_scope = any(
+            bool(restrictions.get(k))
+            for k in (
+                "serverKeyRestrictions",
+                "browserKeyRestrictions",
+                "androidKeyRestrictions",
+                "iosKeyRestrictions",
+            )
+        )
+        if not has_client_or_ip_scope:
+            findings.append(
+                {
+                    "severity": "HIGH",
+                    "rule_id": "GCP_API_KEY_MISSING_IP_OR_REFERRER_RESTRICTION",
+                    "key": display,
+                    "detail": "Missing serverKeyRestrictions (IP) or browserKeyRestrictions (referrer).",
+                }
+            )
+
+        for svc in api_targets:
+            target_service_counts[svc] = target_service_counts.get(svc, 0) + 1
+
+    duplicate_ai = {
+        svc: cnt
+        for svc, cnt in target_service_counts.items()
+        if svc in ("aiplatform.googleapis.com", "generativelanguage.googleapis.com") and cnt > 1
+    }
+    if duplicate_ai:
+        findings.append(
+            {
+                "severity": "MEDIUM",
+                "rule_id": "GCP_API_KEY_DUPLICATE_GENAI_KEYS",
+                "key": ",".join(sorted(duplicate_ai)),
+                "detail": f"Multiple API keys share GenAI targets: {duplicate_ai}.",
+            }
+        )
+
+    crit_or_high = [f for f in findings if f["severity"] in ("CRITICAL", "HIGH")]
+    return {
+        "keys_audited": len(api_keys),
+        "findings": findings,
+        "critical_or_high_count": len(crit_or_high),
+        "passed": len(crit_or_high) == 0,
+    }
+
+
+def _load_config_dict(config_path: Path) -> Dict[str, Any]:
+    raw = config_path.read_text(encoding="utf-8", errors="ignore")
+    if config_path.suffix.lower() in (".yaml", ".yml"):
+        try:
+            import yaml  # type: ignore[import-untyped]
+
+            loaded = yaml.safe_load(raw) or {}
+            return loaded if isinstance(loaded, dict) else {}
+        except ImportError:
+            return {}
+    loaded = json.loads(raw or "{}")
+    return loaded if isinstance(loaded, dict) else {}
+
+
+def audit_agent_config_permissions_and_mcp_pins(
+    config_path: Path,
+    *,
+    repo_root: Optional[Path] = None,
+    tracked_rel_paths: Optional[Sequence[str]] = None,
+) -> Dict[str, Any]:
+    """Audit JSON/YAML coding-agent configs for Piton 4-class bypasses, secret-print allows, and uvx/npx pins."""
+    findings: List[Dict[str, Any]] = []
+    rel_label = str(config_path)
+    if repo_root is not None:
+        try:
+            rel_label = config_path.resolve().relative_to(repo_root.resolve()).as_posix()
+        except ValueError:
+            rel_label = str(config_path)
+
+    if tracked_rel_paths is not None and config_path.name == "settings.local.json":
+        if rel_label in set(tracked_rel_paths):
+            findings.append(
+                {
+                    "severity": "HIGH",
+                    "rule_id": "PITON_TRACKED_SETTINGS_LOCAL",
+                    "file": rel_label,
+                    "detail": "Personal settings.local.json is tracked in git.",
+                }
+            )
+
+    if not config_path.is_file():
+        return {"file": rel_label, "exists": False, "findings": findings, "passed": len(findings) == 0}
+
+    try:
+        data = _load_config_dict(config_path)
+    except ValueError as exc:
+        findings.append(
+            {
+                "severity": "HIGH",
+                "rule_id": "AGENT_CONFIG_PARSE_ERROR",
+                "file": rel_label,
+                "detail": f"Failed to parse config: {type(exc).__name__}",
+            }
+        )
+        return {"file": rel_label, "exists": True, "findings": findings, "passed": False}
+
+    if data.get("enableAllProjectMcpServers") is True:
+        findings.append(
+            {
+                "severity": "HIGH",
+                "rule_id": "PITON_ENABLE_ALL_PROJECT_MCP_SERVERS",
+                "file": rel_label,
+                "detail": "enableAllProjectMcpServers=true bypasses explicit MCP allowlists.",
+            }
+        )
+
+    perms = data.get("permissions") or {}
+    if isinstance(perms, Mapping):
+        if str(perms.get("defaultMode") or "") == "bypassPermissions":
+            findings.append(
+                {
+                    "severity": "CRITICAL",
+                    "rule_id": "PITON_BLANKET_SHELL_OR_BYPASS",
+                    "file": rel_label,
+                    "detail": "defaultMode='bypassPermissions' nullifies scoped deny/ask rules.",
+                }
+            )
+        for entry in perms.get("allow") or ():
+            rule = str(entry).strip()
+            if rule in _BLANKET_HOST_ALLOW_ENTRIES:
+                findings.append(
+                    {
+                        "severity": "HIGH",
+                        "rule_id": "PITON_BLANKET_SHELL_OR_BYPASS",
+                        "file": rel_label,
+                        "detail": f"Overly broad allow rule '{rule}' weakens scoped deny/ask guardrails.",
+                    }
+                )
+            if any(rule.startswith(pref) for pref in _NETWORK_BYPASS_PREFIXES):
+                findings.append(
+                    {
+                        "severity": "HIGH",
+                        "rule_id": "PITON_NETWORK_TOOL_BYPASS_ALLOW",
+                        "file": rel_label,
+                        "detail": f"Network allow rule '{rule}' bypasses domain allowlists.",
+                    }
+                )
+            if "printenv" in rule.lower() and any(
+                tok in rule.upper() for tok in ("DATABASE_URL", "DIRECT_URL", "SECRET", "TOKEN", "_KEY")
+            ):
+                findings.append(
+                    {
+                        "severity": "CRITICAL",
+                        "rule_id": "PITON_SECRET_PRINT_ALLOW",
+                        "file": rel_label,
+                        "detail": f"Allow rule permits printing sensitive env var via '{rule}'.",
+                    }
+                )
+
+    sandbox_cfg = data.get("sandbox")
+    if isinstance(sandbox_cfg, Mapping) and sandbox_cfg.get("enabled") is False:
+        findings.append(
+            {
+                "severity": "MEDIUM",
+                "rule_id": "SANDBOX_DISABLED_IN_SETTINGS",
+                "file": rel_label,
+                "detail": "sandbox.enabled=false disables OS sandbox isolation.",
+            }
+        )
+
+    for section in ("mcpServers", "mcp_servers", "context_servers"):
+        servers = data.get(section)
+        if not isinstance(servers, Mapping):
+            continue
+        for srv_name, srv_cfg in servers.items():
+            if not isinstance(srv_cfg, Mapping):
+                continue
+            cmd = srv_cfg.get("command")
+            if isinstance(cmd, Mapping):
+                cmd_str = str(cmd.get("path") or "")
+                args = [str(a) for a in (cmd.get("args") or ())]
+            else:
+                cmd_str = str(cmd or "")
+                args = [str(a) for a in (srv_cfg.get("args") or ())]
+            if cmd_str == "npx":
+                for pkg in (a for a in args if not a.startswith("-")):
+                    if pkg.endswith("@latest") or (not re.search(r"@\d+\.\d+\.\d+", pkg) and not pkg.startswith("./")):
+                        findings.append(
+                            {
+                                "severity": "MEDIUM",
+                                "rule_id": "MCP_UNPINNED_PACKAGE",
+                                "file": f"{rel_label}::{section}.{srv_name}",
+                                "detail": f"npx MCP '{pkg}' is unpinned.",
+                            }
+                        )
+            elif cmd_str == "uvx":
+                for pkg in (a for a in args if not a.startswith("-")):
+                    if "==" not in pkg:
+                        findings.append(
+                            {
+                                "severity": "MEDIUM",
+                                "rule_id": "MCP_UNPINNED_PACKAGE",
+                                "file": f"{rel_label}::{section}.{srv_name}",
+                                "detail": f"uvx MCP '{pkg}' lacks exact ==version pin.",
+                            }
+                        )
+
+    high_crit = [f for f in findings if f["severity"] in ("HIGH", "CRITICAL")]
+    return {
+        "file": rel_label,
+        "exists": True,
+        "findings": findings,
+        "high_or_critical_count": len(high_crit),
+        "passed": len(high_crit) == 0,
+    }
+
+
 def _extract_doc_date(md_path: Path) -> Optional[str]:
     for part in md_path.parts:
         if _DATED_DIR_RE.match(part):
@@ -560,6 +879,17 @@ def _resolve_file_link(raw_link: str, repo_root: Path) -> bool:
     clean = raw_link.split("#", 1)[0].strip()
     if not clean:
         return True
+    # Avoid Windows SMB network stalls on UNC prefixes (//host/share or \\host\share).
+    if clean.startswith("//") or clean.startswith("\\\\"):
+        return False
+    # Resolve remote-agent or CI checkout prefixes (e.g. /home/antigravity/Beexly/Sports/<rel>)
+    # strictly against the active repository checkout so links remain portable across hosts.
+    for marker in ("/Beexly/Sports/", "/work/Sports/Sports/"):
+        if marker in clean:
+            mapped_rel = clean.split(marker, 1)[1].lstrip("/")
+            if mapped_rel and (repo_root / mapped_rel).exists():
+                return True
+            return False
     candidate = Path(clean)
     if candidate.exists():
         return True
