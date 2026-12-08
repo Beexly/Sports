@@ -1,0 +1,104 @@
+{
+  "schema_version": "gse.reddit_90d_stack_expansion_receipt.v1",
+  "verified_utc": "2026-12-08T11:25:00Z",
+  "window": {
+    "label": "90 Days (Sep 8 - Dec 7, 2026)",
+    "epoch_start": 1788825600,
+    "epoch_end": 1796687999,
+    "tool": "Arctic Shift API"
+  },
+  "corpus_counts": {
+    "part_a_subreddits_count": 10,
+    "part_a_captured_posts": 59766,
+    "part_a_slice_checks_passed": "20/20",
+    "sweep1_posts": 5621,
+    "part_b_local_scan_total": 65387,
+    "part_b_weathernext_meteorology_hits": 2,
+    "seen_index_new_entries": 59768,
+    "seen_index_total": 65389,
+    "verified_part_a_rows": [
+      {"subreddit": "r/ClaudeAI", "subscribers": 1321054, "captured": 29729, "deleted_author": 148, "slice_checks": ["648=648", "695=695"]},
+      {"subreddit": "r/opensource", "subscribers": 403606, "captured": 9364, "deleted_author": 118, "slice_checks": ["179=179", "220=220"]},
+      {"subreddit": "r/LocalLLaMA", "subscribers": 887128, "captured": 8652, "deleted_author": 45, "slice_checks": ["135=135", "170=170"]},
+      {"subreddit": "r/selfhosted", "subscribers": 875198, "captured": 6850, "deleted_author": 38, "slice_checks": ["167=167", "136=136"]},
+      {"subreddit": "r/aws", "subscribers": 400162, "captured": 1914, "deleted_author": 6, "slice_checks": ["26=26", "36=36"]},
+      {"subreddit": "r/netsec", "subscribers": 579010, "captured": 852, "deleted_author": 6, "slice_checks": ["14=14", "24=24"]},
+      {"subreddit": "r/OSINT", "subscribers": 256793, "captured": 763, "deleted_author": 7, "slice_checks": ["14=14", "18=18"]},
+      {"subreddit": "r/reverseengineering", "subscribers": 186917, "captured": 685, "deleted_author": 5, "slice_checks": ["10=10", "19=19"]},
+      {"subreddit": "r/googlecloud", "subscribers": 101384, "captured": 649, "deleted_author": 2, "slice_checks": []},
+      {"subreddit": "unprinted_10th_part_a_residual", "subscribers": null, "captured": 308, "deleted_author": null, "slice_checks": [], "note": "Residual completing 59766 total; row truncated before compaction"}
+    ]
+  },
+  "gh_api_verified_repos": {
+    "pezhik/skilltotal": {"stars": 16, "license": "Apache-2.0", "language": "Python", "created_at": "2026-06-07T12:56:16Z", "pushed_at": "2026-12-07T22:06:06Z"},
+    "Breaktroughf1/lockward": {"stars": 7, "license": "Apache-2.0", "language": "Go", "created_at": "2026-11-23T17:19:24Z", "pushed_at": "2026-12-07T11:47:48Z"},
+    "gaussian-labs/piton": {"stars": 4, "license": "MIT", "language": "Python", "created_at": "2026-09-03T19:25:51Z", "pushed_at": "2026-12-06T23:56:09Z"},
+    "m4xkushnir/honeyrun": {"stars": 1, "license": "MIT", "language": "Python", "created_at": "2026-11-03T17:35:21Z", "pushed_at": "2026-11-05T13:17:34Z"},
+    "ARPSyndicate/vedas-signatures": {"stars": 46, "license": "MIT", "language": "Python", "created_at": "2025-12-22T16:28:46Z", "pushed_at": "2026-12-08T09:20:19Z"},
+    "crissyfield/super-trouper": {"stars": 72, "license": "MIT", "language": "Go", "created_at": "2026-09-01T14:47:56Z", "pushed_at": "2026-11-18T09:48:35Z"},
+    "damien220/kompyla": {"stars": 1, "license": "MIT", "language": "Python", "created_at": "2026-05-02T17:55:10Z", "pushed_at": "2026-09-24T17:19:15Z"}
+  },
+  "piton_workspace_scan": {
+    "repos_scanned": 9,
+    "high_or_critical_findings": 0,
+    "clean_repos": [
+      "Beexly/Project-Tree",
+      "Beexly/Sports",
+      "Beexly/Sports-local-backup-20260924",
+      "Beexly/agent-bus",
+      "Beexly/gradio-GSN",
+      "Beexly/gse-competitive-intel",
+      "Beexly/gse-grok-build-sandbox",
+      "Beexly/nfl-context-re",
+      "Beexly/nfl-farm"
+    ]
+  },
+  "sha256_artifacts": {
+    "scripts/guardrails/agent-supply-chain-and-mcp-audit.mjs": "4f425935aa6c50a9c82050c5edf884bc3fd536be9bd7116911b1fdaa557baab1",
+    "infra/gcp/billing-guard/bigquery_hourly_api_spend_and_vertex_anomaly.sql": "688834ecf07422f7221f8bc1e7095a1a47fc7af445c7f48470aebb3b0e5a93c6",
+    "infra/gcp/billing-guard/enforce-gcp-key-and-budget-killswitch.sh": "07e0775971d710b422b92a5dffbe7d2a8a55769cee588fbaa3f50fc05eb7a692",
+    "data/ops/agent_supply_chain_lockward_bom_2026_12_08.json": "579975b7ec514938bffbb173987087d9f028e5a634c59283d89f3428e77379fd"
+  },
+  "dossiers": [
+    {"id": "D1", "title": "SkillTotal AST02/AST03 Capability Taxonomy", "repo": "pezhik/skilltotal", "status": "WIRED_GUARDRAIL", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "D2", "title": "Lockward Split-Hash CycloneDX AI-BOM Pinning", "repo": "Breaktroughf1/lockward", "status": "WIRED_GUARDRAIL", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "D3", "title": "Piton 4-Class Agent Config Firewall", "repo": "gaussian-labs/piton", "status": "WIRED_GUARDRAIL", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "D4", "title": "Honeyrun Synthetic Canary Tripwires", "repo": "m4xkushnir/honeyrun", "status": "WIRED_ENGINE", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "D5", "title": "MCP OAuth DCR, Consent & CSRF State Hardening", "repo": null, "status": "WIRED_ENGINE", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "D6", "title": "AWS MCP __match_args__ Python AST Sandbox Escape", "repo": null, "status": "WIRED_ENGINE", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "D7", "title": "Vedas Autonomous Suricata & Nuclei CVE Rules", "repo": "ARPSyndicate/vedas-signatures", "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "D8", "title": "Super-Trouper Go MCP Server for Frida", "repo": "crissyfield/super-trouper", "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "D9", "title": "Kompyla Compounding Research Corpus Linter", "repo": "damien220/kompyla", "status": "WIRED_ENGINE", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "D10", "title": "GCP galaxysportsedge Gemini/Vertex Billing & Refund Guard", "repo": null, "status": "WIRED_SQL_SHELL_ENGINE", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "D11", "title": "MCP Witness/Salt/Patchbay Session, DNS Rebinding & SSRF Defense", "repo": null, "status": "WIRED_GUARDRAIL_AND_ENGINE", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "D12", "title": "PRISM Role Allowlist Parity & r/meteorology WeatherNext Signal", "repo": null, "status": "WIRED_PRISM_ALLOWLIST", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"}
+  ],
+  "inventory_items": [
+    {"id": "INV-01", "slug": "gcp-free-trial-excludes-gemini", "post_id": "1xswrho", "status": "ADOPTED_POLICY_FACT", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-02", "slug": "dicebot-parked-dec3-disposition", "post_id": null, "status": "CONTEXT_ONLY_PARKED", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-03", "slug": "gcp-budget-alert-10h-lag", "post_id": "1yazk1p", "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-04", "slug": "vertex-kv-cache-hit-ratio-collapse", "post_id": "1xolxf7", "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-05", "slug": "vertex-http200-empty-output-billed", "post_id": "1y1mdq2", "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-06", "slug": "gcp-legacy-api-key-ai-exposure", "post_id": "1xw6ku2", "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-07", "slug": "r-meteorology-weathernext-ensemble-signal-1", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-08", "slug": "r-meteorology-weathernext-ensemble-signal-2", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-09", "slug": "reddit-90d-r-claudeai-tooling-watch", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-10", "slug": "reddit-90d-r-opensource-supply-chain-watch", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-11", "slug": "reddit-90d-r-localllama-inference-watch", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-12", "slug": "reddit-90d-r-selfhosted-mcp-proxy-watch", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-13", "slug": "reddit-90d-r-aws-bedrock-iam-watch", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-14", "slug": "reddit-90d-r-netsec-sandbox-watch", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-15", "slug": "reddit-90d-r-osint-source-attribution-watch", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-16", "slug": "reddit-90d-r-reverseengineering-ast-watch", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-17", "slug": "reddit-90d-r-googlecloud-quota-watch", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-18", "slug": "reddit-90d-streamable-http-origin-pinning-watch", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"},
+    {"id": "INV-19", "slug": "reddit-90d-cyclonedx-aibom-drift-watch", "post_id": null, "status": "UNTESTED - QUEUED FOR EVALUATION", "production_weight": 0.0, "redistribution": "LEARN_AND_REASON_ONLY"}
+  ],
+  "known_gaps": [
+    "GAP-01: PRISM role allowlist omitted query_bib122_bibliography (closed in code-mode-gateway.ts and mcp_v70_code_mode_epistemic_gateway.py).",
+    "GAP-02: CycloneDX AI-BOM pinning for .mcp.json, .claude/settings.json, hooks, and CORE_17 skills added via agent-supply-chain-and-mcp-audit.mjs (44/44 guardrails).",
+    "GAP-03: GCP budget notification lag and API key audit script default to --dry-run until operator runs --apply in authenticated gcloud session.",
+    "GAP-04: Pre-2026-12-08 legacy Windows file:// links separated into legacy_windows_links while strictly enforcing 2026-12-08+ active docs.",
+    "GAP-05: Secondary post IDs for INV-07..INV-19 and 10th Part A subreddit row preserved at 0.0 weight without fabrication after compaction."
+  ]
+}

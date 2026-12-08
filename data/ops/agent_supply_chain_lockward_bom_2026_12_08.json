@@ -1,0 +1,68 @@
+{
+  "bomFormat": "CycloneDX-AI-BOM-GSE-Lockward",
+  "specVersion": "1.6",
+  "schema": "gse.lockward.agent_supply_chain_bom.v1",
+  "generatedDateUtc": "2026-12-08",
+  "pins": {
+    "mcpJsonSha256": "f763bb2ccdd7bf29e5f2d499eb3d2f02e396b30290f63d2f647a1e98e9fd8bbe",
+    "mcpServersSplitSha256": {
+      "cloudflare": "372bbfae9cfb2225449d10f9303d9ee4b722e74aa7d9469255f942f8dbcfb8a5",
+      "context7": "5a8d11ebb31b04408cf61c65cc2af4a6af54ef706671ae4292a87c223a2bd904",
+      "github": "7b760b8dd3e9eae1fd28fb452aa9b1adb326ce4a55ed4e192d3beb31d56528bd",
+      "gse-intelligence-mcp": "3067c06fdfc04d432b95ab7b13840983602765983b029b90f713d5fe60aa1c84",
+      "neon": "c25d311a24b217e3e38e0062cf9d54500be3127d2716d4ca40c33888e7763c85",
+      "openalex": "67d193ff6f76bd37b258b6037b8d8c87dd47aaa29f46db8cb2423a4f87f92825",
+      "playwright": "16f33b86a5c94ec15d716fbcb59ca2019ff927c64e43c5632ae6f26819fcca07",
+      "posthog": "c064eeec6edbe7390b7dfa5ae2ddea34b1a23983622bafa2c6d76aaf82313ffc",
+      "sentry": "91cd8b67e8abdf3ef0e0226e257428793580e3b638b99347c7d3cbb721029f96",
+      "vercel": "423b019b8ce86b7970617d075eb7000ce1e864b5930cb882f774f18fbe4e40ef"
+    },
+    "claudeSettingsSha256": "3f4c76f5d6869283290c9ccbda727d7ccb8e69f9e75b7b63dd8721a93fc93d3f",
+    "claudeSettingsSplitSha256": {
+      "permissions": "85acf6509d51db4756671d9cae688fcb4acc8402dcdf42c88df1b02052244753",
+      "sandbox": "6038bfe8548cd3a7cf0b1b943744b2f7b7cfdfb4d2cb4fdb96b51189f79ada0e",
+      "hooks": "cd5147352ab514718ec0d1b8158231e4dc896cb0d1c57bc8213d3fe61f8c1f46"
+    },
+    "claudeHooksSha256": {
+      ".claude/hooks/block-dangerous-git.sh": "e31901958e0566a41b93bed5cefe9259db99342f9ce57083f9cf4322785c383e"
+    },
+    "core17SkillsSha256": {
+      "autonomy-kernel": "d86f842cc47fe8959ac73225dc2cea2098fcb435f7abdb4a200472e00630bde0",
+      "calibration-pipeline": "285e01cf4f4f0d0475fe9a17d198d63c17f288cf08ea4ba0d4f7c6601afb428f",
+      "checkout-attempt": "02b248aef6d76ac430f8b6c15a31a9e68a7d5aff9174ce584e61248d18c661f1",
+      "claude-delegate": "b140a6592e780400b97dd6cf71c4bae78d035495de696aaca5ccb842b291bfb6",
+      "clearance": "d8eac40389dca0ee5be6d3d9f44be1fbf018c759a16f88c0a67f9feacb85e3e9",
+      "clearance-registry": "a3678b6649c715bfcb3d3fb2ed94855219e3722df3c69f2169770c8ca2bb71b0",
+      "coding-agent": "23ac77b0de06c983d45457bb24b1030791177b8e683ecfda10e20ba8452c74d2",
+      "deploy-readiness": "e6b54365d6a9ee2de2e2d4f76aef155859fefb24dc31bb08dfab954834d3cb2e",
+      "dspy-gepa": "58716d1a8f2b9187411f28cc1bc456a199e2b250ff875efe59b9bb7e06d1cac2",
+      "grok-delegate": "017d888b83762464f69aa1444ebc10d0bba17a13be988f893163f2483bb8e49d",
+      "gse-connected-game-workflow": "49d4fb674be73f520870d7a455d93b2f8a3e7132d691779c54b96bc757f07a11",
+      "inference-routing": "653bb115875e03231d2c79d4977e3037c69fcff68d106c3e43e4a3b2640898da",
+      "max-leverage": "43e7829bd0c84a0f1ec0158add5b55caf8d3c031e2b3f38ec25591c93ce129f8",
+      "model-promotion-gate": "c8dbe2dc3794063cdd60a3d793fd287e51cc0a597a85ba0f7832c20b840b0f26",
+      "polymarket-hold": "3f386c9e6d8a5d7b387ab51b5199f5ff4170628f8f7050fa145dbead94b0835c",
+      "settlement-free-path": "b57c58fb91d580118e810441bd3ff98602a61ad062548f2e8ee4f36f2238cfee",
+      "stripe-webhook": "6745fffaf83d8c01cd05c9c3bb94872b19b30a6c3f1f69d02387293480c41953"
+    }
+  },
+  "skillTotalSummary": {
+    "total_components": 49,
+    "counts": {
+      "network_reach": 12,
+      "shell_exec": 19,
+      "filesystem_access": 6,
+      "install_time_exec_ast02": 0,
+      "over_privileged_ast03": 1,
+      "scoped_ephemeral_identity": 18
+    },
+    "percentages": {
+      "network_reach": 24.49,
+      "shell_exec": 38.78,
+      "filesystem_access": 12.24,
+      "install_time_exec_ast02": 0,
+      "over_privileged_ast03": 2.04,
+      "scoped_ephemeral_identity": 36.73
+    }
+  }
+}

@@ -168,4 +168,13 @@ is still billing cash — auto has nothing to route to.
 - **AWS Bedrock Deprecation Guard (`anthropic.claude-sonnet-4-5-20250929-v1:0`):** Legacy state active (quota increases frozen; Extended Access `2027-01-08`; EOL `2027-04-08`) on Account `034220092205` (`us-east-1`). `DEPRECATED_BEDROCK_MODEL_REPLACEMENTS` in `apps/web/lib/claude-api/providers/bedrock.ts` automatically upgrades any legacy Sonnet 4.5 map entry to verified `us.anthropic.claude-sonnet-4-6` (`6,000,000 TPM / 50 RPM`) or `global.anthropic.claude-sonnet-4-6`.
 - **Snowflake Inbound Sales (`krysta.schwab@snowflake.com`):** **DECLINED** under Standing Core Doctrine #5 (Uncompressed Zero-Waste Cost Doctrine). Neon PostgreSQL (`gse-postgres`) + DuckDB/Polars + credited GCP BigQuery/Cloud Run + PostHog Cloud cover 100% of OLTP, lake, meteorology, and product telemetry at ~$0 incremental cash.
 
-**Index:** Action Pack v3 · FUNDING_PARTNERSHIP_ALIGNMENT_MASTER · JYNX_COST_STACK · BEDROCK_CREDIT_INTEGRATION · CREDIT_ENV_ACTIVATION_CHECKLIST
+---
+
+## 2026-12-08 GCP `galaxysportsedge` Gemini/Vertex Billing Hardening (Reddit D10 Guard)
+
+1. **Free Trial Exclusion (`1xswrho`):** GCP Free Trial credits exclude the entire Gemini/Vertex platform; budget accordingly and enforce API + IP/referrer key restrictions so legacy keys (e.g., old Maps keys, `1xw6ku2`) cannot silently call `generativelanguage.googleapis.com` or `aiplatform.googleapis.com`.
+2. **Budget Alerts Lag vs Hard Kill-Switch (`1yazk1p`):** GCP billing notifications can lag up to 10 hours. Monitor hourly net burn via [bigquery_hourly_api_spend_and_vertex_anomaly.sql](file:///home/antigravity/Beexly/Sports/infra/gcp/billing-guard/bigquery_hourly_api_spend_and_vertex_anomaly.sql) and enforce key-restriction audit + emergency `generativelanguage` / `aiplatform` API disablement via [enforce-gcp-key-and-budget-killswitch.sh](file:///home/antigravity/Beexly/Sports/infra/gcp/billing-guard/enforce-gcp-key-and-budget-killswitch.sh).
+3. **Platform Billing Anomaly Refunds (`1xolxf7`, `1y1mdq2`):** Track HTTP `200` empty-output Vertex crashes (`output_tokens = 0` with `billed_usd > 0`) and sudden KV-cache hit-ratio drops (`>= 50%` -> `< 15%`) in Query 2 for support refund claims.
+
+**Index:** Action Pack v3 | FUNDING_PARTNERSHIP_ALIGNMENT_MASTER | JYNX_COST_STACK | BEDROCK_CREDIT_INTEGRATION | CREDIT_ENV_ACTIVATION_CHECKLIST
+

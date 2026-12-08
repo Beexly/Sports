@@ -5,6 +5,7 @@ import {
   queryBib122Bibliography,
 } from "../bib87-corpus-expansion.js";
 import { tools } from "../index.js";
+import { codeModeExecuteBatch } from "../code-mode-gateway.js";
 
 const CLINICAL_RINGFENCED_BASE_IDS = [
   "2611.31875",
@@ -74,5 +75,18 @@ describe("BIB87 Corpus Expansion & Unified BIB122 Catalog", () => {
     expect(pillarB).toHaveLength(11);
     expect(pillarC).toHaveLength(39);
     expect(pillarD).toHaveLength(15);
+  });
+
+  it("permits query_bib122_bibliography in PRISM research_readonly role", async () => {
+    const res = await codeModeExecuteBatch(
+      tools,
+      [{ tool: "query_bib122_bibliography", arguments: { limit: 2 } }],
+      { role: "research_readonly" },
+    );
+    expect(res.ok).toBe(true);
+    expect(res.results).toHaveLength(1);
+    expect(res.results[0]?.ok).toBe(true);
+    expect(Array.isArray(res.results[0]?.output)).toBe(true);
+    expect((res.results[0]?.output as unknown[]).length).toBe(2);
   });
 });

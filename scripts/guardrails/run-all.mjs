@@ -101,6 +101,8 @@ const GUARDS = [
   ["gse-deterministic-scorers", ["node", "scripts/guardrails/gse-deterministic-scorers-guard.mjs"]],
   ["workflow-killswitch-governance", ["node", "scripts/guardrails/workflow-killswitch-governance-guard.mjs"]],
   ["verify-skills-integrity", ["node", "scripts/guardrails/verify-skills-integrity.mjs"]],
+  ["agent-supply-chain-and-mcp-audit", ["node", "scripts/guardrails/agent-supply-chain-and-mcp-audit.mjs"]],
+  ["agent-supply-chain-and-mcp-audit-test", ["node", "--test", "scripts/guardrails/agent-supply-chain-and-mcp-audit.test.mjs"]],
 ];
 
 /**

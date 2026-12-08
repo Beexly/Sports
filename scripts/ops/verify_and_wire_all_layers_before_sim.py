@@ -295,6 +295,51 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
     if evaluate_evidence_gated_transition_and_exposure_rate({"phi": True}, 3, [1, 2], [100, 100], max_sla_makespan_sec=10.0, observed_makespan_sec=5.0)["transition"] != "FORWARD_VERIFIED":
         raise RuntimeError("2608.29615 evidence-gated transition check failed")
 
+    from intelligence.ops.reddit_90d_agent_security_billing_and_kompyla_engine import (
+        D6_AWS_MCP_MATCH_ARGS_REDTEAM_VECTOR,
+        audit_mcp_oauth_dcr_and_transport_security,
+        audit_python_sandbox_ast_and_dunder_escape,
+        evaluate_gcp_hourly_billing_and_vertex_refund_anomalies,
+        generate_and_check_honeyrun_canary_env,
+    )
+
+    mcp_bad_chk = audit_mcp_oauth_dcr_and_transport_security(
+        dcr_open_unauthenticated=True,
+        registered_redirect_uris=("https://www.galaxysportsedge.com/callback",),
+        requested_redirect_uri="https://evil.example/cb",
+        per_client_consent_enforced=False,
+        has_csrf_state=False,
+        session_ids_seen=("sess_short", "sess_short"),
+        host_header="evil.attacker:4311",
+        origin_header="https://evil.attacker",
+        local_bind_only=True,
+        outbound_target_url="http://169.254.169.254/latest/meta-data/",
+    )
+    if mcp_bad_chk["passed"] or mcp_bad_chk["ssrf_ok"] or not mcp_bad_chk["session_reuse_detected"]:
+        raise RuntimeError("Reddit D5/D11 MCP OAuth/SSRF/session firewall smoke check failed")
+
+    ast_bad_chk = audit_python_sandbox_ast_and_dunder_escape(D6_AWS_MCP_MATCH_ARGS_REDTEAM_VECTOR)
+    ast_ok_chk = audit_python_sandbox_ast_and_dunder_escape("edge = 0.042\nkelly = edge / 2.0")
+    if not ast_bad_chk["blocked"] or not ast_bad_chk["match_pattern_detected"] or not ast_ok_chk["passed"]:
+        raise RuntimeError("Reddit D6 __match_args__ AST sandbox escape check failed")
+
+    canary_probe = generate_and_check_honeyrun_canary_env("layer4_smoke")
+    if not canary_probe["secret_scanner_safe"] or canary_probe["tripwire_triggered"]:
+        raise RuntimeError("Reddit D4 honeyrun clean canary check failed")
+    canary_trip = generate_and_check_honeyrun_canary_env(
+        "layer4_smoke",
+        observed_egress_blobs=(canary_probe["canaries"]["GSE_CANARY_API_KEY"],),
+    )
+    if not canary_trip["tripwire_triggered"]:
+        raise RuntimeError("Reddit D4 honeyrun canary tripwire detection failed")
+
+    gcp_chk = evaluate_gcp_hourly_billing_and_vertex_refund_anomalies(
+        hourly_rows=({"hour": "2026-12-08T00:00Z", "cost_usd": 6.25, "status_200_empty_count": 2, "kv_cache_refund_usd": 1.1},),
+        env_var_names=("NEXT_PUBLIC_GEMINI_API_KEY",),
+    )
+    if gcp_chk["passed"] or not gcp_chk["kill_switch_recommended"]:
+        raise RuntimeError("Reddit D10 GCP hourly billing velocity watchdog smoke check failed")
+
     dfs_corpus = load_dfs_5000_page_corpus_summary()
     enterprise = verify_enterprise_programs_and_services()
     ext_manifest = build_official_external_evaluation_manifest()
@@ -312,6 +357,7 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
         "arxiv_29_credal_kelly_nba_dfs_verified": True,
         "arxiv_40_jev_nba_mlops_verified": True,
         "nfl_tracking_trench_supermimic_combine_verified": True,
+        "reddit_90d_security_billing_kompyla_verified": True,
         "dfs_literature_optimization_engine": dfs_corpus,
         "dfs_and_fantasy_10_gate_accuracy_engine": {
             "g1_active_alpha_starters_conserved": len(ACTIVE_ALPHA_STARTER_FLOORS),

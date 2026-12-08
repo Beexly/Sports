@@ -56,6 +56,32 @@ TS_EQUATION_SERVER_TOOLS: tuple[dict[str, Any], ...] = (
         },
     },
     {
+        "name": "query_bib35_bibliography",
+        "description": "Query the canonical Bib35 verified arXiv and GSE Sovereign Compendium bibliography by pillar, status, keyword, or limit.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "pillar": {"type": "string"},
+                "status": {"type": "string"},
+                "search": {"type": "string"},
+                "limit": {"type": "number"},
+            },
+        },
+    },
+    {
+        "name": "query_bib122_bibliography",
+        "description": "Query the unified Bib122 verified bibliography (Bib35 + Bib87 expansion) across JEV, NBA, Prediction Markets, MLOps, and GSI clinical separation.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "pillar": {"type": "string"},
+                "status": {"type": "string"},
+                "search": {"type": "string"},
+                "limit": {"type": "number"},
+            },
+        },
+    },
+    {
         "name": "inspect_quad_engine_evidence",
         "description": "Query the Quad-Engine crosswalk with summary-first REA Evidence semantics and transport resource_constraint recovery.",
         "inputSchema": {
@@ -115,6 +141,8 @@ _READONLY_EXACT = frozenset(
         "gse_task_status",
         "inspect_equation_session",
         "query_quad_engine_crosswalk",
+        "query_bib35_bibliography",
+        "query_bib122_bibliography",
         "inspect_quad_engine_evidence",
         "inspect_analysis_view",
         "code_mode_search_tools",
@@ -147,6 +175,8 @@ _PREGAME_SIM_EXACT = frozenset(
         "gse_code_mode_execute_batch",
         "gse_task_create",
         "gse_task_status",
+        "query_bib35_bibliography",
+        "query_bib122_bibliography",
         "inspect_cognitive_router_evidence",
         "code_mode_search_tools",
         "code_mode_execute_batch",
