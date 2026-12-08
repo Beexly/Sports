@@ -1395,3 +1395,12 @@ def emit_traces_embedded_provenance_record(
         "provenance_sha256": provenance_hash,
         "created_utc": datetime.now(timezone.utc).isoformat(),
     }
+
+
+from intelligence.ops.autonomous_mlops_reliability_guards import (  # noqa: E402, F401
+    check_harness_intent_and_non_inferiority,
+    evaluate_esrl_tta_stability_guard,
+    evaluate_evidence_gated_transition_and_exposure_rate,
+    score_dare_linucb_retrain_trigger,
+    verify_embedded_provenance_dag_and_config,
+)

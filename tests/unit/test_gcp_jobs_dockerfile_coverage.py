@@ -31,6 +31,8 @@ REQUIRED_JOB_ENTRYPOINTS = (
 REQUIRED_DATA_FILES = (
     "data/calibration/multisport_walkforward_heads_2026.json",
     "data/engine/x_api_nfl_nba_situational_intel_2026_12_04.json",
+    "schemas/v1/layer_output.schema.json",
+    "schemas/v1/context_packet.schema.json",
 )
 
 
@@ -117,10 +119,11 @@ def test_dockerfile_and_gcloudignore_include_required_runtime_data(rel_file: str
     assert (REPO_ROOT / rel_file).is_file(), f"Required runtime file missing from repo: {rel_file}"
     dockerfile_text = DOCKERFILE_PATH.read_text(encoding="utf-8")
     gcloudignore_text = GCLOUDIGNORE_PATH.read_text(encoding="utf-8")
+    parent_dir = f"{Path(rel_file).parent.as_posix()}/"
     parent_glob = f"{Path(rel_file).parent.as_posix()}/*.json"
-    assert rel_file in dockerfile_text or parent_glob in dockerfile_text, (
+    assert rel_file in dockerfile_text or parent_glob in dockerfile_text or f"COPY {parent_dir} " in dockerfile_text, (
         f"{rel_file} not covered in {DOCKERFILE_PATH.name}"
     )
-    assert f"!{rel_file}" in gcloudignore_text or f"!{parent_glob}" in gcloudignore_text, (
+    assert f"!{rel_file}" in gcloudignore_text or f"!{parent_glob}" in gcloudignore_text or f"!{parent_dir}**" in gcloudignore_text, (
         f"{rel_file} not allowlisted in {GCLOUDIGNORE_PATH.name}"
     )

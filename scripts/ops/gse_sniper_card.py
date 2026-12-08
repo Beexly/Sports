@@ -90,6 +90,8 @@ class SniperCandidate:
     jev_overreasoning_tokens: Optional[int] = None
     jev_evidence_grounded: bool = True
     arbitrage_violation_max: float = 0.0
+    logical_consistency_events: Optional[Dict[str, float]] = None
+    evidence_noul_p_insufficient: Optional[float] = None
 
 
 def evaluate_sniper_candidate(
@@ -206,6 +208,25 @@ def evaluate_sniper_candidate(
             reasons.append(
                 f"FAIL_LOHR_CREDAL_RL_GATE:{credal_eff_low:.4f}<{breakeven + min_low_ci_edge:.4f}"
             )
+
+    if cand.logical_consistency_events or cand.evidence_noul_p_insufficient is not None:
+        from intelligence.calibration.jev_policy_and_consistency_kernels import (
+            audit_logical_consistency_arbitrage,
+            evaluate_snap_loop_and_evidence_gate,
+        )
+
+        if cand.logical_consistency_events:
+            arb = audit_logical_consistency_arbitrage(cand.logical_consistency_events)
+            if not arb["arbitrage_pass"]:
+                reasons.append(f"QUARANTINE_LOGICAL_ARBITRAGE:{arb['violations'][0]}")
+        if cand.evidence_noul_p_insufficient is not None:
+            ev_gate = evaluate_snap_loop_and_evidence_gate(
+                action_history=(),
+                current_state_hash=cand.game_id,
+                evidence_noul_p_insufficient=cand.evidence_noul_p_insufficient,
+            )
+            if not ev_gate["allow_continue"]:
+                reasons.append(f"QUARANTINE_{ev_gate['reasons'][0]}")
 
     return {
         "approved": len(reasons) == 0,

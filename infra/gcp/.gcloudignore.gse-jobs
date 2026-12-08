@@ -62,6 +62,9 @@ intelligence/coaching/data/**
 !intelligence/sheaf_integrity/core/**
 !intelligence/warehouse/
 !intelligence/warehouse/**
+!intelligence/jev/
+!intelligence/jev/__init__.py
+!intelligence/jev/jev_typed_decision_and_escalation_gate.py
 !docs/
 !docs/predictions/
 !docs/predictions/research/
@@ -95,6 +98,9 @@ intelligence/coaching/data/**
 !data/calibration/
 !data/calibration/*.json
 !data/engine/x_api_nfl_nba_situational_intel_2026_12_04.json
+!schemas/
+!schemas/v1/
+!schemas/v1/**
 !data/nflverse/
 !data/nflverse/rosters_2026.csv
 !data/nflverse/snap_counts_2026.parquet

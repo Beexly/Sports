@@ -227,6 +227,74 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
     if len(tr_prov["provenance_sha256"]) != 64:
         raise RuntimeError("2610.39981v1 TRACES provenance hash failed")
 
+    from intelligence.calibration.jev_policy_and_consistency_kernels import (
+        apply_prior_shift_and_clipped_platt,
+        audit_logical_consistency_arbitrage,
+        compute_restricted_readout_diagnostics,
+        evaluate_snap_loop_and_evidence_gate,
+    )
+    from intelligence.nba.nba_role_copula_and_tactics import (
+        compute_exact_hermite_copula_pearson,
+        compute_reference_rotation_and_role_similarity,
+        evaluate_role_coverage_with_cuts_lp,
+    )
+    from intelligence.ops.autonomous_mlops_reliability_guards import (
+        check_harness_intent_and_non_inferiority,
+        evaluate_esrl_tta_stability_guard,
+        evaluate_evidence_gated_transition_and_exposure_rate,
+        verify_embedded_provenance_dag_and_config,
+    )
+
+    ro_chk = compute_restricted_readout_diagnostics([0.75, 0.25], ["YES", "NO"], {"model_id": "jev-1.14"})
+    if abs((ro_chk["allowed_mass_Z"] + ro_chk["leakage_mass_L"]) - 1.0) >= 1e-9:
+        raise RuntimeError("2612.07552 restricted readout Z+L=1 invariant failed")
+    if apply_prior_shift_and_clipped_platt(0.5, 0.5, 0.0038)["calibrated_probs"] >= 0.02:
+        raise RuntimeError("2611.31875 rare-event prior shift failed")
+    arb_chk = audit_logical_consistency_arbitrage({"p": 0.70, "not_p": 0.70})
+    if arb_chk["arbitrage_pass"]:
+        raise RuntimeError("2412.18544 negation arbitrage gate failed")
+    if evaluate_snap_loop_and_evidence_gate(["a"], "h1", state_hash_history=["h0", "h1", "h1"])["allow_continue"]:
+        raise RuntimeError("2609.30186 repeat loop BREAK gate failed")
+
+    rot_chk = compute_reference_rotation_and_role_similarity(
+        [
+            {"player_id": "A", "mean_minutes": 34.0, "q90_minutes": 38.0, "fg3a_per_min": 0.2, "ast_per_min": 0.2, "reb_per_min": 0.2},
+            {"player_id": "B", "mean_minutes": 32.0, "q90_minutes": 36.0, "fg3a_per_min": 0.1, "ast_per_min": 0.1, "reb_per_min": 0.3},
+            {"player_id": "C", "mean_minutes": 30.0, "q90_minutes": 36.0, "fg3a_per_min": 0.15, "ast_per_min": 0.15, "reb_per_min": 0.15},
+            {"player_id": "D", "mean_minutes": 30.0, "q90_minutes": 36.0, "fg3a_per_min": 0.05, "ast_per_min": 0.05, "reb_per_min": 0.25},
+            {"player_id": "E", "mean_minutes": 30.0, "q90_minutes": 36.0, "fg3a_per_min": 0.12, "ast_per_min": 0.12, "reb_per_min": 0.18},
+            {"player_id": "F", "mean_minutes": 28.0, "q90_minutes": 34.0, "fg3a_per_min": 0.18, "ast_per_min": 0.14, "reb_per_min": 0.12},
+            {"player_id": "G", "mean_minutes": 28.0, "q90_minutes": 34.0, "fg3a_per_min": 0.14, "ast_per_min": 0.09, "reb_per_min": 0.20},
+            {"player_id": "H", "mean_minutes": 28.0, "q90_minutes": 34.0, "fg3a_per_min": 0.08, "ast_per_min": 0.16, "reb_per_min": 0.16},
+        ],
+        out_player_ids=["A"],
+    )
+    if abs(sum(rot_chk["b_minutes"].values()) - 240.0) >= 1e-2:
+        raise RuntimeError("2611.34688 Alg S1 240-min rotation invariant failed")
+    cov_chk = evaluate_role_coverage_with_cuts_lp(rot_chk["b_minutes"], rot_chk["u_cap"], rot_chk["eb_rates"], ["A"])
+    if cov_chk["margin_adjustment"] != 0.0:
+        raise RuntimeError("2611.34688 diagnostic-only margin invariant failed")
+    herm_chk = compute_exact_hermite_copula_pearson(0.5, 1.2, 0.4, 1.0, 0.35, tol=1e-10)
+    if not (0.2 < herm_chk["rho_pearson"] < 0.7):
+        raise RuntimeError("2612.03168 Prop 4.1 Hermite Pearson series check failed")
+
+    if evaluate_esrl_tta_stability_guard(["A", "B", "C"], [0.01, 0.01, 0.01], 0.20, 0.19, p_max=0.65)["update_allowed"]:
+        raise RuntimeError("2611.37206 ESRL low-consensus gate failed")
+    dag_chk = verify_embedded_provenance_dag_and_config([
+        {
+            "uuid": "n1", "inputs": [], "application": "prep", "execution_command": "run",
+            "sha256": "abc", "timestamp": "2026-12-08T00:00:00Z",
+            "config_tuple": {"k_commit": "1", "d_snapshot": "d", "f_features": "f", "theta_weights": "t", "p_prompt": "p", "e_env": "e"},
+            "decision_context": "ctx",
+        }
+    ])
+    if not dag_chk["ok"]:
+        raise RuntimeError("2610.39981 embedded provenance DAG check failed")
+    if not check_harness_intent_and_non_inferiority(["e1", "e2", "e3"], 0.89, 0.888, lambda_supp=3, eps_ni=0.005)["ready_for_edit"]:
+        raise RuntimeError("2611.33700 harness support gate failed")
+    if evaluate_evidence_gated_transition_and_exposure_rate({"phi": True}, 3, [1, 2], [100, 100], max_sla_makespan_sec=10.0, observed_makespan_sec=5.0)["transition"] != "FORWARD_VERIFIED":
+        raise RuntimeError("2608.29615 evidence-gated transition check failed")
+
     dfs_corpus = load_dfs_5000_page_corpus_summary()
     enterprise = verify_enterprise_programs_and_services()
     ext_manifest = build_official_external_evaluation_manifest()
@@ -242,6 +310,7 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
         "bib122_total_corpus_verified": 122,
         "bib87_four_pillars_verified": True,
         "arxiv_29_credal_kelly_nba_dfs_verified": True,
+        "arxiv_40_jev_nba_mlops_verified": True,
         "nfl_tracking_trench_supermimic_combine_verified": True,
         "dfs_literature_optimization_engine": dfs_corpus,
         "dfs_and_fantasy_10_gate_accuracy_engine": {

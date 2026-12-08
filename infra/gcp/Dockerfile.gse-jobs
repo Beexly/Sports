@@ -55,6 +55,8 @@ COPY intelligence/retrieval/ /app/intelligence/retrieval/
 COPY intelligence/sheaf_integrity/__init__.py /app/intelligence/sheaf_integrity/__init__.py
 COPY intelligence/sheaf_integrity/core/ /app/intelligence/sheaf_integrity/core/
 COPY intelligence/warehouse/ /app/intelligence/warehouse/
+COPY intelligence/jev/__init__.py /app/intelligence/jev/__init__.py
+COPY intelligence/jev/jev_typed_decision_and_escalation_gate.py /app/intelligence/jev/jev_typed_decision_and_escalation_gate.py
 COPY docs/predictions/research/2026-11-23/sniper_walkforward_2026_w1_w11.json /app/docs/predictions/research/2026-11-23/sniper_walkforward_2026_w1_w11.json
 COPY docs/ops/CRON_MATRIX.generated.md /app/docs/ops/CRON_MATRIX.generated.md
 COPY vercel.json /app/vercel.json
@@ -78,7 +80,9 @@ COPY data/nba/lake/nba_lake_manifest.json /app/data/nba/lake/nba_lake_manifest.j
 COPY data/engine/nba/*.json /app/data/engine/nba/
 COPY data/calibration/*.json /app/data/calibration/
 COPY data/engine/x_api_nfl_nba_situational_intel_2026_12_04.json /app/data/engine/x_api_nfl_nba_situational_intel_2026_12_04.json
+COPY schemas/v1/ /app/schemas/v1/
 
 ENV PYTHONPATH=/app
-RUN python -c "import lightgbm, xgboost, catboost, pulp, psycopg, polars, duckdb, scripts.ops.publish_nba_slate_to_neon, scripts.ops.nba_connected_game_workflow, intelligence.nba.dfs.nba_dk_classic_and_showdown_optimizer"
+RUN mkdir -p /app/brain/feeds /app/docs/predictions/research \
+  && python -c "import lightgbm, xgboost, catboost, pulp, psycopg, polars, duckdb, scripts.ops.publish_nba_slate_to_neon, scripts.ops.nba_connected_game_workflow, scripts.ops.gse_sniper_card, intelligence.jev.jev_typed_decision_and_escalation_gate, intelligence.calibration.jev_policy_and_consistency_kernels, intelligence.nba.nba_role_copula_and_tactics, intelligence.ops.autonomous_mlops_reliability_guards, intelligence.nba.dfs.nba_dk_classic_and_showdown_optimizer; from intelligence.nba.reasoning.nba_26_layer_context_builder import LAYER_SCHEMA_PATH, PACKET_SCHEMA_PATH; assert LAYER_SCHEMA_PATH.is_file() and PACKET_SCHEMA_PATH.is_file()"
 CMD ["python", "scripts/ops/gse_ev_pickem_scanner.py", "--upload-cloud", "--persist-neon"]

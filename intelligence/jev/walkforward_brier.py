@@ -67,10 +67,13 @@ def season_walkforward(year):
         mg = np.array(mg)
         win_trn = (mg > 0).astype(float)
         a_adj, _ = logistic_brier_scale(sc, win_trn)
-        sp = keep.dropna(subset=["spread_line"])
-        # spread_line convention verified empirically: POSITIVE = home favored
-        # (spearman(spread, home margin) = +0.489 on 2025, n=272).
-        a_mkt, _ = logistic_brier_scale(sp.spread_line.values, sp.home_win.values)
+        sp_trn = s[(s.week < w) & s.spread_line.notna()]
+        # Strict causal walk-forward: fit a_mkt only on prior weeks (< w), never on week w.
+        # spread_line convention verified empirically: POSITIVE = home favored.
+        if len(sp_trn) >= 8:
+            a_mkt, _ = logistic_brier_scale(sp_trn.spread_line.values, sp_trn.home_win.values)
+        else:
+            a_mkt = a_adj
         keep["p_adj"] = 1.0 / (1.0 + np.exp(-keep.adj_score.values / a_adj))
         keep["p_mkt"] = np.where(keep.spread_line.notna(),
                                  1.0 / (1.0 + np.exp(-keep.spread_line.fillna(0).values / a_mkt)),

@@ -1,0 +1,24 @@
+# JEV Typed Calibration, Policy-Stratified Certification & Autonomous MLOps Spec
+
+- **Date:** 2026-12-08
+- **Bucket:** `docs/engine/research/2026-12-08/`
+- **Compiled Modules:**
+  - [`intelligence/calibration/jev_policy_and_consistency_kernels.py`](../../../../intelligence/calibration/jev_policy_and_consistency_kernels.py)
+  - [`intelligence/ops/autonomous_mlops_reliability_guards.py`](../../../../intelligence/ops/autonomous_mlops_reliability_guards.py)
+- **Wired Enforcement:** [`scripts/ops/gse_sniper_card.py`](../../../../scripts/ops/gse_sniper_card.py), [`intelligence/jev/walkforward_brier.py`](../../../../intelligence/jev/walkforward_brier.py), [`intelligence/ops/mlops_drift_lineage_memory_hub.py`](../../../../intelligence/ops/mlops_drift_lineage_memory_hub.py), [`scripts/ops/verify_and_wire_all_layers_before_sim.py`](../../../../scripts/ops/verify_and_wire_all_layers_before_sim.py)
+
+## 1. Typed JEV Measurement, Prior Shift & Route-Stratified Certification (`2612.07552`, `2610.17309`, `2611.11480`, `2611.31875`)
+- **Restricted Readout Measurement (`2612.07552`):** Compute allowed-token probability mass `Z = sum(p_allowed)`, leakage `L = 1 - Z`, recomputed `conf = max_k q_k` (`2610.02267`), and deterministic SHA-256 `lineage_key` across `(model_id, template_hash, answer_keys, temperature)`. Note that temperature scaling fixes ECE (`0.102 -> 0.028`) without repairing degraded AUROC (`0.76 -> 0.75`), and adding per-step Brier penalties into `H`-step action rewards drives premature abandonment (`beta > 0.14` at `H=10, v=0.3`).
+- **Clipped Platt & Bayes Prior Shift (`2611.11480`, `2611.31875`):** Clip raw Jev outputs cleanly to `[1e-6, 1 - 1e-6]` before logit transform (`1,006/2,786` uncalibrated pairs emit exact `0/1`, native log loss `1.315 -> 0.478` post-Platt). When prompting/sampling on class-balanced ratios `q_tilde` for rare events `pi`, rescale `p' proportional to p * (pi / q_tilde)` BEFORE temperature scaling and explicitly re-align decision cutoffs to breakeven market utility instead of `0.5` (`0.5` cutoff collapses rare-event recall `49.5% -> 13.8%`).
+- **Policy-Aware Calibration (`2610.17309`, `2610.02267`):** Never certify selected routes (`solo`, `consensus`, `think-gate`, `best-of-N`) with one unstratified calibrator (`best-of-16` violates `alpha=0.05` in `44/67` pairs). `fit_and_eval_policy_aware_calibrator` fits PAVA inside `(route, quantile_stratum)` buckets, damps Best-of-N with `log(N)`, and checks an exact 1-sided `(1 - alpha)` Clopper-Pearson upper bound per route (`0/67` violations).
+- **Walk-Forward Leak Cure (`intelligence/jev/walkforward_brier.py`):** Fixed lines `68-78` so market scale `a_mkt` fits strictly on `s[(s.week < w) & s.spread_line.notna()]` instead of in-sample week `w`.
+
+## 2. Logical Arbitrage Gate, Over-Reasoning Cap & Program Control (`2412.18544`, `2508.15050`, `2609.30186`, `2611.37474`, `2610.24692`, `2610.35721`)
+- **LMSR & Frequentist Coherence Audit (`2412.18544`):** `audit_logical_consistency_arbitrage` checks `Negation`, `Paraphrase`, `Cond` (`R=0.92` correlation with future Brier), `Frechet And`, and `ExpEvidence` (`gamma*sigma = 0.129`, `V >= 0.01`). Strictly triggers `PASS` / quarantine in `evaluate_sniper_candidate` -- never patches probabilities post-hoc (`CF-N` Goodharts `Cond` `88% -> 96%` and Brier `0.185 -> 0.201`).
+- **Snap Loop Program Control & Decoupled Evidence Gate:** Enforces consecutive repeat `BREAK` (`max_repeat=2`), subgoal step budget (`12`), tight `<= 192` token deliberative ceiling (`2508.15050` peaks at `64-192` tokens before overconfidence rises `+6% -> +21.3%`), decoupled binary `INSUFFICIENT_EVIDENCE` Noul check (`2610.24692`, `2610.35721`), and `JAMS` coarse-to-fine permutation readout (`2611.37474`).
+
+## 3. Autonomous MLOps Retraining, CTTL, Provenance & Reliability (`2611.10313`, `2611.37206`, `2610.39981`, `2608.17824`, `2608.29615`, `2609.35316`, `2611.33700`)
+- **`score_dare_linucb_retrain_trigger` (`2611.10313`):** Conservative `{defer, fine_tune}` LinUCB (`alpha=0.25`) aligned to Brier/ECE delta and wall-clock cost, deferring whenever `labels_settled_frac < 0.60`.
+- **`evaluate_esrl_tta_stability_guard` (`2611.37206`):** Enforces population consensus `>= p_max`, frozen `theta_0` KL divergence bound, and target guard-set Brier non-regression.
+- **`verify_embedded_provenance_dag_and_config` (`2610.39981`, `2608.17824`, `2609.21162`):** Validates embedded UUID artifact metadata, Kahn topological DAG acyclicity, and atomic rollback config tuple `c=(k,d,f,theta,p,e)`.
+- **`evaluate_evidence_gated_transition_and_exposure_rate` & `check_harness_intent_and_non_inferiority` (`2608.29615`, `2609.35316`, `2604.01954`, `2611.33700`):** Finite-retry predicate gating, exposure-adjusted quasi-Poisson overdispersion `SE_Q = SE_P * sqrt(phi)`, SLA makespan check, multi-event `supp >= 3` support gate, and `H_cons` non-inferiority (`eps_NI=0.005`).
