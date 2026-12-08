@@ -12,8 +12,8 @@
     "2608.11228",
     "2609.14907"
   ],
-  "wired_count": 26,
-  "queued_untested_count": 14,
+  "wired_count": 28,
+  "queued_untested_count": 12,
   "compiled_modules": [
     "intelligence/calibration/jev_policy_and_consistency_kernels.py",
     "intelligence/nba/nba_role_copula_and_tactics.py",
@@ -23,7 +23,10 @@
     "scripts/ops/gse_sniper_card.py",
     "intelligence/jev/walkforward_brier.py",
     "intelligence/ops/mlops_drift_lineage_memory_hub.py",
-    "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+    "scripts/ops/verify_and_wire_all_layers_before_sim.py",
+    "intelligence/ops/forecast_artifact_contracts.py",
+    "packages/types/src/forecast-artifact-contracts.ts",
+    "packages/ingestion-pipeline/src/source-snapshot.ts"
   ],
   "tests": [
     "tests/unit/test_arxiv_40_jev_nba_and_mlops_kernels.py"
@@ -77,9 +80,9 @@
       "text_chars": 59283,
       "withdrawn_or_retracted_marker": false,
       "cluster": "Autonomous_MLOps_And_Reliability",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_IN_SANDBOX",
       "production_weight": 0.0,
-      "wired_module": "docs/arxiv-program/research/2026-12-08/ARXIV-40-PAPER-JEV-NBA-AND-MLOPS-SYNTHESIS.md"
+      "wired_module": "intelligence/ops/forecast_artifact_contracts.py"
     },
     {
       "arxiv_id": "2609.35316",
@@ -368,9 +371,9 @@
       "text_chars": 54132,
       "withdrawn_or_retracted_marker": false,
       "cluster": "Autonomous_MLOps_And_Reliability",
-      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "status": "WIRED_IN_SANDBOX",
       "production_weight": 0.0,
-      "wired_module": "docs/arxiv-program/research/2026-12-08/ARXIV-40-PAPER-JEV-NBA-AND-MLOPS-SYNTHESIS.md"
+      "wired_module": "intelligence/ops/forecast_artifact_contracts.py"
     },
     {
       "arxiv_id": "2611.40744",

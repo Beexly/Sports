@@ -277,12 +277,41 @@ def test_bib87_receipt_jsonl_ringfence_and_ts_contracts() -> None:
     assert rec["retracted_count"] == 0
     assert set(rec["gsi_clinical_ringfenced_ids"]) == set(GSI_CLINICAL_RINGFENCED_IDS)
 
+    expected_status_counts = {
+        "EXISTING_PYTHON_OR_TS_WIRED": 41,
+        "GSI_CLINICAL_SEPARATED": 4,
+        "UNTESTED - QUEUED FOR EVALUATION": 27,
+        "WIRED_LIVE": 10,
+        "WIRED_TS_REPAIRED": 5,
+    }
+    actual_counts: dict[str, int] = {}
+    for entry in rec["entries"]:
+        st = entry["status"]
+        actual_counts[st] = actual_counts.get(st, 0) + 1
+        for rel_mod in entry["wiredModules"]:
+            assert (REPO_ROOT / rel_mod).is_file(), f"Missing wired module {rel_mod} for {entry['arxivId']}"
+    assert actual_counts == expected_status_counts
+    assert rec["status_counts"] == expected_status_counts
+
     feed_rows = [json.loads(line) for line in feed_bytes.decode("ascii").splitlines() if line.strip()]
     assert len(feed_rows) == 87
     assert all(r["production_weight"] == 0.0 for r in feed_rows)
     ring_rows = [r for r in feed_rows if r["ring_fenced"] == "GSI_CLINICAL_SEPARATED"]
     assert len(ring_rows) == 4
     assert all(len(r["wired_modules"]) == 0 for r in ring_rows)
+
+    feed_by_arxiv = {r["arxiv_id"]: r for r in feed_rows}
+    rec_by_base = {e["baseArxivId"]: e for e in rec["entries"]}
+    for entry in rec["entries"]:
+        fr = feed_by_arxiv[entry["arxivId"]]
+        assert fr["status"] == entry["status"]
+        assert fr["wired_modules"] == entry["wiredModules"]
+        assert fr["production_weight"] == float(entry["productionWeight"])
+
+    for contract_bid in ("2601.21981", "2609.08184", "2610.23506", "2610.39981"):
+        mods = rec_by_base[contract_bid]["wiredModules"]
+        assert "intelligence/ops/forecast_artifact_contracts.py" in mods
+        assert "packages/types/src/forecast-artifact-contracts.ts" in mods
 
     ts_contracts = {
         "packages/data-ingestion/src/2609-06739v1-market-feed.ts": "dmochowskiProfitBiasDecomposition",

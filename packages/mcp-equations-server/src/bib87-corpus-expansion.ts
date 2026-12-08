@@ -97,11 +97,14 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-D-MLOps-AI",
     "lane": "autonomous_mlops_and_provenance",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Conversational sports analytics requires accurate, evidence-based responses with low latency. Changes in query distributions, data resources, and model behavior can degrade static agent configurations, motivating control...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/ops/autonomous_mlops_reliability_guards.py",
+      "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+    ]
   },
   {
     "index": 38,
@@ -128,11 +131,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-B-NBA",
     "lane": "nba_vacancy_copula_and_impact",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Understanding basketball tactics requires reasoning about how coordinated actions and defensive responses shape a possession. Such reasoning also requires assessing tactical execution separately from scoring outcomes, si...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/nba/nba_role_copula_and_tactics.py"
+    ]
   },
   {
     "index": 39,
@@ -172,11 +177,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-D-MLOps-AI",
     "lane": "autonomous_mlops_and_provenance",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Cloud infrastructure supports the efficient operation of data pipelines regarding requirements like cost, speed, and resource utilization. We present an integrated view of optimization opportunities for cloud-based data ...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/ops/autonomous_mlops_reliability_guards.py"
+    ]
   },
   {
     "index": 41,
@@ -244,7 +251,10 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     "ringFenced": null,
     "equationSummary": "TRACES fine-grained SHA-256 embedded DAG provenance chaining payload hash to sorted parent hashes",
     "wiredModules": [
+      "intelligence/ops/autonomous_mlops_reliability_guards.py",
+      "intelligence/ops/forecast_artifact_contracts.py",
       "intelligence/ops/mlops_drift_lineage_memory_hub.py",
+      "packages/types/src/forecast-artifact-contracts.ts",
       "scripts/ops/verify_and_wire_all_layers_before_sim.py"
     ]
   },
@@ -265,11 +275,14 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-D-MLOps-AI",
     "lane": "autonomous_mlops_and_provenance",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "AI agents are increasingly expected to modify and maintain machine-learning systems in production, yet existing benchmarks primarily evaluate either competition-style ML experimentation or generic repository issue resolu...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/ops/forecast_artifact_contracts.py",
+      "packages/types/src/forecast-artifact-contracts.ts"
+    ]
   },
   {
     "index": 45,
@@ -336,11 +349,14 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-D-MLOps-AI",
     "lane": "autonomous_mlops_and_provenance",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Machine learning models in supply chain operations are often deployed under changing business conditions, where relationships learned from historical data may become unreliable and outcome labels are not immediately avai...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/ops/autonomous_mlops_reliability_guards.py",
+      "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+    ]
   },
   {
     "index": 48,
@@ -359,11 +375,15 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-C-Markets-Sports",
     "lane": "sports_tracking_tactics_and_causal",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Event stream data is a critical resource for fine-grained analysis across various domains, including financial transactions, system operations, and sports. In sports, it is actively used for fine-grained analyses such as...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/ops/forecast_artifact_contracts.py",
+      "packages/types/src/forecast-artifact-contracts.ts",
+      "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+    ]
   },
   {
     "index": 49,
@@ -418,11 +438,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-D-MLOps-AI",
     "lane": "autonomous_mlops_and_provenance",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Artificial intelligence (AI) is increasingly embedded within scientific computing workflows that combine simulation, data processing, optimisation, visualisation and experimental or observational components. Learned mode...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/ops/autonomous_mlops_reliability_guards.py"
+    ]
   },
   {
     "index": 52,
@@ -438,11 +460,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-D-MLOps-AI",
     "lane": "autonomous_mlops_and_provenance",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "AI reliability concerns whether an AI system performs its intended function dependably over a stated period and under stated operating conditions, with clear evidence. As these systems become more autonomous, this functi...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/ops/autonomous_mlops_reliability_guards.py"
+    ]
   },
   {
     "index": 53,
@@ -458,11 +482,15 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-D-MLOps-AI",
     "lane": "autonomous_mlops_and_provenance",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "The growing reliance on data in analytical processes and evidence-based decision-making has reinforced the importance of Data Engineering in building pipelines capable of integrating, transforming, validating, and delive...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/ops/forecast_artifact_contracts.py",
+      "packages/ingestion-pipeline/src/source-snapshot.ts",
+      "packages/types/src/forecast-artifact-contracts.ts"
+    ]
   },
   {
     "index": 54,
@@ -496,11 +524,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-D-MLOps-AI",
     "lane": "autonomous_mlops_and_provenance",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "The traditional Software Development Lifecycle (SDLC) assumes that system behavior is determined primarily by source code, allowing correctness to be specified, implemented, and verified through code-centric practices. D...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/ops/autonomous_mlops_reliability_guards.py"
+    ]
   },
   {
     "index": 56,
@@ -545,6 +575,7 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     "ringFenced": null,
     "equationSummary": "DARE multi-objective drift agent over {defer, fine_tune} with reward Delta_p - w_cost*c - lambda_act*1[fine_tune] + lambda_def*1[defer & d<tau_d] and locked LinUCB",
     "wiredModules": [
+      "intelligence/ops/autonomous_mlops_reliability_guards.py",
       "intelligence/ops/mlops_drift_lineage_memory_hub.py",
       "scripts/ops/verify_and_wire_all_layers_before_sim.py"
     ]
@@ -660,11 +691,14 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-D-MLOps-AI",
     "lane": "autonomous_mlops_and_provenance",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Across industries, machine-learning systems support applications ranging from prediction and anomaly detection to forecasting, optimization, and scheduling, yet operationalizing these systems requires coordinating applic...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/ops/autonomous_mlops_reliability_guards.py",
+      "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+    ]
   },
   {
     "index": 63,
@@ -910,11 +944,14 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-B-NBA",
     "lane": "nba_vacancy_copula_and_impact",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Basketball analysts increasingly group players into roles inferred from statistics rather than listed positions. Existing clusterings let size and career stage shape these roles: a seven-footer's rebounding or a rookie's...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/nba/nba_role_copula_and_tactics.py",
+      "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+    ]
   },
   {
     "index": 74,
@@ -931,11 +968,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-B-NBA",
     "lane": "nba_vacancy_copula_and_impact",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Roster construction is a critical decision problem in professional basketball, requiring teams to balance player quality, player complementarity, and financial constraints under uncertainty. Existing roster optimization ...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/nba/nba_role_copula_and_tactics.py"
+    ]
   },
   {
     "index": 75,
@@ -994,6 +1033,7 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     "ringFenced": null,
     "equationSummary": "Cosine similarity on (3PA/min, AST/min, REB/min) gives +0.63 min/SD (SD=0.58) under min(p90, 40) cap; team margin null-held (p=0.070)",
     "wiredModules": [
+      "intelligence/nba/nba_role_copula_and_tactics.py",
       "intelligence/nba/nba_role_vacancy_and_boxscore_copula.py",
       "intelligence/nba/nba_sgp_and_portfolio_kelly.py",
       "scripts/ops/verify_and_wire_all_layers_before_sim.py"
@@ -1041,6 +1081,7 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     "ringFenced": null,
     "equationSummary": "Extended ungrounded chain-of-thought increases calibration error & overconfidence; adaptive logit temperature inflation beyond baseline token budget",
     "wiredModules": [
+      "intelligence/calibration/jev_policy_and_consistency_kernels.py",
       "intelligence/jev/jev_typed_decision_and_escalation_gate.py",
       "scripts/ops/gse_sniper_card.py",
       "scripts/ops/verify_and_wire_all_layers_before_sim.py"
@@ -1109,11 +1150,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-A-JEV",
     "lane": "jev_decision_and_forecaster_calibration",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Agent harnesses make many small, typed decisions per task: which model to call, which tool to use, whether retrieved text is relevant, whether an input carries an injection. System-1 decision models answer such questions...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/calibration/jev_policy_and_consistency_kernels.py"
+    ]
   },
   {
     "index": 83,
@@ -1263,11 +1306,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-B-NBA",
     "lane": "nba_vacancy_copula_and_impact",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "In professional basketball, the accurate prediction of scoring opportunities based on strategic decision-making is crucial for spatial and player evaluations. However, traditional models often face challenges in accounti...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/nba/nba_role_copula_and_tactics.py"
+    ]
   },
   {
     "index": 90,
@@ -1310,7 +1355,8 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     "ringFenced": null,
     "equationSummary": "Large language models (LLMs) are increasingly used to forecast real-world events, but access to the strongest individual forecaster may be costly or otherwise constrained. We study weak-to-strong forecast aggregation: ca...",
     "wiredModules": [
-      "intelligence/engine/motif_21papers_13datasets_cqr_and_pik_engine.py"
+      "intelligence/engine/motif_21papers_13datasets_cqr_and_pik_engine.py",
+      "packages/stealth-skeleton-provider/src/index.ts"
     ]
   },
   {
@@ -1349,11 +1395,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-A-JEV",
     "lane": "jev_decision_and_forecaster_calibration",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Jev is a commercial \"System One\" model from TypeSafe AI that does not generate text: given a state and typed questions, it returns a choice from fixed options, a position on a rubric, or the probability that a statement ...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/calibration/jev_policy_and_consistency_kernels.py"
+    ]
   },
   {
     "index": 94,
@@ -1378,6 +1426,7 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     "ringFenced": null,
     "equationSummary": "Arbitrage consistency audit over LLM probability forecasts: complementarity, Frechet-Hoeffding conjunction, Bayes product, Total Probability",
     "wiredModules": [
+      "intelligence/calibration/jev_policy_and_consistency_kernels.py",
       "intelligence/jev/jev_typed_decision_and_escalation_gate.py",
       "scripts/ops/gse_sniper_card.py",
       "scripts/ops/verify_and_wire_all_layers_before_sim.py"
@@ -1417,11 +1466,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-A-JEV",
     "lane": "jev_decision_and_forecaster_calibration",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Decision models such as Jev are a new kind of relevance scorer. Their typed score primitive takes a question, an ordered set of textual relevance levels and a state, and returns a probability for each level directly, rat...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/calibration/jev_policy_and_consistency_kernels.py"
+    ]
   },
   {
     "index": 97,
@@ -1679,6 +1730,7 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     "ringFenced": null,
     "equationSummary": "Restricted readout q_j = p_{t_j}/Z = softmax(z_S/T); proper Brier RL reward vs correctness-reward discrimination collapse (ECE vs AUROC)",
     "wiredModules": [
+      "intelligence/calibration/jev_policy_and_consistency_kernels.py",
       "intelligence/jev/jev_typed_decision_and_escalation_gate.py",
       "scripts/ops/verify_and_wire_all_layers_before_sim.py"
     ]
@@ -1780,11 +1832,14 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-A-JEV",
     "lane": "jev_decision_and_forecaster_calibration",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Vision-language models (VLMs) enable mobile GUI agents to execute complex tasks, but frequent VLM invocations incur substantial latency and API costs. Prior work mitigates this overhead by delegating low-level action sel...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/calibration/jev_policy_and_consistency_kernels.py",
+      "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+    ]
   },
   {
     "index": 113,
@@ -1801,11 +1856,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-A-JEV",
     "lane": "jev_decision_and_forecaster_calibration",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "Decision models map an input and a predefined set of options to a probability distribution over those options; they power classification, routing, scoring, and verification in software systems, and the recent release of ...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/calibration/jev_policy_and_consistency_kernels.py"
+    ]
   },
   {
     "index": 114,
@@ -1947,11 +2004,13 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
     ],
     "pillar": "Pillar-A-JEV",
     "lane": "jev_decision_and_forecaster_calibration",
-    "status": "UNTESTED - QUEUED FOR EVALUATION",
+    "status": "EXISTING_PYTHON_OR_TS_WIRED",
     "productionWeight": 0.0,
     "ringFenced": null,
     "equationSummary": "We introduce StartLux-Decision, decision models from 0.8B to 27B parameters that combine efficient single-pass prediction with adaptive, confidence-guided reasoning. The Instant models use bidirectional attention in full...",
-    "wiredModules": []
+    "wiredModules": [
+      "intelligence/calibration/jev_policy_and_consistency_kernels.py"
+    ]
   },
   {
     "index": 120,
@@ -1999,6 +2058,7 @@ export const BIB87_EXPANSION_ENTRIES: readonly Bib87ExpansionEntry[] = [
       "intelligence/models/phase115_v51_section9_11_18pillar_universe_retraining.py",
       "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py",
       "intelligence/ops/mlops_drift_lineage_memory_hub.py",
+      "packages/feature-store/src/blown-lead-monitor-2601.ts",
       "scripts/build-grounded-mind-corpus.mjs",
       "scripts/ops/run_wave_af_v50_84papers_lockstep_benchmark.py"
     ]

@@ -89,4 +89,93 @@ describe("BIB87 Corpus Expansion & Unified BIB122 Catalog", () => {
     expect(Array.isArray(res.results[0]?.output)).toBe(true);
     expect((res.results[0]?.output as unknown[]).length).toBe(2);
   });
+
+  it("enforces reconciled status counts and exact wired modules for forecast contracts and sandbox batches", () => {
+    const statusCounts: Record<string, number> = {};
+    for (const entry of BIB87_EXPANSION_ENTRIES) {
+      statusCounts[entry.status] = (statusCounts[entry.status] ?? 0) + 1;
+    }
+    expect(statusCounts).toEqual({
+      EXISTING_PYTHON_OR_TS_WIRED: 41,
+      WIRED_LIVE: 10,
+      WIRED_TS_REPAIRED: 5,
+      "UNTESTED - QUEUED FOR EVALUATION": 27,
+      GSI_CLINICAL_SEPARATED: 4,
+    });
+
+    const contractExpectations: Array<[string, string[]]> = [
+      [
+        "2601.21981",
+        [
+          "intelligence/ops/forecast_artifact_contracts.py",
+          "packages/types/src/forecast-artifact-contracts.ts",
+          "scripts/ops/verify_and_wire_all_layers_before_sim.py",
+        ],
+      ],
+      [
+        "2609.08184",
+        [
+          "intelligence/ops/forecast_artifact_contracts.py",
+          "packages/ingestion-pipeline/src/source-snapshot.ts",
+          "packages/types/src/forecast-artifact-contracts.ts",
+        ],
+      ],
+      [
+        "2610.23506",
+        [
+          "intelligence/ops/forecast_artifact_contracts.py",
+          "packages/types/src/forecast-artifact-contracts.ts",
+        ],
+      ],
+    ];
+    for (const [arxivId, expectedMods] of contractExpectations) {
+      const hits = queryBib122Bibliography({ arxivId });
+      expect(hits).toHaveLength(1);
+      expect(hits[0]!.status).toBe("EXISTING_PYTHON_OR_TS_WIRED");
+      expect(hits[0]!.productionWeight).toBe(0);
+      for (const mod of expectedMods) {
+        expect(hits[0]!.wiredModules).toContain(mod);
+      }
+    }
+
+    const f934fe7e3Expectations: Array<[string, string]> = [
+      ["2611.33700", "intelligence/ops/autonomous_mlops_reliability_guards.py"],
+      ["2604.01954", "intelligence/ops/autonomous_mlops_reliability_guards.py"],
+      ["2611.37206", "intelligence/ops/autonomous_mlops_reliability_guards.py"],
+      ["2609.21162", "intelligence/ops/autonomous_mlops_reliability_guards.py"],
+      ["2609.35316", "intelligence/ops/autonomous_mlops_reliability_guards.py"],
+      ["2608.17824", "intelligence/ops/autonomous_mlops_reliability_guards.py"],
+      ["2608.29615", "intelligence/ops/autonomous_mlops_reliability_guards.py"],
+      ["2611.40744", "intelligence/nba/nba_role_copula_and_tactics.py"],
+      ["2612.03168", "intelligence/nba/nba_role_copula_and_tactics.py"],
+      ["2611.33820", "intelligence/nba/nba_role_copula_and_tactics.py"],
+      ["2406.08749", "intelligence/nba/nba_role_copula_and_tactics.py"],
+      ["2610.02267", "intelligence/calibration/jev_policy_and_consistency_kernels.py"],
+      ["2609.37647", "intelligence/calibration/jev_policy_and_consistency_kernels.py"],
+      ["2611.11480", "intelligence/calibration/jev_policy_and_consistency_kernels.py"],
+      ["2609.30186", "intelligence/calibration/jev_policy_and_consistency_kernels.py"],
+      ["2611.37474", "intelligence/calibration/jev_policy_and_consistency_kernels.py"],
+      ["2610.17309", "intelligence/calibration/jev_policy_and_consistency_kernels.py"],
+    ];
+    expect(f934fe7e3Expectations).toHaveLength(17);
+    for (const [arxivId, mod] of f934fe7e3Expectations) {
+      const hits = queryBib122Bibliography({ arxivId });
+      expect(hits).toHaveLength(1);
+      expect(hits[0]!.status).toBe("EXISTING_PYTHON_OR_TS_WIRED");
+      expect(hits[0]!.productionWeight).toBe(0);
+      expect(hits[0]!.wiredModules).toContain(mod);
+    }
+
+    const tracesHits = queryBib122Bibliography({ arxivId: "2610.39981" });
+    expect(tracesHits).toHaveLength(1);
+    expect(tracesHits[0]!.status).toBe("WIRED_LIVE");
+    expect(tracesHits[0]!.wiredModules).toContain("intelligence/ops/forecast_artifact_contracts.py");
+    expect(tracesHits[0]!.wiredModules).toContain("packages/types/src/forecast-artifact-contracts.ts");
+    expect(tracesHits[0]!.wiredModules).toContain("intelligence/ops/autonomous_mlops_reliability_guards.py");
+
+    const eoJevHits = queryBib122Bibliography({ arxivId: "2611.03371" });
+    expect(eoJevHits).toHaveLength(1);
+    expect(eoJevHits[0]!.status).toBe("UNTESTED - QUEUED FOR EVALUATION");
+    expect(eoJevHits[0]!.wiredModules).toEqual([]);
+  });
 });
