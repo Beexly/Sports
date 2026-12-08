@@ -6,9 +6,14 @@ on:
     - cron: "0 13 * * *"
     - cron: "0 14 * * *"
     - cron: "0 16 * * *"
+    - cron: "35 16 * * 0"
+    - cron: "35 16 * * 6"
+    - cron: "35 19 * * 0"
     - cron: "0 20 * * 5"
     - cron: "0 22 * * 1,4"
     - cron: "30 22 * * *"
+    - cron: "45 23 * * 0"
+    - cron: "45 23 * * 1,4"
   workflow_dispatch:
     inputs:
       mode:
@@ -17,6 +22,7 @@ on:
         default: "health-audit"
         type: choice
         options:
+          - auto-dispatch
           - health-audit
           - nfl-pregame-sync
           - nfl-postgame-settle
@@ -126,8 +132,8 @@ jobs:
           set -euo pipefail
           python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nfl-pregame-sync
 
-      - name: Run Mon/Thu 16:00 CT Primetime NFL Pregame Sync
-        if: steps.sleep_guard.outputs.skip != 'true' && github.event.schedule == '0 22 * * 1,4'
+      - name: Run Primetime and T-85m Official Inactives NFL Pregame Sync
+        if: steps.sleep_guard.outputs.skip != 'true' && (github.event.schedule == '0 22 * * 1,4' || github.event.schedule == '45 23 * * 1,4' || github.event.schedule == '35 16 * * 0' || github.event.schedule == '35 19 * * 0' || github.event.schedule == '45 23 * * 0' || github.event.schedule == '35 16 * * 6')
         shell: bash
         run: |
           set -euo pipefail
@@ -139,6 +145,13 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nba-pretip-sync
+
+      - name: Run Auto-Dispatch Mode
+        if: steps.sleep_guard.outputs.skip != 'true' && github.event.inputs.mode == 'auto-dispatch'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/ops/run_nfl_nba_hands_off_automation.py --mode auto-dispatch --allow-missing-ml-service
 
       - name: Upload Automation Receipts
         if: steps.sleep_guard.outputs.skip != 'true'

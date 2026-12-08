@@ -7,6 +7,7 @@ Modes:
   - nba-pretip-sync: Free ESPN NBA scoreboard + injuries/rest/B2B snapshot (0 Odds API credits)
   - nba-postgame-settle: Free ESPN NBA completed finals -> trainer-ready JSONL feed (never touches brain/mind.jsonl)
   - health-audit: Verify CRON_MATRIX parity, cron hygiene, and release-flag immutability
+  - auto-dispatch: Deterministic UTC/CT window router dispatching active modes outside 08:30-12:30 UTC sleep window
 
 Safety invariants:
   - Enforces Neon sleep window 08:30-12:30 UTC (02:30-06:30 America/Chicago) fail-closed.
@@ -53,6 +54,17 @@ ESPN_NBA_INJURIES_URL = (
     "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
 )
 OPEN_METEO_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+
+CT_TIMEZONE = ZoneInfo("America/Chicago")
+
+AUTOMATION_MODES: tuple[str, ...] = (
+    "nfl-pregame-sync",
+    "nfl-postgame-settle",
+    "nba-pretip-sync",
+    "nba-postgame-settle",
+    "health-audit",
+    "auto-dispatch",
+)
 
 DEFAULT_NFL_STADIUM_COORDS: dict[str, tuple[float, float]] = {
     "PIT": (40.4468, -80.0158),
@@ -368,6 +380,177 @@ def _run_health_audit(
     return receipt
 
 
+def select_auto_dispatch_modes(now_dt: datetime) -> list[str]:
+    """Deterministically select active automation modes for the given UTC timestamp.
+
+    Strictly returns [] during the 08:30-12:30 UTC Neon sleep window.
+    Uses America/Chicago weekday for 21:30-23:59 UTC and 00:00-00:30 UTC so
+    post-midnight UTC primetime checks (e.g. Tue 00:15 UTC = Mon 18:15 CT)
+    preserve the active Mon/Thu/Sat/Sun CT gameday weekday.
+    """
+    utc_dt = now_dt.astimezone(timezone.utc)
+    if is_in_neon_sleep_window(utc_dt):
+        return []
+
+    utc_minutes = utc_dt.hour * 60 + utc_dt.minute
+    utc_weekday = utc_dt.weekday()
+    ct_weekday = utc_dt.astimezone(CT_TIMEZONE).weekday()
+
+    if 12 * 60 + 30 <= utc_minutes < 13 * 60 + 45:
+        modes = ["nba-postgame-settle"]
+        if utc_weekday in {0, 1, 4, 6}:
+            modes.append("nfl-postgame-settle")
+        return modes
+
+    if 13 * 60 + 45 <= utc_minutes < 15 * 60:
+        return ["health-audit"]
+
+    if 15 * 60 + 30 <= utc_minutes < 17 * 60 + 30:
+        modes = ["nba-pretip-sync"]
+        if utc_weekday in {5, 6}:
+            modes.append("nfl-pregame-sync")
+        return modes
+
+    if 19 * 60 <= utc_minutes < 21 * 60:
+        return ["nfl-pregame-sync"]
+
+    if (21 * 60 + 30 <= utc_minutes < 24 * 60) or (0 <= utc_minutes < 30):
+        modes = ["nba-pretip-sync"]
+        if ct_weekday in {0, 3, 5, 6}:
+            modes.append("nfl-pregame-sync")
+        return modes
+
+    return []
+
+
+def _run_single_mode(
+    *,
+    mode: str,
+    now_dt: datetime,
+    out_dir: Path,
+    f_root: Path,
+    dry_run: bool,
+    allow_missing_ml_service: bool,
+    fetcher: Callable[[str], dict[str, Any]],
+) -> dict[str, Any]:
+    if mode == "nfl-pregame-sync":
+        return _run_nfl_pregame_sync(
+            now_dt=now_dt, output_dir=out_dir, dry_run=dry_run, fetch_json=fetcher
+        )
+    if mode == "nfl-postgame-settle":
+        return _run_postgame_settle(
+            sport="nfl",
+            mode=mode,
+            scoreboard_url=ESPN_NFL_SCOREBOARD_URL,
+            now_dt=now_dt,
+            output_dir=out_dir,
+            feeds_root=f_root,
+            dry_run=dry_run,
+            fetch_json=fetcher,
+        )
+    if mode == "nba-pretip-sync":
+        return _run_nba_pretip_sync(
+            now_dt=now_dt, output_dir=out_dir, dry_run=dry_run, fetch_json=fetcher
+        )
+    if mode == "nba-postgame-settle":
+        return _run_postgame_settle(
+            sport="nba",
+            mode=mode,
+            scoreboard_url=_nba_scoreboard_url(now_dt),
+            now_dt=now_dt,
+            output_dir=out_dir,
+            feeds_root=f_root,
+            dry_run=dry_run,
+            fetch_json=fetcher,
+        )
+    if mode == "health-audit":
+        return _run_health_audit(
+            now_dt=now_dt,
+            output_dir=out_dir,
+            allow_missing_ml_service=allow_missing_ml_service,
+        )
+    raise ValueError(f"Unsupported automation mode: {mode!r}")
+
+
+def _run_auto_dispatch(
+    *,
+    now_dt: datetime,
+    output_dir: Path,
+    feeds_root: Path,
+    dry_run: bool,
+    allow_missing_ml_service: bool,
+    fetch_json: Callable[[str], dict[str, Any]],
+) -> dict[str, Any]:
+    utc_dt = now_dt.astimezone(timezone.utc)
+    ct_dt = utc_dt.astimezone(CT_TIMEZONE)
+    dispatched_modes = select_auto_dispatch_modes(utc_dt)
+    out_path = output_dir / "auto_dispatch_latest.json"
+
+    if not dispatched_modes:
+        receipt: dict[str, Any] = {
+            "schema": "gse.automation.auto_dispatch.v1",
+            "mode": "auto-dispatch",
+            "status": "SKIPPED_NO_ACTIVE_WINDOW",
+            "quality_tier": "TIER_A",
+            "dispatched_modes": [],
+            "results": [],
+            "odds_api_credits_used": 0,
+            "release_flags_mutated": False,
+            "generated_at_utc": now_dt.isoformat(),
+            "utc_weekday": utc_dt.weekday(),
+            "ct_weekday": ct_dt.weekday(),
+            "artifact_path": str(out_path),
+        }
+        _write_json_lf(out_path, receipt)
+        return receipt
+
+    results = [
+        _run_single_mode(
+            mode=sub_mode,
+            now_dt=now_dt,
+            out_dir=output_dir,
+            f_root=feeds_root,
+            dry_run=dry_run,
+            allow_missing_ml_service=allow_missing_ml_service,
+            fetcher=fetch_json,
+        )
+        for sub_mode in dispatched_modes
+    ]
+
+    statuses = [str(r.get("status") or "") for r in results]
+    if "FAIL" in statuses:
+        overall_status = "FAIL"
+        overall_tier = "TIER_B"
+    elif "DEGRADED_TIER_B" in statuses or any(
+        r.get("quality_tier") == "TIER_B" for r in results
+    ):
+        overall_status = "DEGRADED_TIER_B"
+        overall_tier = "TIER_B"
+    elif dry_run and "DRY_RUN_OK" in statuses:
+        overall_status = "DRY_RUN_OK"
+        overall_tier = "TIER_A"
+    else:
+        overall_status = "OK"
+        overall_tier = "TIER_A"
+
+    receipt = {
+        "schema": "gse.automation.auto_dispatch.v1",
+        "mode": "auto-dispatch",
+        "status": overall_status,
+        "quality_tier": overall_tier,
+        "dispatched_modes": dispatched_modes,
+        "results": results,
+        "odds_api_credits_used": sum(int(r.get("odds_api_credits_used", 0)) for r in results),
+        "release_flags_mutated": any(bool(r.get("release_flags_mutated", False)) for r in results),
+        "generated_at_utc": now_dt.isoformat(),
+        "utc_weekday": utc_dt.weekday(),
+        "ct_weekday": ct_dt.weekday(),
+        "artifact_path": str(out_path),
+    }
+    _write_json_lf(out_path, receipt)
+    return receipt
+
+
 def execute_automation_mode(
     *,
     mode: str,
@@ -412,43 +595,24 @@ def execute_automation_mode(
     f_root = feeds_root or (REPO_ROOT / "brain" / "feeds")
     fetcher = fetch_json or _default_fetch_json
 
-    if mode == "nfl-pregame-sync":
-        return _run_nfl_pregame_sync(
-            now_dt=now_dt, output_dir=out_dir, dry_run=dry_run, fetch_json=fetcher
-        )
-    if mode == "nfl-postgame-settle":
-        return _run_postgame_settle(
-            sport="nfl",
-            mode=mode,
-            scoreboard_url=ESPN_NFL_SCOREBOARD_URL,
+    if mode == "auto-dispatch":
+        return _run_auto_dispatch(
             now_dt=now_dt,
             output_dir=out_dir,
             feeds_root=f_root,
             dry_run=dry_run,
-            fetch_json=fetcher,
-        )
-    if mode == "nba-pretip-sync":
-        return _run_nba_pretip_sync(
-            now_dt=now_dt, output_dir=out_dir, dry_run=dry_run, fetch_json=fetcher
-        )
-    if mode == "nba-postgame-settle":
-        return _run_postgame_settle(
-            sport="nba",
-            mode=mode,
-            scoreboard_url=_nba_scoreboard_url(now_dt),
-            now_dt=now_dt,
-            output_dir=out_dir,
-            feeds_root=f_root,
-            dry_run=dry_run,
-            fetch_json=fetcher,
-        )
-    if mode == "health-audit":
-        return _run_health_audit(
-            now_dt=now_dt,
-            output_dir=out_dir,
             allow_missing_ml_service=allow_missing_ml_service,
+            fetch_json=fetcher,
         )
-    raise ValueError(f"Unsupported automation mode: {mode!r}")
+    return _run_single_mode(
+        mode=mode,
+        now_dt=now_dt,
+        out_dir=out_dir,
+        f_root=f_root,
+        dry_run=dry_run,
+        allow_missing_ml_service=allow_missing_ml_service,
+        fetcher=fetcher,
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -458,13 +622,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--mode",
         required=True,
-        choices=(
-            "nfl-pregame-sync",
-            "nfl-postgame-settle",
-            "nba-pretip-sync",
-            "nba-postgame-settle",
-            "health-audit",
-        ),
+        choices=AUTOMATION_MODES,
     )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--now-utc", default=None)
@@ -481,7 +639,7 @@ def main(argv: list[str] | None = None) -> int:
         allow_missing_ml_service=args.allow_missing_ml_service,
     )
     print(json.dumps(result, ensure_ascii=True))
-    if args.mode == "health-audit" and result.get("status") == "FAIL":
+    if args.mode in {"health-audit", "auto-dispatch"} and result.get("status") == "FAIL":
         return 1
     return 0
 

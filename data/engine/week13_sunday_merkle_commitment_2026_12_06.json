@@ -2,8 +2,8 @@
   "schema": "gse_merkle_slate_commitment_v1",
   "slateKey": "w13_sunday_13game_sniper",
   "frozenAtUtc": "2026-12-06T16:51:09Z",
-  "committed_count": 7,
-  "merkle_root": "3c0255b5f8d1b610e427d43b4f288ee0f5d725da825c4f69534c386712b294c1",
+  "committed_count": 8,
+  "merkle_root": "4769a4f81ca1552169f3eb361f7f6aec78971536d2ae2c4831235f5740e4d8d4",
   "leaves": [
     {
       "pickId": "w13_sun_2026_13_cin_cle_1",
@@ -60,6 +60,14 @@
       "frozenAt": "2026-12-06T16:51:09Z",
       "kickoffAt": "2026-12-06T21:25Z",
       "grade": "A+"
+    },
+    {
+      "pickId": "w13_mnf_2026_13_dal_sea_8",
+      "canonicalPayload": "2026_13_DAL_SEA|TEAM_TOTAL|SEA Seahawks: Team Total Points UNDER 29.5|29.5|-113|A|2026-12-08T01:15Z",
+      "contentHash": "7abb50a3c80ab6bc5436952cfbca7db6715ccecbee2396177431543a3c350cf1",
+      "frozenAt": "2026-12-08T00:44:58Z",
+      "kickoffAt": "2026-12-08T01:15Z",
+      "grade": "A"
     }
   ],
   "targets": {

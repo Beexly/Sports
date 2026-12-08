@@ -1,14 +1,14 @@
 {
-  "seal_digest": "3c0255b5f8d1b610e427d43b4f288ee0f5d725da825c4f69534c386712b294c1",
-  "generated_at": "2026-12-06T16:51:09Z",
+  "seal_digest": "ec9845e475f145d232c1a13b44e5a6978add07153fda5f6ce7a2a31e30bfe45f",
+  "generated_at": "2026-12-08T00:44:58Z",
   "season": 2026,
   "week": 13,
   "projection_source_sha256": "0fc89f3246890a083ebcc30519f1ffc38c9607fb2847cb37c9405f803c3e6152",
   "counts": {
-    "evaluated": 21,
+    "evaluated": 23,
     "publish": 0,
-    "abstain": 3,
-    "pass": 18,
+    "abstain": 1,
+    "pass": 20,
     "total_markets_scanned": 3752
   },
   "main": [
@@ -294,6 +294,48 @@
       "rationale": "Pass discipline holds on BUF @ NE: projected odds track close enough to market equilibrium to avoid forced action.",
       "confidence_display": "78/100",
       "market_line": 0.0
+    },
+    {
+      "matchup": "DAL @ SEA",
+      "category": "PASS",
+      "selection": "DAL @ SEA | SEA Seahawks Team Total Review (Member Card Sealed)",
+      "decision": "ABSTAIN",
+      "publishAllowed": false,
+      "model_p": 0.5778,
+      "market_p": 0.5111,
+      "edge": 0.0,
+      "model_median": 27.18,
+      "rationale": "Monday night team-total qualification remains sealed for verified single-slate and season members prior to kickoff.",
+      "confidence_display": "58/100",
+      "market_line": 29.5
+    },
+    {
+      "matchup": "DAL @ SEA",
+      "category": "PASS",
+      "selection": "DAL @ SEA | Full Game Spread +6.0 Review",
+      "decision": "PASS",
+      "publishAllowed": false,
+      "model_p": 0.5405,
+      "market_p": 0.4977,
+      "edge": 0.0,
+      "model_median": -4.56,
+      "rationale": "Pass discipline holds on full-game spread as conservative interval sits inside the release margin.",
+      "confidence_display": "54/100",
+      "market_line": 6.0
+    },
+    {
+      "matchup": "DAL @ SEA",
+      "category": "PASS",
+      "selection": "DAL @ SEA | Full Game Total UNDER 51.5 Review",
+      "decision": "PASS",
+      "publishAllowed": false,
+      "model_p": 0.5573,
+      "market_p": 0.5193,
+      "edge": 0.0,
+      "model_median": 49.81,
+      "rationale": "Pass discipline holds on full-game total despite Lumen Field wind and Seattle right-side offensive line absences.",
+      "confidence_display": "56/100",
+      "market_line": 51.5
     }
   ],
   "watch": {

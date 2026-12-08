@@ -81,7 +81,7 @@
         "python",
         "scripts/ops/run_nfl_nba_hands_off_automation.py",
         "--mode",
-        "health-audit",
+        "auto-dispatch",
         "--allow-missing-ml-service"
       ],
       "script_paths": [
@@ -104,6 +104,21 @@
           "purpose": "10:00 CT morning NBA pretip & Sunday NFL pregame sync"
         },
         {
+          "name": "gse-hands-off-sun-main-t85m-inactives",
+          "cron": "35 16 * * 0",
+          "purpose": "Sun 10:35 AM CT main slate T-85m official inactives"
+        },
+        {
+          "name": "gse-hands-off-sat-nfl-t85m-inactives",
+          "cron": "35 16 * * 6",
+          "purpose": "Dec Sat NFL 10:35 AM CT T-85m official inactives"
+        },
+        {
+          "name": "gse-hands-off-sun-late-t85m-inactives",
+          "cron": "35 19 * * 0",
+          "purpose": "Sun 1:35 PM CT afternoon T-85m official inactives"
+        },
+        {
           "name": "gse-hands-off-fri-injury",
           "cron": "0 20 * * 5",
           "purpose": "Friday 14:00 CT NFL injury designation sweep"
@@ -117,6 +132,16 @@
           "name": "gse-hands-off-nba-pretip-lock",
           "cron": "30 22 * * *",
           "purpose": "16:30 CT daily NBA pretip lock sweep"
+        },
+        {
+          "name": "gse-hands-off-sun-snf-t85m-inactives",
+          "cron": "45 23 * * 0",
+          "purpose": "Sun 5:45 PM CT SNF T-85m official inactives"
+        },
+        {
+          "name": "gse-hands-off-monthu-t85m-inactives",
+          "cron": "45 23 * * 1,4",
+          "purpose": "Mon/Thu 5:45 PM CT T-85m/90m official inactives"
         }
       ],
       "memory": "1Gi",

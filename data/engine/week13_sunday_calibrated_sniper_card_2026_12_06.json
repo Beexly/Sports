@@ -1,6 +1,6 @@
 {
   "schema": "gse_week13_sunday_calibrated_card_v1",
-  "generated_at_utc": "2026-12-06T16:51:09Z",
+  "generated_at_utc": "2026-12-08T00:44:58Z",
   "slate_key": "w13_sunday_13game_sniper",
   "walkforward_verified_positive": true,
   "sniper_card": [
@@ -157,6 +157,31 @@
       "units": "1.0u",
       "environment": "outdoor",
       "kickoff_utc": "2026-12-06T21:25Z"
+    },
+    {
+      "pickId": "w13_mnf_2026_13_dal_sea_8",
+      "gameId": "2026_13_DAL_SEA",
+      "matchup": "DAL@SEA",
+      "market": "TEAM_TOTAL",
+      "selection": "SEA Seahawks: Team Total Points UNDER 29.5",
+      "line": 29.5,
+      "american_odds": -113,
+      "opp_american_odds": -103,
+      "market_fair_prob": 0.5111,
+      "price_source": "Pinnacle_Arcadia_889_2Sided",
+      "grade": "A",
+      "tier": "SNIPER_TIER_A",
+      "confidence": "58/100",
+      "p_situational_raw": 0.5497,
+      "p_coach_sim": 0.6357,
+      "p_mean": 0.5778,
+      "p_low_90": 0.5559,
+      "p_high_90": 0.5996,
+      "edge": 0.0666,
+      "ev_pct": 8.91,
+      "units": "1.0u",
+      "environment": "outdoor",
+      "kickoff_utc": "2026-12-08T01:15Z"
     }
   ],
   "started_historical_sniper_items": [],
@@ -252,132 +277,82 @@
           "confidence": "60/100"
         }
       ]
+    },
+    {
+      "id": "w13_sgp_2026_13_DAL_SEA_1",
+      "title": "SEA Ground-Control + Red-Zone Consolidation",
+      "matchup": "DAL @ SEA",
+      "marketOdds": "+216",
+      "fairOdds": "+205",
+      "confidence": "56/100",
+      "rationale": "Seattle home favorite script raises rush share for Zach Charbonnet with backfield injuries active.",
+      "legs": [
+        {
+          "matchup": "DAL @ SEA",
+          "selection": "SEA Seahawks -6.0",
+          "market": "Spread",
+          "confidence": "52/100"
+        },
+        {
+          "matchup": "DAL @ SEA",
+          "selection": "Zach Charbonnet Over 75.5 Rush Yds",
+          "market": "Rushing Yards",
+          "confidence": "56/100"
+        },
+        {
+          "matchup": "DAL @ SEA",
+          "selection": "Zach Charbonnet Anytime TD",
+          "market": "Touchdown",
+          "confidence": "64/100"
+        }
+      ]
+    },
+    {
+      "id": "w13_sgp_2026_13_DAL_SEA_2",
+      "title": "DAL Target Consolidation Combo",
+      "matchup": "DAL @ SEA",
+      "marketOdds": "+190",
+      "fairOdds": "+180",
+      "confidence": "58/100",
+      "rationale": "With Jake Ferguson, KaVontae Turpin, and Jonathan Mingo sidelined, Dallas targets focus on CeeDee Lamb and George Pickens.",
+      "legs": [
+        {
+          "matchup": "DAL @ SEA",
+          "selection": "Dak Prescott Over 23.5 Pass Completions",
+          "market": "Pass Completions",
+          "confidence": "55/100"
+        },
+        {
+          "matchup": "DAL @ SEA",
+          "selection": "CeeDee Lamb Over 82.5 Receiving Yds",
+          "market": "Receiving Yards",
+          "confidence": "60/100"
+        },
+        {
+          "matchup": "DAL @ SEA",
+          "selection": "George Pickens Over 63.5 Receiving Yds",
+          "market": "Receiving Yards",
+          "confidence": "56/100"
+        }
+      ]
     }
   ],
   "cross_game_parlays": [],
   "props_360_summary": {
-    "totalProjections": 78,
-    "gamesCovered": 13,
+    "totalProjections": 8,
+    "gamesCovered": 1,
     "highlights": [
-      {
-        "matchup": "BUF @ NE",
-        "player": "Josh Allen",
-        "team": "BUF",
-        "position": "QB",
-        "market": "Passing Yards",
-        "rangeLow": 243.0,
-        "medianProjection": 279.0,
-        "rangeHigh": 315.0,
-        "matchupRead": "Conserved passing volume inside New England Patriots venue conditions",
-        "confidence": "62/100"
-      },
-      {
-        "matchup": "CIN @ CLE",
-        "player": "Joe Burrow",
-        "team": "CIN",
-        "position": "QB",
-        "market": "Passing Yards",
-        "rangeLow": 237.0,
-        "medianProjection": 273.0,
-        "rangeHigh": 311.0,
-        "matchupRead": "Conserved passing volume inside Cleveland Browns venue conditions",
-        "confidence": "62/100"
-      },
-      {
-        "matchup": "SF @ NYG",
-        "player": "Brock Purdy",
-        "team": "SF",
-        "position": "QB",
-        "market": "Passing Yards",
-        "rangeLow": 227.0,
-        "medianProjection": 262.0,
-        "rangeHigh": 299.0,
-        "matchupRead": "Conserved passing volume inside New York Giants venue conditions",
-        "confidence": "62/100"
-      },
-      {
-        "matchup": "DET @ ATL",
-        "player": "Jared Goff",
-        "team": "DET",
-        "position": "QB",
-        "market": "Passing Yards",
-        "rangeLow": 224.0,
-        "medianProjection": 260.0,
-        "rangeHigh": 297.0,
-        "matchupRead": "Conserved passing volume inside Atlanta Falcons venue conditions",
-        "confidence": "62/100"
-      },
-      {
-        "matchup": "DAL @ SEA",
-        "player": "Sam Darnold",
-        "team": "SEA",
-        "position": "QB",
-        "market": "Passing Yards",
-        "rangeLow": 222.0,
-        "medianProjection": 259.0,
-        "rangeHigh": 296.0,
-        "matchupRead": "Conserved passing volume inside Seattle Seahawks venue conditions",
-        "confidence": "62/100"
-      },
-      {
-        "matchup": "DAL @ SEA",
-        "player": "Dak Prescott",
-        "team": "DAL",
-        "position": "QB",
-        "market": "Passing Yards",
-        "rangeLow": 212.0,
-        "medianProjection": 250.0,
-        "rangeHigh": 287.0,
-        "matchupRead": "Conserved passing volume inside Seattle Seahawks venue conditions",
-        "confidence": "62/100"
-      },
       {
         "matchup": "DAL @ SEA",
         "player": "Jaxon Smith-Njigba",
         "team": "SEA",
         "position": "WR",
         "market": "Receiving Yards",
-        "rangeLow": 119.5,
-        "medianProjection": 144.9,
-        "rangeHigh": 171.2,
-        "matchupRead": "Primary target share in DAL @ SEA",
-        "confidence": "60/100"
-      },
-      {
-        "matchup": "CIN @ CLE",
-        "player": "Ja'Marr Chase",
-        "team": "CIN",
-        "position": "WR",
-        "market": "Receiving Yards",
-        "rangeLow": 103.8,
-        "medianProjection": 126.3,
-        "rangeHigh": 150.8,
-        "matchupRead": "Primary target share in CIN @ CLE",
-        "confidence": "60/100"
-      },
-      {
-        "matchup": "PHI @ ARI",
-        "player": "DeVonta Smith",
-        "team": "PHI",
-        "position": "WR",
-        "market": "Receiving Yards",
-        "rangeLow": 84.8,
-        "medianProjection": 104.4,
-        "rangeHigh": 126.6,
-        "matchupRead": "Primary target share in PHI @ ARI",
-        "confidence": "60/100"
-      },
-      {
-        "matchup": "DET @ ATL",
-        "player": "Drake London",
-        "team": "ATL",
-        "position": "WR",
-        "market": "Receiving Yards",
-        "rangeLow": 78.3,
-        "medianProjection": 100.0,
-        "rangeHigh": 124.0,
-        "matchupRead": "Primary target share in DET @ ATL",
-        "confidence": "60/100"
+        "rangeLow": 99.0,
+        "medianProjection": 118.1,
+        "rangeHigh": 139.4,
+        "matchupRead": "Top target share with Cooper Kupp on reserve",
+        "confidence": "58/100"
       },
       {
         "matchup": "DAL @ SEA",
@@ -385,95 +360,83 @@
         "team": "DAL",
         "position": "WR",
         "market": "Receiving Yards",
-        "rangeLow": 67.3,
-        "medianProjection": 85.1,
-        "rangeHigh": 105.2,
-        "matchupRead": "Primary target share in DAL @ SEA",
-        "confidence": "60/100"
+        "rangeLow": 77.8,
+        "medianProjection": 95.1,
+        "rangeHigh": 114.7,
+        "matchupRead": "Expanded target volume with Jake Ferguson ruled out",
+        "confidence": "59/100"
       },
       {
-        "matchup": "JAX @ CHI",
-        "player": "Jakobi Meyers",
-        "team": "JAX",
+        "matchup": "DAL @ SEA",
+        "player": "Zach Charbonnet",
+        "team": "SEA",
+        "position": "RB",
+        "market": "Rushing Yards",
+        "rangeLow": 67.0,
+        "medianProjection": 83.8,
+        "rangeHigh": 102.1,
+        "matchupRead": "Lead back workload with Jadarian Price ruled out",
+        "confidence": "56/100"
+      },
+      {
+        "matchup": "DAL @ SEA",
+        "player": "George Pickens",
+        "team": "DAL",
         "position": "WR",
         "market": "Receiving Yards",
-        "rangeLow": 66.2,
-        "medianProjection": 83.0,
-        "rangeHigh": 102.8,
-        "matchupRead": "Primary target share in JAX @ CHI",
-        "confidence": "60/100"
+        "rangeLow": 56.9,
+        "medianProjection": 69.7,
+        "rangeHigh": 85.9,
+        "matchupRead": "Perimeter volume boost with three Dallas pass catchers out",
+        "confidence": "56/100"
       },
       {
-        "matchup": "DET @ ATL",
-        "player": "Jahmyr Gibbs",
-        "team": "DET",
+        "matchup": "DAL @ SEA",
+        "player": "Javonte Williams",
+        "team": "DAL",
         "position": "RB",
         "market": "Rushing Yards",
-        "rangeLow": 146.9,
-        "medianProjection": 180.6,
-        "rangeHigh": 215.8,
-        "matchupRead": "Lead ground volume behind active DET front",
-        "confidence": "61/100"
+        "rangeLow": 53.8,
+        "medianProjection": 68.2,
+        "rangeHigh": 84.7,
+        "matchupRead": "Lead Dallas rush share behind steady recent carry volume",
+        "confidence": "55/100"
       },
       {
-        "matchup": "BUF @ NE",
-        "player": "James Cook III",
-        "team": "BUF",
-        "position": "RB",
-        "market": "Rushing Yards",
-        "rangeLow": 113.9,
-        "medianProjection": 143.5,
-        "rangeHigh": 176.0,
-        "matchupRead": "Lead ground volume behind active BUF front",
-        "confidence": "61/100"
+        "matchup": "DAL @ SEA",
+        "player": "Dak Prescott",
+        "team": "DAL",
+        "position": "QB",
+        "market": "Passing Yards",
+        "rangeLow": 219.2,
+        "medianProjection": 256.0,
+        "rangeHigh": 299.4,
+        "matchupRead": "Balanced trailing-script volume against Seattle pass rush",
+        "confidence": "56/100"
       },
       {
-        "matchup": "SF @ NYG",
-        "player": "Christian McCaffrey",
-        "team": "SF",
-        "position": "RB",
-        "market": "Rushing Yards",
-        "rangeLow": 81.9,
-        "medianProjection": 104.4,
-        "rangeHigh": 128.6,
-        "matchupRead": "Lead ground volume behind active SF front",
-        "confidence": "61/100"
+        "matchup": "DAL @ SEA",
+        "player": "Sam Darnold",
+        "team": "SEA",
+        "position": "QB",
+        "market": "Passing Yards",
+        "rangeLow": 202.9,
+        "medianProjection": 234.2,
+        "rangeHigh": 272.0,
+        "matchupRead": "Right-side offensive line injuries and wet wind cap ceiling",
+        "confidence": "56/100"
       },
       {
-        "matchup": "CIN @ CLE",
-        "player": "Chase Brown",
-        "team": "CIN",
+        "matchup": "DAL @ SEA",
+        "player": "Emanuel Wilson",
+        "team": "SEA",
         "position": "RB",
         "market": "Rushing Yards",
-        "rangeLow": 72.9,
-        "medianProjection": 93.8,
-        "rangeHigh": 118.3,
-        "matchupRead": "Lead ground volume behind active CIN front",
-        "confidence": "61/100"
-      },
-      {
-        "matchup": "LAC @ TB",
-        "player": "Bucky Irving",
-        "team": "TB",
-        "position": "RB",
-        "market": "Rushing Yards",
-        "rangeLow": 70.4,
-        "medianProjection": 89.4,
-        "rangeHigh": 111.8,
-        "matchupRead": "Lead ground volume behind active TB front",
-        "confidence": "61/100"
-      },
-      {
-        "matchup": "WAS @ TEN",
-        "player": "Tony Pollard",
-        "team": "TEN",
-        "position": "RB",
-        "market": "Rushing Yards",
-        "rangeLow": 64.6,
-        "medianProjection": 82.2,
-        "rangeHigh": 101.8,
-        "matchupRead": "Lead ground volume behind active TEN front",
-        "confidence": "61/100"
+        "rangeLow": 18.4,
+        "medianProjection": 24.0,
+        "rangeHigh": 30.8,
+        "matchupRead": "Elevated rotational carry role behind Zach Charbonnet",
+        "confidence": "54/100"
       }
     ]
   }
