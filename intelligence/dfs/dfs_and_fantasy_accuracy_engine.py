@@ -502,6 +502,19 @@ def optimize_3_archetype_classic_portfolio(
             used_dst_names.update(lu[lu["position"] == "DST"]["player"].astype(str).tolist())
             prior_player_sets.append(set(lu["player"].astype(str).tolist()))
 
+    if selected_lineups:
+        from scripts.ops.dfs_stochastic_milp_optimizer import (
+            evaluate_dfs_portfolio_clark_and_overlay,
+        )
+
+        clark_audit = evaluate_dfs_portfolio_clark_and_overlay(
+            lineups=selected_lineups,
+            scenario_points=pool_fpts,
+            player_pool_order=pool_df["player"].astype(str).tolist(),
+        )
+        for lu in selected_lineups:
+            lu.attrs["clark_and_overlay_audit"] = clark_audit
+
     return selected_lineups
 
 

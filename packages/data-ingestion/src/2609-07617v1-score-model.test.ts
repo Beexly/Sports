@@ -1,38 +1,39 @@
 /**
- * Tests for ./2609-07617v1-score-model (arXiv:2609.07617v1, lane=win_spread_total).
- *
- * ACCEPTANCE GATE: Adopt the hybrid if the Trace-port beats the best single baseline (nflfastR wp) by >=0.01 log loss at >=2 of 3 progress checkpoints on the 2024-2025 test window AND is at least as well calibrated (ECE within 0.005); reject otherwise (fall back to the structural WP + temperature scaling, per the existing calibration stack).
+ * Tests for ./2609-07617v1-score-model (Xie & Muppidi 2026, arXiv:2609.07617v1).
  */
 
 import { describe, expect, it } from "vitest";
 import * as mod from "./2609-07617v1-score-model";
 
-describe("2609-07617v1 Forecasting the Winner of a Live", () => {
-  it("poisson pmf matches e^-1 at k=0, lambda=1", () => {
-    expect(mod.poissonPmf(0, 1)).toBeCloseTo(0.3679, 3);
-    expect(mod.poissonPmf(2, 2)).toBeCloseTo(0.2707, 3);
-    expect(mod.poissonPmf(-1, 1)).toBeNull();
+describe("2609-07617v1 Hierarchical Markov & Trace Conjugate Shrinkage", () => {
+  it("computes Eq. (7) deuce probability D(q) = q^2 / (q^2 + (1-q)^2)", () => {
+    expect(mod.deuceHoldProb(0.5)).toBeCloseTo(0.5, 10);
+    expect(mod.deuceHoldProb(0.65)!).toBeCloseTo((0.65 ** 2) / (0.65 ** 2 + 0.35 ** 2), 10);
+    expect(mod.deuceHoldProb(0)).toBeNull();
   });
-  it("normal cdf is 0.5 at zero and monotone", () => {
-    expect(mod.normalCdf(0)).toBeCloseTo(0.5, 6);
-    expect(mod.normalCdf(1.96)).toBeCloseTo(0.975, 2);
-    expect(mod.normalCdf(-1.96)).toBeCloseTo(0.025, 2);
+
+  it("evaluates exact point-to-game Markov hold probability", () => {
+    expect(mod.gameHoldProb(0.5, 0, 0)).toBeCloseTo(0.5, 10);
+    expect(mod.gameHoldProb(0.65, 0, 0)!).toBeGreaterThan(0.8);
+    expect(mod.gameHoldProb(0.65, 3, 0)!).toBeGreaterThan(mod.gameHoldProb(0.65, 0, 3)!);
+    expect(mod.gameHoldProb(1.1, 0, 0)).toBeNull();
   });
-  it("spread converts to win prob with favorite > 0.5", () => {
-    expect(mod.spreadToWinProb(0)).toBeCloseTo(0.5, 4);
-    expect(mod.spreadToWinProb(-7)).toBeGreaterThan(0.5);
-    expect(mod.spreadToWinProb(7)).toBeLessThan(0.5);
-    expect(mod.spreadToWinProb(0, -1)).toBeNull();
+
+  it("evaluates Trace Eq. (14)-(15) Bayesian conjugate shrinkage toward pre-match prior", () => {
+    expect(mod.selectTraceKappa(0.25)).toBe(640);
+    expect(mod.selectTraceKappa(0.5)).toBe(160);
+    expect(mod.selectTraceKappa(0.75)).toBe(40);
+    expect(mod.conjugateServeShrinkProb(60, 100, 0.5, 100)).toBeCloseTo(0.55, 8);
+    expect(mod.conjugateServeShrinkProb(0, 0, 0.62, 160)).toBeCloseTo(0.62, 8);
+    expect(mod.conjugateServeShrinkProb(10, 5, 0.5, 160)).toBeNull();
   });
-  it("total over-probability rises with the projection", () => {
-    const lo = mod.totalToOverProb(45, 40)!;
-    const hi = mod.totalToOverProb(45, 50)!;
-    expect(hi).toBeGreaterThan(lo);
-    expect(mod.totalToOverProb(45, 45)).toBeCloseTo(0.5, 6);
-  });
-  it("dixon-coles tau adjusts only low scorelines", () => {
-    expect(mod.dixonColesAdjustment(0, 0, -0.1)).toBeCloseTo(1.1, 10);
-    expect(mod.dixonColesAdjustment(1, 1, -0.1)).toBeCloseTo(1.1, 10);
-    expect(mod.dixonColesAdjustment(2, 1, -0.1)).toBe(1);
+
+  it("propagates symmetric serve rates to 0.5 match win probability and breaks symmetry properly", () => {
+    expect(mod.matchWinProb({ q1: 0.62, q2: 0.62, bestOfSets: 3 })).toBeCloseTo(0.5, 1);
+    const favored = mod.matchWinProb({ q1: 0.68, q2: 0.58, bestOfSets: 5 })!;
+    const leading = mod.matchWinProb({ q1: 0.62, q2: 0.62, sets1: 1, sets2: 0, bestOfSets: 3 })!;
+    expect(favored).toBeGreaterThan(0.75);
+    expect(leading).toBeGreaterThan(0.72);
+    expect(mod.matchWinProb({ q1: 0.6, q2: 0.6, sets1: 2, sets2: 0, bestOfSets: 3 })).toBe(1);
   });
 });

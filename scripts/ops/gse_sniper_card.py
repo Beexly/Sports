@@ -82,6 +82,8 @@ class SniperCandidate:
     rush_scheme_stress_tested: bool = True
     opposite_american_odds: Optional[float] = None
     pit_ledger_adapted: bool = True
+    model_family_probs: Optional[Tuple[float, ...]] = None
+    fair_gamble_cert_passed: bool = True
 
 
 def evaluate_sniper_candidate(
@@ -97,6 +99,9 @@ def evaluate_sniper_candidate(
 
     if not cand.pit_ledger_adapted:
         reasons.append("QUARANTINE_NON_ADAPTED_CALIBRATION")
+
+    if not cand.fair_gamble_cert_passed:
+        reasons.append("QUARANTINE_FAIR_GAMBLE_REGRET")
 
     if cand.opposite_american_odds is not None:
         from intelligence.calibration.pit_decision_ledger_and_devig_brier import (
@@ -134,6 +139,21 @@ def evaluate_sniper_candidate(
         )
 
     breakeven = american_odds_to_breakeven(cand.american_odds)
+    credal_gate: Optional[Dict[str, Any]] = None
+    if cand.model_family_probs is not None and len(cand.model_family_probs) >= 2:
+        from intelligence.calibration.fair_gamble_kelly_credal_evaluator import (
+            evaluate_credal_ambiguity_and_compendium_gate,
+        )
+
+        credal_gate = evaluate_credal_ambiguity_and_compendium_gate(
+            family_probs=cand.model_family_probs,
+            breakeven_prob=breakeven,
+        )
+        if not credal_gate["approved_by_credal_gate"]:
+            reasons.append(
+                f"QUARANTINE_CREDAL_AMBIGUITY:{credal_gate['credal_lower']:.4f}<{breakeven:.4f}"
+            )
+
     ci_penalty = max(0.0, float(cand.cross_layer_ci_penalty or 0.0))
     effective_p_low_90 = max(0.0, cand.p_low_90 - ci_penalty)
     conservative_edge_vs_vig = effective_p_low_90 - breakeven
@@ -148,6 +168,7 @@ def evaluate_sniper_candidate(
         "effective_p_low_90": round(effective_p_low_90, 4),
         "cross_layer_ci_penalty": round(ci_penalty, 4),
         "conservative_edge_vs_vig": round(conservative_edge_vs_vig, 4),
+        "credal_gate": credal_gate,
     }
 
 
@@ -160,6 +181,8 @@ def build_sniper_card(
     rolling_units: float = 0.0,
     clv_30d: float = 0.0,
     output_path: Path = ACTIVE_CARD_PATH,
+    beuoy_ensemble_seq: Optional[Any] = None,
+    fair_gamble_history: Optional[Tuple[Any, Any]] = None,
 ) -> Dict[str, Any]:
     now_iso = datetime.now(timezone.utc).isoformat()
     kill_switch = evaluate_weekly_regress_kill_switch(rolling_units=rolling_units, clv_30d=clv_30d)
@@ -198,6 +221,22 @@ def build_sniper_card(
     else:
         status = "PASS_WALKFORWARD_PENDING"
 
+    beuoy_consensus = None
+    fair_gamble_audit = None
+    if beuoy_ensemble_seq is not None:
+        from intelligence.calibration.fair_gamble_kelly_credal_evaluator import (
+            evaluate_beuoy_bayesian_kelly_consensus,
+        )
+
+        beuoy_consensus = evaluate_beuoy_bayesian_kelly_consensus(beuoy_ensemble_seq)
+    if fair_gamble_history is not None:
+        from intelligence.calibration.fair_gamble_kelly_credal_evaluator import (
+            evaluate_fair_gamble_regret_and_calibration,
+        )
+
+        fg_probs, fg_outcomes = fair_gamble_history
+        fair_gamble_audit = evaluate_fair_gamble_regret_and_calibration(fg_probs, fg_outcomes)
+
     payload = {
         "schema": "gse.sniper5_card.v1",
         "generated_utc": now_iso,
@@ -207,6 +246,8 @@ def build_sniper_card(
         "target_range": f"{min_weekly_plays}-{max_weekly_plays}",
         "kill_switch": kill_switch,
         "walkforward_summary": walkforward_summary,
+        "beuoy_consensus": beuoy_consensus,
+        "fair_gamble_audit": fair_gamble_audit,
         "plays": selected if unlocked else [],
         "quarantined_count": len(quarantined),
         "quarantined_reasons_sample": [q["reasons"] for q in quarantined[:8]],

@@ -1,0 +1,895 @@
+{
+  "schema": "gse.bib35_verified_corpus_receipt.v1",
+  "generated_at_utc": "2026-12-08T08:16:32Z",
+  "total_entries": 35,
+  "arxiv_pdfs_verified": 34,
+  "retracted_count": 0,
+  "internal_compendia_verified": 1,
+  "entries": [
+    {
+      "index": 1,
+      "bibtex_key": "xie2026forecastingwinnerlivetennis",
+      "arxiv_id": "2609.07617v1",
+      "url": "https://arxiv.org/abs/2609.07617",
+      "pdf_sha256": "1dea0bdb51daf3fced18b17b067ae1e8aae6d491b61bd04114757c7d9f56e031",
+      "pdf_bytes": 829773,
+      "chars_extracted": 38354,
+      "retracted": false,
+      "title": "Forecasting the Winner of a Live Tennis Match",
+      "authors": [
+        "Charles Xie",
+        "Aneesh Muppidi"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "lane": "live_state_markov_and_shrinkage",
+      "wired_modules": [
+        "packages/data-ingestion/src/2609-07617v1-score-model.ts",
+        "intelligence/calibration/fair_gamble_kelly_credal_evaluator.py"
+      ],
+      "abstract_ascii": "With the rise of live sports betting in recent years, tennis forecasting has expanded from pre-match prediction to models that update win probabilities as a match unfolds. A central challenge in creating such a model is the constant need for models to adapt to score and performance changes. This study examines how pre-match and live information can be most effectively integrated into a model to produce accurate win-probability estimates. The analysis uses 8,222 Grand Slam matches containing a total of 1,505,355 points. Five models were evaluated using a chronological split, with matches from 2011-2021 used for training, 2022 for validation, and 2023-2024 for testing. Trace, a hybrid model, achieved accuracies of 76.06%, 82.15%, and 88.34% at 25%, 50%, and 75% match progress, suggesting that hybrid modeling is a practical approach to live tennis forecasting."
+    },
+    {
+      "index": 2,
+      "bibtex_key": "fischer2024matchpredictionssoccermachine",
+      "arxiv_id": "2408.08331v1",
+      "url": "https://arxiv.org/abs/2408.08331",
+      "pdf_sha256": "3f3ec2ff471b38b4daa29531acdedff3a3cbd074809b3c574f6da43d816bdfd1",
+      "pdf_bytes": 563868,
+      "chars_extracted": 28907,
+      "retracted": false,
+      "title": "Match predictions in soccer: Machine learning vs. Poisson approaches",
+      "authors": [
+        "Mirko Fischer",
+        "Andreas Heuer"
+      ],
+      "categories": [
+        "stat.AP"
+      ],
+      "lane": "model_family_comparison",
+      "wired_modules": [
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py"
+      ],
+      "abstract_ascii": "Predicting the results of soccer matches is of great interest. This is not only due to the popularity of the sport and the joy of private \"betting rounds\", but also due to the large sports betting market. Where previously expert knowledge and intuition were used, today there are models that analyze large amounts of data and make predictions based on them. In addition to Poisson models, approaches that belong to the machine learning (ML) category are increasingly being used. These include, for example, neural network or random forest models, which are compared in this article with each other as well as with Poisson models with regard to single-match prediction. In each case, the match results of a season are used as the data basis. The analysis is carried out for 5 European top leagues. A statistical analysis shows that the performance levels of the teams do not change systematically during a season. In order to characterize performance levels as accurately as possible, all match results, except from the match to be predicted, can be used as features with equal weighting. It can be seen that both, the exact choice of features and the choice of model, have only a minor influence on the prediction quality. Possible improvements in match prediction are discussed."
+    },
+    {
+      "index": 3,
+      "bibtex_key": "mciver2025marchmadnesstournamentpredictions",
+      "arxiv_id": "2503.21790v1",
+      "url": "https://arxiv.org/abs/2503.21790",
+      "pdf_sha256": "878d7ca11d568cb28ffb2aab30442bba8bdae7a029c143f221b7671c2998e2df",
+      "pdf_bytes": 1016524,
+      "chars_extracted": 20027,
+      "retracted": false,
+      "title": "March Madness Tournament Predictions Model: A Mathematical Modeling Approach",
+      "authors": [
+        "Christian McIver",
+        "Karla Avalos",
+        "Nikhil Nayak"
+      ],
+      "categories": [
+        "stat.AP",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "lane": "tournament_log_odds_and_spearman",
+      "wired_modules": [
+        "intelligence/calibration/fair_gamble_kelly_credal_evaluator.py"
+      ],
+      "abstract_ascii": "This paper proposes a model to predict the outcome of the March Madness tournament based on historical NCAA basketball data since 2013. The framework of this project is a simplification of the FiveThrityEight NCAA March Madness prediction model, where the only four predictors of interest are Adjusted Offensive Efficiency (ADJOE), Adjusted Defensive Efficiency (ADJDE), Power Rating, and Two-Point Shooting Percentage Allowed. A logistic regression was utilized with the aforementioned metrics to generate a probability of a particular team winning each game. Then, a tournament simulation is developed and compared to real-world March Madness brackets to determine the accuracy of the model. Accuracies of performance were calculated using a naive approach and a Spearman rank correlation coefficient."
+    },
+    {
+      "index": 4,
+      "bibtex_key": "jimenez2023sportsbettingapplicationneural",
+      "arxiv_id": "2307.13807v1",
+      "url": "https://arxiv.org/abs/2307.13807",
+      "pdf_sha256": "5d78d700da330340c022224199480e604368afeb0f05f9063567f961a44210fe",
+      "pdf_bytes": 1621478,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Sports Betting: an application of neural networks and modern portfolio theory to the English Premier League",
+      "authors": [
+        "Vlez Jimnez",
+        "Romn Alberto",
+        "Lecuanda Ontiveros",
+        "Jos Manuel",
+        "Edgar Possani"
+      ],
+      "categories": [
+        "q-fin.PM",
+        "cs.LG"
+      ],
+      "lane": "portfolio_betting_mpt",
+      "wired_modules": [
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py",
+        "packages/prediction-engine/src/sizing/multivariate-kelly.ts"
+      ],
+      "abstract_ascii": "This paper presents a novel approach for optimizing betting strategies in sports gambling by integrating Von Neumann-Morgenstern Expected Utility Theory, deep learning techniques, and advanced formulations of the Kelly Criterion. By combining neural network models with portfolio optimization, our method achieved remarkable profits of 135.8% relative to the initial wealth during the latter half of the 20/21 season of the English Premier League. We explore complete and restricted strategies, evaluating their performance, risk management, and diversification. A deep neural network model is developed to forecast match outcomes, addressing challenges such as limited variables. Our research provides valuable insights and practical applications in the field of sports betting and predictive modeling."
+    },
+    {
+      "index": 5,
+      "bibtex_key": "beuoy2026kellybettingbayesianmodel",
+      "arxiv_id": "2602.09982v1",
+      "url": "https://arxiv.org/abs/2602.09982",
+      "pdf_sha256": "6aa6b28e0f2e8e13e767cb30a1a110fc5bbf9cb7514d9cd6c217b8e07cb91979",
+      "pdf_bytes": 2204652,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Kelly Betting as Bayesian Model Evaluation: A Framework for Time-Updating Probabilistic Forecasts",
+      "authors": [
+        "Michael Beuoy"
+      ],
+      "categories": [
+        "stat.ME"
+      ],
+      "lane": "bayesian_kelly_evaluation",
+      "wired_modules": [
+        "intelligence/calibration/fair_gamble_kelly_credal_evaluator.py",
+        "scripts/ops/gse_sniper_card.py"
+      ],
+      "abstract_ascii": "This paper proposes a new way of evaluating the accuracy and validity of probabilistic forecasts that change over time (such as an in-game win probability model, or an election forecast). Under this approach, each model to be evaluated is treated as a canonical Kelly bettor, and the models are pitted against each other in an iterative betting contest. The growth or decline of each model's bankroll serves as the evaluation metric. Under this approach, market consensus probabilities and implied model credibilities can be updated real time as each model updates, and do not require one to wait for the final outcome. Using a simulation model, it will be shown that this method is in general more accurate than traditional average log-loss and Brier score methods at distinguishing a correct model from an incorrect model. This Kelly approach is shown to have a direct mathematical and conceptual analogue to Bayesian inference, with bankroll serving as a proxy for Bayesian credibility."
+    },
+    {
+      "index": 6,
+      "bibtex_key": "rezaei2026predicting2026fifaworld",
+      "arxiv_id": "2606.24171v1",
+      "url": "https://arxiv.org/abs/2606.24171",
+      "pdf_sha256": "a4243ae0f9e85fd581093a67c4fc5bf87d96cf7acb6b8fd9fc2df447ea5aea59",
+      "pdf_bytes": 611693,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Predicting the 2026 FIFA World Cup with Sufficient Dimension Reduction of Elo Rating Histories",
+      "authors": [
+        "Mina Rezaei",
+        "S. Yaser Samadi"
+      ],
+      "categories": [
+        "stat.AP"
+      ],
+      "lane": "sdr_elo_ratings",
+      "wired_modules": [
+        "intelligence/features/wave_ab_hmm_trench_movement_and_sdr_kernels.py"
+      ],
+      "abstract_ascii": "We study probabilistic forecasting of the 2026 FIFA World Cup, the first edition with 48 teams and an added Round of 32. The main idea is to describe team strength not only by the current Elo rating, but by a short history of recent Elo differences. We then reduce this history to a few informative directions using categorical sufficient dimension reduction (SDR). The reduced scores are used in a Poisson double-regression model for home and away goals, which gives full outcome probabilities. We compare eleven models, including logistic regression, standard Poisson regression, ARIMA, and neural-network forecasts of the Elo series, gradient boosting, an ensemble model, and four categorical SDR variants based on sliced inverse regression (SIR) and sliced average variance estimation (SAVE). The models are evaluated out of sample on the 2018 and 2022 World Cups using the ranked probability score (RPS). The results show that SDR-based poisson models improve the traditional approaches, suggesting that recent Elo history contains useful predictive information that is not captured by the current Elo difference alone."
+    },
+    {
+      "index": 7,
+      "bibtex_key": "derr2025forecastevaluationrelationshipregret",
+      "arxiv_id": "2401.14483v4",
+      "url": "https://arxiv.org/abs/2401.14483",
+      "pdf_sha256": "a0bb8198bf78ffa751a2c31a539f3f65e0f7619972ece169079549dd682fbc7d",
+      "pdf_bytes": 989864,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Evaluation Metrics as Averaged Outcomes of Fair Gambles",
+      "authors": [
+        "Rabanus Derr",
+        "Robert C. Williamson"
+      ],
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ],
+      "lane": "fair_gamble_regret_calibration",
+      "wired_modules": [
+        "intelligence/calibration/fair_gamble_kelly_credal_evaluator.py",
+        "scripts/ops/gse_sniper_card.py"
+      ],
+      "abstract_ascii": "In the current practices of machine learning, the evaluation of forecasts has become a cornerstone of scientific progress. A multitude of evaluation metrics have been suggested and used to qualify \"good\" forecasts. What do those metrics share? How are they related? In this work, we use a protocol borrowed from game-theoretic probability to show that a large part of evaluation metrics can be viewed as averaged outcomes of fair gambles. Intuitively, a fair gambler is one which a forecaster would expect to fail. Hence, the gambler's ability to gain disproves the quality of the forecast. Standard evaluation metrics are then variants of choices of such fair gambles. In particular, this choice is structured along two dimensions, one of which separates calibration-type and regret-type metrics. In particular, this framework sheds light on the relationship of calibration and regret showing a theoretical equivalence in their ability to evaluate when being scaled appropriately, but the incomparability of obtained scores."
+    },
+    {
+      "index": 8,
+      "bibtex_key": "wang2026worldcuparenafinegrainedevaluationlanguage",
+      "arxiv_id": "2607.18084v2",
+      "url": "https://arxiv.org/abs/2607.18084",
+      "pdf_sha256": "49b250254fb65c2fd22e6e2537e4c671a0d15eb0857b1bd87047712b1d69062e",
+      "pdf_bytes": 756155,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "WorldCupArena: Fine-Grained Evaluation of Language Models and Deep-Research Agents on Football Forecasting",
+      "authors": [
+        "Zhaokai Wang",
+        "Tianlin Gui",
+        "Jiayuan Rao",
+        "Shangzhe Di",
+        "Yihong Tang",
+        "Dingli Liang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "lane": "agentic_forecasting_benchmark",
+      "wired_modules": [
+        "intelligence/calibration/fair_gamble_kelly_credal_evaluator.py",
+        "packages/data-ingestion/src/scoreline-metric-2607.ts"
+      ],
+      "abstract_ascii": "Predicting a football match before kickoff requires more than knowing past results: a model must use changing information and make a clear prediction before the answer is available. We present WorldCupArena, a dynamic benchmark for language models and deep-research agents. The 2026 FIFA World Cup is its first evaluation, and the same process can be reused for future leagues and cups. Before each match, a model either receives a common evidence package or searches for information itself. It predicts the result and score, likely players and events, match statistics, and the outcome of the competition. After the match, these predictions are compared with the recorded result. We report result accuracy, exact-score accuracy, and a scoreline score that gives some credit when a predicted score is close but not exact, together with scores for the other prediction tasks. Across systems, similar result accuracy can mask larger differences in detailed predictions. Four systems predicted champion Spain, and two of them also recovered the exact final pairing. Compared with betting-market and human-fan baselines, the best system shows only small gains in result and exact-score accuracy, but a clearer gain in Scoreline. New schedules can be added as they begin, allowing the benchmark to evaluate future models without using outcomes that are already known. Code, predictions and evaluation scripts will be publicly released."
+    },
+    {
+      "index": 9,
+      "bibtex_key": "uhrin2021optimalsportsbettingstrategies",
+      "arxiv_id": "2107.08827v1",
+      "url": "https://arxiv.org/abs/2107.08827",
+      "pdf_sha256": "ce441057a89578523539a19c62d57ba87dd00be150b75027f1106d6b6483d600",
+      "pdf_bytes": 379802,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Optimal sports betting strategies in practice: an experimental review",
+      "authors": [
+        "Matej Uhrn",
+        "Gustav ourek",
+        "Ondej Hubek",
+        "Filip elezn"
+      ],
+      "categories": [
+        "q-fin.PM",
+        "cs.CE",
+        "q-fin.RM"
+      ],
+      "lane": "drawdown_fractional_kelly",
+      "wired_modules": [
+        "packages/prediction-engine/src/markets/2107-08827v1-fractional-kelly-sizing.ts",
+        "intelligence/calibration/pit_decision_ledger_and_devig_brier.py"
+      ],
+      "abstract_ascii": "We investigate the most popular approaches to the problem of sports betting investment based on modern portfolio theory and the Kelly criterion. We define the problem setting, the formal investment strategies, and review their common modifications used in practice. The underlying purpose of the reviewed modifications is to mitigate the additional risk stemming from the unrealistic mathematical assumptions of the formal strategies. We test the resulting methods using a unified evaluation protocol for three sports: horse racing, basketball and soccer. The results show the practical necessity of the additional risk-control methods and demonstrate their individual benefits. Particularly, we show that an adaptive variant of the popular ``fractional Kelly'' method is a very suitable choice across a wide range of settings."
+    },
+    {
+      "index": 10,
+      "bibtex_key": "vanbommel2016adjustingscorekeeperbiasnba",
+      "arxiv_id": "1602.08754v2",
+      "url": "https://arxiv.org/abs/1602.08754",
+      "pdf_sha256": "d48b4785cab9709ce748abb1336fcd938a38db09665d7003caa31e434e1e5859",
+      "pdf_bytes": 2564069,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Adjusting for Scorekeeper Bias in NBA Box Scores",
+      "authors": [
+        "Matthew van Bommel",
+        "Luke Bornn"
+      ],
+      "categories": [
+        "stat.AP"
+      ],
+      "lane": "measurement_bias_shrinkage",
+      "wired_modules": [
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py"
+      ],
+      "abstract_ascii": "Box score statistics in the National Basketball Association are used to measure and evaluate player performance. Some of these statistics are subjective in nature and since box score statistics are recorded by scorekeepers hired by the home team for each game, there exists potential for inconsistency and bias. These inconsistencies can have far reaching consequences, particularly with the rise in popularity of daily fantasy sports. Using box score data, we estimate models able to quantify both the bias and the generosity of each scorekeeper for two of the most subjective statistics: assists and blocks. We then use optical player tracking data for the 2014-2015 season to improve the assist model by including other contextual spatio-temporal variables such as time of possession, player locations, and distance traveled. From this model, we present results measuring the impact of the scorekeeper and of the other contextual variables on the probability of a pass being recorded as an assist. Results for adjusting season assist totals to remove scorekeeper influence are also presented."
+    },
+    {
+      "index": 11,
+      "bibtex_key": "bergman2021optimizingexpectedmaximumlinear",
+      "arxiv_id": "2112.07002v1",
+      "url": "https://arxiv.org/abs/2112.07002",
+      "pdf_sha256": "30d85ef989a196ed880d5a59f640f829af5b8bece70ad9997fef5f23edecc05f",
+      "pdf_bytes": 580599,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Optimizing the expected maximum of two linear functions defined on a multivariate Gaussian distribution",
+      "authors": [
+        "David Bergman",
+        "Carlos Cardonha",
+        "Jason Imbrogno",
+        "Leonardo Lozano"
+      ],
+      "categories": [
+        "math.OC"
+      ],
+      "lane": "exact_clark_gaussian_max_dfs",
+      "wired_modules": [
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py",
+        "scripts/ops/dfs_stochastic_milp_optimizer.py"
+      ],
+      "abstract_ascii": "We study stochastic optimization problems with objective function given by the expectation of the maximum of two linear functions defined on the component random variables of a multivariate Gaussian distribution. We consider random variables that are arbitrarily correlated, and we show that the problem is NP-hard even if the space of feasible solutions is unconstrained. We exploit a closed-form expression for the objective function from the literature to construct a cutting-plane algorithm that can be seen as an extension of the integer L-shaped method for a highly nonlinear function, which includes the evaluation of the c.d.f and p.d.f of a standard normal random variable with decision variables as part of the arguments. To exhibit the model's applicability, we consider two featured applications. The first is daily fantasy sports, where the algorithm identifies entries with positive returns during the 2018-2019 National Football League season. The second is a special case of makespan minimization for two parallel machines and jobs with uncertain processing times; for the special case where the jobs are uncorrelated, we prove the equivalence between its deterministic and stochastic versions and show that our algorithm can deliver a constant-factor approximation guarantee for the problem. The results of our computational evaluation involving synthetic and real-world data suggest that our discretization and upper bounding techniques lead to significant computational improvements and that the proposed algorithm outperforms sub-optimal solutions approaches."
+    },
+    {
+      "index": 12,
+      "bibtex_key": "baughman2021deepartificialintelligencefantasy",
+      "arxiv_id": "2111.02874v1",
+      "url": "https://arxiv.org/abs/2111.02874",
+      "pdf_sha256": "da1ef8d2dd3302e53e8d3692b4767842129fdde7acc93be6c5d4d202237771fc",
+      "pdf_bytes": 2156696,
+      "chars_extracted": 32045,
+      "retracted": false,
+      "title": "Deep Artificial Intelligence for Fantasy Football Language Understanding",
+      "authors": [
+        "Aaron Baughman",
+        "Micah Forester",
+        "Jeff Powell",
+        "Eduardo Morales",
+        "Shaun McPartlin",
+        "Daniel Bohm"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "lane": "fantasy_nlp_entity_signals",
+      "wired_modules": [
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py"
+      ],
+      "abstract_ascii": "Fantasy sports allow fans to manage a team of their favorite athletes and compete with friends. The fantasy platform aligns the real-world statistical performance of athletes to fantasy scoring and has steadily risen in popularity to an estimated 9.1 million players per month with 4.4 billion player card views on the ESPN Fantasy Football platform from 2018-2019. In parallel, the sports media community produces news stories, blogs, forum posts, tweets, videos, podcasts and opinion pieces that are both within and outside the context of fantasy sports. However, human fantasy football players can only analyze an average of 3.9 sources of information. Our work discusses the results of a machine learning pipeline to manage an ESPN Fantasy Football team. The use of trained statistical entity detectors and document2vector models applied to over 100,000 news sources and 2.3 million articles, videos and podcasts each day enables the system to comprehend natural language with an analogy test accuracy of 100% and keyword test accuracy of 80%. Deep learning feedforward neural networks provide player classifications such as if a player will be a bust, boom, play with a hidden injury or play meaningful touches with a cumulative 72% accuracy. Finally, a multiple regression ensemble uses the deep learning output and ESPN projection data to provide a point projection for each of the top 500+ fantasy football players in 2018. The point projection maintained a RMSE of 6.78 points. The best fit probability density function from a set of 24 is selected to visualize score spreads. Within the first 6 weeks of the product launch, the total number of users spent a cumulative time of over 4.6 years viewing our AI insights. The training data for our models was provided by a 2015 to 2016 web archive from Webhose, ESPN statistics, and Rotowire injury reports. We used 2017 fantasy football data as a test set."
+    },
+    {
+      "index": 13,
+      "bibtex_key": "rosenof2024improvingalgorithmsfantasybasketball",
+      "arxiv_id": "2307.02188v5",
+      "url": "https://arxiv.org/abs/2307.02188",
+      "pdf_sha256": "e3b7151f84b734582beb8fe6058c642a03c599b610fba2be4060658c163ef6db",
+      "pdf_bytes": 602985,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Improving Algorithms for Fantasy Basketball",
+      "authors": [
+        "Zach Rosenof"
+      ],
+      "categories": [
+        "stat.ME"
+      ],
+      "lane": "variance_aware_g_score",
+      "wired_modules": [
+        "packages/prediction-engine/src/fantasy/g-score.ts",
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py"
+      ],
+      "abstract_ascii": "Fantasy basketball has a rich underlying mathematical structure which makes optimal drafting strategy unclear. A central issue for category leagues is how to aggregate a player's statistics from all categories into a single number representing general value. It is shown that under a simplified model of fantasy basketball, a novel metric dubbed the \"G-score\" is appropriate for this purpose. The traditional metric used by analysts, \"Z-score\", is a special case of the G-score under the condition that future player performances are known exactly. The distinction between Z-score and G-score is particularly meaningful for head-to-head formats, because there is a large degree of uncertainty in player performance from one week to another. Simulated fantasy basketball seasons with head-to-head scoring provide evidence that G-scores do in fact outperform Z-scores in that context."
+    },
+    {
+      "index": 14,
+      "bibtex_key": "parshall2025geneticalgorithmoptimizingfantasy",
+      "arxiv_id": "2511.17535v1",
+      "url": "https://arxiv.org/abs/2511.17535",
+      "pdf_sha256": "1182ba2089f5465c9e5b7ec0b9e6e32c03aa189229b5c387e3d2ea591dce4339",
+      "pdf_bytes": 525971,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "A Genetic Algorithm for Optimizing Fantasy Football Trades with Playoff Biasing",
+      "authors": [
+        "Evan Parshall",
+        "Junaid Ali",
+        "Michael Zimmerman"
+      ],
+      "categories": [
+        "cs.NE"
+      ],
+      "lane": "playoff_biased_horizon_valuation",
+      "wired_modules": [
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py"
+      ],
+      "abstract_ascii": "Fantasy football leagues involve strategic player trades to optimize team performance. However, identifying optimal trades is complex due to varying player projections, positional needs, and league-specific scoring. Existing approaches focus on team selection or lineup optimization, but automated trade generation remains underexplored. In this paper, an algorithm that generates optimal trades, biasing toward improved playoff performance while maintaining apparent fairness for negotiation is explored. We introduce a genetic algorithm for fantasy football trade optimization, building on existing frameworks for team selection and lineup generation. The algorithm initializes with single-player trades, evolves through custom mutations (add/remove players, combine trades, exchange players, add from other trades, and spawn new trades), and uses team-specific elitism to preserve diversity. The cost function incorporates a playoff-weighted gain for the user's team (while maintaining apparent fairness), opponent gain, and fairness penalty. Integration with ESPN data sources enables real-time projections for all positions, including kickers and defenses. On a 12-team ESPN league (Week 8, 2025), the algorithm generated trades that upgraded the projected point totals of both the trade initiator and trade partner by nearly 3 fantasy points per week ensuring positive gains for both teams. The algorithm demonstrates effective trade optimization, with potential extensions to other fantasy sports or combinatorial problems requiring temporal biasing. Open-source implementation enables practical use and further research."
+    },
+    {
+      "index": 15,
+      "bibtex_key": "baughman2022largescalediversecombinatorial",
+      "arxiv_id": "2111.02859v3",
+      "url": "https://arxiv.org/abs/2111.02859",
+      "pdf_sha256": "3e56f77de35053108d493da89b5f6a0ce687fa71238f665ddffcdc21a7727013",
+      "pdf_bytes": 1935284,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Large Scale Diverse Combinatorial Optimization: ESPN Fantasy Football Player Trades",
+      "authors": [
+        "Aaron Baughman",
+        "Daniel Bohm",
+        "Micah Forster",
+        "Eduardo Morales",
+        "Jeff Powell",
+        "Shaun McPartlin",
+        "Raja Hebbar",
+        "Kavitha Yogaraj",
+        "Yoshika Chhabra",
+        "Sudeep Ghosh",
+        "Rukhsan Ul Haq",
+        "Arjun Kashyap"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "lane": "diverse_combinatorial_trades",
+      "wired_modules": [
+        "intelligence/ops/mlops_drift_lineage_memory_hub.py",
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py"
+      ],
+      "abstract_ascii": "Even skilled fantasy football managers can be disappointed by their mid-season rosters as some players inevitably fall short of draft day expectations. Team managers can quickly discover that their team has a low score ceiling even if they start their best active players. A novel and diverse combinatorial optimization system proposes high volume and unique player trades between complementary teams to balance trade fairness. Several algorithms create the valuation of each fantasy football player with an ensemble of computing models: Quantum Support Vector Classifier with Permutation Importance (QSVC-PI), Quantum Support Vector Classifier with Accumulated Local Effects (QSVC-ALE), Variational Quantum Circuit with Permutation Importance (VQC-PI), Hybrid Quantum Neural Network with Permutation Importance (HQNN-PI), eXtreme Gradient Boosting Classifier (XGB), and Subject Matter Expert (SME) rules. The valuation of each player is personalized based on league rules, roster, and selections. The cost of trading away a player is related to a team's roster, such as the depth at a position, slot count, and position importance. Teams are paired together for trading based on a cosine dissimilarity score so that teams can offset their strengths and weaknesses. A knapsack 0-1 algorithm computes outgoing players for each team. Postprocessors apply analytics and deep learning models to measure 6 different objective measures about each trade. Over the 2020 and 2021 National Football League (NFL) seasons, a group of 24 experts from IBM and ESPN evaluated trade quality through 10 Football Error Analysis Tool (FEAT) sessions. Our system started with 76.9% of high-quality trades and was deployed for the 2021 season with 97.3% of high-quality trades. To increase trade quantity, our quantum, classical, and rules-based computing have 100% trade uniqueness. We use Qiskit's quantum simulators throughout our work."
+    },
+    {
+      "index": 16,
+      "bibtex_key": "gullholm2024diversitykeyfantasyfootball",
+      "arxiv_id": "2211.02417v3",
+      "url": "https://arxiv.org/abs/2211.02417",
+      "pdf_sha256": "f1dc2b9b9429e33dc287fcdc57207f09501b80a6aac1545a92df5f2619771f6b",
+      "pdf_bytes": 764504,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Diversity is Key: Fantasy football dream teams under budget constraints",
+      "authors": [
+        "Josef Gullholm",
+        "Jil Klnder",
+        "Julie Rowlett",
+        "Jonathan Stlberg"
+      ],
+      "categories": [
+        "physics.soc-ph"
+      ],
+      "lane": "budgeted_roster_diversity",
+      "wired_modules": [
+        "scripts/ops/dfs_stochastic_milp_optimizer.py",
+        "packages/prediction-engine/src/dfs/dominance-pruning.ts"
+      ],
+      "abstract_ascii": "Given a fixed budget for player salaries, what is the distribution of salaries of the top scoring teams? We investigated this question using the wealth of data available from fantasy premier league football (soccer). Using the players' data from past seasons, for several seasons and several different budget constraints, we identified the highest scoring fantasy team for each season subject to each budget constraint. We then investigated quantifiable characteristics of these teams. Interestingly, across nearly every variable that is significant to the game of football and the budget, these top teams display diversity across these variables. Furthermore, randomly assembled teams would statistically \\em not \\em display such diversity across these variables. Our results indicate that diversity across these variables, including salaries, is a general feature of top performing teams. Moreover, in the process of obtaining these results we developed a data cleaning (or data reduction) algorithm that drastically reduced the amount of data to be analyzed."
+    },
+    {
+      "index": 17,
+      "bibtex_key": "obrien2020identificationskillonlinegame",
+      "arxiv_id": "2009.01206v1",
+      "url": "https://arxiv.org/abs/2009.01206",
+      "pdf_sha256": "33fff8a7e2617e635ccbf5aaa14e4f61b84e3ba2205f705afce8a7799841fc38",
+      "pdf_bytes": 3175055,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Identification of skill in an online game: The case of Fantasy Premier League",
+      "authors": [
+        "Joseph D. O'Brien",
+        "James P. Gleeson",
+        "David J. P. O'Sullivan"
+      ],
+      "categories": [
+        "physics.soc-ph"
+      ],
+      "lane": "skill_vs_luck_variance_decomposition",
+      "wired_modules": [
+        "packages/prediction-engine/src/props-dfs/2009-01206v1-chalk-meter-contrarian.ts",
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py"
+      ],
+      "abstract_ascii": "In all competitions where results are based upon an individual's performance the question of whether the outcome is a consequence of skill or luck arises. We explore this question through an analysis of a large dataset of approximately one million contestants playing Fantasy Premier League, an online fantasy sport where managers choose players from the English football (soccer) league. We show that managers' ranks over multiple seasons are correlated and we analyse the actions taken by managers to increase their likelihood of success. The prime factors in determining a manager's success are found to be long-term planning and consistently good decision-making in the face of the noisy contests upon which this game is based. Similarities between managers' decisions over time that result in the emergence of 'template' teams, suggesting a form of herding dynamics taking place within the game, are also observed. Taken together, these findings indicate common strategic considerations and consensus among successful managers on crucial decision points over an extended temporal period."
+    },
+    {
+      "index": 18,
+      "bibtex_key": "rosenof2024dynamicquantificationplayervalue",
+      "arxiv_id": "2409.09884v1",
+      "url": "https://arxiv.org/abs/2409.09884",
+      "pdf_sha256": "b654c9e79fd876490be0c5be0cd59ae1c6938411860f238fad2052b83f7f4fed",
+      "pdf_bytes": 1149564,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Dynamic quantification of player value for fantasy basketball",
+      "authors": [
+        "Zach Rosenof"
+      ],
+      "categories": [
+        "stat.ME"
+      ],
+      "lane": "dynamic_multi_period_value",
+      "wired_modules": [
+        "packages/prediction-engine/src/2409-09884v1-dynamic-quantification-of-player-value.ts"
+      ],
+      "abstract_ascii": "Previous work on fantasy basketball quantifies player value for category leagues without taking draft circumstances into account. Quantifying value in this way is convenient, but inherently limited as a strategy, because it precludes the possibility of dynamic adaptation. This work introduces a framework for dynamic algorithms, dubbed \"H-scoring\", and describes an implementation of the framework for head-to-head formats, dubbed $H_0$. $H_0$ models many of the main aspects of category league strategy including category weighting, positional assignments, and format-specific objectives. Head-to-head simulations provide evidence that $H_0$ outperforms static ranking lists. Category-level results from the simulations reveal that one component of $H_0$'s strategy is punting a subset of categories, which it learns to do implicitly."
+    },
+    {
+      "index": 19,
+      "bibtex_key": "rosenof2025optimizingrotisseriefantasybasketball",
+      "arxiv_id": "2501.00933v1",
+      "url": "https://arxiv.org/abs/2501.00933",
+      "pdf_sha256": "6bf45e930f5aedd7773720953f6aa1ae7ec854f9e46a4b85f59ee59d1ec1661f",
+      "pdf_bytes": 567142,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Optimizing for Rotisserie Fantasy Basketball",
+      "authors": [
+        "Zach Rosenof"
+      ],
+      "categories": [
+        "stat.ME"
+      ],
+      "lane": "rotisserie_quantile_optimization",
+      "wired_modules": [
+        "packages/prediction-engine/src/2501-00933v1-optimizing-for-rotisserie-fantasy-basketball.ts"
+      ],
+      "abstract_ascii": "Previous work on fantasy basketball has established methods for optimizing team construction for head-to-head formats. This has been facilitated by the straightforwardness of calculating the objective function for those formats, given that underlying performance distributions are known. Rotisserie has not been optimized in the same way because even with the assumption that performance distributions are known, directly calculating the most natural objective function is intractable. This work introduces a system for making a tractable approximation of that objective function. The resulting simplified objective function aligns well with the traditional wisdom that balanced teams are preferable for the format, because it contains an implicit mechanism that rewards teams for being balanced. Integrating this new objective function into established optimization methods is shown to perform well in the context of simulated seasons."
+    },
+    {
+      "index": 20,
+      "bibtex_key": "srilakshmi2025personalizedcontestrecommendationfantasy",
+      "arxiv_id": "2508.14065v1",
+      "url": "https://arxiv.org/abs/2508.14065",
+      "pdf_sha256": "9770e5806ec21b0dd9198c92caccbdaf5af4a6c011d8bfa6a64702d023d5a010",
+      "pdf_bytes": 1532979,
+      "chars_extracted": 28732,
+      "retracted": false,
+      "title": "Personalized Contest Recommendation in Fantasy Sports",
+      "authors": [
+        "Madiraju Srilakshmi",
+        "Kartavya Kothari",
+        "Kamlesh Marathe",
+        "Vedavyas Chigurupati",
+        "Hitesh Kapoor"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.LG"
+      ],
+      "lane": "contest_overlay_selection",
+      "wired_modules": [
+        "scripts/ops/dfs_stochastic_milp_optimizer.py",
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py"
+      ],
+      "abstract_ascii": "In daily fantasy sports, players enter into \"contests\" where they compete against each other by building teams of athletes that score fantasy points based on what actually occurs in a real-life sports match. For any given sports match, there are a multitude of contests available to players, with substantial variation across 3 main dimensions: entry fee, number of spots, and the prize pool distribution. As player preferences are also quite heterogeneous, contest personalization is an important tool to match players with contests. This paper presents a scalable contest recommendation system, powered by a Wide and Deep Interaction Ranker (WiDIR) at its core. We productionized this system at our company, one of the large fantasy sports platforms with millions of daily contests and millions of players, where online experiments show a marked improvement over other candidate models in terms of recall and other critical business metrics."
+    },
+    {
+      "index": 21,
+      "bibtex_key": "hunter2019pickingwinnersdailyfantasy",
+      "arxiv_id": "1604.01455v3",
+      "url": "https://arxiv.org/abs/1604.01455",
+      "pdf_sha256": "4e365897e69845a3a93bf5719098cd3eae4e092f2c851e54f7c5d5b28b51fa02",
+      "pdf_bytes": 2739122,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Picking Winners in Daily Fantasy Sports Using Integer Programming",
+      "authors": [
+        "David Scott Hunter",
+        "Juan Pablo Vielma",
+        "Tauhid Zaman"
+      ],
+      "categories": [
+        "stat.OT"
+      ],
+      "lane": "milp_dfs_stacking",
+      "wired_modules": [
+        "scripts/ops/dfs_stochastic_milp_optimizer.py",
+        "intelligence/dfs/dfs_literature_optimization_engine.py"
+      ],
+      "abstract_ascii": "We consider the problem of selecting a portfolio of entries of fixed cardinality for contests with top-heavy payoff structures, i.e. most of the winnings go to the top-ranked entries. This framework is general and can be used to model a variety of problems, such as movie studios selecting movies to produce, venture capital firms picking start-up companies to invest in, or individuals selecting lineups for daily fantasy sports contests, which is the example we focus on here. We model the portfolio selection task as a combinatorial optimization problem with a submodular objective function, which is given by the probability of at least one entry winning. We then show that this probability can be approximated using only pairwise marginal probabilities of the entries winning when there is a certain structure on their joint distribution. We consider a model where the entries are jointly Gaussian random variables and present a closed form approximation to the objective function. Building on this, we then consider a scenario where the entries are given by sums of constrained resources and present an integer programming formulation to construct the entries. Our formulation uses principles based on our theoretical analysis to construct entries: we maximize the expected score of an entry subject to a lower bound on its variance and an upper bound on its correlation with previously constructed entries. To demonstrate the effectiveness of our integer programming approach, we apply it to daily fantasy sports contests that have top-heavy payoff structures. We find that our approach performs well in practice. Using our integer programming approach, we are able to rank in the top-ten multiple times in hockey and baseball contests with thousands of competing entries. Our approach can easily be extended to other problems with constrained resources and a top-heavy payoff structure."
+    },
+    {
+      "index": 22,
+      "bibtex_key": "padalkar2026drivingengagementdailyfantasy",
+      "arxiv_id": "2604.13796v1",
+      "url": "https://arxiv.org/abs/2604.13796",
+      "pdf_sha256": "8e277bfa2315523a8482d1f9d5b7a9b26b6be4e27cc6108393b7bada64855feb",
+      "pdf_bytes": 5020587,
+      "chars_extracted": 34386,
+      "retracted": false,
+      "title": "Driving Engagement in Daily Fantasy Sports with a Scalable and Urgency-Aware Ranking Engine",
+      "authors": [
+        "Unmesh Padalkar"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.LG"
+      ],
+      "lane": "urgency_aware_contest_ranking",
+      "wired_modules": [
+        "scripts/ops/dfs_stochastic_milp_optimizer.py",
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py"
+      ],
+      "abstract_ascii": "In daily fantasy sports (DFS), match participation is highly time-sensitive. Users must act within a narrow window before a game begins, making match recommendation a time-critical task to prevent missed engagement and revenue loss. Existing recommender systems, typically designed for static item catalogs, are ill-equipped to handle the hard temporal deadlines inherent in these live events. To address this, we designed and deployed a recommendation engine using the Deep Interest Network (DIN) architecture. We adapt the DIN architecture by injecting temporality at two levels: first, through real-time urgency features for each candidate match (e.g., time-to-round-lock), and second, via temporal positional encodings that represent the time-gap between each historical interaction and the current recommendation request, allowing the model to dynamically weigh the recency of past actions. This approach, combined with a listwise neuralNDCG loss function, produces highly relevant and urgency-aware rankings. To support this at industrial scale, we developed a multi-node, multi-GPU training architecture on Ray and PyTorch. Our system, validated on a massive industrial dataset with over 650k users and over 100B interactions, achieves a +9% lift in nDCG@1 over a heavily optimized LightGBM baseline with handcrafted features. The strong offline performance of this model establishes its viability as a core component for our planned on-device (edge) recommendation system, where on-line A/B testing will be conducted."
+    },
+    {
+      "index": 23,
+      "bibtex_key": "grody2024optimizingdailyfantasybaseball",
+      "arxiv_id": "2411.11012v1",
+      "url": "https://arxiv.org/abs/2411.11012",
+      "pdf_sha256": "3111dd4e95d681b386e7928feb3464eeaa96760cf78b2c52c7b5e24d72179641",
+      "pdf_bytes": 330267,
+      "chars_extracted": 25096,
+      "retracted": false,
+      "title": "Optimizing Daily Fantasy Baseball Lineups: A Linear Programming Approach for Enhanced Accuracy",
+      "authors": [
+        "Max Grody",
+        "Sandeep Bansal",
+        "Huthaifa I. Ashqar"
+      ],
+      "categories": [
+        "math.NA",
+        "math.OC"
+      ],
+      "lane": "lp_correlated_slate_selection",
+      "wired_modules": [
+        "packages/prediction-engine/src/2411-11012v1-optimizing-daily-fantasy-baseball-lineups.ts",
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py"
+      ],
+      "abstract_ascii": "Daily fantasy baseball has shortened the life cycle of an entire fantasy season into a single day. As of today, it has become familiar with more than 10 million people around the world who participate in online fantasy. As daily fantasy continues to grow, the importance of selecting a winning lineup becomes more valuable. The purpose of this paper is to determine how accurate FanDuel current daily fantasy strategy of optimizing daily lineups are and utilize python and linear programming to build a lineup optimizer for daily fantasy sports with the goal of proposing a more accurate model to assist daily fantasy participants select a winning lineup."
+    },
+    {
+      "index": 24,
+      "bibtex_key": "musco2016determiningtournamentpayoutstructures",
+      "arxiv_id": "1601.04203v2",
+      "url": "https://arxiv.org/abs/1601.04203",
+      "pdf_sha256": "72de89df7a9ae03a2781c960946f0d85cf1ddf9dbb6a4bc3952160a3f7431299",
+      "pdf_bytes": 509092,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Determining Tournament Payout Structures for Daily Fantasy Sports",
+      "authors": [
+        "Christopher Musco",
+        "Maxim Sviridenko",
+        "Justin Thaler"
+      ],
+      "categories": [
+        "cs.DS"
+      ],
+      "lane": "tournament_payout_convexity",
+      "wired_modules": [
+        "packages/prediction-engine/src/dfs/payout-framework.ts",
+        "scripts/ops/dfs_stochastic_milp_optimizer.py"
+      ],
+      "abstract_ascii": "With an exploding global market and the recent introduction of online cash prize tournaments, fantasy sports contests are quickly becoming a central part of the social gaming and sports industries. For sports fans and online media companies, fantasy sports contests are an opportunity for large financial gains. However, they present a host of technical challenges that arise from the complexities involved in running a web-scale, prize driven fantasy sports platform. We initiate the study of these challenges by examining one concrete problem in particular: how to algorithmically generate contest payout structures that are 1) economically motivating and appealing to contestants and 2) reasonably structured and succinctly representable. We formalize this problem and present a general two-staged approach for producing satisfying payout structures given constraints on contest size, entry fee, prize bucketing, etc. We then propose and evaluate several potential algorithms for solving the payout problem efficiently, including methods based on dynamic programming, integer programming, and heuristic techniques. Experimental results show that a carefully designed heuristic scales very well, even to contests with over 100,000 prize winners. Our approach extends beyond fantasy sports -- it is suitable for generating engaging payout structures for any contest with a large number of entrants and a large number of prize winners, including other massive online games, poker tournaments, and real-life sports tournaments."
+    },
+    {
+      "index": 25,
+      "bibtex_key": "bhattacharjee2024optimizingfantasysportsteam",
+      "arxiv_id": "2412.19215v1",
+      "url": "https://arxiv.org/abs/2412.19215",
+      "pdf_sha256": "3e8d396dbadda65138a6b4e4a9052873f0869cfbdd2b2ee595709b2f347205ab",
+      "pdf_bytes": 998580,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Optimizing Fantasy Sports Team Selection with Deep Reinforcement Learning",
+      "authors": [
+        "Shamik Bhattacharjee",
+        "Kamlesh Marathe",
+        "Hitesh Kapoor",
+        "Nilesh Patil"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "lane": "rl_sequential_team_selection",
+      "wired_modules": [
+        "packages/prediction-engine/src/2412-19215v1-optimizing-fantasy-sports-team-selection.ts"
+      ],
+      "abstract_ascii": "Fantasy sports, particularly fantasy cricket, have garnered immense popularity in India in recent years, offering enthusiasts the opportunity to engage in strategic team-building and compete based on the real-world performance of professional athletes. In this paper, we address the challenge of optimizing fantasy cricket team selection using reinforcement learning (RL) techniques. By framing the team creation process as a sequential decision-making problem, we aim to develop a model that can adaptively select players to maximize the team's potential performance. Our approach leverages historical player data to train RL algorithms, which then predict future performance and optimize team composition. This not only represents a huge business opportunity by enabling more accurate predictions of high-performing teams but also enhances the overall user experience. Through empirical evaluation and comparison with traditional fantasy team drafting methods, we demonstrate the effectiveness of RL in constructing competitive fantasy teams. Our results show that RL-based strategies provide valuable insights into player selection in fantasy sports."
+    },
+    {
+      "index": 26,
+      "bibtex_key": "mahoney2023methodvalidationoptimallineup",
+      "arxiv_id": "2309.15253v2",
+      "url": "https://arxiv.org/abs/2309.15253",
+      "pdf_sha256": "f51c564b2295b08cb72e6096a42881a36a4cb9fcbdb990107c1fe805b820151d",
+      "pdf_bytes": 638184,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Method and Validation for Optimal Lineup Creation for Daily Fantasy Football Using Machine Learning and Linear Programming",
+      "authors": [
+        "Joseph M. Mahoney",
+        "Tomasz B. Paniak"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "lane": "ml_plus_lp_dfs_validation",
+      "wired_modules": [
+        "scripts/ops/dfs_stochastic_milp_optimizer.py"
+      ],
+      "abstract_ascii": "Daily fantasy sports (DFS) are weekly or daily online contests where real-game performances of individual players are converted to fantasy points (FPTS). Users select players for their lineup to maximize their FPTS within a set player salary cap. This paper focuses on (1) the development of a method to forecast NFL player performance under uncertainty and (2) determining an optimal lineup to maximize FPTS under a set salary limit. A supervised learning neural network was created and used to project FPTS based on past player performance (2018 NFL regular season for this work) prior to the upcoming week. These projected FPTS were used in a mixed integer linear program to find the optimal lineup. The performance of resultant lineups was compared to randomly-created lineups. On average, the optimal lineups outperformed the random lineups. The generated lineups were then compared to real-world lineups from users on DraftKings. The generated lineups generally fell in approximately the 31st percentile (median). The FPTS methods and predictions presented here can be further improved using this study as a baseline comparison."
+    },
+    {
+      "index": 27,
+      "bibtex_key": "lohr2025credalpredictionbasedrelativelikelihood",
+      "arxiv_id": "2505.22332v2",
+      "url": "https://arxiv.org/abs/2505.22332",
+      "pdf_sha256": "6572c6e48a3d7c7600732973f3864efe0059fc2476287736c008d304463667ec",
+      "pdf_bytes": 1953365,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Credal Prediction based on Relative Likelihood",
+      "authors": [
+        "Timo Lhr",
+        "Paul Hofman",
+        "Felix Mohr",
+        "Eyke Hllermeier"
+      ],
+      "categories": [
+        "stat.ML",
+        "cs.LG"
+      ],
+      "lane": "relative_likelihood_credal_sets",
+      "wired_modules": [
+        "intelligence/models/wave_ab_credal_aggregation_coherence_and_scoring.py",
+        "intelligence/calibration/fair_gamble_kelly_credal_evaluator.py",
+        "scripts/ops/gse_sniper_card.py"
+      ],
+      "abstract_ascii": "Predictions in the form of sets of probability distributions, so-called credal sets, provide a suitable means to represent a learner's epistemic uncertainty. In this paper, we propose a theoretically grounded approach to credal prediction based on the statistical notion of relative likelihood: The target of prediction is the set of all (conditional) probability distributions produced by the collection of plausible models, namely those models whose relative likelihood exceeds a specified threshold. This threshold has an intuitive interpretation and allows for controlling the trade-off between correctness and precision of credal predictions. We tackle the problem of approximating credal sets defined in this way by means of suitably modified ensemble learning techniques. To validate our approach, we illustrate its effectiveness by experiments on benchmark datasets demonstrating superior uncertainty representation without compromising predictive performance. We also compare our method against several state-of-the-art baselines in credal prediction."
+    },
+    {
+      "index": 28,
+      "bibtex_key": "singh2025truthfulelicitationimpreciseforecasts",
+      "arxiv_id": "2503.16395v4",
+      "url": "https://arxiv.org/abs/2503.16395",
+      "pdf_sha256": "dd49d371e2795d653158efdf9b681a2b145f0762659432d7a48a3bd45edfbc40",
+      "pdf_bytes": 1299659,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Truthful Elicitation of Imprecise Forecasts",
+      "authors": [
+        "Anurag Singh",
+        "Siu Lun Chau",
+        "Krikamol Muandet"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "lane": "imprecise_savage_elicitation",
+      "wired_modules": [
+        "intelligence/models/wave_ab_credal_aggregation_coherence_and_scoring.py",
+        "intelligence/calibration/fair_gamble_kelly_credal_evaluator.py"
+      ],
+      "abstract_ascii": "The quality of probabilistic forecasts is crucial for decision-making under uncertainty. While proper scoring rules incentivize truthful reporting of precise forecasts, they fall short when forecasters face epistemic uncertainty about their beliefs, limiting their use in safety-critical domains where decision-makers (DMs) prioritize proper uncertainty management. To address this, we propose a framework for scoring imprecise forecasts -- forecasts given as a set of beliefs. Despite existing impossibility results for deterministic scoring rules, we enable truthful elicitation by drawing connection to social choice theory and introducing a two-way communication framework where DMs first share their aggregation rules (e.g., averaging or min-max) used in downstream decisions for resolving forecast ambiguity. This, in turn, helps forecasters resolve indecision during elicitation. We further show that truthful elicitation of imprecise forecasts is achievable using proper scoring rules randomized over the aggregation procedure. Our approach allows DM to elicit and integrate the forecaster's epistemic uncertainty into their decision-making process, thus improving credibility."
+    },
+    {
+      "index": 29,
+      "bibtex_key": "mendesneves2025forecastingsoccermatchesdistributions",
+      "arxiv_id": "2501.05873v1",
+      "url": "https://arxiv.org/abs/2501.05873",
+      "pdf_sha256": "9bb9bb1de2e36abe62d5d84a1e0916bb460645d8bfb81adff9ff2d4577b792e4",
+      "pdf_bytes": 3208384,
+      "chars_extracted": 32547,
+      "retracted": false,
+      "title": "Forecasting Soccer Matches through Distributions",
+      "authors": [
+        "Tiago Mendes-Neves",
+        "Yassine Baghoussi",
+        "Lus Meireles",
+        "Carlos Soares",
+        "Joo Mendes-Moreira"
+      ],
+      "categories": [
+        "stat.AP"
+      ],
+      "lane": "shot_distribution_and_elo_hybrid",
+      "wired_modules": [
+        "intelligence/features/wave_ab_hmm_trench_movement_and_sdr_kernels.py"
+      ],
+      "abstract_ascii": "Forecasting sporting events encapsulate a compelling intellectual endeavor, underscored by the substantial financial activity of an estimated $80 billion wagered in global sports betting during 2022, a trend that grows yearly. Motivated by the challenges set forth in the Springer Soccer Prediction Challenge, this study presents a method for forecasting soccer match outcomes by forecasting the shot quantity and quality distributions. The methodology integrates established ELO ratings with machine learning models. The empirical findings reveal that, despite the constraints of the challenge, this approach yields positive returns, taking advantage of the established market odds."
+    },
+    {
+      "index": 30,
+      "bibtex_key": "liao2026supermimic",
+      "arxiv_id": "2610.28480v3",
+      "url": "https://arxiv.org/abs/2610.28480",
+      "pdf_sha256": "a9786a045ba2d0b102f68b7d8095666ce96e2daaf84aa81206fbf92afa82f0d0",
+      "pdf_bytes": 3528762,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+      "authors": [
+        "Qiayuan Liao",
+        "Yiyang Shao",
+        "Junfeng Long",
+        "Kevin Zakka",
+        "Roberto Horowitz",
+        "Pieter Abbeel",
+        "Koushil Sreenath"
+      ],
+      "categories": [
+        "cs.RO"
+      ],
+      "lane": "differentiable_world_model_control",
+      "wired_modules": [
+        "intelligence/models/wave_ad_alphaxiv_ghosts_supermimic_combine_and_izof_kernels.py"
+      ],
+      "abstract_ascii": "Tracking large human-motion datasets has become the dominant route to general, expressive humanoid whole-body control, but scaling across many motions is expensive. Current pipelines use model-free reinforcement learning, either merging per-motion specialists through lossy distillation, or brute-forcing a single policy with cluster-scale compute. SuperMimic amortizes learning across all motions with one differentiable world model of their shared dynamics, fit from logged transitions of a standard rigid-body simulator. The world model and the tracking policy train together in one loop, and backpropagation-through-time over short imagined rollouts gives the policy analytic gradients. Fast imagined rollouts and analytic gradients make policy learning efficient. In 3 hours on a single GPU, SuperMimic surpasses the return of a state-of-the-art motion tracker baseline trained for 7 days on 128 GPUs. It reduces GPU-hours by more than $1000\\times$ and fails on only 25 of 129,514 benchmark motions, versus 179 failures for the baseline. After 9.8 hours on two GPUs, SuperMimic achieves zero failures. From 1 to 264 hours of motion, the world model's prediction error stays stable, and GPU-hours to a target return grow slowly. Our policy transfers to a physical Unitree G1 across diverse and acrobatic motions. SuperMimic removes compute as the bottleneck to scaling humanoid whole-body control, making it practical to measure motion-tracking scaling laws."
+    },
+    {
+      "index": 31,
+      "bibtex_key": "pippinggamon2026opponentadjusted",
+      "arxiv_id": "2604.01491v2",
+      "url": "https://arxiv.org/abs/2604.01491",
+      "pdf_sha256": "43ccbe697f1509a87119e753c73da052ec9d7cdc994ca30a491d4b007552226c",
+      "pdf_bytes": 637401,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush",
+      "authors": [
+        "Jonathan Pipping-Gamn",
+        "Maximilian Gebauer",
+        "Victoria Lee",
+        "Kenny Watts",
+        "Abraham J. Wyner"
+      ],
+      "categories": [
+        "stat.AP"
+      ],
+      "lane": "trench_pass_prot_bradley_terry",
+      "wired_modules": [
+        "intelligence/models/ocr_extracted_physics_and_trench_equations.py",
+        "intelligence/calibration/gse_master_compendium_2026_loader.py"
+      ],
+      "abstract_ascii": "Evaluating NFL pass protectors and rushers is difficult because observed win rates reflect both player performance and the difficulty of the blocking assignments each player faces. Using Hudl player coordinates and blocking annotations from the 2021 NFL regular season, we estimate blocker and rusher strength jointly from initial blocking matchups. A ridge-regularized Bradley--Terry model uses early pass rush wins and losses within 2.5 seconds of the snap, while a multinomial extension models full-play losses, wins, pressures, and sacks. To summarize full-play performance, we use the outcomes' conditional associations with offensive expected points added (EPA) to weight predicted probabilities, giving ratings of expected disruption produced by rushers or allowed by blockers. In held-out Weeks 16--18, the early and final models reduce log loss by 4.5% and 3.6%, respectively, relative to historical matchup baselines whose smoothing strengths are selected by cross-validation; 95% game-bootstrap intervals for both reductions are above zero. The resulting ratings place observed success in the context of opponents and protection help, with game-bootstrap intervals quantifying sampling uncertainty in early strength and full-play disruption."
+    },
+    {
+      "index": 32,
+      "bibtex_key": "yurko2024nflghosts",
+      "arxiv_id": "2406.17220v2",
+      "url": "https://arxiv.org/abs/2406.17220",
+      "pdf_sha256": "f896470b14be1f832a47eae787da3395067055d42c51683479726e7eccb83617",
+      "pdf_bytes": 3932349,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "NFL Ghosts: A framework for evaluating defender positioning with conditional density estimation",
+      "authors": [
+        "Ronald Yurko",
+        "Quang Nguyen",
+        "Konstantinos Pelechrinis"
+      ],
+      "categories": [
+        "stat.AP"
+      ],
+      "lane": "spatial_ghost_density_evaluation",
+      "wired_modules": [
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py"
+      ],
+      "abstract_ascii": "Player attribution in American football remains an open problem due to the complex nature of twenty-two players interacting on the field, but the granularity of player tracking data provides ample opportunity for novel approaches. In this work, we introduce the first public framework to evaluate spatial and trajectory tracking data of players relative to a baseline distribution of \"ghost\" defenders. We demonstrate our framework in the context of modeling the nearest defender positioning at the moment of catch. In particular, we provide estimates of how much better or worse their observed positioning and trajectory compared to the expected play value of ghost defenders. Our framework leverages multi-dimensional tracking data features through flexible random forests for conditional density estimation in two ways: (1) to model the distribution of receiver yards gained enabling the estimation of within-play expected value, and (2) to model the 2D spatial distribution of baseline ghost defenders. We present novel metrics for measuring player and team performance based on tracking data, and discuss challenges that remain in extending our framework to other aspects of American football."
+    },
+    {
+      "index": 33,
+      "bibtex_key": "nguyen2026nflstepturn",
+      "arxiv_id": "2603.17866v3",
+      "url": "https://arxiv.org/abs/2603.17866",
+      "pdf_sha256": "25577be0aab3986738d2a28a28f625683721b90419c40d5d2b9272b2f1f3f9a7",
+      "pdf_bytes": 3906699,
+      "chars_extracted": 40000,
+      "retracted": false,
+      "title": "NFL step-and-turn: A generative framework for evaluating player movement in American football",
+      "authors": [
+        "Quang Nguyen",
+        "Ronald Yurko"
+      ],
+      "categories": [
+        "stat.AP",
+        "stat.ME"
+      ],
+      "lane": "step_and_turn_movement_generative",
+      "wired_modules": [
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py"
+      ],
+      "abstract_ascii": "In sports analytics, player tracking data have driven significant advancements in the task of player evaluation. We present a novel generative framework for evaluating the observed frame-by-frame player positioning against a distribution of hypothetical alternatives. We illustrate our approach by modeling the within-play movement of an individual ball carrier in the National Football League (NFL). Specifically, we develop Bayesian multilevel models for frame-level player movement based on two components: step length (distance between successive locations) and turn angle (change in direction between successive steps). Using the step-and-turn models, we perform posterior predictive simulation to generate hypothetical ball carrier steps at each frame during a play. This enables comparison of the observed player movement with a distribution of simulated alternatives using common valuation measures in American football. We apply our framework to tracking data from the first nine weeks of the 2022 NFL season and derive novel player performance metrics based on hypothetical evaluation."
+    },
+    {
+      "index": 34,
+      "bibtex_key": "szekely2023nflcareersuccess",
+      "arxiv_id": "2303.05774v1",
+      "url": "https://arxiv.org/abs/2303.05774",
+      "pdf_sha256": "451e1bbf5594e009c585fe1876b417e37285b461037b3836bb2e2b57392d6983",
+      "pdf_bytes": 206358,
+      "chars_extracted": 24761,
+      "retracted": false,
+      "title": "NFL Career Success as Predicted by NFL Scouting Combine",
+      "authors": [
+        "Brian Szekely",
+        "Christian Sinnott",
+        "Savannah Halow",
+        "Gregory Ryan"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "lane": "scouting_combine_matriculation_prior",
+      "wired_modules": [
+        "intelligence/calibration/gse_master_compendium_2026_loader.py",
+        "packages/prediction-engine/src/projections/rookie-combine-prior.ts"
+      ],
+      "abstract_ascii": "The National Football League (NFL) Scouting Combine serves as a tool to evaluate the skills of prospective players and assess their readiness to play in the NFL. The development of machine learning brings new opportunities in assessing the utility of the Scouting Combine. Using machine and statistical learning, it may be possible to predict future success of prospective athletes, as well as predict which Scouting Combine tests are the most important. Results from statistical learning research have been contradicting whether the Scouting combine is a useful metric for player success. In this study, we investigate if machine learning can be used to determine matriculation and future success in the NFL. Using Scouting Combine data, we evaluate six different algorithms' ability to predict whether a potential draft pick will play a single NFL snap (matriculation). If a player is drafted, we predict how many snaps they go on to play (success). We are able to predict matriculation with 83% accuracy; however, we are unable to predict later success. Our best performing algorithm returns large error and low explained variance (RMSE=1,210 snaps; ${R}^2$=0.17). These findings indicate that while the Scouting Combine can predict NFL matriculation, it may not be a reliable predictor of long-term player success."
+    },
+    {
+      "index": 35,
+      "bibtex_key": "galaxy-sports-edge-2026",
+      "arxiv_id": null,
+      "url": null,
+      "local_artifact": "data/nflverse/gse_master_compendium_2026_11_20.json",
+      "artifact_sha256": "39ca872c770b7877e296fea6a4b538ffe40ec0efd9cd0dcebe0db10b8f5d63c8",
+      "causal_valid_from_week": 11,
+      "teams_count": 32,
+      "title": "Master Data Compendium: 2026 NFL Analytics, Research, Coaching & GCP Architecture",
+      "lane": "nfl_compendium_causal_context",
+      "wired_modules": [
+        "intelligence/calibration/gse_master_compendium_2026_loader.py",
+        "intelligence/calibration/fair_gamble_kelly_credal_evaluator.py",
+        "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+      ]
+    }
+  ]
+}

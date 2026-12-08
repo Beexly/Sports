@@ -48,6 +48,14 @@ def verify_layer_3_external_charting() -> Dict[str, Any]:
 
 
 def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
+    from intelligence.calibration.fair_gamble_kelly_credal_evaluator import (
+        BIB35_ARXIV_IDS,
+        compute_trace_conjugate_shrinkage,
+        evaluate_beuoy_bayesian_kelly_consensus,
+        evaluate_credal_ambiguity_and_compendium_gate,
+        evaluate_fair_gamble_regret_and_calibration,
+        score_mciver_tournament_matchup_and_bracket,
+    )
     from intelligence.calibration.pit_decision_ledger_and_devig_brier import (
         absorbed_martingale_local_vol,
         devig_odds_to_simplex,
@@ -69,6 +77,25 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
     if absorbed_martingale_local_vol(0.0) != 0.0:
         raise RuntimeError("pit_decision_ledger_and_devig_brier boundary zero vol invariant failed")
 
+    if len(BIB35_ARXIV_IDS) != 34:
+        raise RuntimeError("BIB35_ARXIV_IDS length invariant failed")
+    fg_zero = evaluate_fair_gamble_regret_and_calibration([1.0, 0.0, 1.0], [1.0, 0.0, 1.0])
+    if not fg_zero["clairvoyant_zero_profit"]:
+        raise RuntimeError("Derr-Williamson (2401.14483v4) clairvoyant fair-gamble invariant failed")
+    beuoy_chk = evaluate_beuoy_bayesian_kelly_consensus([[0.80, 0.50], [0.50, 0.50]])
+    if abs(beuoy_chk["bankroll_sum"] - 1.0) >= 1e-7 or abs(beuoy_chk["win_share_sum"]) >= 1e-7:
+        raise RuntimeError("Beuoy (2602.09982v1) wealth conservation invariant failed")
+    mc_chk = score_mciver_tournament_matchup_and_bracket([2.0, -1.0], [0.5, 0.5], [0.6, -0.4])
+    if abs((mc_chk["p_team_a_win"] + mc_chk["p_team_b_symmetric"]) - 1.0) >= 1e-5:
+        raise RuntimeError("McIver (2503.21790v1) anti-symmetry invariant failed")
+    tr_chk = compute_trace_conjugate_shrinkage(60.0, 100.0, 0.5, kappa=100.0)
+    if abs(tr_chk["shrunk_prob"] - 0.55) >= 1e-5:
+        raise RuntimeError("Xie-Muppidi (2609.07617v1) Trace conjugate shrinkage invariant failed")
+    cred_w10 = evaluate_credal_ambiguity_and_compendium_gate([0.55, 0.57], 0.5238, "BUF", "KC", target_week=10)
+    cred_w11 = evaluate_credal_ambiguity_and_compendium_gate([0.55, 0.57], 0.5238, "BUF", "KC", target_week=11)
+    if cred_w10["compendium_context"]["causal_eligible"] or not cred_w11["compendium_context"]["causal_eligible"]:
+        raise RuntimeError("Master Data Compendium Week >= 11 temporal causality gate failed")
+
     dfs_corpus = load_dfs_5000_page_corpus_summary()
     enterprise = verify_enterprise_programs_and_services()
     ext_manifest = build_official_external_evaluation_manifest()
@@ -78,6 +105,8 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
         "canonical_equations": 12304,
         "total_wired_equations": 21419,
         "pit_decision_ledger_and_devig_brier_verified": True,
+        "fair_gamble_beuoy_credal_compendium_verified": True,
+        "bib35_verified_count": len(BIB35_ARXIV_IDS) + 1,
         "dfs_literature_optimization_engine": dfs_corpus,
         "dfs_and_fantasy_10_gate_accuracy_engine": {
             "g1_active_alpha_starters_conserved": len(ACTIVE_ALPHA_STARTER_FLOORS),

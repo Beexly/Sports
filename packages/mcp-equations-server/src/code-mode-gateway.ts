@@ -47,6 +47,7 @@ const ROLE_ALLOWLIST: Record<PrismRole, ReadonlySet<string> | null> = {
   research_readonly: new Set([
     "inspect_equation_session",
     "query_quad_engine_crosswalk",
+    "query_bib35_bibliography",
     "inspect_quad_engine_evidence",
     "inspect_analysis_view",
     "code_mode_search_tools",
@@ -55,6 +56,7 @@ const ROLE_ALLOWLIST: Record<PrismRole, ReadonlySet<string> | null> = {
   pregame_sim: new Set([
     "inspect_equation_session",
     "query_quad_engine_crosswalk",
+    "query_bib35_bibliography",
     "inspect_quad_engine_evidence",
     "inspect_cognitive_router_evidence",
     "inspect_analysis_view",

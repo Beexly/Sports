@@ -18,6 +18,12 @@ export * from "./gse-content-os-engine.js";
 export * from "./rea-evidence-investigation-tools.js";
 export * from "./foundry-sovereign-corpus-bridge.js";
 export * from "./code-mode-gateway.js";
+export * from "./bib35-verified-bibliography.js";
+
+import {
+  queryBib35Bibliography,
+  type QueryBib35Input,
+} from "./bib35-verified-bibliography.js";
 
 import {
   codeModeExecuteBatch,
@@ -203,6 +209,22 @@ export const updateUnknownTool = {
 const baseTools: readonly McpToolLike[] = [
   inspectEquationSessionTool,
   queryQuadEngineCrosswalkTool,
+  {
+    name: "query_bib35_bibliography",
+    description:
+      "Query the 35-entry verified arXiv + Master Data Compendium catalog by arXiv ID, lane, or keyword.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        lane: { type: "string" },
+        arxivId: { type: "string" },
+        search: { type: "string" },
+        limit: { type: "number" },
+      },
+    },
+    handler: (args: QueryBib35Input = {}) => queryBib35Bibliography(args),
+    execute: async (args: QueryBib35Input = {}) => queryBib35Bibliography(args),
+  } as unknown as McpToolLike,
   inspectQuadEngineEvidenceTool,
   inspectCognitiveRouterEvidenceTool,
   inspectAnalysisViewTool,

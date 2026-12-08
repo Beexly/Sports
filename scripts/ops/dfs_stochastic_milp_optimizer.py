@@ -909,6 +909,109 @@ def build_sample_week9_dfs_slate_pool() -> pd.DataFrame:
     )
 
 
+def evaluate_dfs_portfolio_clark_and_overlay(
+    lineups: Sequence[pd.DataFrame],
+    scenario_points: Optional[np.ndarray] = None,
+    player_pool_order: Optional[Sequence[str]] = None,
+    contest_meta: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Evaluate Bergman-Clark (2112.07002v1) exact dual-lineup E[max(L1, L2)], Gullholm-Beal
+    salary/roster diversity (2211.02417v3), and Padalkar (2604.13796v1) urgency overlay rank."""
+    import sys
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[2]
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
+    from intelligence.models.wave_af_thread2_39papers_sports_optimization_kernels import (
+        bk375_clark_gaussian_max_stack_and_payout_diversity,
+        bk379_urgency_aware_contest_overlay_ranker,
+    )
+
+    if not lineups:
+        return {"lineups_evaluated": 0, "clark_pair_metrics": [], "contest_overlay": None}
+
+    lineup_scores: List[np.ndarray] = []
+    idx_lookup: Dict[str, int] = (
+        {str(name): idx for idx, name in enumerate(player_pool_order)}
+        if player_pool_order is not None
+        else {}
+    )
+    pair_metrics: List[Dict[str, float]] = []
+
+    for k, lu in enumerate(lineups):
+        sals = lu["salary"].to_numpy(dtype=np.float64)
+        mu_lu = float(lu["projection"].sum())
+        if scenario_points is not None and idx_lookup:
+            cols = [idx_lookup[str(n)] for n in lu["player"].astype(str) if str(n) in idx_lookup]
+            if cols:
+                vec = np.sum(scenario_points[:, cols], axis=1)
+                lineup_scores.append(vec)
+                sigma_lu = float(np.std(vec))
+            else:
+                sigma_lu = max(8.0, 0.14 * mu_lu)
+                lineup_scores.append(np.array([mu_lu, sigma_lu], dtype=np.float64))
+        else:
+            sigma_lu = max(8.0, 0.14 * mu_lu)
+        if k == 0:
+            self_clark = bk375_clark_gaussian_max_stack_and_payout_diversity(
+                mu_1=mu_lu,
+                sigma_1=sigma_lu,
+                mu_2=mu_lu,
+                sigma_2=sigma_lu,
+                rho=0.0,
+                lineup_salaries=sals,
+            )
+            pair_metrics.append({"pair": "0-0_uncorr_ref", **self_clark})
+
+    if len(lineups) >= 2:
+        for a in range(len(lineups) - 1):
+            b = a + 1
+            lu_a, lu_b = lineups[a], lineups[b]
+            mu_a = float(lu_a["projection"].sum())
+            mu_b = float(lu_b["projection"].sum())
+            if len(lineup_scores) == len(lineups) and scenario_points is not None and idx_lookup:
+                va, vb = lineup_scores[a], lineup_scores[b]
+                sa = float(np.std(va))
+                sb = float(np.std(vb))
+                rho = float(np.corrcoef(va, vb)[0, 1]) if sa > 1e-9 and sb > 1e-9 else 0.0
+            else:
+                sa = max(8.0, 0.14 * mu_a)
+                sb = max(8.0, 0.14 * mu_b)
+                shared = len(set(lu_a["player"].astype(str)) & set(lu_b["player"].astype(str)))
+                rho = float(np.clip(shared / 9.0, 0.0, 0.95))
+            combined_sals = np.concatenate(
+                [lu_a["salary"].to_numpy(dtype=np.float64), lu_b["salary"].to_numpy(dtype=np.float64)]
+            )
+            m = bk375_clark_gaussian_max_stack_and_payout_diversity(
+                mu_1=mu_a,
+                sigma_1=sa,
+                mu_2=mu_b,
+                sigma_2=sb,
+                rho=rho,
+                lineup_salaries=combined_sals,
+                salary_cap=100000.0,
+            )
+            pair_metrics.append({"pair": f"{a}-{b}", "rho": round(rho, 4), **m})
+
+    overlay_info = None
+    if contest_meta is not None:
+        overlay_info = bk379_urgency_aware_contest_overlay_ranker(
+            prize_pool=float(contest_meta["prize_pool"]),
+            entry_fee=float(contest_meta["entry_fee"]),
+            current_entries=int(contest_meta["current_entries"]),
+            max_entries=int(contest_meta["max_entries"]),
+            minutes_to_lock=float(contest_meta["minutes_to_lock"]),
+            fill_velocity_per_min=float(contest_meta["fill_velocity_per_min"]),
+        )
+
+    return {
+        "lineups_evaluated": len(lineups),
+        "clark_pair_metrics": pair_metrics,
+        "contest_overlay": overlay_info,
+    }
+
+
 def solve_k22_milp_lineup(
     *,
     mode: str,
