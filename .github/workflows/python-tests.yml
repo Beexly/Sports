@@ -106,6 +106,8 @@ jobs:
           tests/unit/test_forecast_artifact_contracts.py
           tests/unit/test_fair_gamble_kelly_credal_evaluator.py
           tests/unit/test_pit_decision_ledger_and_devig_brier.py
+          tests/unit/test_execution_closeout_2026_12_08_guards.py
+          tests/unit/test_layer4_5_situational_features.py
           tests/gates/test_sniper5_hard_quarantine.py
           intelligence/intel_plus_2026_11_27/engines/tests
           -v

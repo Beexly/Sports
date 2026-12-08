@@ -513,12 +513,14 @@ export const SOURCE_RIGHTS_REGISTRY: readonly SourceRightsEntry[] = [
     vendor_contact: "clubelo@schiefler.com",
     notes:
       "PROBED 2026-08-21 from the founder's local network. api.clubelo.com timed out " +
-      "(curl 28, 12s and 20s) — same class of API-subdomain unreachability the cloud " +
+      "(curl 28, 12s and 20s) -- same class of API-subdomain unreachability the cloud " +
       "container saw, so this is not cloud-egress-only. clubelo.com/About returned HTTP 200 " +
       "but the live document is an SPA dump of results, not terms prose. Wayback 2023-01-17 " +
       "About: reuse of calculations/rankings with citation. Existing GSE CSV client stays " +
       "on the documented-ungated interim path until Lars replies; this row records the " +
-      "undetermined commercial grant so a later verdict flip does not require rediscovery.",
+      "undetermined commercial grant so a later verdict flip does not require rediscovery. " +
+      "Re-verified 2026-12-08: public CSV API listed active Nov 3 2026 (no key, history back " +
+      "to 1939); only Fixtures endpoint deactivated Nov 13 2026 (live commercial grant still unverified).",
   },
 
   {
@@ -1027,6 +1029,72 @@ export const SOURCE_RIGHTS_REGISTRY: readonly SourceRightsEntry[] = [
     unlock_condition: null,
     vendor_contact: null,
     notes: "Circumvents paid SiriusXM activation. PERMANENTLY EXCLUDED. No path to approval.",
+  },
+
+  {
+    source_id: "statmuse",
+    source_name: "StatMuse",
+    source_url: "https://www.statmuse.com",
+    terms_url: "https://developer.statmuse.com",
+    robots_url: "https://www.statmuse.com/robots.txt",
+    jurisdiction: "US",
+    source_type: "sports_data_api",
+    status: "excluded",
+    automation_allowed: false,
+    public_logged_off_allowed: false,
+    commercial_display_allowed: false,
+    storage_allowed: false,
+    derived_analytics_allowed: false,
+    model_training_allowed: false,
+    attribution_required: false,
+    attribution_text: null,
+    personal_data_risk: "none",
+    copyright_expression_risk: "high",
+    database_right_risk: "high",
+    technical_controls_detected: true,
+    cease_and_desist_received: false,
+    reviewed_at: "2026-12-08",
+    reviewed_by: "internal",
+    evidence_urls: ["https://developer.statmuse.com"],
+    unlock_condition: null,
+    vendor_contact: null,
+    notes:
+      "Verified 2026-12-08: unauthenticated API returns 401; StatMuse+ ($20/mo) and ToS " +
+      "Section 9 explicitly prohibit commercial or third-party use without an enterprise deal. " +
+      "Permanently excluded as a GSE source of record regardless of subscription price.",
+  },
+
+  {
+    source_id: "karmane-nfl-situational",
+    source_name: "Karmane NFL Situational Eval Sample",
+    source_url: "https://huggingface.co",
+    terms_url: "https://creativecommons.org/licenses/by/4.0/",
+    robots_url: null,
+    jurisdiction: "US",
+    source_type: "open_dataset",
+    status: "approved_open_license",
+    automation_allowed: true,
+    public_logged_off_allowed: true,
+    commercial_display_allowed: true,
+    storage_allowed: true,
+    derived_analytics_allowed: true,
+    model_training_allowed: true,
+    attribution_required: true,
+    attribution_text: "Karmane NFL situational eval harness (CC BY 4.0, nflverse-sourced).",
+    personal_data_risk: "none",
+    copyright_expression_risk: "none",
+    database_right_risk: "none",
+    technical_controls_detected: false,
+    cease_and_desist_received: false,
+    reviewed_at: "2026-12-08",
+    reviewed_by: "internal",
+    evidence_urls: ["https://creativecommons.org/licenses/by/4.0/"],
+    unlock_condition: null,
+    vendor_contact: null,
+    notes:
+      "Verified 2026-12-08: 727-row HuggingFace sample is CC BY 4.0 and self-declares " +
+      "nflverse games.parquet provenance (diff=0 after betting-notation sign alignment). " +
+      "Adopted as free eval harness; full production join built free in-house from nflverse.",
   },
 ];
 

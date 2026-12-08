@@ -112,6 +112,8 @@ describe("shrinkage, withhold, metrics, fence", () => {
   it("does not list a gated product as public code", () => {
     const pff = SOURCE_REGISTRY.find((row) => row.id === "pff")
     expect(pff?.status).toBe("IDENTITY-GATED")
+    expect(SOURCE_REGISTRY.find((row) => row.id === "statmuse")?.status).toBe("IDENTITY-GATED")
+    expect(SOURCE_REGISTRY.find((row) => row.id === "statmuse")?.note).toMatch(/ToS Section 9/)
     expect(SOURCE_REGISTRY.find((row) => row.id === "fivethirtyeight-nfl-elo")?.status).toBe("PUBLIC-CODE")
     expect(SOURCE_REGISTRY.find((row) => row.id === "pydfs-lineup-optimizer")?.status).toBe("PUBLIC-CODE")
     expect(SOURCE_REGISTRY.find((row) => row.id === "the-odds-api")?.status).toBe("IDENTITY-GATED")

@@ -21,7 +21,7 @@ export const SOURCE_REGISTRY: readonly SourceRow[] = [
   { id: "impect", status: "NOT-NFL", note: "Soccer." },
   { id: "scoutium", status: "NOT-NFL", note: "Soccer." },
   { id: "sp-plus", status: "NOT-NFL", note: "College. 538 NFL is Elo, not SP+." },
-  { id: "statmuse", status: "OPEN-HTML", note: "Ask pages render answers. JSON API host exists. Routes are not a model yet." },
+  { id: "statmuse", status: "IDENTITY-GATED", note: "Verified 2026-12-08: 401 unauthenticated; StatMuse+ ($20/mo) and ToS Section 9 bar commercial/third-party use without enterprise deal. Unusable as GSE source of record." },
   { id: "kaggle-big-data-bowl", status: "PUBLIC-CODE", note: "Tracking layer is a Kaggle dataset. Token stays with the owner. Not a headless login." },
   { id: "espn-scoreboard", status: "WIRED", note: "Public NFL scoreboard. Home comes from homeAway, not array order. A scheduled 0 is unplayed." },
   { id: "basketball-reference", status: "OPEN-HTML", note: "Sports-Reference site is open. PFR itself is behind Cloudflare." },

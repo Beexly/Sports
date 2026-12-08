@@ -1,0 +1,330 @@
+{
+  "schema": "gse.execution_closeout.verified_receipt.v1",
+  "generated_utc": "2026-12-08T14:58:39Z",
+  "source_dossier": "docs/data-sources/research/2026-12-08/execution-closeout-2026-12-08.md",
+  "spend_usd": 0.0,
+  "gpu_runs": 0,
+  "ws1_recon_trio": {
+    "target_host": "www.galaxysportsedge.com",
+    "proxy_lesson": "Always scan www (not apex) at concurrency <= 3 from VM MITM proxy",
+    "nuclei_version": "v3.11.1",
+    "nuclei_templates": "v10.5.4 (11,299 signed templates)",
+    "nuclei_ssl_dns_subset": {
+      "templates": 39,
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low_proxy_ca": 1,
+      "info": 4
+    },
+    "katana_version": "v1.9.0",
+    "katana_endpoints_inventoried": 667,
+    "vault_exposure_verdict": "CLEAN",
+    "rea_ghidra_loop": {
+      "rea_version": "v7.0.0",
+      "ghidra_version": "12.2",
+      "jdk_required": 25,
+      "differential_cases_passed": "9/9",
+      "mcp_tools_listed": 274,
+      "production_weight": 0.0
+    }
+  },
+  "ws2_datasets_and_local_recompute": {
+    "karmane_nfl_situational": {
+      "hf_sample_rows": 727,
+      "hf_sample_cols": 87,
+      "license": "CC-BY-4.0",
+      "provenance": "nflverse games.parquet",
+      "sign_aligned_diff": 0,
+      "verdict": "ADOPTED_AS_FREE_EVAL_HARNESS",
+      "inhouse_parity_table_rows": 14852,
+      "inhouse_seasons": [
+        1999,
+        2026
+      ],
+      "inhouse_max_identity_error": 0.0,
+      "paid_gumroad_table_skipped": true
+    },
+    "sdql_bakeoff": {
+      "primary_slicing_surface": "SportsDatabase",
+      "killersports_status": "BLOCKED_JS_SPA",
+      "semantic_drift_note": "~24-25% bye/rest drift vs in-house nflverse; in-house tables remain count of record"
+    },
+    "nfl_referee_totals_baseline_2019_2025": {
+      "crews_ge_10_games": 23,
+      "shawn_smith": {
+        "games": 115,
+        "mean_total_vs_close": 1.9348,
+        "over_rate_ex_push": 0.4649,
+        "home_ats_rate_ex_push": 0.5135
+      },
+      "john_hussey": {
+        "games": 119,
+        "mean_total_vs_close": 1.0294,
+        "over_rate_ex_push": 0.5172,
+        "home_ats_rate_ex_push": 0.614
+      },
+      "brad_rogers": {
+        "games": 93,
+        "mean_total_vs_close": 0.957,
+        "over_rate_ex_push": 0.5269,
+        "home_ats_rate_ex_push": 0.5217
+      }
+    },
+    "nba_espn_rest_table_local": {
+      "all_reg_seasons": {
+        "games": 11080,
+        "team_games": 22160,
+        "seasons": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026,
+          2027
+        ],
+        "b2b_team_games": 3846,
+        "b2b_win_pct": 0.4506,
+        "road_b2b_team_games": 2173,
+        "road_b2b_win_pct": 0.3939,
+        "rest_adv_ge_2d_team_games": 1089,
+        "rest_adv_ge_2d_win_pct": 0.5684
+      },
+      "seasons_2025_2026_reg": {
+        "games": 2469,
+        "team_games": 4938,
+        "seasons": [
+          2025,
+          2026
+        ],
+        "b2b_team_games": 891,
+        "b2b_win_pct": 0.4646,
+        "road_b2b_team_games": 455,
+        "road_b2b_win_pct": 0.4396,
+        "rest_adv_ge_2d_team_games": 197,
+        "rest_adv_ge_2d_win_pct": 0.5787
+      }
+    },
+    "statmuse": {
+      "verdict": "HARD_EXCLUDED_TOS_SECTION_9",
+      "unauth_status": 401,
+      "commercial_use": false
+    },
+    "dratings": {
+      "dal_at_sea_agreement": "2/2",
+      "slate_rerun_gate": "G5_FOOTBALL_ZEBRAS_WEEK15_POSTING"
+    }
+  },
+  "ws3_agent_security": {
+    "d13_audit": {
+      "sub_items": 21,
+      "pass": 11,
+      "fail": 4,
+      "partial": 2,
+      "na_not_verifiable": 4
+    },
+    "config_fixes_applied": [
+      "chmod 600 ~/workspace/your_files/env-mcp-for-agy-2026-12-03.env",
+      "chmod 600 ~/.gitconfig"
+    ],
+    "airlock_d5a_sandbox": {
+      "upstream_tests_passed": 576,
+      "upstream_tests_skipped": 5,
+      "attack_corpus_cases": 362,
+      "canonical_payloads_caught": "6/6",
+      "benign_controls_allowed": "2/2",
+      "production_weight": 0.0,
+      "live_wiring_gate": "G11_OWNER_APPROVAL_REQUIRED"
+    },
+    "agent_reach": {
+      "channels_tested": 0,
+      "status": "BLOCKED_SECURITY_NOTICE",
+      "gate": "G10_OWNER_APPROVAL_REQUIRED"
+    }
+  },
+  "ws4_gsi_track_b_and_fleet": {
+    "Fintan-9B": {
+      "verdict": "TESTED_BY_READ_ZERO_SECURITY_EVIDENCE",
+      "architecture": "Qwen3.5-9B + offline PEFT/LoRA rank-512 adapter routing",
+      "gsi_track_b_difference": "Offline weight space with paraphrase quality gate and full routed readout vs Track B runtime recurrent state with provenance gate and gamma-bounded blind readout",
+      "security_evidence_for_track_b": "NONE",
+      "production_weight": 0.0
+    },
+    "MonMem": {
+      "repo": "calasdan-sketch/monomem",
+      "license": "MIT",
+      "commit": "eb3cee1",
+      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "gate": "G9_OWNER_APPROVAL_REQUIRED",
+      "production_weight": 0.0
+    },
+    "hermes-genui": {
+      "status": "FAIL_CLOSED_BARRED_FROM_SCORECARDS",
+      "reason": "Numeric drift UNMEASURED locally; model-emitted specs & autonomous delta math require zero-drift gate",
+      "gate": "G9_OWNER_APPROVAL_REQUIRED",
+      "production_weight": 0.0
+    },
+    "adebench": {
+      "commit": "2ef7595",
+      "license": "MIT",
+      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "gate": "G9_OWNER_APPROVAL_REQUIRED",
+      "production_weight": 0.0
+    },
+    "agent-cost-bench": {
+      "commit": "71fdd9c",
+      "license": "MIT",
+      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "gate": "G8_SPEND_GATED_AND_G9_OWNER_APPROVAL",
+      "production_weight": 0.0
+    },
+    "MirrorDimensions": {
+      "commit": "0ffbbb1",
+      "license": "Apache-2.0",
+      "status": "UNTESTED - QUEUED FOR EVALUATION",
+      "gate": "G9_OWNER_APPROVAL_AND_G12_16GB_HOST",
+      "min_ram_gb": 16,
+      "min_disk_gb": 15,
+      "production_weight": 0.0
+    }
+  },
+  "ws5_citations_and_experiments": {
+    "claims_checked": 30,
+    "verified": 24,
+    "corrected": 4,
+    "upgraded_provenance": 1,
+    "still_unverified": 2,
+    "corrections": [
+      {
+        "target": "KillerSports pricing",
+        "corrected_value": "Basic $24/mo, Pro $49/mo, Premium $99/mo"
+      },
+      {
+        "target": "ClubElo CSV API",
+        "corrected_value": "CSV API active Nov 3 2026 (no key, back to 1939); Fixtures deactivated Nov 13 2026; commercial grant still unverified"
+      },
+      {
+        "target": "obra/superpowers GitHub stars",
+        "corrected_value": "334,322 stars (Dec 7 2026)"
+      },
+      {
+        "target": "morluto/rea GitHub stars",
+        "corrected_value": "492,786 stars / 118,836 forks"
+      },
+      {
+        "target": "Bet Labs pricing provenance",
+        "corrected_value": "$24.99/mo ($14.99/wk, $119.99/yr) verified at actionnetwork.com/pro"
+      }
+    ],
+    "experiments_documented": 10,
+    "strongest_three": [
+      "Dragos canary (~2M prompts)",
+      "Fintan-9B author battery (unpublished method, zero security proof)",
+      "REA Aegis/DX-Ball case studies"
+    ]
+  },
+  "open_gap_audit": [
+    {
+      "id": "G1",
+      "item": "Nuclei full-library run",
+      "gate": "Time (running PID 14332)"
+    },
+    {
+      "id": "G2",
+      "item": "Katana headless pass",
+      "gate": "Time/Tooling (proxy TLS vs www)"
+    },
+    {
+      "id": "G3",
+      "item": "REA MCP tools/call end-to-end check",
+      "gate": "None (CLI proven 9/9)"
+    },
+    {
+      "id": "G4",
+      "item": "KillerSports bake-off half (0/10)",
+      "gate": "Browser/Money"
+    },
+    {
+      "id": "G5",
+      "item": "Week 15 Zebras forward join + DRatings rerun",
+      "gate": "Time"
+    },
+    {
+      "id": "G6",
+      "item": "NBA crew FTA-rate vs residuals test",
+      "gate": "Tooling (residential/Windows route)"
+    },
+    {
+      "id": "G7",
+      "item": "Spend-gated datasets (Karmane Gumroad superseded free in-house; SDB $25/mo; StatMuse ToS-barred; KillerSports)",
+      "gate": "Garrett (money)"
+    },
+    {
+      "id": "G8",
+      "item": "agent-cost-bench live LLM run",
+      "gate": "Garrett (money) + zero-cost fixture salvage available"
+    },
+    {
+      "id": "G9",
+      "item": "MonMem adversarial write, hermes-genui drift, adebench + MirrorDimensions smokes",
+      "gate": "Garrett (approval to clone/run 5 sweep repos)"
+    },
+    {
+      "id": "G10",
+      "item": "Agent-Reach channel tests",
+      "gate": "Garrett (approval of vetted installer)"
+    },
+    {
+      "id": "G11",
+      "item": "Airlock production agent path rollout",
+      "gate": "Garrett (approval)"
+    },
+    {
+      "id": "G12",
+      "item": "MirrorDimensions 16 GB RAM / 15 GB disk host",
+      "gate": "Hardware (Windows box)"
+    },
+    {
+      "id": "G13",
+      "item": "D13 FAILs (1b local runtime, 2a uid=0, 4 canary placement, 0.0.0.0:8899)",
+      "gate": "Garrett / Platform"
+    },
+    {
+      "id": "G14",
+      "item": "Stathead free-month signup test",
+      "gate": "Garrett (identity)"
+    },
+    {
+      "id": "G15",
+      "item": "PRAW Reddit script app credentials",
+      "gate": "Garrett (identity)"
+    },
+    {
+      "id": "G16",
+      "item": "Firecrawl Covers/OddsShark check",
+      "gate": "Time (renews Dec 22, 2026)"
+    },
+    {
+      "id": "G17",
+      "item": "hermes-official-plugins minor star count",
+      "gate": "Time"
+    },
+    {
+      "id": "G18",
+      "item": "Standalone recon-trio report file",
+      "gate": "CLOSED"
+    }
+  ],
+  "wired_modules": [
+    "packages/data-ingestion/src/source-registry.ts",
+    "packages/prediction-engine/src/public-baseline/registry.ts",
+    "apps/web/lib/scraping/source-rights-registry.ts",
+    "intelligence/situational/layer4_5_situational_features.py",
+    "intelligence/ops/execution_closeout_2026_12_08_guards.py",
+    "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+  ]
+}

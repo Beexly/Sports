@@ -202,6 +202,30 @@ describe("Source rights registry — registry shape", () => {
     expect(entry!.unlock_condition).toMatch(/share-alike/i);
     expect(entry!.notes).toMatch(/share-alike|SA/);
   });
+
+  it("statmuse is permanently excluded (ToS Section 9) and karmane-nfl-situational is approved CC BY 4.0", () => {
+    const sm = getSourceRightsEntry("statmuse");
+    expect(sm).toBeDefined();
+    expect(sm!.status).toBe("excluded");
+    expect(sm!.automation_allowed).toBe(false);
+    expect(sm!.commercial_display_allowed).toBe(false);
+    const smCheck = checkClearance({
+      source_id: "statmuse",
+      mode: "licensed_api_ingest",
+      tool_id: "fetch-native",
+      intents: ["derived_analytics"],
+    });
+    expect(smCheck.allowed).toBe(false);
+    expect(smCheck.blocks.length).toBeGreaterThan(0);
+
+    const km = getSourceRightsEntry("karmane-nfl-situational");
+    expect(km).toBeDefined();
+    expect(km!.status).toBe("approved_open_license");
+    expect(km!.automation_allowed).toBe(true);
+    expect(km!.commercial_display_allowed).toBe(true);
+    expect(km!.attribution_required).toBe(true);
+    expect(km!.attribution_text).toContain("CC BY 4.0");
+  });
 });
 
 // ─── FFC ADP + ffverse ff_opportunity clearance behavior ──────────────────────

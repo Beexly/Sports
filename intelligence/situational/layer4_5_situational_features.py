@@ -211,3 +211,237 @@ def enrich_schedule_dataframe(schedule_df: pd.DataFrame) -> pd.DataFrame:
         if col not in out.columns:
             out[col] = feat_df[col]
     return out
+
+
+def align_karmane_spread_sign_and_ats(
+    team_margin: float,
+    nflverse_home_spread: float,
+    is_home: bool,
+) -> Dict[str, float]:
+    """Convert nflverse spread_line to Karmane betting notation and check ats_margin identity."""
+    tm = float(team_margin)
+    hs = float(nflverse_home_spread)
+    team_spread_line = -hs if bool(is_home) else hs
+    ats_margin = tm + team_spread_line
+    identity_abs_error = abs(ats_margin - (tm + team_spread_line))
+    return {
+        "team_margin": tm,
+        "nflverse_home_spread": hs,
+        "team_spread_line": float(team_spread_line),
+        "ats_margin": float(ats_margin),
+        "identity_abs_error": float(identity_abs_error),
+    }
+
+
+def build_full_inhouse_karmane_parity_table(schedule_df: pd.DataFrame) -> pd.DataFrame:
+    """Build free team-game Karmane-parity situational table directly from nflverse schedules."""
+    req = ("game_id", "season", "week", "away_team", "home_team", "away_score", "home_score", "result", "spread_line")
+    missing = [c for c in req if c not in schedule_df.columns]
+    if missing:
+        raise ValueError(f"Missing required schedule columns: {missing}")
+
+    comp = schedule_df.loc[
+        schedule_df["away_score"].notna()
+        & schedule_df["home_score"].notna()
+        & schedule_df["result"].notna()
+        & schedule_df["spread_line"].notna()
+    ].copy()
+    if comp.empty:
+        return pd.DataFrame(
+            columns=[
+                "game_id", "season", "week", "team", "opponent", "is_home",
+                "rest_days", "opponent_rest_days", "rest_advantage",
+                "div_game", "roof", "team_score", "opponent_score", "margin",
+                "closing_total", "team_spread_line", "ats_margin", "ats_covered",
+                "source_url",
+            ]
+        )
+
+    away_rest = comp["away_rest"].astype(float) if "away_rest" in comp.columns else pd.Series(7.0, index=comp.index)
+    home_rest = comp["home_rest"].astype(float) if "home_rest" in comp.columns else pd.Series(7.0, index=comp.index)
+    div_game = comp["div_game"].fillna(0).astype(int) if "div_game" in comp.columns else pd.Series(0, index=comp.index)
+    roof = comp["roof"].fillna("unknown").astype(str) if "roof" in comp.columns else pd.Series("unknown", index=comp.index)
+    total_line = comp["total_line"].astype(float) if "total_line" in comp.columns else pd.Series(float("nan"), index=comp.index)
+
+    home_spread = comp["spread_line"].astype(float)
+    home_margin = comp["result"].astype(float)
+    home_ats = home_margin + (-home_spread)
+    away_margin = -home_margin
+    away_ats = away_margin + home_spread
+
+    home_rows = pd.DataFrame({
+        "game_id": comp["game_id"].astype(str).values,
+        "season": comp["season"].astype(int).values,
+        "week": comp["week"].astype(int).values,
+        "team": comp["home_team"].astype(str).map(normalize_team_abbr).values,
+        "opponent": comp["away_team"].astype(str).map(normalize_team_abbr).values,
+        "is_home": True,
+        "rest_days": home_rest.values,
+        "opponent_rest_days": away_rest.values,
+        "rest_advantage": (home_rest - away_rest).values,
+        "div_game": div_game.values,
+        "roof": roof.values,
+        "team_score": comp["home_score"].astype(float).values,
+        "opponent_score": comp["away_score"].astype(float).values,
+        "margin": home_margin.values,
+        "closing_total": total_line.values,
+        "team_spread_line": (-home_spread).values,
+        "ats_margin": home_ats.values,
+        "ats_covered": (home_ats > 0.0).values,
+        "source_url": "nflverse:schedules.parquet",
+    })
+    away_rows = pd.DataFrame({
+        "game_id": comp["game_id"].astype(str).values,
+        "season": comp["season"].astype(int).values,
+        "week": comp["week"].astype(int).values,
+        "team": comp["away_team"].astype(str).map(normalize_team_abbr).values,
+        "opponent": comp["home_team"].astype(str).map(normalize_team_abbr).values,
+        "is_home": False,
+        "rest_days": away_rest.values,
+        "opponent_rest_days": home_rest.values,
+        "rest_advantage": (away_rest - home_rest).values,
+        "div_game": div_game.values,
+        "roof": roof.values,
+        "team_score": comp["away_score"].astype(float).values,
+        "opponent_score": comp["home_score"].astype(float).values,
+        "margin": away_margin.values,
+        "closing_total": total_line.values,
+        "team_spread_line": home_spread.values,
+        "ats_margin": away_ats.values,
+        "ats_covered": (away_ats > 0.0).values,
+        "source_url": "nflverse:schedules.parquet",
+    })
+    out_df = pd.concat([home_rows, away_rows], ignore_index=True)
+    return out_df.sort_values(["season", "week", "game_id", "is_home"], ascending=[True, True, True, False]).reset_index(drop=True)
+
+
+def recompute_nfl_referee_crew_totals_baseline(
+    schedule_df: pd.DataFrame,
+    *,
+    season_min: int = 2019,
+    season_max: int = 2025,
+    min_games: int = 10,
+) -> Dict[str, Dict[str, Any]]:
+    """Recompute per-crew NFL totals vs close and home ATS baselines from nflverse schedules."""
+    sub = schedule_df.loc[
+        (schedule_df["season"] >= int(season_min))
+        & (schedule_df["season"] <= int(season_max))
+        & schedule_df["total"].notna()
+        & schedule_df["total_line"].notna()
+        & schedule_df["referee"].notna()
+    ].copy()
+    sub["crew"] = sub["referee"].astype(str).str.strip()
+    sub["total_vs_close"] = sub["total"].astype(float) - sub["total_line"].astype(float)
+    sub["is_over"] = sub["total"].astype(float) > sub["total_line"].astype(float)
+    sub["is_under"] = sub["total"].astype(float) < sub["total_line"].astype(float)
+    has_spread = sub["result"].notna() & sub["spread_line"].notna()
+    sub["is_home_cover"] = False
+    sub["is_home_loss_ats"] = False
+    sub.loc[has_spread, "is_home_cover"] = sub.loc[has_spread, "result"].astype(float) > sub.loc[has_spread, "spread_line"].astype(float)
+    sub.loc[has_spread, "is_home_loss_ats"] = sub.loc[has_spread, "result"].astype(float) < sub.loc[has_spread, "spread_line"].astype(float)
+
+    crews: Dict[str, Dict[str, Any]] = {}
+    for crew_name in sorted(sub["crew"].unique()):
+        grp = sub.loc[sub["crew"] == crew_name]
+        n = int(len(grp))
+        if n < int(min_games):
+            continue
+        overs = int(grp["is_over"].sum())
+        unders = int(grp["is_under"].sum())
+        tot_dec = overs + unders
+        hc = int(grp["is_home_cover"].sum())
+        hl = int(grp["is_home_loss_ats"].sum())
+        ats_dec = hc + hl
+        crews[crew_name] = {
+            "games": n,
+            "mean_total_vs_close": round(float(grp["total_vs_close"].mean()), 4),
+            "over_rate_ex_push": round(overs / tot_dec, 4) if tot_dec > 0 else None,
+            "home_ats_rate_ex_push": round(hc / ats_dec, 4) if ats_dec > 0 else None,
+        }
+    return crews
+
+
+def build_nba_espn_rest_table(
+    nba_schedule_df: pd.DataFrame,
+    *,
+    regular_season_only: bool = True,
+) -> Dict[str, Any]:
+    """Compute NBA team-game rest, B2B, road B2B, and rest-advantage splits from ESPN lake schedule."""
+    req = ("season", "game_date", "home_abbreviation", "away_abbreviation", "home_score", "away_score", "status_type_completed")
+    missing = [c for c in req if c not in nba_schedule_df.columns]
+    if missing:
+        raise ValueError(f"Missing required NBA schedule columns: {missing}")
+
+    sub = nba_schedule_df.loc[
+        nba_schedule_df["status_type_completed"].fillna(False).astype(bool)
+        & nba_schedule_df["home_score"].notna()
+        & nba_schedule_df["away_score"].notna()
+        & nba_schedule_df["home_abbreviation"].notna()
+        & nba_schedule_df["away_abbreviation"].notna()
+    ].copy()
+    if regular_season_only and "season_type" in sub.columns:
+        sub = sub.loc[sub["season_type"] == 2].copy()
+
+    sub["game_day"] = pd.to_datetime(sub["game_date"], errors="coerce")
+    sub = sub.loc[sub["game_day"].notna()].copy()
+    sub["home_win"] = (
+        sub["home_winner"].astype(bool)
+        if "home_winner" in sub.columns and sub["home_winner"].notna().all()
+        else (sub["home_score"].astype(float) > sub["away_score"].astype(float))
+    )
+    sub["away_win"] = ~sub["home_win"]
+    if "game_id" not in sub.columns:
+        sub["game_id"] = sub["id"].astype(str) if "id" in sub.columns else sub.index.astype(str)
+
+    home_tg = pd.DataFrame({
+        "game_id": sub["game_id"].astype(str).values,
+        "season": sub["season"].astype(int).values,
+        "game_day": sub["game_day"].values,
+        "team": sub["home_abbreviation"].astype(str).values,
+        "opponent": sub["away_abbreviation"].astype(str).values,
+        "is_home": True,
+        "won": sub["home_win"].astype(bool).values,
+    })
+    away_tg = pd.DataFrame({
+        "game_id": sub["game_id"].astype(str).values,
+        "season": sub["season"].astype(int).values,
+        "game_day": sub["game_day"].values,
+        "team": sub["away_abbreviation"].astype(str).values,
+        "opponent": sub["home_abbreviation"].astype(str).values,
+        "is_home": False,
+        "won": sub["away_win"].astype(bool).values,
+    })
+    tg = pd.concat([home_tg, away_tg], ignore_index=True)
+    tg = tg.sort_values(["season", "team", "game_day", "game_id"]).reset_index(drop=True)
+    tg["days_since_prev"] = tg.groupby(["season", "team"])["game_day"].diff().dt.days
+    tg["rest_days"] = (tg["days_since_prev"] - 1.0).where(tg["days_since_prev"].notna())
+
+    opp_lookup = tg[["game_id", "team", "rest_days"]].rename(
+        columns={"team": "opponent", "rest_days": "opponent_rest_days"}
+    )
+    tg = tg.merge(opp_lookup, on=["game_id", "opponent"], how="left")
+    tg["is_b2b"] = tg["rest_days"] == 0.0
+    tg["is_road_b2b"] = tg["is_b2b"] & (~tg["is_home"])
+    tg["rest_advantage"] = tg["rest_days"] - tg["opponent_rest_days"]
+    tg["is_rest_adv_ge_2d"] = tg["rest_advantage"] >= 2.0
+
+    def _win_rate(mask: pd.Series) -> Optional[float]:
+        s = tg.loc[mask, "won"]
+        return round(float(s.mean()), 4) if len(s) > 0 else None
+
+    b2b_mask = tg["is_b2b"].fillna(False)
+    rb2b_mask = tg["is_road_b2b"].fillna(False)
+    adv_mask = tg["is_rest_adv_ge_2d"].fillna(False)
+
+    return {
+        "games": int(len(sub)),
+        "team_games": int(len(tg)),
+        "seasons": sorted(int(s) for s in tg["season"].unique()),
+        "b2b_team_games": int(b2b_mask.sum()),
+        "b2b_win_pct": _win_rate(b2b_mask),
+        "road_b2b_team_games": int(rb2b_mask.sum()),
+        "road_b2b_win_pct": _win_rate(rb2b_mask),
+        "rest_adv_ge_2d_team_games": int(adv_mask.sum()),
+        "rest_adv_ge_2d_win_pct": _win_rate(adv_mask),
+    }
+

@@ -171,4 +171,26 @@ describe("legal source registry", () => {
       expect(() => assertIngestible(id)).toThrow(/paid-required/);
     }
   });
+
+  it("enforces Dec 8 ToS and open-license verdicts (statmuse, karmane, SDQL, bet-labs, clubelo)", () => {
+    expect(isIngestible("statmuse")).toBe(false);
+    expect(getSource("statmuse")?.verdict).toBe("forbidden");
+    expect(getSource("statmuse")?.commercialUse).toBe(false);
+    expect(() => assertIngestible("statmuse")).toThrow(/forbidden/);
+
+    expect(isIngestible("karmane-nfl-situational")).toBe(true);
+    expect(getSource("karmane-nfl-situational")?.license.spdx).toBe("CC-BY-4.0");
+    expect(getSource("karmane-nfl-situational")?.commercialUse).toBe(true);
+    expect(attributionFor("karmane-nfl-situational")).toMatch(/Karmane/i);
+
+    for (const paidId of ["sportsdatabase-sdql", "killersports-sdql", "bet-labs"]) {
+      expect(isIngestible(paidId)).toBe(false);
+      expect(getSource(paidId)?.verdict).toBe("paid-required");
+      expect(() => assertIngestible(paidId)).toThrow(/paid-required/);
+    }
+
+    expect(isIngestible("clubelo")).toBe(true);
+    expect(getSource("clubelo")?.verdict).toBe("use-with-caution");
+    expect(getSource("clubelo")?.reason).toMatch(/Nov 3 2026/);
+  });
 });
