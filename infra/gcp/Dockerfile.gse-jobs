@@ -38,6 +38,7 @@ COPY intelligence/audit/ /app/intelligence/audit/
 COPY intelligence/*.py /app/intelligence/
 COPY intelligence/verification/ /app/intelligence/verification/
 COPY intelligence/gates/ /app/intelligence/gates/
+COPY intelligence/situational/ /app/intelligence/situational/
 COPY intelligence/coaching/ /app/intelligence/coaching/
 COPY intelligence/dfs/ /app/intelligence/dfs/
 COPY intelligence/math/ /app/intelligence/math/

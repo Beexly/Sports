@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 /**
- * Fail-closed X bot outbox endpoint called by workers/twitter-bot/worker.mjs.
+ * Fail-closed social bot outbox cron endpoint.
  *
  * Holds in draft-only mode unless MUTE_BOT==="false",
  * MUSE_X_PUBLISH_APPROVED==="true", AND DRAFT_ONLY==="false".
