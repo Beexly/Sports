@@ -23,6 +23,7 @@ export * from "./ranking-candidates.js";
 // The Edge Index scale and the pick-grade ladder each live in exactly one file.
 export * from "./edge-index.js";
 export * from "./pick-grade.js";
+export * from "./forecast-artifact-contracts.js";
 
 // ============================================================
 // Factor Breakdown — structured scoring factors per pick

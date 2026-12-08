@@ -1,0 +1,585 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://galaxysportsedge.com/schemas/v1/forecast_artifact_contracts.schema.json",
+  "title": "ForecastArtifactContractsV1",
+  "type": "object",
+  "$defs": {
+    "SourceRights": {
+      "type": "string",
+      "enum": [
+        "licensed",
+        "free_legal",
+        "optical_derived",
+        "internal_synthetic",
+        "rights_hold"
+      ]
+    },
+    "Sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "SourceObservation": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "observation_id",
+        "source",
+        "external_id",
+        "event_time",
+        "observed_at",
+        "ingested_at",
+        "payload_hash",
+        "source_revision",
+        "idempotency_key",
+        "source_rights",
+        "storage_mode",
+        "payload_bytes"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "observation_id": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "external_id": { "type": "string", "minLength": 1 },
+        "event_time": { "type": "string", "minLength": 16 },
+        "observed_at": { "type": "string", "minLength": 16 },
+        "ingested_at": { "type": "string", "minLength": 16 },
+        "payload_hash": { "$ref": "#/$defs/Sha256Hex" },
+        "source_revision": { "type": "string", "minLength": 1 },
+        "idempotency_key": { "type": "string", "minLength": 1 },
+        "source_rights": { "$ref": "#/$defs/SourceRights" },
+        "storage_mode": {
+          "type": "string",
+          "enum": ["hash-only", "db-full", "object-store"]
+        },
+        "payload_bytes": { "type": "integer", "minimum": 0 },
+        "raw_payload_uri": { "type": ["string", "null"] },
+        "sport": { "type": ["string", "null"] },
+        "ingestion_run_id": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "NormalizedFact": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "fact_id",
+        "canonical_event_id",
+        "canonical_entity_id",
+        "fact_key",
+        "valid_time",
+        "known_at",
+        "value",
+        "unit",
+        "provenance",
+        "quality_status",
+        "quarantine_reason"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "fact_id": { "type": "string", "minLength": 1 },
+        "canonical_event_id": { "type": "string", "minLength": 1 },
+        "canonical_entity_id": { "type": "string", "minLength": 1 },
+        "fact_key": { "type": "string", "minLength": 1 },
+        "valid_time": { "type": "string", "minLength": 16 },
+        "known_at": { "type": "string", "minLength": 16 },
+        "value": { "type": ["number", "string", "boolean", "null"] },
+        "unit": { "type": "string", "minLength": 1 },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "source_observation_ids",
+            "source",
+            "source_tier",
+            "source_rights",
+            "parser_version",
+            "state_transition_verified"
+          ],
+          "properties": {
+            "source_observation_ids": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "source": { "type": "string", "minLength": 1 },
+            "source_tier": { "type": "integer", "minimum": 1, "maximum": 6 },
+            "source_rights": { "$ref": "#/$defs/SourceRights" },
+            "parser_version": { "type": "string", "minLength": 1 },
+            "state_transition_verified": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "quality_status": {
+          "type": "string",
+          "enum": [
+            "VALID",
+            "QUARANTINED_MALFORMED",
+            "QUARANTINED_CONFLICT",
+            "STALE",
+            "SUPERSEDED"
+          ]
+        },
+        "quarantine_reason": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "FeatureSnapshot": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "feature_snapshot_id",
+        "event_id",
+        "as_of_time",
+        "feature_definition_version",
+        "inputs",
+        "missingness",
+        "freshness",
+        "reproducibility",
+        "blocking_states",
+        "forecast_blocked"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "feature_snapshot_id": { "type": "string", "minLength": 1 },
+        "event_id": { "type": "string", "minLength": 1 },
+        "as_of_time": { "type": "string", "minLength": 16 },
+        "feature_definition_version": { "type": "string", "minLength": 1 },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "feature_name",
+              "value",
+              "unit",
+              "state",
+              "required",
+              "fact_ids",
+              "valid_time",
+              "known_at",
+              "freshness_age_sec",
+              "max_staleness_sec",
+              "blocks_forecast",
+              "block_reason"
+            ],
+            "properties": {
+              "feature_name": { "type": "string", "minLength": 1 },
+              "value": { "type": ["number", "string", "boolean", "null"] },
+              "unit": { "type": "string", "minLength": 1 },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "OK",
+                  "MISSING",
+                  "STALE",
+                  "CONFLICTING",
+                  "QUARANTINED",
+                  "FUTURE_LEAK"
+                ]
+              },
+              "required": { "type": "boolean" },
+              "fact_ids": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "valid_time": { "type": ["string", "null"] },
+              "known_at": { "type": ["string", "null"] },
+              "freshness_age_sec": { "type": ["number", "null"] },
+              "max_staleness_sec": { "type": "number", "minimum": 0 },
+              "blocks_forecast": { "type": "boolean" },
+              "block_reason": { "type": ["string", "null"] }
+            },
+            "additionalProperties": false
+          }
+        },
+        "missingness": {
+          "type": "object",
+          "required": [
+            "total_features",
+            "present_count",
+            "missing_count",
+            "missing_required_features",
+            "missingness_rate"
+          ],
+          "properties": {
+            "total_features": { "type": "integer", "minimum": 0 },
+            "present_count": { "type": "integer", "minimum": 0 },
+            "missing_count": { "type": "integer", "minimum": 0 },
+            "missing_required_features": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "missingness_rate": { "type": "number", "minimum": 0, "maximum": 1 }
+          },
+          "additionalProperties": false
+        },
+        "freshness": {
+          "type": "object",
+          "required": ["max_age_sec", "stale_feature_names", "all_required_fresh"],
+          "properties": {
+            "max_age_sec": { "type": ["number", "null"] },
+            "stale_feature_names": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "all_required_fresh": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "reproducibility": {
+          "type": "object",
+          "required": [
+            "bitemporal_pit_verified",
+            "frozen_replay_eligible",
+            "parent_observation_ids",
+            "content_hash"
+          ],
+          "properties": {
+            "bitemporal_pit_verified": { "type": "boolean" },
+            "frozen_replay_eligible": { "type": "boolean" },
+            "parent_observation_ids": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "content_hash": { "$ref": "#/$defs/Sha256Hex" }
+          },
+          "additionalProperties": false
+        },
+        "blocking_states": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "forecast_blocked": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "ForecastRun": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "forecast_run_id",
+        "event_id",
+        "as_of_time",
+        "versions",
+        "feature_snapshot_id",
+        "market_snapshot_id",
+        "probability_distribution",
+        "uncertainty",
+        "gate_results",
+        "trust_posture",
+        "production_weight",
+        "replay_mode",
+        "content_hash"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "forecast_run_id": { "type": "string", "minLength": 1 },
+        "event_id": { "type": "string", "minLength": 1 },
+        "as_of_time": { "type": "string", "minLength": 16 },
+        "versions": {
+          "type": "object",
+          "required": [
+            "model_version",
+            "code_commit",
+            "config_version",
+            "feature_definition_version",
+            "prompt_or_policy_version",
+            "runtime_env_version"
+          ],
+          "properties": {
+            "model_version": { "type": "string", "minLength": 1 },
+            "code_commit": { "type": "string", "minLength": 1 },
+            "config_version": { "type": "string", "minLength": 1 },
+            "feature_definition_version": { "type": "string", "minLength": 1 },
+            "prompt_or_policy_version": { "type": "string", "minLength": 1 },
+            "runtime_env_version": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "feature_snapshot_id": { "type": "string", "minLength": 1 },
+        "market_snapshot_id": { "type": "string", "minLength": 1 },
+        "probability_distribution": {
+          "type": "object",
+          "required": ["market_family", "outcomes", "probabilities", "devig_method_tag"],
+          "properties": {
+            "market_family": { "type": "string", "minLength": 1 },
+            "outcomes": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "probabilities": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "type": "number", "minimum": 0, "maximum": 1 }
+            },
+            "devig_method_tag": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "uncertainty": {
+          "type": "object",
+          "required": [
+            "p_low_90",
+            "p_high_90",
+            "interval_method",
+            "allowed_mass_z",
+            "leakage_mass_l"
+          ],
+          "properties": {
+            "p_low_90": { "type": "number", "minimum": 0, "maximum": 1 },
+            "p_high_90": { "type": "number", "minimum": 0, "maximum": 1 },
+            "interval_method": { "type": "string", "minLength": 1 },
+            "allowed_mass_z": { "type": "number", "minimum": 0, "maximum": 1 },
+            "leakage_mass_l": { "type": "number", "minimum": 0, "maximum": 1 }
+          },
+          "additionalProperties": false
+        },
+        "gate_results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["gate_name", "status", "reason_code", "reason"],
+            "properties": {
+              "gate_name": { "type": "string", "minLength": 1 },
+              "status": { "type": "string", "enum": ["PASS", "FAIL", "WARN", "QUARANTINE"] },
+              "reason_code": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "trust_posture": {
+          "type": "object",
+          "required": [
+            "hash_integrity_ok",
+            "provenance_valid",
+            "bitemporal_pit_ok",
+            "reconciliation_ok",
+            "completeness_ok",
+            "hash_is_not_truth_guard"
+          ],
+          "properties": {
+            "hash_integrity_ok": { "type": "boolean" },
+            "provenance_valid": { "type": "boolean" },
+            "bitemporal_pit_ok": { "type": "boolean" },
+            "reconciliation_ok": { "type": "boolean" },
+            "completeness_ok": { "type": "boolean" },
+            "hash_is_not_truth_guard": { "type": "boolean", "const": true }
+          },
+          "additionalProperties": false
+        },
+        "production_weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "replay_mode": {
+          "type": "string",
+          "enum": ["LIVE", "SHADOW", "OFFLINE_FROZEN_REPLAY"]
+        },
+        "content_hash": { "$ref": "#/$defs/Sha256Hex" }
+      },
+      "additionalProperties": false
+    },
+    "Settlement": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "settlement_id",
+        "forecast_run_id",
+        "event_id",
+        "official_result",
+        "settlement_source",
+        "correction_history",
+        "scoring_metrics"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "settlement_id": { "type": "string", "minLength": 1 },
+        "forecast_run_id": { "type": "string", "minLength": 1 },
+        "event_id": { "type": "string", "minLength": 1 },
+        "official_result": {
+          "type": "object",
+          "required": [
+            "outcome_label",
+            "outcome_index",
+            "home_score",
+            "away_score",
+            "status",
+            "settled_at"
+          ],
+          "properties": {
+            "outcome_label": { "type": "string", "minLength": 1 },
+            "outcome_index": { "type": "integer", "minimum": 0 },
+            "home_score": { "type": ["number", "null"] },
+            "away_score": { "type": ["number", "null"] },
+            "status": {
+              "type": "string",
+              "enum": ["FINAL", "VOID", "POSTPONED", "CORRECTION"]
+            },
+            "settled_at": { "type": "string", "minLength": 16 }
+          },
+          "additionalProperties": false
+        },
+        "settlement_source": {
+          "type": "object",
+          "required": [
+            "provider",
+            "source_observation_id",
+            "corroborating_run_ids",
+            "anomaly_state"
+          ],
+          "properties": {
+            "provider": { "type": "string", "minLength": 1 },
+            "source_observation_id": { "type": "string", "minLength": 1 },
+            "corroborating_run_ids": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "anomaly_state": {
+              "type": "string",
+              "enum": ["NONE", "OPEN", "OWNER_REVIEW", "RESOLVED", "DISMISSED"]
+            }
+          },
+          "additionalProperties": false
+        },
+        "correction_history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "correction_id",
+              "corrected_at",
+              "actor_type",
+              "prior_result",
+              "next_result",
+              "reason",
+              "source_observation_id"
+            ],
+            "properties": {
+              "correction_id": { "type": "string", "minLength": 1 },
+              "corrected_at": { "type": "string", "minLength": 16 },
+              "actor_type": { "type": "string", "enum": ["SYSTEM", "OWNER"] },
+              "prior_result": { "type": "string", "minLength": 1 },
+              "next_result": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "minLength": 1 },
+              "source_observation_id": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "scoring_metrics": {
+          "type": "object",
+          "required": [
+            "brier",
+            "log_loss",
+            "clv_fair",
+            "clv_verdict",
+            "bss_vs_market",
+            "eligible_for_learning",
+            "is_bootstrap"
+          ],
+          "properties": {
+            "brier": { "type": ["number", "null"] },
+            "log_loss": { "type": ["number", "null"] },
+            "clv_fair": { "type": ["number", "null"] },
+            "clv_verdict": {
+              "type": "string",
+              "enum": ["BEAT_CLOSE", "MATCHED_CLOSE", "LOST_TO_CLOSE", "PENDING"]
+            },
+            "bss_vs_market": { "type": ["number", "null"] },
+            "eligible_for_learning": { "type": "boolean" },
+            "is_bootstrap": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "OperationalObservabilitySnapshot": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "snapshot_id",
+        "observed_at",
+        "scope",
+        "feed_freshness_sec",
+        "feature_missingness_rate",
+        "schema_drift_count",
+        "reconciliation_failure_count",
+        "job_lag_sec",
+        "forecast_coverage_rate",
+        "quarantined_record_count",
+        "alerts",
+        "healthy"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "snapshot_id": { "type": "string", "minLength": 1 },
+        "observed_at": { "type": "string", "minLength": 16 },
+        "scope": { "type": "string", "minLength": 1 },
+        "feed_freshness_sec": { "type": "number", "minimum": 0 },
+        "feature_missingness_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "schema_drift_count": { "type": "integer", "minimum": 0 },
+        "reconciliation_failure_count": { "type": "integer", "minimum": 0 },
+        "job_lag_sec": { "type": "number", "minimum": 0 },
+        "forecast_coverage_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "quarantined_record_count": { "type": "integer", "minimum": 0 },
+        "alerts": { "type": "array", "items": { "type": "string" } },
+        "healthy": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "PromotionGateRecord": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "promotion_id",
+        "candidate_id",
+        "champion_id",
+        "market_family",
+        "production_weight",
+        "unit_tests_passed",
+        "unit_tests_passed_alone_insufficient",
+        "time_split_replay_passed",
+        "frozen_snapshot_replay_only",
+        "baseline_comparison_passed",
+        "leg1_paired_brier_pass",
+        "leg2_clv_non_inferiority_pass",
+        "leg3_procedural_integrity_pass",
+        "cross_stage_contract_parity_passed",
+        "owner_approved_promotion",
+        "eligible",
+        "promotion_verdict",
+        "blocking_reasons"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "promotion_id": { "type": "string", "minLength": 1 },
+        "candidate_id": { "type": "string", "minLength": 1 },
+        "champion_id": { "type": "string", "minLength": 1 },
+        "market_family": { "type": "string", "minLength": 1 },
+        "production_weight": { "type": "number", "minimum": 0, "maximum": 1 },
+        "unit_tests_passed": { "type": "boolean" },
+        "unit_tests_passed_alone_insufficient": { "type": "boolean", "const": true },
+        "time_split_replay_passed": { "type": "boolean" },
+        "frozen_snapshot_replay_only": { "type": "boolean" },
+        "baseline_comparison_passed": { "type": "boolean" },
+        "leg1_paired_brier_pass": { "type": "boolean" },
+        "leg2_clv_non_inferiority_pass": { "type": "boolean" },
+        "leg3_procedural_integrity_pass": { "type": "boolean" },
+        "cross_stage_contract_parity_passed": { "type": "boolean" },
+        "owner_approved_promotion": { "type": "boolean" },
+        "eligible": { "type": "boolean" },
+        "promotion_verdict": {
+          "type": "string",
+          "enum": [
+            "ELIGIBLE_PENDING_OWNER_APPROVAL",
+            "APPROVED_FOR_OWNER_FLIP",
+            "NOT_ELIGIBLE"
+          ]
+        },
+        "blocking_reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

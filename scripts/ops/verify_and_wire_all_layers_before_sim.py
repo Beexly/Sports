@@ -340,6 +340,215 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
     if gcp_chk["passed"] or not gcp_chk["kill_switch_recommended"]:
         raise RuntimeError("Reddit D10 GCP hourly billing velocity watchdog smoke check failed")
 
+    from intelligence.ops.forecast_artifact_contracts import (
+        build_and_verify_forecast_run,
+        build_pit_feature_snapshot,
+        build_source_observation,
+        evaluate_promotion_gate,
+        reconcile_normalized_facts,
+        validate_versa_state_transition,
+        verify_offline_replay_and_settlement,
+    )
+
+    obs_smoke = build_source_observation(
+        observation_id="obs_l4_smoke_1",
+        source="espn",
+        external_id="g_l4_1",
+        event_time="2026-12-08T18:00:00Z",
+        observed_at="2026-12-08T17:00:00Z",
+        ingested_at="2026-12-08T17:00:05Z",
+        payload={"spread": -3.5},
+        source_revision="rev1",
+    )
+    versa_bad = validate_versa_state_transition(
+        {"status": "FINAL", "period": 4, "home_score": 24, "away_score": 17},
+        {"status": "LIVE", "period": 4, "home_score": 24, "away_score": 17},
+    )
+    if versa_bad["valid"]:
+        raise RuntimeError("VERSA 2601.21981 FINAL->LIVE transition block failed")
+
+    conflict_rec = reconcile_normalized_facts(
+        [
+            {
+                "schema_version": "1.0.0",
+                "fact_id": "f_c1",
+                "canonical_event_id": "ev_1",
+                "canonical_entity_id": "ent_1",
+                "fact_key": "home_spread",
+                "valid_time": "2026-12-08T17:00:00Z",
+                "known_at": "2026-12-08T17:00:05Z",
+                "value": -3.5,
+                "unit": "points",
+                "provenance": {
+                    "source_observation_ids": [obs_smoke["observation_id"]],
+                    "source": "espn",
+                    "source_tier": 1,
+                    "source_rights": "free_legal",
+                    "parser_version": "1.0.0",
+                    "state_transition_verified": True,
+                },
+                "quality_status": "VALID",
+                "quarantine_reason": None,
+            },
+            {
+                "schema_version": "1.0.0",
+                "fact_id": "f_c2",
+                "canonical_event_id": "ev_1",
+                "canonical_entity_id": "ent_1",
+                "fact_key": "home_spread",
+                "valid_time": "2026-12-08T17:00:00Z",
+                "known_at": "2026-12-08T17:00:06Z",
+                "value": -5.5,
+                "unit": "points",
+                "provenance": {
+                    "source_observation_ids": [obs_smoke["observation_id"]],
+                    "source": "alt_feed",
+                    "source_tier": 2,
+                    "source_rights": "free_legal",
+                    "parser_version": "1.0.0",
+                    "state_transition_verified": True,
+                },
+                "quality_status": "VALID",
+                "quarantine_reason": None,
+            },
+        ]
+    )
+    if not conflict_rec["conflict_keys"] or len(conflict_rec["quarantined"]) != 2:
+        raise RuntimeError("Cross-source conflict quarantine failed")
+
+    pit_leak = build_pit_feature_snapshot(
+        feature_snapshot_id="fs_l4_leak",
+        event_id="ev_1",
+        as_of_time="2026-12-08T17:30:00Z",
+        feature_definition_version="v1",
+        feature_specs=[{"feature_name": "injury_out", "required": True, "max_staleness_sec": 3600, "unit": "flag"}],
+        facts=[
+            {
+                "schema_version": "1.0.0",
+                "fact_id": "f_leak",
+                "canonical_event_id": "ev_1",
+                "canonical_entity_id": "ent_1",
+                "fact_key": "injury_out",
+                "valid_time": "2026-12-08T17:15:00Z",
+                "known_at": "2026-12-08T17:45:00Z",
+                "value": True,
+                "unit": "flag",
+                "provenance": {
+                    "source_observation_ids": [obs_smoke["observation_id"]],
+                    "source": "espn",
+                    "source_tier": 1,
+                    "source_rights": "free_legal",
+                    "parser_version": "1.0.0",
+                    "state_transition_verified": True,
+                },
+                "quality_status": "VALID",
+                "quarantine_reason": None,
+            }
+        ],
+    )
+    if not pit_leak["forecast_blocked"] or pit_leak["inputs"][0]["state"] != "FUTURE_LEAK":
+        raise RuntimeError("Bitemporal known_at future-leak block failed")
+
+    pit_clean = build_pit_feature_snapshot(
+        feature_snapshot_id="fs_l4_clean",
+        event_id="ev_1",
+        as_of_time="2026-12-08T17:30:00Z",
+        feature_definition_version="v1",
+        feature_specs=[{"feature_name": "home_spread", "required": True, "max_staleness_sec": 3600, "unit": "points"}],
+        facts=[
+            {
+                "schema_version": "1.0.0",
+                "fact_id": "f_clean",
+                "canonical_event_id": "ev_1",
+                "canonical_entity_id": "ent_1",
+                "fact_key": "home_spread",
+                "valid_time": "2026-12-08T17:00:00Z",
+                "known_at": "2026-12-08T17:05:00Z",
+                "value": -3.5,
+                "unit": "points",
+                "provenance": {
+                    "source_observation_ids": [obs_smoke["observation_id"]],
+                    "source": "espn",
+                    "source_tier": 1,
+                    "source_rights": "free_legal",
+                    "parser_version": "1.0.0",
+                    "state_transition_verified": True,
+                },
+                "quality_status": "VALID",
+                "quarantine_reason": None,
+            }
+        ],
+    )
+    run_untrusted = build_and_verify_forecast_run(
+        forecast_run_id="fr_l4_smoke",
+        event_id="ev_1",
+        as_of_time="2026-12-08T17:30:00Z",
+        versions={
+            "model_version": "v1",
+            "code_commit": "88f3ee679",
+            "config_version": "cfg1",
+            "feature_definition_version": "v1",
+            "prompt_or_policy_version": "pol1",
+            "runtime_env_version": "py312",
+        },
+        feature_snapshot=pit_clean,
+        source_observations=[obs_smoke],
+        market_snapshot_id="mkt_1",
+        probability_distribution={
+            "market_family": "NFL_SPREAD",
+            "outcomes": ["HOME", "AWAY"],
+            "probabilities": [0.55, 0.45],
+            "devig_method_tag": "proportional_devig_v1",
+        },
+        uncertainty={"p_low_90": 0.51, "p_high_90": 0.59, "interval_method": "cqr", "allowed_mass_z": 1.0, "leakage_mass_l": 0.0},
+        gate_results=[{"gate_name": "stage5", "status": "PASS", "reason_code": "OK", "reason": "verified"}],
+        provenance_valid=False,
+        reconciliation_ok=True,
+    )
+    if (
+        not run_untrusted["traces_dag_verification"]["ok"]
+        or not run_untrusted["trust_verification"]["hash_integrity_ok"]
+        or run_untrusted["trust_verification"]["trustworthy"]
+    ):
+        raise RuntimeError("TRACEs DAG + hash_is_not_truth smoke check failed")
+
+    replay_bad = verify_offline_replay_and_settlement(
+        forecast_run=run_untrusted["forecast_run"],
+        feature_snapshot=pit_clean,
+        settlement={
+            "schema_version": "1.0.0",
+            "settlement_id": "set_1",
+            "forecast_run_id": "fr_l4_smoke",
+            "event_id": "ev_1",
+            "official_result": {"outcome_label": "HOME", "outcome_index": 0, "home_score": 24, "away_score": 20, "status": "FINAL", "settled_at": "2026-12-08T21:30:00Z"},
+            "settlement_source": {"provider": "espn", "source_observation_id": "obs_l4_smoke_1", "corroborating_run_ids": ["sr1"], "anomaly_state": "NONE"},
+            "correction_history": [],
+            "scoring_metrics": {"brier": 0.2025, "log_loss": 0.5978, "clv_fair": 0.015, "clv_verdict": "BEAT_CLOSE", "bss_vs_market": 0.05, "eligible_for_learning": True, "is_bootstrap": False},
+        },
+        rebuilt_from_live_mutated_feed=True,
+    )
+    if replay_bad["ok"]:
+        raise RuntimeError("Offline replay live-feed rejection smoke check failed")
+
+    promo_unit_only = evaluate_promotion_gate(
+        promotion_id="prm_l4",
+        candidate_id="cand_v2",
+        champion_id="champ_v1",
+        market_family="NFL_SPREAD",
+        requested_production_weight=1.0,
+        unit_tests_passed=True,
+        time_split_replay_passed=False,
+        frozen_snapshot_replay_only=False,
+        baseline_comparison_passed=False,
+        leg1_paired_brier_pass=False,
+        leg2_clv_non_inferiority_pass=False,
+        leg3_procedural_integrity_pass=False,
+        cross_stage_contract_parity_passed=False,
+        owner_approved_promotion=False,
+    )
+    if promo_unit_only["production_weight"] != 0.0 or promo_unit_only["eligible"]:
+        raise RuntimeError("Promotion gate zero-weight unit-test-only guard failed")
+
     dfs_corpus = load_dfs_5000_page_corpus_summary()
     enterprise = verify_enterprise_programs_and_services()
     ext_manifest = build_official_external_evaluation_manifest()
@@ -358,6 +567,7 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
         "arxiv_40_jev_nba_mlops_verified": True,
         "nfl_tracking_trench_supermimic_combine_verified": True,
         "reddit_90d_security_billing_kompyla_verified": True,
+        "forecast_artifact_contracts_verified": True,
         "dfs_literature_optimization_engine": dfs_corpus,
         "dfs_and_fantasy_10_gate_accuracy_engine": {
             "g1_active_alpha_starters_conserved": len(ACTIVE_ALPHA_STARTER_FLOORS),
