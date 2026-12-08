@@ -43,6 +43,14 @@ COPY intelligence/coaching/ /app/intelligence/coaching/
 COPY intelligence/dfs/ /app/intelligence/dfs/
 COPY intelligence/math/ /app/intelligence/math/
 COPY intelligence/reasoning/ /app/intelligence/reasoning/
+COPY intelligence/context/ /app/intelligence/context/
+COPY intelligence/health/ /app/intelligence/health/
+COPY intelligence/ops/ /app/intelligence/ops/
+COPY intelligence/orchestration/ /app/intelligence/orchestration/
+COPY intelligence/retrieval/ /app/intelligence/retrieval/
+COPY intelligence/sheaf_integrity/__init__.py /app/intelligence/sheaf_integrity/__init__.py
+COPY intelligence/sheaf_integrity/core/ /app/intelligence/sheaf_integrity/core/
+COPY intelligence/warehouse/ /app/intelligence/warehouse/
 COPY docs/predictions/research/2026-11-23/sniper_walkforward_2026_w1_w11.json /app/docs/predictions/research/2026-11-23/sniper_walkforward_2026_w1_w11.json
 COPY docs/ops/CRON_MATRIX.generated.md /app/docs/ops/CRON_MATRIX.generated.md
 COPY vercel.json /app/vercel.json
@@ -64,6 +72,8 @@ COPY data/nba/*.json /app/data/nba/
 COPY data/nba/lake/*.parquet /app/data/nba/lake/
 COPY data/nba/lake/nba_lake_manifest.json /app/data/nba/lake/nba_lake_manifest.json
 COPY data/engine/nba/*.json /app/data/engine/nba/
+COPY data/calibration/*.json /app/data/calibration/
+COPY data/engine/x_api_nfl_nba_situational_intel_2026_12_04.json /app/data/engine/x_api_nfl_nba_situational_intel_2026_12_04.json
 
 ENV PYTHONPATH=/app
 CMD ["python", "scripts/ops/gse_ev_pickem_scanner.py", "--upload-cloud", "--persist-neon"]
