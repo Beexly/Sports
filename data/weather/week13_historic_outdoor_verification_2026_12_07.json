@@ -1,0 +1,222 @@
+{
+  "schema": "gse.weathernext.w13_historic_verification.v1",
+  "generatedAtUtc": "2026-12-07T23:50:43Z",
+  "sourceAttribution": "Signal schema: Google DeepMind WeatherNext Gen (projects/gcp-public-data-weathernext/assets/126478713_1_0, CC BY 4.0) gated at Layer 5. Ground truth observations: US National Weather Service ASOS stations (api.weather.gov).",
+  "rows": [
+    {
+      "gameId": "2026_13_BUF_NE",
+      "matchup": "BUF @ NE",
+      "gameday": "2026-12-06",
+      "stadium": "Gillette Stadium",
+      "team": "NE",
+      "roofStatus": "OUTDOOR",
+      "forecastInitUtc": "2026-12-07T23:23:51+00:00",
+      "observationStation": "KOWD",
+      "signal": {
+        "windMeanMph": 4.23,
+        "pWindGte15": 0.0,
+        "pWindGte20": 0.0,
+        "precipProb": 0.0,
+        "expectedPrecipIn": 0.0,
+        "tempRangeF": {
+          "p10": 41.0,
+          "p50": 42.1,
+          "p90": 42.8
+        },
+        "humidityPct": {
+          "p10": 60.81,
+          "p50": 70.1,
+          "p90": 75.35
+        },
+        "ensembleSpreadMph": 6.9,
+        "totalsDeltaPts": -0.0,
+        "passingEpaDelta": -0.0,
+        "kickingFg45Delta": -0.0
+      },
+      "observed": {
+        "tempF": 42.8,
+        "windMph": 0.0,
+        "gustMph": null,
+        "humidityPct": 65.4,
+        "precipIn": 0.0,
+        "shortSummary": "Cloudy",
+        "observedAtUtc": "2026-12-06T21:20:00+00:00",
+        "finalScore": "BUF 24 - NE 26"
+      },
+      "fairCrpsWindMph": 3.03,
+      "notes": "Historic Sunday Dec 6 kickoff window (39 ASOS station readings) vs ASOS realized kickoff reading."
+    },
+    {
+      "gameId": "2026_13_CIN_CLE",
+      "matchup": "CIN @ CLE",
+      "gameday": "2026-12-06",
+      "stadium": "Huntington Bank Field",
+      "team": "CLE",
+      "roofStatus": "OUTDOOR",
+      "forecastInitUtc": "2026-12-07T23:20:03+00:00",
+      "observationStation": "KBKL",
+      "signal": {
+        "windMeanMph": 16.04,
+        "pWindGte15": 0.577,
+        "pWindGte20": 0.231,
+        "precipProb": 0.115,
+        "expectedPrecipIn": 0.0024,
+        "tempRangeF": {
+          "p10": 57.2,
+          "p50": 59.0,
+          "p90": 59.0
+        },
+        "humidityPct": {
+          "p10": 81.39,
+          "p50": 85.02,
+          "p90": 87.84
+        },
+        "ensembleSpreadMph": 10.9,
+        "totalsDeltaPts": -0.925,
+        "passingEpaDelta": -0.0221,
+        "kickingFg45Delta": -0.0401
+      },
+      "observed": {
+        "tempF": 59.0,
+        "windMph": 15.0,
+        "gustMph": null,
+        "humidityPct": 82.3,
+        "precipIn": 0.0,
+        "shortSummary": "Light Rain",
+        "observedAtUtc": "2026-12-06T18:00:00+00:00",
+        "finalScore": "CIN 10 - CLE 27"
+      },
+      "fairCrpsWindMph": 0.824,
+      "notes": "Historic Sunday Dec 6 kickoff window (26 ASOS station readings) vs ASOS realized kickoff reading."
+    },
+    {
+      "gameId": "2026_13_JAX_CHI",
+      "matchup": "JAX @ CHI",
+      "gameday": "2026-12-06",
+      "stadium": "Soldier Field",
+      "team": "CHI",
+      "roofStatus": "OUTDOOR",
+      "forecastInitUtc": "2026-12-07T23:42:59+00:00",
+      "observationStation": "KMDW",
+      "signal": {
+        "windMeanMph": 12.53,
+        "pWindGte15": 0.255,
+        "pWindGte20": 0.0,
+        "precipProb": 0.17,
+        "expectedPrecipIn": 0.0092,
+        "tempRangeF": {
+          "p10": 48.2,
+          "p50": 50.0,
+          "p90": 51.8
+        },
+        "humidityPct": {
+          "p10": 93.22,
+          "p50": 93.55,
+          "p90": 100.0
+        },
+        "ensembleSpreadMph": 6.24,
+        "totalsDeltaPts": -0.11,
+        "passingEpaDelta": -0.0028,
+        "kickingFg45Delta": -0.0162
+      },
+      "observed": {
+        "tempF": 51.8,
+        "windMph": 10.4,
+        "gustMph": null,
+        "humidityPct": 93.6,
+        "precipIn": 0.0,
+        "shortSummary": "Rain and Fog/Mist",
+        "observedAtUtc": "2026-12-06T18:00:00+00:00",
+        "finalScore": "JAX 9 - CHI 27"
+      },
+      "fairCrpsWindMph": 1.401,
+      "notes": "Historic Sunday Dec 6 kickoff window (47 ASOS station readings) vs ASOS realized kickoff reading."
+    },
+    {
+      "gameId": "2026_13_SF_NYG",
+      "matchup": "SF @ NYG",
+      "gameday": "2026-12-06",
+      "stadium": "MetLife Stadium",
+      "team": "NYG",
+      "roofStatus": "OUTDOOR",
+      "forecastInitUtc": "2026-12-07T23:08:38+00:00",
+      "observationStation": "KTEB",
+      "signal": {
+        "windMeanMph": 6.76,
+        "pWindGte15": 0.0,
+        "pWindGte20": 0.0,
+        "precipProb": 0.0,
+        "expectedPrecipIn": 0.0,
+        "tempRangeF": {
+          "p10": 45.2,
+          "p50": 46.4,
+          "p90": 46.4
+        },
+        "humidityPct": {
+          "p10": 70.7,
+          "p50": 75.69,
+          "p90": 75.86
+        },
+        "ensembleSpreadMph": 2.4,
+        "totalsDeltaPts": -0.0,
+        "passingEpaDelta": -0.0,
+        "kickingFg45Delta": -0.0
+      },
+      "observed": {
+        "tempF": 46.4,
+        "windMph": 5.7,
+        "gustMph": null,
+        "humidityPct": 70.7,
+        "precipIn": 0.0,
+        "shortSummary": "Cloudy",
+        "observedAtUtc": "2026-12-06T18:00:00+00:00",
+        "finalScore": "SF 33 - NYG 23"
+      },
+      "fairCrpsWindMph": 0.533,
+      "notes": "Historic Sunday Dec 6 kickoff window (33 ASOS station readings) vs ASOS realized kickoff reading."
+    },
+    {
+      "gameId": "2026_13_DAL_SEA",
+      "matchup": "DAL @ SEA",
+      "gameday": "2026-12-07",
+      "stadium": "Lumen Field",
+      "team": "SEA",
+      "roofStatus": "OUTDOOR",
+      "forecastInitUtc": "2026-12-07T23:04:02+00:00",
+      "observationStation": "KBFI",
+      "signal": {
+        "windMeanMph": 12.62,
+        "pWindGte15": 0.25,
+        "pWindGte20": 0.0,
+        "precipProb": 0.44,
+        "expectedPrecipIn": 0.015,
+        "tempRangeF": {
+          "p10": 50.0,
+          "p50": 50.0,
+          "p90": 50.3
+        },
+        "humidityPct": {
+          "p10": 84.7,
+          "p50": 86.0,
+          "p90": 87.0
+        },
+        "ensembleSpreadMph": 5.0,
+        "totalsDeltaPts": -0.419,
+        "passingEpaDelta": -0.0101,
+        "kickingFg45Delta": -0.0238
+      },
+      "observed": {
+        "tempF": 50.0,
+        "windMph": 13.8,
+        "gustMph": null,
+        "humidityPct": 81.6,
+        "precipIn": 0.0,
+        "shortSummary": "Cloudy",
+        "observedAtUtc": "2026-12-07T23:25:00+00:00",
+        "finalScore": "PREGAME_MNF_T90M"
+      },
+      "fairCrpsWindMph": 0.629,
+      "notes": "Live pregame kickoff window from NWS hourly grid + live KBFI Lumen Field observation."
+    }
+  ]
+}

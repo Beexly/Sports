@@ -715,6 +715,8 @@ export interface OverlayInput {
   sovereignV68Input?: SovereignV68Input;
   /** Optional Stream 15U Sovereign V69 SportRxiv-17 Magnet Gravity, Short-Rest Rotation, Continuity & Decoy RMST input. */
   sovereignV69Input?: SovereignV69OverlayInput;
+  /** Optional Layer 5 WeatherNext Gen 50-member ensemble & roof-status signal. */
+  weatherNextLayer5Input?: WeatherNextLayer5Input;
 }
 
 export interface OverlayResult {
@@ -752,6 +754,7 @@ export interface OverlayResult {
   sovereignV67Result?: ReturnType<typeof evaluateSovereignV67Bundle>;
   sovereignV68Result?: SovereignV68BundleSummary;
   sovereignV69Result?: SovereignV69OverlayBundleResult;
+  weatherNextLayer5?: WeatherNextLayer5Result;
   orthogonalization: OrthogonalizationResult;
   independentEdgeDecision: "SPEAK" | "PASS";
   publishAllowed: boolean;
@@ -991,6 +994,15 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
   }
   const v68AutoBlocked = sovereignV68Result?.automationBiasQuarantined === true;
   const v69DecoyBlocked = sovereignV69Result?.decoyOverVetoTriggered === true;
+  const weatherNextLayer5 = input.weatherNextLayer5Input
+    ? evaluateWeatherNextLayer5Signal(input.weatherNextLayer5Input)
+    : undefined;
+  if (weatherNextLayer5 && !weatherNextLayer5.weatherZeroedByRoof) {
+    familyDeltas = {
+      ...familyDeltas,
+      weather: addFamily(familyDeltas.weather, weatherNextLayer5.familyWeatherDelta),
+    };
+  }
   const result: OverlayResult = {
     streamCalls: calls,
     universal360AndDeepKernels: evaluateUniversalNfl360MetricAndSituationalDossier(
@@ -1010,6 +1022,7 @@ export function runMasterSituationalReasoningOverlay(input: OverlayInput): Overl
     ...(sovereignV67Result ? { sovereignV67Result } : {}),
     ...(sovereignV68Result ? { sovereignV68Result } : {}),
     ...(sovereignV69Result ? { sovereignV69Result } : {}),
+    ...(weatherNextLayer5 ? { weatherNextLayer5 } : {}),
     orthogonalization: orthogonalizeAndShrink(familyDeltas, input.marketAnchorProb, {
       correlationMatrix:
         input.correlationMatrix ?? CORPUS_REGULARIZED_SIX_FAMILY_CORRELATION_MATRIX,
@@ -1543,6 +1556,146 @@ export function computePreProjectionAndSimulationConditionedOverlay(
     conditionedFamilyDeltas,
     masterOverlayResult,
     simulationTrajectoryConditioners,
+  };
+}
+
+export interface WeatherNextLayer5Input {
+  readonly homeTeam: string;
+  readonly roofType: "OUTDOOR" | "DOME_CLOSED" | "RETRACTABLE";
+  readonly roofReportStatus?: "OPEN" | "CLOSED" | "PENDING" | null;
+  readonly forecastInitUtc: string;
+  readonly windMeanMph: number;
+  readonly pWindGte15: number;
+  readonly pWindGte20: number;
+  readonly precipProb: number;
+  readonly expectedPrecipIn: number;
+  readonly tempRangeF: { readonly p10: number; readonly p50: number; readonly p90: number };
+  readonly humidityPct: { readonly p10: number; readonly p50: number; readonly p90: number };
+  readonly ensembleSpreadMph: number;
+}
+
+export interface WeatherNextLayer5Result {
+  readonly homeTeam: string;
+  readonly roofStatus:
+    | "OUTDOOR"
+    | "DOME_CLOSED"
+    | "RETRACTABLE_CLOSED"
+    | "RETRACTABLE_OPEN"
+    | "RETRACTABLE_PENDING";
+  readonly weatherZeroedByRoof: boolean;
+  readonly roofGateReason: string;
+  readonly forecastInitUtc: string;
+  readonly windMeanMph: number;
+  readonly pWindGte15: number;
+  readonly pWindGte20: number;
+  readonly precipProb: number;
+  readonly expectedPrecipIn: number;
+  readonly tempRangeF: { readonly p10: number; readonly p50: number; readonly p90: number };
+  readonly humidityPct: { readonly p10: number; readonly p50: number; readonly p90: number };
+  readonly ensembleSpreadMph: number;
+  readonly totalsDeltaPts: number;
+  readonly passingEpaDelta: number;
+  readonly kickingFg45Delta: number;
+  readonly familyWeatherDelta: number;
+  readonly generatesStandalonePick: false;
+}
+
+export function evaluateWeatherNextLayer5Signal(
+  input: WeatherNextLayer5Input,
+): WeatherNextLayer5Result {
+  const homeTeam = input.homeTeam.trim().toUpperCase();
+  const roofStatus =
+    input.roofType === "DOME_CLOSED"
+      ? "DOME_CLOSED"
+      : input.roofType === "RETRACTABLE"
+        ? input.roofReportStatus === "OPEN"
+          ? "RETRACTABLE_OPEN"
+          : input.roofReportStatus === "CLOSED"
+            ? "RETRACTABLE_CLOSED"
+            : "RETRACTABLE_PENDING"
+        : "OUTDOOR";
+
+  if (roofStatus === "DOME_CLOSED" || roofStatus === "RETRACTABLE_CLOSED" || roofStatus === "RETRACTABLE_PENDING") {
+    const roofGateReason =
+      roofStatus === "DOME_CLOSED"
+        ? "DOME_CLOSED_WEATHER_ZEROED"
+        : roofStatus === "RETRACTABLE_CLOSED"
+          ? "RETRACTABLE_ROOF_CLOSED_WEATHER_ZEROED"
+          : "RETRACTABLE_ROOF_REPORT_PENDING_HELD_ZERO";
+    return {
+      homeTeam,
+      roofStatus,
+      weatherZeroedByRoof: true,
+      roofGateReason,
+      forecastInitUtc: input.forecastInitUtc,
+      windMeanMph: 0,
+      pWindGte15: 0,
+      pWindGte20: 0,
+      precipProb: 0,
+      expectedPrecipIn: 0,
+      tempRangeF: input.tempRangeF,
+      humidityPct: input.humidityPct,
+      ensembleSpreadMph: 0,
+      totalsDeltaPts: 0,
+      passingEpaDelta: 0,
+      kickingFg45Delta: 0,
+      familyWeatherDelta: 0,
+      generatesStandalonePick: false,
+    };
+  }
+
+  const windMean = Math.max(0, input.windMeanMph);
+  const spread = Math.max(0, input.ensembleSpreadMph);
+  const p20 = Math.max(0, Math.min(1, input.pWindGte20));
+  const precipProb = Math.max(0, Math.min(1, input.precipProb));
+  const freezingExcess = input.tempRangeF.p10 < 32 ? (32 - input.tempRangeF.p10) / 32 : 0;
+  const windExcess = Math.max(0, windMean - 12);
+  const tailGustFactor = p20 * 6;
+  const precipFactor = precipProb >= 0.35 ? (precipProb - 0.25) / 0.75 : 0;
+  const spreadShrink = 1 / (1 + 0.04 * spread);
+
+  const totalsDeltaPts = Number(
+    (
+      -Math.min(6.5, 0.26 * windExcess + 0.2 * tailGustFactor + 1.35 * precipFactor + 0.85 * freezingExcess) *
+      spreadShrink
+    ).toFixed(3),
+  );
+  const passingEpaDelta = Number(
+    (
+      -Math.min(0.18, 0.0065 * windExcess + 0.004 * tailGustFactor + 0.032 * precipFactor + 0.022 * freezingExcess) *
+      spreadShrink
+    ).toFixed(4),
+  );
+  const kickingFg45Delta = Number(
+    (
+      -Math.min(0.22, (0.008 * Math.max(0, windMean - 10) + 0.04 * p20 + 0.03 * precipFactor)) *
+      spreadShrink
+    ).toFixed(4),
+  );
+  const familyWeatherDelta = Number(Math.max(-0.08, Math.min(0, totalsDeltaPts / 80)).toFixed(4));
+
+  return {
+    homeTeam,
+    roofStatus,
+    weatherZeroedByRoof: false,
+    roofGateReason:
+      roofStatus === "RETRACTABLE_OPEN"
+        ? "RETRACTABLE_ROOF_OPEN_SIGNAL_ACTIVE"
+        : "OUTDOOR_STADIUM_SIGNAL_ACTIVE",
+    forecastInitUtc: input.forecastInitUtc,
+    windMeanMph: Number(windMean.toFixed(3)),
+    pWindGte15: Number(Math.max(0, Math.min(1, input.pWindGte15)).toFixed(3)),
+    pWindGte20: Number(p20.toFixed(3)),
+    precipProb: Number(precipProb.toFixed(3)),
+    expectedPrecipIn: Number(Math.max(0, input.expectedPrecipIn).toFixed(3)),
+    tempRangeF: input.tempRangeF,
+    humidityPct: input.humidityPct,
+    ensembleSpreadMph: Number(spread.toFixed(3)),
+    totalsDeltaPts,
+    passingEpaDelta,
+    kickingFg45Delta,
+    familyWeatherDelta,
+    generatesStandalonePick: false,
   };
 }
 

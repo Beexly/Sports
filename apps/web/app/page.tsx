@@ -14,6 +14,7 @@ import { isPagePublic } from "@/lib/launch/internal-surface-fence";
 import { loadDoctrineBoard } from "@/lib/board/doctrine-loader";
 import { DoctrineBoardView } from "@/components/board/doctrine-board";
 import { MatchupAndToolDirectory } from "@/components/seo/MatchupAndToolDirectory";
+import { WeatherNextHomepageBlock } from "@/components/weather/weathernext-homepage-block";
 
 export const revalidate = 300;
 
@@ -88,6 +89,7 @@ export default async function HomePage(): Promise<JSX.Element> {
       </a>
       <main id="main-content" className="relative min-h-screen">
         <RedlineWorld packs={packs} writeups={writeups} initialStage={2} checkoutEnabled={gate.checkoutEnabled} />
+        <WeatherNextHomepageBlock />
         <section
           id="doctrine-board"
           data-testid="homepage-doctrine-board"

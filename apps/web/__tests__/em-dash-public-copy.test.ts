@@ -82,7 +82,6 @@ const BASELINE: Readonly<Record<string, number>> = {
   "apps/web/app/track/platform/page.tsx": 1,
   "apps/web/app/verify/page.tsx": 1,
   "apps/web/app/verify/slate/opening/page.tsx": 1,
-  "apps/web/app/weather/page.tsx": 3,
   "apps/web/components/airwave/expert-board.tsx": 3,
   "apps/web/components/airwave/pundit-ledger.tsx": 2,
   "apps/web/components/board/board-surface-chip.tsx": 1,

@@ -541,3 +541,27 @@ export {
   type TranscribePresserOptions,
   type TranscribePresserResult,
 } from "./audio-intelligence-router.js";
+export {
+  DataIngestionAdapter,
+  PathTraversalError,
+  ExternalFeedIngestionError,
+  type ExternalFeedFormat,
+  type ExternalFeedReceipt,
+  type DataIngestionAdapterOptions,
+} from "./external-feed-adapter.js";
+export {
+  CrmAttemptLedger,
+  computeCrmIdempotencyKey,
+  evaluateDeliverabilityDnsReadiness,
+  type CrmProvider,
+  type CrmAttemptOutcome,
+  type CrmContactCandidate,
+  type CrmAttemptRecord,
+  type CrmTelemetrySnapshot,
+  type CrmDispatcherRequest,
+  type CrmDispatcher,
+  type CrmAttemptLedgerOptions,
+  type DkimSelectorInput,
+  type DeliverabilityDnsInput,
+  type DeliverabilityDnsReport,
+} from "./crm-attempt-ledger.js";

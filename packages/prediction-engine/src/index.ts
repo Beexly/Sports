@@ -5738,6 +5738,9 @@ export {
   evaluateTeamLiveSituationalDisruption,
   evaluateMatchupLiveSituationalDisruption,
   addLiveRadarDeltasToFamilies,
+  evaluateWeatherNextLayer5Signal,
+  type WeatherNextLayer5Input,
+  type WeatherNextLayer5Result,
 } from "./nfl/master-situational-reasoning-aggregator.js";
 
 // - Clean-room ranking kernels (RATING_ATLAS port) -

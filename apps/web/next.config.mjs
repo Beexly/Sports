@@ -306,6 +306,12 @@ const nextConfig = {
       ],
       "/record": ["../../data/audits/epoch1_counterfactual_vs_v6_audit_2026_11_28.json"],
       "/api/proof/epochs": ["../../data/audits/epoch1_counterfactual_vs_v6_audit_2026_11_28.json"],
+      "/weather": [
+        "../../data/weather/week13_historic_outdoor_verification_2026_12_07.json",
+        "../../data/weather/weathernext_50m_active_slate.json",
+        "../../data/published/stage0_truth_active.json",
+      ],
+      "/": ["../../data/weather/weathernext_50m_active_slate.json"],
     },
   },
   webpack: (config, { dev, isServer, nextRuntime }) => {

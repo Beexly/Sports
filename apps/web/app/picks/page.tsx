@@ -166,6 +166,13 @@ export default async function PicksPage(): Promise<JSX.Element> {
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-ion-1">
           Every pick we post and every game we sit out, in one place.
         </p>
+        <p
+          data-testid="picks-last-updated"
+          className="mt-3 font-mono text-xs uppercase tracking-wider text-ion-2"
+        >
+          Last updated:{" "}
+          {`${new Date(board.generatedAt).toISOString().slice(0, 16).replace("T", " ")} UTC`}
+        </p>
 
         {/* Verified record strip - every number from the recomputed artifact */}
         <section className="mt-8 surface-card p-6" data-testid="verified-record-strip">
