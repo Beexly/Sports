@@ -21,7 +21,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Stadium Weather & Ensemble Spreads | Galaxy Sports Edge",
+  title: { absolute: "Stadium Weather & Ensemble Spreads | Galaxy Sports Edge" },
   description:
     "Live outdoor NFL stadium wind, precipitation, and temperature outcome distributions with Week 13 ASOS station verification and 32-stadium roof governance. Real environment data, not betting picks.",
   alternates: { canonical: "/weather" },

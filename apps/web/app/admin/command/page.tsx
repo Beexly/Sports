@@ -20,7 +20,7 @@ function asText(val: unknown, fallback = "-"): string {
 
 export default async function FounderCommandCenterPage(): Promise<JSX.Element> {
   const session = await auth();
-  if (!isAdminSession(session)) {
+  if (!session?.user || session.user.role !== "ADMIN" || !isAdminSession(session)) {
     redirect("/");
   }
 

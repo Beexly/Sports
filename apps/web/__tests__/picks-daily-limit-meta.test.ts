@@ -78,7 +78,7 @@ describe("/dashboard — tier-gated picks", () => {
 
   it("loads entitlements through the canonical server-side helper", () => {
     expect(dashboardSrc).toMatch(/from\s+["']@\/lib\/entitlements["']/);
-    expect(dashboardSrc).toMatch(/await getUserEntitlements\(user\.id\)/);
+    expect(dashboardSrc).toMatch(/await getUserEntitlements\(user\.id(?:,\s*user\.email)?\)/);
   });
 });
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
 import {
   loadActiveDkNflPool,
   selectPrimaryClassicSlate,
@@ -80,7 +81,9 @@ export default async function DfsSuitePage() {
     loadActiveDkNflPool(),
   ]);
   const membershipAvailability = membershipCheckoutAvailability();
-  const activePool = loadedPool.pool;
+  const bundledFallbackPool = activeDkPoolData as unknown as typeof loadedPool.pool;
+  const activePool =
+    loadedPool.pool.players.length > 0 ? loadedPool.pool : bundledFallbackPool;
   const fallbackMeta = resolveActiveNflSlate(new Date());
 
   const week = activePool.week ?? fallbackMeta.week;

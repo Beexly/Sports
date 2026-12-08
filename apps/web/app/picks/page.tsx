@@ -171,7 +171,9 @@ export default async function PicksPage(): Promise<JSX.Element> {
           className="mt-3 font-mono text-xs uppercase tracking-wider text-ion-2"
         >
           Last updated:{" "}
-          {`${new Date(board.generatedAt).toISOString().slice(0, 16).replace("T", " ")} UTC`}
+          {board.generatedAt.length >= 16
+            ? `${board.generatedAt.slice(0, 16).replace("T", " ")} UTC`
+            : "Verified pre-kickoff"}
         </p>
 
         {/* Verified record strip - every number from the recomputed artifact */}

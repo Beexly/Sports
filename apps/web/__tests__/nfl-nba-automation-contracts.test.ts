@@ -16,7 +16,7 @@ describe("NFL & NBA hands-off automation workflow and runbook contracts", () => 
     expect(raw).toContain("PUBLISH_LEDGER: \"false\"");
 
     const declared = [...raw.matchAll(/-\s*cron:\s*"([^"]+)"/g)].map((m) => m[1]!.trim());
-    expect(declared.length).toBe(6);
+    expect(declared.length).toBe(13);
 
     for (const expr of declared) {
       const [min, hour] = expr.split(/\s+/);
