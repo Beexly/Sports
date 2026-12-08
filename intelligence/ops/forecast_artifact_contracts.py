@@ -26,6 +26,11 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
+try:
+    import jsonschema  # type: ignore
+except ImportError:  # pragma: no cover - optional fallback when jsonschema unavailable
+    jsonschema = None  # type: ignore
+
 from intelligence.ops.autonomous_mlops_reliability_guards import (
     verify_embedded_provenance_dag_and_config,
 )
@@ -173,6 +178,54 @@ def validate_source_observation(
             errors.append("OBSERVED_AFTER_INGESTED_SKEW")
 
     return {"ok": len(errors) == 0, "errors": errors}
+
+
+def ingest_source_observations_idempotent(
+    existing: Sequence[Mapping[str, Any]],
+    incoming: Sequence[Mapping[str, Any]],
+) -> Dict[str, Any]:
+    """Idempotent batch ingest skipping duplicate keys and quarantining silent payload mutations."""
+    by_idem: Dict[str, Mapping[str, Any]] = {}
+    by_rev: Dict[str, Mapping[str, Any]] = {}
+
+    for row in existing:
+        by_idem[str(row["idempotency_key"])] = row
+        rev_key = f"{str(row['source']).strip().lower()}::{str(row['external_id']).strip()}::{str(row['source_revision']).strip()}"
+        by_rev[rev_key] = row
+
+    admitted: List[Dict[str, Any]] = []
+    duplicates_skipped: List[Dict[str, Any]] = []
+    quarantined: List[Dict[str, Any]] = []
+
+    for obs in incoming:
+        chk = validate_source_observation(obs)
+        if not chk["ok"]:
+            quarantined.append({
+                "observation": dict(obs),
+                "reason": f"MALFORMED_OBSERVATION:{','.join(chk['errors'])}",
+            })
+            continue
+        idem = str(obs["idempotency_key"])
+        if idem in by_idem:
+            duplicates_skipped.append(dict(obs))
+            continue
+        rev_key = f"{str(obs['source']).strip().lower()}::{str(obs['external_id']).strip()}::{str(obs['source_revision']).strip()}"
+        prior = by_rev.get(rev_key)
+        if prior is not None and prior["payload_hash"] != obs["payload_hash"]:
+            quarantined.append({
+                "observation": dict(obs),
+                "reason": f"SILENT_MUTATION_CONFLICT:{rev_key}",
+            })
+            continue
+        by_idem[idem] = obs
+        by_rev[rev_key] = obs
+        admitted.append(dict(obs))
+
+    return {
+        "admitted": admitted,
+        "duplicates_skipped": duplicates_skipped,
+        "quarantined": quarantined,
+    }
 
 
 def validate_versa_state_transition(
@@ -625,6 +678,7 @@ def verify_offline_replay_and_settlement(
     feature_snapshot: Mapping[str, Any],
     settlement: Mapping[str, Any],
     rebuilt_from_live_mutated_feed: bool,
+    expected_market_snapshot_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Enforce frozen-snapshot replay invariance and append-only settlement history."""
     errors: List[str] = []
@@ -632,6 +686,14 @@ def verify_offline_replay_and_settlement(
         errors.append("HISTORICAL_REPLAY_REBUILT_FROM_MUTATED_LIVE_FEED")
     if not (feature_snapshot.get("reproducibility") or {}).get("frozen_replay_eligible"):
         errors.append("FEATURE_SNAPSHOT_NOT_FROZEN_REPLAY_ELIGIBLE")
+    if feature_snapshot.get("feature_snapshot_id") != forecast_run.get("feature_snapshot_id"):
+        errors.append("REPLAY_FEATURE_SNAPSHOT_ID_MISMATCH")
+    if feature_snapshot.get("feature_definition_version") != (forecast_run.get("versions") or {}).get("feature_definition_version"):
+        errors.append("FEATURE_DEFINITION_SKEW")
+    if not str(forecast_run.get("market_snapshot_id") or "").strip():
+        errors.append("MISSING_MARKET_SNAPSHOT_ID")
+    if expected_market_snapshot_id is not None and expected_market_snapshot_id != forecast_run.get("market_snapshot_id"):
+        errors.append("MARKET_SNAPSHOT_ID_MISMATCH")
 
     as_of_dt = parse_iso_timestamp(forecast_run.get("as_of_time"))
     settled_dt = parse_iso_timestamp((settlement.get("official_result") or {}).get("settled_at"))
@@ -882,6 +944,16 @@ def validate_contract_against_schema(def_name: str, instance: Mapping[str, Any])
         return {"valid": False, "errors": [f"UNKNOWN_SCHEMA_DEF:{def_name}"]}
     errors: List[str] = []
     _validate_node(defs[def_name], dict(instance), defs, def_name, errors)
+    if not errors and jsonschema is not None:
+        sub_schema = {
+            "$schema": schema_doc["$schema"],
+            "$defs": defs,
+            **defs[def_name],
+        }
+        try:
+            jsonschema.validate(instance=dict(instance), schema=sub_schema)
+        except jsonschema.ValidationError as exc:
+            errors.append(f"{def_name}: jsonschema error: {exc.message}")
     return {"valid": len(errors) == 0, "errors": errors}
 
 
@@ -896,6 +968,7 @@ __all__ = [
     "canonical_sha256",
     "evaluate_operational_observability",
     "evaluate_promotion_gate",
+    "ingest_source_observations_idempotent",
     "is_valid_sha256_hex",
     "parse_iso_timestamp",
     "reconcile_normalized_facts",

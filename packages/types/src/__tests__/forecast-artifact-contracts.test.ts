@@ -6,8 +6,10 @@ import {
   FORECAST_ARTIFACT_SCHEMA_VERSION,
   buildPointInTimeFeatureSnapshot,
   buildSourceObservationIdempotencyKey,
+  canonicalizeForDigest,
   evaluateOperationalObservability,
   evaluatePromotionGateContract,
+  ingestSourceObservationsIdempotent,
   parseIsoTimestampMs,
   reconcileNormalizedFacts,
   validateForecastRunContract,
@@ -287,6 +289,37 @@ describe("forecast-artifact-contracts", () => {
       rebuilt_from_live_mutated_feed: false,
     });
     expect(goodReplay).toEqual({ ok: true, errors: [] });
+
+    const skewedReplay = validateOfflineReplayAndSettlement({
+      forecast_run: runWithValidHashBadProv,
+      feature_snapshot: { ...cleanSnapshot, feature_definition_version: "fdef_v99_skewed" },
+      settlement,
+      rebuilt_from_live_mutated_feed: false,
+      expected_market_snapshot_id: "mkt_other",
+    });
+    expect(skewedReplay.ok).toBe(false);
+    expect(skewedReplay.errors).toContain("FEATURE_DEFINITION_SKEW");
+    expect(skewedReplay.errors).toContain("MARKET_SNAPSHOT_ID_MISMATCH");
+
+    expect(canonicalizeForDigest({ z: 1, a: { c: 3, b: 2 } })).toBe('{"a":{"b":2,"c":3},"z":1}');
+    const obsExisting = makeSampleObs();
+    const obsBadIdem = { ...obsExisting, observation_id: "obs_espn_bad_idem", payload_hash: VALID_SHA };
+    const obsMutatedHash = {
+      ...obsExisting,
+      observation_id: "obs_espn_mut",
+      payload_hash: VALID_SHA,
+      idempotency_key: buildSourceObservationIdempotencyKey({
+        source: obsExisting.source,
+        external_id: obsExisting.external_id,
+        source_revision: obsExisting.source_revision,
+        payload_hash: VALID_SHA,
+      }),
+    };
+    const batch = ingestSourceObservationsIdempotent([obsExisting], [obsExisting, obsBadIdem, obsMutatedHash]);
+    expect(batch.duplicates_skipped).toHaveLength(1);
+    expect(batch.quarantined).toHaveLength(2);
+    expect(batch.quarantined[0]?.reason).toContain("MALFORMED_OBSERVATION");
+    expect(batch.quarantined[1]?.reason).toContain("SILENT_MUTATION_CONFLICT");
   });
 
   it("tracks operational observability SLA alerts and holds zero weight until full promotion + owner approval", () => {

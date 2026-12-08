@@ -1,6 +1,14 @@
 import { createHash } from "node:crypto";
 import { db, type Prisma } from "@sports/db";
-import type { SourceSnapshotKind } from "@sports/types";
+import {
+  buildSourceObservationIdempotencyKey,
+  canonicalizeForDigest,
+  FORECAST_ARTIFACT_SCHEMA_VERSION,
+  validateSourceObservation,
+  type ForecastSourceRights,
+  type SourceObservationContract,
+  type SourceSnapshotKind,
+} from "@sports/types";
 
 export interface SourceSnapshotInput {
   provider: string;
@@ -48,6 +56,57 @@ export function snapshotPayloadFor(mode: SourceSnapshotMode, parsedPayload: unkn
     _mode: "hash-only",
     _note: "Raw payload omitted to protect storage; SHA-256 hash + byte count are retained for audit.",
   };
+}
+
+/**
+ * Project a raw SourceSnapshotInput directly into @sports/types's canonical
+ * bitemporal SourceObservationContract (`FORECAST_ARTIFACT_SCHEMA_VERSION`),
+ * keeping SHA-256 hash integrity and storage_mode honest without parallel models.
+ */
+export function toSourceObservationContract(
+  input: SourceSnapshotInput,
+  opts: {
+    readonly observationId: string;
+    readonly eventTime: Date;
+    readonly observedAt: Date;
+    readonly sourceRevision: string;
+    readonly sourceRights?: ForecastSourceRights;
+    readonly rawPayloadUri?: string | null;
+    readonly env?: Record<string, string | undefined>;
+  },
+): SourceObservationContract {
+  const canonicalText = canonicalizeForDigest(input.payload);
+  const payloadHash = createHash("sha256").update(canonicalText, "utf8").digest("hex");
+  const mode = resolveSnapshotMode(opts.env);
+  const externalId = input.externalId ?? `${input.sourceKind}:${input.sport ?? "all"}`;
+  const obs: SourceObservationContract = {
+    schema_version: FORECAST_ARTIFACT_SCHEMA_VERSION,
+    observation_id: opts.observationId,
+    source: input.provider,
+    external_id: externalId,
+    event_time: opts.eventTime.toISOString(),
+    observed_at: opts.observedAt.toISOString(),
+    ingested_at: input.fetchedAt.toISOString(),
+    payload_hash: payloadHash,
+    source_revision: opts.sourceRevision,
+    idempotency_key: buildSourceObservationIdempotencyKey({
+      source: input.provider,
+      external_id: externalId,
+      source_revision: opts.sourceRevision,
+      payload_hash: payloadHash,
+    }),
+    source_rights: opts.sourceRights ?? "free_legal",
+    storage_mode: mode,
+    payload_bytes: Buffer.byteLength(canonicalText, "utf8"),
+    raw_payload_uri: opts.rawPayloadUri ?? null,
+    sport: input.sport ?? null,
+    ingestion_run_id: input.ingestionRunId ?? null,
+  };
+  const check = validateSourceObservation(obs);
+  if (!check.ok) {
+    throw new Error(`Invalid SourceObservationContract: ${check.errors.join(", ")}`);
+  }
+  return obs;
 }
 
 export async function recordSourceSnapshot(input: SourceSnapshotInput): Promise<void> {

@@ -297,6 +297,18 @@ export function parseIsoTimestampMs(iso: string | null | undefined): number | nu
   return Number.isFinite(ms) ? ms : null;
 }
 
+export function canonicalizeForDigest(value: unknown): string {
+  if (value === null || typeof value !== "object") {
+    return JSON.stringify(value);
+  }
+  if (Array.isArray(value)) {
+    return `[${value.map((item) => canonicalizeForDigest(item)).join(",")}]`;
+  }
+  const obj = value as Record<string, unknown>;
+  const keys = Object.keys(obj).sort();
+  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalizeForDigest(obj[k])}`).join(",")}}`;
+}
+
 export function buildSourceObservationIdempotencyKey(parts: {
   readonly source: string;
   readonly external_id: string;
@@ -351,6 +363,69 @@ export function validateSourceObservation(
   }
 
   return { ok: errors.length === 0, errors };
+}
+
+export interface ObservationBatchIngestResult {
+  readonly admitted: readonly SourceObservationContract[];
+  readonly duplicates_skipped: readonly SourceObservationContract[];
+  readonly quarantined: readonly {
+    readonly observation: SourceObservationContract;
+    readonly reason: string;
+  }[];
+}
+
+/**
+ * Idempotent batch admission for SourceObservationContract:
+ *  - Skips exact duplicate deliveries sharing idempotency_key.
+ *  - Quarantines any observation reusing (source, external_id, source_revision)
+ *    with a differing payload_hash as SILENT_MUTATION_CONFLICT instead of
+ *    silently overwriting raw evidence.
+ */
+export function ingestSourceObservationsIdempotent(
+  existing: readonly SourceObservationContract[],
+  incoming: readonly SourceObservationContract[],
+): ObservationBatchIngestResult {
+  const byIdem = new Map<string, SourceObservationContract>();
+  const byRevision = new Map<string, SourceObservationContract>();
+
+  for (const row of existing) {
+    byIdem.set(row.idempotency_key, row);
+    const revKey = `${row.source.trim().toLowerCase()}::${row.external_id.trim()}::${row.source_revision.trim()}`;
+    byRevision.set(revKey, row);
+  }
+
+  const admitted: SourceObservationContract[] = [];
+  const duplicates_skipped: SourceObservationContract[] = [];
+  const quarantined: { readonly observation: SourceObservationContract; readonly reason: string }[] = [];
+
+  for (const obs of incoming) {
+    const check = validateSourceObservation(obs);
+    if (!check.ok) {
+      quarantined.push({
+        observation: obs,
+        reason: `MALFORMED_OBSERVATION:${check.errors.join(",")}`,
+      });
+      continue;
+    }
+    if (byIdem.has(obs.idempotency_key)) {
+      duplicates_skipped.push(obs);
+      continue;
+    }
+    const revKey = `${obs.source.trim().toLowerCase()}::${obs.external_id.trim()}::${obs.source_revision.trim()}`;
+    const prior = byRevision.get(revKey);
+    if (prior && prior.payload_hash !== obs.payload_hash) {
+      quarantined.push({
+        observation: obs,
+        reason: `SILENT_MUTATION_CONFLICT:${revKey}`,
+      });
+      continue;
+    }
+    byIdem.set(obs.idempotency_key, obs);
+    byRevision.set(revKey, obs);
+    admitted.push(obs);
+  }
+
+  return { admitted, duplicates_skipped, quarantined };
 }
 
 export interface EventStateSnapshot {
@@ -807,6 +882,7 @@ export function validateOfflineReplayAndSettlement(input: {
   readonly feature_snapshot: FeatureSnapshotContract;
   readonly settlement: SettlementContract;
   readonly rebuilt_from_live_mutated_feed: boolean;
+  readonly expected_market_snapshot_id?: string;
 }): { readonly ok: boolean; readonly errors: readonly string[] } {
   const errors: string[] = [];
 
@@ -815,6 +891,24 @@ export function validateOfflineReplayAndSettlement(input: {
   }
   if (!input.feature_snapshot.reproducibility.frozen_replay_eligible) {
     errors.push("FEATURE_SNAPSHOT_NOT_FROZEN_REPLAY_ELIGIBLE");
+  }
+  if (input.feature_snapshot.feature_snapshot_id !== input.forecast_run.feature_snapshot_id) {
+    errors.push("REPLAY_FEATURE_SNAPSHOT_ID_MISMATCH");
+  }
+  if (
+    input.feature_snapshot.feature_definition_version !==
+    input.forecast_run.versions.feature_definition_version
+  ) {
+    errors.push("FEATURE_DEFINITION_SKEW");
+  }
+  if (!input.forecast_run.market_snapshot_id.trim()) {
+    errors.push("MISSING_MARKET_SNAPSHOT_ID");
+  }
+  if (
+    input.expected_market_snapshot_id !== undefined &&
+    input.expected_market_snapshot_id !== input.forecast_run.market_snapshot_id
+  ) {
+    errors.push("MARKET_SNAPSHOT_ID_MISMATCH");
   }
 
   const runAsOfMs = parseIsoTimestampMs(input.forecast_run.as_of_time);

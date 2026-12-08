@@ -14,6 +14,7 @@ from intelligence.ops.forecast_artifact_contracts import (
     build_source_observation,
     evaluate_operational_observability,
     evaluate_promotion_gate,
+    ingest_source_observations_idempotent,
     reconcile_normalized_facts,
     validate_contract_against_schema,
     validate_source_observation,
@@ -370,3 +371,107 @@ def test_pure_ascii_and_browser_safe_ts_exports() -> None:
 
     schema_doc = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     assert len(schema_doc["$defs"]) >= 9
+
+
+def test_idempotent_silent_mutation_quarantine_and_replay_skew_guard() -> None:
+    obs1 = build_source_observation(
+        observation_id="obs_idem_1",
+        source="espn",
+        external_id="g_idem",
+        event_time="2026-12-08T18:00:00Z",
+        observed_at="2026-12-08T17:00:00Z",
+        ingested_at="2026-12-08T17:00:05Z",
+        payload={"spread": -3.5},
+        source_revision="r1",
+    )
+    obs_mut = build_source_observation(
+        observation_id="obs_idem_mut",
+        source="espn",
+        external_id="g_idem",
+        event_time="2026-12-08T18:00:00Z",
+        observed_at="2026-12-08T17:00:00Z",
+        ingested_at="2026-12-08T17:00:06Z",
+        payload={"spread": -7.0},
+        source_revision="r1",
+    )
+    batch = ingest_source_observations_idempotent([obs1], [obs1, obs_mut])
+    assert len(batch["duplicates_skipped"]) == 1
+    assert len(batch["quarantined"]) == 1
+    assert "SILENT_MUTATION_CONFLICT" in batch["quarantined"][0]["reason"]
+
+    snap = build_pit_feature_snapshot(
+        feature_snapshot_id="fs_skew",
+        event_id="g_idem",
+        as_of_time="2026-12-08T17:30:00Z",
+        feature_definition_version="fdef_v9",
+        feature_specs=[{"feature_name": "home_spread", "required": True, "max_staleness_sec": 3600, "unit": "points"}],
+        facts=[
+            {
+                "schema_version": "1.0.0",
+                "fact_id": "f_sk",
+                "canonical_event_id": "g_idem",
+                "canonical_entity_id": "ent_1",
+                "fact_key": "home_spread",
+                "valid_time": "2026-12-08T17:00:00Z",
+                "known_at": "2026-12-08T17:05:00Z",
+                "value": -3.5,
+                "unit": "points",
+                "provenance": {
+                    "source_observation_ids": [obs1["observation_id"]],
+                    "source": "espn",
+                    "source_tier": 1,
+                    "source_rights": "free_legal",
+                    "parser_version": "1.0.0",
+                    "state_transition_verified": True,
+                },
+                "quality_status": "VALID",
+                "quarantine_reason": None,
+            }
+        ],
+    )
+    run_ok = build_and_verify_forecast_run(
+        forecast_run_id="fr_sk",
+        event_id="g_idem",
+        as_of_time="2026-12-08T17:30:00Z",
+        versions={
+            "model_version": "v1",
+            "code_commit": "abc1234",
+            "config_version": "cfg1",
+            "feature_definition_version": "fdef_v1",
+            "prompt_or_policy_version": "p1",
+            "runtime_env_version": "py312",
+        },
+        feature_snapshot={**snap, "feature_snapshot_id": "fs_orig", "feature_definition_version": "fdef_v1"},
+        source_observations=[obs1],
+        market_snapshot_id="mkt_orig",
+        probability_distribution={
+            "market_family": "NFL_SPREAD",
+            "outcomes": ["HOME", "AWAY"],
+            "probabilities": [0.55, 0.45],
+            "devig_method_tag": "proportional_devig_v1",
+        },
+        uncertainty={"p_low_90": 0.50, "p_high_90": 0.60, "interval_method": "cqr", "allowed_mass_z": 1.0, "leakage_mass_l": 0.0},
+        gate_results=[],
+        provenance_valid=True,
+        reconciliation_ok=True,
+    )
+    replay_skew = verify_offline_replay_and_settlement(
+        forecast_run=run_ok["forecast_run"],
+        feature_snapshot=snap,
+        settlement={
+            "schema_version": "1.0.0",
+            "settlement_id": "set_sk",
+            "forecast_run_id": "fr_sk",
+            "event_id": "g_idem",
+            "official_result": {"outcome_label": "HOME", "outcome_index": 0, "home_score": 24.0, "away_score": 17.0, "status": "FINAL", "settled_at": "2026-12-08T21:30:00Z"},
+            "settlement_source": {"provider": "espn", "source_observation_id": obs1["observation_id"], "corroborating_run_ids": ["sr1"], "anomaly_state": "NONE"},
+            "correction_history": [],
+            "scoring_metrics": {"brier": 0.2, "log_loss": 0.59, "clv_fair": 0.01, "clv_verdict": "BEAT_CLOSE", "bss_vs_market": 0.03, "eligible_for_learning": True, "is_bootstrap": False},
+        },
+        rebuilt_from_live_mutated_feed=False,
+        expected_market_snapshot_id="mkt_other",
+    )
+    assert replay_skew["ok"] is False
+    assert "REPLAY_FEATURE_SNAPSHOT_ID_MISMATCH" in replay_skew["errors"]
+    assert "FEATURE_DEFINITION_SKEW" in replay_skew["errors"]
+    assert "MARKET_SNAPSHOT_ID_MISMATCH" in replay_skew["errors"]

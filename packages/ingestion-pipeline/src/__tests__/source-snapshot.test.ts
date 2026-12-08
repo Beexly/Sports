@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { resolveSnapshotMode, snapshotPayloadFor } from "../source-snapshot.js";
+import { validateSourceObservation } from "@sports/types";
+import {
+  resolveSnapshotMode,
+  snapshotPayloadFor,
+  toSourceObservationContract,
+} from "../source-snapshot.js";
 
 describe("resolveSnapshotMode", () => {
   it("honors an explicit SOURCE_SNAPSHOT_MODE", () => {
@@ -36,5 +41,67 @@ describe("snapshotPayloadFor", () => {
     expect(stub).not.toHaveProperty("nested");
     // Stub must be far smaller than a real payload would be.
     expect(JSON.stringify(stub).length).toBeLessThan(JSON.stringify(raw).length + 200);
+  });
+});
+
+describe("toSourceObservationContract", () => {
+  it("projects raw snapshot into @sports/types SourceObservationContract with canonical sha256", () => {
+    const obsA = toSourceObservationContract(
+      {
+        provider: "espn",
+        sourceKind: "ODDS_SCORES",
+        sport: "NFL",
+        externalId: "401873108",
+        fetchedAt: new Date("2026-12-08T01:05:00Z"),
+        payload: { b: 2, a: 1 },
+      },
+      {
+        observationId: "obs-espn-1",
+        eventTime: new Date("2026-12-08T01:00:00Z"),
+        observedAt: new Date("2026-12-08T01:04:00Z"),
+        sourceRevision: "rev-1",
+        env: { NODE_ENV: "production" },
+      },
+    );
+    const obsB = toSourceObservationContract(
+      {
+        provider: "espn",
+        sourceKind: "ODDS_SCORES",
+        sport: "NFL",
+        externalId: "401873108",
+        fetchedAt: new Date("2026-12-08T01:05:00Z"),
+        payload: { a: 1, b: 2 },
+      },
+      {
+        observationId: "obs-espn-2",
+        eventTime: new Date("2026-12-08T01:00:00Z"),
+        observedAt: new Date("2026-12-08T01:04:00Z"),
+        sourceRevision: "rev-1",
+        env: { NODE_ENV: "production" },
+      },
+    );
+    expect(obsA.storage_mode).toBe("hash-only");
+    expect(obsA.payload_hash).toBe(obsB.payload_hash);
+    expect(validateSourceObservation(obsA)).toEqual({ ok: true, errors: [] });
+  });
+
+  it("throws when observedAt precedes ingestedAt beyond allowed skew invariants", () => {
+    expect(() =>
+      toSourceObservationContract(
+        {
+          provider: "espn",
+          sourceKind: "ODDS_SCORES",
+          externalId: "401873108",
+          fetchedAt: new Date("2026-12-08T01:00:00Z"),
+          payload: { ok: true },
+        },
+        {
+          observationId: "obs-bad-skew",
+          eventTime: new Date("2026-12-08T02:00:00Z"),
+          observedAt: new Date("2026-12-08T01:10:00Z"),
+          sourceRevision: "rev-1",
+        },
+      ),
+    ).toThrow(/OBSERVED_AFTER_INGESTED_SKEW/);
   });
 });

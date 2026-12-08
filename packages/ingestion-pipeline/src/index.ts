@@ -77,7 +77,7 @@ export type {
   SettledPickResult,
   SettlementSnapshotWriteStatus,
 } from "./settlement-snapshots.js";
-export { recordSourceSnapshot } from "./source-snapshot.js";
+export { recordSourceSnapshot, toSourceObservationContract } from "./source-snapshot.js";
 export type { SourceSnapshotInput } from "./source-snapshot.js";
 export {
   refreshOdds,
