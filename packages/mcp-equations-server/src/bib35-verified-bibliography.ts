@@ -146,6 +146,7 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
     equationSummary: "Hierarchical shrinkage removing home-arena stat recording inflation using optical tracking",
     wiredModules: [
       "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py",
+      "packages/data-ingestion/src/1602-08754v2-tracking.ts",
     ],
   },
   {
@@ -249,6 +250,7 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
     equationSummary: "Dynamic residual-variance player valuation over remaining season horizon",
     wiredModules: [
       "packages/prediction-engine/src/2409-09884v1-dynamic-quantification-of-player-value.ts",
+      "intelligence/nba/rosenof_fantasy_basketball_valuation.py",
     ],
   },
   {
@@ -389,6 +391,7 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
     equationSummary: "Forecasting underlying event count and quality distributions conditioned on dynamic Elo",
     wiredModules: [
       "intelligence/features/wave_ab_hmm_trench_movement_and_sdr_kernels.py",
+      "packages/data-ingestion/src/2501-05873v1-market-feed.ts",
     ],
   },
   {
@@ -402,6 +405,7 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
     wiredModules: [
       "intelligence/calibration/gse_master_compendium_2026_loader.py",
       "intelligence/calibration/fair_gamble_kelly_credal_evaluator.py",
+      "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
       "scripts/ops/verify_and_wire_all_layers_before_sim.py",
     ],
   },
@@ -416,6 +420,8 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
     equationSummary: "Shared differentiable world model with short-horizon analytic BPTT Jacobian rollouts",
     wiredModules: [
       "intelligence/models/wave_ad_alphaxiv_ghosts_supermimic_combine_and_izof_kernels.py",
+      "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+      "scripts/ops/gse_coach_mind_simulator.py",
     ],
   },
   {
@@ -430,6 +436,8 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
     wiredModules: [
       "intelligence/models/ocr_extracted_physics_and_trench_equations.py",
       "intelligence/calibration/gse_master_compendium_2026_loader.py",
+      "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+      "packages/data-ingestion/src/2604-01491v1-tracklet-association.ts",
     ],
   },
   {
@@ -443,6 +451,8 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
     equationSummary: "Random-forest conditional density defender Ghost baseline for counterfactual YAC",
     wiredModules: [
       "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+      "scripts/ops/gse_coach_mind_simulator.py",
+      "scripts/ops/gse_connected_game_workflow.py",
     ],
   },
   {
@@ -456,6 +466,8 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
     equationSummary: "Hierarchical scaled-arcsine step-length and von Mises turn-angle carrier model",
     wiredModules: [
       "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+      "scripts/ops/gse_coach_mind_simulator.py",
+      "scripts/ops/verify_and_wire_all_layers_before_sim.py",
     ],
   },
   {
@@ -469,6 +481,7 @@ export const BIB35_ENTRIES: readonly Bib35Entry[] = [
     equationSummary: "Combine drill RF snap-matriculation classifier & career-snap prior",
     wiredModules: [
       "intelligence/calibration/gse_master_compendium_2026_loader.py",
+      "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
       "packages/prediction-engine/src/projections/rookie-combine-prior.ts",
     ],
   },

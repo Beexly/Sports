@@ -3050,6 +3050,7 @@ def run_stage1a_all_38_coaching_and_scheme_layers(
         causal_ol_continuity_and_half_splits_engine,
         causal_third_down_cpoe_st_engine,
         causal_sequencing_trench_punting_engine,
+        spatial_ghosts_and_step_turn_evaluator,
         penalty_discipline_and_defender_coverage_16d,
         ingame,
         ol_provider,
@@ -3538,6 +3539,11 @@ def run_stage1a_all_38_coaching_and_scheme_layers(
             {"wind_mph": env_cfg.get("wind_mph", 6.5), "is_indoor": env_cfg.get("is_indoor", False)},
         ),
         "stream_16b_seq_trench_and_punting": causal_sequencing_trench_punting_engine.evaluate_causal_16b_seq_trench_punt_matchup(
+            away,
+            home,
+            {"wind_mph": env_cfg.get("wind_mph", 6.5), "is_indoor": env_cfg.get("is_indoor", False)},
+        ),
+        "stream_16c_spatial_ghosts_step_turn_and_shac": spatial_ghosts_and_step_turn_evaluator.evaluate_causal_16c_spatial_ghosts_step_turn_matchup(
             away,
             home,
             {"wind_mph": env_cfg.get("wind_mph", 6.5), "is_indoor": env_cfg.get("is_indoor", False)},

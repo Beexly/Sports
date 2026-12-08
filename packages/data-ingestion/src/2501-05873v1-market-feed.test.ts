@@ -1,7 +1,7 @@
 /**
  * Tests for ./2501-05873v1-market-feed (arXiv:2501.05873v1, lane=markets).
  *
- * ACCEPTANCE GATE: Adopt the simulation-pipeline variant if, on walk-forward 2024 weeks 1–18, its moneyline Brier score beats the bookmaker-consensus-implied Brier by ≥0.002 AND beats GSE's current engine Brier by ≥0.002. Reject if it trails the bookmaker baseline.
+ * ACCEPTANCE GATE: Adopt the simulation-pipeline variant if, on walk-forward 2024 weeks 1-18, its moneyline Brier score beats the bookmaker-consensus-implied Brier by >= 0.002 AND beats GSE's current engine Brier by >= 0.002. Reject if it trails the bookmaker baseline.
  */
 
 import { describe, expect, it } from "vitest";
@@ -32,4 +32,37 @@ describe("2501-05873v1 Forecasting Soccer Matches through Distributions", () => 
   it("steam magnitude takes the largest absolute move", () => {
     expect(mod.steamMagnitude([0.5, -2.5, 1])).toBeCloseTo(2.5, 10);
   });
+
+  it("projects Elo shot volume/quality and sums valid three-way match probabilities", () => {
+    const favored = mod.eloExpectedShotVolumeAndQuality(1750, 1450)!;
+    const balanced = mod.eloExpectedShotVolumeAndQuality(1500, 1500, 12.5, 0.105, 0)!;
+    expect(favored.homeExpectedGoals).toBeGreaterThan(favored.awayExpectedGoals);
+    expect(balanced.homeExpectedGoals).toBeCloseTo(balanced.awayExpectedGoals, 10);
+
+    const poisson = mod.forecastMatchFromShotDistributions({
+      homeShotsMean: favored.homeShotsMean,
+      awayShotsMean: favored.awayShotsMean,
+      homeXgPerShot: favored.homeXgPerShot,
+      awayXgPerShot: favored.awayXgPerShot,
+      overdispersionKappa: 0.0,
+    })!;
+    const negBin = mod.forecastMatchFromShotDistributions({
+      homeShotsMean: favored.homeShotsMean,
+      awayShotsMean: favored.awayShotsMean,
+      homeXgPerShot: favored.homeXgPerShot,
+      awayXgPerShot: favored.awayXgPerShot,
+      overdispersionKappa: 0.3,
+    })!;
+    expect(poisson.homeWinProb + poisson.drawProb + poisson.awayWinProb).toBeCloseTo(1.0, 9);
+    expect(negBin.homeWinProb + negBin.drawProb + negBin.awayWinProb).toBeCloseTo(1.0, 9);
+    expect(poisson.homeWinProb).toBeGreaterThan(poisson.awayWinProb);
+    expect(negBin.drawProb).toBeGreaterThan(poisson.drawProb);
+    expect(mod.forecastMatchFromShotDistributions({
+      homeShotsMean: 0,
+      awayShotsMean: 10,
+      homeXgPerShot: 0.1,
+      awayXgPerShot: 0.1,
+    })).toBeNull();
+  });
 });
+

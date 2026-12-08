@@ -42,4 +42,51 @@ describe("tracking kinematics (arXiv:1602.08754v2)", () => {
     ).toBeCloseTo(5, 10);
     expect(mod.separationAtCatch({ x: 0, y: 0 }, [])).toBeNull();
   });
+
+  it("computes van Bommel & Bornn scorekeeper multiplier and exact upstream/downstream round-trip", () => {
+    expect(mod.VAN_BOMMEL_POS_AST_SENSITIVITY.PG!).toBeGreaterThan(mod.VAN_BOMMEL_POS_AST_SENSITIVITY.C!);
+    const generous = mod.estimateArenaScorekeeperMultiplier({
+      homeTeamTotal: 29.0,
+      awayTeamTotal: 25.0,
+      leagueMeanTeamTotal: 24.0,
+      sampleGames: 40,
+      priorStrengthGames: 20,
+      isHomePlayer: true,
+      stat: "AST",
+      position: "PG",
+    });
+    const stingy = mod.estimateArenaScorekeeperMultiplier({
+      homeTeamTotal: 19.0,
+      awayTeamTotal: 21.0,
+      leagueMeanTeamTotal: 24.0,
+      sampleGames: 40,
+      priorStrengthGames: 20,
+      isHomePlayer: true,
+      stat: "AST",
+      position: "PG",
+    });
+    const zeroSample = mod.estimateArenaScorekeeperMultiplier({
+      homeTeamTotal: 32.0,
+      awayTeamTotal: 22.0,
+      leagueMeanTeamTotal: 24.0,
+      sampleGames: 0,
+      priorStrengthGames: 20,
+      isHomePlayer: true,
+    });
+    expect(generous!.effectiveMultiplier).toBeGreaterThan(1.0);
+    expect(stingy!.effectiveMultiplier).toBeLessThan(1.0);
+    expect(zeroSample!.effectiveMultiplier).toBeCloseTo(1.0, 10);
+
+    const trueRate = mod.debiasBoxScoreStatUpstream(8.5, generous!.effectiveMultiplier)!;
+    expect(trueRate).toBeLessThan(8.5);
+    expect(mod.reapplyArenaScorekeeperDownstream(trueRate, generous!.effectiveMultiplier)).toBeCloseTo(8.5, 10);
+    expect(mod.estimateArenaScorekeeperMultiplier({
+      homeTeamTotal: 24,
+      awayTeamTotal: 24,
+      leagueMeanTeamTotal: 0,
+      sampleGames: 10,
+      isHomePlayer: true,
+    })).toBeNull();
+  });
 });
+

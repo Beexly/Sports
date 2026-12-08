@@ -2065,6 +2065,42 @@ def compute_pre_projection_universal_and_deep_non_stationary_priors(
     conditioners["stream_16b_net_seq_trench_punt_diff"] = float(
         stream_16b_bundle["stream_16b_net_seq_trench_punt_diff"]
     )
+    from intelligence.coaching.spatial_ghosts_and_step_turn_evaluator import (
+        evaluate_causal_16c_spatial_ghosts_step_turn_matchup,
+    )
+
+    stream_16c_bundle = evaluate_causal_16c_spatial_ghosts_step_turn_matchup(
+        away_team=away_u,
+        home_team=home_u,
+        context=ctx,
+    )
+    conditioners["stream_16c_away_spatial_step_turn_edge"] = float(
+        stream_16c_bundle["stream_16c_away_spatial_step_turn_edge"]
+    )
+    conditioners["stream_16c_home_spatial_step_turn_edge"] = float(
+        stream_16c_bundle["stream_16c_home_spatial_step_turn_edge"]
+    )
+    conditioners["stream_16c_away_trench_bt_edge"] = float(
+        stream_16c_bundle["stream_16c_away_trench_bt_edge"]
+    )
+    conditioners["stream_16c_home_trench_bt_edge"] = float(
+        stream_16c_bundle["stream_16c_home_trench_bt_edge"]
+    )
+    conditioners["stream_16c_away_shac_izof_edge"] = float(
+        stream_16c_bundle["stream_16c_away_shac_izof_edge"]
+    )
+    conditioners["stream_16c_home_shac_izof_edge"] = float(
+        stream_16c_bundle["stream_16c_home_shac_izof_edge"]
+    )
+    conditioners["stream_16c_away_null_hold_edge"] = float(
+        stream_16c_bundle["stream_16c_away_null_hold_edge"]
+    )
+    conditioners["stream_16c_home_null_hold_edge"] = float(
+        stream_16c_bundle["stream_16c_home_null_hold_edge"]
+    )
+    conditioners["stream_16c_net_spatial_trench_shac_diff"] = float(
+        stream_16c_bundle["stream_16c_net_spatial_trench_shac_diff"]
+    )
     from intelligence.coaching.penalty_discipline_and_defender_coverage_16d import (
         evaluate_causal_16d_penalty_coverage_matchup,
     )
@@ -2139,6 +2175,7 @@ def compute_pre_projection_universal_and_deep_non_stationary_priors(
         "stream_15z_ol_continuity_and_half_splits": stream_15z_bundle,
         "stream_16a_third_down_cpoe_and_st": stream_16a_bundle,
         "stream_16b_seq_trench_and_punting": stream_16b_bundle,
+        "stream_16c_spatial_ghosts_step_turn_and_shac": stream_16c_bundle,
         "stream_16d_penalty_and_coverage": stream_16d_bundle,
         "wave32_unified_sports_situational_fusion": wave32_fusion,
         "wave34_holistic_biometrics": wave32_fusion["wave34_holistic_biometrics"],

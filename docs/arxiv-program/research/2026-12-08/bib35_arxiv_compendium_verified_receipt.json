@@ -90,10 +90,10 @@
       "retracted": false,
       "title": "Sports Betting: an application of neural networks and modern portfolio theory to the English Premier League",
       "authors": [
-        "Vlez Jimnez",
-        "Romn Alberto",
+        "Velez Jimenez",
+        "Roman Alberto",
         "Lecuanda Ontiveros",
-        "Jos Manuel",
+        "Jose Manuel",
         "Edgar Possani"
       ],
       "categories": [
@@ -219,10 +219,10 @@
       "retracted": false,
       "title": "Optimal sports betting strategies in practice: an experimental review",
       "authors": [
-        "Matej Uhrn",
-        "Gustav ourek",
-        "Ondej Hubek",
-        "Filip elezn"
+        "Matej Uhrin",
+        "Gustav Sourek",
+        "Ondrej Hubacek",
+        "Filip Zelezny"
       ],
       "categories": [
         "q-fin.PM",
@@ -255,7 +255,8 @@
       ],
       "lane": "measurement_bias_shrinkage",
       "wired_modules": [
-        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py"
+        "intelligence/models/wave_af_thread2_39papers_sports_optimization_kernels.py",
+        "packages/data-ingestion/src/1602-08754v2-tracking.ts"
       ],
       "abstract_ascii": "Box score statistics in the National Basketball Association are used to measure and evaluate player performance. Some of these statistics are subjective in nature and since box score statistics are recorded by scorekeepers hired by the home team for each game, there exists potential for inconsistency and bias. These inconsistencies can have far reaching consequences, particularly with the rise in popularity of daily fantasy sports. Using box score data, we estimate models able to quantify both the bias and the generosity of each scorekeeper for two of the most subjective statistics: assists and blocks. We then use optical player tracking data for the 2014-2015 season to improve the assist model by including other contextual spatio-temporal variables such as time of possession, player locations, and distance traveled. From this model, we present results measuring the impact of the scorekeeper and of the other contextual variables on the probability of a pass being recorded as an assist. Results for adjusting season assist totals to remove scorekeeper influence are also presented."
     },
@@ -406,9 +407,9 @@
       "title": "Diversity is Key: Fantasy football dream teams under budget constraints",
       "authors": [
         "Josef Gullholm",
-        "Jil Klnder",
+        "Jil Klunder",
         "Julie Rowlett",
-        "Jonathan Stlberg"
+        "Jonathan Stalberg"
       ],
       "categories": [
         "physics.soc-ph"
@@ -463,7 +464,8 @@
       ],
       "lane": "dynamic_multi_period_value",
       "wired_modules": [
-        "packages/prediction-engine/src/2409-09884v1-dynamic-quantification-of-player-value.ts"
+        "packages/prediction-engine/src/2409-09884v1-dynamic-quantification-of-player-value.ts",
+        "intelligence/nba/rosenof_fantasy_basketball_valuation.py"
       ],
       "abstract_ascii": "Previous work on fantasy basketball quantifies player value for category leagues without taking draft circumstances into account. Quantifying value in this way is convenient, but inherently limited as a strategy, because it precludes the possibility of dynamic adaptation. This work introduces a framework for dynamic algorithms, dubbed \"H-scoring\", and describes an implementation of the framework for head-to-head formats, dubbed $H_0$. $H_0$ models many of the main aspects of category league strategy including category weighting, positional assignments, and format-specific objectives. Head-to-head simulations provide evidence that $H_0$ outperforms static ranking lists. Category-level results from the simulations reveal that one component of $H_0$'s strategy is punting a subset of categories, which it learns to do implicitly."
     },
@@ -677,10 +679,10 @@
       "retracted": false,
       "title": "Credal Prediction based on Relative Likelihood",
       "authors": [
-        "Timo Lhr",
+        "Timo Lohr",
         "Paul Hofman",
         "Felix Mohr",
-        "Eyke Hllermeier"
+        "Eyke Hullermeier"
       ],
       "categories": [
         "stat.ML",
@@ -732,16 +734,17 @@
       "authors": [
         "Tiago Mendes-Neves",
         "Yassine Baghoussi",
-        "Lus Meireles",
+        "Luis Meireles",
         "Carlos Soares",
-        "Joo Mendes-Moreira"
+        "Joao Mendes-Moreira"
       ],
       "categories": [
         "stat.AP"
       ],
       "lane": "shot_distribution_and_elo_hybrid",
       "wired_modules": [
-        "intelligence/features/wave_ab_hmm_trench_movement_and_sdr_kernels.py"
+        "intelligence/features/wave_ab_hmm_trench_movement_and_sdr_kernels.py",
+        "packages/data-ingestion/src/2501-05873v1-market-feed.ts"
       ],
       "abstract_ascii": "Forecasting sporting events encapsulate a compelling intellectual endeavor, underscored by the substantial financial activity of an estimated $80 billion wagered in global sports betting during 2022, a trend that grows yearly. Motivated by the challenges set forth in the Springer Soccer Prediction Challenge, this study presents a method for forecasting soccer match outcomes by forecasting the shot quantity and quality distributions. The methodology integrates established ELO ratings with machine learning models. The empirical findings reveal that, despite the constraints of the challenge, this approach yields positive returns, taking advantage of the established market odds."
     },
@@ -769,7 +772,8 @@
       ],
       "lane": "differentiable_world_model_control",
       "wired_modules": [
-        "intelligence/models/wave_ad_alphaxiv_ghosts_supermimic_combine_and_izof_kernels.py"
+        "intelligence/models/wave_ad_alphaxiv_ghosts_supermimic_combine_and_izof_kernels.py",
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py"
       ],
       "abstract_ascii": "Tracking large human-motion datasets has become the dominant route to general, expressive humanoid whole-body control, but scaling across many motions is expensive. Current pipelines use model-free reinforcement learning, either merging per-motion specialists through lossy distillation, or brute-forcing a single policy with cluster-scale compute. SuperMimic amortizes learning across all motions with one differentiable world model of their shared dynamics, fit from logged transitions of a standard rigid-body simulator. The world model and the tracking policy train together in one loop, and backpropagation-through-time over short imagined rollouts gives the policy analytic gradients. Fast imagined rollouts and analytic gradients make policy learning efficient. In 3 hours on a single GPU, SuperMimic surpasses the return of a state-of-the-art motion tracker baseline trained for 7 days on 128 GPUs. It reduces GPU-hours by more than $1000\\times$ and fails on only 25 of 129,514 benchmark motions, versus 179 failures for the baseline. After 9.8 hours on two GPUs, SuperMimic achieves zero failures. From 1 to 264 hours of motion, the world model's prediction error stays stable, and GPU-hours to a target return grow slowly. Our policy transfers to a physical Unitree G1 across diverse and acrobatic motions. SuperMimic removes compute as the bottleneck to scaling humanoid whole-body control, making it practical to measure motion-tracking scaling laws."
     },
@@ -784,7 +788,7 @@
       "retracted": false,
       "title": "Opponent-Adjusted Evaluation of NFL Pass Protection and Pass Rush",
       "authors": [
-        "Jonathan Pipping-Gamn",
+        "Jonathan Pipping-Gamon",
         "Maximilian Gebauer",
         "Victoria Lee",
         "Kenny Watts",
@@ -796,7 +800,9 @@
       "lane": "trench_pass_prot_bradley_terry",
       "wired_modules": [
         "intelligence/models/ocr_extracted_physics_and_trench_equations.py",
-        "intelligence/calibration/gse_master_compendium_2026_loader.py"
+        "intelligence/calibration/gse_master_compendium_2026_loader.py",
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+        "packages/data-ingestion/src/2604-01491v1-tracklet-association.ts"
       ],
       "abstract_ascii": "Evaluating NFL pass protectors and rushers is difficult because observed win rates reflect both player performance and the difficulty of the blocking assignments each player faces. Using Hudl player coordinates and blocking annotations from the 2021 NFL regular season, we estimate blocker and rusher strength jointly from initial blocking matchups. A ridge-regularized Bradley--Terry model uses early pass rush wins and losses within 2.5 seconds of the snap, while a multinomial extension models full-play losses, wins, pressures, and sacks. To summarize full-play performance, we use the outcomes' conditional associations with offensive expected points added (EPA) to weight predicted probabilities, giving ratings of expected disruption produced by rushers or allowed by blockers. In held-out Weeks 16--18, the early and final models reduce log loss by 4.5% and 3.6%, respectively, relative to historical matchup baselines whose smoothing strengths are selected by cross-validation; 95% game-bootstrap intervals for both reductions are above zero. The resulting ratings place observed success in the context of opponents and protection help, with game-bootstrap intervals quantifying sampling uncertainty in early strength and full-play disruption."
     },
@@ -820,7 +826,8 @@
       ],
       "lane": "spatial_ghost_density_evaluation",
       "wired_modules": [
-        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py"
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+        "scripts/ops/gse_coach_mind_simulator.py"
       ],
       "abstract_ascii": "Player attribution in American football remains an open problem due to the complex nature of twenty-two players interacting on the field, but the granularity of player tracking data provides ample opportunity for novel approaches. In this work, we introduce the first public framework to evaluate spatial and trajectory tracking data of players relative to a baseline distribution of \"ghost\" defenders. We demonstrate our framework in the context of modeling the nearest defender positioning at the moment of catch. In particular, we provide estimates of how much better or worse their observed positioning and trajectory compared to the expected play value of ghost defenders. Our framework leverages multi-dimensional tracking data features through flexible random forests for conditional density estimation in two ways: (1) to model the distribution of receiver yards gained enabling the estimation of within-play expected value, and (2) to model the 2D spatial distribution of baseline ghost defenders. We present novel metrics for measuring player and team performance based on tracking data, and discuss challenges that remain in extending our framework to other aspects of American football."
     },
@@ -844,7 +851,8 @@
       ],
       "lane": "step_and_turn_movement_generative",
       "wired_modules": [
-        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py"
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+        "scripts/ops/gse_coach_mind_simulator.py"
       ],
       "abstract_ascii": "In sports analytics, player tracking data have driven significant advancements in the task of player evaluation. We present a novel generative framework for evaluating the observed frame-by-frame player positioning against a distribution of hypothetical alternatives. We illustrate our approach by modeling the within-play movement of an individual ball carrier in the National Football League (NFL). Specifically, we develop Bayesian multilevel models for frame-level player movement based on two components: step length (distance between successive locations) and turn angle (change in direction between successive steps). Using the step-and-turn models, we perform posterior predictive simulation to generate hypothetical ball carrier steps at each frame during a play. This enables comparison of the observed player movement with a distribution of simulated alternatives using common valuation measures in American football. We apply our framework to tracking data from the first nine weeks of the 2022 NFL season and derive novel player performance metrics based on hypothetical evaluation."
     },
@@ -870,7 +878,8 @@
       "lane": "scouting_combine_matriculation_prior",
       "wired_modules": [
         "intelligence/calibration/gse_master_compendium_2026_loader.py",
-        "packages/prediction-engine/src/projections/rookie-combine-prior.ts"
+        "packages/prediction-engine/src/projections/rookie-combine-prior.ts",
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py"
       ],
       "abstract_ascii": "The National Football League (NFL) Scouting Combine serves as a tool to evaluate the skills of prospective players and assess their readiness to play in the NFL. The development of machine learning brings new opportunities in assessing the utility of the Scouting Combine. Using machine and statistical learning, it may be possible to predict future success of prospective athletes, as well as predict which Scouting Combine tests are the most important. Results from statistical learning research have been contradicting whether the Scouting combine is a useful metric for player success. In this study, we investigate if machine learning can be used to determine matriculation and future success in the NFL. Using Scouting Combine data, we evaluate six different algorithms' ability to predict whether a potential draft pick will play a single NFL snap (matriculation). If a player is drafted, we predict how many snaps they go on to play (success). We are able to predict matriculation with 83% accuracy; however, we are unable to predict later success. Our best performing algorithm returns large error and low explained variance (RMSE=1,210 snaps; ${R}^2$=0.17). These findings indicate that while the Scouting Combine can predict NFL matriculation, it may not be a reliable predictor of long-term player success."
     },
@@ -888,7 +897,8 @@
       "wired_modules": [
         "intelligence/calibration/gse_master_compendium_2026_loader.py",
         "intelligence/calibration/fair_gamble_kelly_credal_evaluator.py",
-        "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+        "scripts/ops/verify_and_wire_all_layers_before_sim.py",
+        "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py"
       ]
     }
   ]

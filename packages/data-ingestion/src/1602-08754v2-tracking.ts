@@ -1,12 +1,12 @@
 /**
  * Adjusting for Scorekeeper Bias in NBA Box Scores
  *
- * arXiv:1602.08754v2 · lane:tracking · verdict:ADAPT · owner:Mimo
+ * arXiv:1602.08754v2 | lane:tracking | verdict:ADAPT | owner:Mimo
  *
- * ADDITIVE utility. Not wired into any live ingestion path (wiring changes production data flow
- * and is a NEEDS HUMAN CALL).
+ * ADDITIVE utility. Scorekeeper generosity (beta_G) and home bias (beta_B) hierarchical
+ * EB shrinkage + upstream/downstream debiasing helpers exported alongside kinematics primitives.
  *
- * Paper mechanism: Frame-differenced player kinematics: per-step speed from Euclidean displacement over the frame
+ * Paper mechanism: Hierarchical shrinkage for arena scorekeeper generosity/bias plus frame-differenced player kinematics: per-step speed from Euclidean displacement over the frame
  * interval, acceleration from speed differences, and catch-point separation as the minimum defender
  * distance - the raw material for route-running, coverage, and ball-carrier features.
  *
@@ -100,3 +100,111 @@ export function separationAtCatch(carrier: TrackFrame, defenders: readonly Track
   }
   return min;
 }
+
+/**
+ * van Bommel & Bornn (2016, arXiv:1602.08754v2) relative AST recording heterogeneity
+ * by position (PG guards +3.76% vs C centers -4.01%).
+ */
+export const VAN_BOMMEL_POS_AST_SENSITIVITY: Record<string, number> = {
+  PG: 1.24,
+  G: 1.12,
+  SG: 1.05,
+  SF: 0.96,
+  F: 0.92,
+  PF: 0.88,
+  C: 0.76,
+};
+
+export interface ScorekeeperBiasParams {
+  homeTeamTotal: number;
+  awayTeamTotal: number;
+  leagueMeanTeamTotal: number;
+  sampleGames: number;
+  priorStrengthGames?: number;
+  isHomePlayer: boolean;
+  stat?: "AST" | "BLK" | "STL";
+  position?: string;
+}
+
+export interface ScorekeeperMultiplierEstimate {
+  generosityBetaG: number;
+  homeBiasBetaB: number;
+  shrinkageWeight: number;
+  effectiveMultiplier: number;
+}
+
+function isFiniteScoreNum(x: unknown): x is number {
+  return typeof x === "number" && Number.isFinite(x);
+}
+
+/**
+ * Estimate Empirical-Bayes arena scorekeeper generosity (beta_G) and home-only bias
+ * (beta_B) from paired home vs away box-score totals (arXiv:1602.08754v2).
+ */
+export function estimateArenaScorekeeperMultiplier(
+  params: ScorekeeperBiasParams,
+): ScorekeeperMultiplierEstimate | null {
+  const {
+    homeTeamTotal,
+    awayTeamTotal,
+    leagueMeanTeamTotal,
+    sampleGames,
+    priorStrengthGames = 20,
+    isHomePlayer,
+    stat = "AST",
+    position,
+  } = params;
+
+  if (
+    !isFiniteScoreNum(homeTeamTotal) ||
+    !isFiniteScoreNum(awayTeamTotal) ||
+    !isFiniteScoreNum(leagueMeanTeamTotal) ||
+    !isFiniteScoreNum(sampleGames) ||
+    !isFiniteScoreNum(priorStrengthGames) ||
+    homeTeamTotal < 0 ||
+    awayTeamTotal < 0 ||
+    leagueMeanTeamTotal <= 0 ||
+    sampleGames < 0 ||
+    priorStrengthGames <= 0
+  ) {
+    return null;
+  }
+
+  const shrinkageWeight = sampleGames / (sampleGames + priorStrengthGames);
+  const arenaAvg = 0.5 * (homeTeamTotal + awayTeamTotal);
+  const homeDiffHalf = 0.5 * (homeTeamTotal - awayTeamTotal);
+
+  const generosityBetaG = shrinkageWeight * ((arenaAvg - leagueMeanTeamTotal) / leagueMeanTeamTotal);
+  const homeBiasBetaB = shrinkageWeight * (homeDiffHalf / leagueMeanTeamTotal);
+
+  const posKey = position ? position.trim().toUpperCase() : "";
+  const posSensitivity = stat === "AST" && posKey in VAN_BOMMEL_POS_AST_SENSITIVITY
+    ? VAN_BOMMEL_POS_AST_SENSITIVITY[posKey]!
+    : 1.0;
+
+  const rawDelta = generosityBetaG + (isHomePlayer ? homeBiasBetaB : -homeBiasBetaB);
+  const unclamped = 1.0 + rawDelta * posSensitivity;
+  const effectiveMultiplier = Math.max(0.8, Math.min(1.25, unclamped));
+
+  return {
+    generosityBetaG,
+    homeBiasBetaB,
+    shrinkageWeight,
+    effectiveMultiplier,
+  };
+}
+
+/** Remove arena scorekeeper bias upstream to recover true-talent box-score stat rate. */
+export function debiasBoxScoreStatUpstream(observedStat: number, effectiveMultiplier: number): number | null {
+  if (!isFiniteScoreNum(observedStat) || !isFiniteScoreNum(effectiveMultiplier)) return null;
+  if (observedStat < 0 || effectiveMultiplier <= 0) return null;
+  return observedStat / effectiveMultiplier;
+}
+
+/** Re-apply game venue scorekeeper multiplier downstream for box-score settlement projection. */
+export function reapplyArenaScorekeeperDownstream(trueTalentStat: number, effectiveMultiplier: number): number | null {
+  if (!isFiniteScoreNum(trueTalentStat) || !isFiniteScoreNum(effectiveMultiplier)) return null;
+  if (trueTalentStat < 0 || effectiveMultiplier <= 0) return null;
+  return trueTalentStat * effectiveMultiplier;
+}
+

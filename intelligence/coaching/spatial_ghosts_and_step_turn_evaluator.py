@@ -14,9 +14,22 @@ Mathematical implementations of:
 from __future__ import annotations
 
 import math
-from typing import Any, Callable, Dict, Optional, Tuple
+from typing import Any, Callable, Dict, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
+import pandas as pd
+
+from intelligence.calibration.gse_master_compendium_2026_loader import (
+    get_week11_plus_compendium_matchup_context,
+)
+from intelligence.coaching._shared_nflverse_cache import (
+    read_parquet_cached,
+    resolve_live_2026_parquet,
+)
+from intelligence.models.wave_ad_alphaxiv_ghosts_supermimic_combine_and_izof_kernels import (
+    compute_izof_yerkes_dodson_arousal_modifier,
+    compute_supermimic_differentiable_survival_shac,
+)
 
 
 def evaluate_nfl_ghosts_counterfactual(
@@ -133,4 +146,539 @@ def simulate_step_and_turn_hypotheticals(
         "step_turn_kappa_corr": round(kappa_corr, 4),
         "hyp_yardline_mean": round(hyp_vals_mean, 4),
         "delta_bar": round(delta_bar, 6),
+    }
+
+
+CANON_32_TEAMS: frozenset[str] = frozenset(
+    {
+        "ARI",
+        "ATL",
+        "BAL",
+        "BUF",
+        "CAR",
+        "CHI",
+        "CIN",
+        "CLE",
+        "DAL",
+        "DEN",
+        "DET",
+        "GB",
+        "HOU",
+        "IND",
+        "JAX",
+        "KC",
+        "LA",
+        "LAC",
+        "LV",
+        "MIA",
+        "MIN",
+        "NE",
+        "NO",
+        "NYG",
+        "NYJ",
+        "PHI",
+        "PIT",
+        "SEA",
+        "SF",
+        "TB",
+        "TEN",
+        "WAS",
+    }
+)
+
+_TEAM_ALIASES: Dict[str, str] = {
+    "JAC": "JAX",
+    "LAR": "LA",
+    "STL": "LA",
+    "SD": "LAC",
+    "OAK": "LV",
+    "WSH": "WAS",
+}
+
+PIPPING_GAMON_OLS_DISRUPTION_WEIGHTS: Dict[str, float] = {
+    "loss": 0.0,
+    "win_only": 0.009,
+    "pressure": 0.103,
+    "sack": 1.0,
+}
+
+_PBP_16C_COLS: Tuple[str, ...] = (
+    "season_type",
+    "week",
+    "posteam",
+    "defteam",
+    "yards_after_catch",
+    "air_yards",
+    "complete_pass",
+    "pass_attempt",
+    "rushing_yards",
+    "rush_attempt",
+    "qb_dropback",
+    "qb_hit",
+    "sack",
+    "epa",
+)
+
+
+def _clamp(val: float, lo: float, hi: float) -> float:
+    return float(max(lo, min(hi, val)))
+
+
+def normalize_nfl_team(team: Any) -> str:
+    """Normalize NFL team abbreviations fail-closed against CANON_32_TEAMS."""
+    raw = str(team or "").strip().upper()
+    norm = _TEAM_ALIASES.get(raw, raw)
+    if norm not in CANON_32_TEAMS:
+        raise ValueError(f"Unknown NFL team code for Stream 16C: {team!r}")
+    return norm
+
+
+def nguyen_yurko_scaled_arcsine_step_transform(
+    step_length: float | Sequence[float] | np.ndarray,
+    max_step_length: float = 1.15,
+) -> float | np.ndarray:
+    """Scaled arcsine step-length transformation (Nguyen, Yurko et al., 2603.17866v3 App. A).
+
+    Normalizes nonnegative step lengths s into [0, 1] by max_step_length and applies
+    the strictly monotonic transformation u = 2 * arcsin(sqrt(z)) - pi / 2.
+    """
+    s_max = max(float(max_step_length), 1e-6)
+    is_scalar = np.isscalar(step_length)
+    arr = np.asarray(step_length, dtype=np.float64)
+    z = np.clip(arr / s_max, 0.0, 1.0)
+    out = 2.0 * np.arcsin(np.sqrt(z)) - (math.pi / 2.0)
+    if is_scalar:
+        return float(out)
+    return out
+
+
+def nguyen_yurko_inverse_scaled_arcsine_step(
+    transformed_step: float | Sequence[float] | np.ndarray,
+    max_step_length: float = 1.15,
+) -> float | np.ndarray:
+    """Exact analytical inverse of nguyen_yurko_scaled_arcsine_step_transform."""
+    s_max = max(float(max_step_length), 1e-6)
+    is_scalar = np.isscalar(transformed_step)
+    arr = np.asarray(transformed_step, dtype=np.float64)
+    theta = np.clip((arr + (math.pi / 2.0)) / 2.0, 0.0, math.pi / 2.0)
+    out = s_max * (np.sin(theta) ** 2)
+    if is_scalar:
+        return float(out)
+    return out
+
+
+def pipping_gamon_multinomial_trench_disruption(
+    rusher_strength: float,
+    blocker_strengths: Sequence[float] = (0.0,),
+    help_indicator: float = 0.0,
+    category_weights: Optional[Mapping[str, float]] = None,
+    intercepts: Optional[Mapping[str, float]] = None,
+) -> Dict[str, Any]:
+    """Early <2.5s Bradley-Terry win prob + 4-state multinomial disruption Q (2604.01491v2).
+
+    Implements Eqs. (1)-(5) from Pipping, Gamon, Pelechrinis & Yurko (2604.01491v2):
+      - Equal-weighted blocker mean 1/|Jk| * sum(b_j)
+      - Early <2.5s win logit = alpha + r_i - mean(b_j) + delta * D_k
+      - Multinomial outcomes over C = {loss, win_only, pressure, sack}
+      - Expected disruption Q = sum_c w_c * P(C = c) with empirical EPA weights.
+    """
+    blockers = [float(b) for b in blocker_strengths] if blocker_strengths else [0.0]
+    mean_blocker = float(sum(blockers) / len(blockers))
+    r_val = float(rusher_strength)
+    help_val = _clamp(float(help_indicator), 0.0, 1.0)
+    net_mismatch = r_val - mean_blocker
+
+    early_logit = _clamp(0.05 + net_mismatch - 0.35 * help_val, -12.0, 12.0)
+    early_win_prob = 1.0 / (1.0 + math.exp(-early_logit))
+
+    default_intercepts = {
+        "loss": 0.0,
+        "win_only": -1.15,
+        "pressure": -1.25,
+        "sack": -2.45,
+    }
+    if intercepts is not None:
+        for key in default_intercepts:
+            if key in intercepts:
+                default_intercepts[key] = float(intercepts[key])
+
+    rusher_slopes = {"loss": 0.0, "win_only": 0.55, "pressure": 1.05, "sack": 1.40}
+    help_slopes = {"loss": 0.0, "win_only": -0.20, "pressure": -0.35, "sack": -0.55}
+
+    etas = {}
+    for outcome in ("loss", "win_only", "pressure", "sack"):
+        eta = (
+            default_intercepts[outcome]
+            + rusher_slopes[outcome] * net_mismatch
+            + help_slopes[outcome] * help_val
+        )
+        etas[outcome] = _clamp(eta, -20.0, 20.0)
+
+    max_eta = max(etas.values())
+    exp_etas = {k: math.exp(v - max_eta) for k, v in etas.items()}
+    denom = sum(exp_etas.values())
+    probs = {k: float(v / denom) for k, v in exp_etas.items()}
+
+    weights = dict(PIPPING_GAMON_OLS_DISRUPTION_WEIGHTS)
+    if category_weights is not None:
+        for key in weights:
+            if key in category_weights:
+                weights[key] = float(category_weights[key])
+
+    expected_q = sum(weights[k] * probs[k] for k in ("loss", "win_only", "pressure", "sack"))
+    return {
+        "schema": "stream_16c_trench_bt_v1",
+        "early_win_prob": round(early_win_prob, 6),
+        "mean_blocker_strength": round(mean_blocker, 6),
+        "net_mismatch": round(net_mismatch, 6),
+        "help_indicator": round(help_val, 4),
+        "outcome_probs": {k: round(v, 6) for k, v in probs.items()},
+        "disruption_weights": {k: round(v, 6) for k, v in weights.items()},
+        "expected_disruption_q": round(float(expected_q), 6),
+    }
+
+
+def szekely_combine_decay_rookie_prior(
+    combine_score_z: float,
+    nfl_games_played: int,
+    nfl_snaps_played: int = 0,
+    half_life_games: float = 2.0,
+    max_combine_games: int = 4,
+) -> Dict[str, Any]:
+    """Strict <4-game NFL Scouting Combine decay prior (Szekely, 2303.05774v1).
+
+    Reflects the empirical finding that Scouting Combine drills predict NFL
+    matriculation (~83% RF accuracy) while failing on long-term NFL snaps
+    (R^2 = 0.17, RMSE = 1,210 snaps). Zeroes combine weight once a player logs
+    >= max_combine_games NFL games.
+    """
+    games = max(0, int(nfl_games_played))
+    snaps = max(0, int(nfl_snaps_played))
+    max_g = max(1, int(max_combine_games))
+    hl = max(0.5, float(half_life_games))
+    z_val = _clamp(float(combine_score_z), -3.5, 3.5)
+
+    if games >= max_g:
+        weight = 0.0
+        active = False
+    else:
+        horizon_taper = max(0.0, 1.0 - (float(games) / float(max_g)))
+        exp_decay = 0.5 ** (float(games) / hl)
+        snap_taper = max(0.15, 1.0 - (float(snaps) / 240.0) * 0.5) if snaps > 0 else 1.0
+        weight = _clamp(exp_decay * horizon_taper * snap_taper, 0.0, 1.0)
+        active = weight > 0.0
+
+    contribution = float(z_val * weight)
+    return {
+        "schema": "stream_16c_combine_decay_v1",
+        "nfl_games_played": games,
+        "nfl_snaps_played": snaps,
+        "max_combine_games": max_g,
+        "combine_weight": round(weight, 6),
+        "combine_contribution_z": round(contribution, 6),
+        "combine_prior_active": active,
+        "reference_matriculation_acc": 0.83,
+        "reference_r2_career_snaps": 0.17,
+    }
+
+
+def compute_causal_16c_spatial_profiles(
+    as_of_week: Optional[int] = None,
+) -> pd.DataFrame:
+    """Compute strictly causal (< as_of_week) team profiles for Stream 16C from 2026 PBP."""
+    pbp_path = resolve_live_2026_parquet("pbp")
+    pbp_raw = read_parquet_cached(pbp_path, columns=_PBP_16C_COLS)
+    if pbp_raw.empty or "week" not in pbp_raw.columns:
+        return pd.DataFrame()
+
+    df = pbp_raw.copy()
+    if "season_type" in df.columns:
+        df = df[df["season_type"] == "REG"]
+    df["week_num"] = pd.to_numeric(df["week"], errors="coerce")
+    df = df[df["week_num"].notna()]
+    if as_of_week is not None:
+        df = df[df["week_num"] < int(as_of_week)]
+    if df.empty:
+        return pd.DataFrame()
+
+    df["pos_norm"] = df["posteam"].astype(str).str.strip().str.upper().replace(_TEAM_ALIASES)
+    df["def_norm"] = df["defteam"].astype(str).str.strip().str.upper().replace(_TEAM_ALIASES)
+    df = df[df["pos_norm"].isin(CANON_32_TEAMS) & df["def_norm"].isin(CANON_32_TEAMS)]
+    if df.empty:
+        return pd.DataFrame()
+
+    # 1. Offensive & defensive YAC / Step-and-Turn efficiency
+    cmp_mask = (pd.to_numeric(df["complete_pass"], errors="coerce").fillna(0.0) == 1.0) & df[
+        "yards_after_catch"
+    ].notna()
+    cmp_df = df[cmp_mask].copy()
+    cmp_df["yac_clipped"] = pd.to_numeric(cmp_df["yards_after_catch"], errors="coerce").clip(-5.0, 30.0)
+    rush_df = df[pd.to_numeric(df["rush_attempt"], errors="coerce").fillna(0.0) == 1.0].copy()
+    rush_df["step_arc"] = nguyen_yurko_scaled_arcsine_step_transform(
+        pd.to_numeric(rush_df["rushing_yards"], errors="coerce").fillna(0.0).clip(0.0, 20.0) / 20.0,
+        max_step_length=1.0,
+    )
+
+    off_yac_m = cmp_df.groupby("pos_norm")["yac_clipped"].agg(["count", "mean"])
+    def_yac_m = cmp_df.groupby("def_norm")["yac_clipped"].agg(["count", "mean"])
+    off_step_m = rush_df.groupby("pos_norm")["step_arc"].agg(["count", "mean"])
+    def_step_m = rush_df.groupby("def_norm")["step_arc"].agg(["count", "mean"])
+
+    lg_yac = float(cmp_df["yac_clipped"].mean()) if not cmp_df.empty else 5.1
+    lg_step = float(rush_df["step_arc"].mean()) if not rush_df.empty else 0.0
+
+    # 2. Trench Pipping-Gamon disruption severity per dropback
+    db_df = df[pd.to_numeric(df["qb_dropback"], errors="coerce").fillna(0.0) == 1.0].copy()
+    sack_v = pd.to_numeric(db_df["sack"], errors="coerce").fillna(0.0)
+    hit_v = (
+        (pd.to_numeric(db_df["qb_hit"], errors="coerce").fillna(0.0) == 1.0) & (sack_v == 0.0)
+    ).astype(float)
+    inc_win = (
+        (pd.to_numeric(db_df["complete_pass"], errors="coerce").fillna(0.0) == 0.0)
+        & (sack_v == 0.0)
+        & (hit_v == 0.0)
+    ).astype(float)
+    db_df["disruption_q"] = (
+        PIPPING_GAMON_OLS_DISRUPTION_WEIGHTS["win_only"] * inc_win
+        + PIPPING_GAMON_OLS_DISRUPTION_WEIGHTS["pressure"] * hit_v
+        + PIPPING_GAMON_OLS_DISRUPTION_WEIGHTS["sack"] * sack_v
+    )
+    off_db_m = db_df.groupby("pos_norm")["disruption_q"].agg(["count", "mean"])
+    def_db_m = db_df.groupby("def_norm")["disruption_q"].agg(["count", "mean"])
+    lg_q = float(db_df["disruption_q"].mean()) if not db_df.empty else 0.085
+
+    # 3. Sequence EPA & turnover/sack hazard for SuperMimic differentiable survival SHAC
+    epa_df = df[df["epa"].notna()].copy()
+    epa_df["epa_f"] = pd.to_numeric(epa_df["epa"], errors="coerce").fillna(0.0)
+    epa_df["haz"] = (
+        (pd.to_numeric(epa_df["sack"], errors="coerce").fillna(0.0) == 1.0)
+        | (epa_df["epa_f"] <= -2.0)
+    ).astype(float)
+    off_epa_m = epa_df.groupby("pos_norm")[["epa_f", "haz"]].agg(["count", "mean"])
+    def_epa_m = epa_df.groupby("def_norm")[["epa_f", "haz"]].agg(["count", "mean"])
+    lg_epa = float(epa_df["epa_f"].mean()) if not epa_df.empty else 0.0
+    lg_haz = float(epa_df["haz"].mean()) if not epa_df.empty else 0.08
+
+    def _eb(tbl: pd.DataFrame, team: str, lg: float, k: float) -> float:
+        if team not in tbl.index:
+            return float(lg)
+        cnt = float(tbl.loc[team, "count"])
+        val = float(tbl.loc[team, "mean"])
+        return float((cnt * val + k * lg) / (cnt + k))
+
+    rows = []
+    for tm in sorted(CANON_32_TEAMS):
+        o_yac = _eb(off_yac_m, tm, lg_yac, 80.0)
+        d_yac = _eb(def_yac_m, tm, lg_yac, 80.0)
+        o_step = _eb(off_step_m, tm, lg_step, 80.0)
+        d_step = _eb(def_step_m, tm, lg_step, 80.0)
+        o_q = _eb(off_db_m, tm, lg_q, 90.0)
+        d_q = _eb(def_db_m, tm, lg_q, 90.0)
+
+        o_epa_cnt = (
+            float(off_epa_m.loc[tm, ("epa_f", "count")]) if tm in off_epa_m.index else 0.0
+        )
+        o_epa_raw = (
+            float(off_epa_m.loc[tm, ("epa_f", "mean")]) if tm in off_epa_m.index else lg_epa
+        )
+        o_haz_raw = (
+            float(off_epa_m.loc[tm, ("haz", "mean")]) if tm in off_epa_m.index else lg_haz
+        )
+        d_epa_cnt = (
+            float(def_epa_m.loc[tm, ("epa_f", "count")]) if tm in def_epa_m.index else 0.0
+        )
+        d_epa_raw = (
+            float(def_epa_m.loc[tm, ("epa_f", "mean")]) if tm in def_epa_m.index else lg_epa
+        )
+
+        o_epa = (o_epa_cnt * o_epa_raw + 120.0 * lg_epa) / (o_epa_cnt + 120.0)
+        o_haz = _clamp((o_epa_cnt * o_haz_raw + 120.0 * lg_haz) / (o_epa_cnt + 120.0), 0.02, 0.30)
+        d_epa = (d_epa_cnt * d_epa_raw + 120.0 * lg_epa) / (d_epa_cnt + 120.0)
+
+        rows.append(
+            {
+                "team": tm,
+                "off_yac_delta": o_yac - lg_yac,
+                "def_yac_supp_delta": lg_yac - d_yac,
+                "off_step_delta": o_step - lg_step,
+                "def_step_supp_delta": lg_step - d_step,
+                "off_pass_pro_bt": (lg_q - o_q) * 18.0,
+                "def_pass_rush_bt": (d_q - lg_q) * 18.0,
+                "off_seq_epa_delta": o_epa - lg_epa,
+                "def_seq_supp_delta": lg_epa - d_epa,
+                "off_hazard_rate": o_haz,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def evaluate_causal_16c_spatial_ghosts_step_turn_matchup(
+    away_team: str,
+    home_team: str,
+    context: Optional[Mapping[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Strictly causal Stream 16C matchup evaluator bridging Streams 16B -> 16C -> 16D.
+
+    Guarantees:
+      1. Fail-closed team validation via normalize_nfl_team.
+      2. Strict causal cut (< target_week, defaulting to Week 11 for pregame Slate eval).
+      3. Strict swap antisymmetry across all 4 away/home signal pairs and net diff.
+      4. Zero-weight null-hold edge preserved at 0.0 pending multi-week OOS proof.
+    """
+    aw = normalize_nfl_team(away_team)
+    hm = normalize_nfl_team(home_team)
+    ctx = dict(context) if context is not None else {}
+    target_week = int(ctx.get("target_week", 11))
+    wind_mph = float(ctx.get("wind_mph", 6.5))
+    is_indoor = bool(ctx.get("is_indoor", False))
+
+    profiles = compute_causal_16c_spatial_profiles(as_of_week=target_week)
+    neutral = {
+        "off_yac_delta": 0.0,
+        "def_yac_supp_delta": 0.0,
+        "off_step_delta": 0.0,
+        "def_step_supp_delta": 0.0,
+        "off_pass_pro_bt": 0.0,
+        "def_pass_rush_bt": 0.0,
+        "off_seq_epa_delta": 0.0,
+        "def_seq_supp_delta": 0.0,
+        "off_hazard_rate": 0.08,
+    }
+    if profiles.empty:
+        aw_p = dict(neutral)
+        hm_p = dict(neutral)
+    else:
+        idx = profiles.set_index("team")
+        aw_p = idx.loc[aw].to_dict() if aw in idx.index else dict(neutral)
+        hm_p = idx.loc[hm].to_dict() if hm in idx.index else dict(neutral)
+
+    # Wind attenuates deep air plays slightly and shifts step-turn / YAC reliance symmetrically
+    wind_factor = 1.0 if is_indoor else _clamp(1.0 - max(0.0, wind_mph - 12.0) * 0.012, 0.78, 1.0)
+
+    # 1. Spatial NFL Ghosts + Step-and-Turn composite edge (symmetric)
+    aw_spatial_raw = (
+        0.012 * (aw_p["off_yac_delta"] - hm_p["def_yac_supp_delta"])
+        + 0.035 * (aw_p["off_step_delta"] - hm_p["def_step_supp_delta"])
+    ) * wind_factor
+    hm_spatial_raw = (
+        0.012 * (hm_p["off_yac_delta"] - aw_p["def_yac_supp_delta"])
+        + 0.035 * (hm_p["off_step_delta"] - aw_p["def_step_supp_delta"])
+    ) * wind_factor
+    aw_spatial_edge = round(_clamp(aw_spatial_raw, -0.05, 0.05), 6)
+    hm_spatial_edge = round(_clamp(hm_spatial_raw, -0.05, 0.05), 6)
+
+    # 2. Pipping-Gamon Bradley-Terry & Multinomial Trench Disruption edge (symmetric)
+    bt_aw_off = pipping_gamon_multinomial_trench_disruption(
+        rusher_strength=hm_p["def_pass_rush_bt"],
+        blocker_strengths=[aw_p["off_pass_pro_bt"]],
+        help_indicator=0.15,
+    )
+    bt_hm_off = pipping_gamon_multinomial_trench_disruption(
+        rusher_strength=aw_p["def_pass_rush_bt"],
+        blocker_strengths=[hm_p["off_pass_pro_bt"]],
+        help_indicator=0.15,
+    )
+    # Lower expected disruption allowed Q favors the offense
+    baseline_q = 0.055
+    aw_trench_edge = round(
+        _clamp((baseline_q - bt_aw_off["expected_disruption_q"]) * 0.45, -0.04, 0.04),
+        6,
+    )
+    hm_trench_edge = round(
+        _clamp((baseline_q - bt_hm_off["expected_disruption_q"]) * 0.45, -0.04, 0.04),
+        6,
+    )
+
+    # 3. SuperMimic Differentiable Survival SHAC + IZOF Yerkes-Dodson Arousal (symmetric)
+    aw_shac = compute_supermimic_differentiable_survival_shac(
+        step_rewards=[
+            float(aw_p["off_seq_epa_delta"] - hm_p["def_seq_supp_delta"]) + 0.04,
+            float(aw_p["off_seq_epa_delta"] - hm_p["def_seq_supp_delta"]) + 0.06,
+            float(aw_p["off_seq_epa_delta"] - hm_p["def_seq_supp_delta"]) + 0.08,
+        ],
+        step_term_probs=[
+            _clamp(float(aw_p["off_hazard_rate"]), 0.02, 0.30),
+            _clamp(float(aw_p["off_hazard_rate"]), 0.02, 0.30),
+            _clamp(float(aw_p["off_hazard_rate"]), 0.02, 0.30),
+        ],
+        terminal_critic_val=0.35 + float(aw_p["off_seq_epa_delta"]),
+        gamma=0.97,
+    )
+    hm_shac = compute_supermimic_differentiable_survival_shac(
+        step_rewards=[
+            float(hm_p["off_seq_epa_delta"] - aw_p["def_seq_supp_delta"]) + 0.04,
+            float(hm_p["off_seq_epa_delta"] - aw_p["def_seq_supp_delta"]) + 0.06,
+            float(hm_p["off_seq_epa_delta"] - aw_p["def_seq_supp_delta"]) + 0.08,
+        ],
+        step_term_probs=[
+            _clamp(float(hm_p["off_hazard_rate"]), 0.02, 0.30),
+            _clamp(float(hm_p["off_hazard_rate"]), 0.02, 0.30),
+            _clamp(float(hm_p["off_hazard_rate"]), 0.02, 0.30),
+        ],
+        terminal_critic_val=0.35 + float(hm_p["off_seq_epa_delta"]),
+        gamma=0.97,
+    )
+    aw_izof = compute_izof_yerkes_dodson_arousal_modifier(
+        arousal_level=_clamp(0.55 - float(aw_p["off_hazard_rate"] - 0.08) * 0.8, 0.2, 0.9),
+    )
+    hm_izof = compute_izof_yerkes_dodson_arousal_modifier(
+        arousal_level=_clamp(0.55 - float(hm_p["off_hazard_rate"] - 0.08) * 0.8, 0.2, 0.9),
+    )
+    aw_shac_izof_edge = round(
+        _clamp(
+            0.04 * (float(aw_shac["expected_return_j"]) - 0.38)
+            + 0.15 * float(aw_izof["epa_play_modifier"]),
+            -0.035,
+            0.035,
+        ),
+        6,
+    )
+    hm_shac_izof_edge = round(
+        _clamp(
+            0.04 * (float(hm_shac["expected_return_j"]) - 0.38)
+            + 0.15 * float(hm_izof["epa_play_modifier"]),
+            -0.035,
+            0.035,
+        ),
+        6,
+    )
+
+    # 4. Null-held combine / experimental placeholders remain strictly 0.0
+    aw_null_hold = 0.0
+    hm_null_hold = 0.0
+
+    aw_total = aw_spatial_edge + aw_trench_edge + aw_shac_izof_edge + aw_null_hold
+    hm_total = hm_spatial_edge + hm_trench_edge + hm_shac_izof_edge + hm_null_hold
+    net_diff = round(aw_total - hm_total, 6)
+
+    compendium_ctx = get_week11_plus_compendium_matchup_context(
+        aw,
+        hm,
+        position=str(ctx.get("position", "WR")),
+        stat_family=str(ctx.get("stat_family", "rec_yards")),
+        target_week=target_week,
+        is_home=False,
+    )
+    combine_policy = szekely_combine_decay_rookie_prior(combine_score_z=1.0, nfl_games_played=4)
+
+    return {
+        "schema": "stream_16c_spatial_matchup_v1",
+        "away_team": aw,
+        "home_team": hm,
+        "target_week": target_week,
+        "stream_16c_away_spatial_step_turn_edge": aw_spatial_edge,
+        "stream_16c_home_spatial_step_turn_edge": hm_spatial_edge,
+        "stream_16c_away_trench_bt_edge": aw_trench_edge,
+        "stream_16c_home_trench_bt_edge": hm_trench_edge,
+        "stream_16c_away_shac_izof_edge": aw_shac_izof_edge,
+        "stream_16c_home_shac_izof_edge": hm_shac_izof_edge,
+        "stream_16c_away_null_hold_edge": aw_null_hold,
+        "stream_16c_home_null_hold_edge": hm_null_hold,
+        "stream_16c_net_spatial_trench_shac_diff": net_diff,
+        "pipping_gamon_away_pass_rush": bt_aw_off,
+        "pipping_gamon_home_pass_rush": bt_hm_off,
+        "supermimic_shac_summary": {"away": aw_shac, "home": hm_shac},
+        "izof_arousal_profile": {"away": aw_izof, "home": hm_izof},
+        "combine_decay_policy": combine_policy,
+        "compendium_week11_context": compendium_ctx,
     }

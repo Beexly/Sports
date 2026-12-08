@@ -22,3 +22,13 @@ A full audit across the 35 BibTeX records (34 arXiv papers + internal `galaxy-sp
 ## 2. Primary Verification & Closure
 
 All 34 PDFs were fetched from `arxiv.org/pdf/<id>`, verified for `%PDF` binary headers, SHA-256 checksummed, scanned for retraction/withdrawal markers (`retracted = 0`), and reconciled against live `export.arxiv.org` API metadata alongside `data/nflverse/gse_master_compendium_2026_11_20.json` (`teams_count: 32`, `causal_valid_from_week: 11`). All 35 normalized lessons and equations now feed the trainer cleanly via `brain/feeds/2026-12-08/bib35_arxiv_and_compendium_2026_12_08.jsonl` and expose queryable metadata in `@gse/mcp-equations-server`.
+
+## 3. Closure Wave: Stream 16C Live Wiring, TypeScript Paper Repairs & NFKD Author Restoration (2026-12-08)
+
+- **Stream `16c` Live Engine Closure (`16b -> 16c -> 16d`):** Wired `spatial_ghosts_and_step_turn_evaluator.py` into `scripts/ops/gse_coach_mind_simulator.py` (adding 9 swap-symmetric conditioner keys including strict `0.0` null holds), `scripts/ops/gse_connected_game_workflow.py` (`stream_16c_spatial_ghosts_step_turn_and_shac`), and `scripts/ops/verify_and_wire_all_layers_before_sim.py` (`verify_layer_4` deterministic checks for `2603.17866v3` scaled-arcsine invertibility, `2604.01491v2` Table 5 multinomial trench BT weights, `2303.05774v1` `<4`-game combine decay, and `2610.28480v3` SuperMimic SHAC + IZOF; `verify_layer_6` 160-key & swap-antisymmetry gate).
+- **Authentic TypeScript Paper Repairs:** Replaced off-topic/generic implementations while preserving every `inventory.json` exported symbol in:
+  - `packages/data-ingestion/src/2604-01491v1-tracklet-association.ts`
+  - `packages/data-ingestion/src/1602-08754v2-tracking.ts`
+  - `packages/data-ingestion/src/2501-05873v1-market-feed.ts`
+  - `packages/prediction-engine/src/2409-09884v1-dynamic-quantification-of-player-value.ts`
+- **NFKD Pure-ASCII Author Restoration:** Restored all 14 stripped-vowel author names across `bib35_arxiv_compendium_verified_receipt.json` and `bib35_arxiv_and_compendium_2026_12_08.jsonl` via NFKD Latin transliteration (`Velez Jimenez`, `Roman Alberto`, `Jose Manuel`, `Matej Uhrin`, `Gustav Sourek`, `Ondrej Hubacek`, `Filip Zelezny`, `Jil Klunder`, `Jonathan Stalberg`, `Timo Lohr`, `Eyke Hullermeier`, `Luis Meireles`, `Joao Mendes-Moreira`, `Jonathan Pipping-Gamon`).

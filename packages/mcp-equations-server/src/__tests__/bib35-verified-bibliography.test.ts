@@ -16,4 +16,33 @@ describe("BIB35 Verified Bibliography & Compendium Catalog", () => {
     expect(queryBib35Bibliography({ arxivId: "2610.28480" })[0]?.title).toContain("SuperMimic");
     expect(queryBib35Bibliography({ search: "Master Data Compendium" })[0]?.bibtexKey).toBe("galaxy-sports-edge-2026");
   });
+
+  it("maintains pure 7-bit ASCII and wiredModules for all 35 entries including Stream 16C & TS modules", () => {
+    for (const entry of BIB35_ENTRIES) {
+      expect(entry.wiredModules.length).toBeGreaterThan(0);
+      const serialized = JSON.stringify(entry);
+      for (let i = 0; i < serialized.length; i++) {
+        expect(serialized.charCodeAt(i)).toBeLessThanOrEqual(127);
+      }
+    }
+    expect(queryBib35Bibliography({ arxivId: "1602.08754" })[0]?.wiredModules).toContain(
+      "packages/data-ingestion/src/1602-08754v2-tracking.ts",
+    );
+    expect(queryBib35Bibliography({ arxivId: "2409.09884" })[0]?.wiredModules).toContain(
+      "intelligence/nba/rosenof_fantasy_basketball_valuation.py",
+    );
+    expect(queryBib35Bibliography({ arxivId: "2501.05873" })[0]?.wiredModules).toContain(
+      "packages/data-ingestion/src/2501-05873v1-market-feed.ts",
+    );
+    expect(queryBib35Bibliography({ arxivId: "2604.01491" })[0]?.wiredModules).toContain(
+      "packages/data-ingestion/src/2604-01491v1-tracklet-association.ts",
+    );
+    expect(queryBib35Bibliography({ arxivId: "2603.17866" })[0]?.wiredModules).toContain(
+      "scripts/ops/gse_coach_mind_simulator.py",
+    );
+    expect(queryBib35Bibliography({ search: "Master Data Compendium" })[0]?.wiredModules).toContain(
+      "intelligence/coaching/spatial_ghosts_and_step_turn_evaluator.py",
+    );
+  });
 });
+

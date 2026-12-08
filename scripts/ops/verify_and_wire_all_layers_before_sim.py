@@ -120,6 +120,46 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
     if clark_smoke["expected_max"] <= 10.0:
         raise RuntimeError("clark_expected_max_two_correlated_lineups upside invariant failed")
 
+    from intelligence.coaching.spatial_ghosts_and_step_turn_evaluator import (
+        nguyen_yurko_inverse_scaled_arcsine_step,
+        nguyen_yurko_scaled_arcsine_step_transform,
+        pipping_gamon_multinomial_trench_disruption,
+        szekely_combine_decay_rookie_prior,
+    )
+    from intelligence.models.wave_ad_alphaxiv_ghosts_supermimic_combine_and_izof_kernels import (
+        compute_izof_yerkes_dodson_arousal_modifier,
+        compute_supermimic_differentiable_survival_shac,
+    )
+
+    arc_in = 0.65
+    arc_rt = nguyen_yurko_inverse_scaled_arcsine_step(
+        nguyen_yurko_scaled_arcsine_step_transform(arc_in)
+    )
+    if abs(float(arc_rt) - arc_in) > 1e-9:
+        raise RuntimeError(f"2603.17866v3 scaled arcsine invertibility failed: {arc_rt}")
+
+    trench_smoke = pipping_gamon_multinomial_trench_disruption(
+        rusher_strength=0.45,
+        blocker_strengths=[0.1, -0.05],
+        help_indicator=0.0,
+    )
+    if not (0.0 < trench_smoke["early_win_prob"] < 1.0 and trench_smoke["expected_disruption_q"] > 0.0):
+        raise RuntimeError(f"2604.01491v2 multinomial trench BT failed: {trench_smoke}")
+
+    comb_r1 = szekely_combine_decay_rookie_prior(combine_score_z=1.5, nfl_games_played=1)
+    comb_g4 = szekely_combine_decay_rookie_prior(combine_score_z=1.5, nfl_games_played=4)
+    if not comb_r1["combine_prior_active"] or comb_g4["combine_weight"] != 0.0:
+        raise RuntimeError("2303.05774v1 <4-game combine decay invariant failed")
+
+    shac_smoke = compute_supermimic_differentiable_survival_shac(
+        step_rewards=[0.04, 0.06, 0.08],
+        step_term_probs=[0.08, 0.08, 0.08],
+        terminal_critic_val=0.35,
+    )
+    izof_smoke = compute_izof_yerkes_dodson_arousal_modifier(arousal_level=0.55)
+    if not (0.0 < shac_smoke["terminal_survival_prob"] <= 1.0 and izof_smoke["izof_efficiency"] > 0.9):
+        raise RuntimeError("2610.28480v3 SuperMimic SHAC / IZOF check failed")
+
     dfs_corpus = load_dfs_5000_page_corpus_summary()
     enterprise = verify_enterprise_programs_and_services()
     ext_manifest = build_official_external_evaluation_manifest()
@@ -132,6 +172,7 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
         "fair_gamble_beuoy_credal_compendium_verified": True,
         "bib35_verified_count": len(BIB35_ARXIV_IDS) + 1,
         "arxiv_29_credal_kelly_nba_dfs_verified": True,
+        "nfl_tracking_trench_supermimic_combine_verified": True,
         "dfs_literature_optimization_engine": dfs_corpus,
         "dfs_and_fantasy_10_gate_accuracy_engine": {
             "g1_active_alpha_starters_conserved": len(ACTIVE_ALPHA_STARTER_FLOORS),
@@ -184,6 +225,7 @@ def verify_layer_6_corpus_streams_15l_15m_and_data_freshness() -> Dict[str, Any]
         causal_ol_continuity_and_half_splits_engine,
         causal_third_down_cpoe_st_engine,
         causal_sequencing_trench_punting_engine,
+        spatial_ghosts_and_step_turn_evaluator,
         penalty_discipline_and_defender_coverage_16d,
         whitefield_and_nflverse_metrics_engine,
     )
@@ -376,6 +418,15 @@ def verify_layer_6_corpus_streams_15l_15m_and_data_freshness() -> Dict[str, Any]
         "stream_16b_away_null_hold_edge",
         "stream_16b_home_null_hold_edge",
         "stream_16b_net_seq_trench_punt_diff",
+        "stream_16c_away_spatial_step_turn_edge",
+        "stream_16c_home_spatial_step_turn_edge",
+        "stream_16c_away_trench_bt_edge",
+        "stream_16c_home_trench_bt_edge",
+        "stream_16c_away_shac_izof_edge",
+        "stream_16c_home_shac_izof_edge",
+        "stream_16c_away_null_hold_edge",
+        "stream_16c_home_null_hold_edge",
+        "stream_16c_net_spatial_trench_shac_diff",
         "stream_16d_away_yac_resilience_edge",
         "stream_16d_home_yac_resilience_edge",
         "stream_16d_away_def_yac_suppression_edge",
@@ -453,6 +504,10 @@ def verify_layer_6_corpus_streams_15l_15m_and_data_freshness() -> Dict[str, Any]
         ("stream_16b_away_trench_bt_edge", "stream_16b_home_trench_bt_edge"),
         ("stream_16b_away_punt_fp_edge", "stream_16b_home_punt_fp_edge"),
         ("stream_16b_away_null_hold_edge", "stream_16b_home_null_hold_edge"),
+        ("stream_16c_away_spatial_step_turn_edge", "stream_16c_home_spatial_step_turn_edge"),
+        ("stream_16c_away_trench_bt_edge", "stream_16c_home_trench_bt_edge"),
+        ("stream_16c_away_shac_izof_edge", "stream_16c_home_shac_izof_edge"),
+        ("stream_16c_away_null_hold_edge", "stream_16c_home_null_hold_edge"),
         ("stream_16d_away_yac_resilience_edge", "stream_16d_home_yac_resilience_edge"),
         ("stream_16d_away_def_yac_suppression_edge", "stream_16d_home_def_yac_suppression_edge"),
         ("stream_16d_away_def_pbu_edge", "stream_16d_home_def_pbu_edge"),
@@ -499,6 +554,10 @@ def verify_layer_6_corpus_streams_15l_15m_and_data_freshness() -> Dict[str, Any]
         raise RuntimeError("[PRE-SIM GATE FAIL] stream_16b_net_seq_trench_punt_diff antisymmetry violated.")
     if float(cond["stream_16b_away_null_hold_edge"]) != 0.0 or float(cond["stream_16b_home_null_hold_edge"]) != 0.0:
         raise RuntimeError("[PRE-SIM GATE FAIL] Stream 16B null hold must remain strictly 0.0.")
+    if abs(float(cond["stream_16c_net_spatial_trench_shac_diff"]) + float(cond_sw["stream_16c_net_spatial_trench_shac_diff"])) > 1e-6:
+        raise RuntimeError("[PRE-SIM GATE FAIL] stream_16c_net_spatial_trench_shac_diff antisymmetry violated.")
+    if float(cond["stream_16c_away_null_hold_edge"]) != 0.0 or float(cond["stream_16c_home_null_hold_edge"]) != 0.0:
+        raise RuntimeError("[PRE-SIM GATE FAIL] Stream 16C null hold must remain strictly 0.0.")
     if abs(float(cond["stream_16d_net_pen_cov_diff"]) + float(cond_sw["stream_16d_net_pen_cov_diff"])) > 1e-6:
         raise RuntimeError("[PRE-SIM GATE FAIL] stream_16d_net_pen_cov_diff antisymmetry violated.")
     if float(cond["stream_16d_away_null_hold_edge"]) != 0.0 or float(cond["stream_16d_home_null_hold_edge"]) != 0.0:
@@ -576,6 +635,10 @@ def verify_layer_6_corpus_streams_15l_15m_and_data_freshness() -> Dict[str, Any]
         "sequencing_trench_punting_16b_live": hasattr(
             causal_sequencing_trench_punting_engine,
             "evaluate_causal_16b_seq_trench_punt_matchup",
+        ),
+        "spatial_ghosts_step_turn_16c_live": hasattr(
+            spatial_ghosts_and_step_turn_evaluator,
+            "evaluate_causal_16c_spatial_ghosts_step_turn_matchup",
         ),
         "penalty_coverage_16d_live": hasattr(
             penalty_discipline_and_defender_coverage_16d,
