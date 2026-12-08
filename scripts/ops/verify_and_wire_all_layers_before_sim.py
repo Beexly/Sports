@@ -48,6 +48,10 @@ def verify_layer_3_external_charting() -> Dict[str, Any]:
 
 
 def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
+    from intelligence.calibration.arxiv_29_credal_kelly_and_regret import (
+        beuoy_iterative_kelly_credibility_path,
+        lohr_relative_likelihood_credal_set,
+    )
     from intelligence.calibration.fair_gamble_kelly_credal_evaluator import (
         BIB35_ARXIV_IDS,
         compute_trace_conjugate_shrinkage,
@@ -66,7 +70,13 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
         SUB_FLOOR_ROLE_TRAP_DENYLIST,
         VERIFIED_VACATED_ROLE_CATALYSTS,
     )
-    from intelligence.dfs.dfs_literature_optimization_engine import load_dfs_5000_page_corpus_summary
+    from intelligence.dfs.dfs_literature_optimization_engine import (
+        clark_expected_max_two_correlated_lineups,
+        load_dfs_5000_page_corpus_summary,
+    )
+    from intelligence.nba.rosenof_fantasy_basketball_valuation import (
+        compute_rosenof_counting_g_scores,
+    )
     from intelligence.providers.enterprise_ecosystem_and_cloud_router import verify_enterprise_programs_and_services
     from intelligence.routing.stealth_skeleton_external_eval_and_distillation import (
         build_official_external_evaluation_manifest,
@@ -96,6 +106,20 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
     if cred_w10["compendium_context"]["causal_eligible"] or not cred_w11["compendium_context"]["causal_eligible"]:
         raise RuntimeError("Master Data Compendium Week >= 11 temporal causality gate failed")
 
+    # Deterministic 0-sim smoke checks for 29-paper arXiv batch (credal/Kelly, NBA G-scores, DFS Clark max)
+    kelly_smoke = beuoy_iterative_kelly_credibility_path([[0.80, 0.50], [0.50, 0.50]])
+    if abs(sum(kelly_smoke["final_credibilities"]) - 1.0) >= 1e-9:
+        raise RuntimeError("beuoy_iterative_kelly_credibility_path conservation invariant failed")
+    cred_smoke = lohr_relative_likelihood_credal_set([-10.0, -10.5, -20.0], [0.52, 0.60, 0.80], alpha=0.15)
+    if cred_smoke["active_count"] != 2:
+        raise RuntimeError("lohr_relative_likelihood_credal_set alpha-cut invariant failed")
+    g_smoke = compute_rosenof_counting_g_scores([[[20.0], [20.0]], [[10.0], [10.0]]])
+    if len(g_smoke["total_g_score"]) != 2:
+        raise RuntimeError("compute_rosenof_counting_g_scores shape invariant failed")
+    clark_smoke = clark_expected_max_two_correlated_lineups([10.0, 10.0], [[4.0, 0.0], [0.0, 4.0]], [1.0, 0.0], [0.0, 1.0])
+    if clark_smoke["expected_max"] <= 10.0:
+        raise RuntimeError("clark_expected_max_two_correlated_lineups upside invariant failed")
+
     dfs_corpus = load_dfs_5000_page_corpus_summary()
     enterprise = verify_enterprise_programs_and_services()
     ext_manifest = build_official_external_evaluation_manifest()
@@ -107,6 +131,7 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
         "pit_decision_ledger_and_devig_brier_verified": True,
         "fair_gamble_beuoy_credal_compendium_verified": True,
         "bib35_verified_count": len(BIB35_ARXIV_IDS) + 1,
+        "arxiv_29_credal_kelly_nba_dfs_verified": True,
         "dfs_literature_optimization_engine": dfs_corpus,
         "dfs_and_fantasy_10_gate_accuracy_engine": {
             "g1_active_alpha_starters_conserved": len(ACTIVE_ALPHA_STARTER_FLOORS),

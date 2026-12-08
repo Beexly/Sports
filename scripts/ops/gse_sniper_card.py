@@ -84,6 +84,7 @@ class SniperCandidate:
     pit_ledger_adapted: bool = True
     model_family_probs: Optional[Tuple[float, ...]] = None
     fair_gamble_cert_passed: bool = True
+    credal_relative_likelihood_low: Optional[float] = None
 
 
 def evaluate_sniper_candidate(
@@ -159,6 +160,13 @@ def evaluate_sniper_candidate(
     conservative_edge_vs_vig = effective_p_low_90 - breakeven
     if conservative_edge_vs_vig < min_low_ci_edge:
         reasons.append(f"FAIL_DROPCONNECT_CI_GATE:{effective_p_low_90:.4f}<{breakeven + min_low_ci_edge:.4f}")
+
+    if cand.credal_relative_likelihood_low is not None:
+        credal_eff_low = max(0.0, float(cand.credal_relative_likelihood_low) - ci_penalty)
+        if credal_eff_low - breakeven < min_low_ci_edge:
+            reasons.append(
+                f"FAIL_LOHR_CREDAL_RL_GATE:{credal_eff_low:.4f}<{breakeven + min_low_ci_edge:.4f}"
+            )
 
     return {
         "approved": len(reasons) == 0,

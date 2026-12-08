@@ -1,0 +1,591 @@
+{
+  "schema": "gse.arxiv_program_ingestion_receipt.v2",
+  "ingested_at_utc": "2026-12-08T08:45:00Z",
+  "skill": "literature-search-arxiv",
+  "doctrine": "INGEST-AND-LEARN",
+  "COMMERCIAL_USE_BLOCKED": true,
+  "LEARN_AND_REASON_ONLY": true,
+  "status": "SYNTHESIZED_AND_WIRED_IN_SANDBOX",
+  "requested_count": 29,
+  "retrieved_count": 29,
+  "fulltext_pdf_verified_count": 6,
+  "wired_count": 13,
+  "queued_untested_count": 16,
+  "compiled_modules": [
+    "intelligence/calibration/arxiv_29_credal_kelly_and_regret.py",
+    "intelligence/nba/rosenof_fantasy_basketball_valuation.py"
+  ],
+  "wired_modules": [
+    "intelligence/nba/nba_trap_and_gravity_firewalls.py",
+    "intelligence/dfs/dfs_literature_optimization_engine.py",
+    "scripts/ops/gse_sniper_card.py",
+    "scripts/ops/verify_and_wire_all_layers_before_sim.py"
+  ],
+  "tests": [
+    "tests/unit/test_arxiv_29_credal_kelly_nba_and_dfs.py"
+  ],
+  "trainer_feed": "brain/feeds/2026-12-08/arxiv_29_batch_calibration_credal_nba_dfs_2026_12_08.jsonl",
+  "sources": [
+    {
+      "arxiv_id": "2107.08827",
+      "arxiv_id_versioned": "2107.08827",
+      "url": "https://arxiv.org/abs/2107.08827",
+      "title": "Optimal sports betting strategies in practice: an experimental review",
+      "authors": [
+        "Matej Uhrin",
+        "Gustav Sourek",
+        "Ondrej Hubacek",
+        "Filip Zelezny"
+      ],
+      "primary_category": "q-fin.PM",
+      "published": "2021-07-15T15:09:47Z",
+      "cluster": "Calibration_Credal_Kelly_Regret",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/calibration/arxiv_29_credal_kelly_and_regret.py",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2307.02188",
+      "arxiv_id_versioned": "2307.02188",
+      "url": "https://arxiv.org/abs/2307.02188",
+      "title": "Improving Algorithms for Fantasy Basketball",
+      "authors": [
+        "Zach Rosenof"
+      ],
+      "primary_category": "stat.ME",
+      "published": "2023-07-05T10:27:46Z",
+      "cluster": "NBA_Scorekeeper_And_Fantasy",
+      "fulltext_pdf_extracted": true,
+      "fulltext_pages": 17,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/nba/rosenof_fantasy_basketball_valuation.py",
+      "access_mode": "arxiv_atom_api_and_pdf_pymupdf"
+    },
+    {
+      "arxiv_id": "2501.05873",
+      "arxiv_id_versioned": "2501.05873",
+      "url": "https://arxiv.org/abs/2501.05873",
+      "title": "Forecasting Soccer Matches through Distributions",
+      "authors": [
+        "Tiago Mendes-Neves",
+        "Yassine Baghoussi",
+        "Luis Meireles",
+        "Carlos Soares",
+        "Joao Mendes-Moreira"
+      ],
+      "primary_category": "stat.AP",
+      "published": "2025-01-10T11:15:26Z",
+      "cluster": "InPlay_And_Match_Forecasting",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2307.13807",
+      "arxiv_id_versioned": "2307.13807",
+      "url": "https://arxiv.org/abs/2307.13807",
+      "title": "Sports Betting: an application of neural networks and modern portfolio theory to the English Premier League",
+      "authors": [
+        "Velez Jimenez",
+        "Roman Alberto",
+        "Lecuanda Ontiveros",
+        "Jose Manuel",
+        "Edgar Possani"
+      ],
+      "primary_category": "q-fin.PM",
+      "published": "2023-07-11T15:53:11Z",
+      "cluster": "Calibration_Credal_Kelly_Regret",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/calibration/arxiv_29_credal_kelly_and_regret.py",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2508.14065",
+      "arxiv_id_versioned": "2508.14065",
+      "url": "https://arxiv.org/abs/2508.14065",
+      "title": "Personalized Contest Recommendation in Fantasy Sports",
+      "authors": [
+        "Madiraju Srilakshmi",
+        "Kartavya Kothari",
+        "Kamlesh Marathe",
+        "Vedavyas Chigurupati",
+        "Hitesh Kapoor"
+      ],
+      "primary_category": "cs.IR",
+      "published": "2025-08-11T07:22:33Z",
+      "cluster": "Season_Fantasy_NLP_Trades_Skill_Recs",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2111.02874",
+      "arxiv_id_versioned": "2111.02874",
+      "url": "https://arxiv.org/abs/2111.02874",
+      "title": "Deep Artificial Intelligence for Fantasy Football Language Understanding",
+      "authors": [
+        "Aaron Baughman",
+        "Micah Forester",
+        "Jeff Powell",
+        "Eduardo Morales",
+        "Shaun McPartlin",
+        "Daniel Bohm"
+      ],
+      "primary_category": "cs.AI",
+      "published": "2021-11-04T14:02:11Z",
+      "cluster": "Season_Fantasy_NLP_Trades_Skill_Recs",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "1602.08754",
+      "arxiv_id_versioned": "1602.08754",
+      "url": "https://arxiv.org/abs/1602.08754",
+      "title": "Adjusting for Scorekeeper Bias in NBA Box Scores",
+      "authors": [
+        "Matthew van Bommel",
+        "Luke Bornn"
+      ],
+      "primary_category": "stat.AP",
+      "published": "2016-02-28T18:44:08Z",
+      "cluster": "NBA_Scorekeeper_And_Fantasy",
+      "fulltext_pdf_extracted": true,
+      "fulltext_pages": 19,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/nba/nba_trap_and_gravity_firewalls.py",
+      "access_mode": "arxiv_atom_api_and_pdf_pymupdf"
+    },
+    {
+      "arxiv_id": "2511.17535",
+      "arxiv_id_versioned": "2511.17535",
+      "url": "https://arxiv.org/abs/2511.17535",
+      "title": "A Genetic Algorithm for Optimizing Fantasy Football Trades with Playoff Biasing",
+      "authors": [
+        "Evan Parshall",
+        "Junaid Ali",
+        "Michael Zimmerman"
+      ],
+      "primary_category": "cs.NE",
+      "published": "2025-11-05T03:00:39Z",
+      "cluster": "Season_Fantasy_NLP_Trades_Skill_Recs",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2401.14483",
+      "arxiv_id_versioned": "2401.14483",
+      "url": "https://arxiv.org/abs/2401.14483",
+      "title": "Evaluation Metrics as Averaged Outcomes of Fair Gambles",
+      "authors": [
+        "Rabanus Derr",
+        "Robert C. Williamson"
+      ],
+      "primary_category": "cs.LG",
+      "published": "2024-01-25T19:36:11Z",
+      "cluster": "Calibration_Credal_Kelly_Regret",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/calibration/arxiv_29_credal_kelly_and_regret.py",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2309.15253",
+      "arxiv_id_versioned": "2309.15253",
+      "url": "https://arxiv.org/abs/2309.15253",
+      "title": "Method and Validation for Optimal Lineup Creation for Daily Fantasy Football Using Machine Learning and Linear Programming",
+      "authors": [
+        "Joseph M. Mahoney",
+        "Tomasz B. Paniak"
+      ],
+      "primary_category": "cs.LG",
+      "published": "2023-09-26T20:26:32Z",
+      "cluster": "DFS_Portfolio_And_Payouts",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "intelligence/dfs/dfs_literature_optimization_engine.py",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2501.00933",
+      "arxiv_id_versioned": "2501.00933",
+      "url": "https://arxiv.org/abs/2501.00933",
+      "title": "Optimizing for Rotisserie Fantasy Basketball",
+      "authors": [
+        "Zach Rosenof"
+      ],
+      "primary_category": "stat.ME",
+      "published": "2025-01-01T19:20:21Z",
+      "cluster": "NBA_Scorekeeper_And_Fantasy",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/nba/rosenof_fantasy_basketball_valuation.py",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2411.11012",
+      "arxiv_id_versioned": "2411.11012",
+      "url": "https://arxiv.org/abs/2411.11012",
+      "title": "Optimizing Daily Fantasy Baseball Lineups: A Linear Programming Approach for Enhanced Accuracy",
+      "authors": [
+        "Max Grody",
+        "Sandeep Bansal",
+        "Huthaifa I. Ashqar"
+      ],
+      "primary_category": "math.NA",
+      "published": "2024-11-17T09:31:28Z",
+      "cluster": "DFS_Portfolio_And_Payouts",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "intelligence/dfs/dfs_literature_optimization_engine.py",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2408.08331",
+      "arxiv_id_versioned": "2408.08331",
+      "url": "https://arxiv.org/abs/2408.08331",
+      "title": "Match predictions in soccer: Machine learning vs. Poisson approaches",
+      "authors": [
+        "Mirko Fischer",
+        "Andreas Heuer"
+      ],
+      "primary_category": "stat.AP",
+      "published": "2024-08-14T08:24:54Z",
+      "cluster": "InPlay_And_Match_Forecasting",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "1604.01455",
+      "arxiv_id_versioned": "1604.01455",
+      "url": "https://arxiv.org/abs/1604.01455",
+      "title": "Picking Winners in Daily Fantasy Sports Using Integer Programming",
+      "authors": [
+        "David Scott Hunter",
+        "Juan Pablo Vielma",
+        "Tauhid Zaman"
+      ],
+      "primary_category": "stat.OT",
+      "published": "2016-04-06T00:31:26Z",
+      "cluster": "DFS_Portfolio_And_Payouts",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/dfs/dfs_literature_optimization_engine.py",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2609.07617",
+      "arxiv_id_versioned": "2609.07617",
+      "url": "https://arxiv.org/abs/2609.07617",
+      "title": "Forecasting the Winner of a Live Tennis Match",
+      "authors": [
+        "Charles Xie",
+        "Aneesh Muppidi"
+      ],
+      "primary_category": "cs.LG",
+      "published": "2026-09-07T15:21:58Z",
+      "cluster": "InPlay_And_Match_Forecasting",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2111.02859",
+      "arxiv_id_versioned": "2111.02859",
+      "url": "https://arxiv.org/abs/2111.02859",
+      "title": "Large Scale Diverse Combinatorial Optimization: ESPN Fantasy Football Player Trades",
+      "authors": [
+        "Aaron Baughman",
+        "Daniel Bohm",
+        "Micah Forster",
+        "Eduardo Morales",
+        "Jeff Powell",
+        "Shaun McPartlin",
+        "Raja Hebbar",
+        "Kavitha Yogaraj",
+        "Yoshika Chhabra",
+        "Sudeep Ghosh",
+        "Rukhsan Ul Haq",
+        "Arjun Kashyap"
+      ],
+      "primary_category": "cs.AI",
+      "published": "2021-11-04T13:39:40Z",
+      "cluster": "Season_Fantasy_NLP_Trades_Skill_Recs",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2009.01206",
+      "arxiv_id_versioned": "2009.01206",
+      "url": "https://arxiv.org/abs/2009.01206",
+      "title": "Identification of skill in an online game: The case of Fantasy Premier League",
+      "authors": [
+        "Joseph D. O'Brien",
+        "James P. Gleeson",
+        "David J. P. O'Sullivan"
+      ],
+      "primary_category": "physics.soc-ph",
+      "published": "2020-09-02T17:29:59Z",
+      "cluster": "Season_Fantasy_NLP_Trades_Skill_Recs",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "1601.04203",
+      "arxiv_id_versioned": "1601.04203",
+      "url": "https://arxiv.org/abs/1601.04203",
+      "title": "Determining Tournament Payout Structures for Daily Fantasy Sports",
+      "authors": [
+        "Christopher Musco",
+        "Maxim Sviridenko",
+        "Justin Thaler"
+      ],
+      "primary_category": "cs.DS",
+      "published": "2016-01-16T19:56:53Z",
+      "cluster": "DFS_Portfolio_And_Payouts",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "intelligence/dfs/dfs_literature_optimization_engine.py",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2412.19215",
+      "arxiv_id_versioned": "2412.19215",
+      "url": "https://arxiv.org/abs/2412.19215",
+      "title": "Optimizing Fantasy Sports Team Selection with Deep Reinforcement Learning",
+      "authors": [
+        "Shamik Bhattacharjee",
+        "Kamlesh Marathe",
+        "Hitesh Kapoor",
+        "Nilesh Patil"
+      ],
+      "primary_category": "cs.AI",
+      "published": "2024-12-26T13:36:18Z",
+      "cluster": "DFS_Portfolio_And_Payouts",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "intelligence/dfs/dfs_literature_optimization_engine.py",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2409.09884",
+      "arxiv_id_versioned": "2409.09884",
+      "url": "https://arxiv.org/abs/2409.09884",
+      "title": "Dynamic quantification of player value for fantasy basketball",
+      "authors": [
+        "Zach Rosenof"
+      ],
+      "primary_category": "stat.ME",
+      "published": "2024-09-15T22:40:25Z",
+      "cluster": "NBA_Scorekeeper_And_Fantasy",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/nba/rosenof_fantasy_basketball_valuation.py",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2211.02417",
+      "arxiv_id_versioned": "2211.02417",
+      "url": "https://arxiv.org/abs/2211.02417",
+      "title": "Diversity is Key: Fantasy football dream teams under budget constraints",
+      "authors": [
+        "Josef Gullholm",
+        "Jil Klunder",
+        "Julie Rowlett",
+        "Jonathan Stalberg"
+      ],
+      "primary_category": "physics.soc-ph",
+      "published": "2022-11-04T12:43:14Z",
+      "cluster": "DFS_Portfolio_And_Payouts",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/dfs/dfs_literature_optimization_engine.py",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2602.09982",
+      "arxiv_id_versioned": "2602.09982",
+      "url": "https://arxiv.org/abs/2602.09982",
+      "title": "Kelly Betting as Bayesian Model Evaluation: A Framework for Time-Updating Probabilistic Forecasts",
+      "authors": [
+        "Michael Beuoy"
+      ],
+      "primary_category": "stat.ME",
+      "published": "2026-02-10T17:08:35Z",
+      "cluster": "Calibration_Credal_Kelly_Regret",
+      "fulltext_pdf_extracted": true,
+      "fulltext_pages": 31,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/calibration/arxiv_29_credal_kelly_and_regret.py",
+      "access_mode": "arxiv_atom_api_and_pdf_pymupdf"
+    },
+    {
+      "arxiv_id": "2604.13796",
+      "arxiv_id_versioned": "2604.13796",
+      "url": "https://arxiv.org/abs/2604.13796",
+      "title": "Driving Engagement in Daily Fantasy Sports with a Scalable and Urgency-Aware Ranking Engine",
+      "authors": [
+        "Unmesh Padalkar"
+      ],
+      "primary_category": "cs.IR",
+      "published": "2026-04-15T12:34:20Z",
+      "cluster": "Season_Fantasy_NLP_Trades_Skill_Recs",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2112.07002",
+      "arxiv_id_versioned": "2112.07002",
+      "url": "https://arxiv.org/abs/2112.07002",
+      "title": "Optimizing the expected maximum of two linear functions defined on a multivariate Gaussian distribution",
+      "authors": [
+        "David Bergman",
+        "Carlos Cardonha",
+        "Jason Imbrogno",
+        "Leonardo Lozano"
+      ],
+      "primary_category": "math.OC",
+      "published": "2021-12-13T20:39:32Z",
+      "cluster": "DFS_Portfolio_And_Payouts",
+      "fulltext_pdf_extracted": true,
+      "fulltext_pages": 29,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/dfs/dfs_literature_optimization_engine.py",
+      "access_mode": "arxiv_atom_api_and_pdf_pymupdf"
+    },
+    {
+      "arxiv_id": "2503.16395",
+      "arxiv_id_versioned": "2503.16395",
+      "url": "https://arxiv.org/abs/2503.16395",
+      "title": "Truthful Elicitation of Imprecise Forecasts",
+      "authors": [
+        "Anurag Singh",
+        "Siu Lun Chau",
+        "Krikamol Muandet"
+      ],
+      "primary_category": "cs.LG",
+      "published": "2025-03-20T17:53:35Z",
+      "cluster": "Calibration_Credal_Kelly_Regret",
+      "fulltext_pdf_extracted": true,
+      "fulltext_pages": 33,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/calibration/arxiv_29_credal_kelly_and_regret.py",
+      "access_mode": "arxiv_atom_api_and_pdf_pymupdf"
+    },
+    {
+      "arxiv_id": "2503.21790",
+      "arxiv_id_versioned": "2503.21790",
+      "url": "https://arxiv.org/abs/2503.21790",
+      "title": "March Madness Tournament Predictions Model: A Mathematical Modeling Approach",
+      "authors": [
+        "Christian McIver",
+        "Karla Avalos",
+        "Nikhil Nayak"
+      ],
+      "primary_category": "stat.AP",
+      "published": "2025-03-17T02:04:31Z",
+      "cluster": "InPlay_And_Match_Forecasting",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2505.22332",
+      "arxiv_id_versioned": "2505.22332",
+      "url": "https://arxiv.org/abs/2505.22332",
+      "title": "Credal Prediction based on Relative Likelihood",
+      "authors": [
+        "Timo Lohr",
+        "Paul Hofman",
+        "Felix Mohr",
+        "Eyke Hullermeier"
+      ],
+      "primary_category": "stat.ML",
+      "published": "2025-05-28T13:20:20Z",
+      "cluster": "Calibration_Credal_Kelly_Regret",
+      "fulltext_pdf_extracted": true,
+      "fulltext_pages": 30,
+      "ingestion_status": "WIRED_IN_SANDBOX",
+      "module": "intelligence/calibration/arxiv_29_credal_kelly_and_regret.py",
+      "access_mode": "arxiv_atom_api_and_pdf_pymupdf"
+    },
+    {
+      "arxiv_id": "2606.24171",
+      "arxiv_id_versioned": "2606.24171",
+      "url": "https://arxiv.org/abs/2606.24171",
+      "title": "Predicting the 2026 FIFA World Cup with Sufficient Dimension Reduction of Elo Rating Histories",
+      "authors": [
+        "Mina Rezaei",
+        "S. Yaser Samadi"
+      ],
+      "primary_category": "stat.AP",
+      "published": "2026-06-23T05:52:06Z",
+      "cluster": "InPlay_And_Match_Forecasting",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    },
+    {
+      "arxiv_id": "2607.18084",
+      "arxiv_id_versioned": "2607.18084",
+      "url": "https://arxiv.org/abs/2607.18084",
+      "title": "WorldCupArena: Fine-Grained Evaluation of Language Models and Deep-Research Agents on Football Forecasting",
+      "authors": [
+        "Zhaokai Wang",
+        "Tianlin Gui",
+        "Jiayuan Rao",
+        "Shangzhe Di",
+        "Yihong Tang",
+        "Dingli Liang"
+      ],
+      "primary_category": "cs.AI",
+      "published": "2026-07-20T15:52:48Z",
+      "cluster": "InPlay_And_Match_Forecasting",
+      "fulltext_pdf_extracted": false,
+      "fulltext_pages": 0,
+      "ingestion_status": "UNTESTED - QUEUED FOR EVALUATION",
+      "module": "docs/arxiv-program/research/2026-12-08/ARXIV-29-PAPER-CALIBRATION-CREDAL-NBA-AND-DFS-SYNTHESIS.md",
+      "access_mode": "arxiv_atom_api_metadata_abstract"
+    }
+  ]
+}

@@ -172,6 +172,43 @@ def audit_nba_prop_candidate_traps(
         traps.append("TRAP_NBA_UNSHRUNK_RAW_CONFIDENCE")
         badges.append("Over-Confident Projection Cap")
 
+    # Rule 6: van Bommel & Bornn (arXiv:1602.08754v2) Causal Arena Scorekeeper Firewall (AST / BLK)
+    sk_mult: float | None = None
+    if market in ("assists", "ast", "player_assists", "blocks", "blk", "player_blocks"):
+        explicit_mult = candidate.get("scorekeeper_multiplier")
+        if explicit_mult is not None and math.isfinite(float(explicit_mult)):
+            sk_mult = float(explicit_mult)
+        elif isinstance(candidate.get("scorekeeper_artifacts"), dict) and candidate.get("home_team"):
+            from intelligence.nba.referees.nba_referee_and_scorekeeper_eb import (
+                get_effective_scorekeeper_multiplier,
+            )
+
+            stat_code = "AST" if market in ("assists", "ast", "player_assists") else "BLK"
+            home_team = str(candidate["home_team"]).strip().upper()
+            if candidate.get("is_home") is not None:
+                is_home_flag = bool(candidate.get("is_home"))
+            elif candidate.get("team"):
+                is_home_flag = str(candidate["team"]).strip().upper() == home_team
+            else:
+                is_home_flag = True
+            sk_val = get_effective_scorekeeper_multiplier(
+                candidate["scorekeeper_artifacts"],
+                arena=home_team,
+                is_home=is_home_flag,
+                stat=stat_code,
+                position=candidate.get("position"),
+            )
+            if math.isfinite(float(sk_val)):
+                sk_mult = float(sk_val)
+
+        if sk_mult is not None:
+            if lean == "OVER" and sk_mult <= 0.96:
+                traps.append("TRAP_NBA_STINGY_SCOREKEEPER_OVER")
+                badges.append("Stingy Home Scorekeeper Headwind")
+            elif lean == "UNDER" and sk_mult >= 1.04:
+                traps.append("TRAP_NBA_GENEROUS_SCOREKEEPER_UNDER")
+                badges.append("Generous Home Scorekeeper Tailwind")
+
     return {
         "passed": len(traps) == 0,
         "traps": traps,
@@ -181,6 +218,7 @@ def audit_nba_prop_candidate_traps(
         "resolved_usage_pct": None if usg_pct is None else round(usg_pct, 2),
         "adverse_steam_pts": round(adverse_steam, 2),
         "l4_over_hits": int(l4_hits),
+        "resolved_scorekeeper_multiplier": None if sk_mult is None else round(sk_mult, 4),
     }
 
 
