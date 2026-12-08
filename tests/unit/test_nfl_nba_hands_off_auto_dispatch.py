@@ -316,7 +316,69 @@ def test_gcp_manifest_and_github_workflow_mirror_t85m_and_auto_dispatch() -> Non
     wf_text = workflow_path.read_text(encoding="utf-8")
     wf_crons = set(re.findall(r'-\s+cron:\s+"([^"]+)"', wf_text))
     assert manifest_crons == wf_crons
+    assert {"0 18 * * 2,3,4,5,6", "0 2 * * *"}.issubset(manifest_crons)
     assert "- auto-dispatch" in wf_text
     assert "github.event.inputs.mode == 'auto-dispatch'" in wf_text
     for cron_expr in T85M_CRONS:
         assert f"github.event.schedule == '{cron_expr}'" in wf_text
+
+
+def test_new_midday_rollover_and_late_westcoast_dispatch_windows() -> None:
+    # Tue-Sat 18:00..18:54 UTC dispatches both NFL rollover & NBA pretip sync; Sun/Mon skip
+    assert select_auto_dispatch_modes(parse_utc_timestamp("2026-12-08T18:00:00Z")) == [
+        "nfl-pregame-sync",
+        "nba-pretip-sync",
+    ]
+    assert select_auto_dispatch_modes(parse_utc_timestamp("2026-12-12T18:50:00Z")) == [
+        "nfl-pregame-sync",
+        "nba-pretip-sync",
+    ]
+    assert select_auto_dispatch_modes(parse_utc_timestamp("2026-12-13T18:00:00Z")) == []
+
+    # 02:00..02:54 UTC dispatches late West Coast NBA daily plus NFL on Mon/Thu/Sat/Sun CT evenings
+    assert select_auto_dispatch_modes(parse_utc_timestamp("2026-12-08T02:00:00Z")) == [
+        "nba-pretip-sync",
+        "nfl-pregame-sync",
+    ]  # Mon 20:00 CT
+    assert select_auto_dispatch_modes(parse_utc_timestamp("2026-12-08T02:50:00Z")) == [
+        "nba-pretip-sync",
+        "nfl-pregame-sync",
+    ]  # Mon 20:50 CT (handles GHA queue jitter while keeping 03:00Z idle)
+    assert select_auto_dispatch_modes(parse_utc_timestamp("2026-12-09T02:00:00Z")) == [
+        "nba-pretip-sync",
+    ]  # Tue 20:00 CT
+
+
+def test_nba_pretip_run_downstream_uses_publish_slate_packet(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from unittest.mock import MagicMock
+    import scripts.ops.publish_founder_command_brief_to_neon as brief_mod
+    import scripts.ops.publish_nba_slate_to_neon as nba_mod
+    from scripts.ops import run_nfl_nba_hands_off_automation as mod
+
+    called_steps: list[str] = []
+    mock_pub = MagicMock(return_value={"ok": True, "id": "nba_test_pkt"})
+    mock_brief = MagicMock(return_value={"ok": True, "id": "founder_daily_command_brief_v1_latest"})
+
+    def _fake_step(rel_script: str, args: tuple[str, ...] = ()) -> dict:
+        called_steps.append(rel_script)
+        return {"script": rel_script, "returncode": 0, "ok": True}
+
+    monkeypatch.setattr(mod, "_run_bounded_py_step", _fake_step)
+    monkeypatch.setattr(nba_mod, "publish_slate_packet", mock_pub)
+    monkeypatch.setattr(brief_mod, "publish_founder_command_brief_to_neon", mock_brief)
+
+    res = mod._run_nba_pretip_sync(
+        now_dt=parse_utc_timestamp("2026-12-08T22:30:00Z"),
+        output_dir=tmp_path,
+        dry_run=False,
+        fetch_json=lambda _u: {"events": [], "injuries": []},
+        run_downstream=True,
+    )
+    assert called_steps == [
+        "scripts/ops/nba_connected_game_workflow.py",
+        "intelligence/nba/dfs/nba_dk_classic_and_showdown_optimizer.py",
+    ]
+    assert mock_pub.call_count == 1
+    assert mock_brief.call_count == 1
+    assert res["neon_nba_publish"]["ok"] is True
+    assert res["founder_brief_publish"]["ok"] is True

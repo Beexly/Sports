@@ -41,7 +41,37 @@ from scripts.ops.runtime_kill_switch import RuntimeGovernanceGuard  # noqa: E402
 
 EV_OUT_PATH = REPO_ROOT / "data" / "ev" / "live_ev_board.json"
 EV_CURSOR_PATH = REPO_ROOT / "data" / "ev" / ".ev_change_hash_cursors.sqlite"
-STAGE0_W12_PATH = REPO_ROOT / "data" / "nflverse" / "stage0_truth_s2026_w12.json"
+
+
+def resolve_latest_nfl_stage0_path(repo_root: Path = REPO_ROOT) -> Path:
+    nfl_dir = repo_root / "data" / "nflverse"
+    published_active = repo_root / "data" / "published" / "stage0_truth_active.json"
+
+    def _week_num(p: Path) -> int:
+        m = re.search(r"_w(\d+)\.json$", p.name)
+        return int(m.group(1)) if m else -1
+
+    week_files = (
+        sorted(nfl_dir.glob("stage0_truth_s2026_w*.json"), key=_week_num, reverse=True)
+        if nfl_dir.is_dir()
+        else []
+    )
+    if published_active.is_file():
+        try:
+            active_doc = json.loads(published_active.read_text(encoding="utf-8"))
+            active_week = int(active_doc.get("week") or 0)
+        except (OSError, ValueError, TypeError):
+            active_week = 0
+        top_file_week = _week_num(week_files[0]) if week_files else -1
+        if active_week >= top_file_week:
+            return published_active
+    if week_files:
+        return week_files[0]
+    return nfl_dir / "stage0_truth_s2026_w12.json"
+
+
+STAGE0_NFL_PATH = resolve_latest_nfl_stage0_path(REPO_ROOT)
+STAGE0_W12_PATH = STAGE0_NFL_PATH
 STAGE0_NBA_PATH = REPO_ROOT / "data" / "nba" / "stage0_truth_latest.json"
 NBA_26_PACKET_PATH = REPO_ROOT / "data" / "nba" / "nba_26_layer_sample_packet.json"
 PINNACLE_SNAPSHOT_GLOB = "pinnacle_360_*.json"
@@ -206,17 +236,22 @@ def normalize_stat(raw_stat: str, sport: str = "") -> str:
 
 def load_stage0_excluded_players(repo_root: Path = REPO_ROOT) -> Set[str]:
     out: Set[str] = set(HARD_EXCLUDED_PLAYERS)
-    candidates: List[Path] = [repo_root / "data" / "published" / "stage0_truth_active.json"]
     nfl_dir = repo_root / "data" / "nflverse"
-    if nfl_dir.is_dir():
-        def _week_num(p: Path) -> int:
-            m = re.search(r"_w(\d+)\.json$", p.name)
-            return int(m.group(1)) if m else -1
 
+    def _week_num(p: Path) -> int:
+        m = re.search(r"w(?:eek)?_?(\d+)", p.name, re.I)
+        return int(m.group(1)) if m else -1
+
+    resolved_latest = resolve_latest_nfl_stage0_path(repo_root)
+    candidates: List[Path] = [resolved_latest]
+    published_active = repo_root / "data" / "published" / "stage0_truth_active.json"
+    if published_active not in candidates:
+        candidates.append(published_active)
+    if nfl_dir.is_dir():
         week_files = sorted(nfl_dir.glob("stage0_truth_s2026_w*.json"), key=_week_num, reverse=True)
-        candidates.extend(week_files)
-    else:
-        candidates.append(nfl_dir / "stage0_truth_s2026_w12.json")
+        for wf in week_files:
+            if wf not in candidates:
+                candidates.append(wf)
 
     for stage0_path in candidates:
         if not stage0_path.is_file():
@@ -236,6 +271,41 @@ def load_stage0_excluded_players(repo_root: Path = REPO_ROOT) -> Set[str]:
             break
         except (OSError, ValueError) as exc:
             logging.getLogger(__name__).warning("stage0 excluded players load failed (%s): %s", stage0_path, exc)
+
+    live_dir = repo_root / "data" / "live"
+    if live_dir.is_dir():
+        espn_caches = sorted(
+            live_dir.glob("week*_espn_stage0_live_cache.json"),
+            key=_week_num,
+            reverse=True,
+        )
+        blocked_statuses = {"out", "injured reserve", "ir", "inactive", "suspended"}
+        for cache_path in espn_caches:
+            if not cache_path.is_file():
+                continue
+            try:
+                cache_doc = json.loads(cache_path.read_text(encoding="utf-8"))
+                teams = cache_doc.get("teams") or {}
+                if isinstance(teams, dict):
+                    for team_data in teams.values():
+                        if not isinstance(team_data, dict):
+                            continue
+                        roster = team_data.get("roster") or {}
+                        if not isinstance(roster, dict):
+                            continue
+                        for pkey, entry in roster.items():
+                            if not isinstance(entry, dict):
+                                continue
+                            st = str(entry.get("status") or "").strip().lower()
+                            inj = str(entry.get("inj_status") or "").strip().lower()
+                            if st in blocked_statuses or inj in blocked_statuses:
+                                raw_name = entry.get("name") or pkey
+                                nk = normalize_name(str(raw_name))
+                                if nk:
+                                    out.add(nk)
+                break
+            except (OSError, ValueError) as exc:
+                logging.getLogger(__name__).warning("live espn cache load failed (%s): %s", cache_path, exc)
     return out
 
 

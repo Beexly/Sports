@@ -1,3 +1,8 @@
+import { db, isStubMode } from "@sports/db";
+import {
+  isNeonSleepWindow as isSharedNeonSleepWindow,
+  shouldEnforceNeonSleepWindow,
+} from "@/lib/cron/neon-sleep-window";
 import { NFL_2026_SCHEDULE_WINDOWS, resolveActiveNflSlate } from "../packages/current-slate-meta";
 
 export interface StandingsTeamRow {
@@ -48,19 +53,25 @@ export interface ActiveNflSlateBanner {
   readonly games: readonly SlateGameItem[];
 }
 
+export interface CompletedGameScoreSummary {
+  readonly scoreLine: string;
+  readonly margin: string;
+}
+
 export interface PublicNflPostgameFeed {
   readonly schemaVersion: string;
   readonly generatedAtUtc: string;
   readonly asOf: string;
   readonly season: number;
   readonly activeWeek: number;
-  readonly sourceMode: "remote-feed" | "sleep-window-fallback" | "static-fallback";
+  readonly sourceMode: "neon-live" | "remote-feed" | "sleep-window-fallback" | "static-fallback";
   readonly afcStandings: readonly StandingsTeamRow[];
   readonly nfcStandings: readonly StandingsTeamRow[];
   readonly week11Games: readonly Week11GameRow[];
   readonly week12HolidayGames: readonly SlateGameItem[];
   readonly week12SundayGames: readonly SlateGameItem[];
   readonly activeSlate: ActiveNflSlateBanner;
+  readonly completedResultsByMatchup?: Readonly<Record<string, CompletedGameScoreSummary>>;
 }
 
 export const DEFAULT_PUBLIC_NFL_FEED_URL =
@@ -1139,11 +1150,231 @@ function resolveRemoteTables(parsed: RawMasterDataset): ResolvedRemoteTables | n
   return null;
 }
 
+export const NFL_LIVE_SCHEDULE_STANDINGS_PACKET_ID = "nfl_live_schedule_standings_v1_latest";
+
+interface NeonScheduleStandingsOverlay {
+  readonly schemaVersion: string;
+  readonly generatedAtUtc: string;
+  readonly asOf: string;
+  readonly season: number;
+  readonly activeWeek: number;
+  readonly eyebrow: string;
+  readonly headline: string;
+  readonly summary: string;
+  readonly games: readonly SlateGameItem[];
+  readonly afcStandings: readonly StandingsTeamRow[];
+  readonly nfcStandings: readonly StandingsTeamRow[];
+  readonly completedResultsByMatchup?: Readonly<Record<string, CompletedGameScoreSummary>>;
+}
+
+let lastWarmNeonOverlay: NeonScheduleStandingsOverlay | null = null;
+
+export function resetPublicFeedNeonOverlayCacheForTests(): void {
+  lastWarmNeonOverlay = null;
+}
+
+function parseNeonScheduleStandingsOverlay(
+  raw: unknown,
+): NeonScheduleStandingsOverlay | null {
+  if (!isRecord(raw)) return null;
+  const week = typeof raw.activeWeek === "number" ? raw.activeWeek : 0;
+  const season = typeof raw.season === "number" ? raw.season : 2026;
+  const gamesRaw = Array.isArray(raw.games) ? raw.games : [];
+  const games: SlateGameItem[] = [];
+  for (const item of gamesRaw) {
+    if (!isRecord(item)) continue;
+    const matchup = typeof item.matchup === "string" ? item.matchup : "";
+    const away = typeof item.away === "string" ? item.away : "";
+    const home = typeof item.home === "string" ? item.home : "";
+    if (!matchup || !away || !home) continue;
+    games.push({
+      day: typeof item.day === "string" ? item.day : "Sun",
+      date: typeof item.date === "string" ? item.date : "",
+      timeEt: typeof item.timeEt === "string" ? item.timeEt : "",
+      matchup,
+      away,
+      home,
+      label: typeof item.label === "string" ? item.label : "NFL Slate",
+      kickoffIso: typeof item.kickoffIso === "string" ? item.kickoffIso : undefined,
+    });
+  }
+  if (week < 1 || games.length === 0) return null;
+
+  const parseStandingsArr = (
+    val: unknown,
+    conf: "AFC" | "NFC",
+  ): StandingsTeamRow[] => {
+    if (!Array.isArray(val)) return [];
+    const out: StandingsTeamRow[] = [];
+    for (const r of val) {
+      if (!isRecord(r) || typeof r.team !== "string") continue;
+      out.push({
+        team: r.team,
+        division: typeof r.division === "string" ? r.division : `${conf}`,
+        conference: conf,
+        wins: Number(r.wins ?? 0),
+        losses: Number(r.losses ?? 0),
+        ties: Number(r.ties ?? 0),
+        winPct: typeof r.winPct === "string" ? r.winPct : ".000",
+        winPctNum: Number(r.winPctNum ?? 0),
+        pf: Number(r.pf ?? 0),
+        pa: Number(r.pa ?? 0),
+        pd: Number(r.pd ?? 0),
+      });
+    }
+    return out;
+  };
+
+  let completedResultsByMatchup:
+    | Record<string, CompletedGameScoreSummary>
+    | undefined;
+  if (isRecord(raw.completedResults)) {
+    completedResultsByMatchup = {};
+    for (const [k, v] of Object.entries(raw.completedResults)) {
+      if (
+        isRecord(v) &&
+        typeof v.scoreLine === "string" &&
+        typeof v.margin === "string"
+      ) {
+        completedResultsByMatchup[k] = {
+          scoreLine: v.scoreLine,
+          margin: v.margin,
+        };
+      }
+    }
+  }
+
+  return {
+    schemaVersion:
+      typeof raw.schema === "string"
+        ? raw.schema
+        : "gse.nfl_live_schedule_standings.v1",
+    generatedAtUtc:
+      typeof raw.generatedAtUtc === "string"
+        ? raw.generatedAtUtc
+        : new Date().toISOString(),
+    asOf:
+      typeof raw.asOf === "string"
+        ? raw.asOf
+        : new Date().toISOString(),
+    season,
+    activeWeek: week,
+    eyebrow:
+      typeof raw.eyebrow === "string"
+        ? raw.eyebrow
+        : `Active NFL Slate | Week ${week}`,
+    headline:
+      typeof raw.headline === "string"
+        ? raw.headline
+        : `Week ${week} NFL Slate`,
+    summary:
+      typeof raw.summary === "string"
+        ? raw.summary
+        : `Live ${season} NFL Week ${week} matchups and standings.`,
+    games,
+    afcStandings: parseStandingsArr(raw.afcStandings, "AFC"),
+    nfcStandings: parseStandingsArr(raw.nfcStandings, "NFC"),
+    completedResultsByMatchup,
+  };
+}
+
+async function loadNeonLiveScheduleAndStandings(
+  now: Date,
+): Promise<NeonScheduleStandingsOverlay | null> {
+  if (
+    (shouldEnforceNeonSleepWindow() && isSharedNeonSleepWindow(now)) ||
+    inNeonSleepWindow(now)
+  ) {
+    return lastWarmNeonOverlay;
+  }
+  if (isStubMode()) return null;
+
+  try {
+    const delegate = (
+      db as unknown as {
+        nbaSealedSlatePacket?: {
+          findUnique?: (args: {
+            where: { id: string };
+            select: { payloadJson: true };
+          }) => Promise<{ payloadJson: unknown } | null>;
+        };
+      }
+    ).nbaSealedSlatePacket;
+
+    if (typeof delegate?.findUnique !== "function") {
+      return null;
+    }
+    const packet = await delegate.findUnique({
+      where: { id: NFL_LIVE_SCHEDULE_STANDINGS_PACKET_ID },
+      select: { payloadJson: true },
+    });
+    if (!packet) return null;
+    const overlay = parseNeonScheduleStandingsOverlay(packet.payloadJson);
+    if (overlay) {
+      lastWarmNeonOverlay = overlay;
+    }
+    return overlay;
+  } catch (err) {
+    console.warn(
+      "[public-feed] Neon live schedule/standings lookup failed:",
+      err instanceof Error ? err.message : String(err),
+    );
+    return null;
+  }
+}
+
+function applyNeonScheduleOverlay(
+  baseFeed: PublicNflPostgameFeed,
+  overlay: NeonScheduleStandingsOverlay | null,
+): PublicNflPostgameFeed {
+  if (!overlay || overlay.games.length === 0) {
+    return baseFeed;
+  }
+  if (
+    overlay.activeWeek < baseFeed.activeSlate.week &&
+    baseFeed.activeSlate.phase !== "FUTURE_SLATE"
+  ) {
+    return baseFeed;
+  }
+  const hasFullStandings =
+    overlay.afcStandings.length === 16 && overlay.nfcStandings.length === 16;
+  const resolvedPhase: ActiveNflSlateBanner["phase"] =
+    overlay.activeWeek === 13 ? "WEEK_13" : "FUTURE_SLATE";
+
+  return {
+    ...baseFeed,
+    schemaVersion: overlay.schemaVersion,
+    generatedAtUtc: overlay.generatedAtUtc,
+    asOf: overlay.asOf,
+    season: overlay.season,
+    activeWeek: overlay.activeWeek,
+    sourceMode:
+      baseFeed.sourceMode === "sleep-window-fallback"
+        ? "sleep-window-fallback"
+        : "neon-live",
+    afcStandings: hasFullStandings
+      ? overlay.afcStandings
+      : baseFeed.afcStandings,
+    nfcStandings: hasFullStandings
+      ? overlay.nfcStandings
+      : baseFeed.nfcStandings,
+    activeSlate: {
+      phase: resolvedPhase,
+      week: overlay.activeWeek,
+      eyebrow: overlay.eyebrow,
+      headline: overlay.headline,
+      summary: overlay.summary,
+      games: overlay.games,
+    },
+    completedResultsByMatchup: overlay.completedResultsByMatchup,
+  };
+}
+
 /**
  * Loads the public post-game NFL standings, Week 11 finals, and active slate.
  * Uses ISR revalidation tags (`nfl-stats`, `nfl-standings`, `nfl-active-slate`),
- * respects the Neon 02:30-06:30 America/Chicago zero-wake window, and falls back
- * cleanly to the verified post-Week-11-Sunday snapshot on any fetch error.
+ * overlays live Neon weekly schedule/standings outside the 02:30-06:30 CT zero-wake
+ * window, and falls back cleanly to static snapshots on error.
  */
 export async function loadPublicNflPostgameFeed(options?: {
   readonly now?: Date;
@@ -1151,9 +1382,13 @@ export async function loadPublicNflPostgameFeed(options?: {
   const now = options?.now ?? new Date();
 
   if (inNeonSleepWindow(now)) {
-    return buildStaticFeed(now, "sleep-window-fallback");
+    return applyNeonScheduleOverlay(
+      buildStaticFeed(now, "sleep-window-fallback"),
+      lastWarmNeonOverlay,
+    );
   }
 
+  const neonOverlay = await loadNeonLiveScheduleAndStandings(now);
   const feedUrl = process.env["GSE_PUBLIC_NFL_FEED_URL"]?.trim() || DEFAULT_PUBLIC_NFL_FEED_URL;
 
   try {
@@ -1166,17 +1401,26 @@ export async function loadPublicNflPostgameFeed(options?: {
     });
 
     if (!response.ok) {
-      return buildStaticFeed(now, "static-fallback");
+      return applyNeonScheduleOverlay(
+        buildStaticFeed(now, "static-fallback"),
+        neonOverlay,
+      );
     }
 
     const parsedJson: unknown = await response.json();
     if (!isRecord(parsedJson)) {
-      return buildStaticFeed(now, "static-fallback");
+      return applyNeonScheduleOverlay(
+        buildStaticFeed(now, "static-fallback"),
+        neonOverlay,
+      );
     }
     const parsed: RawMasterDataset = parsedJson;
     const resolved = resolveRemoteTables(parsed);
     if (resolved === null) {
-      return buildStaticFeed(now, "static-fallback");
+      return applyNeonScheduleOverlay(
+        buildStaticFeed(now, "static-fallback"),
+        neonOverlay,
+      );
     }
 
     const mnfFinal = isMnfComplete(resolved.week11Games);
@@ -1197,28 +1441,38 @@ export async function loadPublicNflPostgameFeed(options?: {
         ? parsed.generated_at_utc
         : "2026-11-23T16:30:00Z";
 
-    return {
-      schemaVersion:
-        typeof parsed.schema_version === "string"
-          ? parsed.schema_version
-          : "2026.11.23-post-wk11-sunday-v2",
-      generatedAtUtc: upgradeStandings ? POST_WEEK13_SUNDAY_STANDINGS_AS_OF : generatedAtFallback,
-      asOf: upgradeStandings ? POST_WEEK13_SUNDAY_STANDINGS_AS_OF : resolved.asOf,
-      season: typeof parsed.nfl_season === "number" ? parsed.nfl_season : 2026,
-      activeWeek: activeSlate.week,
-      sourceMode: "remote-feed",
-      afcStandings: upgradeStandings
-        ? mapStandingsRows(POST_WEEK13_SUNDAY_AFC_ROWS, "AFC")
-        : resolved.afc,
-      nfcStandings: upgradeStandings
-        ? mapStandingsRows(POST_WEEK13_SUNDAY_NFC_ROWS, "NFC")
-        : resolved.nfc,
-      week11Games,
-      week12HolidayGames: resolved.week12Games,
-      week12SundayGames: WEEK12_SUNDAY_SCHEDULE,
-      activeSlate,
-    };
-  } catch {
-    return buildStaticFeed(now, "static-fallback");
+    return applyNeonScheduleOverlay(
+      {
+        schemaVersion:
+          typeof parsed.schema_version === "string"
+            ? parsed.schema_version
+            : "2026.11.23-post-wk11-sunday-v2",
+        generatedAtUtc: upgradeStandings ? POST_WEEK13_SUNDAY_STANDINGS_AS_OF : generatedAtFallback,
+        asOf: upgradeStandings ? POST_WEEK13_SUNDAY_STANDINGS_AS_OF : resolved.asOf,
+        season: typeof parsed.nfl_season === "number" ? parsed.nfl_season : 2026,
+        activeWeek: activeSlate.week,
+        sourceMode: "remote-feed",
+        afcStandings: upgradeStandings
+          ? mapStandingsRows(POST_WEEK13_SUNDAY_AFC_ROWS, "AFC")
+          : resolved.afc,
+        nfcStandings: upgradeStandings
+          ? mapStandingsRows(POST_WEEK13_SUNDAY_NFC_ROWS, "NFC")
+          : resolved.nfc,
+        week11Games,
+        week12HolidayGames: resolved.week12Games,
+        week12SundayGames: WEEK12_SUNDAY_SCHEDULE,
+        activeSlate,
+      },
+      neonOverlay,
+    );
+  } catch (err) {
+    console.warn(
+      "[public-feed] Remote NFL feed fetch failed, using Neon/static fallback:",
+      err instanceof Error ? err.message : String(err),
+    );
+    return applyNeonScheduleOverlay(
+      buildStaticFeed(now, "static-fallback"),
+      neonOverlay,
+    );
   }
 }

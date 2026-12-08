@@ -138,7 +138,20 @@ function ConferenceStandingsTable({
 
 export default async function StandingsPage(): Promise<JSX.Element> {
   const feed = await loadPublicNflPostgameFeed();
-  const copy = standingsCopy(feed.activeSlate.phase);
+  const baseCopy = standingsCopy(feed.activeSlate.phase);
+  const hasActiveWeekFinals = Object.keys(feed.completedResultsByMatchup ?? {}).length > 0;
+  const copy =
+    feed.activeSlate.phase === "FUTURE_SLATE" && feed.activeWeek > 0
+      ? {
+          eyebrowSuffix: hasActiveWeekFinals
+            ? `Through Week ${feed.activeWeek}`
+            : `Entering Week ${feed.activeWeek}`,
+          subtitle: hasActiveWeekFinals
+            ? `2026 NFL division and conference standings updated through Week ${feed.activeWeek}`
+            : `2026 NFL division and conference standings entering Week ${feed.activeWeek}`,
+          linkLabel: `View the Week ${feed.activeWeek} NFL schedule`,
+        }
+      : baseCopy;
 
   return (
     <div className="min-h-screen bg-carbon text-ion-white">

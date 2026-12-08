@@ -37,6 +37,8 @@ CORE_ROUTES_200: Tuple[str, ...] = (
     "/props",
     "/fantasy/dfs",
     "/fantasy/nba",
+    "/matchups",
+    "/standings",
     "/weather",
     "/record",
     "/pricing",
@@ -51,7 +53,13 @@ CORE_ROUTES_200: Tuple[str, ...] = (
     "/sitemap.xml",
 )
 
-LINK_CRAWL_SEEDS: Tuple[str, ...] = ("/", "/today", "/ev", "/picks", "/weather")
+JARGON_AUDIT_ROUTES: Tuple[str, ...] = ("/picks", "/fantasy/dfs", "/matchups", "/standings")
+JARGON_AUDIT_RE = re.compile(
+    r"\b(?:JEV|HMNN|DropConnect|Sinkhorn(?:-Knopp)?|Cholesky|tau_hat|62-23-1)\b|Romano\s+CQR|10,000\s+worlds",
+    re.IGNORECASE,
+)
+
+LINK_CRAWL_SEEDS: Tuple[str, ...] = ("/", "/today", "/ev", "/picks", "/weather", "/matchups", "/standings")
 
 HREF_RE = re.compile(r'href=["\'](/[^"\'#?]*(?:\?[^"\'#]*)?)["\']', re.IGNORECASE)
 
@@ -260,6 +268,27 @@ def audit_site(
     if broken_links:
         failures.append(f"broken internal links discovered: {broken_links[:10]}")
 
+    # 9. Private founder brief endpoint must fail closed (401) unauthenticated
+    cmd_brief_code, _, _ = fetch_fn(f"{base}/api/ops/founder-command-brief", follow_redirects=False)
+    if cmd_brief_code != 401:
+        failures.append(
+            f"/api/ops/founder-command-brief returned HTTP {cmd_brief_code} unauthenticated (expected 401)"
+        )
+
+    # 10. Zero internal jargon leak on key public routes + zero Schedule Pending on /matchups
+    jargon_leaks: List[str] = []
+    for route in JARGON_AUDIT_ROUTES:
+        body = bodies.get(route) or ""
+        m = JARGON_AUDIT_RE.search(body)
+        if m:
+            jargon_leaks.append(f"{route}:{m.group(0)}")
+    if jargon_leaks:
+        failures.append(f"internal jargon detected on public routes: {jargon_leaks}")
+
+    matchups_body = bodies.get("/matchups") or ""
+    if "Schedule Pending" in matchups_body or "Verified kickoff times post here as soon as ESPN confirms" in matchups_body:
+        failures.append("/matchups still rendering stale Schedule Pending copy instead of active slate games")
+
     return {
         "status": "PASS" if not failures else "FAIL",
         "audited_at_utc": ref_utc.isoformat(),
@@ -268,6 +297,8 @@ def audit_site(
         "core_routes_checked": len(CORE_ROUTES_200),
         "internal_links_checked": len(discovered_paths),
         "broken_links": broken_links,
+        "founder_brief_unauth_status": cmd_brief_code,
+        "jargon_leaks": jargon_leaks,
         "ev_summary": ev_summary,
         "nba_props_summary": nba_props_summary,
         "nba_redirect_status": nba_code,

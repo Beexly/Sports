@@ -14,6 +14,8 @@ on:
     - cron: "30 22 * * *"
     - cron: "45 23 * * 0"
     - cron: "45 23 * * 1,4"
+    - cron: "0 18 * * 2,3,4,5,6"
+    - cron: "0 2 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -48,6 +50,11 @@ jobs:
       GSE_GLOBAL_KILL_SWITCH: ${{ vars.GSE_GLOBAL_KILL_SWITCH || 'false' }}
       GSE_MAX_COST_USD: "0.0"
       GSE_MAX_LOOP_TURNS: "20"
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
     steps:
       - name: Runtime Kill-Switch & Neon Sleep Window Guard (08:30-12:30 UTC)
         id: sleep_guard
@@ -78,11 +85,18 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.12
         if: steps.sleep_guard.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
+
+      - name: Install Python Runtime Dependencies
+        if: steps.sleep_guard.outputs.skip != 'true'
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests httpx numpy pandas pyarrow polars duckdb scipy scikit-learn "psycopg[binary]" boto3
 
       - name: Run 07:00 CT Postgame Settlement (NBA daily + NFL Mon/Tue/Fri)
         if: steps.sleep_guard.outputs.skip != 'true' && (github.event.schedule == '0 13 * * *' || github.event.inputs.mode == 'nba-postgame-settle' || github.event.inputs.mode == 'nfl-postgame-settle')
@@ -125,6 +139,13 @@ jobs:
             fi
           fi
 
+      - name: Run 12:00 CT Tue-Sat Midday NFL Rollover & NBA Pretip Sync
+        if: steps.sleep_guard.outputs.skip != 'true' && github.event.schedule == '0 18 * * 2,3,4,5,6'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/ops/run_nfl_nba_hands_off_automation.py --mode auto-dispatch --allow-missing-ml-service
+
       - name: Run Friday 14:00 CT NFL Injury Designation Sweep
         if: steps.sleep_guard.outputs.skip != 'true' && github.event.schedule == '0 20 * * 5'
         shell: bash
@@ -145,6 +166,13 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/ops/run_nfl_nba_hands_off_automation.py --mode nba-pretip-sync
+
+      - name: Run 20:00 CT Late West Coast NBA Pretip & Primetime Check
+        if: steps.sleep_guard.outputs.skip != 'true' && github.event.schedule == '0 2 * * *'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/ops/run_nfl_nba_hands_off_automation.py --mode auto-dispatch --allow-missing-ml-service
 
       - name: Run Auto-Dispatch Mode
         if: steps.sleep_guard.outputs.skip != 'true' && github.event.inputs.mode == 'auto-dispatch'

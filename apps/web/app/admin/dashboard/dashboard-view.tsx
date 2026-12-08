@@ -10,6 +10,7 @@ import Link from "next/link";
  */
 
 const COCKPIT_LINKS: ReadonlyArray<{ href: string; label: string; hint: string }> = [
+  { href: "/admin/command", label: "Founder Command Center", hint: "Personal NFL + NBA cards, +EV slips, DK lineups, and 6-pipeline autonomous heartbeats" },
   { href: "/cockpit", label: "Jarvis Launch Observatory", hint: "Launch readiness, health tiles, recommended actions" },
   { href: "/cockpit/history", label: "Pick ledger", hint: "Every pick with full eligibility + risk attribution" },
   { href: "/cockpit/brief", label: "Daily brief", hint: "Internal composer" },

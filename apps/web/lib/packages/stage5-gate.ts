@@ -30,6 +30,8 @@ import {
 } from "@/lib/nfl-postgame/public-feed";
 import bundledWeek12SovereignSlate from "@/lib/slate/week12-sovereign-sealed-slate.json";
 
+export const NFL_PUBLIC_SNIPER_GATE_PACKET_ID = "nfl_public_sniper_gate_v1_latest";
+
 /** Must stay in sync with publication-gate.ts in packages/ingestion-pipeline. */
 export const FIVE_STAGE_RECEIPT_SCHEMA_VERSION = "2026-11-13-v1";
 
@@ -443,18 +445,98 @@ export function loadSealedSniperArtifactRows(): Stage5CandidateRow[] {
 export type Stage5PickSource = (now: Date) => Promise<Stage5CandidateRow[]>;
 
 let lastWarmDbStage5Rows: Stage5CandidateRow[] = [];
+let lastWarmNeonStage5Rows: Stage5CandidateRow[] | null = null;
+
+export function resetNeonStage5GateCacheForTests(): void {
+  lastWarmDbStage5Rows = [];
+  lastWarmNeonStage5Rows = null;
+}
+
+function isSealedSniperCardEnvelope(doc: unknown): boolean {
+  if (doc === null || typeof doc !== "object" || Array.isArray(doc)) return false;
+  const card = doc as {
+    schema?: unknown;
+    status?: unknown;
+    plays?: unknown;
+  };
+  return (
+    card.schema === "gse.sniper_card.v1" ||
+    (typeof card.status === "string" && Array.isArray(card.plays))
+  );
+}
+
+async function loadNeonPublicSniperGateRows(
+  now: Date,
+): Promise<Stage5CandidateRow[] | null> {
+  if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(now)) {
+    return lastWarmNeonStage5Rows;
+  }
+  if (isStubMode()) return null;
+
+  try {
+    const delegate = (
+      db as unknown as {
+        nbaSealedSlatePacket?: {
+          findUnique?: (args: {
+            where: { id: string };
+            select: { payloadJson: true };
+          }) => Promise<{ payloadJson: unknown } | null>;
+        };
+      }
+    ).nbaSealedSlatePacket;
+    if (typeof delegate?.findUnique !== "function") {
+      return null;
+    }
+    const packet = await delegate.findUnique({
+      where: { id: NFL_PUBLIC_SNIPER_GATE_PACKET_ID },
+      select: { payloadJson: true },
+    });
+    if (!packet) return null;
+    if (!isSealedSniperCardEnvelope(packet.payloadJson)) {
+      return null;
+    }
+    const parsed = parseSealedSniperCard(packet.payloadJson);
+    lastWarmNeonStage5Rows = parsed;
+    return parsed;
+  } catch (err) {
+    console.warn(
+      "[stage5-gate] Neon public sniper gate lookup failed:",
+      err instanceof Error ? err.message : String(err),
+    );
+    return null;
+  }
+}
+
+function mergeStage5Rows(
+  primary: readonly Stage5CandidateRow[],
+  secondary: readonly Stage5CandidateRow[],
+): Stage5CandidateRow[] {
+  const seenIds = new Set<string>();
+  const out: Stage5CandidateRow[] = [];
+  for (const row of [...primary, ...secondary]) {
+    if (row.id) {
+      if (seenIds.has(row.id)) continue;
+      seenIds.add(row.id);
+    }
+    out.push(row);
+  }
+  return out;
+}
 
 /**
- * Prisma-backed source: published, pending picks on future games plus verified
- * sealed Sniper-5 artifact rows. Never injects synthetic placeholders.
- * Skips db.pick.findMany during the 02:30-06:30 America/Chicago Neon sleep window.
+ * Prisma-backed source: published, pending picks on future games plus live Neon
+ * `nfl_public_sniper_gate_v1_latest` packet (falling back to sealed Sniper-5 disk artifact).
+ * Skips all DB queries during the 02:30-06:30 America/Chicago Neon sleep window.
  */
 export const prismaStage5PickSource: Stage5PickSource = async (now) => {
   if (isStubMode()) return [];
   const artifactCandidates = loadSealedSniperArtifactRows();
   if (shouldEnforceNeonSleepWindow() && isNeonSleepWindow(now)) {
-    return [...lastWarmDbStage5Rows, ...artifactCandidates];
+    const sealedOrArtifact =
+      lastWarmNeonStage5Rows !== null ? lastWarmNeonStage5Rows : artifactCandidates;
+    return mergeStage5Rows(lastWarmDbStage5Rows, sealedOrArtifact);
   }
+
   let dbCandidates: Stage5CandidateRow[] = [];
   try {
     const rows = await db.pick.findMany({
@@ -480,11 +562,17 @@ export const prismaStage5PickSource: Stage5PickSource = async (now) => {
       source: "database" as const,
     }));
     lastWarmDbStage5Rows = dbCandidates;
-  } catch {
-    // Allow sealed Sniper-5 artifact plays to surface even if DB is transiently sleeping
+  } catch (err) {
+    console.warn(
+      "[stage5-gate] Pick table query failed, falling back to sealed packet/artifact:",
+      err instanceof Error ? err.message : String(err),
+    );
   }
 
-  return [...dbCandidates, ...artifactCandidates];
+  const neonRows = await loadNeonPublicSniperGateRows(now);
+  const sealedRows = neonRows !== null ? neonRows : artifactCandidates;
+
+  return mergeStage5Rows(dbCandidates, sealedRows);
 };
 
 /**

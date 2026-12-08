@@ -25,7 +25,7 @@ function findMatchupHubSlug(awayName: string, homeName: string): string | null {
 export const metadata: Metadata = {
   title: { absolute: "2026 NFL Matchups & Scores | Galaxy Sports Edge" },
   description:
-    "2026 NFL Week 13 schedule (TNF, the Sunday Dec 6 main slate, MNF) with the completed Week 12 holiday and Sunday finals archived.",
+    "Live 2026 NFL weekly matchup schedule, kickoff windows, weather and injury links, and archived completed final scores.",
   alternates: { canonical: "/matchups" },
 };
 
@@ -51,17 +51,19 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
         ? `${feed.activeSlate.headline}. The Week 12 holiday and Sunday finals stay archived below.`
         : `Week 12 holiday finals (${holidayFinals.length}/${feed.week12HolidayGames.length} recorded), the full Week 12 Sunday and Monday Night schedule, and archived Week 11 finals.`;
   const boardEyebrow = isWeek13Phase
-    ? `${feed.season} NFL Slate · Week 13 Board & Week 12 Finals`
+    ? `${feed.season} NFL Slate | Week 13 Board & Week 12 Finals`
     : isFutureSlate
-      ? `${feed.season} NFL Slate · Week ${feed.activeSlate.week} Board & Week 12 Finals`
-      : `${feed.season} NFL Slate · Week 12 Board & Finals`;
+      ? `${feed.season} NFL Slate | Week ${feed.activeSlate.week} Board & Week 12 Finals`
+      : `${feed.season} NFL Slate | Week 12 Board & Finals`;
   const slateStat = isMnfPhase
     ? `${completedCount} Week 11 finals recorded`
     : isWeek13Phase
-      ? `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded · Week 13: ${WEEK13_SCHEDULE.length} games · TNF ${WEEK13_TNF_MATCHUP} & MNF ${WEEK13_MNF_MATCHUP}`
+      ? `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded | Week 13: ${feed.activeSlate.games.length || WEEK13_SCHEDULE.length} games | TNF ${WEEK13_TNF_MATCHUP} & MNF ${WEEK13_MNF_MATCHUP}`
       : isFutureSlate
-        ? `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded · Week ${feed.activeSlate.week} kickoff times post once ESPN confirms the slate`
-        : `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded · Week 12 Sunday: ${WEEK12_SUNDAY_ONLY_GAMES.length} games · MNF CAR @ TB`;
+        ? feed.activeSlate.games.length > 0
+          ? `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded | Week ${feed.activeSlate.week}: ${feed.activeSlate.games.length} matchups | ${feed.activeSlate.summary}`
+          : `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded | Week ${feed.activeSlate.week} kickoff times post once ESPN confirms the slate`
+        : `${Object.keys(WEEK12_FINAL_SCORES).length} Week 12 holiday finals recorded | Week 12 Sunday: ${WEEK12_SUNDAY_ONLY_GAMES.length} games | MNF CAR @ TB`;
 
   return (
     <div className="min-h-screen bg-carbon text-ion-white">
@@ -94,7 +96,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
         </header>
 
         {/* Week 13 Interactive Public Matchup X-Ray & Edge Lab */}
-        <Week13XrayLab games={WEEK13_XRAY_GAMES} />
+        {isWeek13Phase ? <Week13XrayLab games={WEEK13_XRAY_GAMES} /> : null}
 
         {/* Active Slate Banner */}
         <section className="rounded-xl border border-mineral bg-eclipse p-6">
@@ -114,11 +116,13 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
           ) : (
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {feed.activeSlate.games.map((game) => {
-              const completed = isWeek13Phase
-                ? WEEK13_FINAL_RESULTS[game.matchup]
-                : !isMnfPhase
-                  ? WEEK12_FINAL_SCORES[game.matchup]
-                  : undefined;
+              const completed =
+                feed.completedResultsByMatchup?.[game.matchup] ??
+                (isWeek13Phase
+                  ? WEEK13_FINAL_RESULTS[game.matchup]
+                  : !isMnfPhase
+                    ? WEEK12_FINAL_SCORES[game.matchup]
+                    : undefined);
               const hubSlug = findMatchupHubSlug(game.away, game.home);
               return (
                 <div
@@ -136,11 +140,11 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
                   </p>
                   {completed ? (
                     <p className="mt-1 font-mono text-xs text-verify">
-                      FINAL · {completed.scoreLine} ({completed.margin})
+                      FINAL | {completed.scoreLine} ({completed.margin})
                     </p>
                   ) : (
                     <p className="mt-1 font-mono text-xs text-plasma">
-                      {game.matchup} · {game.timeEt}
+                      {game.matchup} | {game.timeEt}
                     </p>
                   )}
                   {hubSlug ? (
@@ -189,7 +193,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
                           : "border-plasma/40 bg-plasma/10 text-plasma"
                       }`}
                     >
-                      {completed ? "FINAL" : `${game.day} · ${game.date}`}
+                      {completed ? "FINAL" : `${game.day} | ${game.date}`}
                     </span>
                   </div>
                   <p className="mt-2 text-lg font-semibold text-ion-white">
@@ -197,11 +201,11 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
                   </p>
                   {completed ? (
                     <p className="mt-1 font-mono text-xs text-verify">
-                      {completed.scoreLine} · {completed.margin}
+                      {completed.scoreLine} | {completed.margin}
                     </p>
                   ) : (
                     <p className="mt-1 font-mono text-xs text-ion-2">
-                      {game.matchup} · {game.timeEt}
+                      {game.matchup} | {game.timeEt}
                     </p>
                   )}
                 </div>
@@ -222,7 +226,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
               </h2>
             </div>
             <span className="font-mono text-[11px] text-ion-2">
-              {feed.week12SundayGames.length} games · Nov 29 - Nov 30, 2026
+              {feed.week12SundayGames.length} games | Nov 29 - Nov 30, 2026
             </span>
           </div>
 
@@ -243,14 +247,14 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
                           : "border-plasma/40 bg-plasma/10 text-plasma"
                       }`}
                     >
-                      {kickedOff ? "KICKED OFF" : `${game.day} · ${game.date}`}
+                      {kickedOff ? "KICKED OFF" : `${game.day} | ${game.date}`}
                     </span>
                   </div>
                   <p className="mt-2 text-lg font-semibold text-ion-white">
                     {game.away} @ {game.home}
                   </p>
                   <p className="mt-1 font-mono text-xs text-ion-2">
-                    {game.matchup} · {game.timeEt}
+                    {game.matchup} | {game.timeEt}
                   </p>
                 </div>
               );
@@ -350,7 +354,7 @@ export default async function MatchupsPage(): Promise<JSX.Element> {
             href="/packages"
             className="font-mono text-xs uppercase tracking-[0.14em] text-plasma hover:text-ion-white"
           >
-            View Member Packages →
+            View Member Packages -&gt;
           </Link>
         </div>
       </main>

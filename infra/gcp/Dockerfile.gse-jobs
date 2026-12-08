@@ -4,12 +4,14 @@ WORKDIR /app
 
 RUN pip install --no-cache-dir \
   requests \
+  httpx \
   numpy \
   pandas \
   pyarrow \
   polars \
   duckdb \
   scipy \
+  scikit-learn \
   "psycopg[binary]" \
   pymupdf \
   boto3
@@ -27,8 +29,30 @@ COPY intelligence/models/ /app/intelligence/models/
 COPY intelligence/props/ /app/intelligence/props/
 COPY intelligence/streaming/ /app/intelligence/streaming/
 COPY intelligence/audit/ /app/intelligence/audit/
+COPY intelligence/*.py /app/intelligence/
+COPY intelligence/verification/ /app/intelligence/verification/
+COPY intelligence/gates/ /app/intelligence/gates/
+COPY intelligence/coaching/ /app/intelligence/coaching/
+COPY intelligence/dfs/ /app/intelligence/dfs/
+COPY intelligence/math/ /app/intelligence/math/
+COPY intelligence/reasoning/ /app/intelligence/reasoning/
 COPY docs/predictions/research/2026-11-23/sniper_walkforward_2026_w1_w11.json /app/docs/predictions/research/2026-11-23/sniper_walkforward_2026_w1_w11.json
+COPY docs/ops/CRON_MATRIX.generated.md /app/docs/ops/CRON_MATRIX.generated.md
+COPY vercel.json /app/vercel.json
+COPY apps/web/vercel.json /app/apps/web/vercel.json
+COPY apps/web/lib/ops/cron-schedule-manifest.ts /app/apps/web/lib/ops/cron-schedule-manifest.ts
+COPY apps/web/app/api/cron/ /app/apps/web/app/api/cron/
+COPY apps/web/app/api/ops/daily-truth/route.ts /app/apps/web/app/api/ops/daily-truth/route.ts
+COPY apps/web/lib/fantasy/active-dk-nfl-pool.json /app/apps/web/lib/fantasy/active-dk-nfl-pool.json
 COPY data/published/active_sniper_card.json /app/data/published/active_sniper_card.json
+COPY data/published/active_member_delivery_manifest.json /app/data/published/active_member_delivery_manifest.json
+COPY data/engine/snap_film_room_2026_w1_w13_master.json /app/data/engine/snap_film_room_2026_w1_w13_master.json
+COPY data/nflverse/rosters_2026.csv /app/data/nflverse/rosters_2026.csv
+COPY data/nflverse/snap_counts_2026.parquet /app/data/nflverse/snap_counts_2026.parquet
+COPY data/nflverse/stats_player_week_2026.parquet /app/data/nflverse/stats_player_week_2026.parquet
+COPY data/nflverse/pbp_2026_w1_w10.parquet /app/data/nflverse/pbp_2026_w1_w10.parquet
+COPY data/nflverse/pbp_2026_w11_w13_espn_snaps.parquet /app/data/nflverse/pbp_2026_w11_w13_espn_snaps.parquet
+COPY data/nflverse/stage0_truth_s2026_w*.json /app/data/nflverse/
 COPY data/nba/*.json /app/data/nba/
 COPY data/nba/lake/*.parquet /app/data/nba/lake/
 COPY data/nba/lake/nba_lake_manifest.json /app/data/nba/lake/nba_lake_manifest.json

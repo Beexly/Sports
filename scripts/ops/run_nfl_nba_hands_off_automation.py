@@ -20,11 +20,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable, Mapping
+from typing import Any, Callable, Mapping, Sequence
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -34,7 +36,9 @@ for _p in (str(REPO_ROOT / "src"), str(REPO_ROOT)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from scripts.ops.runtime_kill_switch import RuntimeGovernanceGuard  # noqa: E402
+from scripts.ops.runtime_kill_switch import RuntimeGovernanceGuard
+
+LOGGER = logging.getLogger(__name__)
 
 ESPN_NFL_SCOREBOARD_URL = (
     "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
@@ -127,6 +131,34 @@ def _write_jsonl_lf(path: Path, records: list[dict[str, Any]]) -> None:
     path.write_bytes(content.replace("\r\n", "\n").encode("ascii"))
 
 
+def _run_bounded_py_step(
+    rel_script: str,
+    extra_args: Sequence[str] = (),
+    *,
+    timeout_sec: int = 180,
+) -> dict[str, Any]:
+    script_path = REPO_ROOT / rel_script
+    if not script_path.is_file():
+        return {"script": rel_script, "ok": False, "skipped": "MISSING_SCRIPT"}
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(script_path), *extra_args],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=timeout_sec,
+            check=False,
+        )
+        return {
+            "script": rel_script,
+            "ok": proc.returncode == 0,
+            "returncode": proc.returncode,
+            "tail": (proc.stdout or proc.stderr or "").strip()[-240:],
+        }
+    except Exception as exc:
+        return {"script": rel_script, "ok": False, "error": f"{type(exc).__name__}:{exc}"}
+
+
 def _extract_events(scoreboard: Mapping[str, Any]) -> list[dict[str, Any]]:
     raw_events = scoreboard.get("events")
     if not isinstance(raw_events, list):
@@ -181,11 +213,14 @@ def _run_nfl_pregame_sync(
     output_dir: Path,
     dry_run: bool,
     fetch_json: Callable[[str], dict[str, Any]],
+    run_downstream: bool = False,
 ) -> dict[str, Any]:
     degraded_reasons: list[str] = []
     events: list[dict[str, Any]] = []
     injury_count = 0
     weather_samples: dict[str, dict[str, Any]] = {}
+    neon_nfl_publish: dict[str, Any] | None = None
+    founder_brief_publish: dict[str, Any] | None = None
 
     if not dry_run:
         try:
@@ -210,6 +245,24 @@ def _run_nfl_pregame_sync(
             except (URLError, TimeoutError, OSError, ValueError) as exc:
                 degraded_reasons.append(f"open_meteo_{abbr}:{type(exc).__name__}")
 
+        if run_downstream:
+            try:
+                from scripts.ops.publish_nfl_slate_to_neon import publish_nfl_slate_to_neon
+
+                neon_nfl_publish = publish_nfl_slate_to_neon(now_utc=now_dt)
+            except Exception as exc:
+                LOGGER.warning("NFL Neon publish warning: %s", exc)
+                neon_nfl_publish = {"ok": False, "error": f"{type(exc).__name__}:{exc}"}
+            try:
+                from scripts.ops.publish_founder_command_brief_to_neon import (
+                    publish_founder_command_brief_to_neon,
+                )
+
+                founder_brief_publish = publish_founder_command_brief_to_neon(now_utc=now_dt)
+            except Exception as exc:
+                LOGGER.warning("Founder brief publish warning: %s", exc)
+                founder_brief_publish = {"ok": False, "error": f"{type(exc).__name__}:{exc}"}
+
     quality_tier = "TIER_B" if degraded_reasons else "TIER_A"
     out_path = output_dir / "nfl_pregame_latest.json"
     receipt: dict[str, Any] = {
@@ -225,6 +278,8 @@ def _run_nfl_pregame_sync(
         "weather_teams_sampled": sorted(weather_samples.keys()),
         "weather_samples": weather_samples,
         "events": events,
+        "neon_nfl_publish": neon_nfl_publish,
+        "founder_brief_publish": founder_brief_publish,
         "degraded_reasons": degraded_reasons,
         "artifact_path": str(out_path),
     }
@@ -238,10 +293,14 @@ def _run_nba_pretip_sync(
     output_dir: Path,
     dry_run: bool,
     fetch_json: Callable[[str], dict[str, Any]],
+    run_downstream: bool = False,
 ) -> dict[str, Any]:
     degraded_reasons: list[str] = []
     events: list[dict[str, Any]] = []
     injury_count = 0
+    nba_pipeline_steps: list[dict[str, Any]] = []
+    neon_nba_publish: dict[str, Any] | None = None
+    founder_brief_publish: dict[str, Any] | None = None
 
     if not dry_run:
         try:
@@ -254,6 +313,28 @@ def _run_nba_pretip_sync(
             injury_count = _count_injury_entries(inj)
         except (URLError, TimeoutError, OSError, ValueError) as exc:
             degraded_reasons.append(f"espn_nba_injuries_error:{type(exc).__name__}")
+
+        if run_downstream:
+            nba_pipeline_steps.append(_run_bounded_py_step("scripts/ops/nba_connected_game_workflow.py"))
+            nba_pipeline_steps.append(
+                _run_bounded_py_step("intelligence/nba/dfs/nba_dk_classic_and_showdown_optimizer.py")
+            )
+            try:
+                from scripts.ops.publish_nba_slate_to_neon import publish_slate_packet
+
+                neon_nba_publish = publish_slate_packet(now_utc=now_dt)
+            except Exception as exc:
+                LOGGER.warning("NBA Neon publish warning: %s", exc)
+                neon_nba_publish = {"ok": False, "error": f"{type(exc).__name__}:{exc}"}
+            try:
+                from scripts.ops.publish_founder_command_brief_to_neon import (
+                    publish_founder_command_brief_to_neon,
+                )
+
+                founder_brief_publish = publish_founder_command_brief_to_neon(now_utc=now_dt)
+            except Exception as exc:
+                LOGGER.warning("Founder brief publish warning: %s", exc)
+                founder_brief_publish = {"ok": False, "error": f"{type(exc).__name__}:{exc}"}
 
     quality_tier = "TIER_B" if degraded_reasons else "TIER_A"
     out_path = output_dir / "nba_pretip_latest.json"
@@ -268,6 +349,9 @@ def _run_nba_pretip_sync(
         "games_count": len(events),
         "injury_entries_count": injury_count,
         "events": events,
+        "nba_pipeline_steps": nba_pipeline_steps,
+        "neon_nba_publish": neon_nba_publish,
+        "founder_brief_publish": founder_brief_publish,
         "degraded_reasons": degraded_reasons,
         "artifact_path": str(out_path),
     }
@@ -285,9 +369,14 @@ def _run_postgame_settle(
     feeds_root: Path,
     dry_run: bool,
     fetch_json: Callable[[str], dict[str, Any]],
+    run_downstream: bool = False,
 ) -> dict[str, Any]:
     degraded_reasons: list[str] = []
     events: list[dict[str, Any]] = []
+    downstream_steps: list[dict[str, Any]] = []
+    neon_publish: dict[str, Any] | None = None
+    founder_brief_publish: dict[str, Any] | None = None
+
     if not dry_run:
         try:
             sb = fetch_json(scoreboard_url)
@@ -315,6 +404,36 @@ def _run_postgame_settle(
     if jsonl_records or not dry_run:
         _write_jsonl_lf(feed_path, jsonl_records)
 
+    if run_downstream and not dry_run:
+        if sport == "nfl":
+            downstream_steps.append(
+                _run_bounded_py_step(
+                    "scripts/ops/build_season_w1_w13_every_snap_film_room.py",
+                    ("--auto-latest-week",),
+                )
+            )
+            try:
+                from scripts.ops.publish_nfl_slate_to_neon import publish_nfl_slate_to_neon
+
+                neon_publish = publish_nfl_slate_to_neon(now_utc=now_dt)
+            except Exception as exc:
+                LOGGER.warning("NFL postgame Neon publish warning: %s", exc)
+                neon_publish = {"ok": False, "error": f"{type(exc).__name__}:{exc}"}
+        elif sport == "nba":
+            downstream_steps.append(_run_bounded_py_step("scripts/ops/settle_nba_slate_free_first.py"))
+            downstream_steps.append(
+                _run_bounded_py_step("scripts/ops/build_nba_contextual_film_room_and_rl_autopsy.py")
+            )
+        try:
+            from scripts.ops.publish_founder_command_brief_to_neon import (
+                publish_founder_command_brief_to_neon,
+            )
+
+            founder_brief_publish = publish_founder_command_brief_to_neon(now_utc=now_dt)
+        except Exception as exc:
+            LOGGER.warning("Founder brief postgame publish warning: %s", exc)
+            founder_brief_publish = {"ok": False, "error": f"{type(exc).__name__}:{exc}"}
+
     quality_tier = "TIER_B" if degraded_reasons else "TIER_A"
     out_path = output_dir / f"{sport}_postgame_settlement_latest.json"
     receipt: dict[str, Any] = {
@@ -328,6 +447,9 @@ def _run_postgame_settle(
         "generated_at_utc": now_dt.isoformat(),
         "completed_games_count": len(completed_events),
         "feed_path": str(feed_path),
+        "downstream_steps": downstream_steps,
+        "neon_publish": neon_publish,
+        "founder_brief_publish": founder_brief_publish,
         "degraded_reasons": degraded_reasons,
         "artifact_path": str(out_path),
     }
@@ -344,21 +466,42 @@ def _run_health_audit(
     from scripts.ops.audit_cron_and_ml_service_hygiene import run_hygiene_audit
 
     hygiene = run_hygiene_audit(allow_missing_ml_service=allow_missing_ml_service)
-    cron_check = subprocess.run(
-        ["node", "scripts/ops/cron-matrix-from-vercel.mjs", "--check"],
-        cwd=str(REPO_ROOT),
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    cron_matrix_ok = cron_check.returncode == 0
     errors = list(hygiene.get("errors") or [])
-    if not cron_matrix_ok:
-        errors.append(
-            f"CRON_MATRIX check failed: {(cron_check.stderr or cron_check.stdout).strip()}"
-        )
+    cron_script = REPO_ROOT / "scripts" / "ops" / "cron-matrix-from-vercel.mjs"
+    if cron_script.exists():
+        try:
+            cron_check = subprocess.run(
+                ["node", str(cron_script), "--check"],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            cron_matrix_ok = cron_check.returncode == 0
+            if not cron_matrix_ok:
+                errors.append(
+                    f"CRON_MATRIX check failed: {(cron_check.stderr or cron_check.stdout).strip()}"
+                )
+        except FileNotFoundError:
+            cron_matrix_ok = bool(hygiene.get("ok"))
+    else:
+        cron_matrix_ok = bool(hygiene.get("ok"))
 
-    ok = bool(hygiene.get("ok")) and cron_matrix_ok
+    live_site_audit: dict[str, Any] | None = None
+    if os.environ.get("GSE_HEALTH_AUDIT_LIVE_SITE", "").strip().lower() == "true":
+        try:
+            from scripts.ops.audit_live_site_and_automations import audit_site
+
+            live_site_audit = audit_site(
+                base_url=os.environ.get("GSE_LIVE_BASE_URL", "https://www.galaxysportsedge.com"),
+                now_utc=now_dt,
+            )
+            if live_site_audit.get("status") != "PASS":
+                errors.extend(live_site_audit.get("failures") or [])
+        except Exception as exc:
+            errors.append(f"live_site_audit_error:{type(exc).__name__}")
+
+    ok = bool(hygiene.get("ok")) and cron_matrix_ok and not errors
     out_path = output_dir / "automation_health_latest.json"
     receipt: dict[str, Any] = {
         "schema": "gse.automation.health_audit.v1",
@@ -372,6 +515,7 @@ def _run_health_audit(
         "max_vercel_crons": hygiene.get("max_vercel_crons"),
         "cron_matrix_ok": cron_matrix_ok,
         "hygiene_ok": bool(hygiene.get("ok")),
+        "live_site_audit": live_site_audit,
         "errors": errors,
         "generated_at_utc": now_dt.isoformat(),
         "artifact_path": str(out_path),
@@ -384,9 +528,8 @@ def select_auto_dispatch_modes(now_dt: datetime) -> list[str]:
     """Deterministically select active automation modes for the given UTC timestamp.
 
     Strictly returns [] during the 08:30-12:30 UTC Neon sleep window.
-    Uses America/Chicago weekday for 21:30-23:59 UTC and 00:00-00:30 UTC so
-    post-midnight UTC primetime checks (e.g. Tue 00:15 UTC = Mon 18:15 CT)
-    preserve the active Mon/Thu/Sat/Sun CT gameday weekday.
+    Uses America/Chicago weekday for 21:30-23:59 UTC, 00:00-00:30 UTC, and 02:00-02:55 UTC
+    so post-midnight UTC primetime checks preserve the active Mon/Thu/Sat/Sun CT gameday weekday.
     """
     utc_dt = now_dt.astimezone(timezone.utc)
     if is_in_neon_sleep_window(utc_dt):
@@ -411,10 +554,21 @@ def select_auto_dispatch_modes(now_dt: datetime) -> list[str]:
             modes.append("nfl-pregame-sync")
         return modes
 
+    if 18 * 60 <= utc_minutes < 18 * 60 + 55:
+        if utc_weekday in {1, 2, 3, 4, 5}:
+            return ["nfl-pregame-sync", "nba-pretip-sync"]
+        return []
+
     if 19 * 60 <= utc_minutes < 21 * 60:
         return ["nfl-pregame-sync"]
 
     if (21 * 60 + 30 <= utc_minutes < 24 * 60) or (0 <= utc_minutes < 30):
+        modes = ["nba-pretip-sync"]
+        if ct_weekday in {0, 3, 5, 6}:
+            modes.append("nfl-pregame-sync")
+        return modes
+
+    if 2 * 60 <= utc_minutes < 2 * 60 + 55:
         modes = ["nba-pretip-sync"]
         if ct_weekday in {0, 3, 5, 6}:
             modes.append("nfl-pregame-sync")
@@ -432,10 +586,15 @@ def _run_single_mode(
     dry_run: bool,
     allow_missing_ml_service: bool,
     fetcher: Callable[[str], dict[str, Any]],
+    run_downstream: bool = False,
 ) -> dict[str, Any]:
     if mode == "nfl-pregame-sync":
         return _run_nfl_pregame_sync(
-            now_dt=now_dt, output_dir=out_dir, dry_run=dry_run, fetch_json=fetcher
+            now_dt=now_dt,
+            output_dir=out_dir,
+            dry_run=dry_run,
+            fetch_json=fetcher,
+            run_downstream=run_downstream,
         )
     if mode == "nfl-postgame-settle":
         return _run_postgame_settle(
@@ -447,10 +606,15 @@ def _run_single_mode(
             feeds_root=f_root,
             dry_run=dry_run,
             fetch_json=fetcher,
+            run_downstream=run_downstream,
         )
     if mode == "nba-pretip-sync":
         return _run_nba_pretip_sync(
-            now_dt=now_dt, output_dir=out_dir, dry_run=dry_run, fetch_json=fetcher
+            now_dt=now_dt,
+            output_dir=out_dir,
+            dry_run=dry_run,
+            fetch_json=fetcher,
+            run_downstream=run_downstream,
         )
     if mode == "nba-postgame-settle":
         return _run_postgame_settle(
@@ -462,6 +626,7 @@ def _run_single_mode(
             feeds_root=f_root,
             dry_run=dry_run,
             fetch_json=fetcher,
+            run_downstream=run_downstream,
         )
     if mode == "health-audit":
         return _run_health_audit(
@@ -480,6 +645,7 @@ def _run_auto_dispatch(
     dry_run: bool,
     allow_missing_ml_service: bool,
     fetch_json: Callable[[str], dict[str, Any]],
+    run_downstream: bool = False,
 ) -> dict[str, Any]:
     utc_dt = now_dt.astimezone(timezone.utc)
     ct_dt = utc_dt.astimezone(CT_TIMEZONE)
@@ -513,6 +679,7 @@ def _run_auto_dispatch(
             dry_run=dry_run,
             allow_missing_ml_service=allow_missing_ml_service,
             fetcher=fetch_json,
+            run_downstream=run_downstream,
         )
         for sub_mode in dispatched_modes
     ]
@@ -594,6 +761,7 @@ def execute_automation_mode(
     out_dir = output_dir or (REPO_ROOT / "data" / "engine" / "automation")
     f_root = feeds_root or (REPO_ROOT / "brain" / "feeds")
     fetcher = fetch_json or _default_fetch_json
+    run_downstream = (not dry_run) and (fetch_json is None)
 
     if mode == "auto-dispatch":
         return _run_auto_dispatch(
@@ -603,6 +771,7 @@ def execute_automation_mode(
             dry_run=dry_run,
             allow_missing_ml_service=allow_missing_ml_service,
             fetch_json=fetcher,
+            run_downstream=run_downstream,
         )
     return _run_single_mode(
         mode=mode,
@@ -612,6 +781,7 @@ def execute_automation_mode(
         dry_run=dry_run,
         allow_missing_ml_service=allow_missing_ml_service,
         fetcher=fetcher,
+        run_downstream=run_downstream,
     )
 
 

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import activeDkPoolData from "@/lib/fantasy/active-dk-nfl-pool.json";
+import {
+  loadActiveDkNflPool,
+  selectPrimaryClassicSlate,
+} from "@/lib/fantasy/live-nfl-dfs-store";
 import { FantasyShell } from "@/components/fantasy/fantasy-shell";
 import {
   DfsCommandCenter,
@@ -16,6 +19,7 @@ import {
 import { NflAnalyticsTabs } from "@/components/nfl/nfl-analytics-tabs";
 import { getViewerEntitlements } from "@/lib/pricing/tier-access";
 import { getStage5GateStatus, type Stage5GateStatus } from "@/lib/packages/stage5-gate";
+import { resolveActiveNflSlate } from "@/lib/packages/current-slate-meta";
 import { membershipCheckoutAvailability } from "@/lib/packages/two-door-offers";
 import { FREE_WAR_ROOM_WHOP_URL } from "@/lib/conversion/week12-primetime-config";
 import { MembershipPlans } from "@/app/packages/_components/two-door-checkout";
@@ -68,28 +72,33 @@ async function getBoundedStage5GateStatus(timeoutMs = 2500): Promise<Stage5GateS
 }
 
 export default async function DfsSuitePage() {
-  const [viewer, gate] = await Promise.all([
+  const [viewer, gate, loadedPool] = await Promise.all([
     getViewerEntitlements().catch(() => ({
       canUseFantasyFull: false,
     })),
     getBoundedStage5GateStatus(),
+    loadActiveDkNflPool(),
   ]);
   const membershipAvailability = membershipCheckoutAvailability();
+  const activePool = loadedPool.pool;
+  const fallbackMeta = resolveActiveNflSlate(new Date());
 
-  const week = activeDkPoolData.week ?? 13;
-  const season = activeDkPoolData.season ?? 2026;
-  const mainSlate = activeDkPoolData.slates.find((s) => s.draftGroupId === 157298);
-  const slateGamesCount = mainSlate?.gameCount ?? activeDkPoolData.games.length;
-  const allPoolPlayers = activeDkPoolData.players as unknown as readonly DfsCommandPlayer[];
+  const week = activePool.week ?? fallbackMeta.week;
+  const season = activePool.season ?? fallbackMeta.season;
+  const mainSlate = selectPrimaryClassicSlate(activePool.slates);
+  const mainDraftGroupId = mainSlate?.draftGroupId ?? 0;
+  const mainDraftGroupKey = mainDraftGroupId ? String(mainDraftGroupId) : "";
+  const slateGamesCount = mainSlate?.gameCount ?? activePool.games.length;
+  const allPoolPlayers = activePool.players as unknown as readonly DfsCommandPlayer[];
   const mainClassicCandidates: DfsPreviewCandidate[] = allPoolPlayers
-    .filter((p) => p.slateIds.includes(157298))
+    .filter((p) => (mainDraftGroupId ? p.slateIds.includes(mainDraftGroupId) : p.salary > 0))
     .map((p) => ({
       id: p.id,
       name: p.name,
       pos: p.pos,
       team: p.team,
       opp: p.opp,
-      salary: p.draftableByDg?.["157298"]?.salary ?? p.salary,
+      salary: (mainDraftGroupKey ? p.draftableByDg?.[mainDraftGroupKey]?.salary : undefined) ?? p.salary,
       proj: p.proj,
       status: p.status,
       floor: p.floor,
@@ -101,15 +110,21 @@ export default async function DfsSuitePage() {
     4,
   );
   const slatesForViewer = viewer.canUseFantasyFull
-    ? (activeDkPoolData.slates as unknown as readonly SlateMeta[])
+    ? (activePool.slates as unknown as readonly SlateMeta[])
     : [];
   const gamesForViewer = viewer.canUseFantasyFull
-    ? (activeDkPoolData.games as unknown as readonly GameOddsMeta[])
+    ? (activePool.games as unknown as readonly GameOddsMeta[])
     : [];
   const fullPoolForViewer = viewer.canUseFantasyFull ? allPoolPlayers : [];
 
-  const slateLabel = `NFL Week ${week} | ${slateGamesCount} Main Classic games | ${activeDkPoolData.slates.length} DraftKings slates`;
-  const note = `${slateLabel}. DraftKings (Live) salaries and Custom CSV Import run from bundled Week ${week} snapshots with zero overnight database wakeups. Modeled field ownership uses calibrated salary/value bands.`;
+  const slateLabel = `NFL Week ${week} | ${slateGamesCount} Main Classic games | ${activePool.slates.length} DraftKings slates`;
+  const sourceNote =
+    loadedPool.source === "neon"
+      ? "live Neon DFS sync"
+      : loadedPool.source === "warm-cache"
+        ? "warm DFS cache"
+        : `bundled Week ${week} snapshot`;
+  const note = `${slateLabel}. DraftKings (Live) salaries and Custom CSV Import run from ${sourceNote} with zero overnight database wakeups. Modeled field ownership uses calibrated salary/value bands.`;
 
   const upcomingPreviews = upcomingOnly(getActiveUpcomingWriteups()).filter(
     (w) => w.windowSlot !== "TNF" && !/^\s*JAX\s*@\s*BAL\s*$/i.test(w.matchup),
@@ -121,7 +136,7 @@ export default async function DfsSuitePage() {
       accent="plasma"
       projectionsBadge={false}
       title="DraftKings DFS Sim Workbench & Pool."
-      intro="Live Week 13 DraftKings Classic and Showdown slates, correlated multi-lineup simulation, formula-safe CSV export, and instant pre-kickoff lineup repair."
+      intro={`Live Week ${week} DraftKings Classic and Showdown slates, correlated multi-lineup simulation, formula-safe CSV export, and instant pre-kickoff lineup repair.`}
       note={note}
       wide
     >
@@ -134,7 +149,7 @@ export default async function DfsSuitePage() {
         canUseFullPortfolio={viewer.canUseFantasyFull}
         season={season}
         week={week}
-        generatedUtc={activeDkPoolData.generatedUtc}
+        generatedUtc={activePool.generatedUtc}
         slates={slatesForViewer}
         games={gamesForViewer}
         midTierPreview={midTierPreview}
@@ -304,7 +319,7 @@ export default async function DfsSuitePage() {
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.16em] text-plasma">
-              Instant Whop Checkout | Full 19-Slate DraftKings Workbench &amp; Lineup Cores
+              Instant Whop Checkout | Full Multi-Slate DraftKings Workbench &amp; Lineup Cores
             </p>
             <h2 className="mt-1 font-display text-2xl font-semibold text-ion-white">
               Unlock Full DFS Lineup Cores &amp; Official Game Picks

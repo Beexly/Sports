@@ -85,7 +85,9 @@
         "--allow-missing-ml-service"
       ],
       "script_paths": [
-        "scripts/ops/run_nfl_nba_hands_off_automation.py"
+        "scripts/ops/run_nfl_nba_hands_off_automation.py",
+        "scripts/ops/publish_nfl_slate_to_neon.py",
+        "scripts/ops/publish_founder_command_brief_to_neon.py"
       ],
       "schedules": [
         {
@@ -142,6 +144,16 @@
           "name": "gse-hands-off-monthu-t85m-inactives",
           "cron": "45 23 * * 1,4",
           "purpose": "Mon/Thu 5:45 PM CT T-85m/90m official inactives"
+        },
+        {
+          "name": "gse-hands-off-midday-rollover-tuesat",
+          "cron": "0 18 * * 2,3,4,5,6",
+          "purpose": "12:00 CT Tue-Sat NFL Week rollover + NBA pretip sync"
+        },
+        {
+          "name": "gse-hands-off-late-westcoast-nba",
+          "cron": "0 2 * * *",
+          "purpose": "20:00 CT daily late West Coast NBA pretip lock & primetime check"
         }
       ],
       "memory": "1Gi",
