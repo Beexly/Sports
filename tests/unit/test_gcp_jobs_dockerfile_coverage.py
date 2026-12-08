@@ -109,6 +109,7 @@ def test_dockerfile_and_gcloudignore_include_all_loaded_local_subpackages() -> N
 
     assert not missing_docker, f"Missing COPY directives in {DOCKERFILE_PATH.name}: {missing_docker}"
     assert not missing_ignore, f"Missing allowlist entries in {GCLOUDIGNORE_PATH.name}: {missing_ignore}"
+    assert "libgomp1" in dockerfile_text, f"{DOCKERFILE_PATH.name} must install libgomp1 for lightgbm/OpenMP"
 
 
 @pytest.mark.parametrize("rel_file", REQUIRED_DATA_FILES)

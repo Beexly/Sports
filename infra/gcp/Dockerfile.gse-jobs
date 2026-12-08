@@ -2,6 +2,10 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends libgomp1 \
+  && rm -rf /var/lib/apt/lists/*
+
 RUN pip install --no-cache-dir \
   requests \
   httpx \
@@ -76,4 +80,5 @@ COPY data/calibration/*.json /app/data/calibration/
 COPY data/engine/x_api_nfl_nba_situational_intel_2026_12_04.json /app/data/engine/x_api_nfl_nba_situational_intel_2026_12_04.json
 
 ENV PYTHONPATH=/app
+RUN python -c "import lightgbm, xgboost, catboost, pulp, psycopg, polars, duckdb, scripts.ops.publish_nba_slate_to_neon, scripts.ops.nba_connected_game_workflow, intelligence.nba.dfs.nba_dk_classic_and_showdown_optimizer"
 CMD ["python", "scripts/ops/gse_ev_pickem_scanner.py", "--upload-cloud", "--persist-neon"]
