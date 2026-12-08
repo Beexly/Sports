@@ -2113,6 +2113,38 @@ def _render_slate_markdown_dossier(
     return md_text
 
 
+def _select_eligible_events(
+    raw_events: Sequence[Mapping[str, Any]],
+    *,
+    allow_started_games: bool,
+    wanted_set: Set[str],
+    yyyymmdd: str,
+) -> List[Dict[str, Any]]:
+    selected_events: List[Dict[str, Any]] = []
+    for ev in raw_events:
+        away = normalize_nba_team(ev.get("away_team"))
+        home = normalize_nba_team(ev.get("home_team"))
+        if not away or not home:
+            continue
+        state = str(ev.get("status_state") or "pre").lower()
+        if not allow_started_games and state != "pre":
+            continue
+        key = f"{away}@{home}"
+        if wanted_set and key not in wanted_set:
+            continue
+        selected_events.append(
+            {
+                "event_id": to_ascii(str(ev.get("event_id") or f"{yyyymmdd}_{away}_{home}")),
+                "away_team": away,
+                "home_team": home,
+                "matchup": key,
+                "tipoff_utc": _utc_iso(_parse_utc(ev.get("date"))),
+                "status_state": state,
+            }
+        )
+    return selected_events
+
+
 def run_nba_connected_game_workflow(
     *,
     slate_date: Optional[str] = None,
@@ -2138,6 +2170,7 @@ def run_nba_connected_game_workflow(
 ) -> Dict[str, Any]:
     """Execute full 6-stage NBA Connected Game Workflow across tonight's NBA slate."""
     now_utc = datetime.now(timezone.utc)
+    auto_date_mode = slate_date is None
     eff_slate_date = slate_date or _default_slate_date(now_utc)
     yyyymmdd = eff_slate_date.replace("-", "")
 
@@ -2148,32 +2181,41 @@ def run_nba_connected_game_workflow(
         else fetch_espn_scoreboard(date_yyyymmdd=yyyymmdd, use_cache=use_cache)
     )
     raw_events = list(eff_scoreboard.get("events") or [])
+    wanted_set = {m.strip().upper() for m in (only_matchups or []) if m.strip()}
+    selected_events = _select_eligible_events(
+        raw_events,
+        allow_started_games=allow_started_games,
+        wanted_set=wanted_set,
+        yyyymmdd=yyyymmdd,
+    )
+
+    if (
+        (not raw_events or not selected_events)
+        and auto_date_mode
+        and scoreboard_data is None
+        and not allow_started_games
+    ):
+        next_date = (
+            datetime.strptime(eff_slate_date, "%Y-%m-%d").date() + timedelta(days=1)
+        ).isoformat()
+        next_yyyymmdd = next_date.replace("-", "")
+        next_sb = fetch_espn_scoreboard(date_yyyymmdd=next_yyyymmdd, use_cache=use_cache)
+        next_raw = list(next_sb.get("events") or [])
+        next_selected = _select_eligible_events(
+            next_raw,
+            allow_started_games=allow_started_games,
+            wanted_set=wanted_set,
+            yyyymmdd=next_yyyymmdd,
+        )
+        if next_selected:
+            eff_slate_date = next_date
+            yyyymmdd = next_yyyymmdd
+            eff_scoreboard = dict(next_sb)
+            raw_events = next_raw
+            selected_events = next_selected
+
     if not raw_events:
         raise RuntimeError(f"No NBA scoreboard events found for slate_date={eff_slate_date}")
-
-    wanted_set = {m.strip().upper() for m in (only_matchups or []) if m.strip()}
-    selected_events: List[Dict[str, Any]] = []
-    for ev in raw_events:
-        away = normalize_nba_team(ev.get("away_team"))
-        home = normalize_nba_team(ev.get("home_team"))
-        if not away or not home:
-            continue
-        state = str(ev.get("status_state") or "pre").lower()
-        if not allow_started_games and state != "pre":
-            continue
-        key = f"{away}@{home}"
-        if wanted_set and key not in wanted_set:
-            continue
-        selected_events.append(
-            {
-                "event_id": to_ascii(str(ev.get("event_id") or f"{yyyymmdd}_{away}_{home}")),
-                "away_team": away,
-                "home_team": home,
-                "matchup": key,
-                "tipoff_utc": _utc_iso(_parse_utc(ev.get("date"))),
-                "status_state": state,
-            }
-        )
 
     if not selected_events:
         raise RuntimeError(f"No eligible pre-tipoff NBA games found on slate_date={eff_slate_date}")

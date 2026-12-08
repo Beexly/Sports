@@ -86,8 +86,8 @@ type PacketDelegate = {
     };
   }) => Promise<Record<string, unknown> | null>;
   findFirst?: (args: {
-    where: { windowSlot: string };
-    orderBy: { sealedAt: "desc" };
+    where: { windowSlot: string | { in: readonly string[] } };
+    orderBy: unknown;
     select: {
       payloadJson?: true;
       dfsJson?: true;
@@ -187,8 +187,8 @@ export async function loadFounderCommandBrief(
         }),
         typeof delegate.findFirst === "function"
           ? delegate.findFirst({
-              where: { windowSlot: "daily_slate" },
-              orderBy: { sealedAt: "desc" },
+              where: { windowSlot: { in: ["DAILY_MORNING", "daily_slate"] } },
+              orderBy: [{ slateDate: "desc" }, { sealedAt: "desc" }],
               select: {
                 payloadJson: true,
                 dfsJson: true,

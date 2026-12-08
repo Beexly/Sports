@@ -446,7 +446,7 @@ export async function loadNbaSlateFromNeonIfAwake(
       nbaSealedSlatePacket?: {
         findFirst?: (args: {
           where: { windowSlot: string | { in: readonly string[] } };
-          orderBy: { sealedAt: "desc" };
+          orderBy: unknown;
         }) => Promise<{
           slateDate: string;
           sealedAt: Date;
@@ -460,7 +460,7 @@ export async function loadNbaSlateFromNeonIfAwake(
       typeof findFirst === "function"
         ? await findFirst({
             where: { windowSlot: { in: DAILY_SLATE_WINDOW_SLOTS } },
-            orderBy: { sealedAt: "desc" },
+            orderBy: [{ slateDate: "desc" }, { sealedAt: "desc" }],
           })
         : null;
     if (!packet) return null;

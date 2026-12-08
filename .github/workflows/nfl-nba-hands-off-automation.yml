@@ -96,7 +96,7 @@ jobs:
         shell: bash
         run: |
           python -m pip install --upgrade pip
-          pip install requests httpx numpy pandas pyarrow polars duckdb scipy scikit-learn "psycopg[binary]" boto3
+          pip install requests httpx numpy pandas pyarrow polars duckdb scipy scikit-learn lightgbm xgboost catboost jsonschema pymupdf beautifulsoup4 pulp "psycopg[binary]" boto3
 
       - name: Run 07:00 CT Postgame Settlement (NBA daily + NFL Mon/Tue/Fri)
         if: steps.sleep_guard.outputs.skip != 'true' && (github.event.schedule == '0 13 * * *' || github.event.inputs.mode == 'nba-postgame-settle' || github.event.inputs.mode == 'nfl-postgame-settle')

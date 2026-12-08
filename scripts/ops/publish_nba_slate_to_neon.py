@@ -442,6 +442,29 @@ def publish_slate_packet(
     )
     stage0 = _read_json_optional(DATA_NBA_DIR / "stage0_truth_latest.json")
     slate_date = _resolve_slate_date(slate_date_override, summary, stage0, ref_utc)
+
+    if slate_date_override is None and not dry_run:
+        today_et = (ref_utc - timedelta(hours=5)).date()
+        try:
+            parsed_slate_date = datetime.strptime(slate_date, "%Y-%m-%d").date()
+        except ValueError:
+            parsed_slate_date = today_et
+        if (today_et - parsed_slate_date).days > 1:
+            return {
+                "ok": False,
+                "packet_id": f"nba_daily_{slate_date}_{LOCK_VERSION}",
+                "slate_date": slate_date,
+                "window_slot": WINDOW_SLOT,
+                "lock_version": LOCK_VERSION,
+                "readiness_tier": TIER_B_LABEL,
+                "publish_official_picks_allowed": False,
+                "paper_ledger_only": True,
+                "dry_run": dry_run,
+                "sleep_window_active": is_neon_sleep_window(ref_utc),
+                "persisted": False,
+                "skipped_reason": f"STALE_SLATE_DATE_GUARD:{slate_date}<{today_et.isoformat()}",
+            }
+
     if stage0 is None:
         stage0 = _read_json_optional(DATA_NBA_DIR / f"stage0_truth_{slate_date}.json")
 

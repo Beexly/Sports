@@ -320,7 +320,7 @@ describe("NBA Props Cheatsheet API and UI", () => {
 
     expect(dbMocks.findFirst).toHaveBeenCalledWith({
       where: { windowSlot: { in: ["DAILY_MORNING", "daily_slate"] } },
-      orderBy: { sealedAt: "desc" },
+      orderBy: [{ slateDate: "desc" }, { sealedAt: "desc" }],
     });
     expect(payload.sleepWindow.active).toBe(false);
     expect(payload.sleepWindow.neonTouched).toBe(true);

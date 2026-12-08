@@ -315,17 +315,31 @@ def _run_nba_pretip_sync(
             degraded_reasons.append(f"espn_nba_injuries_error:{type(exc).__name__}")
 
         if run_downstream:
-            nba_pipeline_steps.append(_run_bounded_py_step("scripts/ops/nba_connected_game_workflow.py"))
-            nba_pipeline_steps.append(
-                _run_bounded_py_step("intelligence/nba/dfs/nba_dk_classic_and_showdown_optimizer.py")
+            wf_step = _run_bounded_py_step(
+                "scripts/ops/nba_connected_game_workflow.py",
+                ("--no-cache",),
             )
-            try:
-                from scripts.ops.publish_nba_slate_to_neon import publish_slate_packet
+            nba_pipeline_steps.append(wf_step)
+            dfs_step = _run_bounded_py_step(
+                "intelligence/nba/dfs/nba_dk_classic_and_showdown_optimizer.py",
+                ("--no-cache",),
+            )
+            nba_pipeline_steps.append(dfs_step)
+            if bool(wf_step.get("ok")):
+                try:
+                    from scripts.ops.publish_nba_slate_to_neon import publish_slate_packet
 
-                neon_nba_publish = publish_slate_packet(now_utc=now_dt)
-            except Exception as exc:
-                LOGGER.warning("NBA Neon publish warning: %s", exc)
-                neon_nba_publish = {"ok": False, "error": f"{type(exc).__name__}:{exc}"}
+                    neon_nba_publish = publish_slate_packet(now_utc=now_dt)
+                except Exception as exc:
+                    LOGGER.warning("NBA Neon publish warning: %s", exc)
+                    neon_nba_publish = {"ok": False, "error": f"{type(exc).__name__}:{exc}"}
+            else:
+                degraded_reasons.append("nba_workflow_step_failed")
+                neon_nba_publish = {
+                    "ok": False,
+                    "persisted": False,
+                    "skipped_reason": "UPSTREAM_NBA_WORKFLOW_FAILED",
+                }
             try:
                 from scripts.ops.publish_founder_command_brief_to_neon import (
                     publish_founder_command_brief_to_neon,

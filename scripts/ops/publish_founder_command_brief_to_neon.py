@@ -123,8 +123,8 @@ def _fetch_neon_packets_snapshot(conn: Any) -> Dict[str, Dict[str, Any]]:
             SELECT "id", "slateDate", "windowSlot", "readinessTier", "publishOfficialPicksAllowed",
                    "payloadJson", "dfsJson", "sealedAt"
             FROM "nba_sealed_slate_packets"
-            WHERE "windowSlot" = 'daily_slate'
-            ORDER BY "sealedAt" DESC
+            WHERE "windowSlot" IN ('DAILY_MORNING', 'daily_slate')
+            ORDER BY "slateDate" DESC, "sealedAt" DESC
             LIMIT 1
             """
         )

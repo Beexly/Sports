@@ -12,6 +12,12 @@ RUN pip install --no-cache-dir \
   duckdb \
   scipy \
   scikit-learn \
+  lightgbm \
+  xgboost \
+  catboost \
+  jsonschema \
+  beautifulsoup4 \
+  pulp \
   "psycopg[binary]" \
   pymupdf \
   boto3

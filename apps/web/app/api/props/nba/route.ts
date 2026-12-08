@@ -1001,7 +1001,7 @@ async function loadNbaPropsPacketFromNeonIfAwake(now: Date = new Date()): Promis
       nbaSealedSlatePacket?: {
         findFirst?: (args: {
           where: { windowSlot: { in: readonly string[] } };
-          orderBy: { sealedAt: "desc" };
+          orderBy: unknown;
         }) => Promise<{ payloadJson?: unknown } | null>;
       };
     };
@@ -1010,7 +1010,7 @@ async function loadNbaPropsPacketFromNeonIfAwake(now: Date = new Date()): Promis
       typeof findFirst === "function"
         ? await findFirst({
             where: { windowSlot: { in: ["DAILY_MORNING", "daily_slate"] } },
-            orderBy: { sealedAt: "desc" },
+            orderBy: [{ slateDate: "desc" }, { sealedAt: "desc" }],
           })
         : null;
     const rawPayload = packet?.payloadJson;

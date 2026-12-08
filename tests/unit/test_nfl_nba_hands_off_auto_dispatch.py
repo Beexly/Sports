@@ -382,3 +382,35 @@ def test_nba_pretip_run_downstream_uses_publish_slate_packet(tmp_path: Path, mon
     assert mock_brief.call_count == 1
     assert res["neon_nba_publish"]["ok"] is True
     assert res["founder_brief_publish"]["ok"] is True
+
+
+def test_nba_pretip_run_downstream_skips_neon_when_workflow_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from unittest.mock import MagicMock
+    import scripts.ops.publish_founder_command_brief_to_neon as brief_mod
+    import scripts.ops.publish_nba_slate_to_neon as nba_mod
+    from scripts.ops import run_nfl_nba_hands_off_automation as mod
+
+    mock_pub = MagicMock(return_value={"ok": True, "id": "should_not_run"})
+    mock_brief = MagicMock(return_value={"ok": True, "id": "founder_daily_command_brief_v1_latest"})
+
+    def _fail_wf(rel_script: str, args: tuple[str, ...] = ()) -> dict:
+        return {"script": rel_script, "returncode": 1, "ok": False}
+
+    monkeypatch.setattr(mod, "_run_bounded_py_step", _fail_wf)
+    monkeypatch.setattr(nba_mod, "publish_slate_packet", mock_pub)
+    monkeypatch.setattr(brief_mod, "publish_founder_command_brief_to_neon", mock_brief)
+
+    res = mod._run_nba_pretip_sync(
+        now_dt=parse_utc_timestamp("2026-12-08T22:30:00Z"),
+        output_dir=tmp_path,
+        dry_run=False,
+        fetch_json=lambda _u: {"events": [], "injuries": []},
+        run_downstream=True,
+    )
+    assert mock_pub.call_count == 0
+    assert res["neon_nba_publish"]["ok"] is False
+    assert res["neon_nba_publish"]["skipped_reason"] == "UPSTREAM_NBA_WORKFLOW_FAILED"
+    assert "nba_workflow_step_failed" in res["degraded_reasons"]
+
