@@ -27,4 +27,15 @@ describe("2609-01337v1 LEAP: Likelihood Elicitation and Aggregation for", () => 
     for (let i = 1; i < fit.length; i++) expect(fit[i]).toBeGreaterThanOrEqual(fit[i - 1]!);
     expect(mod.poolAdjacentViolators([])).toBeNull();
   });
+  it("LEAP tempered likelihood aggregation computes posterior and LOO deltas", () => {
+    const res = mod.leapLikelihoodAggregate(0.5, [0.4, -0.1], 1.0);
+    expect(res).not.toBeNull();
+    expect(res!.posteriorProb).toBeCloseTo(0.574442516811659, 12);
+    expect(res!.looDeltas).toHaveLength(2);
+    expect(res!.looDeltas[0]!).toBeCloseTo(0.09942170429059904, 12);
+    expect(res!.looDeltas[1]!).toBeCloseTo(-0.02424514330079297, 12);
+    expect(mod.leapLikelihoodAggregate(0, [0.2])).toBeNull();
+    expect(mod.leapLikelihoodAggregate(0.5, [0.2], 0)).toBeNull();
+  });
 });
+

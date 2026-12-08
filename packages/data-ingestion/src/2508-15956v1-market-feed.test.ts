@@ -32,4 +32,27 @@ describe("2508-15956v1 Dynamic Graph-Based Forecasts of Bookmakers' Odds", () =>
   it("steam magnitude takes the largest absolute move", () => {
     expect(mod.steamMagnitude([0.5, -2.5, 1])).toBeCloseTo(2.5, 10);
   });
+  it("dynamic odds graph WLS solver recovers relative team strengths and detects anomalies", () => {
+    const fit = mod.fitDynamicOddsGraphRatings(
+      [
+        { homeIdx: 0, awayIdx: 1, spread: 4.0, ageSteps: 1 },
+        { homeIdx: 1, awayIdx: 2, spread: 3.0, ageSteps: 1 },
+        { homeIdx: 0, awayIdx: 2, spread: 7.0, ageSteps: 0 },
+      ],
+      0.95,
+      0.01,
+    );
+    expect(fit).not.toBeNull();
+    expect(fit!.ratings).toHaveLength(3);
+    const pred02 = fit!.ratings[0]! - fit!.ratings[2]!;
+    expect(pred02).toBeCloseTo(7.0, 1);
+
+    const anomaly = mod.detectOddsGraphLineAnomaly(10.5, pred02, 1.0, 2.0);
+    expect(anomaly?.isAnomaly).toBe(true);
+    const normal = mod.detectOddsGraphLineAnomaly(7.2, pred02, 1.0, 2.0);
+    expect(normal?.isAnomaly).toBe(false);
+    expect(mod.fitDynamicOddsGraphRatings([])).toBeNull();
+    expect(mod.detectOddsGraphLineAnomaly(1, 1, 0)).toBeNull();
+  });
 });
+

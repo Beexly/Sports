@@ -1,7 +1,7 @@
 /**
  * A Market-Calibrated Accelerated Failure Time Model for In-Play Football Forecasting
  *
- * arXiv:2605.16066v1 · lane:calibration · verdict:ADAPT · owner:Mimo · doctrine:BASELINE
+ * arXiv:2605.16066v1 | lane:calibration | verdict:ADAPT | owner:Mimo | doctrine:BASELINE
  *
  * Mechanism: Calibration diagnostics: Brier score, clamped log-loss, binned reliability diagrams with expected calibration error, and pool-adjacent-violators isotonic recalibration.
  *
@@ -12,7 +12,7 @@
  * Accept into the engine lane if: (1) the kickoff-calibration objective is implemented and its identifiability fix (totals-equivalent market) documented; (2) held-out accuracy/RPS/log-loss reported against market-implied probabilities; (3) any profitability claim passes the goal-window-style timing control.
  *
  * ADDITIVE utility. Not wired into any live ingestion path (wiring changes production data flow and is a NEEDS HUMAN CALL).
- * Ingest role: calibration diagnostic. Live data: NO — pure offline transforms over stored snapshots / synthetic fixtures.
+ * Ingest role: calibration diagnostic. Live data: NO - pure offline transforms over stored snapshots / synthetic fixtures.
  * Pure module: no I/O, no network, no credentials. Fail-closed: malformed input returns null.
  */
 
@@ -140,3 +140,103 @@ export function poolAdjacentViolators(y: number[]): number[] | null {
   }
   return out;
 }
+
+export interface WeibullAftGoalResult {
+  readonly timeT: number;
+  readonly shapeK: number;
+  readonly linearPredictor: number;
+  readonly scaleLambda: number;
+  readonly survival: number;
+  readonly cdf: number;
+  readonly hazard: number;
+}
+
+/**
+ * Market-Calibrated Accelerated Failure Time Weibull Goal Survival (arXiv:2605.16066v1):
+ *   S(t) = exp(-(t * exp(-eta))^k), h(t) = k * exp(-eta) * (t * exp(-eta))^(k - 1).
+ */
+export function weibullAftGoalSurvival(
+  t: number,
+  shapeK: number,
+  linearPredictor: number,
+): WeibullAftGoalResult | null {
+  if (!isFiniteNumber(t) || !isFiniteNumber(shapeK) || !isFiniteNumber(linearPredictor)) {
+    return null;
+  }
+  if (t < 0 || shapeK <= 0) return null;
+  const clampedEta = Math.max(-30, Math.min(30, linearPredictor));
+  const scaleLambda = Math.exp(-clampedEta);
+  const u = t * scaleLambda;
+  const survival = Math.exp(-Math.pow(u, shapeK));
+  const hazard =
+    t === 0
+      ? shapeK === 1
+        ? scaleLambda
+        : 0
+      : shapeK * scaleLambda * Math.pow(u, shapeK - 1);
+
+  return {
+    timeT: t,
+    shapeK,
+    linearPredictor,
+    scaleLambda,
+    survival,
+    cdf: 1 - survival,
+    hazard,
+  };
+}
+
+export interface MarketInitialisedStrengthResult {
+  readonly normHomeWin: number;
+  readonly normDraw: number;
+  readonly normAwayWin: number;
+  readonly totalPaceFactor: number;
+  readonly homeAttackStrength: number;
+  readonly awayAttackStrength: number;
+  readonly drawSuppressionFactor: number;
+  readonly identifiabilityAnchoredByTotal: true;
+}
+
+/**
+ * Anchor AFT scoring level and team strength priors using de-vigged kickoff 3-way odds
+ * (resolving early-season identifiability via total scoring / draw-rate anchoring).
+ */
+export function fitMarketInitialisedTeamStrengths(
+  impliedHomeWin: number,
+  impliedDraw: number,
+  impliedAwayWin: number,
+  alphaScale = 1.0,
+): MarketInitialisedStrengthResult | null {
+  if (
+    !isFiniteNumber(impliedHomeWin) ||
+    !isFiniteNumber(impliedDraw) ||
+    !isFiniteNumber(impliedAwayWin) ||
+    !isFiniteNumber(alphaScale)
+  ) {
+    return null;
+  }
+  if (impliedHomeWin <= 0 || impliedDraw <= 0 || impliedAwayWin <= 0 || alphaScale <= 0) {
+    return null;
+  }
+  const s = impliedHomeWin + impliedDraw + impliedAwayWin;
+  if (s <= 0) return null;
+  const normHomeWin = impliedHomeWin / s;
+  const normDraw = impliedDraw / s;
+  const normAwayWin = impliedAwayWin / s;
+
+  const totalPaceFactor = alphaScale * (1 - normDraw);
+  const halfLogDiff = 0.5 * Math.log(normHomeWin / normAwayWin);
+  const baseLevel = Math.log(Math.max(1e-6, totalPaceFactor));
+
+  return {
+    normHomeWin,
+    normDraw,
+    normAwayWin,
+    totalPaceFactor,
+    homeAttackStrength: baseLevel + halfLogDiff,
+    awayAttackStrength: baseLevel - halfLogDiff,
+    drawSuppressionFactor: 1 - normDraw,
+    identifiabilityAnchoredByTotal: true,
+  };
+}
+

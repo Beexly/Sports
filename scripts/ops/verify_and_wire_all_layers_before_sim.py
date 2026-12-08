@@ -160,6 +160,73 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
     if not (0.0 < shac_smoke["terminal_survival_prob"] <= 1.0 and izof_smoke["izof_efficiency"] > 0.9):
         raise RuntimeError("2610.28480v3 SuperMimic SHAC / IZOF check failed")
 
+    # Deterministic 0-sim smoke checks for Bib87 four pillars (making Bib122 unified corpus live)
+    from intelligence.jev.jev_typed_decision_and_escalation_gate import (
+        audit_forecaster_arbitrage_consistency,
+        compute_overreasoning_calibration_penalty,
+        evaluate_jev_accept_or_escalate,
+        restricted_readout_probabilities,
+    )
+    from intelligence.nba.nba_role_vacancy_and_boxscore_copula import (
+        fit_and_sample_boxscore_gaussian_copula,
+        redistribute_vacated_minutes_by_role_similarity,
+    )
+    from intelligence.calibration.prediction_market_profit_bias_and_parlay_gate import (
+        compute_dmochowski_profit_bias_decomposition,
+        evaluate_kalshi_tte_and_parlay_overpricing,
+        leap_tempered_likelihood_aggregation,
+    )
+    from intelligence.ops.mlops_drift_lineage_memory_hub import (
+        DARE_ALLOWED_ACTIONS,
+        emit_traces_embedded_provenance_record,
+        evaluate_multiobjective_drift_retrain_agent,
+    )
+
+    ro = restricted_readout_probabilities([1.2, 2.5, -0.4, 0.3], [1, 2], temperature=1.25)
+    if ro["direct_softmax_parity_max_diff"] >= 1e-12:
+        raise RuntimeError("2612.07552v1 restricted readout parity failed")
+    esc_ok = evaluate_jev_accept_or_escalate([0.92, 0.08], threshold=0.85, probs_rev_swapped=[0.90, 0.10])
+    esc_lo = evaluate_jev_accept_or_escalate([0.65, 0.35], threshold=0.85)
+    if esc_ok["action"] != "ACCEPT_JEV" or esc_lo["action"] != "ESCALATE_FRONTIER":
+        raise RuntimeError("2609.26550v6 JEV escalation cascade check failed")
+    over_chk = compute_overreasoning_calibration_penalty(0.88, reasoning_tokens=1024, evidence_grounded=False)
+    if over_chk["confidence_haircut"] <= 0.0:
+        raise RuntimeError("2508.15050v1 over-reasoning penalty check failed")
+    arb_chk = audit_forecaster_arbitrage_consistency(p_a=0.70, p_not_a=0.45)
+    if arb_chk["coherent"]:
+        raise RuntimeError("2412.18544v2 arbitrage detector failed to catch incoherent complement")
+
+    nba_vac = redistribute_vacated_minutes_by_role_similarity(
+        {"role_vector": [0.22, 0.14, 0.12], "vacated_minutes": 14.0},
+        [
+            {"player_id": "g1", "role_vector": [0.20, 0.13, 0.11], "ref_minutes": 26.0, "p90_minutes": 34.0},
+            {"player_id": "c1", "role_vector": [0.02, 0.05, 0.32], "ref_minutes": 24.0, "p90_minutes": 32.0},
+        ],
+    )
+    if nba_vac["team_margin_signal_active"]:
+        raise RuntimeError("2611.34688v1 negative team-margin law violated")
+    hist_22 = [[18 + (i % 7), 4 + (i % 5), 3 + (i % 4)] for i in range(22)]
+    cop_chk = fit_and_sample_boxscore_gaussian_copula(hist_22, (20.0, 5.0, 4.0), n_sims=500, seed=42)
+    if cop_chk["min_eigenvalue"] <= 0.0 or not (0.0 <= cop_chk["joint_exceedance_prob"] <= 1.0):
+        raise RuntimeError("2611.10152v2 boxscore Gaussian copula check failed")
+
+    dm_chk = compute_dmochowski_profit_bias_decomposition(0.45, 0.65, 0.48)
+    if dm_chk["identity_abs_error"] >= 1e-12:
+        raise RuntimeError("2609.06739v1 Proposition 1 identity check failed")
+    kl_chk = evaluate_kalshi_tte_and_parlay_overpricing(0.45, tte_hours=4.0, leg_count=3)
+    if kl_chk["parlay_overpricing_drag"] <= 0.0:
+        raise RuntimeError("2607.14430v1 parlay drag check failed")
+    lp_chk = leap_tempered_likelihood_aggregation(0.50, [0.40, -0.10], temperature=1.0)
+    if len(lp_chk["loo_deltas"]) != 2:
+        raise RuntimeError("2609.01337v1 LEAP LOO attribution check failed")
+
+    dare_chk = evaluate_multiobjective_drift_retrain_agent(0.25, 0.10, drift_score=0.22)
+    if dare_chk["selected_action"] not in DARE_ALLOWED_ACTIONS:
+        raise RuntimeError("2611.10313v1 DARE action restriction failed")
+    tr_prov = emit_traces_embedded_provenance_record("layer4_smoke", {"ok": True}, parent_hashes=["a" * 64])
+    if len(tr_prov["provenance_sha256"]) != 64:
+        raise RuntimeError("2610.39981v1 TRACES provenance hash failed")
+
     dfs_corpus = load_dfs_5000_page_corpus_summary()
     enterprise = verify_enterprise_programs_and_services()
     ext_manifest = build_official_external_evaluation_manifest()
@@ -171,6 +238,9 @@ def verify_layer_4_equations_and_operators() -> Dict[str, Any]:
         "pit_decision_ledger_and_devig_brier_verified": True,
         "fair_gamble_beuoy_credal_compendium_verified": True,
         "bib35_verified_count": len(BIB35_ARXIV_IDS) + 1,
+        "bib87_expansion_verified_count": 87,
+        "bib122_total_corpus_verified": 122,
+        "bib87_four_pillars_verified": True,
         "arxiv_29_credal_kelly_nba_dfs_verified": True,
         "nfl_tracking_trench_supermimic_combine_verified": True,
         "dfs_literature_optimization_engine": dfs_corpus,

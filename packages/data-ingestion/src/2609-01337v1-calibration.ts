@@ -1,7 +1,7 @@
 /**
  * LEAP: Likelihood Elicitation and Aggregation for LLM-based Probabilistic Forecasting
  *
- * arXiv:2609.01337v1 · lane:calibration · verdict:ADAPT · owner:Hermes · doctrine:PROPRIETARY_EDGE
+ * arXiv:2609.01337v1 | lane:calibration | verdict:ADAPT | owner:Hermes | doctrine:PROPRIETARY_EDGE
  *
  * Mechanism: Calibration diagnostics: Brier score, clamped log-loss, binned reliability diagrams with expected calibration error, and pool-adjacent-violators isotonic recalibration.
  *
@@ -12,7 +12,7 @@
  * ADOPT if on the 2024-2025 window the posterior achieves Brier improvement >=0.010 over the engine-only forecast AND ECE improves by >=25% relative with no accuracy degradation; REJECT if Brier worsens on the test window or removing the engine prior performs comparably (the LLM evidence adds nothing beyond the prior).
  *
  * ADDITIVE utility. Not wired into any live ingestion path (wiring changes production data flow and is a NEEDS HUMAN CALL).
- * Ingest role: calibration diagnostic. Live data: NO — pure offline transforms over stored snapshots / synthetic fixtures.
+ * Ingest role: calibration diagnostic. Live data: NO - pure offline transforms over stored snapshots / synthetic fixtures.
  * Pure module: no I/O, no network, no credentials. Fail-closed: malformed input returns null.
  */
 
@@ -140,3 +140,66 @@ export function poolAdjacentViolators(y: number[]): number[] | null {
   }
   return out;
 }
+
+export interface LeapAggregateResult {
+  readonly priorProb: number;
+  readonly temperature: number;
+  readonly posteriorLogOdds: number;
+  readonly posteriorProb: number;
+  readonly looProbs: number[];
+  readonly looDeltas: number[];
+}
+
+function sigmoidSafe(z: number): number {
+  if (z >= 0) {
+    const ez = Math.exp(-Math.min(z, 60));
+    return 1 / (1 + ez);
+  }
+  const ez = Math.exp(Math.max(z, -60));
+  return ez / (1 + ez);
+}
+
+/**
+ * LEAP (arXiv:2609.01337v1) closed-form tempered Bayesian log-odds aggregation:
+ *   logit(p_post) = logit(p_prior) + sum_i (llr_i / temperature)
+ * along with per-item Leave-One-Out (LOO) attribution deltas.
+ */
+export function leapLikelihoodAggregate(
+  priorProb: number,
+  logLikelihoodRatios: number[],
+  temperature = 1.0,
+): LeapAggregateResult | null {
+  if (!isFiniteNumber(priorProb) || priorProb <= 0 || priorProb >= 1) return null;
+  if (!isFiniteNumber(temperature) || temperature <= 0) return null;
+  if (!Array.isArray(logLikelihoodRatios) || !logLikelihoodRatios.every(isFiniteNumber)) {
+    return null;
+  }
+
+  const p0 = Math.min(1 - 1e-9, Math.max(1e-9, priorProb));
+  const priorLogit = Math.log(p0 / (1 - p0));
+  let llrSum = 0;
+  for (const llr of logLikelihoodRatios) {
+    llrSum += llr / temperature;
+  }
+  const posteriorLogOdds = priorLogit + llrSum;
+  const posteriorProb = sigmoidSafe(posteriorLogOdds);
+
+  const looProbs: number[] = [];
+  const looDeltas: number[] = [];
+  for (const llr of logLikelihoodRatios) {
+    const looLogit = posteriorLogOdds - llr / temperature;
+    const pLoo = sigmoidSafe(looLogit);
+    looProbs.push(pLoo);
+    looDeltas.push(posteriorProb - pLoo);
+  }
+
+  return {
+    priorProb,
+    temperature,
+    posteriorLogOdds,
+    posteriorProb,
+    looProbs,
+    looDeltas,
+  };
+}
+

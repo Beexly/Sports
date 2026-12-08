@@ -1,7 +1,7 @@
 /**
  * Dynamic Graph-Based Forecasts of Bookmakers' Odds in Professional Tennis
  *
- * arXiv:2508.15956v1 · lane:markets · verdict:ADAPT · owner:Mimo · doctrine:BASELINE
+ * arXiv:2508.15956v1 | lane:markets | verdict:ADAPT | owner:Mimo | doctrine:BASELINE
  *
  * Mechanism: Market microstructure primitives: American-to-implied probability conversion, overround devigging by normalization, closing-line value, median consensus lines, and steam-move magnitude.
  *
@@ -12,7 +12,7 @@
  * ADAPT if on 2024 holdout: (a) closing-spread MAE <=3.0 points AND beats carry-forward by >=0.75 points, or (b) the anomaly detector flags >=10 verifiable news-driven line moves with precision >=50%; REJECT if neither holds.
  *
  * ADDITIVE utility. Not wired into any live ingestion path (wiring changes production data flow and is a NEEDS HUMAN CALL).
- * Ingest role: market feed normalizer. Live data: NO — pure offline transforms over stored snapshots / synthetic fixtures.
+ * Ingest role: market feed normalizer. Live data: NO - pure offline transforms over stored snapshots / synthetic fixtures.
  * Pure module: no I/O, no network, no credentials. Fail-closed: malformed input returns null.
  */
 
@@ -74,3 +74,173 @@ export function steamMagnitude(moves: number[]): number | null {
   if (moves.length === 0 || !moves.every(isFiniteNumber)) return null;
   return Math.max(...moves.map((v) => Math.abs(v)));
 }
+
+export interface DynamicOddsGraphEdge {
+  readonly homeIdx: number;
+  readonly awayIdx: number;
+  readonly spread: number;
+  readonly ageSteps: number;
+}
+
+export interface DynamicOddsGraphRatingsResult {
+  readonly ratings: number[];
+  readonly residualStd: number;
+  readonly decayGamma: number;
+  readonly ridgeLambda: number;
+}
+
+function solveLinearSystem(matrix: number[][], rhs: number[]): number[] | null {
+  const n = rhs.length;
+  const a = matrix.map((row, r) => [...row, rhs[r] as number]);
+
+  for (let col = 0; col < n; col++) {
+    let pivotRow = col;
+    let bestAbs = Math.abs(a[col]![col]!);
+    for (let r = col + 1; r < n; r++) {
+      const cand = Math.abs(a[r]![col]!);
+      if (cand > bestAbs) {
+        bestAbs = cand;
+        pivotRow = r;
+      }
+    }
+    if (bestAbs <= 1e-12) return null;
+    if (pivotRow !== col) {
+      const tmp = a[col]!;
+      a[col] = a[pivotRow]!;
+      a[pivotRow] = tmp;
+    }
+
+    const pivotVal = a[col]![col]!;
+    for (let r = col + 1; r < n; r++) {
+      const factor = a[r]![col]! / pivotVal;
+      for (let c = col; c <= n; c++) {
+        a[r]![c] = a[r]![c]! - factor * a[col]![c]!;
+      }
+    }
+  }
+
+  const sol = new Array<number>(n).fill(0);
+  for (let r = n - 1; r >= 0; r--) {
+    let acc = a[r]![n]!;
+    for (let c = r + 1; c < n; c++) {
+      acc -= a[r]![c]! * sol[c]!;
+    }
+    sol[r] = acc / a[r]![r]!;
+  }
+  return sol;
+}
+
+/**
+ * Dynamic Graph-Based Odds WLS Ridge Solver (arXiv:2508.15956v1):
+ * Solves (X^T W X + ridgeLambda * I) r = X^T W y with geometric decay weight w_e = gamma^ageSteps
+ * for matchup graph edges (homeIdx vs awayIdx, target spread = r_home - r_away).
+ */
+export function fitDynamicOddsGraphRatings(
+  edges: DynamicOddsGraphEdge[],
+  decayGamma = 0.95,
+  ridgeLambda = 0.05,
+): DynamicOddsGraphRatingsResult | null {
+  if (!Array.isArray(edges) || edges.length === 0) return null;
+  if (
+    !isFiniteNumber(decayGamma) ||
+    !isFiniteNumber(ridgeLambda) ||
+    decayGamma <= 0 ||
+    decayGamma > 1 ||
+    ridgeLambda <= 0
+  ) {
+    return null;
+  }
+
+  let maxIdx = -1;
+  for (const e of edges) {
+    if (
+      !Number.isInteger(e.homeIdx) ||
+      !Number.isInteger(e.awayIdx) ||
+      e.homeIdx < 0 ||
+      e.awayIdx < 0 ||
+      e.homeIdx === e.awayIdx ||
+      !isFiniteNumber(e.spread) ||
+      !isFiniteNumber(e.ageSteps) ||
+      e.ageSteps < 0
+    ) {
+      return null;
+    }
+    if (e.homeIdx > maxIdx) maxIdx = e.homeIdx;
+    if (e.awayIdx > maxIdx) maxIdx = e.awayIdx;
+  }
+
+  const nNodes = maxIdx + 1;
+  const xtwx: number[][] = Array.from({ length: nNodes }, () => new Array<number>(nNodes).fill(0));
+  const xtwy: number[] = new Array<number>(nNodes).fill(0);
+
+  for (let i = 0; i < nNodes; i++) {
+    xtwx[i]![i] = ridgeLambda;
+  }
+
+  for (const e of edges) {
+    const w = Math.pow(decayGamma, e.ageSteps);
+    const h = e.homeIdx;
+    const a = e.awayIdx;
+    xtwx[h]![h] = xtwx[h]![h]! + w;
+    xtwx[a]![a] = xtwx[a]![a]! + w;
+    xtwx[h]![a] = xtwx[h]![a]! - w;
+    xtwx[a]![h] = xtwx[a]![h]! - w;
+    xtwy[h] = xtwy[h]! + w * e.spread;
+    xtwy[a] = xtwy[a]! - w * e.spread;
+  }
+
+  const ratings = solveLinearSystem(xtwx, xtwy);
+  if (ratings === null || !ratings.every(isFiniteNumber)) return null;
+
+  let wSqErr = 0;
+  let wSum = 0;
+  for (const e of edges) {
+    const w = Math.pow(decayGamma, e.ageSteps);
+    const pred = (ratings[e.homeIdx] as number) - (ratings[e.awayIdx] as number);
+    const diff = e.spread - pred;
+    wSqErr += w * diff * diff;
+    wSum += w;
+  }
+  const residualStd = wSum > 0 ? Math.sqrt(Math.max(0, wSqErr / wSum)) : 0;
+
+  return {
+    ratings,
+    residualStd,
+    decayGamma,
+    ridgeLambda,
+  };
+}
+
+export interface OddsGraphAnomalyResult {
+  readonly isAnomaly: boolean;
+  readonly residual: number;
+  readonly zScore: number;
+  readonly zThreshold: number;
+}
+
+/** Detect news-driven market spread anomalies against predicted graph spread. */
+export function detectOddsGraphLineAnomaly(
+  observedSpread: number,
+  predictedSpread: number,
+  residualStd: number,
+  zThreshold = 2.0,
+): OddsGraphAnomalyResult | null {
+  if (
+    !isFiniteNumber(observedSpread) ||
+    !isFiniteNumber(predictedSpread) ||
+    !isFiniteNumber(residualStd) ||
+    !isFiniteNumber(zThreshold)
+  ) {
+    return null;
+  }
+  if (residualStd <= 0 || zThreshold <= 0) return null;
+  const residual = observedSpread - predictedSpread;
+  const zScore = residual / residualStd;
+  return {
+    isAnomaly: Math.abs(zScore) >= zThreshold,
+    residual,
+    zScore,
+    zThreshold,
+  };
+}
+

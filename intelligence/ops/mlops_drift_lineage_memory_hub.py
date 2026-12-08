@@ -1297,3 +1297,101 @@ class EpisodicBettingMemory:
             "net_memory_score": len(boosts) - len(warnings),
         }
 
+
+# ============================================================================
+# 5. Pillar D: 2611.10313 Multi-Objective Drift Retrain Bandit & 2610.39981 TRACES
+# ============================================================================
+
+DARE_ALLOWED_ACTIONS = ("defer", "fine_tune")
+
+
+def evaluate_multiobjective_drift_retrain_agent(
+    delta_perf_norm: float,
+    cost_norm: float,
+    drift_score: float,
+    drift_threshold: float = 0.15,
+    w_cost: float = 0.30,
+    lambda_act: float = 0.08,
+    lambda_def: float = 0.05,
+    linucb_theta: Optional[Sequence[float]] = None,
+    context_vec: Optional[Sequence[float]] = None,
+) -> Dict[str, Any]:
+    """
+    2611.10313v1 (Valli & Ji, DARE Eqs. 1 & 3):
+      Sequential retraining policy over restricted operational action space {defer, fine_tune}
+      (locked LinUCB contextual bandit policy, avoiding aggressive full retrains inside the loop):
+        r_t(a_t) = Delta_p_tilde - w_cost * c_tilde - lambda_act * 1[a_t == fine_tune]
+                   + lambda_def * 1[a_t == defer and d_t < tau_d].
+    """
+    dp = float(delta_perf_norm)
+    cost = float(cost_norm)
+    drift = float(drift_score)
+    tau_d = float(drift_threshold)
+    if cost < 0.0 or drift < 0.0 or w_cost < 0.0 or lambda_act < 0.0 or lambda_def < 0.0:
+        raise ValueError("Cost, drift, and penalty coefficients must be non-negative")
+
+    below_tau = drift < tau_d
+    # Defer incurs zero immediate fine-tune cost/action penalty and earns defer bonus below tau_d
+    r_defer = (float(lambda_def) if below_tau else 0.0)
+    # Fine-tune harvests performance recovery dp minus normalized cost and action overhead
+    r_fine_tune = dp - float(w_cost) * cost - float(lambda_act)
+
+    linucb_adj = 0.0
+    linucb_active = False
+    if linucb_theta is not None and context_vec is not None:
+        th = np.asarray(linucb_theta, dtype=np.float64)
+        cv = np.asarray(context_vec, dtype=np.float64)
+        if th.shape != cv.shape or th.ndim != 1 or not (np.all(np.isfinite(th)) and np.all(np.isfinite(cv))):
+            raise ValueError("linucb_theta and context_vec must be matching finite 1D vectors")
+        linucb_adj = float(np.dot(th, cv))
+        linucb_active = True
+
+    utility_defer = r_defer
+    utility_fine_tune = r_fine_tune + linucb_adj
+    selected_action = "fine_tune" if utility_fine_tune > utility_defer else "defer"
+    if selected_action not in DARE_ALLOWED_ACTIONS:
+        raise RuntimeError(f"Action {selected_action} violated DARE_ALLOWED_ACTIONS")
+
+    return {
+        "arxiv_id": "2611.10313v1",
+        "action_space": list(DARE_ALLOWED_ACTIONS),
+        "policy": "locked_linucb" if linucb_active else "multi_objective_eq3",
+        "selected_action": selected_action,
+        "drift_below_threshold": below_tau,
+        "reward_defer": float(r_defer),
+        "reward_fine_tune": float(r_fine_tune),
+        "linucb_adjustment": float(linucb_adj),
+        "selected_reward": float(r_fine_tune if selected_action == "fine_tune" else r_defer),
+    }
+
+
+def emit_traces_embedded_provenance_record(
+    artifact_id: str,
+    payload_obj: Dict[str, Any],
+    parent_hashes: Sequence[str] = (),
+    generator_version: str = "gse-bib87-v1",
+) -> Dict[str, Any]:
+    """
+    2610.39981v1 (TRACES Embedded Provenance):
+      Binds deterministic canonical SHA-256 payload digest to sorted upstream parent hashes,
+      enabling tamper-evident DAG verification across model artifacts and receipts.
+    """
+    aid = str(artifact_id).strip()
+    if not aid:
+        raise ValueError("artifact_id must be non-empty")
+    canonical_payload = json.dumps(payload_obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    payload_hash = hashlib.sha256(canonical_payload.encode("ascii")).hexdigest()
+    parents_sorted = sorted(str(h).strip() for h in parent_hashes if str(h).strip())
+    chain_input = f"{aid}|{generator_version}|{payload_hash}|{'|'.join(parents_sorted)}"
+    provenance_hash = hashlib.sha256(chain_input.encode("ascii")).hexdigest()
+
+    return {
+        "arxiv_id": "2610.39981v1",
+        "schema": "gse.traces.provenance.v1",
+        "artifact_id": aid,
+        "generator_version": str(generator_version),
+        "payload_sha256": payload_hash,
+        "parent_hashes": parents_sorted,
+        "provenance_sha256": provenance_hash,
+        "created_utc": datetime.now(timezone.utc).isoformat(),
+    }

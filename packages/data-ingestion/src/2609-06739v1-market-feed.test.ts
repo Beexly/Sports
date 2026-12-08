@@ -32,4 +32,19 @@ describe("2609-06739v1 The profit-bias identity in sports betting:", () => {
   it("steam magnitude takes the largest absolute move", () => {
     expect(mod.steamMagnitude([0.5, -2.5, 1])).toBeCloseTo(2.5, 10);
   });
+  it("dmochowski profit-bias decomposition holds Proposition 1 identity exactly", () => {
+    const res = mod.dmochowskiProfitBiasDecomposition(0.45, 0.68, 0.50, 10 / 11);
+    expect(res).not.toBeNull();
+    expect(res!.identityAbsError).toBeLessThan(1e-12);
+    expect(res!.holdComponent).toBeCloseTo(1 / 22, 10);
+    expect(
+      res!.holdComponent + res!.shadingLeanComponent + res!.outcomeCovComponent,
+    ).toBeCloseTo(res!.expectedProfit, 12);
+    const parity = mod.dmochowskiProfitBiasDecomposition(0.42, 0.68, 0.49, 10 / 11)!;
+    expect(parity.expectedProfit).toBeCloseTo(0.25278181818181833, 12);
+    expect(parity.identityAbsError).toBeLessThan(1e-12);
+    expect(mod.dmochowskiProfitBiasDecomposition(-0.1, 0.5, 0.5)).toBeNull();
+    expect(mod.dmochowskiProfitBiasDecomposition(0.5, 0.5, 0.5, 0)).toBeNull();
+  });
 });
+

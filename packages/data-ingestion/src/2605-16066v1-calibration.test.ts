@@ -27,4 +27,19 @@ describe("2605-16066v1 A Market-Calibrated Accelerated Failure Time Model", () =
     for (let i = 1; i < fit.length; i++) expect(fit[i]).toBeGreaterThanOrEqual(fit[i - 1]!);
     expect(mod.poolAdjacentViolators([])).toBeNull();
   });
+  it("Weibull AFT goal survival and market-initialised team strengths", () => {
+    const aft = mod.weibullAftGoalSurvival(45, 1.15, 3.2);
+    expect(aft).not.toBeNull();
+    expect(aft!.survival + aft!.cdf).toBeCloseTo(1, 12);
+    expect(aft!.hazard).toBeGreaterThan(0);
+    expect(mod.weibullAftGoalSurvival(-1, 1.15, 3.2)).toBeNull();
+    expect(mod.weibullAftGoalSurvival(10, 0, 3.2)).toBeNull();
+
+    const strengths = mod.fitMarketInitialisedTeamStrengths(0.5, 0.25, 0.25, 2.5);
+    expect(strengths).not.toBeNull();
+    expect(strengths!.identifiabilityAnchoredByTotal).toBe(true);
+    expect(strengths!.homeAttackStrength).toBeGreaterThan(strengths!.awayAttackStrength);
+    expect(mod.fitMarketInitialisedTeamStrengths(0, 0.5, 0.5)).toBeNull();
+  });
 });
+

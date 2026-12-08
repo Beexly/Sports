@@ -811,3 +811,11 @@ def optimize_correlated_cvar_kelly(
         game_caps_satisfied=game_ok,
         total_cap_satisfied=total_ok,
     )
+
+
+from intelligence.nba.nba_role_vacancy_and_boxscore_copula import (
+    fit_and_sample_boxscore_gaussian_copula,
+    redistribute_vacated_minutes_by_role_similarity,
+)
+
+

@@ -85,6 +85,11 @@ class SniperCandidate:
     model_family_probs: Optional[Tuple[float, ...]] = None
     fair_gamble_cert_passed: bool = True
     credal_relative_likelihood_low: Optional[float] = None
+    jev_readout_confidence: Optional[float] = None
+    jev_escalation_threshold: float = 0.85
+    jev_overreasoning_tokens: Optional[int] = None
+    jev_evidence_grounded: bool = True
+    arbitrage_violation_max: float = 0.0
 
 
 def evaluate_sniper_candidate(
@@ -103,6 +108,27 @@ def evaluate_sniper_candidate(
 
     if not cand.fair_gamble_cert_passed:
         reasons.append("QUARANTINE_FAIR_GAMBLE_REGRET")
+
+    if float(cand.arbitrage_violation_max or 0.0) > 0.02:
+        reasons.append(
+            f"QUARANTINE_FORECASTER_ARBITRAGE:{float(cand.arbitrage_violation_max):.4f}>0.0200"
+        )
+
+    jev_escalation_gate: Optional[Dict[str, Any]] = None
+    if cand.jev_readout_confidence is not None:
+        from intelligence.jev.jev_typed_decision_and_escalation_gate import (
+            evaluate_jev_accept_or_escalate,
+        )
+
+        conf = min(1.0, max(0.0, float(cand.jev_readout_confidence)))
+        jev_escalation_gate = evaluate_jev_accept_or_escalate(
+            probs_fwd=[conf, 1.0 - conf],
+            threshold=float(cand.jev_escalation_threshold),
+        )
+        if jev_escalation_gate["action"] == "ESCALATE_FRONTIER":
+            reasons.append(
+                f"ESCALATE_JEV_LOW_CONFIDENCE:{conf:.4f}<{float(cand.jev_escalation_threshold):.4f}"
+            )
 
     if cand.opposite_american_odds is not None:
         from intelligence.calibration.pit_decision_ledger_and_devig_brier import (
@@ -155,7 +181,20 @@ def evaluate_sniper_candidate(
                 f"QUARANTINE_CREDAL_AMBIGUITY:{credal_gate['credal_lower']:.4f}<{breakeven:.4f}"
             )
 
-    ci_penalty = max(0.0, float(cand.cross_layer_ci_penalty or 0.0))
+    overreasoning_haircut = 0.0
+    if cand.jev_overreasoning_tokens is not None and not bool(cand.jev_evidence_grounded):
+        from intelligence.jev.jev_typed_decision_and_escalation_gate import (
+            compute_overreasoning_calibration_penalty,
+        )
+
+        over_res = compute_overreasoning_calibration_penalty(
+            raw_prob=float(cand.p_mean),
+            reasoning_tokens=int(cand.jev_overreasoning_tokens),
+            evidence_grounded=False,
+        )
+        overreasoning_haircut = float(over_res["confidence_haircut"])
+
+    ci_penalty = max(0.0, float(cand.cross_layer_ci_penalty or 0.0)) + overreasoning_haircut
     effective_p_low_90 = max(0.0, cand.p_low_90 - ci_penalty)
     conservative_edge_vs_vig = effective_p_low_90 - breakeven
     if conservative_edge_vs_vig < min_low_ci_edge:
@@ -175,8 +214,10 @@ def evaluate_sniper_candidate(
         "breakeven_prob": round(breakeven, 4),
         "effective_p_low_90": round(effective_p_low_90, 4),
         "cross_layer_ci_penalty": round(ci_penalty, 4),
+        "overreasoning_haircut": round(overreasoning_haircut, 4),
         "conservative_edge_vs_vig": round(conservative_edge_vs_vig, 4),
         "credal_gate": credal_gate,
+        "jev_escalation_gate": jev_escalation_gate,
     }
 
 

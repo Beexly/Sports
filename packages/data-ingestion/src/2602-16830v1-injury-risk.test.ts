@@ -30,4 +30,18 @@ describe("2602-16830v1 The Impact of Formations on Football", () => {
     expect(mod.acuteChronicRatio(1.5, 1)).toBeCloseTo(1.5, 10);
     expect(mod.acuteChronicRatio(1, 0)).toBeNull();
   });
+  it("DML partialling-out estimator and placebo refutation gate", () => {
+    const est = mod.dmlPartiallingOutEffect([0.6, -0.3, 0.9, -0.6], [2.0, -1.0, 3.0, -2.0]);
+    expect(est).not.toBeNull();
+    expect(est!.thetaHat).toBeCloseTo(0.3, 10);
+    expect(mod.dmlPartiallingOutEffect([], [])).toBeNull();
+    expect(mod.dmlPartiallingOutEffect([1, 2], [0, 0])).toBeNull();
+
+    const passChk = mod.dmlPlaceboRefutationCheck(0.3, 0.04, 0.2);
+    expect(passChk?.passed).toBe(true);
+    const failChk = mod.dmlPlaceboRefutationCheck(0.3, 0.08, 0.2);
+    expect(failChk?.passed).toBe(false);
+    expect(mod.dmlPlaceboRefutationCheck(0, 0.1)).toBeNull();
+  });
 });
+

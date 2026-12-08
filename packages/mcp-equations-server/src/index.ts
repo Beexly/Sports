@@ -19,11 +19,16 @@ export * from "./rea-evidence-investigation-tools.js";
 export * from "./foundry-sovereign-corpus-bridge.js";
 export * from "./code-mode-gateway.js";
 export * from "./bib35-verified-bibliography.js";
+export * from "./bib87-corpus-expansion.js";
 
 import {
   queryBib35Bibliography,
   type QueryBib35Input,
 } from "./bib35-verified-bibliography.js";
+import {
+  queryBib122Bibliography,
+  type QueryBib87Input,
+} from "./bib87-corpus-expansion.js";
 
 import {
   codeModeExecuteBatch,
@@ -224,6 +229,25 @@ const baseTools: readonly McpToolLike[] = [
     },
     handler: (args: QueryBib35Input = {}) => queryBib35Bibliography(args),
     execute: async (args: QueryBib35Input = {}) => queryBib35Bibliography(args),
+  } as unknown as McpToolLike,
+  {
+    name: "query_bib122_bibliography",
+    description:
+      "Query the unified 122-entry verified literature catalog (35 core + 87 expansion) by pillar, lane, status, arxivId, or search keyword.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        pillar: { type: "string" },
+        lane: { type: "string" },
+        status: { type: "string" },
+        arxivId: { type: "string" },
+        excludeRingFenced: { type: "boolean" },
+        search: { type: "string" },
+        limit: { type: "number" },
+      },
+    },
+    handler: (args: QueryBib87Input = {}) => queryBib122Bibliography(args),
+    execute: async (args: QueryBib87Input = {}) => queryBib122Bibliography(args),
   } as unknown as McpToolLike,
   inspectQuadEngineEvidenceTool,
   inspectCognitiveRouterEvidenceTool,

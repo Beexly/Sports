@@ -1,7 +1,7 @@
 /**
  * The profit-bias identity in sports betting: bookmaker profit as the public's prediction error
  *
- * arXiv:2609.06739v1 · lane:markets · verdict:ADOPT · owner:Mimo · doctrine:BASELINE
+ * arXiv:2609.06739v1 | lane:markets | verdict:ADOPT | owner:Mimo | doctrine:BASELINE
  *
  * Mechanism: Market microstructure primitives: American-to-implied probability conversion, overround devigging by normalization, closing-line value, median consensus lines, and steam-move magnitude.
  *
@@ -12,7 +12,7 @@
  * ADOPT the decomposition framework if, on 2024-2025 NFL spreads/totals: (a) the pipeline reproduces the paper's qualitative pattern - a pooled losing-side share significantly != 50% that shrinks toward zero (|gap| < 2 pp, p > 0.10) under favorite-identity stratification - OR finds a stratified gap that survives (|gap| >= 3 pp, p < 0.05), which would be a genuine, tradable public-bias signal; and (b) the three-component profit attribution is computable for >= 90% of games without manual intervention. REJECT (keep as reference only) if split coverage is too sparse (< 60% of games) or the decomposition terms are numerically unstable.
  *
  * ADDITIVE utility. Not wired into any live ingestion path (wiring changes production data flow and is a NEEDS HUMAN CALL).
- * Ingest role: market feed normalizer. Live data: NO — pure offline transforms over stored snapshots / synthetic fixtures.
+ * Ingest role: market feed normalizer. Live data: NO - pure offline transforms over stored snapshots / synthetic fixtures.
  * Pure module: no I/O, no network, no credentials. Fail-closed: malformed input returns null.
  */
 
@@ -74,3 +74,84 @@ export function steamMagnitude(moves: number[]): number | null {
   if (moves.length === 0 || !moves.every(isFiniteNumber)) return null;
   return Math.max(...moves.map((v) => Math.abs(v)));
 }
+
+export interface DmochowskiProfitBiasResult {
+  readonly vigPhi: number;
+  readonly fHomeWin: number;
+  readonly fHomeLoss: number;
+  readonly bHomeUnconditional: number;
+  readonly losingHandleQ: number;
+  readonly deltaCov: number;
+  readonly thetaShading: number;
+  readonly lambdaLean: number;
+  readonly expectedProfit: number;
+  readonly holdComponent: number;
+  readonly shadingLeanComponent: number;
+  readonly outcomeCovComponent: number;
+  readonly identityAbsError: number;
+}
+
+/**
+ * Dmochowski (2026, arXiv:2609.06739v1 Proposition 1) exact profit-bias decomposition:
+ *   Q(s) = F_m * b_{h,L} + (1 - F_m) * (1 - b_{h,W})
+ *        = 0.5 + 2 * theta * lambda + 2 * F_m * (1 - F_m) * delta
+ *   E[pi(s)] = (1 - phi)/2 + 2*(1 + phi)*(theta*lambda + F_m*(1 - F_m)*delta).
+ */
+export function dmochowskiProfitBiasDecomposition(
+  fHomeWin: number,
+  bHomeLoss: number,
+  bHomeWin: number,
+  vigPhi = 10 / 11,
+): DmochowskiProfitBiasResult | null {
+  if (
+    !isFiniteNumber(fHomeWin) ||
+    !isFiniteNumber(bHomeLoss) ||
+    !isFiniteNumber(bHomeWin) ||
+    !isFiniteNumber(vigPhi)
+  ) {
+    return null;
+  }
+  if (
+    fHomeWin < 0 ||
+    fHomeWin > 1 ||
+    bHomeLoss < 0 ||
+    bHomeLoss > 1 ||
+    bHomeWin < 0 ||
+    bHomeWin > 1 ||
+    vigPhi <= 0 ||
+    vigPhi > 1
+  ) {
+    return null;
+  }
+
+  const fHomeLoss = 1 - fHomeWin;
+  const bHomeUnconditional = fHomeLoss * bHomeLoss + fHomeWin * bHomeWin;
+  const deltaCov = bHomeLoss - bHomeWin;
+  const thetaShading = fHomeLoss - 0.5;
+  const lambdaLean = bHomeUnconditional - 0.5;
+
+  const losingHandleQ = fHomeLoss * bHomeLoss + fHomeWin * (1 - bHomeWin);
+  const expectedProfit = (1 + vigPhi) * losingHandleQ - vigPhi;
+
+  const holdComponent = (1 - vigPhi) / 2;
+  const shadingLeanComponent = 2 * (1 + vigPhi) * thetaShading * lambdaLean;
+  const outcomeCovComponent = 2 * (1 + vigPhi) * fHomeLoss * fHomeWin * deltaCov;
+  const decomposed = holdComponent + shadingLeanComponent + outcomeCovComponent;
+
+  return {
+    vigPhi,
+    fHomeWin,
+    fHomeLoss,
+    bHomeUnconditional,
+    losingHandleQ,
+    deltaCov,
+    thetaShading,
+    lambdaLean,
+    expectedProfit,
+    holdComponent,
+    shadingLeanComponent,
+    outcomeCovComponent,
+    identityAbsError: Math.abs(expectedProfit - decomposed),
+  };
+}
+
