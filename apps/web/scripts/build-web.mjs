@@ -16,18 +16,37 @@
  */
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const nextBin = require.resolve("next/dist/bin/next");
+const here = path.dirname(fileURLToPath(import.meta.url));
+const fontPatchPath = path
+  .resolve(here, "patch-next-font-google.cjs")
+  .replace(/\\/g, "/");
+const fontRequireFlag = fontPatchPath.includes(" ")
+  ? `--require="${fontPatchPath}"`
+  : `--require=${fontPatchPath}`;
+const baseNodeOptions = (
+  process.env.NODE_OPTIONS || "--max-old-space-size=8192"
+).trim();
+const nodeOptions = baseNodeOptions.includes("patch-next-font-google.cjs")
+  ? baseNodeOptions
+  : `${baseNodeOptions} ${fontRequireFlag}`.trim();
 
-const result = spawnSync(process.execPath, [nextBin, "build"], {
-  stdio: "inherit",
-  env: {
-    ...process.env,
-    SKIP_ENV_VALIDATION: process.env.SKIP_ENV_VALIDATION ?? "true",
-    NODE_OPTIONS: process.env.NODE_OPTIONS || "--max-old-space-size=8192",
+const result = spawnSync(
+  process.execPath,
+  ["--require", fontPatchPath, nextBin, "build"],
+  {
+    stdio: "inherit",
+    env: {
+      ...process.env,
+      SKIP_ENV_VALIDATION: process.env.SKIP_ENV_VALIDATION ?? "true",
+      NODE_OPTIONS: nodeOptions,
+    },
   },
-});
+);
 
 if (result.error) {
   process.stderr.write(`[build-web] failed to launch next: ${result.error.message}\n`);
