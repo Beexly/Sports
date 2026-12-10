@@ -1,0 +1,21 @@
+# Reddit r/sportsbook — 2026-12-09
+
+Source: arctic_shift · Posts scanned: 21 · Signals kept: 17
+
+- [other] Anyone else still in? Please ask them to fix this. (u/SilverAnnual6879, score 12, 10 comments) https://www.reddit.com/r/sportsbook/comments/1yh4h54/anyone_else_still_in_please_ask_them_to_fix_this/
+- [other] Pick of the Day - 12/10/26 (Thursday) (u/sbpotdbot, score 8, 10 comments) https://www.reddit.com/r/sportsbook/comments/1yh47l8/pick_of_the_day_121026_thursday/
+- [line/market] Soccer Betting and Picks Daily Discussion - 12/10/26 (Thursday) (u/sbpotdbot, score 4, 7 comments) https://www.reddit.com/r/sportsbook/comments/1yh472x/soccer_betting_and_picks_daily_discussion_121026/
+- [line/market] NBA Props Daily - 12/10/26 (Thursday) — NBA Best Prop Bets Daily Discussion Forum - 12/10/26 (Thursday) There are 13 NBA games on Thursday, from 7 PM to a 10:30 PM ET late tip. (u/sbpotdbot, score 3, 4 comments) https://www.reddit.com/r/sportsbook/comments/1yh4ow2/nba_props_daily_121026_thursday/
+- [line/market] NBA Betting and Picks - 12/10/26 (Thursday) — NBA Best Betting Predictions, Best Bets and Picks - 12/10/26 (Thursday) There are 15 NBA games on Thursday, from 7 PM to a 10:30 PM ET late tip. (u/sbpotdbot, score 2, 1 comments) https://www.reddit.com/r/sportsbook/comments/1yh4oji/nba_betting_and_picks_121026_thursday/
+- [line/market] esports Betting and Picks Daily Discussion - 12/10/26 (Thursday) (u/sbpotdbot, score 2, 1 comments) https://www.reddit.com/r/sportsbook/comments/1yh46mr/esports_betting_and_picks_daily_discussion_121026/
+- [line/market] Tennis Betting and Picks Daily Discussion - 12/10/26 (Thursday) (u/sbpotdbot, score 1, 1 comments) https://www.reddit.com/r/sportsbook/comments/1yh46x7/tennis_betting_and_picks_daily_discussion_121026/
+- [line/market] Cricket Betting and Picks Daily Discussion - 12/10/26 (Thursday) (u/sbpotdbot, score 1, 1 comments) https://www.reddit.com/r/sportsbook/comments/1yh46ho/cricket_betting_and_picks_daily_discussion_121026/
+- [line/market] Sportsbook and Apps Promos Bonuses Daily Discussion - 12/10/26 (Thursday) — **Best NBA, NFL, College Football, College Basketball December 2026 Sportsbook and Sports Betting App Sign Up Promos and Bonus Codes** * 👉 [**Underdog 18+**](https://sportsbook.link/underdog-s) [**Cli (u/sbpotdbot, score 1, 0 comments) https://www.reddit.com/r/sportsbook/comments/1yha71y/sportsbook_and_apps_promos_bonuses_daily/
+- [line/market] NHL Props and Goal Scorer Picks - 12/10/26 (Thursday) (u/sbpotdbot, score 1, 1 comments) https://www.reddit.com/r/sportsbook/comments/1yha4x1/nhl_props_and_goal_scorer_picks_121026_thursday/
+- [line/market] NCAABB College Basketball Betting and Picks - 12/10/26 (Thursday) (u/sbpotdbot, score 1, 1 comments) https://www.reddit.com/r/sportsbook/comments/1yha4qh/ncaabb_college_basketball_betting_and_picks/
+- [line/market] NHL Betting and Picks - 12/10/26 (Thursday) (u/sbpotdbot, score 1, 1 comments) https://www.reddit.com/r/sportsbook/comments/1yha4fo/nhl_betting_and_picks_121026_thursday/
+- [line/market] NCAAF College Football Betting and Picks - 12/10/26 (Thursday) (u/sbpotdbot, score 1, 0 comments) https://www.reddit.com/r/sportsbook/comments/1yha4ck/ncaaf_college_football_betting_and_picks_121026/
+- [line/market] NFL Props and Touchdown Picks - 12/10/26 (Thursday) — NFL Props and Touchdown Picks - 12/10/26 (Thursday) Best touchdown bets and player props for Thursday Night Football, Vikings @ Patriots. (u/sbpotdbot, score 1, 1 comments) https://www.reddit.com/r/sportsbook/comments/1yha3z8/nfl_props_and_touchdown_picks_121026_thursday/
+- [line/market] NFL Betting and Picks - 12/10/26 (Thursday) — NFL Thursday Night Football Vikings vs Patriots Betting Predictions and Best Bets Discussion Forum Week 14 starts on Thursday night with the Vikings visiting the Patriots at Gillette Stadium. (u/sbpotdbot, score 1, 1 comments) https://www.reddit.com/r/sportsbook/comments/1yha38l/nfl_betting_and_picks_121026_thursday/
+- [line/market] NOVIG promo code (u/JonnyTsunami_, score 0, 0 comments) https://www.reddit.com/r/sportsbook/comments/1yh30g4/novig_promo_code/
+- [line/market] Looking for experienced +EV bettors to help beta test a free sports betting tool (u/WanderWonder_w, score 0, 0 comments) https://www.reddit.com/r/sportsbook/comments/1yh6smj/looking_for_experienced_ev_bettors_to_help_beta/
