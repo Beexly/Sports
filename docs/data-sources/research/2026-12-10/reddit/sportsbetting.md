@@ -1,0 +1,64 @@
+# Reddit r/sportsbetting — 2026-12-10
+
+Source: arctic_shift · Posts scanned: 263 · Signals kept: 60
+
+- [other] Hit this crazy bet $10 to $84,000 (u/Electronic-Title9109, score 179, 44 comments) https://www.reddit.com/r/sportsbetting/comments/1yhtmi3/hit_this_crazy_bet_10_to_84000/
+- [other] 9 wins in a row. Congrats to those who tailed 💰 (u/Calm_Development1207, score 123, 22 comments) https://www.reddit.com/r/sportsbetting/comments/1yhj309/9_wins_in_a_row_congrats_to_those_who_tailed/
+- [other] Tnf single — Same boring stuff here lol. (u/Express_Choice2801, score 45, 70 comments) https://www.reddit.com/r/sportsbetting/comments/1yhxvau/tnf_single/
+- [other] Can we get 10 straight wins? Today’s Action: Vikings Team Total over 20.5 (-145, DK) BOL! — I am not against 21.5, 22.5, or 23.5. (u/Calm_Development1207, score 34, 15 comments) https://www.reddit.com/r/sportsbetting/comments/1yhskwa/can_we_get_10_straight_wins_todays_action_vikings/
+- [other] Finally I was DUE (u/AnxlAnalystt, score 24, 9 comments) https://www.reddit.com/r/sportsbetting/comments/1yhc3mk/finally_i_was_due/
+- [other] Stop wasting your bonuses (u/clarkknowsball21, score 23, 0 comments) https://www.reddit.com/r/sportsbetting/comments/1yhrvd3/stop_wasting_your_bonuses/
+- [other] What happens to this? — Did I miss something on why this paid out? (u/Radiant_Bandicoot787, score 21, 21 comments) https://www.reddit.com/r/sportsbetting/comments/1yhfmbg/what_happens_to_this/
+- [other] Good luck tonight everyone (u/Darkverify, score 19, 12 comments) https://www.reddit.com/r/sportsbetting/comments/1yhnma8/good_luck_tonight_everyone/
+- [other] Another one from ChatGPT for the win — The Utah State at +210 was its top play given 🙏🏾 (u/Prudent_Love9520, score 17, 6 comments) https://www.reddit.com/r/sportsbetting/comments/1yhu81a/another_one_from_chatgpt_for_the_win/
+- [other] I like to bet on Tennis because they play during my night shift and it gets me excited for the possibility of hitting a random $1 parlay. — I go purely off of names and vibes. (u/azzanrev, score 16, 14 comments) https://www.reddit.com/r/sportsbetting/comments/1yhmyxi/i_like_to_bet_on_tennis_because_they_play_during/
+- [other] Gotta hit..... right? — I don't want hear shit if it hits, not even a thank you. (u/Soul-42, score 15, 18 comments) https://www.reddit.com/r/sportsbetting/comments/1yheid6/gotta_hit_right/
+- [other] TNF 🏈 The Eli Experiment 😈 (u/reel_bad, score 14, 3 comments) https://www.reddit.com/r/sportsbetting/comments/1yhkgdm/tnf_the_eli_experiment/
+- [line/market] NBA over/unders. No NBA cup games tonight thankfully. Still positive on the year let's get out of this bad stretch (they happen) (u/Leguppicks, score 13, 3 comments) https://www.reddit.com/r/sportsbetting/comments/1yhopxg/nba_overunders_no_nba_cup_games_tonight/
+- [other] I’m on a heater!!! — The Scotty Barnes win the other. (u/FlourescentGrey, score 13, 5 comments) https://www.reddit.com/r/sportsbetting/comments/1yhqofz/im_on_a_heater/
+- [other] BOL to whoever tails 🍀 💪🏻 🤞🏻 (u/Touchdown-Rams-1987, score 12, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhnu44/bol_to_whoever_tails/
+- [other] Did i cook on this one? — Be honest guys am i cooked for trusting scottie on this? (u/justSjyork, score 12, 5 comments) https://www.reddit.com/r/sportsbetting/comments/1yhp89s/did_i_cook_on_this_one/
+- [other] What do you think? — I KNOW Minnesota’s defense is better than teams the patriots have played recently and that could play a huge factor tonight but hear me out. (u/TheDegenerate67, score 12, 25 comments) https://www.reddit.com/r/sportsbetting/comments/1yhvz6b/what_do_you_think/
+- [other] Cooking up the POD — I have three high confidence plays on deck for today. (u/AdUpstairs8078, score 11, 8 comments) https://www.reddit.com/r/sportsbetting/comments/1yhl7vw/cooking_up_the_pod/
+- [other] NBA Picks (u/JazzlikeDouble2744, score 11, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhsbu9/nba_picks/
+- [other] Danny Wolf =$$ (u/FlourescentGrey, score 10, 6 comments) https://www.reddit.com/r/sportsbetting/comments/1yhyf89/danny_wolf/
+- [other] ✅✅ (u/Emotional_Region_889, score 9, 0 comments) https://www.reddit.com/r/sportsbetting/comments/1yhgjja/_/
+- [other] TNF — Any legs kill me. (u/Expensive_Ask_8912, score 8, 2 comments) https://www.reddit.com/r/sportsbetting/comments/1yhraj2/tnf/
+- [other] NFL (u/Youknowwhyimhere212, score 8, 2 comments) https://www.reddit.com/r/sportsbetting/comments/1yhy248/nfl/
+- [other] Soccer Parlay 12/10/26. Enjoy responsibly, BOL!!🍀🤞 (u/SmellsLikeDusse, score 7, 13 comments) https://www.reddit.com/r/sportsbetting/comments/1yhep99/soccer_parlay_121026_enjoy_responsibly_bol/
+- [strategy/method] NBA | 6-Leg Parlay | +374 | Full Data Breakdown In The Comments (u/PGLProps, score 7, 3 comments) https://www.reddit.com/r/sportsbetting/comments/1yhrv2d/nba_6leg_parlay_374_full_data_breakdown_in_the/
+- [other] NBA/NHL/NFL Thursday DEC10 — Wednesday was a sweep. (u/Natural_Beach_3165, score 6, 87 comments) https://www.reddit.com/r/sportsbetting/comments/1yhqrlu/nbanhlnfl_thursday_dec10/
+- [strategy/method] NFL | TNF | 5-Leg Parlay | +624 | Full Data Breakdown In The Comments (u/PGLProps, score 6, 8 comments) https://www.reddit.com/r/sportsbetting/comments/1yhx8vi/nfl_tnf_5leg_parlay_624_full_data_breakdown_in/
+- [other] Lock in (u/LongPea4031, score 6, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhwwz6/lock_in/
+- [other] Lotto from x (u/Dwan85, score 6, 5 comments) https://www.reddit.com/r/sportsbetting/comments/1yhvxj1/lotto_from_x/
+- [other] Nick just cost me 14k 😭💔 (u/sshayland11, score 6, 16 comments) https://www.reddit.com/r/sportsbetting/comments/1yi0v3e/nick_just_cost_me_14k/
+- [other] It’s all about Danny Wolf tonight. — This pasty dude gonna buy me a motorcycle! (u/FlourescentGrey, score 6, 11 comments) https://www.reddit.com/r/sportsbetting/comments/1yi06mj/its_all_about_danny_wolf_tonight/
+- [other] Nice little win to wake up from this morning ☀️ (u/dh2513, score 5, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhj5s0/nice_little_win_to_wake_up_from_this_morning/
+- [other] Love the PWHL — Took the Fleet when they were down 0-1. (u/noshameinmygam3, score 5, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhj2kq/love_the_pwhl/
+- [other] 🤞 (u/Brandon9one, score 5, 3 comments) https://www.reddit.com/r/sportsbetting/comments/1yht4ch/_/
+- [other] Small lotto — Played .1 unit Cody White a long shot but I like this spot a lot cashed him for a TD with Kirk on the raiders a lil sneaky play for him on a straight too (u/sshayland11, score 5, 9 comments) https://www.reddit.com/r/sportsbetting/comments/1yhx0rx/small_lotto/
+- [other] Posting for GL 🤣 — Won $55 on free 10 cent spins, we free rolling this ridiculousness so don’t tail, I have no fkn idea what I’m doing 🤣 (u/HashMonkeysam, score 5, 2 comments) https://www.reddit.com/r/sportsbetting/comments/1yhwz42/posting_for_gl/
+- [other] Let’s hope (u/Any-Meal-1750, score 5, 2 comments) https://www.reddit.com/r/sportsbetting/comments/1yhw64i/lets_hope/
+- [other] I might be out of my mind but I love this bet (u/Darkverify, score 5, 2 comments) https://www.reddit.com/r/sportsbetting/comments/1yhw60h/i_might_be_out_of_my_mind_but_i_love_this_bet/
+- [other] Captain Kirk! (u/Illustrious_Emu8506, score 5, 3 comments) https://www.reddit.com/r/sportsbetting/comments/1yhu4w1/captain_kirk/
+- [line/market] NFL Player Prop POTD 12/9/26 - Lucky POTD — Lucky 142-200-1 (-27.85u) POTD: Rhamondre Stevenson 57+ rush yards vs Min (-115) Van Ginkel on Minnesota is a huge loss- leader on defense so team will have to figure that out, Stevenson rushes for ab (u/PickOfTheDayBro, score 3, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhrkc5/nfl_player_prop_potd_12926_lucky_potd/
+- [line/market] Halftime corners ⚽️ (u/dreambig_1, score 3, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhq6dp/halftime_corners/
+- [line/market] The Daily Sports Betting Thread – Free Picks, Parlays & Chat - December 10, 2026 (u/KymberlyHatch, score 2, 18 comments) https://www.reddit.com/r/sportsbetting/comments/1yhddk6/the_daily_sports_betting_thread_free_picks/
+- [line/market] Live cricket 🏏 (u/dreambig_1, score 2, 0 comments) https://www.reddit.com/r/sportsbetting/comments/1yhd5r1/live_cricket/
+- [strategy/method] Patriots ML +191 vs. Vikings: Why my model favors Minnesota by 0.3 points but finds value on New England — **Patriots ML +191** was my Thursday pick at the morning DraftKings price. (u/konection, score 2, 3 comments) https://www.reddit.com/r/sportsbetting/comments/1yhhvfe/patriots_ml_191_vs_vikings_why_my_model_favors/
+- [strategy/method] NBA TOP 9 POINTS PROJECTIONS 📊 — Who’s putting up numbers tonight? (u/SportsGorilla000, score 2, 2 comments) https://www.reddit.com/r/sportsbetting/comments/1yho8pu/nba_top_9_points_projections/
+- [line/market] Looking for any books that still offer a free daily dollar — The book i was using stopped offering it, now only 10 cents, so I wanted to see if there was any good options out there (u/KreatureKilla, score 2, 9 comments) https://www.reddit.com/r/sportsbetting/comments/1yhlva2/looking_for_any_books_that_still_offer_a_free/
+- [line/market] NBA Player Prop Trends (u/propsharkio, score 2, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhludv/nba_player_prop_trends/
+- [line/market] Love this Devito o19.5 line at +107 (u/clarkknowsball21, score 2, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhrm3w/love_this_devito_o195_line_at_107/
+- [line/market] Vikings vs. Patriots Preview, Picks & Odds – Thursday Night Football Week 14 (12/10) (u/BettingNewsMod, score 2, 0 comments) https://www.reddit.com/r/sportsbetting/comments/1yhqvdf/vikings_vs_patriots_preview_picks_odds_thursday/
+- [line/market] MyBookie closure — There have been a lot of rumors circulating that MyBookie was hit hard by the price of bitcoin dropping. (u/sibeez8, score 2, 0 comments) https://www.reddit.com/r/sportsbetting/comments/1yhwigo/mybookie_closure/
+- [strategy/method] Oso Ighodaro Over 4.5 Rebounds +110 | PHX @ OKC (NBA model 14-7 on posted plays) — OKC allows 21.0 rebounds a game to forwards, 4th-most in the league and 14% above average. (u/HinduKushOG, score 2, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhvv52/oso_ighodaro_over_45_rebounds_110_phx_okc_nba/
+- [line/market] 787 odds 💀 (u/Spirited_One_1491, score 2, 0 comments) https://www.reddit.com/r/sportsbetting/comments/1yhv9sb/787_odds/
+- [line/market] 2nd half yolo (u/Massive-Armadillo-29, score 2, 3 comments) https://www.reddit.com/r/sportsbetting/comments/1yi060b/2nd_half_yolo/
+- [line/market] CBB Game Line POTD 12/10/26 - Eckhaus POTD — Unlucky-E: 152-186-5 (-24.62u) POTD: UNC Asheville +10.5 (-108) Write Up: UNC Asheville has looked decent this year. (u/PickOfTheDayBro, score 2, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhy8s3/cbb_game_line_potd_121026_eckhaus_potd/
+- [line/market] Longshot but stats look good (u/Admirable_Daikon415, score 2, 2 comments) https://www.reddit.com/r/sportsbetting/comments/1yi1rq9/longshot_but_stats_look_good/
+- [line/market] Live cricket 🏏 (u/dreambig_1, score 1, 1 comments) https://www.reddit.com/r/sportsbetting/comments/1yhbpgt/live_cricket/
+- [line/market] I’m starting a betting game and want some feedback (u/Sufficient_Mix9734, score 1, 0 comments) https://www.reddit.com/r/sportsbetting/comments/1yhj2yk/im_starting_a_betting_game_and_want_some_feedback/
+- [line/market] Testing 5 Betting Tipsters for 30 Days – Day 3 (u/Weak-Draft-9330, score 1, 0 comments) https://www.reddit.com/r/sportsbetting/comments/1yhiry7/testing_5_betting_tipsters_for_30_days_day_3/
+- [line/market] Where do you even check llws betting odds these days? (u/Edward_Bill, score 1, 0 comments) https://www.reddit.com/r/sportsbetting/comments/1yho3j4/where_do_you_even_check_llws_betting_odds_these/
+- [line/market] +1800 Parlay!🤑 NBA Thursday Best Bets! Player Prop and Spread Picks for ... (u/Firelion1402, score 1, 0 comments) https://www.reddit.com/r/sportsbetting/comments/1yhni26/1800_parlay_nba_thursday_best_bets_player_prop/
