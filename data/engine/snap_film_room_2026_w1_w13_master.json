@@ -1,23 +1,17 @@
 {
-  "generated_at_utc": "2026-12-10T13:41:32.991273+00:00",
-  "as_of_date": "2026-12-10",
+  "generated_at_utc": "2026-12-11T13:41:35.498013+00:00",
+  "as_of_date": "2026-12-11",
   "through_week": 14,
-  "total_completed_games": 193,
-  "total_plays_analyzed": 34033,
+  "total_completed_games": 194,
+  "total_plays_analyzed": 34217,
   "games_by_source": {
     "w1_w10_nflverse": 150,
     "w11_espn": 13,
     "w12_espn": 16,
     "w13_espn_completed": 14,
-    "w14_plus_espn": 0
+    "w14_plus_espn": 1
   },
   "upcoming_games": [
-    {
-      "week": 14,
-      "espn_event_id": "401873109",
-      "shortName": "MIN @ NE",
-      "status": "STATUS_SCHEDULED"
-    },
     {
       "week": 14,
       "espn_event_id": "401873119",
@@ -104,15 +98,15 @@
     }
   ],
   "season_distortion_totals": {
-    "dpi_hidden_count": 213,
-    "dpi_hidden_yards": 3324,
+    "dpi_hidden_count": 214,
+    "dpi_hidden_yards": 3338,
     "wiped_explosives_count": 96,
     "wiped_explosives_yards": 2384,
-    "vulture_run_tds_le5y": 251,
+    "vulture_run_tds_le5y": 252,
     "garbage_q4_scrimmage_plays": 1394,
     "short_field_gift_tds": 89,
-    "kneels": 309,
-    "fourth_down_fails": 246
+    "kneels": 311,
+    "fourth_down_fails": 247
   },
   "teams": {
     "ARI": {
@@ -676,60 +670,60 @@
       "explosive_20p_plays": 33
     },
     "MIN": {
-      "games_played": 12,
-      "total_plays": 989,
-      "scrimmage_plays": 700,
-      "pass_rate_all": 0.57,
-      "neutral_pass_rate": 0.5436,
+      "games_played": 13,
+      "total_plays": 1084,
+      "scrimmage_plays": 763,
+      "pass_rate_all": 0.5754,
+      "neutral_pass_rate": 0.5549,
       "leading_7p_pass_rate": 0.5376,
       "trailing_7p_pass_rate": 0.6549,
       "w1_10_pass_rate": 0.5519,
-      "w11_13_pass_rate": 0.619,
-      "w11_13_pass_shift": 0.0672,
-      "rz_snaps": 92,
-      "rz_pass_rate": 0.6413,
-      "gl_snaps": 36,
-      "vulture_run_tds_le5y": 5,
+      "w11_13_pass_rate": 0.623,
+      "w11_13_pass_shift": 0.0712,
+      "rz_snaps": 98,
+      "rz_pass_rate": 0.6327,
+      "gl_snaps": 37,
+      "vulture_run_tds_le5y": 6,
       "garbage_q4_scrimmage_plays": 40,
-      "garbage_q4_yards_pct": 0.0551,
-      "dpi_hidden_count": 4,
-      "dpi_hidden_yards": 57,
+      "garbage_q4_yards_pct": 0.0505,
+      "dpi_hidden_count": 5,
+      "dpi_hidden_yards": 71,
       "wiped_explosives_count": 5,
       "wiped_explosives_yards": 120,
       "short_field_snaps": 36,
       "short_field_tds": 5,
-      "kneels": 20,
-      "fourth_down_attempts": 15,
-      "fourth_down_fails": 7,
-      "explosive_20p_plays": 38
+      "kneels": 21,
+      "fourth_down_attempts": 16,
+      "fourth_down_fails": 8,
+      "explosive_20p_plays": 41
     },
     "NE": {
-      "games_played": 12,
-      "total_plays": 992,
-      "scrimmage_plays": 711,
-      "pass_rate_all": 0.5485,
-      "neutral_pass_rate": 0.4806,
+      "games_played": 13,
+      "total_plays": 1081,
+      "scrimmage_plays": 769,
+      "pass_rate_all": 0.554,
+      "neutral_pass_rate": 0.4849,
       "leading_7p_pass_rate": 0.5143,
       "trailing_7p_pass_rate": 0.6612,
       "w1_10_pass_rate": 0.5574,
-      "w11_13_pass_rate": 0.5,
-      "w11_13_pass_shift": -0.0574,
-      "rz_snaps": 96,
-      "rz_pass_rate": 0.6042,
+      "w11_13_pass_rate": 0.5417,
+      "w11_13_pass_shift": -0.0157,
+      "rz_snaps": 99,
+      "rz_pass_rate": 0.6061,
       "gl_snaps": 46,
       "vulture_run_tds_le5y": 6,
       "garbage_q4_scrimmage_plays": 82,
-      "garbage_q4_yards_pct": 0.092,
+      "garbage_q4_yards_pct": 0.0876,
       "dpi_hidden_count": 9,
       "dpi_hidden_yards": 171,
       "wiped_explosives_count": 4,
       "wiped_explosives_yards": 77,
       "short_field_snaps": 11,
       "short_field_tds": 2,
-      "kneels": 18,
+      "kneels": 19,
       "fourth_down_attempts": 15,
       "fourth_down_fails": 3,
-      "explosive_20p_plays": 51
+      "explosive_20p_plays": 54
     },
     "NO": {
       "games_played": 12,
@@ -2119,6 +2113,32 @@
       "sample_vultures": [
         "J.Croskey-Merritt right guard for 3 yards, TOUCHDOWN. D.Stevens extra point is GOOD, Center-T.Ott, Holder-T.Way.",
         "(Shotgun) C.Ward scrambles up the middle for 3 yards, TOUCHDOWN. J.Slye extra point is GOOD, Center-M.Cox, Holder-T.Morstead."
+      ]
+    },
+    {
+      "week": 14,
+      "game_id": "2026_14_MIN_NE",
+      "espn_event_id": "401873109",
+      "away_team": "MIN",
+      "home_team": "NE",
+      "away_score": 10,
+      "home_score": 9,
+      "play_count": 184,
+      "drive_count": 26,
+      "wiped_explosives": 0,
+      "wiped_yards": 0,
+      "dpi_hidden_count": 1,
+      "dpi_hidden_yards": 14,
+      "vulture_run_tds": 1,
+      "garbage_q4_plays": 0,
+      "short_field_tds": 0,
+      "fourth_down_fails": 1,
+      "sample_wiped": [],
+      "sample_dpis": [
+        "(Shotgun) K.Cousins pass incomplete short left to J.Addison [C.Elliss]. PENALTY on NE-M.Jones, Defensive Pass Interference, 14 yards, enforced at MIN 29 - No Play."
+      ],
+      "sample_vultures": [
+        "J.Mason up the middle for 3 yards, TOUCHDOWN. W.Reichard extra point is GOOD, Center-A.DePaola, Holder-B.Thorson."
       ]
     }
   ],
