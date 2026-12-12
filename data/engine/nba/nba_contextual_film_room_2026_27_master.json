@@ -1,12 +1,12 @@
 {
   "schema": "gse_nba_contextual_film_room_2026_27_v1",
-  "generated_at_utc": "2026-12-11T13:41:37.671332+00:00",
-  "as_of_date": "2026-12-11",
-  "total_completed_games": 355,
-  "total_plays_analyzed": 175637,
+  "generated_at_utc": "2026-12-12T13:39:15.254448+00:00",
+  "as_of_date": "2026-12-12",
+  "total_completed_games": 356,
+  "total_plays_analyzed": 176118,
   "games_by_source": {
     "nba_lake_pbp_2027": 311,
-    "espn_recent_sync": 44
+    "espn_recent_sync": 45
   },
   "season_distortion_totals": {
     "blowout_games": 147,
@@ -14,13 +14,13 @@
     "clutch_games": 171,
     "clutch_plays": 7294,
     "ot_games": 15,
-    "tech_flagrant_fouls": 891,
+    "tech_flagrant_fouls": 893,
     "early_foul_trouble_starter_games": 638
   },
   "starter_minute_audit": {
-    "clean_normal_games_n": 1694,
+    "clean_normal_games_n": 1704,
     "clean_avg_min": 31.73,
-    "clean_avg_pts": 16.14,
+    "clean_avg_pts": 16.12,
     "blowout_games_n": 1207,
     "blowout_avg_min": 28.36,
     "blowout_avg_pts": 14.88,
@@ -31,23 +31,23 @@
   "cadence_splits": {
     "b2b_team_games": 112,
     "b2b_avg_pts": 111.98,
-    "rested_team_games": 598,
-    "rested_avg_pts": 111.29,
+    "rested_team_games": 600,
+    "rested_avg_pts": 111.22,
     "altitude_away_team_games": 22,
     "altitude_away_avg_pts": 115.23
   },
   "rl_policy_signals": {
     "blowout_starter_minutes_delta": -3.37,
-    "blowout_starter_points_delta": -1.25,
-    "blowout_minutes_haircut_mult": 0.8937,
-    "early_foul_trouble_starter_minutes_delta": -3.3,
-    "early_foul_trouble_starter_points_delta": -1.8,
+    "blowout_starter_points_delta": -1.24,
+    "blowout_minutes_haircut_mult": 0.8939,
+    "early_foul_trouble_starter_minutes_delta": -3.29,
+    "early_foul_trouble_starter_points_delta": -1.78,
     "early_foul_trouble_hook_events": 638,
-    "b2b_vs_rested_team_pts_delta": 0.69,
-    "altitude_away_vs_rested_pts_delta": 3.93,
-    "league_blowout_game_rate": 0.4141,
-    "league_clutch_game_rate": 0.4817,
-    "league_ot_game_rate": 0.0423
+    "b2b_vs_rested_team_pts_delta": 0.76,
+    "altitude_away_vs_rested_pts_delta": 4.01,
+    "league_blowout_game_rate": 0.4129,
+    "league_clutch_game_rate": 0.4803,
+    "league_ot_game_rate": 0.0421
   },
   "paper_and_health_audit": {
     "readiness_tier": "TIER_B_ENVIRONMENT_INTEL_AND_PAPER_LEARNING",
@@ -88,16 +88,16 @@
       "avg_garbage_q4_plays": 48.7
     },
     "BOS": {
-      "games_played": 24,
-      "avg_pts": 111.12,
-      "avg_pts_allowed": 102.38,
+      "games_played": 25,
+      "avg_pts": 110.44,
+      "avg_pts_allowed": 101.64,
       "b2b_games": 6,
       "b2b_avg_pts": 105.5,
-      "rested_avg_pts": 113.0,
+      "rested_avg_pts": 112.0,
       "blowout_games": 10,
-      "blowout_rate": 0.4167,
+      "blowout_rate": 0.4,
       "ot_games": 1,
-      "avg_garbage_q4_plays": 41.0
+      "avg_garbage_q4_plays": 39.4
     },
     "CHA": {
       "games_played": 22,
@@ -364,16 +364,16 @@
       "avg_garbage_q4_plays": 36.4
     },
     "SA": {
-      "games_played": 25,
-      "avg_pts": 117.0,
-      "avg_pts_allowed": 106.4,
+      "games_played": 26,
+      "avg_pts": 115.73,
+      "avg_pts_allowed": 105.92,
       "b2b_games": 4,
       "b2b_avg_pts": 122.25,
-      "rested_avg_pts": 116.0,
+      "rested_avg_pts": 114.55,
       "blowout_games": 11,
-      "blowout_rate": 0.44,
+      "blowout_rate": 0.4231,
       "ot_games": 1,
-      "avg_garbage_q4_plays": 42.2
+      "avg_garbage_q4_plays": 40.5
     },
     "SAC": {
       "games_played": 23,
@@ -425,6 +425,28 @@
     }
   },
   "recent_games": [
+    {
+      "game_id": "401909456",
+      "game_date": "2026-12-11",
+      "home_team": "BOS",
+      "away_team": "SA",
+      "home_score": 94,
+      "away_score": 84,
+      "max_period": 4,
+      "play_count": 481,
+      "garbage_q4_plays": 0,
+      "clutch_plays": 0,
+      "tech_flagrant_fouls": 2,
+      "fga_plays": 179,
+      "three_att_plays": 85,
+      "ft_events": 28,
+      "turnovers": 16,
+      "source": "espn_recent_sync",
+      "margin_abs": 10,
+      "is_blowout_game": false,
+      "has_ot": false,
+      "has_clutch": false
+    },
     {
       "game_id": "401937107",
       "game_date": "2026-12-10",
@@ -949,28 +971,6 @@
       "turnovers": 37,
       "source": "espn_recent_sync",
       "margin_abs": 1,
-      "is_blowout_game": false,
-      "has_ot": false,
-      "has_clutch": true
-    },
-    {
-      "game_id": "401937101",
-      "game_date": "2026-12-06",
-      "home_team": "OKC",
-      "away_team": "LAL",
-      "home_score": 94,
-      "away_score": 91,
-      "max_period": 4,
-      "play_count": 485,
-      "garbage_q4_plays": 0,
-      "clutch_plays": 60,
-      "tech_flagrant_fouls": 0,
-      "fga_plays": 179,
-      "three_att_plays": 77,
-      "ft_events": 40,
-      "turnovers": 30,
-      "source": "espn_recent_sync",
-      "margin_abs": 3,
       "is_blowout_game": false,
       "has_ot": false,
       "has_clutch": true
